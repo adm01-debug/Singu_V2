@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { formatContactName } from '@/lib/formatters';
 import { OptimizedAvatar } from '@/components/ui/optimized-avatar';
 import type { Contact, Interaction } from '@/hooks/useContactDetail';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface MeetingModeProps {
   contact: Contact;
@@ -213,12 +214,30 @@ export function MeetingMode({ contact, interactions, open, onClose }: MeetingMod
             {/* Contact Info Quick Access */}
             <Card>
               <CardContent className="pt-4 space-y-2">
-                {contact.phone && (
-                  <a href={`tel:${contact.phone}`} className="flex items-center gap-2 text-sm text-foreground hover:text-primary transition-colors p-2 rounded-lg hover:bg-muted">
-                    <Phone className="w-4 h-4" />
-                    {contact.phone}
-                  </a>
-                )}
+                {contact.phone && (() => {
+                  // Ligar abre a central (Hello V3), nao o discador do aparelho.
+                  const helloUrl = buildHelloChamadaUrl(contact.phone, { ref: contact.id });
+                  return helloUrl ? (
+                    <a
+                      href={helloUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Ligar pela central (Hello)"
+                      className="flex items-center gap-2 text-sm text-foreground hover:text-primary transition-colors p-2 rounded-lg hover:bg-muted"
+                    >
+                      <Phone className="w-4 h-4" />
+                      {contact.phone}
+                    </a>
+                  ) : (
+                    <span
+                      title="Telefone incompleto: nao da para ligar pela central"
+                      className="flex items-center gap-2 text-sm text-foreground p-2 rounded-lg"
+                    >
+                      <Phone className="w-4 h-4" />
+                      {contact.phone}
+                    </span>
+                  );
+                })()}
                 {contact.email && (
                   <a href={`mailto:${contact.email}`} className="flex items-center gap-2 text-sm text-foreground hover:text-primary transition-colors p-2 rounded-lg hover:bg-muted">
                     <MessageSquare className="w-4 h-4" />

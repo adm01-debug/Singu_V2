@@ -26,6 +26,10 @@ Deno.test("Evolution grava mensagem e interação com timestamp textual e preser
     if (req.method === "GET" && table === "contacts") {
       return Response.json([{ id: contact, user_id: owner, company_id: null }]);
     }
+    if (req.method === "GET" && table === "whatsapp_messages") {
+      // Sondagem de idempotência: nenhuma mensagem com este message_id ainda.
+      return Response.json([]);
+    }
     assertEquals(req.method, "POST");
     const body = await req.json();
     if (table === "whatsapp_messages") {
@@ -60,6 +64,33 @@ Deno.test("Evolution grava mensagem e interação com timestamp textual e preser
       assertEquals(messages.at(-1)?.user_id, owner);
       assertEquals(interactions.at(-1)?.contact_id, contact);
     }
+  });
+});
+
+Deno.test("retry da Evolution com o mesmo message_id não duplica mensagem nem interação", async () => {
+  const escritas: string[] = [];
+  await withEvolutionHandler(async req => {
+    const table = new URL(req.url).pathname.split("/").pop();
+    if (req.method === "GET" && table === "contacts") {
+      return Response.json([{ id: contact, user_id: owner, company_id: null }]);
+    }
+    if (req.method === "GET" && table === "whatsapp_messages") {
+      return Response.json([{ id: "mensagem-ja-gravada" }]);
+    }
+    if (req.method === "PATCH" && table === "whatsapp_messages") {
+      escritas.push("PATCH");
+      return Response.json({ id: "mensagem-ja-gravada" });
+    }
+    escritas.push(`POST ${table}`);
+    return table === "interactions" ? Response.json({ id: "interacao-dup" }) : new Response(null, { status: 201 });
+  }, async submit => {
+    const response = await submit({ event: "messages.upsert", instance: "teste", data: {
+      key: { id: "mensagem-repetida", remoteJid: "5511999999999@s.whatsapp.net", fromMe: false },
+      message: { conversation: "Olá de novo" }, messageTimestamp: 1760000000,
+    } }, auth);
+    assertEquals(response.status, 200);
+    assertEquals(escritas.includes("PATCH"), true);
+    assertEquals(escritas.includes("POST interactions"), false);
   });
 });
 

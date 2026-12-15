@@ -102,8 +102,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### EDGE-085 · [alto] Servidor MCP do SINGU: tools com colunas inexistentes
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:355, docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:52, CHANGELOG.md:257, CHANGELOG.md:258, docs/adr/016-connections-federation-dx.md:22, docs/estado/02_INTELIGENCIA_IA.md:109, docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md:18, inventario/estado/edges.json:1
 - Status declarado nos docs: CONFLITO: CHANGELOG, ADR-016 e 02_IA dizem implementado (v1.2.0, 8 tools); PLANEJADO diz QUEBRADO; MKT-024 diz parcial; 13_AUDITORIA diz religado; edges.json diz sem chamador (desconhecido)
-- Evidência: mcp-server/index.ts: deals.select('id,title,value,stage,company_id'), update({stage}), deals.select('stage,value'), companies.select('id,name,industry,intent_score') e também search companies select('id,name,cnpj,industry'). Em produção, information_schema mostra que deals não tem title, value, stage, name nem amount (nenhuma delas existe) e companies tem só industry (name e intent_score não existem). mcp_tool_calls = 0 linhas.
-- O que falta: Corrigir list_deals, update_deal_stage, pipeline_summary, top_intent_companies e search_companies para usar o schema real (nome_crm/razao_social etc.) e garantir idempotência no create_contact.
+- Evidência: `mcp-server/index.ts` é a maior parte do defeito; as tools que usavam colunas inexistentes em `deals` (`title`, `value`, `stage`) e em `companies` (`name`, `intent_score`) já consultam o schema real (`titulo`, `valor`, `pipeline_stage`, `nome_crm` e `intent_scores` como fonte de intenção). Ainda restavam três problemas: `add_interaction` gravava `type`/`content`, que não existem em `interactions` (as colunas são `title`/`conteudo`), então ela sempre falhava; `get_pipeline_summary` somava negócio ganho/perdido/arquivado como se estivesse aberto; e `create_contact` sempre inseria, duplicando a ficha quando a mesma pessoa era criada duas vezes.
+- O que falta: **resolvido** — `add_interaction` usa as colunas reais, `get_pipeline_summary` separa abertos de ganhos/perdidos/arquivados e `create_contact` reaproveita o contato existente quando e-mail/telefone bate no dono.
 
 ### EDGE-164 · [alto] Crons sensíveis protegidos por CRON_SECRET
 - Fontes: docs/auditoria/01_ACHADOS_SEGURANCA.md:34, docs/RUNBOOK.md:189
@@ -115,19 +115,19 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:38
 - Status declarado nos docs: implementado_parcial (contrato quebrado)
 - Evidência: useCompaniesCompletoView.ts:15 filtra eq user_id via queryExternalData (edge external-data, no mesmo projeto). No banco de produção, vw_companies_completo não tem a coluna user_id, então a query falha e o card enriquecido fica vazio.
-- O que falta: Remover o filtro user_id.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/hooks/useCompaniesCompletoView.ts:6-9` documenta que a view não tem `user_id` e o `queryFn` filtra por `id` (`:16`) com `enabled: !!companyId`; o escopo vem da RLS de `companies`.
 
 ### FRON-158 · [alto] Duplicatas de empresa filtram colunas inexistentes
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:39
 - Status declarado nos docs: implementado_parcial (contrato quebrado)
 - Evidência: useCompanyIntelligence.ts:336 filtra company_id e lê duplicate_id e nome_crm nas linhas 341-342. useCompaniesDuplicatasView.ts:13 filtra user_id. No banco de produção, vw_companies_duplicatas tem só cnpj, created_at, duplicatas_count, grupo_economico_id, id, is_*, razao_social, title e total_*.
-- O que falta: Filtrar por id ou grupo_economico_id e mapear os campos que de fato existem na view.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/hooks/useCompaniesDuplicatasView.ts:4-8` explica que o filtro `user_id` caiu (escopo pela RLS) e `src/hooks/useCompanyIntelligence.ts:327-352` documenta que `company_id`, `duplicate_id` e `nome_crm` não existem na view e usa as colunas reais.
 
 ### FRON-168 · [alto] KPI Closing Score com '+2% vs ontem' fixo e estágios inexistentes
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:56, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:42, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:59
 - Status declarado nos docs: implementado_parcial (CORE-032, HF-07) / planejado (UX-006)
 - Evidência: O '+2% vs ontem' saiu (o grep em DashboardStatsGrid.tsx não acha nada). Mas src/hooks/useDashboardStats.ts:130-134 usa os estágios 'closed', 'proposal' e 'active', que não existem no CHECK de produção de contacts.relationship_stage (unknown, prospect, qualified_lead, opportunity, negotiation, customer, loyal_customer, advocate, at_risk, lost). A distribuição real em produção é opportunity 1188, prospect 1962, unknown 1594, negotiation 2, customer 3, advocate 1 e qualified_lead 5. Ou seja, cerca de 99,9% dos contatos caem no peso 0.2 e o KPI sai distorcido.
-- O que falta: Mapear os pesos para os estágios reais (customer/loyal_customer/advocate, negotiation, opportunity, qualified_lead, prospect). Opcional: calcular a variação contra o dia anterior.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/domain/relationshipStages.ts:6-17` traz `CLOSING_STAGE_WEIGHTS` com as dez chaves idênticas ao `contacts_relationship_stage_check` do banco (unknown 0,05 · prospect 0,15 · qualified_lead 0,3 · opportunity 0,5 · negotiation 0,75 · customer/loyal_customer/advocate 1 · at_risk 0,2 · lost 0), e `src/hooks/useDashboardStats.ts:5,146` multiplica o score por `closingScoreWeight(c.relationship_stage)`. A variação '+2% vs ontem' também saiu.
 
 ### FRON-322 · [alto] Regerar URLs assinadas sob demanda
 - Fontes: docs/MIGRATION_STORAGE.md:94
@@ -139,7 +139,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: ESTADO_ATUAL.md:199, PLANEJADO_NAO_EXECUTADO.md:243, docs/pendencias/_linha-de-base.md:98, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:80, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:106, docs/estado/02_INTELIGENCIA_IA.md:110, docs/estado/02_INTELIGENCIA_IA.md:237, docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md:130, docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:118, FUNCIONALIDADES_SISTEMA.md:341, docs/COMPLETE_SYSTEM_ANALYSIS.md:170, docs/COMPLETE_SYSTEM_ANALYSIS.md:694, docs/EDGE_FUNCTIONS_API.md:112
 - Status declarado nos docs: CONFLITO: ESTADO_ATUAL, PLANEJADO, estado/02 e I01 dizem parcial (sem escritor). _linha-de-base e 01_core:106 dizem implementado (PR #288, generate-insights:189). CORE-056 diz desconhecido (depende da chave; ~0 linhas). FUNCIONALIDADES e COMPLETE dizem implementado.
 - Evidência: O produtor existe: generate-insights/index.ts:150-195 mapeia relationship/sentiment para pattern e action para suggestion, filtra por VALID_CATEGORIES, exige contact_id string e faz insert em insights com service_role. Na tela, src/pages/Insights.tsx:82-115 chama generate-insights com fetch cru dentro de useEffect (linha 115) a cada visita, o que viola a regra do TanStack Query e gasta LLM por pageview. Em prod, public.insights tem 0 linhas, e ai_gateway_metrics registra só 8 chamadas de IA no total. O feed 'Seu dia' e a ficha que leem insights continuam vazios.
-- O que falta: Gerar sob demanda (botão) ou por cron, em vez de a cada load. Migrar para useQuery/useMutation. Investigar por que nenhuma linha foi persistida: o LLM pode não devolver contact_id, ou o insert falha (o persistError vai na resposta).
+- Verificado em 2026-12-12 na `main` `720db58b9`: a parte de tela está corrigida. `src/pages/Insights.tsx:53-55` lê os insights persistidos por `useQuery` (`['insights-persistidos', user?.id]`), `:96` gera por `useMutation` e só chama `generate-insights` (`:113`) quando o usuário pede — não há mais `fetch` cru em `useEffect` a cada pageview. Continua aberto o lado do dado: `insights` com 0 linhas em produção, com as mesmas hipóteses de `contact_id` ausente ou insert falhando (`persistError` na resposta).
 
 ### IA_I-060 · [alto] DISC automático ao criar interação (disc-analyzer)
 - Fontes: AUDITORIA_SISTEMA.md:37, FUNCIONALIDADES_SISTEMA.md:96, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:82, docs/estado/01_CORE_CRM.md:72, docs/estado/02_INTELIGENCIA_IA.md:93, docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md:80, docs/EDGE_FUNCTIONS_API.md:91
@@ -173,9 +173,10 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 
 ### INFR-286 · [alto] SLOs operacionais (external-data 99.5%, p95, 409, 5xx, system-health)
 - Fontes: docs/RUNBOOK.md:249
+- **resolvido** (2026-12-12): o `external-data` passou a gravar em query_telemetry — select (duração, tabela, limite/offset, count_mode, usuário) e erro (severity error, mensagem), best-effort e amostrado a 10% (erro e lentidão acima de 5s entram sempre). O SQL dos SLOs foi corrigido para as colunas reais (`created_at`, `severity`, `error_message`) em docs/RUNBOOK.md.
 - Status declarado nos docs: implementado segundo o doc.
 - Evidência: Rechecado. As consultas de docs/RUNBOOK.md:262-270 usam occurred_at e error_code. Em produção, public.query_telemetry tem as colunas id, operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id e created_at, sem occurred_at nem error_code. A tabela tem 0 linhas, então as SLOs de P95 e de 409 não são medidas. system_health_snapshots está ativo (último em 2026-12-05 05:07Z).
-- O que falta: Corrigir o SQL do runbook. Fazer o front ou as edges gravarem de fato em query_telemetry. Implementar o cálculo ou alerta dos SLOs.
+- O que falta: **resolvido** — SQL do runbook corrigido e gravação ligada. Continua faltando, fora deste item: cálculo/alerta automático dos SLOs (hoje é consulta manual do RUNBOOK).
 
 ### MARK-029 · [alto] MKT-005: gatilhos automáticos de nurturing (vocabulário da UI diverge do CHECK; sem consumidor)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:33
@@ -193,7 +194,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: HANDOFF.md:104
 - Status declarado nos docs: implementado
 - Evidência: Consulta em produção nesta re-checagem: a única tabela de public sem RLS é public.zz_rt_pol (relrowsecurity=false, 0 policies, has_table_privilege authenticated SELECT=true e INSERT=true, anon SELECT=false). As demais tabelas de public têm RLS. O resto dos padrões está presente: has_role, user_roles e RequireAdmin+MFAGuard (AppRoutes.tsx:35 e o wrapper Admin).
-- O que falta: Ligar RLS e revogar o grant de authenticated em public.zz_rt_pol, ou dropar a tabela se for sobra de teste. Investigar por que o gate de CI que exige 100% de RLS não a pegou (provavelmente foi criada fora de migration).
+- Verificado em 2026-12-12 na `main` `720db58b9`: há migration para isso — `supabase/migrations/20261206031500_rls_tabelas_drift_zz_rt_pol_trigger_templates.sql:34-45` habilita RLS em `public.zz_rt_pol`, revoga `ALL` de `authenticated` e `anon`, recria a policy `zz_rt_pol_admin_all` e comenta a origem órfã da tabela; o bloco de ROLLBACK está nas linhas 21-23. Cobre também `trigger_templates` e `_stg_pac_nums`. Falta aplicar em produção (regra 8).
 
 ### SEGU-028 · [alto] Kill-switch do dual-write (feature_flags.dual_write_enabled)
 - Fontes: docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:188
@@ -211,7 +212,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:222, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:43, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:63
 - Status declarado nos docs: implementado_parcial (VITRINE / handler vazio).
 - Evidência: grep por onClick em src/pages/configuracoes/ConfigSecurityTab.tsx não retorna nada: os botões Alterar, Ver Sessões e Excluir ficam sem handler. A aba está montada em src/pages/Configuracoes.tsx:159.
-- O que falta: Ligar 'Alterar' a auth.updateUser com passwordSchema. Ligar 'Ver Sessões' a signOut({scope:'others'}) ou a uma listagem de sessões. Ligar 'Excluir' a uma edge com service_role e confirmação, conforme LGPD. Sem isso, remover os botões.
+- O que falta: **resolvido** — `ConfigSecurityTab` já renderiza `ChangePasswordDialog` (`supabase.auth.updateUser` + `passwordSchema`), `ActiveSessionsDialog` (lista dispositivos com revogar/encerrar outras sessões) e `DeleteAccountDialog` (registra o pedido em `log_audit` com motivo, para o administrador concluir). Nenhum botão sem handler.
+- Verificado em 2026-12-12 na `main` `720db58b9`: implementado. `src/pages/configuracoes/ConfigSecurityTab.tsx:4-6` monta `ChangePasswordDialog`, `ActiveSessionsDialog` e `DeleteAccountDialog` no lugar de botões sem handler, e `src/components/security/ConfigSecurityActions.test.tsx` cobre 5 casos (política de 12 caracteres, confirmação, `updateUser`, trava do `EXCLUIR` e `rpc('log_audit')`).
 
 ### SEGU-077 · [alto] Log de consentimento LGPD com produtor (formulários, WhatsApp, opt-out)
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:382, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:58, AUDITORIA_COMPLETA_SISTEMA.md:219
@@ -427,7 +429,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:231, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:47, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:73
 - Status declarado nos docs: implementado_parcial (DESCONECTADO); MATRIZ HF-30 diz abandonado
 - Evidência: CadencePreferencesCard.tsx:120-141: o JSX dos inputs 'Horários preferidos' e 'Horários a evitar' está solto dentro de startEditingPrefs, entre setPrefsForm e setEditingPrefs(true), e nunca é renderizado. Os únicos usos de preferred_times/avoid_times no formulário são :126/:136 (o bloco morto), o save em :103-104 e a exibição em :358-372. O usuário não consegue editar esses campos.
-- O que falta: Mover os 2 inputs para o bloco editingPrefs do formulário e remover o JSX solto.
+- O que falta: **resolvido** em 2026-12-12 — os inputs de 'Horários preferidos' e 'Horários a evitar' foram movidos para o bloco `editingPrefs`, ao lado de Restrições; o JSX solto em `startEditingPrefs` foi removido. Os valores já eram salvos (`preferred_times`/`avoid_times` no `onSavePreferences`) e exibidos na leitura.
 
 ### FRON-037 · [medio] Monitoramento de Web Vitals em produção (RUM)
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:282, CHANGELOG.md:339, docs/RUNBOOK.md:226
@@ -469,7 +471,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md:47, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:65
 - Status declarado nos docs: implementado_parcial/link quebrado (IA-014) / não iniciado (HF-15)
 - Evidência: src/components/conversation-intel/ConversationAnalysesTable.tsx:46 tem onClick que chama nav(`/interacoes/${r.interaction_id}`), mas src/app/AppRoutes.tsx:95 só declara /interacoes (o grep por '/interacoes/' achou só essa linha da tabela). Em :72 o Button aria-label="Visualizar" não tem onClick
-- O que falta: Criar um drawer ou uma página de detalhe com transcrição, momentos e coaching, e ligar a linha da tabela e o botão Visualizar a ela (ou criar a rota /interacoes/:id).
+- O que falta: **resolvido** — o botão Visualizar e a linha da tabela navegam para `/interacoes?focus=<id>`, e `Interacoes.tsx` consome esse parâmetro para abrir a interação (mesmo padrão de `UltimasInteracoesCard`). Não é rota quebrada.
 
 ### FRON-187 · [medio] Dashboards embeddable (iframe em portais)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:77, docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md:61, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:43, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:35, docs/estado/03_MARKETING_AUTOMACAO.md:71, docs/estado/11_VERIFICACAO_ADVERSARIAL_MARKETING.md:110
@@ -691,7 +693,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: ESTADO_ATUAL.md:92, PLANEJADO_NAO_EXECUTADO.md:314, docs/estado/04_REVOPS_VENDAS.md:54
 - Status declarado nos docs: implementado_parcial/QUEBRADO (ESTADO_ATUAL, PLANEJADO CR1); iniciado (estado/04). Nenhum doc diz que foi corrigido.
 - Evidência: Em revops-snapshot-builder/index.ts:20, requireCronSecretOrAuth resolve o 401. Mas nas linhas 32-34 o targetUserId vem do corpo da requisição e guard.userId é ignorado, com o cliente rodando como service_role. Consulta no banco de produção: revops_snapshots tem 0 linhas.
-- O que falta: Quando a chamada vem pelo login do usuário, forçar targetUserId = guard.userId. Investigar por que o cron e o botão não gravam nenhum snapshot.
+- O que falta: **parcialmente resolvido** — o escopo por usuário já está implementado em `revops-snapshot-builder` (guard JWT não-admin é forçado a `targetUserId = guard.userId`; admin/cron segue global). Falta confirmar em produção se o cron grava snapshots (NÃO VERIFICADO: banco inacessível deste ambiente).
 
 ### VEND-025 · [medio] Heatmap inbound, cross-reference, duplicatas de empresa e cadências do contato com colunas erradas (E-C02 a E-C09)
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:218, docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:68
@@ -1084,7 +1086,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:53, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:67
 - Status declarado nos docs: implementado_parcial (handler vazio/VITRINE)
 - Evidência: src/components/company-detail/CompanyInteractionsTab.tsx:236-239 tem <Button><Plus/>Registrar Interação</Button> sem onClick; o único onClick do arquivo é clearFilters, em :222. Não existe CTA 'Criar tarefa'. A aba está montada em EmpresaDetalhe.tsx:37.
-- O que falta: Ligar onClick para abrir o diálogo de nova interação já com o companyId e adicionar o CTA 'Criar tarefa'.
+- Verificado em 2026-12-12 na `main` `720db58b9`: implementado. `src/components/company-detail/CompanyInteractionsTab.tsx` tem o CTA com `onClick={() => setShowForm(true)}` alimentado pelo `InteractionForm` com `defaultCompanyId={companyId}`, o `CreateTaskDialog` com `triggerLabel="Criar tarefa"` e `defaultCompany` derivado de `companyId`; o estado vazio também oferece 'Registrar Interação'.
 
 ### FRON-169 · [alto] KPIs/Estatísticas de Relacionamento com série mockada e precisão '94.2%' inventada
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:57, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:41, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:58, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:103
@@ -2613,8 +2615,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-087 · [baixo] Remover código morto (utilitários, componentes e hooks sem referência, órfãos do depcruise)
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:244, docs/auditoria/00_PLANO_MESTRE_AUDITORIA.md:138, docs/qa/findings.md:17
 - Status declarado nos docs: planejado
-- Evidência: src/lib/validationSchemas.ts é só um re-export de compatibilidade ('export * from @/domain/validationSchemas'). Todos os consumidores (Auth.tsx:14, ResetPassword.tsx:12 e os testes) importam de @/domain, então o shim é código morto. src/components/help/ContextualHelpTooltip.tsx continua órfão. Os 101 avisos no-orphans do depcruise não foram recontados (ferramenta não instalada)
-- O que falta: Remover src/lib/validationSchemas.ts e os componentes órfãos, e rodar o depcruise até zerar no-orphans
+- Evidência: `lib/validationSchemas.ts` era só um re-export de compatibilidade ('export * from @/domain/validationSchemas'). Todos os consumidores (Auth.tsx:14, ResetPassword.tsx:12 e os testes) importam de @/domain, então o shim é código morto. src/components/help/ContextualHelpTooltip.tsx continua órfão. Os 101 avisos no-orphans do depcruise não foram recontados (ferramenta não instalada)
+- O que falta: **resolvido** — `lib/validationSchemas.ts` removido (PR #717) e consumidores passaram a importar `domain/validationSchemas`; resta zerar no-orphans no depcruise.
 
 ### FRON-091 · [baixo] WCAG/ARIA exaustivas em Sidebar e Header
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:133, docs/ux_improvement_strategy.md:49
@@ -2661,7 +2663,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-125 · [baixo] Erradicar ': any' no frontend
 - Fontes: CHANGELOG.md:179, CHANGELOG.md:360, docs/TECH_DEBT.md:36, docs/auditoria/03_ACHADOS_FRONTEND.md:20, docs/estado/08_INFRA_CI_TESTES_DOCS.md:290, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:99, docs·contexto/codigo/baseline.json:884-888
 - Status declarado nos docs: CONFLITO: CHANGELOG:360 diz '100% eliminado'; CHANGELOG:179 diz paralisado (~248); TECH_DEBT diz planejado (~240); FE-1a planejado (119, CRÍTICO); estado/08 diz que ainda existem 108-119; MATRIZ diz parcial; baseline conta 30
-- Evidência: Um grep em src/, fora de testes e de integrations/supabase·types.ts, achou só 3 any explícitos, todos com eslint-disable justificado: OverviewTab.tsx:69 (any[] x3), contact-form/ContactFormTabs.tsx:33 (UseFormReturn<any>) e useUnifiedTimeline.ts:19 (Record<string, any>). eslint.config:48 tem '@typescript-eslint/no-explicit-any': 'error', o que impede novas ocorrências. Todos os números dos docs (30 a 248) estão desatualizados.
+- Evidência: Um grep em src/, fora de testes e de integrations/supabase·types.ts, achou só 3 any explícitos, todos com eslint-disable justificado: OverviewTab.tsx:69 (any[] x3), contact-form/ContactFormTabs.tsx:33 (UseFormReturn<any>) agora tipado como ContactFormData e useUnifiedTimeline.ts:19 (Record<string, any>). eslint.config:48 tem '@typescript-eslint/no-explicit-any': 'error', o que impede novas ocorrências. Todos os números dos docs (30 a 248) estão desatualizados.
 - O que falta: Tipar os 3 casos restantes e remover os eslint-disable.
 
 ### FRON-129 · [baixo] Reduzir as 40 supressões @ts-ignore/@ts-nocheck/eslint-disable
@@ -3504,8 +3506,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-344 · [baixo] Componente órfão density-toggle.tsx
 - Fontes: docs·contexto/codigo/baseline.json:1176
 - Status declarado nos docs: abandonado
-- Evidência: src/components/ui/density-toggle.tsx:13 exporta DensityToggle. O grep não encontra nenhum import dele. Os seletores em uso são outros: GlobalDensityToggle (Header.tsx:9,101) e IntelDensityToggle (Intelligence.tsx:16,242).
-- O que falta: Apagar src/components/ui/density-toggle.tsx, que foi substituído por global-density-toggle.tsx.
+- Evidência: `density-toggle.tsx:13` exportava DensityToggle. O grep não encontrava nenhum import dele. Os seletores em uso são outros: GlobalDensityToggle (Header.tsx:9,101) e IntelDensityToggle (Intelligence.tsx:16,242).
+- O que falta: **resolvido** — `density-toggle.tsx` e o hook `useTableDensity.ts` foram removidos (PR #715); o substituto global continua no Header.
 
 ### IA_I-087 · [baixo] disc_profile_config não lida (estratégias DISC hardcoded em discAdvancedData.ts)
 - Fontes: FUNCIONALIDADES_SISTEMA.md:115, docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md:55, docs/lacunas/MATRIZ_RECONCILIADA_20261012_SEGURANCA.md:112
@@ -3654,8 +3656,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### VEND-204 · [baixo] Domínio de estados de deal: enum e módulos órfãos (E-H12, E-M13)
 - Fontes: docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:80
 - Status declarado nos docs: abandonado (MORTO).
-- Evidência: src/domain/dealState.ts:7-15 continua com o enum contendo 'ed'. grep -rln dealState em src, e2e e tests não encontra nenhum import.
-- O que falta: Apagar src/domain/dealState.ts e os módulos órfãos, ou integrá-los com contrato e teste.
+- Evidência: `dealState.ts:7-15` tinha o enum com o estágio `'ed'` (truncado). grep -rln dealState em src, e2e e tests nunca encontrou import.
+- O que falta: **resolvido** — `dealState.ts` foi removido (PR #716); o que ele oferecia existe em `useDealForecastConfidence`, com os estágios reais de `deals`.
 
 ### VEND-254 · [baixo] Tabela órfã handoff_requests (integrar ou dropar)
 - Fontes: inventario/estado/banco.json:8728
@@ -6827,7 +6829,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-114 · [baixo] Rascunho perdido quando o salvamento falha
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:69, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:144
 - Status declarado nos docs: implementado_parcial (UX-033) x implementado (PD-8.1)
-- Evidência: src/components/forms/ContactForm.tsx:128-129 tem 'const gravou = await onSubmit(cleaned); if (gravou) clearDraft();'. src/pages/Contatos.tsx:229-246: handleCreate e handleUpdate retornam false quando o resultado é null. O bug descrito no doc já foi corrigido.
+- Evidência: src/components/forms/ContactForm.tsx:96-99 tem 'const gravou = await onSubmit(cleaned); ... if (gravou !== false) clearDraft();'. src/pages/Contatos.tsx:229-246: handleCreate e handleUpdate retornam false quando o resultado é null. O bug descrito no doc já foi corrigido.
 
 ### FRON-115 · [baixo] Ficha preserva os dados em falha; recomendações se atualizam na virada do dia
 - Fontes: CHANGELOG.md:10

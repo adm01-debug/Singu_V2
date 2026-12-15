@@ -18,6 +18,7 @@ import { SentimentIndicator } from '@/components/ui/sentiment-indicator';
  import { NextBestActionCard } from './NextBestActionCard';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn, safehref } from '@/lib/utils';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { format, parseISO } from 'date-fns';
 import { formatContactName, pluralize } from '@/lib/formatters';
 import { useContactRelationalData } from '@/hooks/useContactRelationalData';
@@ -110,7 +111,9 @@ export function ContactDetailHeader({ contact, company, interactionCount, onEdit
   // Build channels from contact fields + normalized external tables
   const baseChannels = [
     { icon: Mail, value: contact.email, label: 'Email', href: `mailto:${contact.email}` },
-    { icon: Phone, value: contact.phone, label: 'Telefone', href: `tel:${contact.phone}` },
+    // Telefone abre a central (Hello V3), nao o discador do aparelho de quem
+    // clicou; sem link quando o numero cadastrado esta incompleto.
+    { icon: Phone, value: contact.phone, label: 'Telefone', href: buildHelloChamadaUrl(contact.phone, { ref: contact.id, nome: fullName }) ?? undefined },
     { icon: MessageSquare, value: contact.whatsapp, label: 'WhatsApp', href: `https://wa.me/${contact.whatsapp?.replace(/\D/g, '')}` },
     { icon: Linkedin, value: contact.linkedin, label: 'LinkedIn', href: safehref(contact.linkedin) },
     { icon: Instagram, value: contact.instagram, label: 'Instagram', href: `https://instagram.com/${contact.instagram?.replace('@', '')}` },
@@ -124,7 +127,7 @@ export function ContactDetailHeader({ contact, company, interactionCount, onEdit
   const extraPhoneChannels = extraPhones
     .filter(p => !existingPhones.has((p.numero || '').replace(/\D/g, '')))
     .slice(0, 3)
-    .map((p, i) => ({ icon: Phone, value: p.numero, label: `Tel ${i + 2}`, href: `tel:${p.numero}` }));
+    .map((p, i) => ({ icon: Phone, value: p.numero, label: `Tel ${i + 2}`, href: buildHelloChamadaUrl(p.numero, { ref: contact.id, nome: fullName }) ?? undefined }));
 
   const extraEmailChannels = extraEmails
     .filter(e => !existingEmails.has((e.email || '').toLowerCase()))

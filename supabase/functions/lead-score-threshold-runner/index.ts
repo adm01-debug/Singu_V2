@@ -141,7 +141,7 @@ Deno.serve(async (req: Request) => {
 
   // --- DISPATCH LOOP (accumulate writes; only webhooks hit external I/O here) ---
 
-  type AlertRow = { user_id: string; contact_id: string; type: string; title: string; description: string; priority: string; expires_at?: string };
+  type AlertRow = { user_id: string; contact_id: string; type: string; title: string; description: string; priority: string; expires_at?: string; metadata?: Record<string, unknown> };
   const pendingAlerts: AlertRow[] = [];
   const pendingTasks: Array<{
     user_id: string;
@@ -168,7 +168,18 @@ Deno.serve(async (req: Request) => {
           pendingAlerts.push({
             user_id: a.user_id,
             contact_id: body.contact_id,
-            type: 'lead_score_threshold',
+            // O CHECK de alerts.type nao tem 'lead_score_threshold': o insert era
+            // recusado pelo banco e o erro se perdia no Promise.all do flush.
+            // 'opportunity' existe no CHECK; a origem fica em metadata.
+            type: 'opportunity',
+            metadata: {
+              source: 'lead_score_threshold',
+              automation_id: a.id,
+              from_grade: body.from_grade ?? null,
+              to_grade: body.to_grade ?? null,
+              from_score: body.from_score,
+              to_score: body.to_score,
+            },
             title,
             description,
             priority: (a.action_config.priority as string) ?? 'medium',
@@ -272,18 +283,33 @@ Deno.serve(async (req: Request) => {
     success,
   }));
 
+  // Antes: erro de insert no flush era descartado (Promise.all) e o alerta
+  // desaparecia sem ninguem saber. Agora cada escrita reporta sua falha.
+  const flushErrors: Array<{ etapa: string; erro: string }> = [];
+  const flush = async (etapa: string, op: PromiseLike<{ error: { message: string } | null }>) => {
+    const { error } = await op;
+    if (error) {
+      console.error(`lead-score-threshold-runner: escrita em ${etapa} falhou:`, error.message);
+      flushErrors.push({ etapa, erro: error.message });
+    }
+  };
+
   await Promise.all([
-    logRows.length > 0 ? supabase.from('lead_score_threshold_log').insert(logRows) : Promise.resolve(),
-    pendingAlerts.length > 0 ? supabase.from('alerts').insert(pendingAlerts) : Promise.resolve(),
-    pendingTasks.length > 0 ? supabase.from('tasks').insert(pendingTasks) : Promise.resolve(),
-    tagsModified ? supabase.from('contacts').update({ tags: accumulatedTags }).eq('id', body.contact_id) : Promise.resolve(),
+    logRows.length > 0
+      ? flush('lead_score_threshold_log', supabase.from('lead_score_threshold_log').insert(logRows))
+      : Promise.resolve(),
+    pendingAlerts.length > 0 ? flush('alerts', supabase.from('alerts').insert(pendingAlerts)) : Promise.resolve(),
+    pendingTasks.length > 0 ? flush('tasks', supabase.from('tasks').insert(pendingTasks)) : Promise.resolve(),
+    tagsModified
+      ? flush('contacts', supabase.from('contacts').update({ tags: accumulatedTags }).eq('id', body.contact_id))
+      : Promise.resolve(),
     ...successfulAutomations.map(({ a }) =>
-      supabase.from('lead_score_threshold_automations').update({
+      flush('lead_score_threshold_automations', supabase.from('lead_score_threshold_automations').update({
         last_fired_at: nowIso,
         fired_count: ((a as unknown as { fired_count?: number }).fired_count ?? 0) + 1,
-      }).eq('id', a.id)
+      }).eq('id', a.id))
     ),
   ]);
 
-  return jsonOk({ ok: fired.every(action => action.success), fired_count: fired.filter(action => action.success).length, fired }, req);
+  return jsonOk({ ok: fired.every(action => action.success), fired_count: fired.filter(action => action.success).length, fired, flush_errors: flushErrors }, req);
 });

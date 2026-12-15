@@ -15,7 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import {
   HeartPulse, Database, Plug, Shield, ArrowRight,
   Activity, AlertTriangle, Mail, Mic, Sparkles,
-  BookOpen, Map, Key, Settings, FileText,
+  BookOpen, Map, Key, Settings, FileText, ShieldCheck,
 } from 'lucide-react';
 
 // ── Status Cards Row ──
@@ -100,6 +100,7 @@ const ADMIN_TOOLS = [
   { title: 'Secrets Management', description: 'Rotação e gestão de secrets', icon: Key, to: '/admin/secrets-management' },
   { title: 'Audit Trail', description: 'Visualizador de trilha de auditoria', icon: FileText, to: '/admin/audit-trail' },
   { title: 'Papéis e Permissões', description: 'Atribuir e revogar papéis de acesso', icon: Shield, to: '/admin/roles' },
+  { title: 'Catálogo de Permissões', description: 'Permissões do sistema por módulo, como a matriz RBAC as enxerga', icon: ShieldCheck, to: '/admin/permissions' },
   { title: 'Knowledge Export', description: 'Exportar conhecimento para handoff', icon: BookOpen, to: '/admin/knowledge-export' },
 ];
 

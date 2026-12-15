@@ -80,6 +80,24 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
       phone: args.phone ? String(args.phone).slice(0, 50) : null,
       user_id: ownerUserId,
     };
+    // O agente repete a chamada (retry do cliente MCP, reconexao, contexto reenviado):
+    // sem esta checagem cada retry virava outra ficha do mesmo contato.
+    const emailKey = payload.email?.trim().toLowerCase() || null;
+    const phoneDigits = payload.phone?.replace(/\D/g, "") || null;
+    if (emailKey || phoneDigits) {
+      let existente = admin.from("contacts")
+        .select("id,first_name,last_name,email,phone")
+        .eq("user_id", ownerUserId)
+        .is("deleted_at", null)
+        .limit(1);
+      existente = emailKey
+        ? existente.ilike("email", emailKey)
+        : existente.eq("phone", payload.phone);
+      const { data: jaExiste } = await existente.maybeSingle();
+      if (jaExiste) {
+        return { content: [{ type: "text", text: JSON.stringify({ ...jaExiste, reused: true }, null, 2) }] };
+      }
+    }
     const { data, error } = await admin.from("contacts").insert(payload).select("id,first_name,last_name").maybeSingle();
     if (error) throw new Error(error.message);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
@@ -102,7 +120,8 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
     const payload = {
       contact_id: contactId,
       type: String(args.type).slice(0, 32),
-      content: String(args.summary).slice(0, 4000),
+      title: String(args.summary).slice(0, 4000),
+      conteudo: String(args.summary).slice(0, 4000),
       user_id: ownerUserId,
     };
     const { data, error } = await admin.from("interactions").insert(payload).select("id,type").maybeSingle();
@@ -141,15 +160,23 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
     return { content: [{ type: "text", text: JSON.stringify({ min_score: min, results }, null, 2) }] };
   }
   if (name === "get_pipeline_summary") {
-    const { data } = await admin.from("deals").select("pipeline_stage,valor").eq("user_id", ownerUserId);
+    // status vazio (negocio antigo) continua contando como aberto.
+    const { data } = await admin.from("deals")
+      .select("pipeline_stage,valor,status")
+      .eq("user_id", ownerUserId);
     const summary: Record<string, { count: number; total_value: number }> = {};
-    for (const d of (data ?? []) as { pipeline_stage: string | null; valor: number | null }[]) {
+    const fechados = { ganhos: 0, perdidos: 0, arquivados: 0 };
+    for (const d of (data ?? []) as { pipeline_stage: string | null; valor: number | null; status: string | null }[]) {
+      const status = (d.status ?? "").toLowerCase();
+      if (status === "ganho" || status === "won") { fechados.ganhos += Number(d.valor ?? 0); continue; }
+      if (status === "perdido" || status === "lost") { fechados.perdidos += Number(d.valor ?? 0); continue; }
+      if (status === "arquivado") { fechados.arquivados += Number(d.valor ?? 0); continue; }
       const s = d.pipeline_stage ?? "unknown";
       summary[s] = summary[s] ?? { count: 0, total_value: 0 };
       summary[s].count += 1;
       summary[s].total_value += Number(d.valor ?? 0);
     }
-    return { content: [{ type: "text", text: JSON.stringify(summary, null, 2) }] };
+    return { content: [{ type: "text", text: JSON.stringify({ abertos_por_estagio: summary, fechados }, null, 2) }] };
   }
   throw new Error(`Tool desconhecida: ${name}`);
 }

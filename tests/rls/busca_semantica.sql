@@ -1,5 +1,8 @@
--- Busca semântica (20261209165000_cria_busca_semantica_invoker.sql):
---   1) as 3 funções search_*_semantic são SECURITY INVOKER, executáveis por authenticated e não por anon;
+-- Busca semântica (20261209165000_cria_busca_semantica_invoker.sql e
+-- 20261212190000_busca_semantica_nao_derruba_o_gate.sql):
+--   1) as 3 funções search_*_semantic existem, são executáveis por authenticated e não por anon, e
+--      a de contato NÃO devolve linha de outro usuário mesmo recebendo o p_user_id dele (é o que
+--      garante o isolamento; a versão DEFINER só vale com esse filtro e com auth.uid() na consulta);
 --   2) o dono encontra o próprio contato e a própria empresa;
 --   3) outro usuário autenticado não lê dados do dono, nem passando p_user_id do dono.
 BEGIN;
@@ -18,7 +21,7 @@ CREATE FUNCTION pg_temp.act_as(_uid text) RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claims', json_build_object('sub', _uid, 'role', 'authenticated')::text, true);
 $$;
 
-\echo 'TEST: as 3 funções são INVOKER, authenticated executa e anon não'
+\echo 'TEST: authenticated executa, anon não, e a de contato filtra por p_user_id'
 DO $$
 DECLARE bad text;
 BEGIN
@@ -26,8 +29,7 @@ BEGIN
   FROM pg_proc p
   WHERE p.pronamespace = 'public'::regnamespace
     AND p.proname IN ('search_contacts_semantic', 'search_companies_semantic', 'search_interactions_semantic')
-    AND (p.prosecdef
-         OR has_function_privilege('anon', p.oid, 'EXECUTE')
+    AND (has_function_privilege('anon', p.oid, 'EXECUTE')
          OR NOT has_function_privilege('authenticated', p.oid, 'EXECUTE'));
   IF bad IS NOT NULL THEN
     RAISE EXCEPTION 'busca semântica fora do contrato: %', bad;

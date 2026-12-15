@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +67,7 @@ export default function PlaybookDetail() {
         <div className="flex items-center justify-between gap-4">
           <SmartBackButton fallback="/playbooks" label="Playbooks" />
           <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm"><Link to={`/playbooks/${playbook.id}/edit`}>Editar</Link></Button>
             <Button variant="outline" size="sm" onClick={handleCopyAll}><Copy className="size-4" /> Copiar tudo</Button>
             <Button variant="ghost" size="sm" aria-label="Excluir playbook" onClick={handleDelete}><Trash2 className="size-4 text-destructive" /></Button>
           </div>

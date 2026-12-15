@@ -126,12 +126,21 @@ export function useInteractions(contactId?: string, companyId?: string, options?
               interactionId: data.id,
               userId: user.id
             }
-          }).then(({ data: discResult }) => {
+          }).then(({ data: discResult, error: discError }) => {
+            // functions.invoke não lança em HTTP de erro: sem ler `error` aqui a
+            // falha (401/402/429/500 do gateway) ficava invisível e a tabela
+            // disc_analysis_history continuava vazia sem nenhum rastro.
+            if (discError) {
+              logger.error('DISC analysis failed:', { error: discError.message });
+              return;
+            }
             if (discResult?.success) {
               toast({
                 title: `Perfil DISC Atualizado`,
                 description: `Perfil: ${discResult.analysis?.blendProfile || discResult.analysis?.primaryProfile}`,
               });
+            } else {
+              logger.warn('DISC analysis returned without success:', { resultado: discResult });
             }
           }).catch(err => {
             const msg = err instanceof Error ? err.message : 'Unknown error';

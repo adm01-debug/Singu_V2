@@ -26,6 +26,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface QuickActionsMenuProps {
   children: ReactNode;
@@ -115,9 +116,14 @@ export function QuickActionsMenu({
   };
 
   const handleCall = () => {
-    if (phone) {
-      window.open(`tel:${phone}`, '_blank', 'noopener,noreferrer');
+    // A ligacao sai pela central (Hello V3), nao pelo discador do aparelho de
+    // quem clicou: assim ela e gravada e fica registrada no historico.
+    const url = buildHelloChamadaUrl(phone, { ref: entityId, nome: entityName });
+    if (!url) {
+      toast.error('Telefone incompleto — corrija o cadastro para ligar pela central');
+      return;
     }
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleEmail = () => {

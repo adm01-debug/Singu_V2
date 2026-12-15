@@ -5,7 +5,7 @@ const OWNER = "11111111-1111-4111-8111-111111111111";
 
 Deno.test("destino conhecido com proprietario resolve a tabela", () => {
   assertEquals(classificarDestino("contact", OWNER), { tabela: "contacts" });
-  assertEquals(classificarDestino("note", OWNER), { tabela: "notes" });
+  assertEquals(classificarDestino("note", OWNER), { tabela: "contact_notes" });
 });
 
 Deno.test("alvo desconhecido vai para quarentena com motivo explicito", () => {

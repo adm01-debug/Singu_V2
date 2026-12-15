@@ -2,7 +2,7 @@
 --   1) search_path travado em TODO DEFINER
 --   2) DEFINER exposto a `anon` NUNCA pode usar auth.uid() (padrão inseguro:
 --      anon sem JWT resulta em auth.uid() = NULL e escreve linhas órfãs)
---   3) Baseline: 174 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
+--   3) Baseline: 195 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
 
 BEGIN;
 
@@ -56,13 +56,39 @@ BEGIN
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
-  RAISE NOTICE 'DEFINER total = % (baseline 174).', total;
+  -- +3 com a busca semântica (20261212190000_busca_semantica_nao_derruba_o_gate: as três
+  -- search_*_semantic saíram de INVOKER para DEFINER porque a avaliação da policy de `contacts`
+  -- estourava o limite de profundidade dentro da consulta). Todas com search_path travado, sem
+  -- EXECUTE para anon, e com p_user_id amarrado a auth.uid() na primeira condição do WHERE.
+  -- +1 com o compartilhamento de contato (20261212200000_compartilhamento_de_contato_sem_recursao:
+  -- fn_sou_dono_do_contato tira o EXISTs em `contacts` de dentro da policy de user_contacts_link,
+  -- que fechava o ciclo de policies e derrubava toda gravacao de dado pessoal).
+  -- +17 em 2026-12-13: as migrations de 09/12 que entraram na main em 1124ec9/c302115/b76c255
+  -- (PRs #662, #694 e #701) nao tinham sido contabilizadas aqui, e o gate parou nelas assim que a
+  -- allowlist deixou de falhar antes. Producao medida em 2026-12-13: 167; as 16 pendentes declaram
+  -- 28 DEFINERs (167+28 = 195), dos quais o baseline 178 so contava 11 (7 do painel, 3 da busca
+  -- semantica, 1 fn_sou_dono_do_contato). Os 17 restantes:
+  --   14 do SalesPro (20261209174600_vendas_desempenho_e_historico_do_negocio): as 8 RPCs
+  --     fn_vendas_* (checam auth.uid() e a ponte salespeople.auth_user_id por dentro, allowlist de
+  --     authenticated), fn_vendas_meu_vendedor() usada pelas policies, fn_vendas_garantir_conta,
+  --     o motor fn_xp_conceder e os 4 gatilhos de XP (fn_sales_historico_estagio,
+  --     fn_sales_desfecho_e_xp, fn_sales_activities_xp, fn_achievements_xp) -- gatilhos e motor com
+  --     EXECUTE revogado de public/anon/authenticated, rodando so como dono.
+  --   2 gatilhos do barramento de cadastro (20261209190000_barramento_produtor_cadastro):
+  --     trg_companies_eventos_cadastro e trg_contacts_eventos_cadastro, com
+  --     REVOKE ALL ... FROM PUBLIC, anon, authenticated nas linhas 249 e 315 da propria migration.
+  --   1 fn_listar_colegas() (20261209173000_habilita_compartilhamento_de_contato): DEFINER de
+  --     proposito para devolver so id e nome dos colegas sem abrir SELECT em profiles (que exporia
+  --     email); REVOKE de PUBLIC e GRANT so para authenticated.
+  -- As duas invariantes acima valem para as 195: search_path travado em todas e nenhuma DEFINER
+  -- com EXECUTE para anon usa auth.uid() no corpo.
+  RAISE NOTICE 'DEFINER total = % (baseline 195).', total;
 
-  IF total <> 174 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 174; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 195 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 195; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 174/174 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 195/195 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;

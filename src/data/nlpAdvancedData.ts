@@ -1,6 +1,6 @@
 // Advanced NLP Data - Constants, Keywords, and Templates
 
-import { EmotionalState, ValueCategory, ObjectionType, SalesStage } from '@/types/nlp-advanced';
+import { EmotionalState, ValueCategory, ObjectionType, SalesStage } from '../types/nlp-advanced';
 
 // ============================================
 // EMOTIONAL STATES DETECTION

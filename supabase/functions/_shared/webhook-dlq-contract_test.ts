@@ -72,7 +72,7 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
       if (row.resolved_at === null) delete row.resolved_at;
       return Response.json([{ id: row.id }]);
     }
-    assertEquals(["contacts", "companies", "deals", "interactions", "notes"].includes(table!), true);
+    assertEquals(["contacts", "companies", "deals", "interactions", "contact_notes"].includes(table!), true);
     assertEquals(req.method, "POST");
     if (options.failure === "insert") return fail();
     const inserted = Array.isArray(body) ? body : [body];
