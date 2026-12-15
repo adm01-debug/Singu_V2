@@ -409,3 +409,5 @@ GRANT EXECUTE ON FUNCTION public.generate_daily_digest(uuid) TO authenticated;
 REVOKE EXECUTE ON FUNCTION public.suggest_triggers_for_contact(uuid, character varying) FROM anon;
 REVOKE EXECUTE ON FUNCTION public.get_notification_summary(uuid) FROM anon;
 REVOKE EXECUTE ON FUNCTION public.generate_daily_digest(uuid) FROM anon;
+
+REVOKE EXECUTE ON FUNCTION public.run_custom_report(uuid) FROM anon;

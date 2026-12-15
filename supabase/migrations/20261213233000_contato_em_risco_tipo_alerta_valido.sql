@@ -91,3 +91,8 @@ BEGIN
     WHERE cd.posicao + COALESCE(ab.qtd, 0) <= v_teto_alertas_por_dono;
 END;
 $function$;
+
+-- ─────────────── Grants ───────────────
+-- Sem chamador de app nem cron: EXECUTE revogado de anon e authenticated.
+-- Produção já está assim (has_function_privilege = false para os dois, 2026-12-15).
+REVOKE EXECUTE ON FUNCTION public.check_at_risk_contacts() FROM anon, authenticated;
