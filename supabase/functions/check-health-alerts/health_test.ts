@@ -137,9 +137,11 @@ Deno.test('cria alerta, avisa no sino e registra o canal in_app em notified_via'
     assertEquals(notificacoes.length, 1);
     assertEquals(notificacoes[0].type, 'health_alert');
     assertEquals(notificacoes[0].user_id, usuario);
-    // Nao existe rota /alertas-saude e a aba do painel nao e enderecavel por query: a home e o destino.
-    assertEquals(notificacoes[0].action_url, '/');
-    assert(!('metadata' in notificacoes[0]), 'notifications nao tem coluna metadata');
+    // O sino aponta para a ficha do contato, que e onde o alerta de saude e resolvido.
+    assertEquals(notificacoes[0].action_url, `/contatos/${contato}`);
+    assertEquals(notificacoes[0].entity_type, 'contact');
+    assertEquals(notificacoes[0].entity_id, contato);
+    assert(!('metadata' in notificacoes[0]), 'o vinculo usa entity_*, nao metadata');
 
     // notified_via passa a registrar o canal que entregou de verdade.
     assert(marcacoes.length >= 1, 'nenhuma marcacao de canal gravada');

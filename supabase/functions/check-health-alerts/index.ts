@@ -37,124 +37,6 @@ const COOLDOWN_DIAS = 7;
 const MAX_AVISOS_INDIVIDUAIS = 5;
 const INSERT_CHUNK = 500;
 
-type NewAlert = Record<string, unknown>;
-type PushTarget = { userId: string; title: string; body: string; contactId?: string; alertType: Aviso['alertType'] };
-type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string; userId: string; alertType: Aviso['alertType'] };
-type InAppTarget = { userId: string; title: string; message: string; alertType: Aviso['alertType'] };
-type ContatosPorTipo = Map<string, { userId: string; alertType: AlertType; contactIds: string[] }>;
-type CanalLog = { warn: (msg: string, data?: Record<string, unknown>) => void };
-
-/**
- * Monta os alertas e os alvos de cada canal para um usuário.
- * Fica fora de Deno.serve para o handler não passar do limite de complexidade do lint;
- * a regra (score, deduplicação por chave, agrupamento de avisos) é a mesma.
- */
-function montarAvisosDoUsuario(
-  userSettings: HealthAlertSettings,
-  contactsDoUsuario: ContactRow[],
-  stats: ReturnType<typeof summarizeInteractions>,
-  blockedKeys: Set<string>,
-  now: number,
-  alvos: {
-    newAlertRows: NewAlert[]; pushTargets: PushTarget[]; emailTargets: EmailTarget[];
-    inAppTargets: InAppTarget[]; contatosPorTipo: ContatosPorTipo; alertsCreated: string[];
-  },
-): { avisos: Aviso[]; semInteracao: number } {
-  const avisos: Aviso[] = [];
-  let semInteracao = 0;
-
-  for (const contact of contactsDoUsuario) {
-    const healthScore = calculateHealthScore(contact, stats.get(contact.id), now);
-    if (!healthScore) { semInteracao++; continue; }
-
-    const alertType = decideAlertType(healthScore.score, userSettings);
-    if (!alertType) continue;
-
-    const key = alertKey(contact.id, userSettings.user_id, alertType);
-    if (blockedKeys.has(key)) continue;
-    blockedKeys.add(key);
-
-    const dias = healthScore.factors.lastInteractionDays;
-    const alertTitle = alertType === 'critical'
-      ? `⚠️ Saúde Crítica: ${healthScore.contactName}`
-      : `⚡ Atenção: ${healthScore.contactName}`;
-    const alertDescription = alertType === 'critical'
-      ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`
-      : `O cliente ${healthScore.contactName} precisa de atenção (${healthScore.score}%). Considere entrar em contato em breve.`;
-
-    alvos.newAlertRows.push({
-      user_id: userSettings.user_id,
-      contact_id: contact.id,
-      alert_type: alertType,
-      health_score: healthScore.score,
-      title: alertTitle,
-      description: alertDescription,
-      factors: healthScore.factors,
-      notified_via: []
-    });
-    alvos.alertsCreated.push(healthScore.contactName);
-    avisos.push({ alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName, alertType });
-    const chaveTipo = `${userSettings.user_id}:${alertType}`;
-    const grupo = alvos.contatosPorTipo.get(chaveTipo) ?? { userId: userSettings.user_id, alertType, contactIds: [] };
-    grupo.contactIds.push(contact.id);
-    alvos.contatosPorTipo.set(chaveTipo, grupo);
-  }
-
-  if (avisos.length === 0) return { avisos, semInteracao };
-
-  const dia = new Date(now).toISOString().slice(0, 10);
-  const individuais = agruparAvisos(avisos, userSettings.user_id, MAX_AVISOS_INDIVIDUAIS);
-  for (const a of individuais) {
-    if (userSettings.push_notifications) {
-      alvos.pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId, alertType: a.alertType });
-    }
-    alvos.inAppTargets.push({ userId: userSettings.user_id, title: a.title, message: a.body, alertType: a.alertType });
-    if (userSettings.email_notifications && userSettings.email_address) {
-      alvos.emailTargets.push({
-        to: userSettings.email_address,
-        subject: a.title,
-        html: `<p>${a.body}</p>`,
-        idempotencyKey: `health-alert-${a.alertKey}-${dia}`,
-        contactName: a.contactName,
-        userId: userSettings.user_id,
-        alertType: a.alertType,
-      });
-    }
-  }
-
-  return { avisos, semInteracao };
-}
-
-/**
- * Entrega no sino (`notifications`). Não depende de provedor externo: é o canal que garante
- * que o alerta chegue mesmo sem push/e-mail configurados. Devolve quantos alvos foram avisados.
- */
-async function entregarNoSino(
-  supabase: SupabaseClient,
-  inAppTargets: InAppTarget[],
-  contatosPorTipo: ContatosPorTipo,
-  log: { error: (msg: string, data?: Record<string, unknown>) => void } & CanalLog,
-  notificationsSent: string[],
-): Promise<void> {
-  if (inAppTargets.length === 0) return;
-  const { error: inAppError } = await supabase.from("notifications").insert(inAppTargets.map(t => ({
-    user_id: t.userId,
-    title: t.title,
-    message: t.message,
-    type: "health_alert",
-    // O painel de alertas sao os avisos na propria home (Index -> aba Relacionamentos); nao existe rota /alertas-saude.
-    action_url: "/",
-    // `notifications` não tem `metadata`; o vínculo com a entidade usa entity_type/entity_id (20261207250000).
-    entity_type: "health_alert",
-    entity_id: null,
-  })));
-  if (inAppError) { log.error("in_app_notif_failed", { error: inAppError.message }); return; }
-  for (const t of inAppTargets) notificationsSent.push(`in_app:${t.userId}`);
-  for (const grupo of contatosPorTipo.values()) {
-    await marcarCanal(supabase, grupo.userId, grupo.contactIds, grupo.alertType, ["in_app"], log);
-  }
-}
-
 /**
  * Grava em blocos. O índice único parcial (1 alerta aberto por contato+tipo) recusa corrida
  * entre execuções; nesse caso o bloco é regravado linha a linha ignorando o duplicado.
@@ -206,6 +88,66 @@ async function marcarCanal(
       .update({ notified_via: [...atuais] }).eq("id", row.id);
     if (updError) log.warn("mark_channel_write_failed", { alertId: row.id, error: updError.message });
   }
+}
+
+type ContatoAvaliado =
+  | { tipo: 'sem_interacao' }
+  | { tipo: 'sem_aviso' }
+  | {
+      tipo: 'aviso';
+      alertType: AlertType;
+      nome: string;
+      aviso: Aviso;
+      linha: Record<string, unknown>;
+    };
+
+/**
+ * Decide o alerta de um contato. Fica fora de `Deno.serve` porque a soma das condicoes
+ * (contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint.
+ * `blockedKeys` e compartilhado e recebe a chave do alerta assim que ele e decidido: e o que
+ * impede dois alertas iguais na mesma execucao.
+ */
+function avaliarContato(
+  contact: ContactRow,
+  statsDoUsuario: ReturnType<typeof summarizeInteractions>,
+  userSettings: HealthAlertSettings,
+  blockedKeys: Set<string>,
+  now: number,
+): ContatoAvaliado {
+  const healthScore = calculateHealthScore(contact, statsDoUsuario.get(contact.id), now);
+  if (!healthScore) return { tipo: 'sem_interacao' };
+
+  const alertType = decideAlertType(healthScore.score, userSettings);
+  if (!alertType) return { tipo: 'sem_aviso' };
+
+  const key = alertKey(contact.id, userSettings.user_id, alertType);
+  if (blockedKeys.has(key)) return { tipo: 'sem_aviso' };
+  blockedKeys.add(key);
+
+  const dias = healthScore.factors.lastInteractionDays;
+  const alertTitle = alertType === 'critical'
+    ? `⚠️ Saúde Crítica: ${healthScore.contactName}`
+    : `⚡ Atenção: ${healthScore.contactName}`;
+  const alertDescription = alertType === 'critical'
+    ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`
+    : `O cliente ${healthScore.contactName} precisa de atenção (${healthScore.score}%). Considere entrar em contato em breve.`;
+
+  return {
+    tipo: 'aviso',
+    alertType,
+    nome: healthScore.contactName,
+    aviso: { alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName, alertType },
+    linha: {
+      user_id: userSettings.user_id,
+      contact_id: contact.id,
+      alert_type: alertType,
+      health_score: healthScore.score,
+      title: alertTitle,
+      description: alertDescription,
+      factors: healthScore.factors,
+      notified_via: []
+    },
+  };
 }
 
 Deno.serve(async (req) => {
@@ -302,33 +244,86 @@ Deno.serve(async (req) => {
 
     const blockedKeys = new Set<string>(existingAlerts.map(a => alertKey(a.contact_id, a.user_id, a.alert_type)));
 
+    type NewAlert = Record<string, unknown>;
+    type PushTarget = { userId: string; title: string; body: string; contactId?: string; alertType: Aviso['alertType'] };
     const newAlertRows: NewAlert[] = [];
     const pushTargets: PushTarget[] = [];
     // E-mail de alerta: só conta em `notificationsSent` quando o provedor confirma.
+    type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string; userId: string; alertType: Aviso['alertType'] };
     const emailTargets: EmailTarget[] = [];
-    // Notificacao dentro do sistema (sino): nao depende de provedor externo.
+    // Notificacao dentro do sistema (sino): nao depende de provedor externo, entao e o canal que
+    // garante que o alerta chegue mesmo sem push/e-mail configurados.
+    type InAppTarget = { userId: string; title: string; message: string; alertType: Aviso['alertType']; contactId?: string };
     const inAppTargets: InAppTarget[] = [];
-    const contatosPorTipo: ContatosPorTipo = new Map();
+    const contatosPorTipo = new Map<string, { userId: string; alertType: AlertType; contactIds: string[] }>();
     const alertsCreated: string[] = [];
     const notificationsSent: string[] = [];
     let semInteracao = 0;
 
     for (const userSettings of settings) {
-      const resultado = montarAvisosDoUsuario(
-        userSettings,
-        contactsByUser.get(userSettings.user_id) ?? [],
-        summarizeInteractions(interactionsByUser.get(userSettings.user_id) ?? [], now),
-        blockedKeys,
-        now,
-        { newAlertRows, pushTargets, emailTargets, inAppTargets, contatosPorTipo, alertsCreated },
-      );
-      semInteracao += resultado.semInteracao;
+      const contactsDoUsuario = contactsByUser.get(userSettings.user_id) ?? [];
+      const stats = summarizeInteractions(interactionsByUser.get(userSettings.user_id) ?? [], now);
+      const avisos: Aviso[] = [];
+
+      for (const contact of contactsDoUsuario) {
+        const avaliado = avaliarContato(contact, stats, userSettings, blockedKeys, now);
+        if (avaliado.tipo === 'sem_interacao') { semInteracao++; continue; }
+        if (avaliado.tipo === 'sem_aviso') continue;
+
+        newAlertRows.push(avaliado.linha);
+        alertsCreated.push(avaliado.nome);
+        avisos.push(avaliado.aviso);
+        const chaveTipo = `${userSettings.user_id}:${avaliado.alertType}`;
+        const grupo = contatosPorTipo.get(chaveTipo) ?? { userId: userSettings.user_id, alertType: avaliado.alertType, contactIds: [] };
+        grupo.contactIds.push(contact.id);
+        contatosPorTipo.set(chaveTipo, grupo);
+      }
+
+      if (avisos.length === 0) continue;
+      const dia = new Date(now).toISOString().slice(0, 10);
+      const individuais = agruparAvisos(avisos, userSettings.user_id, MAX_AVISOS_INDIVIDUAIS);
+      for (const a of individuais) {
+        if (userSettings.push_notifications) {
+          pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId, alertType: a.alertType });
+        }
+        inAppTargets.push({ userId: userSettings.user_id, title: a.title, message: a.body, alertType: a.alertType, contactId: a.contactId });
+        if (userSettings.email_notifications && userSettings.email_address) {
+          emailTargets.push({
+            to: userSettings.email_address,
+            subject: a.title,
+            html: `<p>${a.body}</p>`,
+            idempotencyKey: `health-alert-${a.alertKey}-${dia}`,
+            contactName: a.contactName,
+            userId: userSettings.user_id,
+            alertType: a.alertType,
+          });
+        }
+      }
     }
 
     await gravarAlertas(supabase, newAlertRows, log);
 
     // Canal in-app (sino): sempre tentado, porque nao depende de provedor nem de configuracao.
-    await entregarNoSino(supabase, inAppTargets, contatosPorTipo, log, notificationsSent);
+    if (inAppTargets.length > 0) {
+      const { error: inAppError } = await supabase.from("notifications").insert(inAppTargets.map(t => ({
+        user_id: t.userId,
+        title: t.title,
+        message: t.message,
+        type: "health_alert",
+        // Central de notificacoes le entity_type/entity_id (linkInternoSeguro -> /contatos/:id);
+        // a ficha do contato e onde o alerta de saude e resolvido. Aviso-resumo nao tem contato unico.
+        action_url: t.contactId ? `/contatos/${t.contactId}` : "/",
+        entity_type: "contact",
+        entity_id: t.contactId ?? null,
+      })));
+      if (inAppError) log.error("in_app_notif_failed", { error: inAppError.message });
+      else {
+        for (const t of inAppTargets) notificationsSent.push(`in_app:${t.userId}`);
+        for (const grupo of contatosPorTipo.values()) {
+          await marcarCanal(supabase, grupo.userId, grupo.contactIds, grupo.alertType, ["in_app"], log);
+        }
+      }
+    }
 
     // Send push notifications in parallel (can't be batched into a single payload)
     const pushResults = await Promise.allSettled(
