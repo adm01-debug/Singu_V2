@@ -1,0 +1,81 @@
+/**
+ * Registro de consentimento LGPD a partir do WhatsApp (SEGU-077).
+ *
+ * `crm_consent_audit_logs` só tinha leitor (a ficha do contato) e o registrador
+ * manual da UI: quem pedia para sair pelo WhatsApp ("PARAR", "SAIR") continuava
+ * sem qualquer fato registrado, e o time não tinha como provar a revogação.
+ *
+ * A linha é imutável: revogar acrescenta uma linha `revoked`, nunca apaga a
+ * autorização anterior.
+ */
+
+/** Termos que revogam a comunicação por WhatsApp. Comparação é exata: "não quero
+ * perder a promoção" não pode virar revogação por acidente. */
+const OPT_OUT_KEYWORDS = [
+  "parar",
+  "sair",
+  "descadastrar",
+  "descadastro",
+  "remover",
+  "cancelar",
+  "stop",
+  "unsubscribe",
+] as const;
+
+/** Minúsculas, sem acento, sem pontuação e com espaços colapsados. */
+export function normalizeOptOutText(text: string | null | undefined): string {
+  if (!text) return "";
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Devolve a palavra-chave encontrada, ou null quando a mensagem não é opt-out. */
+export function detectOptOutKeyword(text: string | null | undefined): string | null {
+  const normalized = normalizeOptOutText(text);
+  if (!normalized) return null;
+  return (OPT_OUT_KEYWORDS as readonly string[]).includes(normalized) ? normalized : null;
+}
+
+export type OptOutConsentInput = {
+  userId: string;
+  contactId: string;
+  keyword: string;
+  instance?: string | null;
+  phone?: string | null;
+};
+
+export type ConsentAuditRow = {
+  user_id: string;
+  contact_id: string;
+  consent_type: string;
+  status: string;
+  source: string;
+  platform: string;
+  ip_address: string | null;
+  metadata: Record<string, unknown>;
+};
+
+/** Linha de revogação — pura, para poder ser testada sem banco. */
+export function buildOptOutConsentRow(input: OptOutConsentInput): ConsentAuditRow {
+  return {
+    user_id: input.userId,
+    contact_id: input.contactId,
+    consent_type: "marketing_whatsapp",
+    status: "revoked",
+    source: "whatsapp_optout",
+    platform: "whatsapp",
+    ip_address: null,
+    metadata: {
+      canal: "whatsapp",
+      palavra_chave: input.keyword,
+      instancia: input.instance ?? null,
+      telefone: input.phone ?? null,
+      origem: "mensagem_recebida",
+    },
+  };
+}
