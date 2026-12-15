@@ -188,6 +188,10 @@ for name in "${FIXTURES[@]}"; do
   fi
 done
 
+# DIAG-TEMP: lista as fixtures que falharam (remover)
+if [ ${#FAILED[@]} -gt 0 ]; then
+  echo "DIAG_FALHAS: ${FAILED[*]}"
+fi
 echo "Resumo: ${PASSED} OK, ${#SKIPPED[@]} pulado(s), ${#FAILED[@]} falha(s)"
 for s in "${SKIPPED[@]}"; do echo "::warning::RLS $s"; done
 [ ${#FAILED[@]} -eq 0 ] || { echo "⚠️  Falhas: ${FAILED[*]}"; exit 1; }
