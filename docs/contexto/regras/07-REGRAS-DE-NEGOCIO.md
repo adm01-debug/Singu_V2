@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13f976cb4f` · branch `main` · 2026-12-15 11:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42f9e804f9` · branch `main` · 2026-12-15 15:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5853,7 +5853,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +338 linhas — lista completa em `context.json` | |
+| … +339 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

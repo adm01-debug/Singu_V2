@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)",
    "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)",
    "fix: admin passa a ler toda a telemetria de consulta (#833)",
    "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)",
-   "chore: inventario do estado real [auto] (#837)",
-   "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)"
+   "chore: inventario do estado real [auto] (#837)"
   ]
  },
  "pr_template": null,

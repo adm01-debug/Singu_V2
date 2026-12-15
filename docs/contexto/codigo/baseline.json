@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13f976cb4f167b153778e56e22710b220c1fe0b2",
+  "commit": "42f9e804f9ff7df1345fb12e215325c3e9611b6b",
   "branch": "main",
-  "data_commit": "2026-12-15T08:30:29-03:00",
+  "data_commit": "2026-12-15T12:14:25-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "42f9e80",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)"
+   },
    {
     "sha": "13f976c",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "b6a288c",
     "data": "2026-12-14",
     "assunto": "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)"
-   },
-   {
-    "sha": "1efd067",
-    "data": "2026-12-14",
-    "assunto": "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)"
    }
   ],
-  "arquivos_mudados_7d": 1397,
+  "arquivos_mudados_7d": 899,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 181
+    "mudancas": 180
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/RUNBOOK.md",
     "mudancas": 7
    },
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 7
    },
    {
