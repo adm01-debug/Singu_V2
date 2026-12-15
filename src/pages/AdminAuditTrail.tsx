@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { carregarEntradasAuditoria, type AuditEntry } from '@/lib/admin-audit-trail';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
@@ -21,17 +22,6 @@ import { formatDistanceToNow, format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 
-type AuditEntry = {
-  id: string;
-  entity_type: string;
-  entity_id: string;
-  action: string;
-  old_data: Record<string, unknown> | null;
-  new_data: Record<string, unknown> | null;
-  user_id: string;
-  created_at: string;
-};
-
 const ACTION_CONFIG: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   INSERT: { label: 'Criação', icon: Plus, color: 'text-success' },
   UPDATE: { label: 'Atualização', icon: Pencil, color: 'text-warning' },
@@ -49,23 +39,6 @@ const ENTITY_LABELS: Record<string, string> = {
   automation_rules: 'Automações',
   contact_relatives: 'Parentes de Contato',
 };
-
-function toAuditEntries(
-  prefix: string,
-  rows: Array<{ id: string; contact_id: string | null; operation: string; old_data: unknown; new_data: unknown; user_id: string | null; created_at: string | null }> | null,
-  entityType: string,
-): AuditEntry[] {
-  return (rows || []).map((row) => ({
-    id: `${prefix}-${row.id}`,
-    entity_type: entityType,
-    entity_id: row.contact_id ?? '',
-    action: row.operation,
-    old_data: row.old_data as Record<string, unknown> | null,
-    new_data: row.new_data as Record<string, unknown> | null,
-    user_id: row.user_id ?? '',
-    created_at: row.created_at ?? '',
-  }));
-}
 
 const PERIOD_OPTIONS = [
   { value: '1', label: 'Último dia' },
@@ -85,110 +58,7 @@ export default function AdminAuditTrail() {
 
   const { data: entries = [], isLoading } = useQuery({
     queryKey: ['audit-trail', entityFilter, actionFilter, periodFilter],
-    queryFn: async () => {
-      // Query regular audit_log
-      let auditQuery = supabase
-        .from('audit_log')
-        .select('id, entity_type, entity_id, action, old_data, new_data, user_id, created_at')
-        .order('created_at', { ascending: false })
-        .limit(400);
-
-      if (entityFilter !== 'all') auditQuery = auditQuery.eq('entity_type', entityFilter);
-      // EXTERNAL_SYNC não vive em audit_log: as sincronizações ficam em sync_log.
-      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
-        auditQuery = auditQuery.eq('action', actionFilter);
-      }
-      if (periodFilter !== 'all') {
-        const since = subDays(new Date(), Number(periodFilter)).toISOString();
-        auditQuery = auditQuery.gte('created_at', since);
-      }
-
-      const { data: auditData, error: auditError } = await auditQuery;
-      if (auditError) throw auditError;
-
-      const auditEntries = (auditData || []) as AuditEntry[];
-
-      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') return auditEntries;
-
-      // contact_cadence_audit e interactions_audit são tabelas de auditoria dedicadas
-      // (não passam pelo trigger genérico de audit_log), só visíveis ao admin via
-      // policy própria — mescladas aqui no mesmo shape de AuditEntry.
-      const desdePeriodo = periodFilter !== 'all'
-        ? subDays(new Date(), Number(periodFilter)).toISOString()
-        : null;
-      const consultaAuditoria = async (tabela: 'contact_cadence_audit' | 'interactions_audit') => {
-        let q = supabase
-          .from(tabela)
-          .select('id, contact_id, operation, old_data, new_data, user_id, created_at')
-          .order('created_at', { ascending: false })
-          .limit(400);
-        if (desdePeriodo) q = q.gte('created_at', desdePeriodo);
-        return (await q).data;
-      };
-
-      const cadenceEntries = toAuditEntries('cadence', await consultaAuditoria('contact_cadence_audit'), 'contact_cadence_audit');
-      const interactionsAuditEntries = toAuditEntries('interactions-audit', await consultaAuditoria('interactions_audit'), 'interactions_audit');
-
-      // Sincronizações externas vêm de sync_log, mapeadas para o mesmo formato.
-      let syncQuery = supabase
-        .from('sync_log')
-        .select('id, sync_type, direction, entity_id, status, error_message, records_processed, records_created, records_updated, records_failed, created_at')
-        .order('created_at', { ascending: false })
-        .limit(400);
-      if (periodFilter !== 'all') {
-        syncQuery = syncQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
-      }
-      const { data: syncData } = await syncQuery;
-
-      const syncEntries: AuditEntry[] = (syncData || []).map((row) => ({
-        id: `sync-${row.id}`,
-        entity_type: `sync:${row.sync_type}`,
-        entity_id: row.entity_id ?? '',
-        action: 'EXTERNAL_SYNC',
-        old_data: null,
-        new_data: {
-          direction: row.direction,
-          status: row.status,
-          error: row.error_message,
-          processados: row.records_processed,
-          criados: row.records_created,
-          atualizados: row.records_updated,
-          falhas: row.records_failed,
-        },
-        user_id: '',
-        created_at: row.created_at ?? '',
-      }));
-
-      // contact_relatives_audit: trigger próprio (LGPD — dados de parentes). Visível para
-      // admin via policy dedicada; não vive em audit_log, por isso entra como fonte à parte.
-      let relativesQuery = supabase
-        .from('contact_relatives_audit')
-        .select('id, relative_id, change_type, old_data, new_data, user_id, changed_at')
-        .order('changed_at', { ascending: false })
-        .limit(400);
-      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
-        relativesQuery = relativesQuery.eq('change_type', actionFilter);
-      }
-      if (periodFilter !== 'all') {
-        relativesQuery = relativesQuery.gte('changed_at', subDays(new Date(), Number(periodFilter)).toISOString());
-      }
-      const { data: relativesData } = await relativesQuery;
-
-      const relativesEntries: AuditEntry[] = (relativesData || []).map((row) => ({
-        id: `relative-${row.id}`,
-        entity_type: 'contact_relatives',
-        entity_id: row.relative_id ?? '',
-        action: row.change_type,
-        old_data: row.old_data as Record<string, unknown> | null,
-        new_data: row.new_data as Record<string, unknown> | null,
-        user_id: row.user_id ?? '',
-        created_at: row.changed_at ?? '',
-      }));
-
-      return [...auditEntries, ...cadenceEntries, ...interactionsAuditEntries, ...syncEntries, ...relativesEntries].sort((a, b) =>
-        b.created_at.localeCompare(a.created_at),
-      );
-    },
+    queryFn: async () => carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter }),
     staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
