@@ -68531,6 +68531,16 @@ export type Database = {
         Returns: Json
       }
       rodizio_definir_liberado: { Args: { p_liberado: boolean }; Returns: Json }
+      rodizio_teto_definir: { Args: { p_chave: string; p_valor: number }; Returns: Json }
+      rodizio_tetos: {
+        Args: never
+        Returns: {
+          chave: string
+          valor: number
+          descricao: string
+          updated_at: string
+        }[]
+      }
       rodizio_expirar_bloqueios: { Args: never; Returns: number }
       rodizio_reverter_execucao: {
         Args: { p_execucao_id: string; p_revertido_por_id?: number }
