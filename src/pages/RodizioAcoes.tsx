@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { RotacionarClienteCard } from '@/components/rodizio-acoes/RotacionarClienteCard';
 import { VincularBitrixCard } from '@/components/rodizio-acoes/VincularBitrixCard';
 import { ChaveGeralRodizioCard } from '@/components/rodizio-acoes/ChaveGeralRodizioCard';
+import { TetosRodizioCard } from '@/components/rodizio-acoes/TetosRodizioCard';
 import { DiagnosticoFuncoesCard } from '@/components/rodizio-acoes/DiagnosticoFuncoesCard';
 
 export default function RodizioAcoes() {
@@ -22,7 +23,7 @@ export default function RodizioAcoes() {
             <TabsTrigger value="bitrix">Bitrix</TabsTrigger>
             <TabsTrigger value="diagnostico">Diagnóstico</TabsTrigger>
           </TabsList>
-          <TabsContent value="chave" className="mt-4"><ChaveGeralRodizioCard /></TabsContent>
+          <TabsContent value="chave" className="mt-4"><div className="space-y-4"><ChaveGeralRodizioCard /><TetosRodizioCard /></div></TabsContent>
           <TabsContent value="rotacao" className="mt-4"><RotacionarClienteCard /></TabsContent>
           <TabsContent value="bitrix" className="mt-4"><VincularBitrixCard /></TabsContent>
           <TabsContent value="diagnostico" className="mt-4"><DiagnosticoFuncoesCard /></TabsContent>
