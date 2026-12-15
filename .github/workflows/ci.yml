@@ -116,6 +116,14 @@ jobs:
       - name: Verificar tipos do processador de sequências
         run: deno check --no-lock --node-modules-dir=none supabase/functions/sequence-processor/index.ts
 
+      - name: Validar o comportamento dos gates de banco sem banco nenhum
+        # Os dois usam psql/node/sleep falsos no PATH: rodam em toda PR, sem conexao.
+        # Antes de 15/12 o psql-com-retry_test.sh existia no repositorio e nunca era
+        # executado por ninguem — um teste que nao roda nao e uma garantia.
+        run: |
+          bash scripts/migration/verify/psql-com-retry_test.sh
+          bash tests/rls/run-parada-antecipada_test.sh
+
       - name: Validate required test secrets
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         env:
