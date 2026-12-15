@@ -114,13 +114,19 @@ done
 
 {
   echo 'BEGIN;'
-  echo "SET LOCAL lock_timeout = '5s';"
+  # As migrations pendentes fazem DDL em tabelas que estao em producao: com 5s de
+  # espera por lock o bloco inteiro aborta assim que o trafego segura a tabela
+  # (run 4945.., 34 pendentes, todas as tentativas em lock timeout). O DDL ganha
+  # 90s de espera, ainda dentro do statement_timeout de 180s; logo depois o limite
+  # volta a 5s para os fixtures, que rodam na sequencia.
+  echo "SET LOCAL lock_timeout = '90s';"
   # A matriz roda contra o banco de producao: com o volume atual, uma fixture que
   # le as views do dashboard (contagens globais em interactions/companies) passa dos
   # 60s e derrubava o gate em PRs que nem tocavam no banco. 180s cobre a medicao
   # real sem esconder loop infinito.
   echo "SET LOCAL statement_timeout = '180s';"
   for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+  echo "SET LOCAL lock_timeout = '5s';"
   # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
   # improvisados: cada fixture roda em savepoint revertido, sem deixar tabela
   # temporaria public.zz_* visivel para a verificacao de cobertura.
