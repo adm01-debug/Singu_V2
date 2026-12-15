@@ -31,11 +31,47 @@
 --   e recriar fn_recalcular_supplier_score com 20260330181213_improve_fn_recalcular_supplier_score_coalesce.sql.
 
 -- ── Componentes novos (0-100, sem medida = NULL) ──────────────────────────────
-ALTER TABLE public.supplier_evaluations
-  ADD COLUMN IF NOT EXISTS nota_rapidez_resposta numeric(5,2)
-    CONSTRAINT supplier_evaluations_nota_rapidez_resposta_check CHECK (nota_rapidez_resposta BETWEEN 0 AND 100),
-  ADD COLUMN IF NOT EXISTS nota_flexibilidade numeric(5,2)
-    CONSTRAINT supplier_evaluations_nota_flexibilidade_check CHECK (nota_flexibilidade BETWEEN 0 AND 100);
+-- O gate de RLS (tests/rls/run.sh) aplica as migrations pendentes contra o banco de
+-- produção, dentro de uma transação com lock_timeout de 5s. O ALTER abaixo pede lock
+-- ACCESS EXCLUSIVE em supplier_evaluations; views e relatórios que a leem seguram lock
+-- compartilhado enquanto rodam, a fila atrás deles estoura os 5s e a migration morre
+-- (PR #838, 15/12/2026). A tabela tem 0 linhas, então o lock é instantâneo quando
+-- obtido — o problema é só a espera.
+--
+-- Aqui o lock é pedido ANTES do ALTER, com lock_timeout curto dentro de subtransação:
+-- se não sair na hora, desiste na hora (sem entrar na fila, que é o que trava os
+-- leitores atrás dela) e tenta de novo. O SET LOCAL fica em bloco BEGIN simples, sem
+-- exceção, porque depois de um erro o SET LOCAL é descartado em silêncio e o ALTER
+-- voltaria a esperar 5s. Só quando o lock é conseguido o timeout volta ao da sessão.
+DO $migration$
+DECLARE
+  v_tentativa integer := 0;
+  v_longe boolean := false;
+BEGIN
+  WHILE v_tentativa < 6 AND NOT v_longe LOOP
+    v_tentativa := v_tentativa + 1;
+    BEGIN
+      EXECUTE 'SET LOCAL lock_timeout = ''1500ms''';
+      LOCK TABLE public.supplier_evaluations IN ACCESS EXCLUSIVE MODE;
+    EXCEPTION WHEN lock_not_available OR object_in_use THEN
+      PERFORM pg_sleep(1);
+      CONTINUE;
+    END;
+    v_longe := true;
+    EXECUTE 'SET LOCAL lock_timeout = 0';
+  END LOOP;
+
+  IF NOT v_longe THEN
+    RAISE EXCEPTION 'DD-137: supplier_evaluations ocupada (lock) apos % tentativas; nada foi alterado e a migration e idempotente', v_tentativa;
+  END IF;
+
+  ALTER TABLE public.supplier_evaluations
+    ADD COLUMN IF NOT EXISTS nota_rapidez_resposta numeric(5,2)
+      CONSTRAINT supplier_evaluations_nota_rapidez_resposta_check CHECK (nota_rapidez_resposta BETWEEN 0 AND 100),
+    ADD COLUMN IF NOT EXISTS nota_flexibilidade numeric(5,2)
+      CONSTRAINT supplier_evaluations_nota_flexibilidade_check CHECK (nota_flexibilidade BETWEEN 0 AND 100);
+END
+$migration$;
 
 COMMENT ON COLUMN public.supplier_evaluations.nota_rapidez_resposta IS 'DD-137: rapidez de resposta do fornecedor, 0-100. NULL = nao medida.';
 COMMENT ON COLUMN public.supplier_evaluations.nota_flexibilidade IS 'DD-137: flexibilidade do fornecedor, 0-100. NULL = nao medida.';
