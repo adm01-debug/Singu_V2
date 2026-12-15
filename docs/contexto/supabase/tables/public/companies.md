@@ -389,6 +389,7 @@
 | trg_company_sync_carrier | AFTER | UPDATE | ROW | enabled | public.trg_fn_sync_company_carrier |
 | trg_company_sync_supplier | AFTER | UPDATE | ROW | enabled | public.trg_fn_sync_company_supplier |
 | trg_create_deal_on_qualification | AFTER | UPDATE | ROW | enabled | public.trigger_create_deal_on_qualification |
+| z_eventos_cadastro_companies | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_companies_eventos_cadastro |
 
 
 ## Grants

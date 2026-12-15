@@ -1,8 +1,8 @@
 CREATE OR REPLACE FUNCTION public.search_contacts_semantic(p_user_id uuid, p_query text, p_limit integer DEFAULT 10, p_min_similarity real DEFAULT 0.15)
  RETURNS TABLE(id uuid, first_name text, last_name text, email text, phone text, role_title text, company_id uuid, similarity real)
  LANGUAGE sql
- STABLE
- SET search_path TO 'public'
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'extensions', 'pg_catalog'
 AS $function$
   WITH q AS (SELECT public.immutable_unaccent(lower(p_query)) AS qn),
   base AS (
@@ -17,7 +17,8 @@ AS $function$
         extensions.similarity(public.immutable_unaccent(lower(COALESCE(c.notes, ''))), q.qn) * 0.4
       )::real AS similarity
     FROM public.contacts c, q
-    WHERE c.user_id = p_user_id
+    WHERE p_user_id IS NOT NULL
+      AND c.user_id = p_user_id
       AND (auth.uid() IS NULL OR p_user_id = auth.uid())
       AND length(btrim(p_query)) >= 2
       AND (

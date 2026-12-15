@@ -6,17 +6,18 @@ CREATE OR REPLACE FUNCTION public.get_entity_history(p_entity_type text, p_entit
 AS $function$
 BEGIN
   RETURN QUERY
-  SELECT 
-    l.id as log_id,
+  SELECT
+    l.id         AS log_id,
     l.action,
     l.changed_fields,
-    l.old_data as old_value,
-    l.new_data as new_value,
-    p.full_name as changed_by,
-    l.created_at as changed_at
-  FROM entity_change_logs l
+    l.old_data   AS old_value,
+    l.new_data   AS new_value,
+    p.full_name  AS changed_by,
+    l.created_at AS changed_at
+  FROM audit_log l
   LEFT JOIN profiles p ON p.id = l.user_id
-  WHERE l.entity_type = p_entity_type AND l.entity_id = p_entity_id
+  WHERE l.entity_type = p_entity_type
+    AND l.entity_id = p_entity_id
   ORDER BY l.created_at DESC
   LIMIT p_limit;
 EXCEPTION WHEN undefined_table THEN

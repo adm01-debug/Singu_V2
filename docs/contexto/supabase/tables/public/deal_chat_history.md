@@ -1,4 +1,6 @@
-# _dormant.deal_chat_history
+# public.deal_chat_history
+
+> Perguntas e respostas registradas sobre a venda.
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -37,20 +39,31 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| deal_chat_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_chat_history_pkey ON _dormant.deal_chat_history USING btree (id)` |
+| deal_chat_history_deal_data | btree | deal_id, created_at | não | sim |  | `CREATE INDEX deal_chat_history_deal_data ON public.deal_chat_history USING btree (deal_id, created_at DESC)` |
+| deal_chat_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_chat_history_pkey ON public.deal_chat_history USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_deal_chat_history`
+### `deal_chat_history_dono`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((salesperson_id = fn_vendas_meu_vendedor()) OR (EXISTS ( SELECT 1    FROM sales s   WHERE ((s.id = deal_chat_history.deal_id) AND (s.salesperson_id = fn_vendas_meu_vendedor())))))` |
+| WITH CHECK |  |
+
+### `vendas_desempenho_service_deal_chat_history`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
-| tipo | RESTRICTIVE |
-| roles | public |
-| USING | `false` |
-| WITH CHECK |  |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
 
 
 ## Triggers
@@ -62,6 +75,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -1,4 +1,6 @@
-# _dormant.activity_goals
+# public.activity_goals
+
+> Meta diaria de atividade por canal; os canais sao os valores do enum activity_type.
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -40,21 +42,31 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| activity_goals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX activity_goals_pkey ON _dormant.activity_goals USING btree (id)` |
-| activity_goals_salesperson_id_key | btree | salesperson_id | sim | sim |  | `CREATE UNIQUE INDEX activity_goals_salesperson_id_key ON _dormant.activity_goals USING btree (salesperson_id)` |
+| activity_goals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX activity_goals_pkey ON public.activity_goals USING btree (id)` |
+| activity_goals_salesperson_id_key | btree | salesperson_id | sim | sim |  | `CREATE UNIQUE INDEX activity_goals_salesperson_id_key ON public.activity_goals USING btree (salesperson_id)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_activity_goals`
+### `activity_goals_dono`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(salesperson_id = fn_vendas_meu_vendedor())` |
+| WITH CHECK |  |
+
+### `vendas_desempenho_service_activity_goals`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
-| tipo | RESTRICTIVE |
-| roles | public |
-| USING | `false` |
-| WITH CHECK |  |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
 
 
 ## Triggers
@@ -66,6 +78,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

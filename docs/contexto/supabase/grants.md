@@ -16,9 +16,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.active_sessions | anon | SELECT |
 | _dormant.active_sessions | authenticated | SELECT |
 | _dormant.active_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.activity_goals | anon | SELECT |
-| _dormant.activity_goals | authenticated | SELECT |
-| _dormant.activity_goals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.activity_log | anon | SELECT |
 | _dormant.activity_log | authenticated | SELECT |
 | _dormant.activity_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -61,9 +58,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.carrier_contacts | anon | SELECT |
 | _dormant.carrier_contacts | authenticated | SELECT |
 | _dormant.carrier_contacts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.category_metrics | anon | SELECT |
-| _dormant.category_metrics | authenticated | SELECT |
-| _dormant.category_metrics | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.challenge_progress | anon | SELECT |
 | _dormant.challenge_progress | authenticated | SELECT |
 | _dormant.challenge_progress | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -166,24 +160,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.dashboard_widgets | anon | SELECT |
 | _dormant.dashboard_widgets | authenticated | SELECT |
 | _dormant.dashboard_widgets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.deal_chat_history | anon | SELECT |
-| _dormant.deal_chat_history | authenticated | SELECT |
-| _dormant.deal_chat_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.deal_history | anon | SELECT |
 | _dormant.deal_history | authenticated | SELECT |
 | _dormant.deal_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.deal_outcomes | anon | SELECT |
-| _dormant.deal_outcomes | authenticated | SELECT |
-| _dormant.deal_outcomes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.deal_products | anon | SELECT |
 | _dormant.deal_products | authenticated | SELECT |
 | _dormant.deal_products | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.deal_products_catalog | anon | SELECT |
 | _dormant.deal_products_catalog | authenticated | SELECT |
 | _dormant.deal_products_catalog | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.deal_stage_history | anon | SELECT |
-| _dormant.deal_stage_history | authenticated | SELECT |
-| _dormant.deal_stage_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.deals | anon | SELECT |
 | _dormant.deals | authenticated | SELECT |
 | _dormant.deals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -421,12 +406,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.salesperson_leagues | anon | SELECT |
 | _dormant.salesperson_leagues | authenticated | SELECT |
 | _dormant.salesperson_leagues | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.salesperson_preferences | anon | SELECT |
-| _dormant.salesperson_preferences | authenticated | SELECT |
-| _dormant.salesperson_preferences | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.salesperson_xp | anon | SELECT |
-| _dormant.salesperson_xp | authenticated | SELECT |
-| _dormant.salesperson_xp | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.saved_filters | anon | SELECT |
 | _dormant.saved_filters | authenticated | SELECT |
 | _dormant.saved_filters | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -589,9 +568,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.workflows | anon | SELECT |
 | _dormant.workflows | authenticated | SELECT |
 | _dormant.workflows | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.xp_history | anon | SELECT |
-| _dormant.xp_history | authenticated | SELECT |
-| _dormant.xp_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public._stg_pac_nums | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.abm_account_plans | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.abm_account_plans | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -613,6 +589,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.activities | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.activity_feed | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.activity_feed | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.activity_goals | authenticated | SELECT |
+| public.activity_goals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_chat_messages | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ai_chat_messages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_chat_threads | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -698,6 +676,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.carteira_pesquisas_existencia | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carteira_protecoes | authenticated | SELECT |
 | public.carteira_protecoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.category_metrics | authenticated | SELECT |
+| public.category_metrics | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.churn_predictions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.churn_predictions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.churn_risk_factors | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -913,12 +893,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.data_quality_audits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.data_retention_policies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.data_retention_policies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.deal_chat_history | authenticated | SELECT |
+| public.deal_chat_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_competitors | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_competitors | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_forecasts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_forecasts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_items | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_items | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.deal_outcomes | authenticated | SELECT |
+| public.deal_outcomes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_room_activities | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_room_activities | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_room_comments | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -931,6 +915,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.deal_room_stakeholders | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_rooms | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_rooms | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.deal_stage_history | authenticated | SELECT |
+| public.deal_stage_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_velocity_analysis | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_velocity_analysis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deals | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1004,7 +990,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.estados | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.estados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_destinos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_fila_saude | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_publicacao_falha | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.external_data_audit_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.external_data_audit_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.favorite_templates | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1298,6 +1286,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.sales_team_members | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.salespeople | authenticated | SELECT |
 | public.salespeople | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.salesperson_preferences | authenticated | SELECT |
+| public.salesperson_preferences | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.salesperson_xp | authenticated | SELECT |
+| public.salesperson_xp | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.satisfaction_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.satisfaction_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.scheduled_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1768,6 +1760,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.workspace_accounts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.xbz_upload_mapping | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.xbz_upload_mapping | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.xp_history | authenticated | SELECT |
+| public.xp_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.bucket_lifecycle_states | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.buckets | anon | DELETE, INSERT, SELECT, UPDATE |
 | storage.buckets | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1966,6 +1960,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.config_regras_negocio_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.connector_log_id_seq | authenticated | USAGE, SELECT |
 | public.connector_log_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.pix_accounts_historico_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.pix_accounts_historico_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.proposal_number_seq | authenticated | USAGE, SELECT |

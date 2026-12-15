@@ -6,7 +6,6 @@
 | _dormant.access_denied_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | _dormant.active_power_ups | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.active_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
-| _dormant.activity_goals | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.alert_log | notification_id | _dormant.notifications | id | NO ACTION | NO ACTION |
 | _dormant.alert_log | rule_id | public.alert_rules | id | SET NULL | NO ACTION |
 | _dormant.alert_log | user_id | public.profiles | id | NO ACTION | NO ACTION |
@@ -65,16 +64,11 @@
 | _dormant.daily_streak_achievements | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.dashboard_layouts | user_id | auth.users | id | CASCADE | NO ACTION |
 | _dormant.dashboard_widgets | user_id | public.profiles | id | CASCADE | NO ACTION |
-| _dormant.deal_chat_history | deal_id | public.sales | id | CASCADE | NO ACTION |
-| _dormant.deal_chat_history | salesperson_id | public.salespeople | id | SET NULL | NO ACTION |
 | _dormant.deal_history | deal_id | _dormant.deals | id | CASCADE | NO ACTION |
 | _dormant.deal_history | stage_anterior_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
 | _dormant.deal_history | stage_novo_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
-| _dormant.deal_outcomes | sale_id | public.sales | id | CASCADE | NO ACTION |
-| _dormant.deal_outcomes | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.deal_products | deal_id | _dormant.deals | id | CASCADE | NO ACTION |
 | _dormant.deal_products | product_id | _dormant.deal_products_catalog | id | NO ACTION | NO ACTION |
-| _dormant.deal_stage_history | sale_id | public.sales | id | CASCADE | NO ACTION |
 | _dormant.deals | company_id | public.companies | id | NO ACTION | NO ACTION |
 | _dormant.deals | contact_id | public.contacts | id | NO ACTION | NO ACTION |
 | _dormant.deals | lead_id | public.leads | id | NO ACTION | NO ACTION |
@@ -190,8 +184,6 @@
 | _dormant.salesperson_badges | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.salesperson_leagues | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.salesperson_leagues | season_id | _dormant.competitive_seasons | id | NO ACTION | NO ACTION |
-| _dormant.salesperson_preferences | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
-| _dormant.salesperson_xp | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.saved_filters | user_id | auth.users | id | CASCADE | NO ACTION |
 | _dormant.score_history | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | _dormant.script_usage_log | contact_id | public.contacts | id | NO ACTION | NO ACTION |
@@ -274,13 +266,13 @@
 | _dormant.workflow_triggers | stage_to_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
 | _dormant.workflow_triggers | workflow_id | _dormant.workflows | id | CASCADE | NO ACTION |
 | _dormant.workflows | pipeline_id | public.pipelines | id | NO ACTION | NO ACTION |
-| _dormant.xp_history | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | public.achievements | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | public.activities | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.activities | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.activities | interaction_id | public.interactions | id | SET NULL | NO ACTION |
 | public.activities | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.activity_feed | user_id | public.profiles | id | CASCADE | NO ACTION |
+| public.activity_goals | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | public.ai_recommendation_audit_logs_v2 | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.ai_recommendation_audit_logs_v2 | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.alerts | company_id | public.companies | id | CASCADE | NO ACTION |
@@ -461,10 +453,15 @@
 | public.customers | sdr_id | public.users | id | NO ACTION | NO ACTION |
 | public.customers | vendedor_id | public.users | id | NO ACTION | NO ACTION |
 | public.dashboard_layouts | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.deal_chat_history | deal_id | public.sales | id | CASCADE | NO ACTION |
+| public.deal_chat_history | salesperson_id | public.salespeople | id | SET NULL | NO ACTION |
 | public.deal_competitors | competitor_id | public.competitors | id | CASCADE | NO ACTION |
 | public.deal_competitors | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_items | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_items | product_id | public.products | id | NO ACTION | NO ACTION |
+| public.deal_outcomes | sale_id | public.sales | id | CASCADE | NO ACTION |
+| public.deal_outcomes | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
+| public.deal_stage_history | sale_id | public.sales | id | CASCADE | NO ACTION |
 | public.deal_velocity_analysis | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.deal_velocity_analysis | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.deal_velocity_analysis | user_id | public.profiles | id | NO ACTION | NO ACTION |
@@ -606,6 +603,8 @@
 | public.sales_tasks | deleted_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sales_tasks | sale_id | public.sales | id | CASCADE | NO ACTION |
 | public.sales_tasks | salesperson_id | public.salespeople | id | SET NULL | NO ACTION |
+| public.salesperson_preferences | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
+| public.salesperson_xp | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | public.satisfaction_scores | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.satisfaction_scores | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.satisfaction_scores | user_id | public.profiles | id | NO ACTION | NO ACTION |
@@ -713,6 +712,7 @@
 | public.whatsapp_messages | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.win_loss_records | competitor_id | public.competitors | id | SET NULL | NO ACTION |
 | public.win_loss_records | primary_reason_id | public.win_loss_reasons | id | SET NULL | NO ACTION |
+| public.xp_history | salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | zapp_history.ai_cost_log | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | zapp_history.ai_training_dataset | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | zapp_history.ai_training_dataset | conversation_id | zapp_history.conversations | id | SET NULL | NO ACTION |

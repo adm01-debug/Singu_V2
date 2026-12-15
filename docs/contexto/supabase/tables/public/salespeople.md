@@ -45,7 +45,6 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | _dormant.active_power_ups | active_power_ups_salesperson_id_fkey | salesperson_id | CASCADE |
-| _dormant.activity_goals | activity_goals_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.available_spins | available_spins_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.battle_participants | battle_participants_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.challenge_progress | challenge_progress_salesperson_id_fkey | salesperson_id | CASCADE |
@@ -55,8 +54,6 @@
 | _dormant.competitive_chat_messages | competitive_chat_messages_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.daily_challenge_progress | daily_challenge_progress_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.daily_streak_achievements | daily_streak_achievements_salesperson_id_fkey | salesperson_id | CASCADE |
-| _dormant.deal_chat_history | deal_chat_history_salesperson_id_fkey | salesperson_id | SET NULL |
-| _dormant.deal_outcomes | deal_outcomes_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.digital_signatures | digital_signatures_created_by_fkey | created_by | NO ACTION |
 | _dormant.feed_comments | feed_comments_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.feed_reactions | feed_reactions_salesperson_id_fkey | salesperson_id | CASCADE |
@@ -78,8 +75,6 @@
 | _dormant.sales_territories | sales_territories_salesperson_id_fkey | salesperson_id | SET NULL |
 | _dormant.salesperson_badges | salesperson_badges_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.salesperson_leagues | salesperson_leagues_salesperson_id_fkey | salesperson_id | CASCADE |
-| _dormant.salesperson_preferences | salesperson_preferences_salesperson_id_fkey | salesperson_id | CASCADE |
-| _dormant.salesperson_xp | salesperson_xp_salesperson_id_fkey | salesperson_id | CASCADE |
 | _dormant.team_closers | team_closers_closer_id_fkey | closer_id | CASCADE |
 | _dormant.teams | teams_sdr_id_fkey | sdr_id | SET NULL |
 | _dormant.territory_history | territory_history_from_salesperson_id_fkey | from_salesperson_id | NO ACTION |
@@ -92,11 +87,16 @@
 | _dormant.weekly_matchups | weekly_matchups_player1_id_fkey | player1_id | CASCADE |
 | _dormant.weekly_matchups | weekly_matchups_player2_id_fkey | player2_id | CASCADE |
 | _dormant.weekly_matchups | weekly_matchups_winner_id_fkey | winner_id | NO ACTION |
-| _dormant.xp_history | xp_history_salesperson_id_fkey | salesperson_id | CASCADE |
 | public.achievements | achievements_salesperson_id_fkey | salesperson_id | CASCADE |
+| public.activity_goals | activity_goals_salesperson_id_fkey | salesperson_id | CASCADE |
+| public.deal_chat_history | deal_chat_history_salesperson_id_fkey | salesperson_id | SET NULL |
+| public.deal_outcomes | deal_outcomes_salesperson_id_fkey | salesperson_id | CASCADE |
 | public.sales | sales_salesperson_id_fkey | salesperson_id | NO ACTION |
 | public.sales_activities | sales_activities_salesperson_id_fkey | salesperson_id | SET NULL |
 | public.sales_tasks | sales_tasks_salesperson_id_fkey | salesperson_id | SET NULL |
+| public.salesperson_preferences | salesperson_preferences_salesperson_id_fkey | salesperson_id | CASCADE |
+| public.salesperson_xp | salesperson_xp_salesperson_id_fkey | salesperson_id | CASCADE |
+| public.xp_history | xp_history_salesperson_id_fkey | salesperson_id | CASCADE |
 
 
 ## Índices

@@ -1,4 +1,6 @@
-# _dormant.deal_outcomes
+# public.deal_outcomes
+
+> Desfecho da venda (won/lost) com motivo. Uma linha por venda.
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -39,20 +41,31 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| deal_outcomes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_outcomes_pkey ON _dormant.deal_outcomes USING btree (id)` |
+| deal_outcomes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_outcomes_pkey ON public.deal_outcomes USING btree (id)` |
+| deal_outcomes_sale_unica | btree | sale_id | sim | sim |  | `CREATE UNIQUE INDEX deal_outcomes_sale_unica ON public.deal_outcomes USING btree (sale_id)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_deal_outcomes`
+### `deal_outcomes_dono`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((salesperson_id = fn_vendas_meu_vendedor()) OR (EXISTS ( SELECT 1    FROM sales s   WHERE ((s.id = deal_outcomes.sale_id) AND (s.salesperson_id = fn_vendas_meu_vendedor())))))` |
+| WITH CHECK |  |
+
+### `vendas_desempenho_service_deal_outcomes`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
-| tipo | RESTRICTIVE |
-| roles | public |
-| USING | `false` |
-| WITH CHECK |  |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
 
 
 ## Triggers
@@ -64,6 +77,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -8,18 +8,19 @@ BEGIN
 
   RETURN QUERY
   SELECT
-    (SELECT COUNT(*)::INTEGER FROM notifications
-     WHERE user_id = p_user_id AND is_read = false AND is_dismissed = false),
-    (SELECT COUNT(*)::INTEGER FROM notifications
-     WHERE user_id = p_user_id AND is_read = false AND category = 'urgent'),
-    (SELECT COUNT(*)::INTEGER FROM smart_reminders
-     WHERE user_id = p_user_id AND reminder_type = 'follow_up'
-       AND DATE(remind_at) = CURRENT_DATE AND status = 'pending'),
-    (SELECT COUNT(*)::INTEGER FROM smart_reminders
-     WHERE user_id = p_user_id AND reminder_type = 'meeting'
-       AND DATE(remind_at) = CURRENT_DATE AND status = 'pending'),
-    (SELECT COUNT(*)::INTEGER FROM inactivity_alerts WHERE status = 'active'),
-    (SELECT COUNT(*)::INTEGER FROM smart_reminders
-     WHERE user_id = p_user_id AND status = 'pending' AND remind_at < NOW());
+    (SELECT COUNT(*)::integer FROM notifications n
+      WHERE n.user_id = p_user_id AND n.is_read = false),
+    (SELECT COUNT(*)::integer FROM smart_reminders sr
+      WHERE sr.user_id = p_user_id AND sr.status = 'pending'
+        AND sr.priority IN ('high', 'urgent')),
+    (SELECT COUNT(*)::integer FROM smart_reminders sr
+      WHERE sr.user_id = p_user_id AND sr.reminder_type = 'follow_up'
+        AND DATE(sr.remind_at) = CURRENT_DATE AND sr.status = 'pending'),
+    (SELECT COUNT(*)::integer FROM smart_reminders sr
+      WHERE sr.user_id = p_user_id AND sr.reminder_type = 'meeting'
+        AND DATE(sr.remind_at) = CURRENT_DATE AND sr.status = 'pending'),
+    (SELECT COUNT(*)::integer FROM inactivity_alerts ia WHERE ia.status = 'active'),
+    (SELECT COUNT(*)::integer FROM smart_reminders sr
+      WHERE sr.user_id = p_user_id AND sr.status = 'pending' AND sr.remind_at < NOW());
 END;
 $function$

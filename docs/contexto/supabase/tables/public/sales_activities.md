@@ -75,7 +75,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_sales_activities_xp | AFTER | INSERT | ROW | enabled | public.fn_sales_activities_xp |
 
 
 ## Grants

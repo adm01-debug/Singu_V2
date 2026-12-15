@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 12 |
+| policies | 14 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -382,6 +382,26 @@
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
+### `contacts_compartilhado_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM user_contacts_link ucl   WHERE ((ucl.contact_id = contacts.id) AND (ucl.user_id = ( SELECT auth.uid() AS uid)))))` |
+| WITH CHECK |  |
+
+### `contacts_compartilhado_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM user_contacts_link ucl   WHERE ((ucl.contact_id = contacts.id) AND (ucl.user_id = ( SELECT auth.uid() AS uid)) AND (ucl.permission = ANY (ARRAY['edit'::text, 'admin'::text])))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM user_contacts_link ucl   WHERE ((ucl.contact_id = contacts.id) AND (ucl.user_id = ( SELECT auth.uid() AS uid)) AND (ucl.permission = ANY (ARRAY['edit'::text, 'admin'::text])))))` |
+
 ### `contacts_gestor_select`
 
 | campo | valor |
@@ -478,6 +498,7 @@
 | trg_singu_reverse_sync_contact | AFTER | INSERT OR UPDATE | ROW | enabled | public.singu_reverse_sync_contact |
 | trg_sync_contact_fields_dynamic | BEFORE | INSERT OR UPDATE | ROW | enabled | public.sync_contact_fields_dynamic |
 | trigger_log_contact_relationship_changes | AFTER | UPDATE | ROW | enabled | public.log_contact_relationship_changes |
+| z_eventos_cadastro_contacts | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_contacts_eventos_cadastro |
 
 
 ## Grants

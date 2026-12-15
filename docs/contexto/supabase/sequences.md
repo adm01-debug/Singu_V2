@@ -5,6 +5,7 @@
 | public.asia_upload_mapping_id_seq | bigint | 1 | 1 | não | public.asia_upload_mapping.id |
 | public.config_regras_negocio_id_seq | integer | 1 | 1 | não | public.config_regras_negocio.id |
 | public.connector_log_id_seq | bigint | 1 | 1 | não | public.connector_log.id |
+| public.evento_publicacao_falha_id_seq | bigint | 1 | 1 | não | public.evento_publicacao_falha.id |
 | public.pix_accounts_historico_id_seq | bigint | 1 | 1 | não | public.pix_accounts_historico.id |
 | public.proposal_number_seq | bigint | 1000 | 1 | não |  |
 | public.quote_number_seq | bigint | 1 | 1 | não |  |

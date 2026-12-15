@@ -1,4 +1,6 @@
-# _dormant.xp_history
+# public.xp_history
+
+> Extrato de XP do vendedor, uma linha por origem (venda, atividade, conquista).
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -37,19 +39,31 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| xp_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX xp_history_pkey ON _dormant.xp_history USING btree (id)` |
+| xp_history_fonte_unica | btree | salesperson_id, source_type, source_id | sim | sim | `(source_id IS NOT NULL)` | `CREATE UNIQUE INDEX xp_history_fonte_unica ON public.xp_history USING btree (salesperson_id, source_type, source_id) WHERE (source_id IS NOT NULL)` |
+| xp_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX xp_history_pkey ON public.xp_history USING btree (id)` |
+| xp_history_vendedor_data | btree | salesperson_id, created_at | não | sim |  | `CREATE INDEX xp_history_vendedor_data ON public.xp_history USING btree (salesperson_id, created_at DESC)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_xp_history`
+### `vendas_desempenho_service_xp_history`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
-| tipo | RESTRICTIVE |
-| roles | public |
-| USING | `false` |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
+
+### `xp_history_dono`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(salesperson_id = fn_vendas_meu_vendedor())` |
 | WITH CHECK |  |
 
 
@@ -62,6 +76,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

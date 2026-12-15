@@ -48,12 +48,12 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| _dormant.deal_chat_history | deal_chat_history_deal_id_fkey | deal_id | CASCADE |
-| _dormant.deal_outcomes | deal_outcomes_sale_id_fkey | sale_id | CASCADE |
-| _dormant.deal_stage_history | deal_stage_history_sale_id_fkey | sale_id | CASCADE |
 | _dormant.lead_scores | lead_scores_sale_id_fkey | sale_id | CASCADE |
 | _dormant.playbook_progress | playbook_progress_sale_id_fkey | sale_id | CASCADE |
 | _dormant.prospect_cadences | prospect_cadences_sale_id_fkey | sale_id | CASCADE |
+| public.deal_chat_history | deal_chat_history_deal_id_fkey | deal_id | CASCADE |
+| public.deal_outcomes | deal_outcomes_sale_id_fkey | sale_id | CASCADE |
+| public.deal_stage_history | deal_stage_history_sale_id_fkey | sale_id | CASCADE |
 | public.sales_activities | sales_activities_sale_id_fkey | sale_id | CASCADE |
 | public.sales_tasks | sales_tasks_sale_id_fkey | sale_id | CASCADE |
 
@@ -96,6 +96,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at | BEFORE | UPDATE | ROW | enabled | public.set_updated_at |
+| trg_sales_desfecho_e_xp | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_sales_desfecho_e_xp |
+| trg_sales_historico_estagio | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_sales_historico_estagio |
 | update_sales_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

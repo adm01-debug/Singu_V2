@@ -55,7 +55,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_achievements_xp | AFTER | INSERT | ROW | enabled | public.fn_achievements_xp |
 
 
 ## Grants

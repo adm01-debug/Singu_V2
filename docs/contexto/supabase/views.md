@@ -27,6 +27,34 @@ SELECT id,
   WHERE signature_token IS NOT NULL AND (status <> ALL (ARRAY['declined'::text, 'expired'::text])) AND (expires_at IS NULL OR expires_at > now());
 ```
 
+## public.evento_fila_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,
+    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,
+    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,
+    ( SELECT count(*) AS count
+           FROM evento_publicacao_falha f
+          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,
+    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos
+   FROM evento_destinos d
+     LEFT JOIN outbox_entregas e ON e.destino = d.nome
+     LEFT JOIN outbox o ON o.evento_id = e.evento_id
+  GROUP BY d.nome, d.ativo;
+```
+
 ## public.forms_public (view)
 
 | campo | valor |
@@ -6075,11 +6103,11 @@ SELECT count(*) AS total_fornecedores,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
-| depende de | public.companies, public.supplier_qualification_config, public.supplier_scores, public.suppliers |
+| security_invoker | não |
+| opções |  |
+| depende de | public.companies, public.supplier_evaluations, public.supplier_qualification_config, public.supplier_scores, public.suppliers |
 | populada | n/a |
-| comentário | Ranking de fornecedores por score_geral DESC. Inclui cor do segmento. |
+| comentário | DD-137: ranking do fornecedor. score_rapidez/score_flexibilidade = media 0-100 das avaliacoes (NULL = nao medida). |
 
 
 ```sql
@@ -6100,11 +6128,18 @@ SELECT rank() OVER (ORDER BY ss.score_geral DESC NULLS LAST) AS ranking,
     ss.score_change,
     sqc.color AS segment_color,
     s.id AS supplier_id,
-    s.company_id
+    s.company_id,
+    e.score_rapidez,
+    e.score_flexibilidade
    FROM suppliers s
      JOIN companies co ON co.id = s.company_id AND co.deleted_at IS NULL
      LEFT JOIN supplier_scores ss ON ss.supplier_id = s.id
      LEFT JOIN supplier_qualification_config sqc ON sqc.segment_code = ss.segment_code
+     LEFT JOIN ( SELECT supplier_evaluations.supplier_id,
+            round(avg(supplier_evaluations.nota_rapidez_resposta), 2) AS score_rapidez,
+            round(avg(supplier_evaluations.nota_flexibilidade), 2) AS score_flexibilidade
+           FROM supplier_evaluations
+          GROUP BY supplier_evaluations.supplier_id) e ON e.supplier_id = s.id
   ORDER BY ss.score_geral DESC NULLS LAST;
 ```
 

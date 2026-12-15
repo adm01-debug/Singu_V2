@@ -10,6 +10,8 @@ DECLARE
   v_interaction_id UUID;
   v_new_score INT;
   v_rfm_result JSONB;
+  v_phone_key TEXT;
+  v_key_matches INT;
 BEGIN
   IF auth.uid() IS NOT NULL THEN
     RAISE EXCEPTION 'This function is reserved for the service role'
@@ -38,6 +40,25 @@ BEGIN
   ELSE
     SELECT c.company_id INTO v_company_id
     FROM contacts c WHERE c.id = v_contact_id;
+  END IF;
+
+  -- Telefone sem o nono digito (ou com ele, quando o Singu guardou sem): casa
+  -- pela chave DDD + 8 ultimos digitos, so quando ela aponta para UM contato.
+  IF v_contact_id IS NULL THEN
+    v_phone_key := public.whatsapp_phone_key(p_phone);
+    IF v_phone_key IS NOT NULL THEN
+      SELECT count(DISTINCT cp.contact_id), (array_agg(DISTINCT cp.contact_id))[1]
+      INTO v_key_matches, v_contact_id
+      FROM contact_phones cp
+      JOIN contacts c ON c.id = cp.contact_id AND c.deleted_at IS NULL
+      WHERE public.whatsapp_phone_key(cp.numero_normalizado) = v_phone_key;
+      IF v_key_matches = 1 THEN
+        SELECT c.company_id INTO v_company_id
+        FROM contacts c WHERE c.id = v_contact_id;
+      ELSE
+        v_contact_id := NULL;
+      END IF;
+    END IF;
   END IF;
 
   IF v_contact_id IS NULL THEN

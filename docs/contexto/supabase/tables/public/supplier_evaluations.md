@@ -12,7 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.vw_supplier_evaluations_history, public.vw_supplier_qualification_dashboard |
+| usada por views | public.vw_supplier_evaluations_history, public.vw_supplier_qualification_dashboard, public.vw_supplier_ranking |
 
 
 ## Colunas
@@ -31,6 +31,8 @@
 | 10 | `nota_geral` | `numeric(4,2)` | sim | `(((((nota_preco + nota_prazo) + nota_qualidade) + nota_entrega))::numeric / 4.0)` | s | Média simples das 4 notas. Campo GENERATED (calculado automaticamente). |
 | 11 | `comentario` | `text` | sim |  |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `nota_rapidez_resposta` | `numeric(5,2)` | sim |  |  | DD-137: rapidez de resposta do fornecedor, 0-100. NULL = nao medida. |
+| 14 | `nota_flexibilidade` | `numeric(5,2)` | sim |  |  | DD-137: flexibilidade do fornecedor, 0-100. NULL = nao medida. |
 
 
 ## Constraints
@@ -39,9 +41,11 @@
 |---|---|---|---|---|---|
 | supplier_evaluations_avaliador_id_fkey | FOREIGN KEY | `FOREIGN KEY (avaliador_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
 | supplier_evaluations_nota_entrega_check | CHECK | `CHECK (nota_entrega >= 1 AND nota_entrega <= 5)` |  |  | sim |
+| supplier_evaluations_nota_flexibilidade_check | CHECK | `CHECK (nota_flexibilidade >= 0::numeric AND nota_flexibilidade <= 100::numeric)` |  |  | sim |
 | supplier_evaluations_nota_prazo_check | CHECK | `CHECK (nota_prazo >= 1 AND nota_prazo <= 5)` |  |  | sim |
 | supplier_evaluations_nota_preco_check | CHECK | `CHECK (nota_preco >= 1 AND nota_preco <= 5)` |  |  | sim |
 | supplier_evaluations_nota_qualidade_check | CHECK | `CHECK (nota_qualidade >= 1 AND nota_qualidade <= 5)` |  |  | sim |
+| supplier_evaluations_nota_rapidez_resposta_check | CHECK | `CHECK (nota_rapidez_resposta >= 0::numeric AND nota_rapidez_resposta <= 100::numeric)` |  |  | sim |
 | supplier_evaluations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | supplier_evaluations_supplier_id_fkey | FOREIGN KEY | `FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 

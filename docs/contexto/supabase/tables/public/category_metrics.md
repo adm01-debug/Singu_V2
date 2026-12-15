@@ -1,4 +1,6 @@
-# _dormant.category_metrics
+# public.category_metrics
+
+> Participacao percentual de cada categoria de public.sales por dia.
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -35,21 +37,32 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| category_metrics_date_category_key | btree | date, category | sim | sim |  | `CREATE UNIQUE INDEX category_metrics_date_category_key ON _dormant.category_metrics USING btree (date, category)` |
-| category_metrics_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX category_metrics_pkey ON _dormant.category_metrics USING btree (id)` |
+| category_metrics_data | btree | date | não | sim |  | `CREATE INDEX category_metrics_data ON public.category_metrics USING btree (date DESC)` |
+| category_metrics_date_category_key | btree | date, category | sim | sim |  | `CREATE UNIQUE INDEX category_metrics_date_category_key ON public.category_metrics USING btree (date, category)` |
+| category_metrics_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX category_metrics_pkey ON public.category_metrics USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_category_metrics`
+### `category_metrics_leitura`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
+
+### `vendas_desempenho_service_category_metrics`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
-| tipo | RESTRICTIVE |
-| roles | public |
-| USING | `false` |
-| WITH CHECK |  |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
 
 
 ## Triggers
@@ -61,6 +74,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

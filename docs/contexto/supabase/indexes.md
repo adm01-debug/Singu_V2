@@ -7,8 +7,6 @@ Uso e tamanho em `stats.md`.
 | _dormant.access_denied_logs | access_denied_logs_pkey | btree | id | sim | sim |  |
 | _dormant.active_power_ups | active_power_ups_pkey | btree | id | sim | sim |  |
 | _dormant.active_sessions | active_sessions_pkey | btree | id | sim | sim |  |
-| _dormant.activity_goals | activity_goals_pkey | btree | id | sim | sim |  |
-| _dormant.activity_goals | activity_goals_salesperson_id_key | btree | salesperson_id | sim | sim |  |
 | _dormant.activity_log | activity_log_pkey | btree | id | sim | sim |  |
 | _dormant.alert_log | alert_log_pkey | btree | id | sim | sim |  |
 | _dormant.alertas_inativacao | alertas_inativacao_customer_id_tipo_alerta_data_referencia_key | btree | customer_id, tipo_alerta, data_referencia | sim | sim |  |
@@ -28,8 +26,6 @@ Uso e tamanho em `stats.md`.
 | _dormant.cadences | cadences_pkey | btree | id | sim | sim |  |
 | _dormant.carrier_contacts | carrier_contacts_contact_id_key | btree | contact_id | sim | sim |  |
 | _dormant.carrier_contacts | carrier_contacts_pkey | btree | id | sim | sim |  |
-| _dormant.category_metrics | category_metrics_date_category_key | btree | date, category | sim | sim |  |
-| _dormant.category_metrics | category_metrics_pkey | btree | id | sim | sim |  |
 | _dormant.challenge_progress | challenge_progress_challenge_id_salesperson_id_key | btree | challenge_id, salesperson_id | sim | sim |  |
 | _dormant.challenge_progress | challenge_progress_pkey | btree | id | sim | sim |  |
 | _dormant.chat_conversations | chat_conversations_pkey | btree | id | sim | sim |  |
@@ -88,13 +84,10 @@ Uso e tamanho em `stats.md`.
 | _dormant.dashboard_layouts | dashboard_layouts_pkey | btree | id | sim | sim |  |
 | _dormant.dashboard_layouts | dashboard_layouts_user_id_layout_name_key | btree | user_id, layout_name | sim | sim |  |
 | _dormant.dashboard_widgets | dashboard_widgets_pkey | btree | id | sim | sim |  |
-| _dormant.deal_chat_history | deal_chat_history_pkey | btree | id | sim | sim |  |
 | _dormant.deal_history | deal_history_pkey | btree | id | sim | sim |  |
-| _dormant.deal_outcomes | deal_outcomes_pkey | btree | id | sim | sim |  |
 | _dormant.deal_products | deal_products_pkey | btree | id | sim | sim |  |
 | _dormant.deal_products_catalog | deal_products_catalog_codigo_key | btree | codigo | sim | sim |  |
 | _dormant.deal_products_catalog | deal_products_catalog_pkey | btree | id | sim | sim |  |
-| _dormant.deal_stage_history | deal_stage_history_pkey | btree | id | sim | sim |  |
 | _dormant.deals | deals_codigo_key | btree | codigo | sim | sim |  |
 | _dormant.deals | deals_pkey | btree | id | sim | sim |  |
 | _dormant.decision_criteria | decision_criteria_pkey | btree | id | sim | sim |  |
@@ -205,10 +198,6 @@ Uso e tamanho em `stats.md`.
 | _dormant.salesperson_badges | salesperson_badges_pkey | btree | id | sim | sim |  |
 | _dormant.salesperson_badges | salesperson_badges_salesperson_id_badge_id_key | btree | salesperson_id, badge_id | sim | sim |  |
 | _dormant.salesperson_leagues | salesperson_leagues_pkey | btree | id | sim | sim |  |
-| _dormant.salesperson_preferences | salesperson_preferences_pkey | btree | id | sim | sim |  |
-| _dormant.salesperson_preferences | salesperson_preferences_salesperson_id_key | btree | salesperson_id | sim | sim |  |
-| _dormant.salesperson_xp | salesperson_xp_pkey | btree | id | sim | sim |  |
-| _dormant.salesperson_xp | salesperson_xp_salesperson_id_key | btree | salesperson_id | sim | sim |  |
 | _dormant.saved_filters | saved_filters_pkey | btree | id | sim | sim |  |
 | _dormant.saved_filters | unique_filter_name_per_user_entity | btree | user_id, entity_type, name | sim | sim |  |
 | _dormant.score_history | idx_score_history_composite | btree | contact_id, score_type, calculated_at | não | sim |  |
@@ -290,7 +279,6 @@ Uso e tamanho em `stats.md`.
 | _dormant.workflow_rules | workflow_rules_pkey | btree | id | sim | sim |  |
 | _dormant.workflow_triggers | workflow_triggers_pkey | btree | id | sim | sim |  |
 | _dormant.workflows | workflows_pkey | btree | id | sim | sim |  |
-| _dormant.xp_history | xp_history_pkey | btree | id | sim | sim |  |
 | public._stg_pac_nums | _stg_pac_nums_pkey | btree | id | sim | sim |  |
 | public.abm_account_plans | abm_account_plans_pkey | btree | id | sim | sim |  |
 | public.abm_account_plans | idx_abm_plans_user | btree | user_id | não | sim |  |
@@ -319,6 +307,8 @@ Uso e tamanho em `stats.md`.
 | public.activities | idx_activities_user_id | btree | user_id | não | sim |  |
 | public.activity_feed | activity_feed_pkey | btree | id | sim | sim |  |
 | public.activity_feed | idx_activity_feed_user_id | btree | user_id | não | sim |  |
+| public.activity_goals | activity_goals_pkey | btree | id | sim | sim |  |
+| public.activity_goals | activity_goals_salesperson_id_key | btree | salesperson_id | sim | sim |  |
 | public.ai_chat_messages | ai_chat_messages_pkey | btree | id | sim | sim |  |
 | public.ai_chat_messages | idx_ai_chat_messages_user_id | btree | user_id | não | sim |  |
 | public.ai_chat_threads | ai_chat_threads_pkey | btree | id | sim | sim |  |
@@ -456,6 +446,9 @@ Uso e tamanho em `stats.md`.
 | public.carteira_protecoes | idx_carteira_protecoes_expira_ativas | btree | expira_em | não | sim | `(encerrada_em IS NULL)` |
 | public.carteira_protecoes | idx_carteira_protecoes_vendedor_ativas | btree | vendedor_id | não | sim | `(encerrada_em IS NULL)` |
 | public.carteira_protecoes | uq_carteira_protecoes_ativa_cliente | btree | customer_id | sim | sim | `(encerrada_em IS NULL)` |
+| public.category_metrics | category_metrics_data | btree | date | não | sim |  |
+| public.category_metrics | category_metrics_date_category_key | btree | date, category | sim | sim |  |
+| public.category_metrics | category_metrics_pkey | btree | id | sim | sim |  |
 | public.churn_predictions | churn_predictions_pkey | btree | id | sim | sim |  |
 | public.churn_predictions | idx_churn_predictions_company_id | btree | company_id | não | sim |  |
 | public.churn_predictions | idx_churn_predictions_contact | btree | contact_id | não | sim |  |
@@ -814,6 +807,8 @@ Uso e tamanho em `stats.md`.
 | public.data_quality_audits | data_quality_audits_pkey | btree | id | sim | sim |  |
 | public.data_retention_policies | data_retention_policies_pkey | btree | id | sim | sim |  |
 | public.data_retention_policies | data_retention_policies_table_name_key | btree | table_name | sim | sim |  |
+| public.deal_chat_history | deal_chat_history_deal_data | btree | deal_id, created_at | não | sim |  |
+| public.deal_chat_history | deal_chat_history_pkey | btree | id | sim | sim |  |
 | public.deal_competitors | deal_competitors_deal_id_competitor_id_key | btree | deal_id, competitor_id | sim | sim |  |
 | public.deal_competitors | deal_competitors_pkey | btree | id | sim | sim |  |
 | public.deal_competitors | idx_deal_competitors_competitor_id | btree | competitor_id | não | sim |  |
@@ -823,6 +818,8 @@ Uso e tamanho em `stats.md`.
 | public.deal_items | deal_items_pkey | btree | id | sim | sim |  |
 | public.deal_items | idx_deal_items_deal_id | btree | deal_id | não | sim |  |
 | public.deal_items | idx_deal_items_product_id | btree | product_id | não | sim |  |
+| public.deal_outcomes | deal_outcomes_pkey | btree | id | sim | sim |  |
+| public.deal_outcomes | deal_outcomes_sale_unica | btree | sale_id | sim | sim |  |
 | public.deal_room_activities | deal_room_activities_pkey | btree | id | sim | sim |  |
 | public.deal_room_activities | idx_dr_activities_room | btree | room_id, created_at | não | sim |  |
 | public.deal_room_comments | deal_room_comments_pkey | btree | id | sim | sim |  |
@@ -842,6 +839,8 @@ Uso e tamanho em `stats.md`.
 | public.deal_rooms | idx_deal_rooms_status | btree | user_id, status | não | sim |  |
 | public.deal_rooms | idx_deal_rooms_token | btree | share_token | não | sim |  |
 | public.deal_rooms | idx_deal_rooms_user | btree | user_id | não | sim |  |
+| public.deal_stage_history | deal_stage_history_pkey | btree | id | sim | sim |  |
+| public.deal_stage_history | deal_stage_history_sale_aberto | btree | sale_id | não | sim | `(exited_at IS NULL)` |
 | public.deal_velocity_analysis | deal_velocity_analysis_pkey | btree | id | sim | sim |  |
 | public.deal_velocity_analysis | idx_deal_velocity_analysis_company_id | btree | company_id | não | sim |  |
 | public.deal_velocity_analysis | idx_deal_velocity_analysis_contact_id | btree | contact_id | não | sim |  |
@@ -951,6 +950,8 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.external_data_audit_log | external_data_audit_log_pkey | btree | id | sim | sim |  |
 | public.external_data_audit_log | idx_external_data_audit_outcome | btree | outcome, created_at | não | sim | `(outcome = ANY (ARRAY['denied'::text, 'error'::text]))` |
 | public.external_data_audit_log | idx_external_data_audit_user | btree | user_id, created_at | não | sim |  |
@@ -1194,11 +1195,11 @@ Uso e tamanho em `stats.md`.
 | public.offer_suggestions | idx_offer_suggestions_status | btree | status | não | sim |  |
 | public.offer_suggestions | idx_offer_suggestions_user_id | btree | user_id | não | sim |  |
 | public.offer_suggestions | offer_suggestions_pkey | btree | id | sim | sim |  |
-| public.outbox | outbox_chave_unica_key | btree | chave_unica | sim | sim |  |
 | public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
 | public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
 | public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
-| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text]))` |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.password_reset_requests | password_reset_requests_pkey | btree | id | sim | sim |  |
 | public.people_intelligence_events | idx_pie_contact | btree | contact_id, detected_at | não | sim |  |
 | public.people_intelligence_events | idx_pie_type | btree | event_type | não | sim |  |
@@ -1347,6 +1348,10 @@ Uso e tamanho em `stats.md`.
 | public.salespeople | salespeople_auth_user_id_key | btree | auth_user_id | sim | sim |  |
 | public.salespeople | salespeople_email_key | btree | email | sim | sim |  |
 | public.salespeople | salespeople_pkey | btree | id | sim | sim |  |
+| public.salesperson_preferences | salesperson_preferences_pkey | btree | id | sim | sim |  |
+| public.salesperson_preferences | salesperson_preferences_salesperson_id_key | btree | salesperson_id | sim | sim |  |
+| public.salesperson_xp | salesperson_xp_pkey | btree | id | sim | sim |  |
+| public.salesperson_xp | salesperson_xp_salesperson_id_key | btree | salesperson_id | sim | sim |  |
 | public.satisfaction_scores | satisfaction_scores_pkey | btree | id | sim | sim |  |
 | public.scheduled_reports | idx_scheduled_reports_created_by | btree | created_by | não | sim |  |
 | public.scheduled_reports | scheduled_reports_pkey | btree | id | sim | sim |  |
@@ -1649,6 +1654,9 @@ Uso e tamanho em `stats.md`.
 | public.workspace_accounts | workspace_accounts_google_id_key | btree | google_id | sim | sim |  |
 | public.workspace_accounts | workspace_accounts_pkey | btree | id | sim | sim |  |
 | public.xbz_upload_mapping | xbz_upload_mapping_pkey | btree | id | sim | sim |  |
+| public.xp_history | xp_history_fonte_unica | btree | salesperson_id, source_type, source_id | sim | sim | `(source_id IS NOT NULL)` |
+| public.xp_history | xp_history_pkey | btree | id | sim | sim |  |
+| public.xp_history | xp_history_vendedor_data | btree | salesperson_id, created_at | não | sim |  |
 | reporting.mv_daily_kpis | idx_mv_daily_kpis_date | btree | snapshot_date | sim | sim |  |
 | reporting.mv_daily_stats | idx_mv_daily_stats_date | btree | stats_date | sim | sim |  |
 | singu_migration._checklist | _checklist_pkey | btree | id | sim | sim |  |

@@ -1,6 +1,6 @@
 # public.user_contacts_link
 
-> SINGU: Vínculo de permissão entre usuários e contatos compartilhados
+> Compartilhamento de contato entre usuarios, com permissao view/edit/admin. As policies de 20261209170000 sao o que faz o vinculo valer: sem elas a linha existe e nao da acesso a nada.
 
 | propriedade | valor |
 |---|---|
@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -58,6 +58,16 @@
 | roles | service_role |
 | USING | `true` |
 | WITH CHECK | `true` |
+
+### `user_contacts_link_dono_gerencia`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((shared_by = ( SELECT auth.uid() AS uid)) AND ( SELECT fn_sou_dono_do_contato(user_contacts_link.contact_id) AS fn_sou_dono_do_contato))` |
+| WITH CHECK | `((shared_by = ( SELECT auth.uid() AS uid)) AND ( SELECT fn_sou_dono_do_contato(user_contacts_link.contact_id) AS fn_sou_dono_do_contato))` |
 
 ### `user_contacts_link_owner_access`
 
