@@ -1,5 +1,5 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
-import { buildOptOutConsentRow, detectOptOutKeyword } from "../_shared/consent-log.ts";
+import { registrarOptOutDoWhatsApp } from "../_shared/consent-log.ts";
 import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, requireMessageData, requireMessageKey, messageUpdateData, sendMessageData } from "./payload.ts";
 
