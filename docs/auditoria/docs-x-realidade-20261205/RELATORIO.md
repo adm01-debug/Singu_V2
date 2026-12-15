@@ -3325,7 +3325,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - O que falta: Criar o hook e a tela de ranking, metas e produtividade de vendedores, ou remover as RPCs.
 
 ### BANC-008 · [baixo] Tabelas órfãs: ligar ou dropar
-- Fontes: ESTADO_ATUAL.md:203, docs/estado/07_DADOS_BACKEND.md:116, docs/estado/10_VERIFICACAO_ADVERSARIAL_DADOS.md:295, inventario/estado/banco.json:8723, inventario/estado/banco.json:8725, inventario/estado/banco.json:8726, inventario/estado/banco.json:8727, inventario/estado/banco.json:8729, inventario/estado/banco.json:8736, inventario/estado/banco.json:8718-8722, inventario/estado/banco.json:8724, inventario/estado/banco.json:8738, inventario/estado/banco.json:8740
+- Fontes: ESTADO_ATUAL.md:203, docs/estado/07_DADOS_BACKEND.md:116, docs/estado/10_VERIFICACAO_ADVERSARIAL_DADOS.md:295, inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado (ESTADO_ATUAL, 07, inventário); desconhecido (10, media). Contagem diverge 24 vs 9.
 - Evidência: Segundo o auditor anterior: clients, contact_notes, login_attempts, city_whitelist, product_novelties, interaction_summaries e *_upload_mapping seguem em produção com 0 linhas e 0 referências em src e functions (sem contar types.ts). As partições ai_gateway_metrics são mantidas pelos crons ai-gateway-metrics-ensure-partition e drop-old (cron.job), então não são órfãs de fato.
 - O que falta: Tirar as partições ai_gateway_metrics da lista de órfãs. Reverificar ai_recommendation_logs (1 referência) e dropar as demais com aprovação do dono, ou ligá-las a uma feature.
@@ -3553,13 +3553,13 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - O que falta: Remover o job junto com o pipeline zapp_history. Só reativar se a ingestão de mídia voltar.
 
 ### IA_I-155 · [baixo] Tabela órfã neuro_pnl_sessions
-- Fontes: inventario/estado/banco.json:8733
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado
 - Evidência: Banco de produção: neuro_pnl_sessions tem 0 linhas. O grep em src/ e supabase/functions (excluindo types.ts) não achou nenhuma referência.
 - O que falta: Integrar com tela e hook, ou dropar por migration (DDL em produção, decisão do dono).
 
 ### IA_I-156 · [baixo] Tabela órfã nlp_feedback
-- Fontes: inventario/estado/banco.json:8734
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado
 - Evidência: Banco de produção: nlp_feedback tem 0 linhas. O grep em src/ e supabase/functions (excluindo types.ts) não achou nenhuma referência.
 - O que falta: Integrar o feedback das detecções NLP, ou dropar por migration (decisão do dono).
@@ -3595,13 +3595,13 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - O que falta: Arquivar formalmente como obsoleto, registrar a evidência real de paridade da migração ou remover os scripts.
 
 ### MARK-031 · [baixo] Tabela órfã nurturing_enrollments
-- Fontes: inventario/estado/banco.json:8735
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado
 - Evidência: Produção: SELECT count(*) FROM nurturing_enrollments = 0. Não há uso em src/ nem em supabase/functions fora dos tipos gerados. O fluxo real usa nurturing_executions.
 - O que falta: O dono decide: dropar a tabela por migration (DDL em produção) ou integrá-la.
 
 ### MARK-059 · [baixo] Tabela órfã marketing_roi_data
-- Fontes: inventario/estado/banco.json:8732
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado
 - Evidência: Produção: marketing_roi_data tem 0 linhas; nenhuma função public nem trigger a referencia. grep em src/ e supabase/functions sem .from('marketing_roi_data'); só aparece em types.ts.
 - O que falta: Integrar ao agregador de MARK-058 ou dropar via migration (DDL em produção; decisão do dono).
@@ -3661,31 +3661,31 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - O que falta: **resolvido** — `dealState.ts` foi removido (PR #716); o que ele oferecia existe em `useDealForecastConfidence`, com os estágios reais de `deals`.
 
 ### VEND-254 · [baixo] Tabela órfã handoff_requests (integrar ou dropar)
-- Fontes: inventario/estado/banco.json:8728
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado.
 - Evidência: Em produção: handoff_requests tem 0 linhas, RLS ativa, 9 policies e 0 funções com o nome da tabela no corpo. Ao grep em src/ e supabase/functions ela só aparece em comentários (src/types/rodizio.ts:5-6, src/hooks/useRodizioBloqueios.ts:23, src/hooks/useRoutingMetrics.ts:9). Não há nenhum .from('handoff_requests').
 - O que falta: Dropar por migration, que é DDL em produção e depende de aprovação do dono. O fluxo foi substituído pelas views e RPCs do rodízio.
 
 ### VEND-255 · [baixo] Tabela órfã lead_assignments (integrar ou dropar)
-- Fontes: inventario/estado/banco.json:8730
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado.
 - Evidência: Em produção: lead_assignments tem 0 linhas, RLS ativa, 9 policies e 0 funções que a citem. Em src/ ela só aparece em comentários (src/types/rodizio.ts:5, src/hooks/useRoutingMetrics.ts:9). Não há nenhum .from().
 - O que falta: Dropar por migration antes de lead_routing_rules, por causa da FK, com aprovação do dono.
 
 ### VEND-256 · [baixo] Tabela órfã lead_routing_rules (integrar ou dropar)
-- Fontes: inventario/estado/banco.json:8731
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado.
 - Evidência: Em produção: lead_routing_rules tem 0 linhas, RLS ativa, 9 policies e 0 funções que a citem. No código ela só aparece no comentário de src/types/rodizio.ts:5. Não há .from() nem hook useLeadRouting em src/; o que existe é useRodizioOndas.
 - O que falta: Dropar por migration depois de lead_assignments, com aprovação do dono.
 
 ### VEND-257 · [baixo] Tabela órfã sales_tasks (integrar ou dropar)
-- Fontes: inventario/estado/banco.json:8737
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado.
 - Evidência: Em produção: sales_tasks tem 0 linhas, RLS ativa, 1 policy e 0 funções que a citem. Grep em src, supabase/functions, e2e e tests: nenhuma referência.
 - O que falta: Dropar por migration, ou integrar se houver plano de tarefas comerciais. Depende de aprovação do dono.
 
 ### VEND-258 · [baixo] Tabela órfã territory_assignments (integrar ou dropar)
-- Fontes: inventario/estado/banco.json:8739
+- Fontes: inventario/estado/banco.json:8252-8270
 - Status declarado nos docs: abandonado.
 - Evidência: Em produção: territory_assignments tem 0 linhas, RLS ativa, 4 policies e 0 funções que a citem. Grep em src, supabase/functions, e2e e tests: nenhuma referência.
 - O que falta: Dropar por migration, ou integrar à gestão de territórios. Depende de aprovação do dono.
@@ -3724,7 +3724,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - O que falta: Aprovação da política (prazos por tabela). Depois: função de purge com dry-run e trilha de auditoria, teste e cron diário.
 
 ### EDGE-024 · [alto] Cadastro e conexão de instância Evolution (WhatsApp) com dono: entrada responde 403
-- Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:31, inventario/estado/banco.json:8743, docs/RUNBOOK.md:372, AUDITORIA_SISTEMA.md:214
+- Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:31, inventario/estado/banco.json:8252-8270, docs/RUNBOOK.md:372, AUDITORIA_SISTEMA.md:214
 - Status declarado nos docs: CONFLITO: RUNBOOK diz implementado (/admin/conexoes/whatsapp e banner); AUDITORIA_SISTEMA diz a tabela existe; MKT-003 diz parcial (top-26 #9); banco.json diz paralisado (desconectado)
 - Evidência: SQL em produção: whatsapp_instances tem 1 linha, wpp2:connecting. src/app/AppRoutes.tsx não tem a rota /admin/conexoes/whatsapp citada no RUNBOOK.md:372. Não há tela de QR ou reconexão no front.
 - O que falta: Alguém escanear o QR para reconectar a wpp2. Criar a tela admin de instância (dono, QR, status, reconexão). Confirmar a URL do webhook. Corrigir o RUNBOOK.
