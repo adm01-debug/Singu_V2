@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41b1418c0d138c61ef540ebca033bf3ce3e44a79` (2026-12-15T06:00:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb21fa64e1824e0f31916b55bd1d30a397b8bf22` (2026-12-15T08:16:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -532,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36277 nós · 58764 arestas · 3740 comunidades · grafo do commit `41b1418c`
+- 36277 nós · 58764 arestas · 3740 comunidades · grafo do commit `eb21fa64`
 - comunidades maiores: @tanstack/react-query (1037), ref_hooks (891), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (532), ref_components (410), framer-motion (385), functions/_shared/auth.ts (365), ref_lib (362), Iniciado e parado no meio (360) (360), ref_types (324), date-fns (294), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `eb21fa6` chore: inventario do estado real [auto] (#837)
 - 2026-12-15 `41b1418` feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)
 - 2026-12-15 `b2f3eb8` fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)
 - 2026-12-14 `c284b8b` fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `0e10f07` feat(contato): botao Editar na ficha abre o formulario de edicao (#798)
 - 2026-12-14 `7d650ce` fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)
 - 2026-12-14 `a087042` fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)
-- 2026-12-14 `549ccd0` feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

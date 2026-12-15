@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
+  "commit": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
   "branch": "main",
-  "data_commit": "2026-12-15T06:00:19Z",
+  "data_commit": "2026-12-15T08:16:49Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb21fa6",
+    "data": "2026-12-15",
+    "assunto": "chore: inventario do estado real [auto] (#837)"
+   },
    {
     "sha": "41b1418",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "8980912",
     "data": "2026-12-14",
     "assunto": "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)"
-   },
-   {
-    "sha": "464de61",
-    "data": "2026-12-14",
-    "assunto": "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)"
    }
   ],
-  "arquivos_mudados_7d": 1391,
+  "arquivos_mudados_7d": 1394,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 57
+    "mudancas": 55
    },
    {
     "pasta": ".lovable/memory/features",

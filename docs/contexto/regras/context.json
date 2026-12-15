@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
+  "sha": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 06:09 UTC",
+  "generated_at": "2026-12-15 08:32 UTC",
   "files_total": 5041,
   "code_files": 4520,
   "code_lines": 631429
@@ -494726,10 +494726,23 @@
   }
  },
  "git": {
-  "sha": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
+  "sha": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "eb21fa6",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore: inventario do estado real [auto] (#837)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edge-tabela.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json",
+     "inventario/estado/tabelas-uso.json"
+    ]
+   },
    {
     "sha": "41b1418",
     "date": "2026-12-15",
@@ -495056,26 +495069,12 @@
      "src/__tests__/design-system-audit.test.ts",
      "src/components/interactions/InteractionCardMemo.tsx"
     ]
-   },
-   {
-    "sha": "4572c78",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)",
-    "files": [
-     "deno.lock",
-     "supabase/functions/lead-scorer/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/automation-runner/index.ts",
     4
-   ],
-   [
-    "deno.lock",
-    3
    ],
    [
     "supabase/functions/_shared/automation-runner.ts",
@@ -495087,6 +495086,10 @@
    ],
    [
     ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "deno.lock",
     2
    ],
    [
@@ -495104,6 +495107,26 @@
    [
     "src/hooks/useAutomationRules.ts",
     2
+   ],
+   [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edge-tabela.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
+    "inventario/estado/tabelas-uso.json",
+    1
    ],
    [
     "docs/RUNBOOK.md",
@@ -495127,26 +495150,6 @@
    ],
    [
     "supabase/functions/check-health-alerts/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-health-alerts/notificacao_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/enrichlayer-linkedin/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/firecrawl-scrape/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/weightedForecast.test.ts",
-    1
-   ],
-   [
-    "src/hooks/usePipeline.ts",
     1
    ]
   ]
