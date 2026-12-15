@@ -19,7 +19,7 @@ const SIGNAL_PAGE_SIZE = 5000;
 /** Teto de paginas para nao rodar indefinidamente. */
 const MAX_SIGNAL_PAGES = 20;
 
-type Supa = SupabaseClient<any, any, any>;
+type Supa = SupabaseClient;
 
 interface ResultadoUsuario {
   contacts_scored: number;
