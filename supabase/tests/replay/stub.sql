@@ -170,6 +170,7 @@ CREATE TABLE IF NOT EXISTS public.zz_rt_pol (
 );
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.zz_rt_pol TO anon, authenticated, service_role;
 
+<<<<<<< HEAD
 -- public.trigger_templates existe em producao antes das migrations e a
 -- 20261206031500 troca a policy aberta pelo controle por dono. Num banco vazio a
 -- tabela nao nascia ate a 20261207245000 (07/12), depois do bloco de policy, entao
@@ -191,6 +192,21 @@ CREATE TABLE IF NOT EXISTS public.trigger_templates (
   created_at timestamp with time zone DEFAULT now(),
   updated_at timestamp with time zone DEFAULT now(),
   created_by uuid
+=======
+-- public.trigger_templates tambem existe em producao sem migration que a crie. O stub
+-- reproduz a forma real (policy aberta `USING true` para authenticated) para o replay
+-- exercitar a migration que troca a policy pelo controle por dono.
+CREATE TABLE IF NOT EXISTS public.trigger_templates (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  description text,
+  trigger_type text,
+  conditions jsonb,
+  actions jsonb,
+  created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+>>>>>>> e80c446b6 (fix(dr): replay exercita a migration de RLS de trigger_templates (stub que faltava))
 );
 ALTER TABLE public.trigger_templates ENABLE ROW LEVEL SECURITY;
 CREATE POLICY trigger_templates_owner_access ON public.trigger_templates
