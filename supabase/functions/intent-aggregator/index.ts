@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { withAuthOrServiceRole, isServiceRoleCaller, requireCronCaller, jsonError, jsonOk, handleCorsAndMethod, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
@@ -18,7 +19,7 @@ const SIGNAL_PAGE_SIZE = 5000;
 /** Teto de paginas para nao rodar indefinidamente. */
 const MAX_SIGNAL_PAGES = 20;
 
-type Supa = ReturnType<typeof createClient>;
+type Supa = SupabaseClient;
 
 interface ResultadoUsuario {
   contacts_scored: number;
