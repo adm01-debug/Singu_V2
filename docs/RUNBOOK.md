@@ -250,11 +250,18 @@ Mensagens-chave: `request_received`, `concurrent_edit_detected`, `upstream_gatew
 | Métrica | Alvo | Fonte |
 |---|---|---|
 | Disponibilidade `external-data` | ≥ 99.5% (200, inclui `fallback:true`) | Supabase logs |
-| Latência `select` P95 | < 2.0s | `query_telemetry` |
+| Latência `select` P95 | < 2.0s | `query_telemetry` (`severity` `slow` ≥ 2s, `very_slow` ≥ 5s) |
 | Latência `update_with_version` P95 | < 3.0s | `query_telemetry` |
-| Taxa de conflito 409 | < 5%/min | logs `concurrent_edit_detected` |
+| Taxa de conflito 409 | < 5%/min | `query_telemetry` (`error_message = '409 concurrent_edit'`) |
 | Taxa de erro 5xx | < 1%/min | logs `level=error` |
 | `system-health` overall | `healthy` ≥ 99% do tempo | endpoint público |
+
+A edge `external-data` grava uma linha em `query_telemetry` por requisição de sessão de usuário
+(`select`, `rpc`, `insert`, `update`, `update_with_version`, `delete`). A linha **não** tem `user_id`
+(telemetria agregada não identifica quem usou o quê) e é escrita best-effort: se a gravação falhar, a
+resposta da API segue normalmente. Chamadas com service role não são gravadas. O painel `/admin/telemetria`
+lê a frota inteira porque a policy "Admins can view any telemetry" (20261215030000) é aditiva à policy
+de cada usuário.
 
 ### Comandos SQL de diagnóstico
 
