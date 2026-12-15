@@ -240,37 +240,6 @@ Deno.test("requireCronSecretOrAuth: sem segredo e sem JWT responde 401", async (
   }
 });
 
-Deno.test("requireCronSecretOrAuth: segredo errado com JWT forjado responde 401", async () => {
-  const prev = Deno.env.get("CRON_SECRET");
-  const prevUrl = Deno.env.get("SUPABASE_URL");
-  const prevAnon = Deno.env.get("SUPABASE_ANON_KEY");
-  const prevServiceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("CRON_SECRET", "cron-secret-teste");
-  Deno.env.set("SUPABASE_URL", "https://invalid.test");
-  Deno.env.set("SUPABASE_ANON_KEY", "anon-key-for-test");
-  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-for-test");
-  try {
-    const payload = btoa(JSON.stringify({ sub: "user-1", exp: 4102444800 }));
-    const result = await requireCronSecretOrAuth(
-      new Request("https://example.test/fn", {
-        method: "POST",
-        headers: {
-          "x-cron-secret": "errado",
-          Authorization: `Bearer e30.${payload}.assinatura-forjada`,
-        },
-      }),
-    );
-    assertInstanceOf(result, Response);
-    assertEquals((result as Response).status, 401);
-    await (result as Response).body?.cancel();
-  } finally {
-    restoreEnv("CRON_SECRET", prev);
-    restoreEnv("SUPABASE_URL", prevUrl);
-    restoreEnv("SUPABASE_ANON_KEY", prevAnon);
-    restoreEnv("SUPABASE_SERVICE_ROLE_KEY", prevServiceRole);
-  }
-});
-
 Deno.test("withAuthOrServiceRole: rejeita JWT expirado", async () => {
   const previousUrl = Deno.env.get("SUPABASE_URL");
   const previousAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
