@@ -8,6 +8,7 @@ export interface DealRow {
   status: string | null;
 }
 
+<<<<<<< HEAD
 /**
  * Vocabulário real de `public.deals.status`, lido da constraint `deals_status_check`:
  * aberto | negociando | proposta | ganho | perdido | arquivado.
@@ -23,16 +24,25 @@ export const STATUS_ENCERRADO = ['perdido', 'arquivado'] as const;
 /** Negócio ainda em jogo: conta no pipeline. */
 export function emAberto(d: Pick<DealRow, 'status'>): boolean {
   return (STATUS_EM_JOGO as readonly string[]).includes(d.status ?? '');
+=======
+/** Negócio ainda em jogo: conta no pipeline. */
+export function emAberto(d: Pick<DealRow, 'status'>): boolean {
+  return d.status === 'aberto' || d.status === 'suspenso';
+>>>>>>> 818007355 (fix(time): painel do time somava negocios por colunas que nao existem)
 }
 
 /** Negócio fechado com sucesso. */
 export function ganho(d: Pick<DealRow, 'status'>): boolean {
+<<<<<<< HEAD
   return d.status === STATUS_GANHO;
 }
 
 /** Negócio fora do jogo: não entra nem no pipeline nem no ganho. */
 export function encerrado(d: Pick<DealRow, 'status'>): boolean {
   return (STATUS_ENCERRADO as readonly string[]).includes(d.status ?? '');
+=======
+  return d.status === 'ganho';
+>>>>>>> 818007355 (fix(time): painel do time somava negocios por colunas que nao existem)
 }
 
 export function somarValor(lista: ReadonlyArray<Pick<DealRow, 'valor'>>): number {
@@ -88,9 +98,15 @@ export function useTeamDashboard() {
         uids.length > 0 ? supabase.from('contacts').select('user_id').in('user_id', uids).limit(50000) : Promise.resolve({ data: [] }),
         uids.length > 0 ? supabase.from('interactions').select('user_id').in('user_id', uids).gte('created_at', monthAgo.toISOString()).limit(50000) : Promise.resolve({ data: [] }),
         // public.deals existe e está nos tipos gerados: as colunas são `valor` e `status`
+<<<<<<< HEAD
         // (text, com CHECK em aberto|negociando|proposta|ganho|perdido|arquivado). O `as never`
         // antigo apagava a checagem de tipo e a query pedia `value, stage`, que não existem — o
         // PostgREST devolvia 400 e o painel do time mostrava 0 negócios e R$ 0 para todo mundo.
+=======
+        // (enum deal_status: aberto | ganho | perdido | cancelado | suspenso). O `as never` antigo
+        // apagava a checagem de tipo e a query pedia `value, stage`, que não existem — o PostgREST
+        // devolvia 400 e o painel do time mostrava 0 negócios e R$ 0 para todo mundo.
+>>>>>>> 818007355 (fix(time): painel do time somava negocios por colunas que nao existem)
         uids.length > 0 ? supabase.from('deals').select('user_id, valor, status').in('user_id', uids).limit(5000) : Promise.resolve({ data: [] }),
       ]);
 
