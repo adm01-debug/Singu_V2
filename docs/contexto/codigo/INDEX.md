@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `42f9e804f9ff7df1345fb12e215325c3e9611b6b` (2026-12-15T12:14:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e165c9ed867ccfd798c9b024ea5e18cc792a09b` (2026-12-15T13:25:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4937 |
 | arquivos_codigo | 3023 |
-| linhas_codigo | 529928 |
+| linhas_codigo | 529959 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -532,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36278 nós · 58765 arestas · 3726 comunidades · grafo do commit `42f9e804`
+- 36278 nós · 58765 arestas · 3726 comunidades · grafo do commit `3e165c9e`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (532), sonner (403), ref_lib (379), ref_components (372), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (348), ref_integrations (329), framer-motion (321), lucide-react (300), react (292), react-router-dom (285)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `3e165c9` fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)
 - 2026-12-15 `42f9e80` fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)
 - 2026-12-15 `13f976c` chore(deps): bump supabase/setup-cli from 1 to 3 (#790)
 - 2026-12-15 `071982a` fix: admin passa a ler toda a telemetria de consulta (#833)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `4f7ecb6` fix(automacao): create_insight grava colunas reais de insights (#817)
 - 2026-12-14 `c41ad84` chore(deps): bump the minor-and-patch group with 5 updates (#797)
 - 2026-12-14 `da75a79` fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)
-- 2026-12-14 `a87f7ab` feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
