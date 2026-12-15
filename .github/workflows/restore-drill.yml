@@ -23,14 +23,6 @@ on:
 permissions:
   contents: read
 
-# O job `restore` roda pg_dump no banco de PRODUCAO. Grupo SEM github.ref de proposito:
-# no maximo UMA copia logica por vez no repositorio inteiro, venha de PR ou de dispatch.
-# Nunca cancela no meio: um dump interrompido deixa a instancia efemera para tras, e o
-# proprio workflow reprova nesse caso (passo "A instancia efemera nao foi removida").
-concurrency:
-  group: restore-drill
-  cancel-in-progress: false
-
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -66,7 +58,7 @@ jobs:
         run: bash scripts/migration/verify/tests/run-all.sh
       - name: Guardar o relatório da suíte
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: verify-suite-report
           path: scripts/migration/verify/tests/out/
