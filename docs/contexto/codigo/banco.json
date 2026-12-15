@@ -23468,9 +23468,7 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [
-    "objection-handler"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "log_contact_behavior_change",
     "update_contact_behavior_updated_at"
@@ -25704,9 +25702,7 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [
-    "objection-handler"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "log_contact_personality_change",
     "tr_check_mbti_consistency",

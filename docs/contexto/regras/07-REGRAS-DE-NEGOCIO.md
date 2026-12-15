@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5300479b1f` · branch `main` · 2026-12-15 19:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae587080a4` · branch `main` · 2026-12-15 20:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6159,7 +6159,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6465,7 +6465,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1081 linhas — lista completa em `context.json` | |
+| … +1083 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -58,6 +58,8 @@
   "supabase/functions/_shared/admin-guard.ts",
   "supabase/functions/_shared/admin-guard_test.ts",
   "supabase/functions/_shared/ai-gateway-budget_test.ts",
+  "supabase/functions/_shared/ai-tool-json.ts",
+  "supabase/functions/_shared/ai-tool-json_test.ts",
   "supabase/functions/_shared/aiGatewayBudget.ts",
   "supabase/functions/_shared/aiGatewayLogger.ts",
   "supabase/functions/_shared/auth.ts",
@@ -1325,7 +1327,7 @@
    "nome": "demand-forecast",
    "entrada": "supabase/functions/demand-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 132,
+   "linhas": 136,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1345,6 +1347,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "ai-tool-json.ts",
     "auth.ts",
     "fetch-utils.ts",
     "rate-limit.ts"
@@ -2548,8 +2551,8 @@
   {
    "nome": "intent-pixel-snippet",
    "entrada": "supabase/functions/intent-pixel-snippet/index.ts",
-   "arquivos": 1,
-   "linhas": 45,
+   "arquivos": 3,
+   "linhas": 88,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -3075,15 +3078,13 @@
    "nome": "objection-handler",
    "entrada": "supabase/functions/objection-handler/index.ts",
    "arquivos": 1,
-   "linhas": 184,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "contact_behavior",
     "contact_objection_scripts",
-    "contact_personality",
     "contacts",
     "crm_objection_intelligence"
    ],
@@ -3099,6 +3100,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "ai-tool-json.ts",
     "auth.ts",
     "best-effort-write.ts",
     "fetch-utils.ts",
@@ -4284,7 +4286,7 @@
    "nome": "visual-search",
    "entrada": "supabase/functions/visual-search/index.ts",
    "arquivos": 1,
-   "linhas": 199,
+   "linhas": 205,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4304,6 +4306,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "ai-tool-json.ts",
     "auth.ts",
     "fetch-utils.ts",
     "rate-limit.ts",

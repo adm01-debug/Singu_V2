@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5300479b1f96c7a529db153f139c6fff36ed667e` (2026-12-15T19:10:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae587080a4547faf1b6ab96cb3d898fd6657e077` (2026-12-15T16:53:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2793), SQL (1500), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2797), SQL (1500), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4937 |
-| arquivos_codigo | 3023 |
-| linhas_codigo | 529959 |
+| arquivos_total | 4941 |
+| arquivos_codigo | 3027 |
+| linhas_codigo | 530072 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -398,7 +398,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `nlp-analyzer` — tabelas: companies, contacts, emotional_states_history, interactions, metaprogram_analysis, vak_analysis_history; chamada por 2 arquivo(s) do front
 - `nurturing-runner` (verify_jwt=false) — tabelas: contact_phones, contacts, interactions, nurturing_executions, nurturing_workflows, tasks; chamada por 1 arquivo(s) do front, por SQL/cron
 - `objection-context-summary` — tabelas: interactions; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `objection-handler` — tabelas: contact_behavior, contact_objection_scripts, contact_personality, contacts, crm_objection_intelligence; chamada por 1 arquivo(s) do front
+- `objection-handler` — tabelas: contact_objection_scripts, contacts, crm_objection_intelligence; chamada por 1 arquivo(s) do front
 - `phone-validator` — tabelas: phone_validations; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `playbook-generator` — tabelas: sales_playbooks; chamada por 1 arquivo(s) do front
 - `playbook-recommender` — tabelas: battle_cards, sales_playbooks; chamada por 1 arquivo(s) do front
@@ -504,7 +504,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, singu-v2.vercel.app, x.com, x.supabase.co, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
+- hosts mais citados: ai.gateway.lovable.dev, x.supabase.co, singu-v2.vercel.app, x.com, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
 - webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
@@ -532,13 +532,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36278 nós · 58765 arestas · 3726 comunidades · grafo do commit `5300479b`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (532), sonner (403), ref_lib (379), ref_components (372), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (348), ref_integrations (329), framer-motion (321), lucide-react (300), react (292), react-router-dom (285)
+- 36286 nós · 58789 arestas · 3682 comunidades · grafo do commit `ae587080`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), lucide-react (387), ref_lib (377), ref_components (369), Iniciado e parado no meio (360) (360), ref_types (335), useAuth (333), react (308), ref_hooks (305), functions/_shared/auth.ts (293), framer-motion (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (22)
+- .github/workflows/ci.yml (23)
 - scripts/automation.config.json (17)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (14)
 - src/app/AppRoutes.tsx (13)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `ae58708` feat(ia): tipagem no parse de json de ferramenta (#849)
 - 2026-12-15 `5300479` ci: serializa os workflows que escrevem ou varrem a producao (#862)
 - 2026-12-15 `3e165c9` fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)
 - 2026-12-15 `42f9e80` fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `8b7aab6` fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)
 - 2026-12-14 `ce70082` fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)
 - 2026-12-14 `4f7ecb6` fix(automacao): create_insight grava colunas reais de insights (#817)
-- 2026-12-14 `c41ad84` chore(deps): bump the minor-and-patch group with 5 updates (#797)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

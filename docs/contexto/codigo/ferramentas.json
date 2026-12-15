@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2793)",
+   "TypeScript (2797)",
    "SQL (1500)",
    "Markdown (193)",
    "Shell (151)",
@@ -1136,15 +1136,15 @@
     "arquivos": 36
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 8
+   },
+   {
     "host": "singu-v2.vercel.app",
     "arquivos": 7
    },
    {
     "host": "x.com",
-    "arquivos": 7
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 7
    },
    {

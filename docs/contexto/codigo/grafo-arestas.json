@@ -14497,6 +14497,9 @@
   "supabase/functions/_shared/ai-gateway-budget_test.ts": [
    "supabase/functions/_shared/aiGatewayBudget.ts"
   ],
+  "supabase/functions/_shared/ai-tool-json_test.ts": [
+   "supabase/functions/_shared/ai-tool-json.ts"
+  ],
   "supabase/functions/_shared/auth_test.ts": [
    "supabase/functions/_shared/auth.ts"
   ],
@@ -14851,6 +14854,7 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/demand-forecast/index.ts": [
+   "supabase/functions/_shared/ai-tool-json.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"
@@ -15058,7 +15062,11 @@
   ],
   "supabase/functions/intent-pixel-snippet/index.ts": [
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/rate-limit.ts"
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/intent-pixel-snippet/snippet.ts"
+  ],
+  "supabase/functions/intent-pixel-snippet/snippet_test.ts": [
+   "supabase/functions/intent-pixel-snippet/snippet.ts"
   ],
   "supabase/functions/intent-tracker/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -15130,6 +15138,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/objection-handler/index.ts": [
+   "supabase/functions/_shared/ai-tool-json.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/_shared/fetch-utils.ts",
@@ -15313,6 +15322,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/visual-search/index.ts": [
+   "supabase/functions/_shared/ai-tool-json.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts",

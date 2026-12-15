@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5300479b1f96c7a529db153f139c6fff36ed667e",
+  "commit": "ae587080a4547faf1b6ab96cb3d898fd6657e077",
   "branch": "main",
-  "data_commit": "2026-12-15T19:10:44Z",
+  "data_commit": "2026-12-15T16:53:32-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae58708",
+    "data": "2026-12-15",
+    "assunto": "feat(ia): tipagem no parse de json de ferramenta (#849)"
+   },
    {
     "sha": "5300479",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "546906a",
     "data": "2026-12-14",
     "assunto": "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)"
-   },
-   {
-    "sha": "a8883d3",
-    "data": "2026-12-14",
-    "assunto": "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)"
    }
   ],
-  "arquivos_mudados_7d": 897,
+  "arquivos_mudados_7d": 904,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 151
+    "mudancas": 153
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4937,
-  "arquivos_codigo": 3023,
-  "linhas_codigo": 529959,
+  "arquivos_total": 4941,
+  "arquivos_codigo": 3027,
+  "linhas_codigo": 530072,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 253,
-   "linhas": 40437
+   "arquivos": 257,
+   "linhas": 40550
   },
   "tailwind.config.ts": {
    "arquivos": 1,
