@@ -15,6 +15,13 @@
 # criam em runtime (auth.users, auth.jwt(), colunas de storage.buckets, etc.) e
 # que NAO vem no banco vazio.
 #
+#
+# Cuidado ao criar tabela nova no stub: migrations posteriores usam
+# CREATE TABLE IF NOT EXISTS, entao a tabela do stub nao e recriada, e qualquer
+# coluna que uma migration seguinte referencie (FK, indice, policy) precisa
+# existir no stub com a forma real de producao. trigger_templates e o caso vivo:
+# 20261207245000 cria a FK em trigger_type_id e so 20261207250000 acrescenta a
+# coluna -- sem trigger_type_id no stub o replay quebra.
 # Saida: codigo 0 somente se todas as migrations aplicarem. Lista as falhas.
 set -uo pipefail
 
