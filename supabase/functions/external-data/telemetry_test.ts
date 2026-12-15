@@ -2,6 +2,15 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { recordTelemetry, severityOf, telemetryRow } from './telemetry.ts';
 import { withHandler } from '../_shared/edge-test-harness.ts';
 
+/** A gravação é aguardada antes da resposta, mas o canal até o backend falso pode atrasar: espera curta evita flake. */
+async function esperarAte(condicao: () => boolean, rotulo: string, limiteMs = 3000): Promise<void> {
+  const inicio = performance.now();
+  while (!condicao()) {
+    if (performance.now() - inicio > limiteMs) throw new Error(`tempo esgotado esperando ${rotulo}`);
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+}
+
 Deno.test('severity acompanha o limite dos SLOs do RUNBOOK', () => {
   assertEquals(severityOf(0, 200), 'normal');
   assertEquals(severityOf(1999, 200), 'normal');
@@ -59,7 +68,7 @@ Deno.test('handler grava telemetria de leitura e não derruba a resposta se a gr
     const ok = await submit({ operation: 'select', table: 'contacts' }, { Authorization: 'Bearer usuario-teste' });
     assertEquals(ok.status, 200);
     await ok.body?.cancel();
-    assertEquals(gravadas.length, 1);
+    await esperarAte(() => gravadas.length === 1, 'primeira telemetria');
     assertEquals(gravadas[0].operation, 'select');
     assertEquals(gravadas[0].table_name, 'contacts');
     assertEquals(gravadas[0].severity, 'normal');
@@ -69,7 +78,7 @@ Deno.test('handler grava telemetria de leitura e não derruba a resposta se a gr
     const aindaOk = await submit({ operation: 'select', table: 'contacts' }, { Authorization: 'Bearer usuario-teste' });
     assertEquals(aindaOk.status, 200);
     await aindaOk.body?.cancel();
-    assertEquals(gravadas.length, 2);
+    await esperarAte(() => gravadas.length === 2, 'segunda telemetria');
   }, false, (base) => ({ EXTERNAL_SUPABASE_URL: base, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste' }));
 });
 
