@@ -46,7 +46,7 @@ describe('tetos do rodízio — gravação', () => {
   });
 
   it('traduz os erros de regra do banco', () => {
-    expect(() => interpretarRespostaTeto({ status: 'error', code: 'SEM_PERMISSAO' })).toThrow('coordenador comercial');
+    expect(() => interpretarRespostaTeto({ status: 'error', code: 'SEM_PERMISSAO' })).toThrow('diretoria');
     expect(() => interpretarRespostaTeto({ status: 'error', code: 'VALOR_INVALIDO' })).toThrow('inteiro');
     expect(() => interpretarRespostaTeto({ status: 'error', code: 'CHAVE_AUSENTE' })).toThrow('desconhecido');
     expect(() => interpretarRespostaTeto({ status: 'error', message: 'falhou X' })).toThrow('falhou X');

@@ -75,8 +75,11 @@ CREATE TRIGGER trg_rodizio_teto_historico_append_only
   BEFORE UPDATE OR DELETE ON public.rodizio_teto_historico
   FOR EACH ROW EXECUTE FUNCTION public.rodizio_teto_historico_so_acrescimo();
 
--- Quem altera o teto: admin, gestor (role 'manager') ou cargo de coordenador no cadastro interno.
--- A regra é por CARGO, não por pessoa: qualquer coordenador comercial entra, sem lista de e-mails.
+-- Quem altera o teto: admin, gestor (role 'manager'), cargo de coordenador/gestor no cadastro
+-- interno ou Diretoria. Cadastro real (26 usuários, 16/12/2026): os cargos existentes são
+-- Vendedora, Compradora, Analista Financeiro, Administrativo, Designer, Diretor, entre outros —
+-- nenhum diz "coordenador". Sem a Diretoria, só os 2 admins conseguiriam mexer no teto e a regra
+-- de cargo seria letra morta. A regra é por CARGO, não por pessoa: sem lista de e-mails.
 CREATE OR REPLACE FUNCTION public.fn_rodizio_teto_pode_alterar(p_uid uuid DEFAULT auth.uid())
 RETURNS boolean
 LANGUAGE plpgsql
@@ -107,7 +110,7 @@ BEGIN
     SELECT 1 FROM public.users u
     WHERE lower(btrim(COALESCE(u.email, ''))) = v_email
       AND COALESCE(u.is_active, true)
-      AND (u.cargo ILIKE '%coordenador%' OR u.cargo ILIKE '%gestor%')
+      AND (u.cargo ILIKE '%coordenador%' OR u.cargo ILIKE '%gestor%' OR u.cargo ILIKE '%diretor%')
   );
 END;
 $function$;
@@ -149,7 +152,7 @@ DECLARE
 BEGIN
   IF NOT public.fn_rodizio_teto_pode_alterar(v_uid) THEN
     RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO',
-      'message', 'Só coordenador comercial, gestor ou admin altera o teto do rodízio');
+      'message', 'Só admin, gestor, coordenador ou diretoria altera o teto do rodízio');
   END IF;
 
   IF p_chave NOT IN ('RODIZIO_MAX_POR_CLOSER_POR_ONDA', 'RODIZIO_MAX_POR_EXECUCAO') THEN
@@ -185,7 +188,7 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.rodizio_teto_definir(text, integer) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.rodizio_teto_definir(text, integer) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.rodizio_teto_definir(text, integer) TO authenticated, service_role;
 
 -- Os ticks do cron deixam de passar 250 fixo: leem RODIZIO_MAX_POR_EXECUCAO a cada rodada.

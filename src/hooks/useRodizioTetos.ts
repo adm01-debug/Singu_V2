@@ -49,7 +49,7 @@ export function useHistoricoTetos(limite = 10) {
   });
 }
 
-/** Grava um teto (RPC rodizio_teto_definir; só coordenador comercial, gestor ou admin). */
+/** Grava um teto (RPC rodizio_teto_definir; só admin, gestor, coordenador ou diretoria). */
 export function useDefinirTetoRodizio() {
   const qc = useQueryClient();
   return useMutation({
