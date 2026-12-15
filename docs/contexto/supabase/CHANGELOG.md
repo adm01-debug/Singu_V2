@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 16:30 UTC
+
+- **functions** alterado (1): `public.eventos_reenfileirar(p_evento_id uuid, p_destino text)`
+
 ## 2026-12-15 13:17 UTC
 
 - **colunas** adicionado (73): `public.activity_goals.calls_goal`, `public.activity_goals.created_at`, `public.activity_goals.emails_goal`, `public.activity_goals.id`, `public.activity_goals.linkedin_goal`, `public.activity_goals.meetings_goal`, `public.activity_goals.salesperson_id`, `public.activity_goals.updated_at`, `public.activity_goals.whatsapp_goal`, `public.category_metrics.category`, `public.category_metrics.created_at`, `public.category_metrics.date`, `public.category_metrics.id`, `public.category_metrics.percentage`, `public.deal_chat_history.created_at`, `public.deal_chat_history.deal_id`, `public.deal_chat_history.id`, `public.deal_chat_history.question`, `public.deal_chat_history.response`, `public.deal_chat_history.salesperson_id`, `public.deal_outcomes.created_at`, `public.deal_outcomes.id`, `public.deal_outcomes.notes`, `public.deal_outcomes.outcome`, `public.deal_outcomes.reason`, `public.deal_outcomes.sale_id`, `public.deal_outcomes.salesperson_id`, `public.deal_stage_history.entered_at`, `public.deal_stage_history.exited_at`, `public.deal_stage_history.id`, `public.deal_stage_history.sale_id`, `public.deal_stage_history.stage`, `public.evento_destinos.nome_chave`, `public.evento_fila_saude.ativo`, `public.evento_fila_saude.com_erro`, `public.evento_fila_saude.destino`, `public.evento_fila_saude.idade_minutos`, `public.evento_fila_saude.mortos`, `public.evento_fila_saude.pendentes`, `public.evento_fila_saude.sem_destino` … (+33)

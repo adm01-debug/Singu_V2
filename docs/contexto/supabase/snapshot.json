@@ -205348,11 +205348,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261209123000_barramento_painel_rpc.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
-              "hits": 3
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
