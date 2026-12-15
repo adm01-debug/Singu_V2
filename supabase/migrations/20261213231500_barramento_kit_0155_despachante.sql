@@ -53,13 +53,21 @@
 
 -- -----------------------------------------------------------------------------
 -- 0. A função do painel com o nome que o kit passa a usar sai (volta no item 3).
+--
+-- O guarda compara pela assinatura de TIPOS (uuid, text), não pelos nomes dos
+-- parâmetros: `pg_get_function_identity_arguments` ignora os nomes e devolve
+-- 'uuid, text', então a comparação anterior com 'p_evento_id uuid, p_destino text'
+-- nunca casava e o DROP não acontecia. Como 20261209123000 roda antes e cria a
+-- versão RETURNS text, o CREATE OR REPLACE da linha seguinte falhava com
+-- "cannot change return type of existing function" e abortava a transação das
+-- migrations pendentes. Com o DROP efetivo, a troca text -> int passa.
 -- -----------------------------------------------------------------------------
 DO $$
 BEGIN
   IF EXISTS (
     SELECT 1 FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
      WHERE n.nspname = 'public' AND p.proname = 'eventos_reenfileirar'
-       AND pg_catalog.pg_get_function_identity_arguments(p.oid) = 'p_evento_id uuid, p_destino text'
+       AND p.oid = to_regprocedure('public.eventos_reenfileirar(uuid, text)')
        AND p.prorettype = 'text'::regtype
   ) THEN
     DROP FUNCTION public.eventos_reenfileirar(uuid, text);

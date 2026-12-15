@@ -191,7 +191,26 @@ $fn$;
 
 -- -----------------------------------------------------------------------------
 -- 5. Reenfileirar uma entrega morta (regra 6).
+--
+-- A ordem de aplicacao das pendentes nao e a do nome do arquivo: o gate aplica o
+-- que falta em lote e 20261213231500 (kit 0.15.5) pode cair antes desta. Quando
+-- isso acontece, eventos_reenfileirar ja existe com RETURNS int (o RPC de
+-- service_role do kit), e o CREATE OR REPLACE abaixo falharia com "cannot change
+-- return type of existing function", abortando TODAS as pendentes na transacao.
+-- Nesse caso a versao do kit e a que vale: o painel ja usa
+-- eventos_painel_reenfileirar e nao recria nada aqui.
 -- -----------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+     WHERE n.nspname = 'public' AND p.proname = 'eventos_reenfileirar'
+       AND p.oid = to_regprocedure('public.eventos_reenfileirar(uuid, text)')
+       AND p.prorettype <> 'text'::regtype
+  ) THEN
+    RAISE NOTICE 'barramento: eventos_reenfileirar ja e a versao do kit; painel segue com eventos_painel_reenfileirar';
+  ELSE
+    EXECUTE $sql$
 CREATE OR REPLACE FUNCTION public.eventos_reenfileirar(
   p_evento_id uuid,
   p_destino text
@@ -225,6 +244,9 @@ BEGIN
   RETURN v_status;
 END
 $fn$;
+$sql$;
+  END IF;
+END $guard$;
 
 -- -----------------------------------------------------------------------------
 -- 6. Cadastrar/alterar um destino (regras 3, 4 e 5).

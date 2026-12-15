@@ -114,13 +114,19 @@ done
 
 {
   echo 'BEGIN;'
-  echo "SET LOCAL lock_timeout = '5s';"
+  # As migrations pendentes fazem DDL em tabelas que estao em producao: com 5s de
+  # espera por lock o bloco inteiro aborta assim que o trafego segura a tabela
+  # (run 152495785768: todas as tentativas em lock timeout). O DDL ganha 90s de
+  # espera, ainda dentro do statement_timeout de 180s; logo depois o limite volta
+  # a 5s para os fixtures, que rodam na sequencia.
+  echo "SET LOCAL lock_timeout = '90s';"
   # A matriz roda contra o banco de producao: com o volume atual, uma fixture que
   # le as views do dashboard (contagens globais em interactions/companies) passa dos
   # 60s e derrubava o gate em PRs que nem tocavam no banco. 180s cobre a medicao
   # real sem esconder loop infinito.
   echo "SET LOCAL statement_timeout = '180s';"
   for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+  echo "SET LOCAL lock_timeout = '5s';"
   # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
   # improvisados: cada fixture roda em savepoint revertido, sem deixar tabela
   # temporaria public.zz_* visivel para a verificacao de cobertura.
@@ -136,11 +142,20 @@ done
 # ON_ERROR_STOP=0 porque a matriz inteira roda na mesma transacao: o erro de uma
 # fixture aborta o bloco, o ROLLBACK TO SAVEPOINT seguinte recupera e as demais
 # rodam normalmente. O desfecho de cada fixture sai da propria saida do psql.
+# Padrao de indisponibilidade do banco (pooler/PostgREST), nao de resultado do fixture.
+# Em uma so definicao: o retry da matriz e o relato de banco fora leem a mesma lista.
+INFRA_RE='deadlock detected|lock timeout|DD-137: supplier_evaluations ocupada|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect to server|server closed the connection|connection to server .* failed|canceling statement due to statement timeout'
+
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
   (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
-  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection|canceling statement due to statement timeout|ECHECKOUTTIMEOUT|unable to check out connection' "$WORK/gate.out" || break
-  echo "↻  matriz: conflito de conexão/lock/timeout com o banco — tentativa $((attempt + 1))"; sleep 5
+  grep -qE "$INFRA_RE" "$WORK/gate.out" || break
+  # Nao espera depois da ULTIMA tentativa: aquele sleep nao precede nada.
+  [ "$attempt" -lt 3 ] || break
+  # Espera crescente (5s, 15s): espera fixa devolve carga a um pool que ainda esta
+  # esgotado, e o retry vira parte do problema que tenta contornar.
+  espera=$((attempt * 10 - 5))
+  echo "↻  matriz: conflito de conexão/lock/timeout com o banco — tentativa $((attempt + 1)) em ${espera}s"; sleep "$espera"
 done
 
 if grep -qE 'migration_[0-9]+_[a-z0-9_]+\.sql:[0-9]+: (ERROR|FATAL)' "$WORK/gate.out"; then
@@ -151,7 +166,13 @@ fi
 awk -F' ' -v out="$WORK" 'index($0, "GATE_FIXTURE_INICIO ")==1 {name=$2; next} name != "" {print > (out "/seg_" name)}' "$WORK/gate.out"
 
 if ! grep -q "^$FIXTURE_MARKER " "$WORK/gate.out"; then
-  echo "::error::a matriz não executou nenhuma fixture"
+  # Banco fora nao se conserta repetindo a matriz: diz o que e, sem mascarar como
+  # divergencia de RLS. Foi assim que o gate passou de vitima a causa do incidente.
+  if grep -qE "$INFRA_RE" "$WORK/gate.out"; then
+    echo "::error::Banco indisponivel depois de 3 tentativas — gate interrompido sem rodar fixture. Nao e divergencia de RLS: ver o pool do Supavisor (max_connections=60) e as execucoes simultaneas de CI."
+  else
+    echo "::error::a matriz não executou nenhuma fixture"
+  fi
   tail -30 "$WORK/gate.out"
   exit 1
 fi
