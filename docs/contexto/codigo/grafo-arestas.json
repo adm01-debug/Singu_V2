@@ -14531,6 +14531,12 @@
   "supabase/functions/_shared/carteira-admin-schema_test.ts": [
    "supabase/functions/_shared/carteira-admin-schema.ts"
   ],
+  "supabase/functions/_shared/consent-log.ts": [
+   "supabase/functions/_shared/best-effort-write.ts"
+  ],
+  "supabase/functions/_shared/consent-log_test.ts": [
+   "supabase/functions/_shared/consent-log.ts"
+  ],
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts": [
    "supabase/functions/_shared/edge-test-harness.ts"
   ],
@@ -14960,6 +14966,7 @@
   ],
   "supabase/functions/evolution-webhook/messages.ts": [
    "supabase/functions/_shared/best-effort-write.ts",
+   "supabase/functions/_shared/consent-log.ts",
    "supabase/functions/evolution-webhook/helpers.ts",
    "supabase/functions/evolution-webhook/payload.ts"
   ],

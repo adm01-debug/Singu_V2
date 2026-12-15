@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)",
    "feat(admin): auditoria de cadência e interações visível ao admin (#856)",
    "feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)",
    "feat(ia): tipagem no parse de json de ferramenta (#849)",
-   "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
-   "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)"
+   "ci: serializa os workflows que escrevem ou varrem a producao (#862)"
   ]
  },
  "pr_template": null,

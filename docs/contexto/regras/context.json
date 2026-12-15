@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "52264dbe72a6d97d5591200c3a2da955f425c282",
+  "sha": "f70ad7388ee54e389c0cb3c557c47f93d25c25d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 21:12 UTC",
-  "files_total": 5053,
-  "code_files": 4532,
-  "code_lines": 632138
+  "generated_at": "2026-12-15 21:26 UTC",
+  "files_total": 5055,
+  "code_files": 4534,
+  "code_lines": 632341
  },
  "version": "1.3.2",
- "facts_hash": "846cd7570ceafcdc",
+ "facts_hash": "146860b541c6d4ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1503,
    ".tsx": 1489,
-   ".ts": 1311,
+   ".ts": 1313,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -195244,6 +195244,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "contacts",
+     "crm_consent_audit_logs",
      "interactions",
      "whatsapp_ingestion_logs",
      "whatsapp_instances",
@@ -205245,8 +205246,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 257,
-   "lines": 40550,
+   "files": 259,
+   "lines": 40753,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -205284,6 +205285,7 @@
     "conversation_topics_catalog",
     "conversational_search_cache",
     "crm_automation_logs",
+    "crm_consent_audit_logs",
     "crm_objection_intelligence",
     "cs_accounts",
     "cs_health_signals",
@@ -205411,6 +205413,7 @@
     "automation.ts: AutomationCondition, AutomationAction, AutomationRule, ContactSnapshot, AutomationEvent, triggerMatches",
     "best-effort-write.ts: bestEffortWrite",
     "carteira-admin-schema.ts: TIPOS_GRUPO, AcaoSchema, Acao",
+    "consent-log.ts: normalizeOptOutText, detectOptOutKeyword, OptOutConsentInput, ConsentAuditRow, buildOptOutConsentRow, registrarOptOutDoWhatsApp",
     "edge-test-harness.ts: withHandler, withEvolutionHandler",
     "email-verify.ts: verifyEmail",
     "fetch-utils.ts: AI_TIMEOUT_MS, SCRAPE_TIMEOUT_MS, API_TIMEOUT_MS, HEALTH_TIMEOUT_MS, fetchWithTimeout, fetchAI",
@@ -205439,8 +205442,7 @@
     "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
     "api.ts: criarHandlerApi",
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
-    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
-    "bancoSupabase.ts: ClienteRpc, criarBancoSupabase"
+    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -205489,6 +205491,8 @@
     "supabase/functions/_shared/best-effort-write_test.ts",
     "supabase/functions/_shared/carteira-admin-schema.ts",
     "supabase/functions/_shared/carteira-admin-schema_test.ts",
+    "supabase/functions/_shared/consent-log.ts",
+    "supabase/functions/_shared/consent-log_test.ts",
     "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
     "supabase/functions/_shared/edge-test-harness.ts",
     "supabase/functions/_shared/edge-types-contract_test.ts",
@@ -205545,9 +205549,7 @@
     "supabase/functions/_shared/write-error.ts",
     "supabase/functions/_shared/write-error_test.ts",
     "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
-    "supabase/functions/_shared/nlp/perfil-nlp.ts",
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts"
+    "supabase/functions/_shared/nlp/perfil-nlp.ts"
    ]
   },
   {
@@ -206962,7 +206964,8 @@
      "src/components/crm/consent/ConsentAuditLog.tsx"
     ],
     "insert": [
-     "src/components/crm/consent/ConsentRegisterDialog.tsx"
+     "src/components/crm/consent/ConsentRegisterDialog.tsx",
+     "supabase/functions/_shared/consent-log.ts"
     ]
    },
    "crm_metric_overrides": {
@@ -228166,6 +228169,14 @@
    {
     "file": "supabase/functions/_shared/automation_test.ts",
     "text": "---------- regra desativada / sem ações ----------"
+   },
+   {
+    "file": "supabase/functions/_shared/consent-log.ts",
+    "text": "perder a promoção\" não pode virar revogação por acidente. */"
+   },
+   {
+    "file": "supabase/functions/_shared/consent-log.ts",
+    "text": "um ramo condicional (a função já batia no limite de complexidade cognitiva do"
    },
    {
     "file": "supabase/functions/_shared/edge-test-harness.ts",
@@ -268533,6 +268544,12 @@
     "file": "supabase/functions/_shared/carteira-admin-schema_test.ts",
     "field": "tipo",
     "value": "sms",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/consent-log.ts",
+    "field": "status",
+    "value": "revoked",
     "kind": "escreve"
    },
    {
@@ -354600,6 +354617,9 @@
      "string": [
       "compara:src/types/relatoriosSalvos.ts"
      ],
+     "revoked": [
+      "escreve:supabase/functions/_shared/consent-log.ts"
+     ],
      "abandoned": [
       "escreve:supabase/functions/_shared/edge-types-contract_test.ts",
       "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
@@ -401200,6 +401220,13 @@
     "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/types/relatoriosSalvos.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `revoked` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/consent-log.ts"
     ]
    },
    {
@@ -474502,6 +474529,40 @@
     }
    ]
   },
+  "supabase/functions/_shared/consent-log.ts": {
+   "path": "supabase/functions/_shared/consent-log.ts",
+   "lines": 119,
+   "exports": [
+    "function normalizeOptOutText",
+    "function detectOptOutKeyword",
+    "type OptOutConsentInput",
+    "type ConsentAuditRow",
+    "function buildOptOutConsentRow",
+    "function registrarOptOutDoWhatsApp"
+   ],
+   "tables": [
+    {
+     "table": "crm_consent_audit_logs",
+     "op": "insert"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "revoked",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "perder a promoção\" não pode virar revogação por acidente. */",
+    "um ramo condicional (a função já batia no limite de complexidade cognitiva do"
+   ],
+   "doc": "Registro de consentimento LGPD a partir do WhatsApp (SEGU-077). `crm_consent_audit_logs` só tinha leitor (a ficha do contato) e o registrador manual da UI: quem pedia para sair pelo WhatsApp (\"PARAR\", \"SAIR\") continuava sem qualquer fato registrado, e o time não tinha como provar a revogação. A linh …"
+  },
+  "supabase/functions/_shared/consent-log_test.ts": {
+   "path": "supabase/functions/_shared/consent-log_test.ts",
+   "lines": 71
+  },
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts": {
    "path": "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
    "lines": 59,
@@ -480506,7 +480567,7 @@
   },
   "supabase/functions/evolution-webhook/messages.ts": {
    "path": "supabase/functions/evolution-webhook/messages.ts",
-   "lines": 329,
+   "lines": 342,
    "exports": [
     "function handleMessageUpsert",
     "function handleMessageUpdate",
@@ -494962,10 +495023,22 @@
   }
  },
  "git": {
-  "sha": "52264dbe72a6d97d5591200c3a2da955f425c282",
+  "sha": "f70ad7388ee54e389c0cb3c557c47f93d25c25d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f70ad73",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/consent-log.ts",
+     "supabase/functions/_shared/consent-log_test.ts",
+     "supabase/functions/evolution-webhook/messages.ts"
+    ]
+   },
    {
     "sha": "52264db",
     "date": "2026-12-15",
@@ -495304,25 +495377,16 @@
      "src/pages/TerritoryOptimization.tsx",
      "supabase/functions/territory-optimization/index.ts"
     ]
-   },
-   {
-    "sha": "b6a288c",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)",
-    "files": [
-     "supabase/functions/_shared/evolution-dispatch-contract_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/functions/automation-runner/index.ts",
+    ".github/workflows/ci.yml",
     4
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "supabase/functions/automation-runner/index.ts",
+    4
    ],
    [
     "supabase/functions/_shared/automation-runner.ts",
@@ -495361,6 +495425,18 @@
     2
    ],
    [
+    "supabase/functions/_shared/consent-log.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/consent-log_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/evolution-webhook/messages.ts",
+    1
+   ],
+   [
     "src/lib/admin-audit-trail.ts",
     1
    ],
@@ -495382,18 +495458,6 @@
    ],
    [
     "src/hooks/useWhatsAppImport.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/storageUrls.test.ts",
-    1
-   ],
-   [
-    "src/lib/storageUrls.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261212090000_normaliza_caminhos_de_arquivo.sql",
     1
    ]
   ]

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2530,
- "arestas": 11091,
+ "nos": 2532,
+ "arestas": 11094,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -161,8 +161,8 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "importado_por": 28
+   "arquivo": "supabase/functions/_shared/best-effort-write.ts",
+   "importado_por": 29
   }
  ],
  "ciclos": {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52264dbe72a6d97d5591200c3a2da955f425c282",
+  "commit": "f70ad7388ee54e389c0cb3c557c47f93d25c25d8",
   "branch": "main",
-  "data_commit": "2026-12-15T18:07:42-03:00",
+  "data_commit": "2026-12-15T18:15:22-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f70ad73",
+    "data": "2026-12-15",
+    "assunto": "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)"
+   },
    {
     "sha": "52264db",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a087042",
     "data": "2026-12-14",
     "assunto": "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)"
-   },
-   {
-    "sha": "549ccd0",
-    "data": "2026-12-14",
-    "assunto": "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)"
    }
   ],
-  "arquivos_mudados_7d": 912,
+  "arquivos_mudados_7d": 914,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 153
+    "mudancas": 155
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4947,
-  "arquivos_codigo": 3030,
-  "linhas_codigo": 530260,
+  "arquivos_total": 4949,
+  "arquivos_codigo": 3032,
+  "linhas_codigo": 530463,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 257,
-   "linhas": 40550
+   "arquivos": 259,
+   "linhas": 40753
   },
   "tailwind.config.ts": {
    "arquivos": 1,

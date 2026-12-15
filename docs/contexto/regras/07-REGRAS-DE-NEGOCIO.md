@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52264dbe72` · branch `main` · 2026-12-15 21:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f70ad7388e` · branch `main` · 2026-12-15 21:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +254 linhas — lista completa em `context.json` | | | |
+| … +255 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -7353,4 +7353,4 @@ _nenhum item encontrado_
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
-| … +335 linhas — lista completa em `context.json` | |
+| … +337 linhas — lista completa em `context.json` | |

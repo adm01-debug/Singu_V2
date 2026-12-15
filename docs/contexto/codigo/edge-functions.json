@@ -74,6 +74,8 @@
   "supabase/functions/_shared/best-effort-write_test.ts",
   "supabase/functions/_shared/carteira-admin-schema.ts",
   "supabase/functions/_shared/carteira-admin-schema_test.ts",
+  "supabase/functions/_shared/consent-log.ts",
+  "supabase/functions/_shared/consent-log_test.ts",
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
   "supabase/functions/_shared/edge-test-harness.ts",
   "supabase/functions/_shared/edge-types-contract_test.ts",
@@ -1937,7 +1939,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 5,
-   "linhas": 740,
+   "linhas": 753,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1968,6 +1970,7 @@
    "usa_shared": [
     "auth.ts",
     "best-effort-write.ts",
+    "consent-log.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
