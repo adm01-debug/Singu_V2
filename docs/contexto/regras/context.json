@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
+  "sha": "c284b8bc772273e15e18ffd33962f0d89023150a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 00:53 UTC",
+  "generated_at": "2026-12-15 02:04 UTC",
   "files_total": 5036,
   "code_files": 4515,
-  "code_lines": 630959
+  "code_lines": 631016
  },
  "version": "1.3.2",
- "facts_hash": "993819940a6e37c7",
+ "facts_hash": "16020c2a30f3170e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205172,7 +205172,7 @@
   {
    "module": "supabase/functions",
    "files": 250,
-   "lines": 40037,
+   "lines": 40094,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -205359,7 +205359,7 @@
     "validation-owner.ts: resolveValidationOwner",
     "version-guard.ts: VersionGuardOptions, assertVersionMatch",
     "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac, verifyStripeSignature, verifyGithubSignature, NativeSignatureProvider, detectSignatureProvider",
-    "whatsapp-channel.ts: WhatsAppProvider, parseProviderBase, normalizeWhatsAppNumber, whatsappProviderFromEnv",
+    "whatsapp-channel.ts: ZappConfig, WhatsAppProvider, parseProviderBase, normalizeWhatsAppNumber, zappSendBody, zappConfigFromEnv",
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
@@ -225790,6 +225790,10 @@
     "msg": "Proprietário do perfil divergente"
    },
    {
+    "file": "supabase/functions/_shared/whatsapp-channel_test.ts",
+    "msg": "provedor deveria existir"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "msg": "formato_de_chave_invalido: ${formato} (${motivo})"
    },
@@ -226252,6 +226256,10 @@
    {
     "file": "supabase/functions/smart-notify/notification_state_test.ts",
     "msg": "Handler não capturado"
+   },
+   {
+    "file": "supabase/functions/smart-notify/provider_config_test.ts",
+    "msg": "Envio ao Zapp nao foi feito"
    },
    {
     "file": "supabase/functions/smart-notify/provider_config_test.ts",
@@ -257851,6 +257859,16 @@
     "file": "supabase/functions/_shared/tracing.ts",
     "name": "TRACE_HEADER",
     "value": "\"x-trace-id\""
+   },
+   {
+    "file": "supabase/functions/_shared/whatsapp-channel.ts",
+    "name": "ZAPP_PROJECT",
+    "value": "\"singu\""
+   },
+   {
+    "file": "supabase/functions/_shared/whatsapp-channel_test.ts",
+    "name": "SEGREDO",
+    "value": "\"0123456789abcdef0123456789abcdef\""
    },
    {
     "file": "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
@@ -475470,17 +475488,35 @@
   },
   "supabase/functions/_shared/whatsapp-channel.ts": {
    "path": "supabase/functions/_shared/whatsapp-channel.ts",
-   "lines": 91,
+   "lines": 120,
    "exports": [
+    "interface ZappConfig",
     "interface WhatsAppProvider",
     "function parseProviderBase",
     "function normalizeWhatsAppNumber",
+    "function zappSendBody",
+    "function zappConfigFromEnv",
     "function whatsappProviderFromEnv"
+   ],
+   "params": [
+    {
+     "name": "ZAPP_PROJECT",
+     "value": "\"singu\""
+    }
    ]
   },
   "supabase/functions/_shared/whatsapp-channel_test.ts": {
    "path": "supabase/functions/_shared/whatsapp-channel_test.ts",
-   "lines": 99
+   "lines": 116,
+   "errors": [
+    "provedor deveria existir"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"0123456789abcdef0123456789abcdef\""
+    }
+   ]
   },
   "supabase/functions/_shared/write-error.ts": {
    "path": "supabase/functions/_shared/write-error.ts",
@@ -484908,7 +484944,7 @@
   },
   "supabase/functions/smart-notify/notification_state_test.ts": {
    "path": "supabase/functions/smart-notify/notification_state_test.ts",
-   "lines": 136,
+   "lines": 137,
    "errors": [
     "Handler não capturado"
    ],
@@ -484946,8 +484982,9 @@
   },
   "supabase/functions/smart-notify/provider_config_test.ts": {
    "path": "supabase/functions/smart-notify/provider_config_test.ts",
-   "lines": 78,
+   "lines": 88,
    "errors": [
+    "Envio ao Zapp nao foi feito",
     "Handler não registrado",
     "Rota não simulada: ${url.pathname}"
    ],
@@ -494391,10 +494428,23 @@
   }
  },
  "git": {
-  "sha": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
+  "sha": "c284b8bc772273e15e18ffd33962f0d89023150a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c284b8b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)",
+    "files": [
+     "supabase/functions/_shared/whatsapp-channel.ts",
+     "supabase/functions/_shared/whatsapp-channel_test.ts",
+     "supabase/functions/smart-notify/index.ts",
+     "supabase/functions/smart-notify/notification_state_test.ts",
+     "supabase/functions/smart-notify/provider_config_test.ts"
+    ]
+   },
    {
     "sha": "12ed3df",
     "date": "2026-12-14",
@@ -494709,20 +494759,6 @@
     "files": [
      "src/pages/interacoes/InteracoesContent.tsx"
     ]
-   },
-   {
-    "sha": "11787fe",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)",
-    "files": [
-     "src/components/intel/IntelTourOverlay.tsx",
-     "src/components/intel/KeyboardMapOverlay.tsx",
-     "src/components/navigation/NavigationPatterns.tsx",
-     "src/components/search/VoiceSearchOverlay.tsx",
-     "src/hooks/__tests__/useFocusTrap.test.tsx",
-     "src/hooks/useFocusTrap.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494739,6 +494775,18 @@
     3
    ],
    [
+    "supabase/functions/_shared/whatsapp-channel.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/whatsapp-channel_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/smart-notify/index.ts",
+    2
+   ],
+   [
     "deno.lock",
     2
    ],
@@ -494747,19 +494795,15 @@
     2
    ],
    [
+    "supabase/functions/smart-notify/notification_state_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/smart-notify/provider_config_test.ts",
+    1
+   ],
+   [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/whatsapp-channel.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/whatsapp-channel_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-notify/index.ts",
     1
    ],
    [
@@ -494796,14 +494840,6 @@
    ],
    [
     "src/hooks/useMeetingSummary.ts",
-    1
-   ],
-   [
-    "src/hooks/useNextBestAction.ts",
-    1
-   ],
-   [
-    "src/lib/errorMessages.ts",
     1
    ]
   ]

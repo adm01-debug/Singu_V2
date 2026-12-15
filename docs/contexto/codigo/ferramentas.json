@@ -1384,10 +1384,6 @@
     "arquivos": 1
    },
    {
-    "host": "evolution.example.test",
-    "arquivos": 1
-   },
-   {
     "host": "example.supabase.co",
     "arquivos": 1
    },
@@ -1560,6 +1556,10 @@
     "arquivos": 1
    },
    {
+    "host": "tnnnlkbymytvtqngbbqh.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "tracking-apigateway.rte.com.br",
     "arquivos": 1
    },
@@ -1604,11 +1604,7 @@
     "arquivos": 1
    },
    {
-    "host": "zap.example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "zapp.example.test",
+    "host": "zapp.teste",
     "arquivos": 1
    }
   ],

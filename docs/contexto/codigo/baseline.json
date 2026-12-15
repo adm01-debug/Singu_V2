@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
+  "commit": "c284b8bc772273e15e18ffd33962f0d89023150a",
   "branch": "main",
-  "data_commit": "2026-12-14T21:41:20-03:00",
+  "data_commit": "2026-12-14T22:46:06-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "c284b8b",
+    "data": "2026-12-14",
+    "assunto": "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)"
+   },
    {
     "sha": "12ed3df",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "f43bc20",
     "data": "2026-12-14",
     "assunto": "fix(criterios): card le a fonte que a aba Comportamental grava (#800)"
-   },
-   {
-    "sha": "dd3eaef",
-    "data": "2026-12-14",
-    "assunto": "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)"
    }
   ],
   "arquivos_mudados_7d": 1385,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 146
+    "mudancas": 148
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 45
+    "mudancas": 44
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,14 +207,10 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 13
    },
    {
@@ -222,11 +218,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 12
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 11
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4930,
   "arquivos_codigo": 3019,
-  "linhas_codigo": 529486,
+  "linhas_codigo": 529543,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 250,
-   "linhas": 40037
+   "linhas": 40094
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -992,7 +992,7 @@
    "whatsapp-import"
   ],
   "edges_chamadas_sem_pasta": [
-   "integration-messages"
+   "external-send-message"
   ],
   "tabelas_sem_rls": [
    "audit_log_default",

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)",
    "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)",
    "fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)",
    "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)",
-   "fix(automacao): create_insight grava colunas reais de insights (#817)",
-   "chore(deps): bump the minor-and-patch group with 5 updates (#797)"
+   "fix(automacao): create_insight grava colunas reais de insights (#817)"
   ]
  },
  "pr_template": null,

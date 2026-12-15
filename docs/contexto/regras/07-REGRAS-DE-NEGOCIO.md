@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `12ed3dfa44` · branch `main` · 2026-12-15 00:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c284b8bc77` · branch `main` · 2026-12-15 02:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5547,7 +5547,7 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
-| … +102 linhas — lista completa em `context.json` | | |
+| … +104 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6465,7 +6465,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1079 linhas — lista completa em `context.json` | |
+| … +1081 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
