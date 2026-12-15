@@ -32,6 +32,11 @@ BEGIN
 END;
 $function$;
 
+-- Função utilitária interna: só o próprio banco (nas expressões destes UPDATEs e em
+-- policies/views) precisa dela. Sem o REVOKE, o Postgres deixa o EXECUTE para PUBLIC e o
+-- anon passa a poder chamá-la por /rest/v1/rpc — o gate de allowlist (tests/rls) barra isso.
+REVOKE ALL ON FUNCTION public.storage_object_path(text, text) FROM PUBLIC, anon;
+
 COMMENT ON FUNCTION public.storage_object_path(text, text) IS
   'Caminho do objeto dentro do bucket a partir de uma URL de storage (assinada, publica ou autenticada). Mesma regra de caminhoNoBucket em src/lib/storageUrls.ts.';
 
