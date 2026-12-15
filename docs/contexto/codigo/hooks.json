@@ -10066,7 +10066,7 @@
     "useVelocityMetrics",
     "useWeightedForecast"
    ],
-   "linhas": 309,
+   "linhas": 337,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10096,7 +10096,7 @@
     "src/pages/Index.tsx",
     "src/pages/Pipeline.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/usePlaybooks.ts",

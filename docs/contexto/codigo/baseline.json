@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c284b8bc772273e15e18ffd33962f0d89023150a",
+  "commit": "b2f3eb8943d881b2f98fe0d4d03bf4c5e920340b",
   "branch": "main",
-  "data_commit": "2026-12-14T22:46:06-03:00",
+  "data_commit": "2026-12-15T03:39:20Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b2f3eb8",
+    "data": "2026-12-15",
+    "assunto": "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)"
+   },
    {
     "sha": "c284b8b",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "720c805",
     "data": "2026-12-14",
     "assunto": "fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)"
-   },
-   {
-    "sha": "f43bc20",
-    "data": "2026-12-14",
-    "assunto": "fix(criterios): card le a fonte que a aba Comportamental grava (#800)"
    }
   ],
-  "arquivos_mudados_7d": 1385,
+  "arquivos_mudados_7d": 1388,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 133
+    "mudancas": 134
    },
    {
     "pasta": "src/components/ui",
@@ -218,15 +218,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 11
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4930,
-  "arquivos_codigo": 3019,
-  "linhas_codigo": 529543,
+  "arquivos_total": 4932,
+  "arquivos_codigo": 3020,
+  "linhas_codigo": 529616,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,9 +322,9 @@
   "hooks": 517,
   "edge_functions": 124,
   "tabelas": 589,
-  "migrations": 1284,
+  "migrations": 1285,
   "cron_jobs": 59,
-  "testes": 501,
+  "testes": 502,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -707,8 +707,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 673,
-   "linhas": 88005
+   "arquivos": 674,
+   "linhas": 88078
   },
   "src/integrations": {
    "arquivos": 3,

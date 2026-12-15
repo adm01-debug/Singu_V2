@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (253)",
+   "co-localizado (__tests__) (254)",
    "co-localizado (*.test) (174)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)",
    "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)",
    "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)",
    "fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)",
-   "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)",
-   "fix(automacao): create_insight grava colunas reais de insights (#817)"
+   "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c284b8bc77` · branch `main` · 2026-12-15 02:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2f3eb8943` · branch `main` · 2026-12-15 03:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5466,6 +5466,7 @@ _nenhum item encontrado_
 | `LIMITE` | `100` | `src/hooks/useNotificacoesLista.ts` |
 | `CHAVE_OPORTUNIDADES` | `'oportunidades-lista'` | `src/hooks/useOportunidades.ts` |
 | `PARCEIROS_PAGE_SIZE` | `25` | `src/hooks/useParceiros.ts` |
+| `ESTAGIO_SEM_NOME` | `'lead'` | `src/hooks/usePipeline.ts` |
 | `DEFAULT_SORT` | `'sugerido'` | `src/hooks/useProximosPassosFilters.ts` |
 | `JANELA_CONCLUSAO_MS` | `3000` | `src/hooks/useRageClickDetector.ts` |
 | `RAGE_THRESHOLD` | `5` | `src/hooks/useRageClickDetector.ts` |
@@ -5546,8 +5547,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `500` | `src/pages/mapa/relationshipScores.ts` |
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
-| `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
-| … +104 linhas — lista completa em `context.json` | | |
+| … +105 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6509,7 +6509,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5260 testes em 457 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5264 testes em 458 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6813,7 +6813,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
-| … +157 linhas — lista completa em `context.json` | | |
+| … +158 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7267,6 +7267,8 @@ _nenhum item encontrado_
 | * Mesma regra de `is_current` da avaliação DISC: vira a anterior antes de inserir. */ | `src/hooks/usePerfilRelacionamento.ts` |
 | * - SSR-safe: lê do storage apenas após o mount (evita mismatch de hidratação). | `src/hooks/usePersistentBoolean.ts` |
 | - SECURITY: callers that store user-specific state MUST include the user ID in `key` | `src/hooks/usePersistentBoolean.ts` |
+| * Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */ | `src/hooks/usePipeline.ts` |
+| negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em | `src/hooks/usePipeline.ts` |
 | * Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC | `src/hooks/usePipeline.ts` |
 | não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro | `src/hooks/usePipeline.ts` |
 | ').in('id', companyIds).limit(200) | `src/hooks/usePreContactBriefing.ts` |
@@ -7349,6 +7351,4 @@ _nenhum item encontrado_
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
-| * Mapa rota -> permissao da matriz RBAC (`permissions` x `role_permissions`). | `src/lib/routePermissions.ts` |
-| de permissao. O parametro `userRoles` segue na assinatura porque o chamador ja o | `src/lib/routePermissions.ts` |
-| … +330 linhas — lista completa em `context.json` | |
+| … +332 linhas — lista completa em `context.json` | |
