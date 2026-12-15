@@ -11,17 +11,18 @@
 --   * `disc_analysis_history` — so INSERT (src/hooks/useDISCAnalysis.ts:141) e SELECT
 --     (useDISCAnalysis.ts:257, RelatorioContato.tsx:72, DISCEvolutionTimeline.tsx:70).
 --   * `vak_analysis_history` — tem DELETE em uso: `clearContactAnalysis` apaga as
---     analises do contato antes de recalcular (src/hooks/useVAKAnalysis.ts:135).
+--     analises do contato antes de recalcular (src/hooks/useVAKAnalysis.ts:93). E tem
+--     UPDATE em uso: `validateVAK` grava `is_validated` e `user_feedback` na analise
+--     (src/hooks/useNLPAnalysisValidation.ts:14-18, botao de validar em
+--     src/components/crm/behavior/BehavioralAuditSubTab.tsx:120).
 --
 -- O que esta migration faz:
 --   1. `activities`, `weekly_reports`, `disc_analysis_history`: policy com cmd = ALL
 --      (que tambem autoriza UPDATE/DELETE) e substituida por um par SELECT + INSERT
 --      com as MESMAS expressoes e os MESMOS papeis, e depois sao removidas as policies
 --      de UPDATE e DELETE.
---   2. `vak_analysis_history`: so as policies explicitas de UPDATE saem. A de DELETE
---      fica — a tela usa (`clearContactAnalysis`). Se o DELETE vier de uma policy ALL,
---      ela fica intacta: nao existe "ALL sem UPDATE" no Postgres, e quebrar a tela
---      seria pior que manter o privilegio morto dessa tabela.
+--   2. `vak_analysis_history` NAO e tocada: a tabela tem UPDATE em uso (validar a
+--      analise) e DELETE em uso (limpar antes de recalcular). Fica como esta.
 --
 -- As policies sao achadas por pg_policies, nao por nome: o contrato e "tabela
 -- append-only nao tem policy de UPDATE/DELETE", nao um nome especifico.
@@ -64,15 +65,13 @@ BEGIN
       alvo.tablename, alvo.policyname, alvo.qual, alvo.with_check;
   END LOOP;
 
-  -- 2. Sai toda policy de UPDATE (as quatro tabelas) e de DELETE (as append-only)
+  -- 2. Sai toda policy de UPDATE e de DELETE das append-only (nao inclui vak)
   FOR alvo IN
     SELECT tablename, policyname, cmd
     FROM pg_policies
     WHERE schemaname = 'public'
-      AND (
-        (tablename = ANY (tabelas || ARRAY['vak_analysis_history']) AND cmd = 'UPDATE')
-        OR (tablename = ANY (tabelas) AND cmd = 'DELETE')
-      )
+      AND tablename = ANY (tabelas)
+      AND cmd IN ('UPDATE', 'DELETE')
     ORDER BY tablename, policyname
   LOOP
     EXECUTE format('DROP POLICY %I ON public.%I', alvo.policyname, alvo.tablename);
