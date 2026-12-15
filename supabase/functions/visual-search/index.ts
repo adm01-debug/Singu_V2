@@ -3,6 +3,7 @@ import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5 });
 
@@ -89,7 +90,12 @@ async function analyzeImageWithAI(imageDataUrl: string): Promise<{
   const data = await resp.json();
   const args = data?.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments;
   if (!args) throw new Error("AI did not return structured output");
-  return JSON.parse(args);
+  return parseToolArguments<{
+    description: string;
+    keywords: string[];
+    category: string | null;
+    dominant_colors: string[];
+  }>(args);
 }
 
 Deno.serve(async (req) => {
@@ -189,7 +195,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     console.error("visual-search error:", e);
     const msg = e instanceof Error ? e.message : "Unknown error";
-    const status = msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : 500;
+    const status = e instanceof AiToolJsonError ? 502 : msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : 500;
     return new Response(JSON.stringify({ error: msg }), {
       status,
       headers: { ...cors, "Content-Type": "application/json" },
