@@ -64,6 +64,10 @@ INSERT INTO _definer_auth(sig) VALUES
 -- checam auth.uid()/papel por dentro e helpers de RLS que só devolvem dado do próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES
   ('rodizio_definir_liberado(p_liberado boolean)'),
+  -- Tetos ajustáveis (migration 20261216090000): helper de autorização e RPC de escrita,
+  -- as duas checam auth.uid()/papel internamente e revogam PUBLIC e anon.
+  ('fn_rodizio_teto_pode_alterar(uuid)'),
+  ('rodizio_teto_definir(text,integer)'),
   ('fn_usuario_app_id()'),
   ('carteira_proteger(p_customer_id uuid)'),
   ('carteira_desproteger(p_customer_id uuid)'),
