@@ -109,3 +109,9 @@ BEGIN
   );
 END;
 $function$;
+
+-- ─────────────── Grants ───────────────
+-- Sem chamador de app nem cron: EXECUTE revogado de anon e authenticated.
+-- Produção já está assim (has_function_privilege = false para os dois, 2026-12-15).
+REVOKE EXECUTE ON FUNCTION public.compute_revops_kpis(uuid, date, date) FROM anon;
+GRANT EXECUTE ON FUNCTION public.compute_revops_kpis(uuid, date, date) TO authenticated;
