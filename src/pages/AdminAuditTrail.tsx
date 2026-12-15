@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { carregarEntradasAuditoria } from '@/lib/admin-audit-trail';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
@@ -19,7 +20,6 @@ import {
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
-import { fetchAuditEntries } from '@/lib/auditTrailQuery';
 
 const ACTION_CONFIG: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   INSERT: { label: 'Criação', icon: Plus, color: 'text-success' },
@@ -29,6 +29,8 @@ const ACTION_CONFIG: Record<string, { label: string; icon: React.ElementType; co
 };
 
 const ENTITY_LABELS: Record<string, string> = {
+  contact_cadence_audit: 'Cadência de Contato',
+  interactions_audit: 'Interações (auditoria detalhada)',
   contacts: 'Contatos',
   companies: 'Empresas',
   interactions: 'Interações',
@@ -55,7 +57,7 @@ export default function AdminAuditTrail() {
 
   const { data: entries = [], isLoading } = useQuery({
     queryKey: ['audit-trail', entityFilter, actionFilter, periodFilter],
-    queryFn: () => fetchAuditEntries({ entityFilter, actionFilter, periodFilter }),
+    queryFn: async () => carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter }),
     staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
