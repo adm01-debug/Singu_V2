@@ -17,20 +17,10 @@ import {
   FileText, Download, Search, ChevronDown, Clock, Plus, Pencil, Trash2,
   Filter, RefreshCw
 } from 'lucide-react';
-import { formatDistanceToNow, format, subDays } from 'date-fns';
+import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
-
-type AuditEntry = {
-  id: string;
-  entity_type: string;
-  entity_id: string;
-  action: string;
-  old_data: Record<string, unknown> | null;
-  new_data: Record<string, unknown> | null;
-  user_id: string;
-  created_at: string;
-};
+import { fetchAuditEntries } from '@/lib/auditTrailQuery';
 
 const ACTION_CONFIG: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   INSERT: { label: 'Criação', icon: Plus, color: 'text-success' },
@@ -68,7 +58,11 @@ export default function AdminAuditTrail() {
 
   const { data: entries = [], isLoading } = useQuery({
     queryKey: ['audit-trail', entityFilter, actionFilter, periodFilter],
+<<<<<<< HEAD
     queryFn: async () => carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter }),
+=======
+    queryFn: () => fetchAuditEntries({ entityFilter, actionFilter, periodFilter }),
+>>>>>>> f0c79607b (feat(admin): auditoria exibe cadencia e interacoes do contato)
     staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
