@@ -289,11 +289,16 @@ BEGIN
 END;
 $function$;
 
--- Mesma ACL de antes (CREATE OR REPLACE mantinha; DROP + CREATE perde).
+-- ACL na assinatura nova (11 argumentos, a mesma de 20261213190000): DROP + CREATE perde a antiga,
+-- entao o grant e reconcedido aqui. Sem anon: este RPC nao esta entre as RPCs publicas e
+-- tests/rls/functions_authenticated_allowlist.sql recusa anon em SECURITY DEFINER. O Zapp chama
+-- pelo servidor (service_role); quem chama com JWT de usuario continua na allowlist de authenticated.
 REVOKE ALL ON FUNCTION public.sync_interaction_from_zapp(
   text, text, text, text, text, text, text, integer, integer, text, text, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.sync_interaction_from_zapp(
+  text, text, text, text, text, text, text, integer, integer, text, text, text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.sync_interaction_from_zapp(
-  text, text, text, text, text, text, text, integer, integer, text, text, text) TO anon, authenticated, service_role;
+  text, text, text, text, text, text, text, integer, integer, text, text, text) TO authenticated, service_role;
 
 COMMENT ON FUNCTION public.sync_interaction_from_zapp(
   text, text, text, text, text, text, text, integer, integer, text, text, text) IS
