@@ -6,9 +6,9 @@ on:
   pull_request:
     branches: [main]
 
-# Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como o
-# gate RLS (tests/rls/run.sh) e os testes E2E batem no MESMO banco de producao e no MESMO
-# usuario E2E, execucoes simultaneas disputavam o advisory lock `singu-rls-gate` e o login,
+# Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como os
+# testes E2E batem no MESMO banco de producao e no MESMO usuario E2E (o gate RLS passou a rodar
+# no banco descartavel do job rls-descartavel), execucoes simultaneas disputavam o advisory lock `singu-rls-gate` e o login,
 # derrubando o job de PRs que nem tocavam no codigo em questao.
 # cancel-in-progress so em PR: um run de push em main nunca e cancelado.
 concurrency:
@@ -243,32 +243,46 @@ jobs:
       - name: Run unit tests with coverage
         run: npm run test:coverage
 
-      - name: Run RLS matrix tests (anon / user_a / user_b / user_admin)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGPORT: ${{ secrets.PGPORT }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-          RLS_USER_A: ${{ secrets.RLS_USER_A }}
-          RLS_USER_B: ${{ secrets.RLS_USER_B }}
-          RLS_USER_ADMIN: ${{ secrets.RLS_USER_ADMIN }}
-        run: bash tests/rls/run.sh
-
-      - name: RLS coverage (public.* tables must have RLS + policy)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGPORT: ${{ secrets.PGPORT }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql
-
       - name: Check bundle size budget
         run: node scripts/check-bundle-size.mjs
 
       - name: Lighthouse CI (performance budgets)
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx --yes @lhci/cli@0.13.x autorun
+
+  # Matriz RLS e cobertura de RLS num PostgreSQL efêmero, SEM REDE, montado com todas as migrations do
+  # checkout (scripts/ci/banco-descartavel.sh). Antes estes dois passos rodavam no banco de PRODUÇÃO
+  # (aplicavam as migrations da PR em transação, seguravam advisory lock com pg_sleep e rodavam as
+  # fixtures entre os usuários). Agora não usam segredo nenhum e não tocam a produção.
+  rls-descartavel:
+    name: Matriz RLS e cobertura (banco descartável)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '20'
+
+      - name: Banco descartável (stub + todas as migrations, sem rede)
+        run: bash scripts/ci/banco-descartavel.sh singu-ci-descartavel
+
+      - name: Run RLS matrix tests (anon / user_a / user_b / user_admin)
+        env:
+          PGHOST: banco-descartavel
+          PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
+          PSQL_DESCARTAVEL_DIRS: ${{ github.workspace }}/tests/rls
+        run: PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash tests/rls/run.sh
+
+      - name: RLS coverage (public.* tables must have RLS + policy)
+        env:
+          PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
+        run: PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql
+
+      - name: Remover o banco descartável
+        if: always()
+        run: docker rm -fv singu-ci-descartavel >/dev/null 2>&1 || true
