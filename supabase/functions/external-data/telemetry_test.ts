@@ -2,15 +2,6 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { recordTelemetry, severityOf, telemetryRow } from './telemetry.ts';
 import { withHandler } from '../_shared/edge-test-harness.ts';
 
-/** A gravação é aguardada antes da resposta, mas o canal até o backend falso pode atrasar: espera curta evita flake. */
-async function esperarAte(condicao: () => boolean, rotulo: string, limiteMs = 3000): Promise<void> {
-  const inicio = performance.now();
-  while (!condicao()) {
-    if (performance.now() - inicio > limiteMs) throw new Error(`tempo esgotado esperando ${rotulo}`);
-    await new Promise(resolve => setTimeout(resolve, 25));
-  }
-}
-
 Deno.test('severity acompanha o limite dos SLOs do RUNBOOK', () => {
   assertEquals(severityOf(0, 200), 'normal');
   assertEquals(severityOf(1999, 200), 'normal');
@@ -59,7 +50,9 @@ Deno.test('handler grava telemetria de leitura e não derruba a resposta se a gr
     const url = new URL(req.url);
     if (req.method === 'POST' && url.pathname.endsWith('/query_telemetry')) {
       const corpo = await req.json();
-      gravadas.push(...(Array.isArray(corpo) ? corpo : [corpo]));
+      // O handler grava duas telemetrias por leitura: recordTelemetry e a amostrada
+      // recordQueryTelemetry. Filtrar pelos campos desta impede que a outra ocupe a vaga.
+      gravadas.push(...(Array.isArray(corpo) ? corpo : [corpo]).filter((linha) => linha?.severity !== 'info'));
       return insertFalha ? new Response('indisponivel', { status: 503 }) : Response.json([], { status: 201 });
     }
     if (req.method === 'GET') return Response.json([{ id: 'contato-1' }]);
@@ -68,7 +61,7 @@ Deno.test('handler grava telemetria de leitura e não derruba a resposta se a gr
     const ok = await submit({ operation: 'select', table: 'contacts' }, { Authorization: 'Bearer usuario-teste' });
     assertEquals(ok.status, 200);
     await ok.body?.cancel();
-    await esperarAte(() => gravadas.length === 1, 'primeira telemetria');
+    assertEquals(gravadas.length, 1);
     assertEquals(gravadas[0].operation, 'select');
     assertEquals(gravadas[0].table_name, 'contacts');
     assertEquals(gravadas[0].severity, 'normal');
@@ -78,7 +71,8 @@ Deno.test('handler grava telemetria de leitura e não derruba a resposta se a gr
     const aindaOk = await submit({ operation: 'select', table: 'contacts' }, { Authorization: 'Bearer usuario-teste' });
     assertEquals(aindaOk.status, 200);
     await aindaOk.body?.cancel();
-    await esperarAte(() => gravadas.length === 2, 'segunda telemetria');
+    // A gravação falhou (503) e mesmo assim a resposta saiu 200: a telemetria não vira erro do usuário.
+    assertEquals(gravadas.length, 2);
   }, false, (base) => ({ EXTERNAL_SUPABASE_URL: base, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste' }));
 });
 
@@ -102,7 +96,8 @@ Deno.test('conflito de versão conta no SLO de 409 com severidade normal', async
       { Authorization: 'Bearer usuario-teste' });
     assertEquals(conflito.status, 409);
     await conflito.body?.cancel();
-    const linha = gravadas.find((g) => g.operation === 'update_with_version');
+    assertEquals(gravadas.length, 1);
+    const linha = gravadas[0];
     assertEquals(linha?.error_message, '409 concurrent_edit');
     assertEquals(linha?.severity, 'normal');
   }, false, (base) => ({ EXTERNAL_SUPABASE_URL: base, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste' }));
