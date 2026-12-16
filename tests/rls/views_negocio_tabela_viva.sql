@@ -131,9 +131,12 @@ BEGIN
   -- transação revertida, com `authenticated` já exercitando RLS nos testes
   -- anteriores; sem esta garantia o INSERT abaixo reprova por FK.
   RESET ROLE;
-  INSERT INTO public.profiles (id, email, full_name, is_active)
-  VALUES (v_owner, v_owner::text || '@fixture.local', 'QA view negocio dono', true),
-         (v_other, v_other::text || '@fixture.local', 'QA view negocio outro', true)
+  -- profiles.full_name é GENERATED ALWAYS (first_name + last_name) desde a
+  -- migration 20261013033427: escrever nele aborta o teste em produção. O nome
+  -- não é afirmado em lugar nenhum aqui, então só id, email e is_active entram.
+  INSERT INTO public.profiles (id, email, is_active)
+  VALUES (v_owner, v_owner::text || '@fixture.local', true),
+         (v_other, v_other::text || '@fixture.local', true)
   ON CONFLICT (id) DO NOTHING;
   SET LOCAL ROLE authenticated;
 
