@@ -37,6 +37,17 @@ COMMENT ON FUNCTION public.fn_carteira_minhas_empresas() IS
   'RLS: ids das empresas da carteira do próprio chamador (customers.vendedor_id = fn_usuario_app_id() e proteções ativas). Regra do dono de 06/12/2026.';
 
 -- ── companies ──
+-- companies_* e contacts_* "qualquer logado lê/cria/altera/apaga" (auth.uid() IS NOT NULL) existem só no
+-- repositório: na produção já tinham sido removidas (medido em 16/12/2026). Contradizem a regra de 06/12;
+-- na produção estes DROP não mudam nada. Criar segue pelas policies de dono; apagar, só admin.
+DROP POLICY IF EXISTS companies_select ON public.companies;
+DROP POLICY IF EXISTS companies_insert ON public.companies;
+DROP POLICY IF EXISTS companies_update ON public.companies;
+DROP POLICY IF EXISTS companies_delete ON public.companies;
+DROP POLICY IF EXISTS contacts_select ON public.contacts;
+DROP POLICY IF EXISTS contacts_insert ON public.contacts;
+DROP POLICY IF EXISTS contacts_update ON public.contacts;
+DROP POLICY IF EXISTS contacts_delete ON public.contacts;
 DROP POLICY IF EXISTS companies_carteira_select ON public.companies;
 CREATE POLICY companies_carteira_select ON public.companies FOR SELECT TO authenticated USING (id IN (SELECT public.fn_carteira_minhas_empresas()));
 DROP POLICY IF EXISTS companies_carteira_update ON public.companies;
