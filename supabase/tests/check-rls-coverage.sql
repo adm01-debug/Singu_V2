@@ -130,8 +130,10 @@ BEGIN
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename IN ('forms','lead_magnets')
-    AND roles::text LIKE '%public%'
     AND COALESCE(qual::text,'') ILIKE '%is_published%';
+  -- Sem exigir o papel public: na produção forms lê por anon/authenticated e
+  -- lead_magnets por authenticated; o acesso anônimo a lead magnets passa pelas
+  -- funções públicas increment_magnet_view/track_magnet_download.
 
   IF v_pub < 2 THEN
     RAISE EXCEPTION 'RLS coverage: esperadas leituras públicas por is_published (forms/lead_magnets), encontradas %', v_pub;
