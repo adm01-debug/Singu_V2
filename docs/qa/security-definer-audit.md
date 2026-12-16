@@ -2,7 +2,14 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 195 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12, +17 em 2026-12-13)
+## Baseline atual — 202 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17)
+
+O +4 de 2026-12-17 é medição, não DEFINER novo desta branch: em 13/12 a produção tinha 167 DEFINERs, e hoje
+ela já responde com objetos de migrations que continuam **pendentes** no ledger (parado em
+`20261210213000`) — `restore_contact`, `rodizio_tetos` e `eventos_painel_resumo` existem no banco com a
+versão ainda não registrada. A contagem no estado "banco + as 47 pendentes" é 202 antes e depois de
+aplicá-las, então o número vem da produção, não de trabalho desta branch.
+
 
 O +17 de 2026-12-13 é dívida de contagem, não DEFINER novo: as três PRs que entraram na main às 17:07
 de 12/12 (#662 `1124ec9`, #694 `c302115`, #701 `b76c255`) trouxeram DEFINERs que não foram somados aqui.

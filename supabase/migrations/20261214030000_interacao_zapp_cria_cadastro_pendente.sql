@@ -45,8 +45,33 @@ $pre$;
 
 -- A assinatura muda (entra p_contact_name). DROP + CREATE e obrigatorio: sem o
 -- DROP, o CREATE deixaria DUAS sobrecargas e qual delas responde fica implicito.
-DROP FUNCTION IF EXISTS public.sync_interaction_from_zapp(
-  text, text, text, text, text, text, text, integer, integer, text, text);
+--
+-- O DROP e pelo NOME, nao por uma lista fixa de 11 tipos: producao ja tem a
+-- sobrecarga de 12 argumentos (text x7 + integer x2 + text x3, com p_contact_name
+-- no fim, recuperada por 20261207240000) e dropar so a de 11 deixava as duas no
+-- ar -- o CREATE abortava com "function already exists with same argument types",
+-- o ledger nunca saia de 20261210213000 e o gate de toda PR nascia vermelho
+-- (runs 49709065300 e 49714834433). Nenhuma chamada posicional chega a 12
+-- argumentos, entao dropar tudo o que se chama sync_interaction_from_zapp nao
+-- quebra chamador: o CREATE abaixo e o unico que fica.
+DO $drop$
+DECLARE
+  alvo record;
+  assinatura text;
+BEGIN
+  FOR alvo IN
+    SELECT p.oid
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = 'sync_interaction_from_zapp'
+  LOOP
+    assinatura := alvo.oid::regprocedure;
+    EXECUTE format('DROP FUNCTION %s', assinatura);
+    RAISE NOTICE 'sync_interaction_from_zapp: removida a sobrecarga %', assinatura;
+  END LOOP;
+END
+$drop$;
 
 CREATE FUNCTION public.sync_interaction_from_zapp(
   p_phone text,

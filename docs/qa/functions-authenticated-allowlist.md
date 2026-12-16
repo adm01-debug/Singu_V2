@@ -167,6 +167,11 @@ as invoca; só `service_role` (e o dono) mantêm `EXECUTE`.
 | `sdr_qualificar_cliente(uuid, integer, integer, text, text)` | Fluxo legado ERP/CRM |
 | `transferir_cliente(uuid, integer, text, integer, text)` | Fluxo legado ERP/CRM |
 
+### ♻️ Desfazer exclusão de contato — atualização de 2026-12-12
+| Assinatura | Validação |
+|---|---|
+| `restore_contact(p_contact_id uuid)` | `SECURITY DEFINER` com escopo `user_id = auth.uid()` no `UPDATE`: contato de outro dono volta `success=false` em vez de restaurar; só limpa `deleted_at`; revogada de `PUBLIC` e `anon`. Chamada pelo Undo do toast destrutivo (`src/hooks/useRestoreEntity.ts`) quando a policy de `UPDATE` esconde a linha excluída. |
+
 ## Governança
 
 1. Nova função em `public.*` **não** recebe `EXECUTE` a `authenticated` por padrão.
