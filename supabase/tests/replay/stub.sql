@@ -21,12 +21,16 @@ DROP FUNCTION IF EXISTS auth.role() CASCADE;
 DROP FUNCTION IF EXISTS auth.email() CASCADE;
 CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE
   AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+-- Como no Supabase: a sessão chega em request.jwt.claim.<campo> ou no JSON request.jwt.claims.
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
-  AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),
+                        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid $$;
 CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE
-  AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon') $$;
+  AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''),
+                        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', 'anon') $$;
 CREATE OR REPLACE FUNCTION auth.email() RETURNS text LANGUAGE sql STABLE
-  AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.email', true), ''), '') $$;
+  AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.email', true), ''),
+                        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email', '') $$;
 
 CREATE TABLE IF NOT EXISTS auth.users (
   instance_id uuid, id uuid PRIMARY KEY DEFAULT gen_random_uuid(), aud varchar(255),
