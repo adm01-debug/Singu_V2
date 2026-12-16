@@ -35,8 +35,12 @@ printf -- '-- normalizado\n'
 EOF
 
   # sleep falso: registra quanto esperaria e devolve na hora, para o teste nao demorar.
+  # O passo de 1s e a espera pelo lock do gate (a sessao do lock roda em segundo plano e,
+  # com a maquina carregada, chega depois da primeira checagem): nao e retentativa e nao
+  # entra na conta, senao o teste falha ao acaso.
   cat > "$RAIZ/bin/sleep" <<EOF
 #!/usr/bin/env bash
+[ "\$1" = 1 ] && exit 0
 printf '%s\n' "\$1" >> "$RAIZ/esperas"
 EOF
 
