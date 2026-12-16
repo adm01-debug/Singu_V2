@@ -54,11 +54,21 @@ renumeradas). Blob não encontrado → comparação textual com o equivalente na
 
 ## O que continua pendente (não é perda — é divergência conhecida)
 
-`20261208200000_nota_fornecedor_dd137.sql` está registrada no ledger de produção, mas a
-tabela `public.notas_fornecedor` **não existe** no banco. Nenhuma função, migration ou
-arquivo do repositório referencia essa tabela, então a ausência não quebra nada hoje; a
-migration fica registrada sem efeito até a tabela ser criada em produção por quem detém o
-DDL (regra 8).
+Verificado em 16/12/2026: a migration `20261208200000_nota_fornecedor_dd137.sql` está
+aplicada **por inteiro** em produção — as colunas `supplier_evaluations.nota_rapidez_resposta`
+e `nota_flexibilidade` existem e as chaves de peso estão gravadas
+(`PESO_SCORE_PRAZO=30`, `QUALIDADE=25`, `PRECO=20`, `RAPIDEZ=15`, `FLEXIBILIDADE=10`,
+`ENTREGA=0`, `FORNECEDOR_NOTA_BLOQUEIO_ABAIXO=50`).
+
+A tabela `public.notas_fornecedor` **não existe** e isso não é pendência dessa migration: o
+próprio cabeçalho dela diz "nao cria tabela nem policy — as colunas herdam a RLS de
+`supplier_evaluations`". A nota do fornecedor é calculada por `fn_recalcular_supplier_score` a
+partir das avaliações, não de uma tabela própria. Nenhum arquivo do repositório referencia
+`notas_fornecedor`, então não há trabalho interrompido a terminar aqui.
+
+**Correção de registro:** a auditoria anterior desta mesma rodada (passos 2 e 3 do plano de
+16/12) afirmou que a DD-137 "está registrada mas a tabela nunca foi criada". A tabela nunca foi
+o objetivo; a migration está completa em produção.
 
 ## Como reverter
 
