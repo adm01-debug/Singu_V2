@@ -41,9 +41,9 @@ BEGIN
   RAISE NOTICE 'OK rotinas de aviso';
 
   -- 1b. histórico de lead: mudar etapa grava em public.lead_history
-  INSERT INTO public.pipelines(name) VALUES ('Prova lote2') RETURNING id INTO v_pipe;
-  INSERT INTO public.pipeline_stages(pipeline_id, name, order_index) VALUES (v_pipe, 'A', 1) RETURNING id INTO v_st1;
-  INSERT INTO public.pipeline_stages(pipeline_id, name, order_index) VALUES (v_pipe, 'B', 2) RETURNING id INTO v_st2;
+  INSERT INTO public.pipelines(nome) VALUES ('Prova lote2') RETURNING id INTO v_pipe;
+  INSERT INTO public.pipeline_stages(pipeline_id, nome, ordem) VALUES (v_pipe, 'A', 1) RETURNING id INTO v_st1;
+  INSERT INTO public.pipeline_stages(pipeline_id, nome, ordem) VALUES (v_pipe, 'B', 2) RETURNING id INTO v_st2;
   INSERT INTO public.leads(pipeline_id, stage_id, owner_id, created_by_id) VALUES (v_pipe, v_st1, vend, vend) RETURNING id INTO v_lead;
   PERFORM set_config('request.jwt.claim.sub', vend::text, true);
   PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', vend, 'role', 'authenticated')::text, true);
