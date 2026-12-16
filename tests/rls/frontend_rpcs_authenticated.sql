@@ -25,6 +25,7 @@ RETURNING set_config('rls.deal', id::text, true);
 -- que exercitar, então o teste se declara pulado em vez de falhar por shape do banco alvo.
 CREATE TABLE IF NOT EXISTS rpc_skip (motivo text);
 TRUNCATE rpc_skip;
+\echo DEBUG-SKIP-RPC
 INSERT INTO rpc_skip
 SELECT 'sem deal de prova — public.deals.titulo é NOT NULL no banco alvo'
 WHERE coalesce(current_setting('rls.deal', true), '') = '';
@@ -53,7 +54,7 @@ BEGIN
            set_config('request.jwt.claims', json_build_object('sub', _uid, 'role', 'authenticated')::text, true);
   $$;
 
-  E'\echo ''TEST: dono executa as 15 RPCs do frontend'''
+  -- TEST: dono executa as 15 RPCs do frontend
   SELECT pg_temp.act_as(current_setting('rls.owner'));
   SET LOCAL ROLE authenticated;
   DO $$
@@ -114,7 +115,7 @@ BEGIN
   END $$;
   RESET ROLE;
 
-  E'\echo ''TEST: admin executa as RPCs administrativas'''
+  -- TEST: admin executa as RPCs administrativas
   SELECT pg_temp.act_as(coalesce(nullif(current_setting('rls.admin'), ''), '00000000-0000-0000-0000-000000000000'));
   SET LOCAL ROLE authenticated;
   DO $$
@@ -129,7 +130,7 @@ BEGIN
   END $$;
   RESET ROLE;
 
-  E'\echo ''TEST: outro usuário autenticado não acessa dados do dono pelas RPCs'''
+  -- TEST: outro usuário autenticado não acessa dados do dono pelas RPCs
   SELECT pg_temp.act_as(current_setting('rls.user_b'));
   SET LOCAL ROLE authenticated;
   DO $$
@@ -181,7 +182,7 @@ BEGIN
     RAISE NOTICE '✅ dados do dono intactos após tentativas de outro usuário';
   END $$;
 
-  E'\echo ''TEST: anon não executa as RPCs do frontend autenticado'''
+  -- TEST: anon não executa as RPCs do frontend autenticado
   SET LOCAL ROLE anon;
   DO $$
   DECLARE

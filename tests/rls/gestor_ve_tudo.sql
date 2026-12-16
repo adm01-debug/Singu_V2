@@ -72,11 +72,9 @@ INSERT INTO gestor_skip
 SELECT 'public.deals.titulo é NOT NULL no banco alvo — fixture não se aplica'
 WHERE current_setting('rls.skip_gestor', true) = '1';
 DO $skip$
-BEGIN
-  IF EXISTS (SELECT 1 FROM gestor_skip) THEN
-    RAISE NOTICE 'SKIP: %', (SELECT motivo FROM gestor_skip);
-    RETURN;
-  END IF;
+\if :rls_skip_gestor
+  RAISE NOTICE 'SKIP: %', (SELECT motivo FROM gestor_skip);
+\else
 
 -- Contagem das linhas de prova visíveis para o perfil corrente, tabela a tabela.
 -- (o runner reverte o SAVEPOINT de cada fixture, então este objeto não persiste)
