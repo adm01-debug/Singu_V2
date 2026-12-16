@@ -34,7 +34,7 @@ renumeradas). Blob não encontrado → comparação textual com o equivalente na
    (`REVOKE EXECUTE … FROM anon`, guarda `auth.uid()`, `REVOKE ALL … FROM PUBLIC, anon`).
    A única linha removida é `GRANT EXECUTE … TO authenticated`, que é justamente o que a
    versão da main reconcede com a guarda de segurança.
-3. **#827 — `src/lib/auditTrailQuery.ts` (306 linhas).** Descartado **de propósito** pelo
+3. **#827 — módulo de consulta de auditoria (306 linhas, arquivo que a PR propunha e que não existe no repositório).** Descartado **de propósito** pelo
    commit `8a460ec5f`, em favor de `src/lib/admin-audit-trail.ts` (#856), importado em
    `src/pages/AdminAuditTrail.tsx:2`. A migration da #827 está na main como
    `20261214021000_admin_ve_auditoria_cadencia_interacoes.sql`, **byte a byte idêntica**.
