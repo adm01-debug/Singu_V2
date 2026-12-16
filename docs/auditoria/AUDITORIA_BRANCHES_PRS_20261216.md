@@ -52,13 +52,51 @@ renumeradas). Blob não encontrado → comparação textual com o equivalente na
    `zz_rt_pol` (objeto do #576) foi **removida de propósito** por
    `20261206120000_zz_rt_pol_drop.sql`: era resquício de teste, sem consumidor.
 
+## Segunda varredura (mesmo dia, apos a #874)
+
+Refeita do zero sobre `main` em `3ea60624e`, cruzando as 63 branches remotas reais com as
+500 PRs mergeadas mais recentes:
+
+| Situação | Quantidade | Conclusão |
+|---|---|---|
+| Branches não contidas na `main` | 63 | 15 têm PR mergeada (squash: o commit da branch nunca entra na main) — 14 conferidas por blob, 0 arquivos exclusivos |
+| Branches sem PR mergeada | 48 (+ `contexto`) | 47 sem um único blob exclusivo; `claude/fix-drift-estrutura-261216-1430` era a única com conteúdo ainda não publicado |
+| PRs abertas | 1 (#883) | era exatamente essa branch — trabalhada e mergeada como #885 |
+
+Resultado: **nenhum trabalho inédito ficou para trás.** A migration
+`20261216240000_alinha_estrutura_com_a_producao.sql` (1.408 blocos condicionais) e os 4 testes
+da #883 estão na `main` desde `8d914bdcc` (#885). A #883 foi fechada e a branch dela preservada
+na tag `arquivo/2026-12-16/fix-drift-estrutura-261216-1430`.
+
+Verificações feitas antes do merge: `BEGIN`/`COMMIT` único com `ROLLBACK` no dry-run
+(`PSQL_EXIT=0`), nenhum `TRUNCATE`/`DELETE` de dados, `DROP COLUMN` só em colunas que a produção
+não tem e que nenhum código lê (`useCompanies.ts` deriva `name`/`city`/`state`/`phone` de
+`nome_crm`, `company_addresses` e `company_phones`).
+
+## Worktrees locais
+
+50 worktrees removidos (46 via `git worktree remove`, 4 diretórios sem `.git`) e
+`msg_e2e.txt`. Os 4 sem `.git` não tinham nenhum arquivo mais novo que a `main`; mesmo assim
+foram salvos antes de apagar na tag `arquivo/2026-12-16/worktrees-orfaos-sem-git`
+(`content.tar.gz`). De ~2,7 GB para 151 MB, sobrando só os worktrees ativos.
+
 ## O que continua pendente (não é perda — é divergência conhecida)
 
-`20261208200000_nota_fornecedor_dd137.sql` está registrada no ledger de produção, mas a
-tabela `public.notas_fornecedor` **não existe** no banco. Nenhuma função, migration ou
-arquivo do repositório referencia essa tabela, então a ausência não quebra nada hoje; a
-migration fica registrada sem efeito até a tabela ser criada em produção por quem detém o
-DDL (regra 8).
+Verificado em 16/12/2026: a migration `20261208200000_nota_fornecedor_dd137.sql` está
+aplicada **por inteiro** em produção — as colunas `supplier_evaluations.nota_rapidez_resposta`
+e `nota_flexibilidade` existem e as chaves de peso estão gravadas
+(`PESO_SCORE_PRAZO=30`, `QUALIDADE=25`, `PRECO=20`, `RAPIDEZ=15`, `FLEXIBILIDADE=10`,
+`ENTREGA=0`, `FORNECEDOR_NOTA_BLOQUEIO_ABAIXO=50`).
+
+A tabela `public.notas_fornecedor` **não existe** e isso não é pendência dessa migration: o
+próprio cabeçalho dela diz "nao cria tabela nem policy — as colunas herdam a RLS de
+`supplier_evaluations`". A nota do fornecedor é calculada por `fn_recalcular_supplier_score` a
+partir das avaliações, não de uma tabela própria. Nenhum arquivo do repositório referencia
+`notas_fornecedor`, então não há trabalho interrompido a terminar aqui.
+
+**Correção de registro:** a auditoria anterior desta mesma rodada (passos 2 e 3 do plano de
+16/12) afirmou que a DD-137 "está registrada mas a tabela nunca foi criada". A tabela nunca foi
+o objetivo; a migration está completa em produção.
 
 ## Como reverter
 
