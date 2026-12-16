@@ -543,16 +543,29 @@ $function$;
 
 
 -- ── 3. Histórico de lead: a tabela estava no esquema arquivado e o gatilho de leads falhava ──
+-- Na produção a tabela existe em _dormant (criada fora das migrations); em banco novo ela não existe.
 DO $mv$
 BEGIN
   IF to_regclass('public.lead_history') IS NULL AND to_regclass('_dormant.lead_history') IS NOT NULL THEN
     ALTER TABLE _dormant.lead_history SET SCHEMA public;
   END IF;
 END $mv$;
+CREATE TABLE IF NOT EXISTS public.lead_history (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  lead_id uuid NOT NULL REFERENCES public.leads(id) ON DELETE CASCADE,
+  campo character varying(100) NOT NULL,
+  valor_anterior text,
+  valor_novo text,
+  stage_anterior_id uuid REFERENCES public.pipeline_stages(id),
+  stage_novo_id uuid REFERENCES public.pipeline_stages(id),
+  changed_by uuid,
+  changed_at timestamp with time zone DEFAULT now(),
+  observacao text
+);
 DROP POLICY IF EXISTS dormant_deny_all_lead_history ON public.lead_history;
 ALTER TABLE public.lead_history ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.lead_history FROM anon, authenticated;
-GRANT SELECT ON public.lead_history TO authenticated;
+GRANT SELECT, INSERT ON public.lead_history TO authenticated;
 GRANT ALL ON public.lead_history TO service_role;
 DROP POLICY IF EXISTS lead_history_select ON public.lead_history;
 CREATE POLICY lead_history_select ON public.lead_history FOR SELECT TO authenticated
@@ -562,11 +575,20 @@ CREATE POLICY lead_history_select ON public.lead_history FOR SELECT TO authentic
               AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid())))
     OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
   );
+-- o gatilho roda como quem altera o lead (INVOKER, sem DEFINER novo): grava só histórico de lead
+-- que o próprio usuário pode alterar (mesma regra de public.leads) ou admin
+DROP POLICY IF EXISTS lead_history_insert ON public.lead_history;
+CREATE POLICY lead_history_insert ON public.lead_history FOR INSERT TO authenticated
+  WITH CHECK (
+    EXISTS (SELECT 1 FROM public.leads l
+            WHERE l.id = lead_history.lead_id
+              AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid())))
+    OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
+  );
 CREATE INDEX IF NOT EXISTS idx_lead_history_lead_id ON public.lead_history (lead_id);
 CREATE OR REPLACE FUNCTION public.registrar_lead_history()
  RETURNS trigger
  LANGUAGE plpgsql
- SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 BEGIN
@@ -589,7 +611,6 @@ BEGIN
 END;
 $function$;
 
-REVOKE EXECUTE ON FUNCTION public.registrar_lead_history() FROM PUBLIC, anon, authenticated;
 
 -- ── 4. create_notification: duas sobrecargas casavam com os mesmos argumentos nomeados (a API não
 --       escolhe). A de 9 argumentos grava colunas que não existem; fica preservada com outro nome. ──
@@ -601,6 +622,25 @@ BEGIN
   END IF;
 END $rn$;
 REVOKE EXECUTE ON FUNCTION public.create_notification_legado(uuid, character varying, character varying, text, character varying, uuid, text, character varying, jsonb) FROM PUBLIC, anon, authenticated;
+-- A versão em uso (7 argumentos) existia só na produção, criada fora das migrations: passa a constar do
+-- repositório com o mesmo corpo (na produção é idempotente).
+CREATE OR REPLACE FUNCTION public.create_notification(p_user_id uuid, p_type text, p_title text, p_message text DEFAULT NULL::text, p_entity_type text DEFAULT NULL::text, p_entity_id uuid DEFAULT NULL::uuid, p_action_url text DEFAULT NULL::text)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_id uuid;
+BEGIN
+  PERFORM public.assert_self_user_id(p_user_id);
+  INSERT INTO notifications (user_id, type, title, message, entity_type, entity_id, action_url)
+  VALUES (p_user_id, p_type, p_title, p_message, p_entity_type, p_entity_id, p_action_url)
+  RETURNING id INTO v_id;
+  RETURN v_id;
+END;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.create_notification(uuid, text, text, text, text, uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.create_notification(uuid, text, text, text, text, uuid, text) TO authenticated, service_role;
 
 -- ── 5. Leituras amplas demais ──
 -- activity_feed: cada um vê o próprio; gestor e admin veem todos.
@@ -731,8 +771,22 @@ REVOKE ALL ON reporting.mv_daily_stats FROM anon;
 REVOKE INSERT, UPDATE, DELETE, TRUNCATE, MAINTAIN ON reporting.mv_daily_stats FROM authenticated;
 SELECT cron.schedule('singu-reporting-kpis-diario', '50 3 * * *',
   'SELECT public.refresh_daily_kpis(); SELECT public.refresh_daily_stats();');
-SELECT public.refresh_daily_kpis();
-SELECT public.refresh_daily_stats();
+-- carga imediata (CONCURRENTLY exige matview populada e índice único; em banco novo ela nasce vazia e sem índice)
+DO $kpi$
+BEGIN
+  IF (SELECT ispopulated FROM pg_matviews WHERE schemaname = 'reporting' AND matviewname = 'mv_daily_kpis')
+     AND EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = 'reporting.mv_daily_kpis'::regclass AND i.indisunique AND i.indpred IS NULL) THEN
+    PERFORM public.refresh_daily_kpis();
+  ELSE
+    REFRESH MATERIALIZED VIEW reporting.mv_daily_kpis;
+  END IF;
+  IF (SELECT ispopulated FROM pg_matviews WHERE schemaname = 'reporting' AND matviewname = 'mv_daily_stats')
+     AND EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = 'reporting.mv_daily_stats'::regclass AND i.indisunique AND i.indpred IS NULL) THEN
+    PERFORM public.refresh_daily_stats();
+  ELSE
+    REFRESH MATERIALIZED VIEW reporting.mv_daily_stats;
+  END IF;
+END $kpi$;
 
 COMMIT;
 
