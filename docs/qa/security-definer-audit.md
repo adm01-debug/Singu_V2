@@ -2,7 +2,13 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 202 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17)
+## Baseline atual — 203 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16)
+
+O +1 de 2026-12-16 é `fn_carteira_minhas_empresas()` (`20261216220000_carteira_visibilidade_do_vendedor`): helper
+de RLS que devolve só os ids das empresas da carteira do próprio chamador (`customers.vendedor_id =
+fn_usuario_app_id()` e proteções ativas). DEFINER porque `customers` e `carteira_protecoes` não são legíveis
+pelo vendedor; `search_path = public, pg_catalog`; `EXECUTE` só para `authenticated`/`service_role`; na
+allowlist de `tests/rls/functions_authenticated_allowlist.sql`.
 
 O +4 de 2026-12-17 é medição, não DEFINER novo desta branch: em 13/12 a produção tinha 167 DEFINERs, e hoje
 ela já responde com objetos de migrations que continuam **pendentes** no ledger (parado em
