@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50e59fa425` · branch `main` · 2026-12-16 03:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ff4ba1422` · branch `main` · 2026-12-16 11:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
 | `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +701 linhas — lista completa em `context.json` | | | |
+| … +703 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -613,7 +613,7 @@
 | `cidades` | `ibge_code, nome, estado_ibge, uf, mesorregiao, microrregiao, regiao_imediata, regiao_intermediaria, latitude, longitude, created_at` | `(1100288, 'Rolim de Moura', 11, 'RO', 'Leste Rondoniense', 'Cacoal', 'Cacoal', 'Ji-Paraná', NULL, NULL, '2026-02-14 15:03:07.919579+00') ON CONFLICT DO NOTHING` | `supabase/migrations/20261207430000_seed_catalogos_referencia.sql` |
 | `cidades` | `ibge_code, nome, estado_ibge, uf, mesorregiao, microrregiao, regiao_imediata, regiao_intermediaria, latitude, longitude, created_at` | `(1100296, 'Santa Luzia D''Oeste', 11, 'RO', 'Leste Rondoniense', 'Cacoal', 'Cacoal', 'Ji-Paraná', NULL, NULL, '2026-02-14 15:03:07.919579+00') ON CONFLICT DO NOTHING` | `supabase/migrations/20261207430000_seed_catalogos_referencia.sql` |
 | `cidades` | `ibge_code, nome, estado_ibge, uf, mesorregiao, microrregiao, regiao_imediata, regiao_intermediaria, latitude, longitude, created_at` | `(1100304, 'Vilhena', 11, 'RO', 'Leste Rondoniense', 'Vilhena', 'Vilhena', 'Ji-Paraná', NULL, NULL, '2026-02-14 15:03:07.919579+00') ON CONFLICT DO NOTHING` | `supabase/migrations/20261207430000_seed_catalogos_referencia.sql` |
-| … +5587 linhas — lista completa em `context.json` | | | |
+| … +5588 linhas — lista completa em `context.json` | | | |
 
 ## Auditoria de consistência (código × schema) — trate como NÃO VERIFICADO
 
@@ -901,7 +901,7 @@
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
 | tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
 | rls | `calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
-| rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts` |
+| rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts`<br>`src/hooks/useRodizioTetos.ts` |
 | rls | `crm_automation_logs`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | rls | `crm_automation_reprocess_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | rls | `customer_health_scores`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/pages/mapa/relationshipScores.ts` |
@@ -921,7 +921,7 @@
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| … +100 linhas — lista completa em `context.json` | | |
+| … +96 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -1017,7 +1017,7 @@
 - `webhook_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_dormant.deals.sla_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 474/586 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 475/587 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

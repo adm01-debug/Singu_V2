@@ -8302,6 +8302,16 @@
    "src/hooks/useRodizioAcoes.ts",
    "src/lib/carteiraTextos.ts"
   ],
+  "src/components/rodizio-acoes/TetosRodizioCard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/rodizioTetos.regras.ts",
+   "src/hooks/useRodizioTetos.ts"
+  ],
   "src/components/rodizio-acoes/VincularBitrixCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10627,7 +10637,8 @@
   "src/hooks/useDocuments.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/storageUrls.ts"
   ],
   "src/hooks/useDuplicateContacts.ts": [
    "src/hooks/useAuth.tsx",
@@ -11623,6 +11634,11 @@
    "src/lib/rodizioRpc.ts",
    "src/types/rodizio.ts"
   ],
+  "src/hooks/useRodizioTetos.ts": [
+   "src/hooks/rodizioTetos.regras.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useRoutingMetrics.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -12223,7 +12239,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useIsAdmin.ts",
-   "src/lib/admin-audit-trail.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/AdminAutomacoes.tsx": [
    "src/components/ui/badge.tsx",
@@ -12809,6 +12825,7 @@
    "src/components/views/SavedViewsBar.tsx",
    "src/hooks/useAccessibleToast.ts",
    "src/hooks/useActionToast.ts",
+   "src/hooks/useBulkSelection.ts",
    "src/hooks/useCompanies.ts",
    "src/hooks/useContacts.ts",
    "src/hooks/useDebounce.ts",
@@ -13031,6 +13048,7 @@
    "src/components/ui/view-mode-switcher.tsx",
    "src/components/views/SavedViewsBar.tsx",
    "src/hooks/useActionToast.ts",
+   "src/hooks/useBulkSelection.ts",
    "src/hooks/useCompanies.ts",
    "src/hooks/useCompanyFilterOptions.ts",
    "src/hooks/useContacts.ts",
@@ -13885,6 +13903,7 @@
    "src/components/rodizio-acoes/ChaveGeralRodizioCard.tsx",
    "src/components/rodizio-acoes/DiagnosticoFuncoesCard.tsx",
    "src/components/rodizio-acoes/RotacionarClienteCard.tsx",
+   "src/components/rodizio-acoes/TetosRodizioCard.tsx",
    "src/components/rodizio-acoes/VincularBitrixCard.tsx",
    "src/components/ui/tabs.tsx"
   ],
@@ -14774,6 +14793,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/check-health-alerts/health_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts",
    "supabase/functions/check-health-alerts/health.ts"
   ],
   "supabase/functions/check-health-alerts/index.ts": [
@@ -14988,7 +15008,8 @@
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/external-data/database.ts",
    "supabase/functions/external-data/mutations.ts",
-   "supabase/functions/external-data/tables.ts"
+   "supabase/functions/external-data/tables.ts",
+   "supabase/functions/external-data/telemetry.ts"
   ],
   "supabase/functions/external-data/mutations.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -14999,6 +15020,13 @@
    "supabase/functions/external-data/audit.ts",
    "supabase/functions/external-data/database.ts",
    "supabase/functions/external-data/tables.ts"
+  ],
+  "supabase/functions/external-data/telemetry.ts": [
+   "supabase/functions/_shared/best-effort-write.ts"
+  ],
+  "supabase/functions/external-data/telemetry_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts",
+   "supabase/functions/external-data/telemetry.ts"
   ],
   "supabase/functions/ficha360-conversation-summary/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -15165,6 +15193,7 @@
    "supabase/functions/_shared/validation-owner.ts"
   ],
   "supabase/functions/playbook-generator/index.ts": [
+   "supabase/functions/_shared/ai-tool-json.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"

@@ -827,8 +827,9 @@
    ],
    "tabelas": [
     "audit_log",
-    "contact_relatives_audit",
+    "contact_cadence_audit",
     "error_logs",
+    "interactions_audit",
     "sync_log"
    ],
    "rpcs": [
@@ -843,7 +844,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -3720,6 +3721,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -3801,7 +3803,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -5456,6 +5458,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -5537,7 +5540,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -6944,6 +6947,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -7025,7 +7029,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -8021,6 +8025,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -8102,7 +8107,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -9446,6 +9451,7 @@
     "persist_lead_score_results",
     "predict_churn",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -9541,7 +9547,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1202
+   "arquivos_puxados": 1204
   },
   {
    "protegida": true,
@@ -10609,6 +10615,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -10695,7 +10702,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 950
+   "arquivos_puxados": 951
   },
   {
    "protegida": true,
@@ -12354,6 +12361,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -12435,7 +12443,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -13648,6 +13656,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -13729,7 +13738,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -14740,6 +14749,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -14821,7 +14831,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 881
+   "arquivos_puxados": 882
   },
   {
    "protegida": true,
@@ -15998,6 +16008,7 @@
     "reschedule_followup",
     "reschedule_visit",
     "restore_company",
+    "restore_contact",
     "schedule_visit",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -16088,7 +16099,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 977
+   "arquivos_puxados": 979
   },
   {
    "protegida": true,
@@ -17089,6 +17100,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -17170,7 +17182,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -18787,6 +18799,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -18868,7 +18881,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -20090,6 +20103,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -20171,7 +20185,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -21171,6 +21185,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -21252,7 +21267,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -22630,6 +22645,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -22711,7 +22727,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -24824,6 +24840,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -24905,7 +24922,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -25902,6 +25919,7 @@
     "log_audit",
     "persist_lead_score_results",
     "restore_company",
+    "restore_contact",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
@@ -25983,7 +26001,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -28182,11 +28200,13 @@
     "useCallback",
     "useContext",
     "useDefinirRodizioLiberado",
+    "useDefinirTetoRodizio",
     "useDeviceDetection",
     "useDiagnosticoFunctions",
     "useEffect",
     "useErrorReporter",
     "useEstadoRotacao",
+    "useHistoricoTetos",
     "useIsAdmin",
     "useLocation",
     "useMemo",
@@ -28196,6 +28216,7 @@
     "useQueryClient",
     "useRef",
     "useRodizioLiberado",
+    "useRodizioTetos",
     "useRotacionarCliente",
     "useRpcCatalog",
     "useRunRpc",
@@ -28207,12 +28228,15 @@
     "useBuscarClientesRodizio",
     "useBuscarEmpresas",
     "useDefinirRodizioLiberado",
+    "useDefinirTetoRodizio",
     "useDeviceDetection",
     "useDiagnosticoFunctions",
     "useErrorReporter",
     "useEstadoRotacao",
+    "useHistoricoTetos",
     "useIsAdmin",
     "useRodizioLiberado",
+    "useRodizioTetos",
     "useRotacionarCliente",
     "useRpcCatalog",
     "useRunRpc",
@@ -28223,13 +28247,15 @@
     "config_regras_negocio",
     "customer_rotation_state",
     "customers",
-    "error_logs"
+    "error_logs",
+    "rodizio_teto_historico"
    ],
    "rpcs": [
     "has_role",
     "rodizio_closer_rotacionar_cliente",
     "rodizio_definir_liberado",
     "rodizio_sdr_rotacionar_cliente",
+    "rodizio_teto_definir",
     "sync_bitrix_company",
     "validar_functions_implementacao"
    ],
@@ -28244,7 +28270,7 @@
     "sdr",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,

@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1289,
+ "migrations": 1310,
  "seeds": [],
  "avisos": [
-  "402 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "410 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -502,6 +502,7 @@
   "api_error",
   "api_success",
   "apply_cnpj_enrichment",
+  "apply_retention_policies",
   "apply_template",
   "approve_commission",
   "approve_follow_up",
@@ -671,6 +672,7 @@
   "compare_with_last_week",
   "complete_followup",
   "complete_reminder",
+  "complete_reminder_simples",
   "complete_sequence_email_delivery",
   "complete_task_batch",
   "complete_task_v3",
@@ -713,6 +715,7 @@
   "create_quick_interaction",
   "create_reactivation_campaign",
   "create_reminder",
+  "create_reminder_vinculos",
   "create_sales_opportunity",
   "create_smart_reminder",
   "create_task",
@@ -791,12 +794,14 @@
   "export_bi_interactions",
   "export_companies_batch",
   "export_companies_csv",
+  "export_companies_csv_filtros",
   "export_companies_csv_format",
   "export_companies_csv_v2",
   "export_companies_full",
   "export_company_full",
   "export_company_json",
   "export_contacts_csv",
+  "export_contacts_csv_por_empresa",
   "export_contacts_to_csv",
   "export_customer_data_lgpd",
   "export_deals_full",
@@ -851,11 +856,13 @@
   "fn_check_supplier_score_alerts",
   "fn_company_regime_tributario_sync",
   "fn_contato_de_empresa_reprovada_ic",
+  "fn_contatos_de_empresa_reprovada_ic",
   "fn_cooperativa_indicadores_append_only",
   "fn_cron_daily_endpoint",
   "fn_eh_gestor_ou_admin",
   "fn_eh_inteligencia_comercial",
   "fn_empresa_reprovada_ic",
+  "fn_etapa_slug",
   "fn_evento_cadastro_em_carga",
   "fn_evento_contato_dados",
   "fn_evento_empresa_dados",
@@ -864,6 +871,7 @@
   "fn_homologar_fornecedor",
   "fn_ingest_asia_hg_batch",
   "fn_listar_colegas",
+  "fn_negocio_em_jogo",
   "fn_pode_ver_reprovadas_ic",
   "fn_promote_kit_components_batch",
   "fn_proximo_closer",
@@ -873,6 +881,7 @@
   "fn_regime_tributario_label",
   "fn_rodizio_cliente_retido",
   "fn_rodizio_sem_vaga_teto",
+  "fn_rodizio_teto_pode_alterar",
   "fn_rodizio_trava_motivo",
   "fn_sales_activities_xp",
   "fn_sales_desfecho_e_xp",
@@ -1123,6 +1132,7 @@
   "get_daily_alerts_summary",
   "get_daily_productivity",
   "get_daily_summary",
+  "get_daily_summary_vendedor",
   "get_dashboard_data",
   "get_dashboard_summary",
   "get_data_cleanup_tasks",
@@ -1707,6 +1717,7 @@
   "resolver_alertas_por_compra",
   "respond_to_proposal",
   "restore_company",
+  "restore_contact",
   "resume_sequence_email",
   "rodizio_aplicar_onda",
   "rodizio_aprovar_bloqueio",
@@ -1720,6 +1731,9 @@
   "rodizio_sdr_rotacionar_cliente",
   "rodizio_segmentar_carteira",
   "rodizio_sugerir_distribuicao",
+  "rodizio_teto_definir",
+  "rodizio_teto_historico_so_acrescimo",
+  "rodizio_tetos",
   "rpc_plan_structure",
   "run_custom_report",
   "sanitize_cnpj",
@@ -3804,6 +3818,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_rodizio_teto_historico_append_only",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "rodizio_teto_historico",
+   "funcao": "rodizio_teto_historico_so_acrescimo"
+  },
+  {
    "nome": "trg_rpc_plan_changed",
    "quando": "before",
    "evento": "insert",
@@ -4587,6 +4608,12 @@
    "migration": "20261206210500_empresa_nova_vendedor_validacao_ic.sql"
   },
   {
+   "nome": "singu-edge-abm-account-scorer",
+   "agenda": "42 * * * *",
+   "migration": "20261214010000_cron_intent_abm.sql",
+   "chama_edge": "abm-account-scorer"
+  },
+  {
    "nome": "singu-edge-automation-runner",
    "agenda": "7-59/30 * * * *",
    "migration": "20261205181000_cron_automation_runner.sql",
@@ -4611,6 +4638,12 @@
    "chama_edge": "client-notifications"
   },
   {
+   "nome": "singu-edge-connection-anomaly-detector",
+   "agenda": "27 */6 * * *",
+   "migration": "20261214010000_cron_intent_abm.sql",
+   "chama_edge": "connection-anomaly-detector"
+  },
+  {
    "nome": "singu-edge-cs-health-recalc",
    "agenda": "40 5 * * *",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
@@ -4621,6 +4654,12 @@
    "agenda": "10 6 * * *",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
    "chama_edge": "forecast-snapshot-cron"
+  },
+  {
+   "nome": "singu-edge-intent-aggregator",
+   "agenda": "12 * * * *",
+   "migration": "20261214010000_cron_intent_abm.sql",
+   "chama_edge": "intent-aggregator"
   },
   {
    "nome": "singu-edge-lead-score-cron",
@@ -4699,6 +4738,22 @@
    "agenda": "* * * * *",
    "migration": "20261213231500_barramento_kit_0155_despachante.sql",
    "chama_edge": "eventos-despachante"
+  },
+  {
+   "nome": "singu-generate-auto-alerts-daily",
+   "agenda": "20 7 * * *",
+   "migration": "20261214000006_cron_geracao_alertas_crm.sql"
+  },
+  {
+   "nome": "singu-generate-daily-alerts-crm",
+   "agenda": "30 7 * * *",
+   "migration": "20261214000007_dedupe_e_cron_generate_daily_alerts.sql",
+   "chama_edge": "intent-aggregator"
+  },
+  {
+   "nome": "singu-generate-smart-alerts-daily",
+   "agenda": "10 7 * * *",
+   "migration": "20261214000006_cron_geracao_alertas_crm.sql"
   },
   {
    "nome": "singu-relatorios-agendados-diario",
@@ -10280,7 +10335,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "audit-analytics"
    ],
@@ -21686,7 +21741,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -23469,7 +23524,9 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "objection-handler"
+   ],
    "triggers": [
     "log_contact_behavior_change",
     "update_contact_behavior_updated_at"
@@ -23825,11 +23882,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contact_communication_style": {
    "colunas": {
@@ -25709,7 +25766,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "objection-handler"
+   ],
    "triggers": [
     "log_contact_personality_change",
     "tr_check_mbti_consistency",
@@ -25885,6 +25944,11 @@
     {
      "nome": "idx_contact_phones_whatsapp",
      "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contact_phones_whatsapp_key",
+     "colunas": "public.whatsapp_phone_key(numero_normalizado",
      "unico": false
     }
    ],
@@ -48912,11 +48976,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "inventory_levels": {
    "colunas": {
@@ -63624,7 +63688,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "_shared"
+    "_shared",
+    "external-data"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -67410,6 +67475,91 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "rodizio_teto_historico": {
+   "colunas": {
+    "alterado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "alterado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "alterado_por_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "valor_anterior": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_novo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "rodizio_teto_historico_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261216090000_rodizio_tetos_ajustaveis.sql",
+   "colunas_types": {
+    "alterado_em": "string",
+    "alterado_por": "string | null",
+    "alterado_por_nome": "string | null",
+    "chave": "string",
+    "id": "number",
+    "valor_anterior": "string | null",
+    "valor_novo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_rodizio_teto_historico_append_only"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "role_permissions": {
    "colunas": {
@@ -81166,7 +81316,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "bitrix-outbound"
    ],
@@ -94267,7 +94417,7 @@
   },
   {
    "nome": "complete_reminder_simples",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -94357,7 +94507,7 @@
   },
   {
    "nome": "create_reminder_vinculos",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -94522,7 +94672,7 @@
   },
   {
    "nome": "export_companies_csv_filtros",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -94557,7 +94707,7 @@
   },
   {
    "nome": "export_contacts_csv_por_empresa",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -95131,6 +95281,11 @@
    "usada_em": 3
   },
   {
+   "nome": "restore_contact",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "rodizio_closer_rotacionar_cliente",
    "definida": true,
    "usada_em": 1
@@ -95142,6 +95297,11 @@
   },
   {
    "nome": "rodizio_sdr_rotacionar_cliente",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rodizio_teto_definir",
    "definida": true,
    "usada_em": 1
   },

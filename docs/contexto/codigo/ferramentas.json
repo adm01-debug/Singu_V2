@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2802)",
-   "SQL (1504)",
+   "TypeScript (2811)",
+   "SQL (1527)",
    "Markdown (193)",
-   "Shell (151)",
+   "Shell (154)",
    "JavaScript (150)",
    "Python (81)",
    "JSON (26)",
@@ -185,7 +185,8 @@
     "scripts/check-edge-cors.mjs",
     "scripts/check-orphan-modules.mjs",
     "scripts/check-promo-tarefas.mjs",
-    "scripts/migration/functions/secrets-leak-scan.sh"
+    "scripts/migration/functions/secrets-leak-scan.sh",
+    "scripts/migration/verify/psql-com-retry_test.sh"
    ],
    "npm_scripts": [
     "build",

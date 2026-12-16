@@ -6,12 +6,12 @@
    "src/pages (156)"
   ],
   "componentes": [
-   "src/components (1100)",
+   "src/components (1101)",
    "src/pages (184)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (489)",
+   "src/hooks (491)",
    "src/components (16)",
    "src/stores (4)"
   ],
@@ -21,14 +21,14 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (255)",
+   "co-localizado (__tests__) (258)",
    "co-localizado (*.test) (174)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/migration (179)",
+   "scripts/migration (181)",
    "scripts/bitrix (17)",
    "scripts/conversas (16)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1293)"
+  ".tsx (1294)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)",
+   "feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)",
    "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)",
    "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)",
-   "fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)",
-   "fix(db): whatsapp_phone_key volta a ser executavel por authenticated (#867)",
-   "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)"
+   "fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)"
   ]
  },
  "pr_template": null,

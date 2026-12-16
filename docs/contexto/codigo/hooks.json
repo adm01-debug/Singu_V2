@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 517,
+ "total": 519,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1826,6 +1826,29 @@
     "src/components/enrichment/BulkRevalidateCard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBulkSelection.ts",
+   "hooks_exportados": [
+    "useBulkSelection"
+   ],
+   "linhas": 87,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/Contatos.tsx",
+    "src/pages/Empresas.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBusinessAlerts.ts",
@@ -4525,7 +4548,7 @@
    "hooks_exportados": [
     "useConversationalSearch"
    ],
-   "linhas": 246,
+   "linhas": 248,
    "dominio": "hooks",
    "tabelas": [
     "companies",
@@ -5524,7 +5547,7 @@
    "hooks_exportados": [
     "useDocuments"
    ],
-   "linhas": 113,
+   "linhas": 116,
    "dominio": "hooks",
    "tabelas": [
     "documents"
@@ -11160,11 +11183,12 @@
    "hooks_exportados": [
     "useRestoreEntity"
    ],
-   "linhas": 94,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
-    "restore_company"
+    "restore_company",
+    "restore_contact"
    ],
    "edges": [],
    "hooks_internos": [
@@ -11177,7 +11201,7 @@
     "src/pages/Contatos.tsx",
     "src/pages/Empresas.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useResumoOperacional.ts",
@@ -11474,6 +11498,35 @@
    "usado_por_arquivos": [
     "src/components/lead-routing/tabs/RoutingMetricsTab.tsx",
     "src/components/lead-routing/tabs/RoutingRulesTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRodizioTetos.ts",
+   "hooks_exportados": [
+    "useDefinirTetoRodizio",
+    "useHistoricoTetos",
+    "useRodizioTetos"
+   ],
+   "linhas": 73,
+   "dominio": "hooks",
+   "tabelas": [
+    "config_regras_negocio",
+    "rodizio_teto_historico"
+   ],
+   "rpcs": [
+    "rodizio_teto_definir"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/rodizio-acoes/TetosRodizioCard.tsx"
    ],
    "coberto_por_testes": 0
   },

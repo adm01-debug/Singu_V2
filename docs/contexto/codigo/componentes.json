@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1293,
+ "total": 1294,
  "orfaos": 2,
  "nomes_duplicados": {
   "ABM": [
@@ -15693,6 +15693,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/rodizio-acoes/TetosRodizioCard.tsx",
+   "exports": [
+    "TetosRodizioCard"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "dominio": "components/rodizio-acoes",
+   "hooks_locais": [
+    "useDefinirTetoRodizio",
+    "useHistoricoTetos",
+    "useRodizioTetos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/rodizio-acoes/VincularBitrixCard.tsx",
    "exports": [
     "VincularBitrixCard"
@@ -17246,7 +17264,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -17280,7 +17298,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 659,
+   "usado_por": 660,
    "orfao": false
   },
   {
@@ -17295,7 +17313,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 716,
+   "usado_por": 717,
    "orfao": false
   },
   {
@@ -17330,7 +17348,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 738,
+   "usado_por": 739,
    "orfao": false
   },
   {
@@ -17595,7 +17613,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 314,
+   "usado_por": 315,
    "orfao": false
   },
   {
@@ -18102,7 +18120,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 301,
+   "usado_por": 302,
    "orfao": false
   },
   {
@@ -18890,12 +18908,17 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 307,
+   "linhas": 418,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "audit_log",
+    "contact_cadence_audit",
+    "interactions_audit",
+    "sync_log"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -19847,7 +19870,7 @@
     "Contatos"
    ],
    "export_default": "Contatos",
-   "linhas": 423,
+   "linhas": 422,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",
@@ -20168,7 +20191,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 327,
+   "linhas": 326,
    "dominio": "pages",
    "hooks_locais": [
     "useActionToast",
@@ -21530,7 +21553,7 @@
     "RodizioAcoes"
    ],
    "export_default": "RodizioAcoes",
-   "linhas": 34,
+   "linhas": 35,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

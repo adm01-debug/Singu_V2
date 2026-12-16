@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50e59fa425` · branch `main` · 2026-12-16 03:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ff4ba1422` · branch `main` · 2026-12-16 11:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1350 linhas — lista completa em `context.json` | | | | | | |
+| … +1351 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5124 linhas — lista completa em `context.json` | | |
+| … +5130 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +61 linhas — lista completa em `context.json` | | | | |
+| … +62 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1166,7 +1166,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `enroll_contact_in_workflow` | Forbidden | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `get_marketing_funnel_stats` | Forbidden | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `get_score_explicability` | Contact not found | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
-| `compute_revops_kpis` | Forbidden | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `evaluate_mql` | Contact not found | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `move_deal_atomic` | Deal não encontrado: % | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `move_deal_atomic` | Transição de % para % não permitida por política de negócio | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
@@ -1388,7 +1387,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product_sku_primeiro` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +106 linhas — lista completa em `context.json` | | |
+| `create_territory` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2210,7 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
 | EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
-| … +115 linhas — lista completa em `context.json` | | |
+| … +116 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3397,7 +3397,7 @@ _nenhum item encontrado_
 | `vw_dashboard_vendedor` | `SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, sum( CASE WHEN (cu.cliente_ativado AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ativos, sum( CASE WHEN ((NOT cu.cliente_ativado) AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ex_clientes, sum( CASE WHEN (NOT cu.ja_comprou) THEN 1 ELS …` |
 | `vw_dashboard_vendedor_v2` | `WITH metricas_base AS ( SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, count(*) FILTER (WHERE (cu.cliente_ativado = true)) AS ativos, count(*) FILTER (WHERE ((cu.cliente_ativado = false) AND (cu.ja_comprou = true))) AS ex_clientes, count(*) FILTER (WHERE ((cu.cliente_ati …` |
 | `vw_deal_velocity_benchmark` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, co.ramo …` |
-| `vw_deals_full` | `SELECT d.id, d.codigo, d.titulo, d.pipeline_id, d.stage_id, d.status, d.company_id, d.contact_id, d.lead_id, d.source_id, d.valor, d.valor_mensal_recorrente, d.desconto_percentual, d.desconto_valor, d.valor_final, d.probabilidade, d.valor_ponderado, d.data_previsao_fechamento, d.data_fechamento, d.o …` |
+| `vw_deals_full` | `SELECT d.id, NULL::varchar AS codigo, d.titulo, ps.pipeline_id, ps.id AS stage_id, d.status, d.company_id, d.contact_id, NULL::uuid AS lead_id, NULL::uuid AS source_id, d.valor, NULL::numeric AS valor_mensal_recorrente, NULL::numeric AS desconto_percentual, NULL::numeric AS desconto_valor, d.valor A …` |
 | `vw_disc_compatibility` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS contact_email, da.primary_profile AS contact_disc, da.d_score AS conta …` |
 | `vw_emotional_trend_by_contact` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, ets.tre …` |
 | `vw_empresa_historico_completo` | `SELECT c.id AS company_id, cust.id AS customer_id, c.bitrix_company_id, c.nome_crm AS empresa, c.cnpj, c.created_at AS data_cadastro_sistema, c.bitrix_created_at AS data_cadastro_bitrix, c.created_by_id AS cadastrado_por, c.status AS status_empresa, cust.cliente_ativado, cust.ja_comprou, CASE WHEN ( …` |
@@ -3405,7 +3405,7 @@ _nenhum item encontrado_
 | `vw_empresas_hierarquia` | `SELECT co.id, co.nome_crm AS empresa, co.cnpj, ge.nome AS grupo_economico, ge.tipo AS tipo_grupo, co.is_matriz, matriz.nome_crm AS matriz_nome, co.tipo_cooperativa, central.nome_crm AS central_nome, singular.nome_crm AS singular_nome, CASE WHEN (co.tipo_cooperativa = 'CENTRAL'::text) THEN 'Central C …` |
 | `vw_eq_dashboard` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, COALESCE(co.nome_crm, co.razao_social) AS company_name, eq.eq_score, eq.eq_level, eq.communication_style, ets.trend_direction AS emotional_trend, ets.avg_sentiment_score, cma.recommended_t …` |
 | `vw_eq_evolution` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, eq.eq_s …` |
-| `vw_forecast_mensal` | `SELECT date_trunc('month'::text, (d.data_previsao_fechamento)::timestamp with time zone) AS mes, d.pipeline_id, p.nome AS pipeline_nome, d.owner_id, count(*) AS total_deals, sum(d.valor_final) AS valor_total, sum(d.valor_ponderado) AS valor_ponderado, avg(d.probabilidade) AS probabilidade_media FROM …` |
+| `vw_forecast_mensal` | `SELECT date_trunc('month', (d.previsao_fechamento)::timestamptz) AS mes, ps.pipeline_id, p.nome AS pipeline_nome, d.user_id AS owner_id, count(*) AS total_deals, sum(d.valor) AS valor_total, sum(round(coalesce(d.valor, 0) * coalesce(d.probabilidade, 0) / 100.0, 2)) AS valor_ponderado, avg(d.probabil …` |
 | `vw_grupos_economicos_resumo` | `SELECT ge.id AS grupo_id, ge.nome AS grupo_economico, ge.tipo AS tipo_grupo, count(co.id) AS total_empresas, sum( CASE WHEN (co.tipo_cooperativa = 'CENTRAL'::text) THEN 1 ELSE 0 END) AS centrais, sum( CASE WHEN (co.tipo_cooperativa = 'SINGULAR'::text) THEN 1 ELSE 0 END) AS singulares, sum( CASE WHEN …` |
 | `vw_historico_alertas` | `SELECT ai.id AS alerta_id, ai.vendedor_id, ai.vendedor_nome, c.nome_crm AS empresa, ai.tipo_alerta, ai.severidade, ai.dias_sem_compra, ai.valor_em_risco, ai.status, ai.data_referencia AS data_alerta, ai.created_at, ai.resolvido_em, ai.resolvido_por_nome, ai.observacao_resolucao, CASE WHEN (ai.resolv …` |
 | `vw_historico_carteira` | `SELECT coh.id, coh.customer_id, coh.company_id, coh.vendedor_id, coh.data_inicio, coh.data_fim, coh.motivo_entrada, coh.motivo_saida, coh.registrado_por_id, coh.registrado_por_nome, coh.observacoes, coh.created_at, coh.updated_at, c.nome_crm AS empresa_nome, c.cnpj AS empresa_cnpj FROM (public.custo …` |
@@ -3418,7 +3418,7 @@ _nenhum item encontrado_
 | `vw_matriz_filiais` | `SELECT matriz.id AS matriz_id, matriz.nome_crm AS matriz_nome, matriz.cnpj AS matriz_cnpj, ge.nome AS grupo_economico, count(filial.id) AS total_filiais, string_agg(filial.nome_crm, ', '::text ORDER BY filial.nome_crm) AS filiais FROM ((public.companies matriz LEFT JOIN public.companies filial ON (( …` |
 | `vw_notification_dashboard` | `SELECT p.id AS user_id, p.email, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND (n.is_dismissed = false))) AS unread_notifications, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = fals …` |
 | `vw_pending_notifications` | `SELECT n.id, n.user_id, n.notification_type, n.category, n.priority, n.title, n.message, n.icon, n.contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, n.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, n.action_url, n.action_label, n.sc …` |
-| `vw_pipeline_stats` | `SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE (l.deleted_at IS NULL)) AS total_leads, count(DISTINCT d.id) FILTER (WHERE ((d.deleted_at IS NULL) AND (d.status = 'aberto'::public.de …` |
+| `vw_pipeline_stats` | `SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE l.deleted_at IS NULL) AS total_leads, count(DISTINCT d.id) AS total_deals, COALESCE(sum(d.valor), 0::numeric) AS valor_total, COALESCE …` |
 | `vw_primeiro_ativador` | `SELECT DISTINCT ON (ce.customer_id) ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS primeiro_ativador_id, ce.executado_por_nome AS primeiro_ativador_nome, ce.data_evento AS data_primeira_ativacao FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.compan …` |
 | `vw_quem_ativou` | `SELECT ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS ativador_id, ce.executado_por_nome AS ativador_nome, ce.data_evento AS data_ativacao, ce.evento_tipo, ce.observacoes FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.company_id = c.id))) WHERE (ce …` |
 | `vw_quem_inativou` | `SELECT ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS inativador_id, ce.executado_por_nome AS inativador_nome, ce.data_evento AS data_inativacao, ce.motivo AS motivo_inativacao, ce.observacoes FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.company_ …` |
@@ -4191,6 +4191,10 @@ _nenhum item encontrado_
 - **validarImportacao(e: EntradaImportacao)** — `src/hooks/relatoriosAgendadosRegras.ts`
   ```
   const nome = validarNome(e.nome, 'O nome da importação'); const entidade = ENTIDADES_IMPORTACAO.find((x) => x === e.entidade); if (!entidade) throw new ErroDeRegra('Tipo de dado inválido para importação.'); if (!e.arquivo.trim()) throw new ErroDeRegra('Escolha o arquivo CSV.'); if (!Number.isInteger(e.totalLinhas) || e.totalLinhas < 1) { throw new ErroDeRegra('O arquivo não tem linhas de dados.'); } if (e.totalLinhas > LIMITES.linhasImportacao) { throw new ErroDeRegra(`O arquivo passa do limite …
+  ```
+- **tetoValido(valor: number | null)** — `src/hooks/rodizioTetos.regras.ts`
+  ```
+  return valor !== null && Number.isInteger(valor) && valor >= TETO_MIN && valor <= TETO_MAX;
   ```
 - **validarIdWhatsapp(id: string)** — `src/hooks/sistemaAdmin.regras.ts`
   ```
@@ -5365,6 +5369,10 @@ _nenhum item encontrado_
 | `DIAS_INATIVO_PADRAO` | `90` | `src/hooks/recalculos.regras.ts` |
 | `MESES_PREVISAO_PADRAO` | `3` | `src/hooks/recalculos.regras.ts` |
 | `BUSCA_MIN_CARACTERES` | `2` | `src/hooks/recalculos.regras.ts` |
+| `CHAVE_POR_CLOSER` | `'RODIZIO_MAX_POR_CLOSER_POR_ONDA'` | `src/hooks/rodizioTetos.regras.ts` |
+| `CHAVE_POR_EXECUCAO` | `'RODIZIO_MAX_POR_EXECUCAO'` | `src/hooks/rodizioTetos.regras.ts` |
+| `TETO_MIN` | `1` | `src/hooks/rodizioTetos.regras.ts` |
+| `TETO_MAX` | `10000` | `src/hooks/rodizioTetos.regras.ts` |
 | `PALAVRA_ANONIMIZAR` | `'ANONIMIZAR'` | `src/hooks/sistemaAdmin.regras.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
@@ -5543,11 +5551,7 @@ _nenhum item encontrado_
 | `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
 | `RENDER_BATCH` | `60` | `src/pages/empresas/EmpresasContent.tsx` |
 | `PAGE_SIZE` | `500` | `src/pages/mapa/companyQueries.ts` |
-| `MIN_INTERVAL_MS` | `1100` | `src/pages/mapa/geocoding.ts` |
-| `PAGE_SIZE` | `500` | `src/pages/mapa/relationshipScores.ts` |
-| `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
-| `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
-| … +105 linhas — lista completa em `context.json` | | |
+| … +111 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5853,7 +5857,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +339 linhas — lista completa em `context.json` | |
+| … +341 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6159,7 +6163,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| … +81 linhas — lista completa em `context.json` | |
+| … +84 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6465,7 +6469,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1083 linhas — lista completa em `context.json` | |
+| … +1093 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6509,7 +6513,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5273 testes em 459 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5293 testes em 462 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6666,6 +6670,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/confianca-metaprogramas.test.ts` | 10 | direcaoEConfianca · sem sinal nenhum, confiança é zero · empate técnico fica equilibrado em 50 · margem decidida aponta a direção e eleva a confiança … |
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/hooks/__tests__/meuDia.test.ts` | 10 | Meu dia — lembretes e reuniões · data local vira ISO e inválida vira null · lembrete: título, data futura e limites · reunião: empresa, duração de 5 a 480 e data futura … |
+| `src/hooks/__tests__/rodizioTetos.test.ts` | 10 | tetos do rodízio — leitura · só aceita as duas chaves conhecidas · texto inválido cai no padrão da chave, nunca em zero · sem linha no banco, a tela mostra o padrão das duas chaves … |
 | `src/hooks/__tests__/useDashboardStats.test.tsx` | 10 | useDashboardStats · enquanto carrega devolve o retrato zerado · usa os totais do servidor quando existem e conta a carteira em memoria · prefere as contagens por semana do servidor ao que veio na primeira pagina … |
 | `src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx` | 10 | useCandidatosUpsell · chama get_upsell_candidates com o periodo em dias · aceita cliente sem negocio fechado com valores nulos · devolve lista vazia quando a RPC retorna null … |
 | `src/hooks/__tests__/useRapportIntelMutation.test.tsx` | 10 | splitRapportUpdates · tira positive_anchors do UPDATE de contacts e grava interesses em interests_array · não mexe em âncoras quando o campo não veio · normalizeRapportIntel … |
@@ -6812,8 +6817,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
-| `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
-| … +159 linhas — lista completa em `context.json` | | |
+| … +162 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7170,6 +7174,7 @@ _nenhum item encontrado_
 | * Regras de validação (puras) dos relatórios salvos/agendados e campanhas. | `src/hooks/relatoriosAgendadosRegras.ts` |
 | * Erro de validação de regra de negócio: a mensagem já é exibível ao usuário. */ | `src/hooks/relatoriosAgendadosRegras.ts` |
 | * Interpreta o jsonb devolvido por rodizio_definir_liberado; erro de regra vira mensagem em português. */ | `src/hooks/rodizioLiberado.regras.ts` |
+| * Interpreta o jsonb de rodizio_teto_definir; erro de regra vira mensagem em português. */ | `src/hooks/rodizioTetos.regras.ts` |
 | uma serie vazia; o minimo de um dia mantem "escolhi so o dia 5" valido. | `src/hooks/useActivityOverview.ts` |
 | * O painel de Gatilhos Avançados (Analytics) detectava conflito entre apenas | `src/hooks/useAdvancedTriggers.ts` |
 | * Regra de negócio: resolver em lote exige ao menos 1 alerta e no máximo 200 por vez. */ | `src/hooks/useAlertasPendentes.ts` |
@@ -7184,6 +7189,7 @@ _nenhum item encontrado_
 | * Teto que a própria função aplica (`LIMIT LEAST(GREATEST(...),500)`); espelhado aqui. */ | `src/hooks/useBarramento.ts` |
 | Business hours | `src/hooks/useBestTimeToContact.ts` |
 | `data_nascimento`, nome mantido por contrato. A tela usa apenas `birthday`. | `src/hooks/useBirthdayContacts.ts` |
+| `todosVisiveisSelecionados` (o unico caso em que ainda se deve limpar). | `src/hooks/useBulkSelection.ts` |
 | * Conferencia humana da praca automatica (regra do dono: o automatico passa por conferencia). */ | `src/hooks/useCarrierPracas.ts` |
 | * Regra de negócio (espelha a edge): vendedores diferentes; carteira inteira só com confirmação explícita. */ | `src/hooks/useCarteiraAdmin.ts` |
 | * Erro de regra mostra a mensagem como está; qualquer outro vai para o log e vira texto seguro. */ | `src/hooks/useCarteiraLote.ts` |
@@ -7213,6 +7219,7 @@ _nenhum item encontrado_
 | * Regra de negócio: texto da nota entre 2 e 5000 caracteres, sem espaços nas pontas. */ | `src/hooks/useContactNotes.ts` |
 | JSON inválido ou de outra estrutura deve chegar ao caller como erro. | `src/hooks/useContacts.ts` |
 | Validação completa antes da asserção única (inferência Zod com strictNullChecks=false). | `src/hooks/useContacts.ts` |
+| Negócio não é devolvido como linha aqui: a UI mostra link para o Pipeline com os | `src/hooks/useConversationalSearch.ts` |
 | Character limit check | `src/hooks/useCopywritingAdvanced.ts` |
 | ').eq('user_id', user.id).order('analyzed_at', { ascending: false }).limit(10), | `src/hooks/useDISCAnalysis.ts` |
 | Must have at least 2 vowels to be a real name | `src/hooks/useDashboardStats.ts` |
@@ -7286,6 +7293,7 @@ _nenhum item encontrado_
 | * determine_relationship_stage: grava a etapa do relacionamento calculada pela regra. */ | `src/hooks/useRecalculosContatos.ts` |
 | * Regra de negócio: o score vira 0–1 (aceita 0–100 do modelo) e nunca fica negativo ou acima de 1. */ | `src/hooks/useRecommendationLog.ts` |
 | tela. Idempotente: dispara apenas quando algum dos valores muda. | `src/hooks/useReportInfiniteScrollProgress.ts` |
+| permissão (nunca linha vazia nesse caso). Aí a RPC SECURITY DEFINER resolve. | `src/hooks/useRestoreEntity.ts` |
 | Nada é calculado aqui — a regra é do banco. | `src/hooks/useResumoOperacional.ts` |
 | * Texto digitado vira filtro seguro para `or(...ilike...)`: tira vírgula, parênteses, curingas; mínimo 3 caracteres. */ | `src/hooks/useRodizioAcoes.ts` |
 | por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar. | `src/hooks/useRodizioAcoes.ts` |
@@ -7349,8 +7357,4 @@ _nenhum item encontrado_
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
-| * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
-| * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
-| * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
-| … +337 linhas — lista completa em `context.json` | |
+| … +345 linhas — lista completa em `context.json` | |

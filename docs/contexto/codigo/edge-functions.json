@@ -156,7 +156,7 @@
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
    "arquivos": 1,
-   "linhas": 183,
+   "linhas": 221,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -183,7 +183,7 @@
     "src/hooks/useABM.ts"
    ],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -698,7 +698,7 @@
    "nome": "check-health-alerts",
    "entrada": "supabase/functions/check-health-alerts/index.ts",
    "arquivos": 4,
-   "linhas": 697,
+   "linhas": 782,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -908,7 +908,7 @@
     "src/hooks/useConnectionAnomalies.ts"
    ],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -1982,14 +1982,18 @@
   {
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
-   "arquivos": 8,
-   "linhas": 1431,
+   "arquivos": 10,
+   "linhas": 1614,
    "verify_jwt": true,
    "metodos": [
-    "GET"
+    "DELETE",
+    "GET",
+    "PATCH",
+    "POST"
    ],
    "tabelas": [
-    "external_data_audit_log"
+    "external_data_audit_log",
+    "query_telemetry"
    ],
    "rpcs": [
     "has_role",
@@ -2010,6 +2014,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "best-effort-write.ts",
     "edge-test-harness.ts",
     "fetch-utils.ts",
     "query-telemetry.ts",
@@ -2523,7 +2528,7 @@
    "nome": "intent-aggregator",
    "entrada": "supabase/functions/intent-aggregator/index.ts",
    "arquivos": 1,
-   "linhas": 143,
+   "linhas": 212,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2547,7 +2552,7 @@
     "src/hooks/useIntent.ts"
    ],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -3081,13 +3086,15 @@
    "nome": "objection-handler",
    "entrada": "supabase/functions/objection-handler/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 195,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "contact_behavior",
     "contact_objection_scripts",
+    "contact_personality",
     "contacts",
     "crm_objection_intelligence"
    ],
@@ -3151,7 +3158,7 @@
    "nome": "playbook-generator",
    "entrada": "supabase/functions/playbook-generator/index.ts",
    "arquivos": 1,
-   "linhas": 149,
+   "linhas": 158,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3171,6 +3178,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "ai-tool-json.ts",
     "auth.ts",
     "fetch-utils.ts",
     "rate-limit.ts"

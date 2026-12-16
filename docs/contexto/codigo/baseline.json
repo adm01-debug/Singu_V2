@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50e59fa42541ca9359f0fb5bcdf8df6d494c8963",
+  "commit": "9ff4ba142279713e45e173d314032d9765b0d403",
   "branch": "main",
-  "data_commit": "2026-12-15T23:15:18-03:00",
+  "data_commit": "2026-12-16T08:06:41-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ff4ba1",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)"
+   },
+   {
+    "sha": "d118f24",
+    "data": "2026-12-16",
+    "assunto": "feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)"
+   },
    {
     "sha": "50e59fa",
     "data": "2026-12-15",
@@ -121,23 +131,13 @@
     "sha": "c41ad84",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump the minor-and-patch group with 5 updates (#797)"
-   },
-   {
-    "sha": "da75a79",
-    "data": "2026-12-14",
-    "assunto": "fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)"
-   },
-   {
-    "sha": "a87f7ab",
-    "data": "2026-12-14",
-    "assunto": "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)"
    }
   ],
-  "arquivos_mudados_7d": 867,
+  "arquivos_mudados_7d": 820,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 198
+    "mudancas": 200
    },
    {
     "pasta": "src/components/contact-detail",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 134
+    "mudancas": 138
    },
    {
     "pasta": "src/components/ui",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 24
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -220,6 +220,10 @@
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
+   },
+   {
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -238,15 +242,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 9
    },
    {
@@ -262,8 +266,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
@@ -282,19 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 7
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 6
    }
   ],
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4950,
-  "arquivos_codigo": 3032,
-  "linhas_codigo": 530463,
+  "arquivos_total": 4985,
+  "arquivos_codigo": 3041,
+  "linhas_codigo": 531616,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 111,
   "modulos": 176,
-  "componentes": 1293,
-  "hooks": 517,
+  "componentes": 1294,
+  "hooks": 519,
   "edge_functions": 124,
-  "tabelas": 589,
-  "migrations": 1289,
-  "cron_jobs": 59,
-  "testes": 503,
+  "tabelas": 590,
+  "migrations": 1310,
+  "cron_jobs": 65,
+  "testes": 506,
   "workflows": 14,
-  "scripts": 351,
+  "scripts": 353,
   "docs_md": 193
  },
  "por_pasta": {
@@ -687,8 +687,8 @@
    "linhas": 1009
   },
   "src/components": {
-   "arquivos": 1229,
-   "linhas": 176184
+   "arquivos": 1230,
+   "linhas": 176325
   },
   "src/config": {
    "arquivos": 1,
@@ -707,12 +707,12 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 674,
-   "linhas": 88083
+   "arquivos": 680,
+   "linhas": 88528
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70152
+   "linhas": 70193
   },
   "src/lib": {
    "arquivos": 156,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38686
+   "linhas": 38796
   },
   "src/store": {
    "arquivos": 1,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 259,
-   "linhas": 40753
+   "arquivos": 261,
+   "linhas": 41169
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -806,7 +806,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 70090
+   "linhas": 70131
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1064,10 +1064,6 @@
    "win_loss_records"
   ],
   "rpcs_sem_definicao": [
-   "complete_reminder_simples",
-   "create_reminder_vinculos",
-   "export_companies_csv_filtros",
-   "export_contacts_csv_por_empresa",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_processar_evento"

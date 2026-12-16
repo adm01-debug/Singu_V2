@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 351,
+ "total": 353,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -1818,7 +1818,7 @@
   {
    "arquivo": "scripts/migration/dr/replay-from-empty.sh",
    "descricao": "BD-1 / H-04 ? replay desde banco vazio. Prova que as migrations em supabase/migrations/ sobem do zero, na ordem, sem",
-   "linhas": 127,
+   "linhas": 134,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2732,6 +2732,26 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migration/verify/psql-com-retry.sh",
+   "descricao": "psql-com-retry.sh — roda o psql com retentativa em falha de INFRAESTRUTURA. Contexto: o CI valida o banco de PRODUCAO (pooler Supavisor, max_connections=60) e uma",
+   "linhas": 41,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migration/verify/psql-com-retry_test.sh",
+   "descricao": "Teste do psql-com-retry.sh com um psql falso no PATH: cobre retentativa em falha de infraestrutura, parada imediata em falha real de SQL/guarda e esgotamento de tentativas.",
+   "linhas": 40,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
