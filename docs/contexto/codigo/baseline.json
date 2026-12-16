@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "600e2270e72dc4ab37595d01549c214826c7c95e",
+  "commit": "0b9c721845be0b33c657d2a02688a56e86b06875",
   "branch": "main",
-  "data_commit": "2026-12-16T17:25:56Z",
+  "data_commit": "2026-12-16T15:08:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b9c721",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)"
+   },
    {
     "sha": "600e227",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "eb21fa6",
     "data": "2026-12-15",
     "assunto": "chore: inventario do estado real [auto] (#837)"
-   },
-   {
-    "sha": "41b1418",
-    "data": "2026-12-15",
-    "assunto": "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)"
    }
   ],
-  "arquivos_mudados_7d": 600,
+  "arquivos_mudados_7d": 576,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4996,
+  "arquivos_total": 4997,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1316,
+  "migrations": 1317,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,

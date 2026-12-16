@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)",
    "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)",
    "fix(banco): alinha o corpo de 13 funções com a produção (#879)",
    "fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)",
-   "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)",
-   "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)"
+   "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)"
   ]
  },
  "pr_template": null,
