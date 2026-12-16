@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9b149d580fc82fa2808542b18cac25571bfc6d9` (2026-12-16T13:26:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f` (2026-12-16T16:48:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2811), SQL (1533), Markdown (194), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2811), SQL (1534), Markdown (194), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4994 |
+| arquivos_total | 4995 |
 | arquivos_codigo | 3041 |
 | linhas_codigo | 531616 |
 | rotas | 160 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 519 |
 | edge_functions | 124 |
 | tabelas | 592 |
-| migrations | 1314 |
+| migrations | 1315 |
 | cron_jobs | 66 |
 | testes | 506 |
 | workflows | 14 |
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36503 nós · 59049 arestas · 3781 comunidades · grafo do commit `a9b149d5`
-- comunidades maiores: @tanstack/react-query (785), Implementado OK (729) (730), react (700), 20261207261000_recupera_funcoes_somente_producao.sql (537), ref_types (429), Iniciado e parado no meio (360) (360), ref_lib (334), ref_hooks (315), framer-motion (312), functions/_shared/auth.ts (287), date-fns (283), Planejado, nunca iniciado (263) (264)
+- 36527 nós · 59073 arestas · 3717 comunidades · grafo do commit `e2c58cc8`
+- comunidades maiores: @tanstack/react-query (939), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_hooks (515), ref_components (381), functions/_shared/auth.ts (362), Iniciado e parado no meio (360) (360), ref_lib (331), react-router-dom (326), lucide-react (324), framer-motion (322), ref_types (308)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -685,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `e2c58cc` fix(banco): alinha o corpo de 13 funções com a produção (#879)
 - 2026-12-16 `a9b149d` fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)
 - 2026-12-16 `df7d3fb` feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)
 - 2026-12-16 `82ca9f0` ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)
@@ -699,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `f70ad73` feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)
 - 2026-12-15 `52264db` feat(admin): auditoria de cadência e interações visível ao admin (#856)
 - 2026-12-15 `47d0cb7` feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)
-- 2026-12-15 `ae58708` feat(ia): tipagem no parse de json de ferramenta (#849)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

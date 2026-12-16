@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9b149d580` · branch `main` · 2026-12-16 16:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2c58cc8ec` · branch `main` · 2026-12-16 16:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1152,17 +1152,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assert_opportunity_access` | Unauthorized: opportunity % does not belong to the current user | `supabase/migrations/20260721214918_fix_secdef_remaining_guards.sql` |
 | `record_nps_response` | Unauthorized: NPS survey % does not belong to the current user | `supabase/migrations/20260721214918_fix_secdef_remaining_guards.sql` |
 | `cs_renewal_pipeline` | Forbidden | `supabase/migrations/20260723120839_8d1857f8-929d-453c-9f9b-9ede9fef5d41.sql` |
-| `seed_lead_score_defaults` | not authorized | `supabase/migrations/20260723121057_9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc.sql` |
-| `compute_account_health` | Account not found | `supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql` |
-| `compute_account_health` | Forbidden | `supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql` |
-| `cleanup_behavioral_regen_queue` | acesso negado: requer autenticação | `supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql` |
-| `cleanup_behavioral_regen_queue` | acesso negado: requer admin | `supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql` |
 | `registrar_pedido_erp` | This function is reserved for the service role | `supabase/migrations/20260924153509_rodizio_bloco1_erp_contract.sql` |
 | `rodizio_expirar_bloqueios` | This function is reserved for the service role | `supabase/migrations/20260924181919_rodizio_bloco2_motor.sql` |
 | `rodizio_segmentar_carteira` | This function is reserved for the service role | `supabase/migrations/20260924181919_rodizio_bloco2_motor.sql` |
 | `encerrar_vinculo_sdr_closer` | This function is reserved for the service role | `supabase/migrations/20260924214837_t215_hotfix_vincular_encerrar_sdr_closer_is_ativo.sql` |
 | `vincular_sdr_closer` | This function is reserved for the service role | `supabase/migrations/20260924214837_t215_hotfix_vincular_encerrar_sdr_closer_is_ativo.sql` |
-| `fn_valida_dominio_signup` | Cadastro não autorizado para este e-mail. Fale com o administrador do Singu. | `supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql` |
 | `enroll_contact_in_workflow` | Forbidden | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `get_marketing_funnel_stats` | Forbidden | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
 | `get_score_explicability` | Contact not found | `supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql` |
@@ -1262,24 +1256,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_quick_interaction` | Invalid interaction | `supabase/migrations/20261028224000_contact_quick_interaction.sql` |
 | `create_quick_interaction` | Contact unavailable | `supabase/migrations/20261028224000_contact_quick_interaction.sql` |
 | `cleanup_cron_job_run_details` | retencao minima de 1 dia (recebido: %) | `supabase/migrations/20261108190000_cron_job_run_details_retention.sql` |
-| `merge_records_atomically` | Autenticação obrigatória | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Entidade ou identificadores inválidos | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Substituições devem ser um objeto | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Override de nome_crm deve ser texto não vazio | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Override de first_name deve ser texto não vazio | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Registros inexistentes ou pertencentes a outro usuário | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Registro principal excluído | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Registro secundário indisponível | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Empresa da substituição indisponível | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Campo não permitido: % | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Campo não encontrado: % | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Nome principal obrigatório | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Vínculo indireto de outro proprietário: %.% | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Vínculo polimórfico sem proprietário: %.% | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Vínculo de outro proprietário: %.% | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Mesclagem criaria relação circular: % | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Ancestral de outro proprietário | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
-| `merge_records_atomically` | Relação pertence a outro usuário | `supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql` |
 | `guard_contact_relation_write` | Contact relation write forbidden | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `guard_contact_relation_write` | Contact relation write forbidden | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `claim_behavioral_profile_retry` | Reanálise exclusiva de administrador autenticado | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
@@ -1388,7 +1364,31 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_territory` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `criar_grupo_economico` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `execute_automation_v2` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +107 linhas — lista completa em `context.json` | | |
+| `find_duplicate_companies_by_cnpj` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `generate_historical_forecast` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `generate_inactivity_alerts` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `generate_reactivation_tasks` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `handle_webhook_event` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `identify_cross_sell_opportunities` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `identify_upsell_opportunities` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_automation_execution` | log_automation_execution is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_customer_feedback` | Rating deve ser entre 1 e 5 | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_integration_action` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_integration_event` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_webhook_execution` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `log_webhook_trigger` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `multiplix_validate_scope_signature` | escopo sem assinatura: cabecalhos x-multiplix-scope-hmac/x-multiplix-scope-exp ausentes | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `multiplix_validate_scope_signature` | assinatura de escopo expirada em % | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `multiplix_validate_scope_signature` | MULTIPLIX_SCOPE_HMAC_SECRET ausente no vault | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `multiplix_validate_scope_signature` | assinatura de escopo invalida | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `normalize_cnpj_numbers` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `normalize_phone_numbers` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `pay_commission` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `populate_campaign_from_segment` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `process_scheduled_actions` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `redistribute_admin_portfolio` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `register_webhook` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| … +105 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5859,7 +5859,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +346 linhas — lista completa em `context.json` | |
+| … +349 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

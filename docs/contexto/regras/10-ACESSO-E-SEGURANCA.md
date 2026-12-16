@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9b149d580` · branch `main` · 2026-12-16 16:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2c58cc8ec` · branch `main` · 2026-12-16 16:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 581 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 582 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -472,7 +472,7 @@
 - `supabase/functions/evolution-api/index.ts`
 - `supabase/functions/evolution-bitrix-connector/index.ts`
 - `supabase/functions/evolution-webhook/helpers.ts`
-- … +431 (lista completa em `context.json`)
+- … +432 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -534,6 +534,7 @@
 - `check_ai_gateway_budget`
 - `check_behavioral_regen_cron_staleness`
 - `check_mtta_auto_ack_heartbeat`
+- `cleanup_behavioral_regen_queue`
 - `cleanup_cron_job_run_details`
 - `cleanup_old_data`
 - `cleanup_old_health_snapshots`
@@ -541,6 +542,7 @@
 - `cleanup_simulated_alerts`
 - `clone_company`
 - `clone_workflow_setup`
+- `compute_account_health`
 - `compute_attribution`
 - `compute_revops_kpis`
 - `confirm_sequence_manual_step`
@@ -738,6 +740,7 @@
 - `seed_conversation_topics`
 - `seed_deal_room`
 - `seed_forecast_period`
+- `seed_lead_score_defaults`
 - `seed_playbook_defaults`
 - `seed_win_loss_defaults`
 - `sequence_event_to_intent_signal`

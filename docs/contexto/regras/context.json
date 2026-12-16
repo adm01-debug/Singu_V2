@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9b149d580fc82fa2808542b18cac25571bfc6d9",
+  "sha": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 16:27 UTC",
-  "files_total": 5100,
-  "code_files": 4573,
-  "code_lines": 638262
+  "generated_at": "2026-12-16 16:49 UTC",
+  "files_total": 5101,
+  "code_files": 4574,
+  "code_lines": 639076
  },
  "version": "1.3.2",
- "facts_hash": "2254ef4c6f5c160f",
+ "facts_hash": "44e61beb6cd22bbb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1533,
+   ".sql": 1534,
    ".tsx": 1492,
    ".ts": 1319,
    ".mjs": 130,
@@ -78075,12 +78075,12 @@
     ]
    },
    "aggregate_nlp_to_company": {
-    "args": "p_company_id UUID",
-    "returns": "VOID",
+    "args": "p_company_id uuid",
+    "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260511191129_8b0d76c4-d9ed-4a6a-9a44-a23f1f423135.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "BEGIN UPDATE public.companies SET vak_dominant = ( SELECT vak_dominant FROM public.contacts WHERE company_id = p_company_id AND vak_dominant IS NOT NULL GROUP BY vak_dominant ORDER BY COUNT(*) DESC, vak_dominant ASC LIMIT 1 ), motivation_direction = ( SELECT motivation_direction FROM public.contacts WHERE company_id = p_company_id AND motivation_direction IS NOT NULL GROUP BY motivation_direction ORDER BY COUNT(*) DESC, motivation_direction ASC LIMIT 1 ), working_style = ( SELECT working_style FROM public.contacts WHERE company_id = p_company_id AND working_style IS NOT NULL GROUP BY working_style ORDER BY COUNT(*) DESC, working_style ASC LIMIT 1 ) WHERE id = p_company_id; END;",
     "raises": [],
     "tables": [
@@ -78315,7 +78315,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113154000_fix_mtta_heartbeat_alert_null_threshold.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE last_beat TIMESTAMPTZ; age_min INT; recent_alert BOOLEAN; BEGIN SELECT MAX(timestamp) INTO last_beat FROM public.system_health_snapshots WHERE components->>'source' = 'cron_mtta_auto_ack' AND timestamp > now() - interval '24 hours'; IF last_beat IS NULL THEN age_min := NULL; ELSE age_min := EXTRACT(EPOCH FROM (now() - last_beat)) / 60; END IF; IF age_min IS NOT NULL AND age_min <= 150 THEN RETURN; END IF; SELECT EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = 'mtta_auto_ack_heartbeat_stale' AND created_at > now() - interval '6 hours' ) INTO recent_alert; IF recent_alert THEN RETURN; END IF; INSERT INTO public.system_alerts (alert_type, severity, threshold_pct, consumed …",
@@ -78348,12 +78348,11 @@
     "args": "_retention_days integer DEFAULT 30, _max_attempts integer DEFAULT 5, _dead_letter_backoff_days integer DEFAULT 7",
     "returns": "TABLE(deleted_success integer, parked_dead_letter integer, retention_days integer, max_attempts integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted INTEGER := 0; v_parked INTEGER := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'acesso negado: requer autenticação'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'acesso negado: requer admin'; END IF; WITH d AS ( DELETE FROM public.behavioral_profile_regen_queue WHERE last_error IS NULL AND last_processed_at IS NOT NULL AND last_processed_at < now() - make_interval(days => _retention_days) RETURNING 1 ) SELECT count(*)::int INTO v_deleted FROM d; WITH p AS ( UPDATE public.behavioral_profile_regen_queue SET next_run_at = now() + make_interval(days => _dead_letter_backoff_days), updated_at = now() WHERE attempts >= _max_attempts AND last_err …",
+    "body": "DECLARE v_deleted INTEGER := 0; v_parked INTEGER := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'acesso negado: requer admin'; END IF; WITH d AS ( DELETE FROM public.behavioral_profile_regen_queue WHERE last_error IS NULL AND last_processed_at IS NOT NULL AND last_processed_at < now() - make_interval(days => _retention_days) RETURNING 1 ) SELECT count(*)::int INTO v_deleted FROM d; WITH p AS ( UPDATE public.behavioral_profile_regen_queue SET next_run_at = now() + make_interval(days => _dead_letter_backoff_days), updated_at = now() WHERE attempts >= _max_attempts AND last_error IS NOT NULL AND next_run_at < now() + interval '1 day' RETU …",
     "raises": [
-     "acesso negado: requer autenticação",
      "acesso negado: requer admin"
     ],
     "tables": [
@@ -78395,10 +78394,10 @@
     "args": "_account_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _account public.cs_accounts; _weighted_sum NUMERIC := 0; _weight_total NUMERIC := 0; _final_score INT := 50; _signal RECORD; _decay NUMERIC; _days_ago NUMERIC; _previous_score INT; _trend TEXT := 'stable'; BEGIN SELECT * INTO _account FROM public.cs_accounts WHERE id = _account_id; IF _account.id IS NULL THEN RAISE EXCEPTION 'Account not found'; END IF; IF auth.uid() IS NULL OR auth.uid() <> _account.user_id THEN RAISE EXCEPTION 'Forbidden'; END IF; _previous_score := _account.health_score; FOR _signal IN SELECT signal_type, score, weight, captured_at FROM public.cs_health_signals WHERE account_id = _account_id AND captured_at >= now() - INTERVAL '90 days' LOOP _days_ago := EXTRACT(E …",
+    "body": "DECLARE _account public.cs_accounts; _weighted_sum NUMERIC := 0; _weight_total NUMERIC := 0; _final_score INT := 50; _signal RECORD; _decay NUMERIC; _days_ago NUMERIC; _previous_score INT; _trend TEXT := 'stable'; _breakdown JSONB := '{}'::jsonb; _category_sums JSONB := '{}'::jsonb; BEGIN SELECT * INTO _account FROM public.cs_accounts WHERE id = _account_id; IF _account.id IS NULL THEN RAISE EXCEPTION 'Account not found'; END IF; IF auth.uid() IS NULL OR auth.uid() <> _account.user_id THEN RAISE EXCEPTION 'Forbidden'; END IF; _previous_score := _account.health_score; FOR _signal IN SELECT signal_type, score, weight, captured_at FROM public.cs_health_signals WHERE account_id = _account_id AND …",
     "raises": [
      "Account not found",
      "Forbidden"
@@ -79244,7 +79243,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260416224009_singu_create_missing_functions_fixed.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE affected integer; BEGIN UPDATE public.sales_team_members SET leads_today = 0, leads_today_reset_at = now() WHERE leads_today_reset_at IS NULL OR leads_today_reset_at::date < CURRENT_DATE; GET DIAGNOSTICS affected = ROW_COUNT; RETURN affected; END;",
@@ -79335,13 +79334,11 @@
     "args": "_user_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723121057_9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NULL OR auth.uid() <> _user_id THEN RAISE EXCEPTION 'not authorized' USING ERRCODE = '42501'; END IF; INSERT INTO public.lead_score_thresholds (user_id, grade, min_score) VALUES (_user_id, 'A', 80), (_user_id, 'B', 60), (_user_id, 'C', 40), (_user_id, 'D', 0) ON CONFLICT (user_id, grade) DO NOTHING; INSERT INTO public.lead_score_rules (user_id, dimension, signal_key, weight, decay_days) VALUES (_user_id, 'fit', 'company_present', 10, 365), (_user_id, 'fit', 'role_present', 8, 365), (_user_id, 'fit', 'email_present', 5, 365), (_user_id, 'fit', 'phone_present', 5, 365), (_user_id, 'engagement', 'interaction', 3, 30), (_user_id, 'engagement', 'recent_interaction_7d', 10, …",
-    "raises": [
-     "not authorized"
-    ],
+    "body": "BEGIN INSERT INTO public.lead_score_thresholds (user_id, grade, min_score) VALUES (_user_id, 'A', 80), (_user_id, 'B', 60), (_user_id, 'C', 40), (_user_id, 'D', 0) ON CONFLICT (user_id, grade) DO NOTHING; INSERT INTO public.lead_score_rules (user_id, dimension, signal_key, weight, decay_days) VALUES (_user_id, 'fit', 'company_present', 10, 365), (_user_id, 'fit', 'role_present', 8, 365), (_user_id, 'fit', 'email_present', 5, 365), (_user_id, 'fit', 'phone_present', 5, 365), (_user_id, 'engagement', 'interaction', 3, 30), (_user_id, 'engagement', 'recent_interaction_7d', 10, 14), (_user_id, 'engagement', 'email_open', 2, 14), (_user_id, 'engagement', 'email_click', 5, 14), (_user_id, 'engagem …",
+    "raises": [],
     "tables": [
      "lead_score_rules",
      "lead_score_thresholds"
@@ -79594,12 +79591,12 @@
    },
    "update_updated_at_column": {
     "args": "",
-    "returns": "TRIGGER",
-    "lang": "",
-    "src": "supabase/migrations/20260512151247_371fdb19-5fa5-459c-87d3-7bbac407fd35.sql",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at = NOW(); RETURN NEW; END;",
     "raises": [],
     "tables": []
    },
@@ -82345,10 +82342,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417103505_singu_fix_14b_industry_ramo_atividade_sync.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF NEW.nome_crm IS NULL AND NEW.name IS NOT NULL THEN NEW.nome_crm := NEW.name; ELSIF NEW.name IS NULL AND NEW.nome_crm IS NOT NULL THEN NEW.name := NEW.nome_crm; END IF; IF NEW.nome_crm IS NULL THEN NEW.nome_crm := COALESCE(NEW.nome_fantasia, NEW.razao_social, 'Empresa sem nome'); NEW.name := NEW.nome_crm; END IF; IF NEW.industry IS NULL AND NEW.ramo_atividade IS NOT NULL THEN NEW.industry := NEW.ramo_atividade; ELSIF NEW.ramo_atividade IS NULL AND NEW.industry IS NOT NULL THEN NEW.ramo_atividade := NEW.industry; END IF; IF NEW.financial_health IS NOT NULL THEN NEW.financial_health := CASE WHEN NEW.financial_health = ANY(ARRAY['growing','stable','cutting','unknown']) THEN NEW.financia …",
+    "body": "BEGIN IF NEW.nome_crm IS NULL THEN NEW.nome_crm := COALESCE(NEW.nome_fantasia, NEW.razao_social, 'Empresa sem nome'); END IF; IF NEW.industry IS NULL AND NEW.ramo_atividade IS NOT NULL THEN NEW.industry := NEW.ramo_atividade; ELSIF NEW.ramo_atividade IS NULL AND NEW.industry IS NOT NULL THEN NEW.ramo_atividade := NEW.industry; END IF; IF NEW.financial_health IS NOT NULL THEN NEW.financial_health := CASE WHEN NEW.financial_health = ANY(ARRAY['growing','stable','cutting','unknown']) THEN NEW.financial_health WHEN NEW.financial_health ILIKE '%cresc%' OR NEW.financial_health ILIKE '%grow%' OR NEW.financial_health ILIKE '%bom%' THEN 'growing' WHEN NEW.financial_health ILIKE '%estav%' OR NEW.finan …",
     "raises": [],
     "tables": []
    },
@@ -84092,11 +84089,11 @@
    "fn_carga_atual_closer": {
     "args": "p_vendedor_id integer",
     "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213318_rodizio_fix_reversao_e_perf_motor.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN RETURN ( SELECT count(*)::integer FROM public.customers c LEFT JOIN public.customer_rotation_state s ON s.customer_id = c.id WHERE c.vendedor_id = p_vendedor_id AND c.deleted_at IS NULL AND COALESCE(s.segmento, 'NAO_ATIVADO') IN ('NAO_ATIVADO', 'INATIVO') ); END;",
+    "body": "SELECT count(*)::integer FROM public.customers c LEFT JOIN public.customer_rotation_state s ON s.customer_id = c.id WHERE c.vendedor_id = p_vendedor_id AND c.deleted_at IS NULL AND COALESCE(s.segmento, 'NAO_ATIVADO') IN ('NAO_ATIVADO', 'INATIVO');",
     "raises": [],
     "tables": [
      "customer_rotation_state",
@@ -84118,7 +84115,7 @@
     "args": "p_customer_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; BEGIN SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; IF NOT EXISTS (SELECT 1 FROM public.users WHERE participa_rodizio_sdr AND is_active) THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u JOIN public.sdr_closer_assignments a ON a.sdr_id = u.id WHERE u.participa_rodizio_sdr AND u.is_active AN …",
@@ -84406,7 +84403,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_dominios text; v_dominio_email text; BEGIN SELECT valor INTO v_dominios FROM public.config_regras_negocio WHERE chave = 'DOMINIOS_SIGNUP_PERMITIDOS'; v_dominio_email := lower(split_part(COALESCE(NEW.email, ''), '@', 2)); IF v_dominio_email = '' OR NOT ( v_dominio_email = ANY ( SELECT btrim(lower(d)) FROM unnest(string_to_array(COALESCE(v_dominios, ''), ',')) AS d WHERE btrim(d) <> '' ) ) THEN RAISE EXCEPTION 'Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.' USING ERRCODE = 'check_violation'; END IF; RETURN NEW; END;",
@@ -84422,11 +84419,11 @@
    "multiplix_list_ramos": {
     "args": "",
     "returns": "TABLE(ramo_atividade text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260926133544_multiplix_audience_rpcs.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN RETURN QUERY SELECT COALESCE(NULLIF(trim(c.ramo_atividade), ''), 'Não informado') AS ramo_atividade, count(*)::bigint AS total FROM public.companies c WHERE c.deleted_at IS NULL AND c.status = 'ativo' GROUP BY 1 ORDER BY total DESC; END;",
+    "body": "SELECT COALESCE(NULLIF(trim(c.ramo_atividade), ''), 'Não informado') AS ramo_atividade, count(*)::bigint AS total FROM public.companies c WHERE c.deleted_at IS NULL AND c.status = 'ativo' GROUP BY 1 ORDER BY total DESC;",
     "raises": [],
     "tables": [
      "companies"
@@ -85446,7 +85443,7 @@
     "args": "p_entity text, p_primary_id uuid, p_secondary_id uuid, p_field_overrides jsonb DEFAULT '{}'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_owner uuid := auth.uid(); v_primary record; v_secondary record; v_field text; v_type text; v_filter text; v_assignments text := ''; v_columns text := ''; v_relation record; v_scope record; v_scope_count integer; v_other_owner boolean; v_parent uuid; v_parent_owner uuid; v_ancestors uuid[]; v_count integer; v_moved integer := 0; v_moved_by_table jsonb := '{}'::jsonb; BEGIN IF auth.role() IS DISTINCT FROM 'authenticated' OR v_owner IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '42501'; END IF; IF p_entity IS NULL OR p_entity NOT IN ('contacts', 'companies') OR p_primary_id IS NULL OR p_secondary_id IS NULL OR p_primary_id = p_secondary_id THEN RAISE EXCEPTIO …",
@@ -120893,6 +120890,7 @@
    "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql",
    "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
    "supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql",
+   "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -153749,31 +153747,6 @@
     "src": "supabase/migrations/20260723120839_8d1857f8-929d-453c-9f9b-9ede9fef5d41.sql"
    },
    {
-    "function": "seed_lead_score_defaults",
-    "msg": "not authorized",
-    "src": "supabase/migrations/20260723121057_9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc.sql"
-   },
-   {
-    "function": "compute_account_health",
-    "msg": "Account not found",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql"
-   },
-   {
-    "function": "compute_account_health",
-    "msg": "Forbidden",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql"
-   },
-   {
-    "function": "cleanup_behavioral_regen_queue",
-    "msg": "acesso negado: requer autenticação",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql"
-   },
-   {
-    "function": "cleanup_behavioral_regen_queue",
-    "msg": "acesso negado: requer admin",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql"
-   },
-   {
     "function": "registrar_pedido_erp",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20260924153509_rodizio_bloco1_erp_contract.sql"
@@ -153797,11 +153770,6 @@
     "function": "vincular_sdr_closer",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20260924214837_t215_hotfix_vincular_encerrar_sdr_closer_is_ativo.sql"
-   },
-   {
-    "function": "fn_valida_dominio_signup",
-    "msg": "Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.",
-    "src": "supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql"
    },
    {
     "function": "enroll_contact_in_workflow",
@@ -154297,96 +154265,6 @@
     "function": "cleanup_cron_job_run_details",
     "msg": "retencao minima de 1 dia (recebido: %)",
     "src": "supabase/migrations/20261108190000_cron_job_run_details_retention.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Autenticação obrigatória",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Entidade ou identificadores inválidos",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Substituições devem ser um objeto",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Override de nome_crm deve ser texto não vazio",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Override de first_name deve ser texto não vazio",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registros inexistentes ou pertencentes a outro usuário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registro principal excluído",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registro secundário indisponível",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Empresa da substituição indisponível",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Campo não permitido: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Campo não encontrado: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Nome principal obrigatório",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo indireto de outro proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo polimórfico sem proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo de outro proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Mesclagem criaria relação circular: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Ancestral de outro proprietário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Relação pertence a outro usuário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
    },
    {
     "function": "guard_contact_relation_write",
@@ -155397,6 +155275,116 @@
     "function": "generate_smart_alerts",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql"
+   },
+   {
+    "function": "cleanup_behavioral_regen_queue",
+    "msg": "acesso negado: requer admin",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "compute_account_health",
+    "msg": "Account not found",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "compute_account_health",
+    "msg": "Forbidden",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "fn_valida_dominio_signup",
+    "msg": "Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Autenticação obrigatória",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Entidade ou identificadores inválidos",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Substituições devem ser um objeto",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Override de nome_crm deve ser texto não vazio",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Override de first_name deve ser texto não vazio",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registros inexistentes ou pertencentes a outro usuário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registro principal excluído",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registro secundário indisponível",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Empresa da substituição indisponível",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Campo não permitido: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Campo não encontrado: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Nome principal obrigatório",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo indireto de outro proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo polimórfico sem proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo de outro proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Mesclagem criaria relação circular: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Ancestral de outro proprietário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Relação pertence a outro usuário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
    },
    {
     "function": "eventos_publicar",
@@ -206712,8 +206700,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1312,
-   "lines": 148707,
+   "files": 1313,
+   "lines": 149521,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -280426,6 +280414,18 @@
     "line": "FROM deals d WHERE d.user_id = p_user_id AND d.status NOT IN ('ganho', 'perdido') AND d.updated_at < NOW() - interval '7 days';"
    },
    {
+    "file": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "line": "AND created_at > now() - interval '6 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "line": "AND next_run_at < now() + interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "line": "AND timestamp > now() - interval '24 hours';"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -323184,12 +323184,12 @@
     ]
    },
    "aggregate_nlp_to_company": {
-    "args": "p_company_id UUID",
-    "returns": "VOID",
+    "args": "p_company_id uuid",
+    "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260511191129_8b0d76c4-d9ed-4a6a-9a44-a23f1f423135.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "BEGIN UPDATE public.companies SET vak_dominant = ( SELECT vak_dominant FROM public.contacts WHERE company_id = p_company_id AND vak_dominant IS NOT NULL GROUP BY vak_dominant ORDER BY COUNT(*) DESC, vak_dominant ASC LIMIT 1 ), motivation_direction = ( SELECT motivation_direction FROM public.contacts WHERE company_id = p_company_id AND motivation_direction IS NOT NULL GROUP BY motivation_direction ORDER BY COUNT(*) DESC, motivation_direction ASC LIMIT 1 ), working_style = ( SELECT working_style FROM public.contacts WHERE company_id = p_company_id AND working_style IS NOT NULL GROUP BY working_style ORDER BY COUNT(*) DESC, working_style ASC LIMIT 1 ) WHERE id = p_company_id; END;",
     "raises": [],
     "tables": [
@@ -323424,7 +323424,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113154000_fix_mtta_heartbeat_alert_null_threshold.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE last_beat TIMESTAMPTZ; age_min INT; recent_alert BOOLEAN; BEGIN SELECT MAX(timestamp) INTO last_beat FROM public.system_health_snapshots WHERE components->>'source' = 'cron_mtta_auto_ack' AND timestamp > now() - interval '24 hours'; IF last_beat IS NULL THEN age_min := NULL; ELSE age_min := EXTRACT(EPOCH FROM (now() - last_beat)) / 60; END IF; IF age_min IS NOT NULL AND age_min <= 150 THEN RETURN; END IF; SELECT EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = 'mtta_auto_ack_heartbeat_stale' AND created_at > now() - interval '6 hours' ) INTO recent_alert; IF recent_alert THEN RETURN; END IF; INSERT INTO public.system_alerts (alert_type, severity, threshold_pct, consumed …",
@@ -323457,12 +323457,11 @@
     "args": "_retention_days integer DEFAULT 30, _max_attempts integer DEFAULT 5, _dead_letter_backoff_days integer DEFAULT 7",
     "returns": "TABLE(deleted_success integer, parked_dead_letter integer, retention_days integer, max_attempts integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted INTEGER := 0; v_parked INTEGER := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'acesso negado: requer autenticação'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'acesso negado: requer admin'; END IF; WITH d AS ( DELETE FROM public.behavioral_profile_regen_queue WHERE last_error IS NULL AND last_processed_at IS NOT NULL AND last_processed_at < now() - make_interval(days => _retention_days) RETURNING 1 ) SELECT count(*)::int INTO v_deleted FROM d; WITH p AS ( UPDATE public.behavioral_profile_regen_queue SET next_run_at = now() + make_interval(days => _dead_letter_backoff_days), updated_at = now() WHERE attempts >= _max_attempts AND last_err …",
+    "body": "DECLARE v_deleted INTEGER := 0; v_parked INTEGER := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'acesso negado: requer admin'; END IF; WITH d AS ( DELETE FROM public.behavioral_profile_regen_queue WHERE last_error IS NULL AND last_processed_at IS NOT NULL AND last_processed_at < now() - make_interval(days => _retention_days) RETURNING 1 ) SELECT count(*)::int INTO v_deleted FROM d; WITH p AS ( UPDATE public.behavioral_profile_regen_queue SET next_run_at = now() + make_interval(days => _dead_letter_backoff_days), updated_at = now() WHERE attempts >= _max_attempts AND last_error IS NOT NULL AND next_run_at < now() + interval '1 day' RETU …",
     "raises": [
-     "acesso negado: requer autenticação",
      "acesso negado: requer admin"
     ],
     "tables": [
@@ -323504,10 +323503,10 @@
     "args": "_account_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _account public.cs_accounts; _weighted_sum NUMERIC := 0; _weight_total NUMERIC := 0; _final_score INT := 50; _signal RECORD; _decay NUMERIC; _days_ago NUMERIC; _previous_score INT; _trend TEXT := 'stable'; BEGIN SELECT * INTO _account FROM public.cs_accounts WHERE id = _account_id; IF _account.id IS NULL THEN RAISE EXCEPTION 'Account not found'; END IF; IF auth.uid() IS NULL OR auth.uid() <> _account.user_id THEN RAISE EXCEPTION 'Forbidden'; END IF; _previous_score := _account.health_score; FOR _signal IN SELECT signal_type, score, weight, captured_at FROM public.cs_health_signals WHERE account_id = _account_id AND captured_at >= now() - INTERVAL '90 days' LOOP _days_ago := EXTRACT(E …",
+    "body": "DECLARE _account public.cs_accounts; _weighted_sum NUMERIC := 0; _weight_total NUMERIC := 0; _final_score INT := 50; _signal RECORD; _decay NUMERIC; _days_ago NUMERIC; _previous_score INT; _trend TEXT := 'stable'; _breakdown JSONB := '{}'::jsonb; _category_sums JSONB := '{}'::jsonb; BEGIN SELECT * INTO _account FROM public.cs_accounts WHERE id = _account_id; IF _account.id IS NULL THEN RAISE EXCEPTION 'Account not found'; END IF; IF auth.uid() IS NULL OR auth.uid() <> _account.user_id THEN RAISE EXCEPTION 'Forbidden'; END IF; _previous_score := _account.health_score; FOR _signal IN SELECT signal_type, score, weight, captured_at FROM public.cs_health_signals WHERE account_id = _account_id AND …",
     "raises": [
      "Account not found",
      "Forbidden"
@@ -324353,7 +324352,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260416224009_singu_create_missing_functions_fixed.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE affected integer; BEGIN UPDATE public.sales_team_members SET leads_today = 0, leads_today_reset_at = now() WHERE leads_today_reset_at IS NULL OR leads_today_reset_at::date < CURRENT_DATE; GET DIAGNOSTICS affected = ROW_COUNT; RETURN affected; END;",
@@ -324444,13 +324443,11 @@
     "args": "_user_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723121057_9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc.sql",
-    "security_definer": false,
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NULL OR auth.uid() <> _user_id THEN RAISE EXCEPTION 'not authorized' USING ERRCODE = '42501'; END IF; INSERT INTO public.lead_score_thresholds (user_id, grade, min_score) VALUES (_user_id, 'A', 80), (_user_id, 'B', 60), (_user_id, 'C', 40), (_user_id, 'D', 0) ON CONFLICT (user_id, grade) DO NOTHING; INSERT INTO public.lead_score_rules (user_id, dimension, signal_key, weight, decay_days) VALUES (_user_id, 'fit', 'company_present', 10, 365), (_user_id, 'fit', 'role_present', 8, 365), (_user_id, 'fit', 'email_present', 5, 365), (_user_id, 'fit', 'phone_present', 5, 365), (_user_id, 'engagement', 'interaction', 3, 30), (_user_id, 'engagement', 'recent_interaction_7d', 10, …",
-    "raises": [
-     "not authorized"
-    ],
+    "body": "BEGIN INSERT INTO public.lead_score_thresholds (user_id, grade, min_score) VALUES (_user_id, 'A', 80), (_user_id, 'B', 60), (_user_id, 'C', 40), (_user_id, 'D', 0) ON CONFLICT (user_id, grade) DO NOTHING; INSERT INTO public.lead_score_rules (user_id, dimension, signal_key, weight, decay_days) VALUES (_user_id, 'fit', 'company_present', 10, 365), (_user_id, 'fit', 'role_present', 8, 365), (_user_id, 'fit', 'email_present', 5, 365), (_user_id, 'fit', 'phone_present', 5, 365), (_user_id, 'engagement', 'interaction', 3, 30), (_user_id, 'engagement', 'recent_interaction_7d', 10, 14), (_user_id, 'engagement', 'email_open', 2, 14), (_user_id, 'engagement', 'email_click', 5, 14), (_user_id, 'engagem …",
+    "raises": [],
     "tables": [
      "lead_score_rules",
      "lead_score_thresholds"
@@ -324703,12 +324700,12 @@
    },
    "update_updated_at_column": {
     "args": "",
-    "returns": "TRIGGER",
-    "lang": "",
-    "src": "supabase/migrations/20260512151247_371fdb19-5fa5-459c-87d3-7bbac407fd35.sql",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at = NOW(); RETURN NEW; END;",
     "raises": [],
     "tables": []
    },
@@ -327454,10 +327451,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417103505_singu_fix_14b_industry_ramo_atividade_sync.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF NEW.nome_crm IS NULL AND NEW.name IS NOT NULL THEN NEW.nome_crm := NEW.name; ELSIF NEW.name IS NULL AND NEW.nome_crm IS NOT NULL THEN NEW.name := NEW.nome_crm; END IF; IF NEW.nome_crm IS NULL THEN NEW.nome_crm := COALESCE(NEW.nome_fantasia, NEW.razao_social, 'Empresa sem nome'); NEW.name := NEW.nome_crm; END IF; IF NEW.industry IS NULL AND NEW.ramo_atividade IS NOT NULL THEN NEW.industry := NEW.ramo_atividade; ELSIF NEW.ramo_atividade IS NULL AND NEW.industry IS NOT NULL THEN NEW.ramo_atividade := NEW.industry; END IF; IF NEW.financial_health IS NOT NULL THEN NEW.financial_health := CASE WHEN NEW.financial_health = ANY(ARRAY['growing','stable','cutting','unknown']) THEN NEW.financia …",
+    "body": "BEGIN IF NEW.nome_crm IS NULL THEN NEW.nome_crm := COALESCE(NEW.nome_fantasia, NEW.razao_social, 'Empresa sem nome'); END IF; IF NEW.industry IS NULL AND NEW.ramo_atividade IS NOT NULL THEN NEW.industry := NEW.ramo_atividade; ELSIF NEW.ramo_atividade IS NULL AND NEW.industry IS NOT NULL THEN NEW.ramo_atividade := NEW.industry; END IF; IF NEW.financial_health IS NOT NULL THEN NEW.financial_health := CASE WHEN NEW.financial_health = ANY(ARRAY['growing','stable','cutting','unknown']) THEN NEW.financial_health WHEN NEW.financial_health ILIKE '%cresc%' OR NEW.financial_health ILIKE '%grow%' OR NEW.financial_health ILIKE '%bom%' THEN 'growing' WHEN NEW.financial_health ILIKE '%estav%' OR NEW.finan …",
     "raises": [],
     "tables": []
    },
@@ -329201,11 +329198,11 @@
    "fn_carga_atual_closer": {
     "args": "p_vendedor_id integer",
     "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213318_rodizio_fix_reversao_e_perf_motor.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN RETURN ( SELECT count(*)::integer FROM public.customers c LEFT JOIN public.customer_rotation_state s ON s.customer_id = c.id WHERE c.vendedor_id = p_vendedor_id AND c.deleted_at IS NULL AND COALESCE(s.segmento, 'NAO_ATIVADO') IN ('NAO_ATIVADO', 'INATIVO') ); END;",
+    "body": "SELECT count(*)::integer FROM public.customers c LEFT JOIN public.customer_rotation_state s ON s.customer_id = c.id WHERE c.vendedor_id = p_vendedor_id AND c.deleted_at IS NULL AND COALESCE(s.segmento, 'NAO_ATIVADO') IN ('NAO_ATIVADO', 'INATIVO');",
     "raises": [],
     "tables": [
      "customer_rotation_state",
@@ -329227,7 +329224,7 @@
     "args": "p_customer_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; BEGIN SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; IF NOT EXISTS (SELECT 1 FROM public.users WHERE participa_rodizio_sdr AND is_active) THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u JOIN public.sdr_closer_assignments a ON a.sdr_id = u.id WHERE u.participa_rodizio_sdr AND u.is_active AN …",
@@ -329515,7 +329512,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_dominios text; v_dominio_email text; BEGIN SELECT valor INTO v_dominios FROM public.config_regras_negocio WHERE chave = 'DOMINIOS_SIGNUP_PERMITIDOS'; v_dominio_email := lower(split_part(COALESCE(NEW.email, ''), '@', 2)); IF v_dominio_email = '' OR NOT ( v_dominio_email = ANY ( SELECT btrim(lower(d)) FROM unnest(string_to_array(COALESCE(v_dominios, ''), ',')) AS d WHERE btrim(d) <> '' ) ) THEN RAISE EXCEPTION 'Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.' USING ERRCODE = 'check_violation'; END IF; RETURN NEW; END;",
@@ -329531,11 +329528,11 @@
    "multiplix_list_ramos": {
     "args": "",
     "returns": "TABLE(ramo_atividade text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260926133544_multiplix_audience_rpcs.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN RETURN QUERY SELECT COALESCE(NULLIF(trim(c.ramo_atividade), ''), 'Não informado') AS ramo_atividade, count(*)::bigint AS total FROM public.companies c WHERE c.deleted_at IS NULL AND c.status = 'ativo' GROUP BY 1 ORDER BY total DESC; END;",
+    "body": "SELECT COALESCE(NULLIF(trim(c.ramo_atividade), ''), 'Não informado') AS ramo_atividade, count(*)::bigint AS total FROM public.companies c WHERE c.deleted_at IS NULL AND c.status = 'ativo' GROUP BY 1 ORDER BY total DESC;",
     "raises": [],
     "tables": [
      "companies"
@@ -330555,7 +330552,7 @@
     "args": "p_entity text, p_primary_id uuid, p_secondary_id uuid, p_field_overrides jsonb DEFAULT '{}'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_owner uuid := auth.uid(); v_primary record; v_secondary record; v_field text; v_type text; v_filter text; v_assignments text := ''; v_columns text := ''; v_relation record; v_scope record; v_scope_count integer; v_other_owner boolean; v_parent uuid; v_parent_owner uuid; v_ancestors uuid[]; v_count integer; v_moved integer := 0; v_moved_by_table jsonb := '{}'::jsonb; BEGIN IF auth.role() IS DISTINCT FROM 'authenticated' OR v_owner IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '42501'; END IF; IF p_entity IS NULL OR p_entity NOT IN ('contacts', 'companies') OR p_primary_id IS NULL OR p_secondary_id IS NULL OR p_primary_id = p_secondary_id THEN RAISE EXCEPTIO …",
@@ -348144,31 +348141,6 @@
     "src": "supabase/migrations/20260723120839_8d1857f8-929d-453c-9f9b-9ede9fef5d41.sql"
    },
    {
-    "function": "seed_lead_score_defaults",
-    "msg": "not authorized",
-    "src": "supabase/migrations/20260723121057_9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc.sql"
-   },
-   {
-    "function": "compute_account_health",
-    "msg": "Account not found",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql"
-   },
-   {
-    "function": "compute_account_health",
-    "msg": "Forbidden",
-    "src": "supabase/migrations/20260723122017_4576ad54-c38d-4259-9e8d-b3b241622eac.sql"
-   },
-   {
-    "function": "cleanup_behavioral_regen_queue",
-    "msg": "acesso negado: requer autenticação",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql"
-   },
-   {
-    "function": "cleanup_behavioral_regen_queue",
-    "msg": "acesso negado: requer admin",
-    "src": "supabase/migrations/20260723123359_20e8aab8-d739-49ad-bc3f-691e7eac539e.sql"
-   },
-   {
     "function": "registrar_pedido_erp",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20260924153509_rodizio_bloco1_erp_contract.sql"
@@ -348192,11 +348164,6 @@
     "function": "vincular_sdr_closer",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20260924214837_t215_hotfix_vincular_encerrar_sdr_closer_is_ativo.sql"
-   },
-   {
-    "function": "fn_valida_dominio_signup",
-    "msg": "Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.",
-    "src": "supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql"
    },
    {
     "function": "enroll_contact_in_workflow",
@@ -348692,96 +348659,6 @@
     "function": "cleanup_cron_job_run_details",
     "msg": "retencao minima de 1 dia (recebido: %)",
     "src": "supabase/migrations/20261108190000_cron_job_run_details_retention.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Autenticação obrigatória",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Entidade ou identificadores inválidos",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Substituições devem ser um objeto",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Override de nome_crm deve ser texto não vazio",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Override de first_name deve ser texto não vazio",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registros inexistentes ou pertencentes a outro usuário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registro principal excluído",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Registro secundário indisponível",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Empresa da substituição indisponível",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Campo não permitido: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Campo não encontrado: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Nome principal obrigatório",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo indireto de outro proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo polimórfico sem proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Vínculo de outro proprietário: %.%",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Mesclagem criaria relação circular: %",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Ancestral de outro proprietário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
-   },
-   {
-    "function": "merge_records_atomically",
-    "msg": "Relação pertence a outro usuário",
-    "src": "supabase/migrations/20261109120000_fix_merge_nome_crm_override.sql"
    },
    {
     "function": "guard_contact_relation_write",
@@ -349792,6 +349669,116 @@
     "function": "generate_smart_alerts",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql"
+   },
+   {
+    "function": "cleanup_behavioral_regen_queue",
+    "msg": "acesso negado: requer admin",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "compute_account_health",
+    "msg": "Account not found",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "compute_account_health",
+    "msg": "Forbidden",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "fn_valida_dominio_signup",
+    "msg": "Cadastro não autorizado para este e-mail. Fale com o administrador do Singu.",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Autenticação obrigatória",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Entidade ou identificadores inválidos",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Substituições devem ser um objeto",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Override de nome_crm deve ser texto não vazio",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Override de first_name deve ser texto não vazio",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registros inexistentes ou pertencentes a outro usuário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registro principal excluído",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Registro secundário indisponível",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Empresa da substituição indisponível",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Campo não permitido: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Campo não encontrado: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Nome principal obrigatório",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo indireto de outro proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo polimórfico sem proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Vínculo de outro proprietário: %.%",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Mesclagem criaria relação circular: %",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Ancestral de outro proprietário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+   },
+   {
+    "function": "merge_records_atomically",
+    "msg": "Relação pertence a outro usuário",
+    "src": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
    },
    {
     "function": "eventos_publicar",
@@ -366689,6 +366676,7 @@
    "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
    "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql",
    "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
+   "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -366778,6 +366766,7 @@
    "check_ai_gateway_budget",
    "check_behavioral_regen_cron_staleness",
    "check_mtta_auto_ack_heartbeat",
+   "cleanup_behavioral_regen_queue",
    "cleanup_cron_job_run_details",
    "cleanup_old_data",
    "cleanup_old_health_snapshots",
@@ -366785,6 +366774,7 @@
    "cleanup_simulated_alerts",
    "clone_company",
    "clone_workflow_setup",
+   "compute_account_health",
    "compute_attribution",
    "compute_revops_kpis",
    "confirm_sequence_manual_step",
@@ -366982,6 +366972,7 @@
    "seed_conversation_topics",
    "seed_deal_room",
    "seed_forecast_period",
+   "seed_lead_score_defaults",
    "seed_playbook_defaults",
    "seed_win_loss_defaults",
    "sequence_event_to_intent_signal",
@@ -405785,13 +405776,6 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/migrations/20261207290000_reconcilia_colunas_consumidas_pela_ui.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `aggregate_nlp_to_company` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/migrations/20260511191129_8b0d76c4-d9ed-4a6a-9a44-a23f1f423135.sql"
     ]
    },
    {
@@ -497079,6 +497063,16 @@
     "notify_webhook_errors"
    ]
   },
+  "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql": {
+   "path": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+   "lines": 814,
+   "temporal": [
+    "AND created_at > now() - interval '6 hours'",
+    "AND next_run_at < now() + interval '1 day'",
+    "AND timestamp > now() - interval '24 hours';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -498065,10 +498059,19 @@
   }
  },
  "git": {
-  "sha": "a9b149d580fc82fa2808542b18cac25571bfc6d9",
+  "sha": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e2c58cc",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(banco): alinha o corpo de 13 funções com a produção (#879)",
+    "files": [
+     "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
+    ]
+   },
    {
     "sha": "a9b149d",
     "date": "2026-12-16",
@@ -498449,16 +498452,6 @@
      "supabase/functions/_shared/automation-runner.ts",
      "supabase/functions/_shared/automation-runner_test.ts"
     ]
-   },
-   {
-    "sha": "c41ad84",
-    "date": "2026-12-14",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the minor-and-patch group with 5 updates (#797)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -498527,6 +498520,10 @@
     2
    ],
    [
+    "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql",
     1
    ],
@@ -498536,10 +498533,6 @@
    ],
    [
     "tests/rls/carteira_visibilidade_vendedor.sql",
-    1
-   ],
-   [
-    "docs/agentes/banco-edge-ci.md",
     1
    ]
   ]

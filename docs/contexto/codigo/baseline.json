@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9b149d580fc82fa2808542b18cac25571bfc6d9",
+  "commit": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
   "branch": "main",
-  "data_commit": "2026-12-16T13:26:13-03:00",
+  "data_commit": "2026-12-16T16:48:24Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e2c58cc",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alinha o corpo de 13 funções com a produção (#879)"
+   },
    {
     "sha": "a9b149d",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "b2f3eb8",
     "data": "2026-12-15",
     "assunto": "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)"
-   },
-   {
-    "sha": "c284b8b",
-    "data": "2026-12-14",
-    "assunto": "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)"
    }
   ],
-  "arquivos_mudados_7d": 598,
+  "arquivos_mudados_7d": 599,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4994,
+  "arquivos_total": 4995,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1314,
+  "migrations": 1315,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,
