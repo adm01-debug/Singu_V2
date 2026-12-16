@@ -3,8 +3,11 @@
 -- guarda no schema _dormant movidas para lá. Cada bloco compara com o estado atual antes de agir;
 -- na produção tudo já bate e nada é alterado (nenhum bloco executa DDL, nenhuma tabela é travada).
 -- Restrições UNIQUE que a produção mantém como índice único de mesmo nome ficam como estão (mesmo efeito).
--- Ficam para depois: tamanho de varchar/numeric de 125 colunas, a partição de audit_log, colunas
--- calculadas, a chave de _stg_pac_nums, 2 índices com definição diferente e 15 tabelas/views que a produção não tem em lugar nenhum.
+-- Também: colunas calculadas, audit_log como tabela simples (as partições confundiam a mesclagem de
+-- registros, que procura vínculos em toda tabela com entity_id) e as policies das tabelas em _dormant.
+-- Ficam para depois: tamanho de varchar/numeric de 125 colunas, full_name calculado de contacts e
+-- profiles (dezenas de views dependem), a chave de _stg_pac_nums, 2 índices com definição diferente e
+-- 15 tabelas/views que a produção não tem em lugar nenhum.
 BEGIN;
 DO $d3_1$ BEGIN
   IF to_regprocedure('public.buyer_add_comment(text,text,text)') IS NOT NULL AND (SELECT coalesce(array_agg(x::text ORDER BY x::text), '{}') FROM pg_proc p, unnest(p.proacl) x WHERE p.oid = to_regprocedure('public.buyer_add_comment(text,text,text)')) IS DISTINCT FROM '{"=X/postgres","authenticated=X/postgres","postgres=X/postgres","service_role=X/postgres"}'::text[] THEN
@@ -4094,6 +4097,3970 @@ DO $d3_796$ BEGIN
     EXECUTE $q0$CREATE INDEX "idx_ptc_contact" ON zapp_history.phone_to_contact USING btree (contact_id)$q0$;
   END IF;
 END $d3_796$;
+DO $d3_797$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."system_alerts"') AND a.attname = 'is_simulated' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."system_alerts"') AND a.attname = 'is_simulated') IS DISTINCT FROM '(boolean,f,"",false)' THEN
+    EXECUTE $q0$ALTER TABLE public."system_alerts" DROP COLUMN "is_simulated"$q0$;
+    EXECUTE $q0$ALTER TABLE public."system_alerts" ADD COLUMN "is_simulated" boolean DEFAULT false$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_797$;
+DO $d3_798$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."workspace_accounts"') AND a.attname = 'email_normalizado' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."workspace_accounts"') AND a.attname = 'email_normalizado') IS DISTINCT FROM '("character varying(255)",f,s,"lower(TRIM(BOTH FROM email))")' THEN
+    EXECUTE $q0$ALTER TABLE public."workspace_accounts" DROP COLUMN "email_normalizado"$q0$;
+    EXECUTE $q0$ALTER TABLE public."workspace_accounts" ADD COLUMN "email_normalizado" character varying(255) GENERATED ALWAYS AS (lower(TRIM(BOTH FROM email))) STORED$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_798$;
+DO $d3_799$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."rfm_analysis"') AND a.attname = 'rfm_score' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."rfm_analysis"') AND a.attname = 'rfm_score') IS DISTINCT FROM '(text,f,s,"(((recency_score)::text || (frequency_score)::text) || (monetary_score)::text)")' THEN
+    EXECUTE $q0$ALTER TABLE public."rfm_analysis" DROP COLUMN "rfm_score"$q0$;
+    EXECUTE $q0$ALTER TABLE public."rfm_analysis" ADD COLUMN "rfm_score" text GENERATED ALWAYS AS ((((recency_score)::text || (frequency_score)::text) || (monetary_score)::text)) STORED$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_799$;
+DO $d3_800$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."products"') AND a.attname = 'margin_pct' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."products"') AND a.attname = 'margin_pct') IS DISTINCT FROM '("numeric(5,2)",f,s,"
+CASE
+    WHEN (unit_price > (0)::numeric) THEN (((unit_price - cost_price) / unit_price) * (100)::numeric)
+    ELSE (0)::numeric
+END")' THEN
+    EXECUTE $q0$ALTER TABLE public."products" DROP COLUMN "margin_pct"$q0$;
+    EXECUTE $q0$ALTER TABLE public."products" ADD COLUMN "margin_pct" numeric(5,2) GENERATED ALWAYS AS (
+CASE
+    WHEN (unit_price > (0)::numeric) THEN (((unit_price - cost_price) / unit_price) * (100)::numeric)
+    ELSE (0)::numeric
+END) STORED$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_800$;
+DO $d3_801$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."visit_checkins"') AND a.attname = 'duration_minutes' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."visit_checkins"') AND a.attname = 'duration_minutes') IS DISTINCT FROM '(integer,f,s,"
+CASE
+    WHEN (checkout_at IS NOT NULL) THEN ((EXTRACT(epoch FROM (checkout_at - checkin_at)))::integer / 60)
+    ELSE NULL::integer
+END")' THEN
+    EXECUTE $q0$ALTER TABLE public."visit_checkins" DROP COLUMN "duration_minutes"$q0$;
+    EXECUTE $q0$ALTER TABLE public."visit_checkins" ADD COLUMN "duration_minutes" integer GENERATED ALWAYS AS (
+CASE
+    WHEN (checkout_at IS NOT NULL) THEN ((EXTRACT(epoch FROM (checkout_at - checkin_at)))::integer / 60)
+    ELSE NULL::integer
+END) STORED$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_801$;
+DO $d3_802$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = to_regclass('public."lead_scores"') AND a.attname = 'score_change' AND NOT a.attisdropped) AND (SELECT row(format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated::text, pg_get_expr(d.adbin, d.adrelid))::text FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE a.attrelid = to_regclass('public."lead_scores"') AND a.attname = 'score_change') IS DISTINCT FROM '(integer,f,s,"(total_score - COALESCE(previous_score, 0))")' THEN
+    EXECUTE $q0$ALTER TABLE public."lead_scores" DROP COLUMN "score_change"$q0$;
+    EXECUTE $q0$ALTER TABLE public."lead_scores" ADD COLUMN "score_change" integer GENERATED ALWAYS AS ((total_score - COALESCE(previous_score, 0))) STORED$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_802$;
+DO $d3_803$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF (SELECT c.relkind FROM pg_class c WHERE c.oid = to_regclass('public.audit_log')) = 'p' THEN
+    EXECUTE $q0$ALTER TABLE public.audit_log RENAME TO audit_log_particionada$q0$;
+    EXECUTE $q0$CREATE TABLE public.audit_log (LIKE public.audit_log_particionada INCLUDING DEFAULTS INCLUDING GENERATED INCLUDING IDENTITY INCLUDING STORAGE INCLUDING COMMENTS)$q0$;
+    EXECUTE $q0$INSERT INTO public.audit_log SELECT * FROM public.audit_log_particionada$q0$;
+    EXECUTE $q0$DROP TABLE public.audit_log_particionada$q0$;
+    EXECUTE $q0$ALTER TABLE public.audit_log ADD CONSTRAINT audit_log_pkey PRIMARY KEY (id)$q0$;
+    EXECUTE $q0$ALTER TABLE public.audit_log ADD CONSTRAINT "audit_log_action_check" CHECK ((action = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text])))$q0$;
+    EXECUTE $q0$CREATE INDEX "idx_audit_log_action" ON public.audit_log USING btree (action)$q0$;
+    EXECUTE $q0$CREATE INDEX "idx_audit_log_created_at" ON public.audit_log USING btree (created_at DESC)$q0$;
+    EXECUTE $q0$CREATE INDEX "idx_audit_log_entity_id" ON public.audit_log USING btree (entity_id) WHERE (entity_id IS NOT NULL)$q0$;
+    EXECUTE $q0$CREATE INDEX "idx_audit_log_table_action" ON public.audit_log USING btree (table_name, action, created_at DESC)$q0$;
+    EXECUTE $q0$ALTER TABLE public.audit_log ENABLE ROW LEVEL SECURITY$q0$;
+    EXECUTE $q0$CREATE POLICY "System can insert audit logs" ON "public"."audit_log" AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own audit logs" ON "public"."audit_log" AS PERMISSIVE FOR SELECT TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+    EXECUTE $q0$CREATE POLICY "audit_log_admin_select" ON "public"."audit_log" AS PERMISSIVE FOR SELECT TO authenticated USING (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))$q0$;
+    EXECUTE $q0$CREATE POLICY "audit_log_service" ON "public"."audit_log" AS PERMISSIVE FOR ALL TO service_role USING (true) WITH CHECK (true)$q0$;
+    EXECUTE $q0$REVOKE ALL ON public.audit_log FROM PUBLIC, anon, authenticated, service_role$q0$;
+    EXECUTE $q0$GRANT INSERT, SELECT, MAINTAIN ON public.audit_log TO authenticated$q0$;
+    EXECUTE $q0$GRANT INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN ON public.audit_log TO service_role$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_803$;
+DO $d3_804$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."access_denied_logs"') AND p.polname = 'access_denied_logs_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "access_denied_logs_admin_all" ON _dormant."access_denied_logs"$q0$;
+  END IF;
+END $d3_804$;
+DO $d3_805$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."access_denied_logs"') AND p.polname = 'access_denied_logs_self_select') THEN
+    EXECUTE $q0$DROP POLICY "access_denied_logs_self_select" ON _dormant."access_denied_logs"$q0$;
+  END IF;
+END $d3_805$;
+DO $d3_806$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."active_power_ups"') AND p.polname = 'active_power_ups_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "active_power_ups_admin_all" ON _dormant."active_power_ups"$q0$;
+  END IF;
+END $d3_806$;
+DO $d3_807$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."active_power_ups"') AND p.polname = 'active_power_ups_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "active_power_ups_read_authenticated" ON _dormant."active_power_ups"$q0$;
+  END IF;
+END $d3_807$;
+DO $d3_808$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."active_sessions"') AND p.polname = 'active_sessions_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "active_sessions_admin_all" ON _dormant."active_sessions"$q0$;
+  END IF;
+END $d3_808$;
+DO $d3_809$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."active_sessions"') AND p.polname = 'active_sessions_self_select') THEN
+    EXECUTE $q0$DROP POLICY "active_sessions_self_select" ON _dormant."active_sessions"$q0$;
+  END IF;
+END $d3_809$;
+DO $d3_810$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."available_spins"') AND p.polname = 'available_spins_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "available_spins_admin_all" ON _dormant."available_spins"$q0$;
+  END IF;
+END $d3_810$;
+DO $d3_811$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."available_spins"') AND p.polname = 'available_spins_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "available_spins_read_authenticated" ON _dormant."available_spins"$q0$;
+  END IF;
+END $d3_811$;
+DO $d3_812$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."battle_participants"') AND p.polname = 'battle_participants_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "battle_participants_admin_all" ON _dormant."battle_participants"$q0$;
+  END IF;
+END $d3_812$;
+DO $d3_813$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."battle_participants"') AND p.polname = 'battle_participants_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "battle_participants_read_authenticated" ON _dormant."battle_participants"$q0$;
+  END IF;
+END $d3_813$;
+DO $d3_814$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."bitrix24_sync_logs"') AND p.polname = 'bitrix24_sync_logs_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "bitrix24_sync_logs_admin_all" ON _dormant."bitrix24_sync_logs"$q0$;
+  END IF;
+END $d3_814$;
+DO $d3_815$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."bitrix24_sync_logs"') AND p.polname = 'bitrix24_sync_logs_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "bitrix24_sync_logs_read_authenticated" ON _dormant."bitrix24_sync_logs"$q0$;
+  END IF;
+END $d3_815$;
+DO $d3_816$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."cadence_steps"') AND p.polname = 'cadence_steps_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "cadence_steps_admin_all" ON _dormant."cadence_steps"$q0$;
+  END IF;
+END $d3_816$;
+DO $d3_817$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."cadence_steps"') AND p.polname = 'cadence_steps_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "cadence_steps_read_authenticated" ON _dormant."cadence_steps"$q0$;
+  END IF;
+END $d3_817$;
+DO $d3_818$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."cadence_tasks"') AND p.polname = 'cadence_tasks_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "cadence_tasks_admin_all" ON _dormant."cadence_tasks"$q0$;
+  END IF;
+END $d3_818$;
+DO $d3_819$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."cadence_tasks"') AND p.polname = 'cadence_tasks_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "cadence_tasks_read_authenticated" ON _dormant."cadence_tasks"$q0$;
+  END IF;
+END $d3_819$;
+DO $d3_820$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."cadences"') AND p.polname = 'cadences_all') THEN
+    EXECUTE $q0$DROP POLICY "cadences_all" ON _dormant."cadences"$q0$;
+  END IF;
+END $d3_820$;
+DO $d3_821$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."challenge_progress"') AND p.polname = 'challenge_progress_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "challenge_progress_admin_all" ON _dormant."challenge_progress"$q0$;
+  END IF;
+END $d3_821$;
+DO $d3_822$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."challenge_progress"') AND p.polname = 'challenge_progress_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "challenge_progress_read_authenticated" ON _dormant."challenge_progress"$q0$;
+  END IF;
+END $d3_822$;
+DO $d3_823$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."chat_conversations"') AND p.polname = 'chat_conversations_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "chat_conversations_admin_all" ON _dormant."chat_conversations"$q0$;
+  END IF;
+END $d3_823$;
+DO $d3_824$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."chat_conversations"') AND p.polname = 'chat_conversations_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "chat_conversations_read_authenticated" ON _dormant."chat_conversations"$q0$;
+  END IF;
+END $d3_824$;
+DO $d3_825$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."chat_messages"') AND p.polname = 'chat_messages_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "chat_messages_admin_all" ON _dormant."chat_messages"$q0$;
+  END IF;
+END $d3_825$;
+DO $d3_826$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."chat_messages"') AND p.polname = 'chat_messages_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "chat_messages_read_authenticated" ON _dormant."chat_messages"$q0$;
+  END IF;
+END $d3_826$;
+DO $d3_827$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."circuit_breaker_events"') AND p.polname = 'circuit_breaker_events_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "circuit_breaker_events_admin_all" ON _dormant."circuit_breaker_events"$q0$;
+  END IF;
+END $d3_827$;
+DO $d3_828$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."circuit_breaker_events"') AND p.polname = 'circuit_breaker_events_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "circuit_breaker_events_read_authenticated" ON _dormant."circuit_breaker_events"$q0$;
+  END IF;
+END $d3_828$;
+DO $d3_829$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."client_portfolio"') AND p.polname = 'client_portfolio_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "client_portfolio_admin_all" ON _dormant."client_portfolio"$q0$;
+  END IF;
+END $d3_829$;
+DO $d3_830$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."client_portfolio"') AND p.polname = 'client_portfolio_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "client_portfolio_read_authenticated" ON _dormant."client_portfolio"$q0$;
+  END IF;
+END $d3_830$;
+DO $d3_831$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."collectible_badges"') AND p.polname = 'badges_all') THEN
+    EXECUTE $q0$DROP POLICY "badges_all" ON _dormant."collectible_badges"$q0$;
+  END IF;
+END $d3_831$;
+DO $d3_832$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."competitive_chat_messages"') AND p.polname = 'competitive_chat_messages_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "competitive_chat_messages_admin_all" ON _dormant."competitive_chat_messages"$q0$;
+  END IF;
+END $d3_832$;
+DO $d3_833$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."competitive_chat_messages"') AND p.polname = 'competitive_chat_messages_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "competitive_chat_messages_read_authenticated" ON _dormant."competitive_chat_messages"$q0$;
+  END IF;
+END $d3_833$;
+DO $d3_834$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."competitive_seasons"') AND p.polname = 'competitive_seasons_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "competitive_seasons_admin_all" ON _dormant."competitive_seasons"$q0$;
+  END IF;
+END $d3_834$;
+DO $d3_835$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."competitive_seasons"') AND p.polname = 'competitive_seasons_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "competitive_seasons_read_authenticated" ON _dormant."competitive_seasons"$q0$;
+  END IF;
+END $d3_835$;
+DO $d3_836$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."daily_challenge_progress"') AND p.polname = 'daily_challenge_progress_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "daily_challenge_progress_admin_all" ON _dormant."daily_challenge_progress"$q0$;
+  END IF;
+END $d3_836$;
+DO $d3_837$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."daily_challenge_progress"') AND p.polname = 'daily_challenge_progress_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "daily_challenge_progress_read_authenticated" ON _dormant."daily_challenge_progress"$q0$;
+  END IF;
+END $d3_837$;
+DO $d3_838$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."daily_metrics"') AND p.polname = 'Allow public read access to daily_metrics') THEN
+    EXECUTE $q0$DROP POLICY "Allow public read access to daily_metrics" ON _dormant."daily_metrics"$q0$;
+  END IF;
+END $d3_838$;
+DO $d3_839$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."daily_streak_achievements"') AND p.polname = 'daily_streak_achievements_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "daily_streak_achievements_admin_all" ON _dormant."daily_streak_achievements"$q0$;
+  END IF;
+END $d3_839$;
+DO $d3_840$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."daily_streak_achievements"') AND p.polname = 'daily_streak_achievements_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "daily_streak_achievements_read_authenticated" ON _dormant."daily_streak_achievements"$q0$;
+  END IF;
+END $d3_840$;
+DO $d3_841$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."demand_forecasts"') AND p.polname = 'demand_forecasts_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "demand_forecasts_admin_all" ON _dormant."demand_forecasts"$q0$;
+  END IF;
+END $d3_841$;
+DO $d3_842$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."demand_forecasts"') AND p.polname = 'demand_forecasts_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "demand_forecasts_read_authenticated" ON _dormant."demand_forecasts"$q0$;
+  END IF;
+END $d3_842$;
+DO $d3_843$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."digital_signatures"') AND p.polname = 'digital_signatures_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "digital_signatures_admin_all" ON _dormant."digital_signatures"$q0$;
+  END IF;
+END $d3_843$;
+DO $d3_844$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."digital_signatures"') AND p.polname = 'digital_signatures_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "digital_signatures_read_authenticated" ON _dormant."digital_signatures"$q0$;
+  END IF;
+END $d3_844$;
+DO $d3_845$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."document_signers"') AND p.polname = 'document_signers_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "document_signers_admin_all" ON _dormant."document_signers"$q0$;
+  END IF;
+END $d3_845$;
+DO $d3_846$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."document_signers"') AND p.polname = 'document_signers_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "document_signers_read_authenticated" ON _dormant."document_signers"$q0$;
+  END IF;
+END $d3_846$;
+DO $d3_847$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."email_tracking_events"') AND p.polname = 'email_tracking_events_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "email_tracking_events_admin_all" ON _dormant."email_tracking_events"$q0$;
+  END IF;
+END $d3_847$;
+DO $d3_848$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."email_tracking_events"') AND p.polname = 'email_tracking_events_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "email_tracking_events_read_authenticated" ON _dormant."email_tracking_events"$q0$;
+  END IF;
+END $d3_848$;
+DO $d3_849$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."entity_versions"') AND p.polname = 'Users can view versions') THEN
+    EXECUTE $q0$DROP POLICY "Users can view versions" ON _dormant."entity_versions"$q0$;
+  END IF;
+END $d3_849$;
+DO $d3_850$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."feed_comments"') AND p.polname = 'feed_comments_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "feed_comments_admin_all" ON _dormant."feed_comments"$q0$;
+  END IF;
+END $d3_850$;
+DO $d3_851$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."feed_comments"') AND p.polname = 'feed_comments_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "feed_comments_read_authenticated" ON _dormant."feed_comments"$q0$;
+  END IF;
+END $d3_851$;
+DO $d3_852$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."feed_reactions"') AND p.polname = 'feed_reactions_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "feed_reactions_admin_all" ON _dormant."feed_reactions"$q0$;
+  END IF;
+END $d3_852$;
+DO $d3_853$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."feed_reactions"') AND p.polname = 'feed_reactions_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "feed_reactions_read_authenticated" ON _dormant."feed_reactions"$q0$;
+  END IF;
+END $d3_853$;
+DO $d3_854$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."icp_data"') AND p.polname = 'icp_data_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "icp_data_admin_all" ON _dormant."icp_data"$q0$;
+  END IF;
+END $d3_854$;
+DO $d3_855$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."icp_data"') AND p.polname = 'icp_data_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "icp_data_read_authenticated" ON _dormant."icp_data"$q0$;
+  END IF;
+END $d3_855$;
+DO $d3_856$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."inventory_levels"') AND p.polname = 'inventory_levels_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "inventory_levels_admin_all" ON _dormant."inventory_levels"$q0$;
+  END IF;
+END $d3_856$;
+DO $d3_857$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."inventory_levels"') AND p.polname = 'inventory_levels_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "inventory_levels_read_authenticated" ON _dormant."inventory_levels"$q0$;
+  END IF;
+END $d3_857$;
+DO $d3_858$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."known_devices"') AND p.polname = 'known_devices_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "known_devices_admin_all" ON _dormant."known_devices"$q0$;
+  END IF;
+END $d3_858$;
+DO $d3_859$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."known_devices"') AND p.polname = 'known_devices_self_select') THEN
+    EXECUTE $q0$DROP POLICY "known_devices_self_select" ON _dormant."known_devices"$q0$;
+  END IF;
+END $d3_859$;
+DO $d3_860$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."kudos"') AND p.polname = 'kudos_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "kudos_admin_all" ON _dormant."kudos"$q0$;
+  END IF;
+END $d3_860$;
+DO $d3_861$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."kudos"') AND p.polname = 'kudos_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "kudos_read_authenticated" ON _dormant."kudos"$q0$;
+  END IF;
+END $d3_861$;
+DO $d3_862$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."lead_routing_log"') AND p.polname = 'lead_routing_log_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "lead_routing_log_admin_all" ON _dormant."lead_routing_log"$q0$;
+  END IF;
+END $d3_862$;
+DO $d3_863$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."lead_routing_log"') AND p.polname = 'lead_routing_log_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "lead_routing_log_read_authenticated" ON _dormant."lead_routing_log"$q0$;
+  END IF;
+END $d3_863$;
+DO $d3_864$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."login_alerts"') AND p.polname = 'login_alerts_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "login_alerts_admin_all" ON _dormant."login_alerts"$q0$;
+  END IF;
+END $d3_864$;
+DO $d3_865$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."login_alerts"') AND p.polname = 'login_alerts_self_select') THEN
+    EXECUTE $q0$DROP POLICY "login_alerts_self_select" ON _dormant."login_alerts"$q0$;
+  END IF;
+END $d3_865$;
+DO $d3_866$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."mfa_verification_attempts"') AND p.polname = 'mfa_verification_attempts_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "mfa_verification_attempts_admin_all" ON _dormant."mfa_verification_attempts"$q0$;
+  END IF;
+END $d3_866$;
+DO $d3_867$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."mfa_verification_attempts"') AND p.polname = 'mfa_verification_attempts_self_select') THEN
+    EXECUTE $q0$DROP POLICY "mfa_verification_attempts_self_select" ON _dormant."mfa_verification_attempts"$q0$;
+  END IF;
+END $d3_867$;
+DO $d3_868$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."objections_library"') AND p.polname = 'objections_library_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "objections_library_admin_all" ON _dormant."objections_library"$q0$;
+  END IF;
+END $d3_868$;
+DO $d3_869$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."objections_library"') AND p.polname = 'objections_library_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "objections_library_read_authenticated" ON _dormant."objections_library"$q0$;
+  END IF;
+END $d3_869$;
+DO $d3_870$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."performance_bets"') AND p.polname = 'performance_bets_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "performance_bets_admin_all" ON _dormant."performance_bets"$q0$;
+  END IF;
+END $d3_870$;
+DO $d3_871$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."performance_bets"') AND p.polname = 'performance_bets_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "performance_bets_read_authenticated" ON _dormant."performance_bets"$q0$;
+  END IF;
+END $d3_871$;
+DO $d3_872$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."playbook_items"') AND p.polname = 'playbook_items_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "playbook_items_admin_all" ON _dormant."playbook_items"$q0$;
+  END IF;
+END $d3_872$;
+DO $d3_873$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."playbook_items"') AND p.polname = 'playbook_items_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "playbook_items_read_authenticated" ON _dormant."playbook_items"$q0$;
+  END IF;
+END $d3_873$;
+DO $d3_874$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."playbook_progress"') AND p.polname = 'playbook_progress_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "playbook_progress_admin_all" ON _dormant."playbook_progress"$q0$;
+  END IF;
+END $d3_874$;
+DO $d3_875$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."playbook_progress"') AND p.polname = 'playbook_progress_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "playbook_progress_read_authenticated" ON _dormant."playbook_progress"$q0$;
+  END IF;
+END $d3_875$;
+DO $d3_876$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."playbooks"') AND p.polname = 'playbooks_all') THEN
+    EXECUTE $q0$DROP POLICY "playbooks_all" ON _dormant."playbooks"$q0$;
+  END IF;
+END $d3_876$;
+DO $d3_877$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."price_alerts"') AND p.polname = 'price_alerts_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "price_alerts_admin_all" ON _dormant."price_alerts"$q0$;
+  END IF;
+END $d3_877$;
+DO $d3_878$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."price_alerts"') AND p.polname = 'price_alerts_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "price_alerts_read_authenticated" ON _dormant."price_alerts"$q0$;
+  END IF;
+END $d3_878$;
+DO $d3_879$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."price_history"') AND p.polname = 'price_history_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "price_history_admin_all" ON _dormant."price_history"$q0$;
+  END IF;
+END $d3_879$;
+DO $d3_880$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."price_history"') AND p.polname = 'price_history_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "price_history_read_authenticated" ON _dormant."price_history"$q0$;
+  END IF;
+END $d3_880$;
+DO $d3_881$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."prize_wheel_spins"') AND p.polname = 'prize_wheel_spins_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "prize_wheel_spins_admin_all" ON _dormant."prize_wheel_spins"$q0$;
+  END IF;
+END $d3_881$;
+DO $d3_882$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."prize_wheel_spins"') AND p.polname = 'prize_wheel_spins_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "prize_wheel_spins_read_authenticated" ON _dormant."prize_wheel_spins"$q0$;
+  END IF;
+END $d3_882$;
+DO $d3_883$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."progressive_goals"') AND p.polname = 'progressive_goals_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "progressive_goals_admin_all" ON _dormant."progressive_goals"$q0$;
+  END IF;
+END $d3_883$;
+DO $d3_884$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."progressive_goals"') AND p.polname = 'progressive_goals_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "progressive_goals_read_authenticated" ON _dormant."progressive_goals"$q0$;
+  END IF;
+END $d3_884$;
+DO $d3_885$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."prospect_cadences"') AND p.polname = 'prospect_cadences_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "prospect_cadences_admin_all" ON _dormant."prospect_cadences"$q0$;
+  END IF;
+END $d3_885$;
+DO $d3_886$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."prospect_cadences"') AND p.polname = 'prospect_cadences_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "prospect_cadences_read_authenticated" ON _dormant."prospect_cadences"$q0$;
+  END IF;
+END $d3_886$;
+DO $d3_887$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."quote_sync_logs"') AND p.polname = 'quote_sync_logs_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "quote_sync_logs_admin_all" ON _dormant."quote_sync_logs"$q0$;
+  END IF;
+END $d3_887$;
+DO $d3_888$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."quote_sync_logs"') AND p.polname = 'quote_sync_logs_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "quote_sync_logs_read_authenticated" ON _dormant."quote_sync_logs"$q0$;
+  END IF;
+END $d3_888$;
+DO $d3_889$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."quotes"') AND p.polname = 'quotes_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "quotes_admin_all" ON _dormant."quotes"$q0$;
+  END IF;
+END $d3_889$;
+DO $d3_890$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."quotes"') AND p.polname = 'quotes_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "quotes_read_authenticated" ON _dormant."quotes"$q0$;
+  END IF;
+END $d3_890$;
+DO $d3_891$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."rank_change_notifications"') AND p.polname = 'rank_change_notifications_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "rank_change_notifications_admin_all" ON _dormant."rank_change_notifications"$q0$;
+  END IF;
+END $d3_891$;
+DO $d3_892$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."rank_change_notifications"') AND p.polname = 'rank_change_notifications_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "rank_change_notifications_read_authenticated" ON _dormant."rank_change_notifications"$q0$;
+  END IF;
+END $d3_892$;
+DO $d3_893$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."reauthentication_requests"') AND p.polname = 'reauthentication_requests_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "reauthentication_requests_admin_all" ON _dormant."reauthentication_requests"$q0$;
+  END IF;
+END $d3_893$;
+DO $d3_894$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."reauthentication_requests"') AND p.polname = 'reauthentication_requests_self_select') THEN
+    EXECUTE $q0$DROP POLICY "reauthentication_requests_self_select" ON _dormant."reauthentication_requests"$q0$;
+  END IF;
+END $d3_894$;
+DO $d3_895$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_battles"') AND p.polname = 'sales_battles_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "sales_battles_admin_all" ON _dormant."sales_battles"$q0$;
+  END IF;
+END $d3_895$;
+DO $d3_896$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_battles"') AND p.polname = 'sales_battles_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "sales_battles_read_authenticated" ON _dormant."sales_battles"$q0$;
+  END IF;
+END $d3_896$;
+DO $d3_897$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_streaks"') AND p.polname = 'sales_streaks_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "sales_streaks_admin_all" ON _dormant."sales_streaks"$q0$;
+  END IF;
+END $d3_897$;
+DO $d3_898$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_streaks"') AND p.polname = 'sales_streaks_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "sales_streaks_read_authenticated" ON _dormant."sales_streaks"$q0$;
+  END IF;
+END $d3_898$;
+DO $d3_899$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_territories"') AND p.polname = 'sales_territories_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "sales_territories_admin_all" ON _dormant."sales_territories"$q0$;
+  END IF;
+END $d3_899$;
+DO $d3_900$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sales_territories"') AND p.polname = 'sales_territories_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "sales_territories_read_authenticated" ON _dormant."sales_territories"$q0$;
+  END IF;
+END $d3_900$;
+DO $d3_901$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."salesperson_badges"') AND p.polname = 'salesperson_badges_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "salesperson_badges_admin_all" ON _dormant."salesperson_badges"$q0$;
+  END IF;
+END $d3_901$;
+DO $d3_902$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."salesperson_badges"') AND p.polname = 'salesperson_badges_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "salesperson_badges_read_authenticated" ON _dormant."salesperson_badges"$q0$;
+  END IF;
+END $d3_902$;
+DO $d3_903$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."salesperson_leagues"') AND p.polname = 'salesperson_leagues_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "salesperson_leagues_admin_all" ON _dormant."salesperson_leagues"$q0$;
+  END IF;
+END $d3_903$;
+DO $d3_904$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."salesperson_leagues"') AND p.polname = 'salesperson_leagues_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "salesperson_leagues_read_authenticated" ON _dormant."salesperson_leagues"$q0$;
+  END IF;
+END $d3_904$;
+DO $d3_905$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."security_alert_history"') AND p.polname = 'security_alert_history_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "security_alert_history_admin_all" ON _dormant."security_alert_history"$q0$;
+  END IF;
+END $d3_905$;
+DO $d3_906$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."security_alert_history"') AND p.polname = 'security_alert_history_self_select') THEN
+    EXECUTE $q0$DROP POLICY "security_alert_history_self_select" ON _dormant."security_alert_history"$q0$;
+  END IF;
+END $d3_906$;
+DO $d3_907$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."security_alert_settings"') AND p.polname = 'security_alert_settings_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "security_alert_settings_admin_all" ON _dormant."security_alert_settings"$q0$;
+  END IF;
+END $d3_907$;
+DO $d3_908$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."security_alert_settings"') AND p.polname = 'security_alert_settings_self_select') THEN
+    EXECUTE $q0$DROP POLICY "security_alert_settings_self_select" ON _dormant."security_alert_settings"$q0$;
+  END IF;
+END $d3_908$;
+DO $d3_909$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sms_verification_codes"') AND p.polname = 'sms_verification_codes_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "sms_verification_codes_admin_all" ON _dormant."sms_verification_codes"$q0$;
+  END IF;
+END $d3_909$;
+DO $d3_910$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."sms_verification_codes"') AND p.polname = 'sms_verification_codes_self_select') THEN
+    EXECUTE $q0$DROP POLICY "sms_verification_codes_self_select" ON _dormant."sms_verification_codes"$q0$;
+  END IF;
+END $d3_910$;
+DO $d3_911$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."stock_movements"') AND p.polname = 'stock_movements_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "stock_movements_admin_all" ON _dormant."stock_movements"$q0$;
+  END IF;
+END $d3_911$;
+DO $d3_912$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."stock_movements"') AND p.polname = 'stock_movements_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "stock_movements_read_authenticated" ON _dormant."stock_movements"$q0$;
+  END IF;
+END $d3_912$;
+DO $d3_913$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_order_items"') AND p.polname = 'supplier_order_items_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "supplier_order_items_admin_all" ON _dormant."supplier_order_items"$q0$;
+  END IF;
+END $d3_913$;
+DO $d3_914$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_order_items"') AND p.polname = 'supplier_order_items_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "supplier_order_items_read_authenticated" ON _dormant."supplier_order_items"$q0$;
+  END IF;
+END $d3_914$;
+DO $d3_915$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_orders"') AND p.polname = 'supplier_orders_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "supplier_orders_admin_all" ON _dormant."supplier_orders"$q0$;
+  END IF;
+END $d3_915$;
+DO $d3_916$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_orders"') AND p.polname = 'supplier_orders_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "supplier_orders_read_authenticated" ON _dormant."supplier_orders"$q0$;
+  END IF;
+END $d3_916$;
+DO $d3_917$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_products"') AND p.polname = 'supplier_products_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "supplier_products_admin_all" ON _dormant."supplier_products"$q0$;
+  END IF;
+END $d3_917$;
+DO $d3_918$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_products"') AND p.polname = 'supplier_products_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "supplier_products_read_authenticated" ON _dormant."supplier_products"$q0$;
+  END IF;
+END $d3_918$;
+DO $d3_919$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_risk_assessments"') AND p.polname = 'supplier_risk_assessments_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "supplier_risk_assessments_admin_all" ON _dormant."supplier_risk_assessments"$q0$;
+  END IF;
+END $d3_919$;
+DO $d3_920$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."supplier_risk_assessments"') AND p.polname = 'supplier_risk_assessments_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "supplier_risk_assessments_read_authenticated" ON _dormant."supplier_risk_assessments"$q0$;
+  END IF;
+END $d3_920$;
+DO $d3_921$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."team_closers"') AND p.polname = 'team_closers_all') THEN
+    EXECUTE $q0$DROP POLICY "team_closers_all" ON _dormant."team_closers"$q0$;
+  END IF;
+END $d3_921$;
+DO $d3_922$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."team_closers"') AND p.polname = 'team_closers_select') THEN
+    EXECUTE $q0$DROP POLICY "team_closers_select" ON _dormant."team_closers"$q0$;
+  END IF;
+END $d3_922$;
+DO $d3_923$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."teams"') AND p.polname = 'teams_all') THEN
+    EXECUTE $q0$DROP POLICY "teams_all" ON _dormant."teams"$q0$;
+  END IF;
+END $d3_923$;
+DO $d3_924$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."teams"') AND p.polname = 'teams_select') THEN
+    EXECUTE $q0$DROP POLICY "teams_select" ON _dormant."teams"$q0$;
+  END IF;
+END $d3_924$;
+DO $d3_925$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."territory_history"') AND p.polname = 'territory_history_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "territory_history_admin_all" ON _dormant."territory_history"$q0$;
+  END IF;
+END $d3_925$;
+DO $d3_926$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."territory_history"') AND p.polname = 'territory_history_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "territory_history_read_authenticated" ON _dormant."territory_history"$q0$;
+  END IF;
+END $d3_926$;
+DO $d3_927$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournament_matches"') AND p.polname = 'tournament_matches_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "tournament_matches_admin_all" ON _dormant."tournament_matches"$q0$;
+  END IF;
+END $d3_927$;
+DO $d3_928$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournament_matches"') AND p.polname = 'tournament_matches_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "tournament_matches_read_authenticated" ON _dormant."tournament_matches"$q0$;
+  END IF;
+END $d3_928$;
+DO $d3_929$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournament_participants"') AND p.polname = 'tournament_participants_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "tournament_participants_admin_all" ON _dormant."tournament_participants"$q0$;
+  END IF;
+END $d3_929$;
+DO $d3_930$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournament_participants"') AND p.polname = 'tournament_participants_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "tournament_participants_read_authenticated" ON _dormant."tournament_participants"$q0$;
+  END IF;
+END $d3_930$;
+DO $d3_931$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournaments"') AND p.polname = 'tournaments_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "tournaments_admin_all" ON _dormant."tournaments"$q0$;
+  END IF;
+END $d3_931$;
+DO $d3_932$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."tournaments"') AND p.polname = 'tournaments_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "tournaments_read_authenticated" ON _dormant."tournaments"$q0$;
+  END IF;
+END $d3_932$;
+DO $d3_933$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."user_mfa_settings"') AND p.polname = 'user_mfa_settings_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "user_mfa_settings_admin_all" ON _dormant."user_mfa_settings"$q0$;
+  END IF;
+END $d3_933$;
+DO $d3_934$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."user_mfa_settings"') AND p.polname = 'user_mfa_settings_self_select') THEN
+    EXECUTE $q0$DROP POLICY "user_mfa_settings_self_select" ON _dormant."user_mfa_settings"$q0$;
+  END IF;
+END $d3_934$;
+DO $d3_935$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."victory_feed"') AND p.polname = 'victory_all') THEN
+    EXECUTE $q0$DROP POLICY "victory_all" ON _dormant."victory_feed"$q0$;
+  END IF;
+END $d3_935$;
+DO $d3_936$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."webauthn_challenges"') AND p.polname = 'webauthn_challenges_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "webauthn_challenges_admin_all" ON _dormant."webauthn_challenges"$q0$;
+  END IF;
+END $d3_936$;
+DO $d3_937$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."webauthn_challenges"') AND p.polname = 'webauthn_challenges_self_select') THEN
+    EXECUTE $q0$DROP POLICY "webauthn_challenges_self_select" ON _dormant."webauthn_challenges"$q0$;
+  END IF;
+END $d3_937$;
+DO $d3_938$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."weekly_matchups"') AND p.polname = 'weekly_matchups_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "weekly_matchups_admin_all" ON _dormant."weekly_matchups"$q0$;
+  END IF;
+END $d3_938$;
+DO $d3_939$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."weekly_matchups"') AND p.polname = 'weekly_matchups_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "weekly_matchups_read_authenticated" ON _dormant."weekly_matchups"$q0$;
+  END IF;
+END $d3_939$;
+DO $d3_940$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."workflow_rules"') AND p.polname = 'workflow_rules_admin_all') THEN
+    EXECUTE $q0$DROP POLICY "workflow_rules_admin_all" ON _dormant."workflow_rules"$q0$;
+  END IF;
+END $d3_940$;
+DO $d3_941$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = to_regclass('_dormant."workflow_rules"') AND p.polname = 'workflow_rules_read_authenticated') THEN
+    EXECUTE $q0$DROP POLICY "workflow_rules_read_authenticated" ON _dormant."workflow_rules"$q0$;
+  END IF;
+END $d3_941$;
+DO $d3_942$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."access_denied_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'access_denied_logs' AND policyname = 'dormant_deny_all_access_denied_logs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_access_denied_logs" ON _dormant."access_denied_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_access_denied_logs" ON "_dormant"."access_denied_logs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_942$;
+DO $d3_943$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."active_power_ups"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'active_power_ups' AND policyname = 'dormant_deny_all_active_power_ups') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_active_power_ups" ON _dormant."active_power_ups"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_active_power_ups" ON "_dormant"."active_power_ups" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_943$;
+DO $d3_944$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."active_sessions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'active_sessions' AND policyname = 'dormant_deny_all_active_sessions') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_active_sessions" ON _dormant."active_sessions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_active_sessions" ON "_dormant"."active_sessions" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_944$;
+DO $d3_945$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."activity_log"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'activity_log' AND policyname = 'dormant_deny_all_activity_log') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_activity_log" ON _dormant."activity_log"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_activity_log" ON "_dormant"."activity_log" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_945$;
+DO $d3_946$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."alert_log"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'alert_log' AND policyname = 'dormant_deny_all_alert_log') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_alert_log" ON _dormant."alert_log"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_alert_log" ON "_dormant"."alert_log" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_946$;
+DO $d3_947$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."alertas_inativacao"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'alertas_inativacao' AND policyname = 'dormant_deny_all_alertas_inativacao') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_alertas_inativacao" ON _dormant."alertas_inativacao"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_alertas_inativacao" ON "_dormant"."alertas_inativacao" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_947$;
+DO $d3_948$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."api_usage_log"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'api_usage_log' AND policyname = 'dormant_deny_all_api_usage_log') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_api_usage_log" ON _dormant."api_usage_log"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_api_usage_log" ON "_dormant"."api_usage_log" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_948$;
+DO $d3_949$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_logs' AND policyname = 'Users can create their own automation logs') IS DISTINCT FROM '(PERMISSIVE,{authenticated},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own automation logs" ON _dormant."automation_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own automation logs" ON "_dormant"."automation_logs" AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_949$;
+DO $d3_950$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_logs' AND policyname = 'Users can delete their own automation logs') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own automation logs" ON _dormant."automation_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own automation logs" ON "_dormant"."automation_logs" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_950$;
+DO $d3_951$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_logs' AND policyname = 'Users can only update own automation logs') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)","(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can only update own automation logs" ON _dormant."automation_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can only update own automation logs" ON "_dormant"."automation_logs" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_951$;
+DO $d3_952$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_logs' AND policyname = 'Users can view their own automation logs') IS DISTINCT FROM '(PERMISSIVE,{authenticated},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own automation logs" ON _dormant."automation_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own automation logs" ON "_dormant"."automation_logs" AS PERMISSIVE FOR SELECT TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_952$;
+DO $d3_953$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_rules"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_rules' AND policyname = 'Users can create their own automation rules') IS DISTINCT FROM '(PERMISSIVE,{authenticated},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own automation rules" ON _dormant."automation_rules"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own automation rules" ON "_dormant"."automation_rules" AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_953$;
+DO $d3_954$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_rules"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_rules' AND policyname = 'Users can delete their own automation rules') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own automation rules" ON _dormant."automation_rules"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own automation rules" ON "_dormant"."automation_rules" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_954$;
+DO $d3_955$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_rules"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_rules' AND policyname = 'Users can update their own automation rules') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own automation rules" ON _dormant."automation_rules"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own automation rules" ON "_dormant"."automation_rules" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_955$;
+DO $d3_956$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."automation_rules"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'automation_rules' AND policyname = 'Users can view their own automation rules') IS DISTINCT FROM '(PERMISSIVE,{authenticated},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own automation rules" ON _dormant."automation_rules"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own automation rules" ON "_dormant"."automation_rules" AS PERMISSIVE FOR SELECT TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_956$;
+DO $d3_957$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."available_spins"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'available_spins' AND policyname = 'dormant_deny_all_available_spins') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_available_spins" ON _dormant."available_spins"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_available_spins" ON "_dormant"."available_spins" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_957$;
+DO $d3_958$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."battle_participants"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'battle_participants' AND policyname = 'dormant_deny_all_battle_participants') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_battle_participants" ON _dormant."battle_participants"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_battle_participants" ON "_dormant"."battle_participants" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_958$;
+DO $d3_959$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."bitrix24_sync_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'bitrix24_sync_logs' AND policyname = 'dormant_deny_all_bitrix24_sync_logs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_bitrix24_sync_logs" ON _dormant."bitrix24_sync_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_bitrix24_sync_logs" ON "_dormant"."bitrix24_sync_logs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_959$;
+DO $d3_960$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."blocked_ips"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'blocked_ips' AND policyname = 'dormant_deny_all_blocked_ips') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_blocked_ips" ON _dormant."blocked_ips"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_blocked_ips" ON "_dormant"."blocked_ips" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_960$;
+DO $d3_961$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cadence_steps"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cadence_steps' AND policyname = 'dormant_deny_all_cadence_steps') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_cadence_steps" ON _dormant."cadence_steps"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_cadence_steps" ON "_dormant"."cadence_steps" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_961$;
+DO $d3_962$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cadence_tasks"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cadence_tasks' AND policyname = 'dormant_deny_all_cadence_tasks') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_cadence_tasks" ON _dormant."cadence_tasks"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_cadence_tasks" ON "_dormant"."cadence_tasks" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_962$;
+DO $d3_963$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cadences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cadences' AND policyname = 'dormant_deny_all_cadences') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_cadences" ON _dormant."cadences"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_cadences" ON "_dormant"."cadences" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_963$;
+DO $d3_964$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."carrier_contacts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'carrier_contacts' AND policyname = 'dormant_deny_all_carrier_contacts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_carrier_contacts" ON _dormant."carrier_contacts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_carrier_contacts" ON "_dormant"."carrier_contacts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_964$;
+DO $d3_965$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."challenge_progress"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'challenge_progress' AND policyname = 'dormant_deny_all_challenge_progress') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_challenge_progress" ON _dormant."challenge_progress"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_challenge_progress" ON "_dormant"."challenge_progress" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_965$;
+DO $d3_966$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."chat_conversations"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'chat_conversations' AND policyname = 'dormant_deny_all_chat_conversations') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_chat_conversations" ON _dormant."chat_conversations"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_chat_conversations" ON "_dormant"."chat_conversations" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_966$;
+DO $d3_967$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."chat_messages"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'chat_messages' AND policyname = 'dormant_deny_all_chat_messages') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_chat_messages" ON _dormant."chat_messages"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_chat_messages" ON "_dormant"."chat_messages" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_967$;
+DO $d3_968$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."circuit_breaker_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'circuit_breaker_events' AND policyname = 'dormant_deny_all_circuit_breaker_events') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_circuit_breaker_events" ON _dormant."circuit_breaker_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_circuit_breaker_events" ON "_dormant"."circuit_breaker_events" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_968$;
+DO $d3_969$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."client_portfolio"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'client_portfolio' AND policyname = 'dormant_deny_all_client_portfolio') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_client_portfolio" ON _dormant."client_portfolio"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_client_portfolio" ON "_dormant"."client_portfolio" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_969$;
+DO $d3_970$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."client_values"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'client_values' AND policyname = 'Users can create their own client values') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own client values" ON _dormant."client_values"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own client values" ON "_dormant"."client_values" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_970$;
+DO $d3_971$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."client_values"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'client_values' AND policyname = 'Users can delete their own client values') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own client values" ON _dormant."client_values"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own client values" ON "_dormant"."client_values" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_971$;
+DO $d3_972$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."client_values"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'client_values' AND policyname = 'Users can update their own client values') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own client values" ON _dormant."client_values"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own client values" ON "_dormant"."client_values" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_972$;
+DO $d3_973$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."client_values"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'client_values' AND policyname = 'Users can view their own client values') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own client values" ON _dormant."client_values"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own client values" ON "_dormant"."client_values" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_973$;
+DO $d3_974$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cognitive_bias_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cognitive_bias_history' AND policyname = 'Users can create their own cognitive bias history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own cognitive bias history" ON _dormant."cognitive_bias_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own cognitive bias history" ON "_dormant"."cognitive_bias_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_974$;
+DO $d3_975$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cognitive_bias_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cognitive_bias_history' AND policyname = 'Users can delete their own cognitive bias history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own cognitive bias history" ON _dormant."cognitive_bias_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own cognitive bias history" ON "_dormant"."cognitive_bias_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_975$;
+DO $d3_976$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cognitive_bias_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cognitive_bias_history' AND policyname = 'Users can update their own cognitive_bias_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own cognitive_bias_history" ON _dormant."cognitive_bias_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own cognitive_bias_history" ON "_dormant"."cognitive_bias_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_976$;
+DO $d3_977$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cognitive_bias_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cognitive_bias_history' AND policyname = 'Users can view their own cognitive bias history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own cognitive bias history" ON _dormant."cognitive_bias_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own cognitive bias history" ON "_dormant"."cognitive_bias_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_977$;
+DO $d3_978$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."cognitive_biases"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'cognitive_biases' AND policyname = 'dormant_deny_all_cognitive_biases') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_cognitive_biases" ON _dormant."cognitive_biases"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_cognitive_biases" ON "_dormant"."cognitive_biases" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_978$;
+DO $d3_979$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."collectible_badges"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'collectible_badges' AND policyname = 'dormant_deny_all_collectible_badges') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_collectible_badges" ON _dormant."collectible_badges"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_collectible_badges" ON "_dormant"."collectible_badges" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_979$;
+DO $d3_980$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."communication_cadence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'communication_cadence' AND policyname = 'dormant_deny_all_communication_cadence') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_communication_cadence" ON _dormant."communication_cadence"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_communication_cadence" ON "_dormant"."communication_cadence" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_980$;
+DO $d3_981$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."communication_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'communication_preferences' AND policyname = 'dormant_deny_all_communication_preferences') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_communication_preferences" ON _dormant."communication_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_communication_preferences" ON "_dormant"."communication_preferences" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_981$;
+DO $d3_982$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."company_tags"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'company_tags' AND policyname = 'dormant_deny_all_company_tags') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_company_tags" ON _dormant."company_tags"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_company_tags" ON "_dormant"."company_tags" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_982$;
+DO $d3_983$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_alerts' AND policyname = 'Users can create their own compatibility alerts') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own compatibility alerts" ON _dormant."compatibility_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own compatibility alerts" ON "_dormant"."compatibility_alerts" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_983$;
+DO $d3_984$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_alerts' AND policyname = 'Users can delete their own compatibility alerts') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own compatibility alerts" ON _dormant."compatibility_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own compatibility alerts" ON "_dormant"."compatibility_alerts" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_984$;
+DO $d3_985$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_alerts' AND policyname = 'Users can update their own compatibility alerts') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own compatibility alerts" ON _dormant."compatibility_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own compatibility alerts" ON "_dormant"."compatibility_alerts" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_985$;
+DO $d3_986$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_alerts' AND policyname = 'Users can view their own compatibility alerts') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own compatibility alerts" ON _dormant."compatibility_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own compatibility alerts" ON "_dormant"."compatibility_alerts" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_986$;
+DO $d3_987$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_settings' AND policyname = 'Users can create their own compatibility settings') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own compatibility settings" ON _dormant."compatibility_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own compatibility settings" ON "_dormant"."compatibility_settings" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_987$;
+DO $d3_988$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_settings' AND policyname = 'Users can delete their own compatibility_settings') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own compatibility_settings" ON _dormant."compatibility_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own compatibility_settings" ON "_dormant"."compatibility_settings" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_988$;
+DO $d3_989$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_settings' AND policyname = 'Users can update their own compatibility settings') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own compatibility settings" ON _dormant."compatibility_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own compatibility settings" ON "_dormant"."compatibility_settings" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_989$;
+DO $d3_990$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."compatibility_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'compatibility_settings' AND policyname = 'Users can view their own compatibility settings') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own compatibility settings" ON _dormant."compatibility_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own compatibility settings" ON "_dormant"."compatibility_settings" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_990$;
+DO $d3_991$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."competitive_chat_messages"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'competitive_chat_messages' AND policyname = 'dormant_deny_all_competitive_chat_messages') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_competitive_chat_messages" ON _dormant."competitive_chat_messages"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_competitive_chat_messages" ON "_dormant"."competitive_chat_messages" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_991$;
+DO $d3_992$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."competitive_seasons"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'competitive_seasons' AND policyname = 'dormant_deny_all_competitive_seasons') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_competitive_seasons" ON _dormant."competitive_seasons"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_competitive_seasons" ON "_dormant"."competitive_seasons" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_992$;
+DO $d3_993$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_availability"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_availability' AND policyname = 'dormant_deny_all_contact_availability') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_availability" ON _dormant."contact_availability"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_availability" ON "_dormant"."contact_availability" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_993$;
+DO $d3_994$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_cadence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_cadence' AND policyname = 'Users can create their own contact cadence') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own contact cadence" ON _dormant."contact_cadence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own contact cadence" ON "_dormant"."contact_cadence" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_994$;
+DO $d3_995$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_cadence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_cadence' AND policyname = 'Users can delete their own contact cadence') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own contact cadence" ON _dormant."contact_cadence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own contact cadence" ON "_dormant"."contact_cadence" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_995$;
+DO $d3_996$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_cadence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_cadence' AND policyname = 'Users can update their own contact cadence') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own contact cadence" ON _dormant."contact_cadence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own contact cadence" ON "_dormant"."contact_cadence" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_996$;
+DO $d3_997$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_cadence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_cadence' AND policyname = 'Users can view their own contact cadence') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own contact cadence" ON _dormant."contact_cadence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own contact cadence" ON "_dormant"."contact_cadence" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_997$;
+DO $d3_998$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_compatibility"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_compatibility' AND policyname = 'dormant_deny_all_contact_compatibility') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_compatibility" ON _dormant."contact_compatibility"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_compatibility" ON "_dormant"."contact_compatibility" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_998$;
+DO $d3_999$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_metaprograms"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_metaprograms' AND policyname = 'dormant_deny_all_contact_metaprograms') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_metaprograms" ON _dormant."contact_metaprograms"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_metaprograms" ON "_dormant"."contact_metaprograms" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_999$;
+DO $d3_1000$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_preferences' AND policyname = 'Users can create their own contact preferences') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own contact preferences" ON _dormant."contact_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own contact preferences" ON "_dormant"."contact_preferences" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1000$;
+DO $d3_1001$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_preferences' AND policyname = 'Users can delete their own contact preferences') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own contact preferences" ON _dormant."contact_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own contact preferences" ON "_dormant"."contact_preferences" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1001$;
+DO $d3_1002$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_preferences' AND policyname = 'Users can update their own contact preferences') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own contact preferences" ON _dormant."contact_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own contact preferences" ON "_dormant"."contact_preferences" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1002$;
+DO $d3_1003$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_preferences' AND policyname = 'Users can view their own contact preferences') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own contact preferences" ON _dormant."contact_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own contact preferences" ON "_dormant"."contact_preferences" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1003$;
+DO $d3_1004$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_relationships"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_relationships' AND policyname = 'dormant_deny_all_contact_relationships') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_relationships" ON _dormant."contact_relationships"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_relationships" ON "_dormant"."contact_relationships" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1004$;
+DO $d3_1005$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_relatives"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_relatives' AND policyname = 'Users can delete their own contact_relatives') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own contact_relatives" ON _dormant."contact_relatives"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own contact_relatives" ON "_dormant"."contact_relatives" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1005$;
+DO $d3_1006$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_relatives"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_relatives' AND policyname = 'Users can insert their own contact_relatives') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own contact_relatives" ON _dormant."contact_relatives"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own contact_relatives" ON "_dormant"."contact_relatives" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1006$;
+DO $d3_1007$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_relatives"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_relatives' AND policyname = 'Users can update their own contact_relatives') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own contact_relatives" ON _dormant."contact_relatives"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own contact_relatives" ON "_dormant"."contact_relatives" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1007$;
+DO $d3_1008$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_relatives"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_relatives' AND policyname = 'Users can view their own contact_relatives') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own contact_relatives" ON _dormant."contact_relatives"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own contact_relatives" ON "_dormant"."contact_relatives" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1008$;
+DO $d3_1009$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_rfm_scores"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_rfm_scores' AND policyname = 'dormant_deny_all_contact_rfm_scores') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_rfm_scores" ON _dormant."contact_rfm_scores"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_rfm_scores" ON "_dormant"."contact_rfm_scores" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1009$;
+DO $d3_1010$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_tags"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_tags' AND policyname = 'dormant_deny_all_contact_tags') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_contact_tags" ON _dormant."contact_tags"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_contact_tags" ON "_dormant"."contact_tags" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1010$;
+DO $d3_1011$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_time_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_time_analysis' AND policyname = 'Users can delete their own contact time analysis') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own contact time analysis" ON _dormant."contact_time_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own contact time analysis" ON "_dormant"."contact_time_analysis" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1011$;
+DO $d3_1012$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_time_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_time_analysis' AND policyname = 'Users can insert their own contact time analysis') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own contact time analysis" ON _dormant."contact_time_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own contact time analysis" ON "_dormant"."contact_time_analysis" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1012$;
+DO $d3_1013$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_time_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_time_analysis' AND policyname = 'Users can update their own contact time analysis') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own contact time analysis" ON _dormant."contact_time_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own contact time analysis" ON "_dormant"."contact_time_analysis" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1013$;
+DO $d3_1014$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."contact_time_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'contact_time_analysis' AND policyname = 'Users can view their own contact time analysis') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own contact time analysis" ON _dormant."contact_time_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own contact time analysis" ON "_dormant"."contact_time_analysis" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1014$;
+DO $d3_1015$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."custom_field_values"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'custom_field_values' AND policyname = 'dormant_deny_all_custom_field_values') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_custom_field_values" ON _dormant."custom_field_values"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_custom_field_values" ON "_dormant"."custom_field_values" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1015$;
+DO $d3_1016$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."custom_fields"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'custom_fields' AND policyname = 'dormant_deny_all_custom_fields') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_custom_fields" ON _dormant."custom_fields"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_custom_fields" ON "_dormant"."custom_fields" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1016$;
+DO $d3_1017$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."customer_contacts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'customer_contacts' AND policyname = 'dormant_deny_all_customer_contacts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_customer_contacts" ON _dormant."customer_contacts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_customer_contacts" ON "_dormant"."customer_contacts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1017$;
+DO $d3_1018$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."daily_challenge_progress"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'daily_challenge_progress' AND policyname = 'dormant_deny_all_daily_challenge_progress') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_daily_challenge_progress" ON _dormant."daily_challenge_progress"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_daily_challenge_progress" ON "_dormant"."daily_challenge_progress" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1018$;
+DO $d3_1019$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."daily_metrics"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'daily_metrics' AND policyname = 'dormant_deny_all_daily_metrics') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_daily_metrics" ON _dormant."daily_metrics"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_daily_metrics" ON "_dormant"."daily_metrics" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1019$;
+DO $d3_1020$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."daily_streak_achievements"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'daily_streak_achievements' AND policyname = 'dormant_deny_all_daily_streak_achievements') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_daily_streak_achievements" ON _dormant."daily_streak_achievements"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_daily_streak_achievements" ON "_dormant"."daily_streak_achievements" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1020$;
+DO $d3_1021$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."dashboard_layouts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'dashboard_layouts' AND policyname = 'dormant_deny_all_dashboard_layouts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_dashboard_layouts" ON _dormant."dashboard_layouts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_dashboard_layouts" ON "_dormant"."dashboard_layouts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1021$;
+DO $d3_1022$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."dashboard_widgets"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'dashboard_widgets' AND policyname = 'dormant_deny_all_dashboard_widgets') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_dashboard_widgets" ON _dormant."dashboard_widgets"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_dashboard_widgets" ON "_dormant"."dashboard_widgets" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1022$;
+DO $d3_1023$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."deal_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'deal_history' AND policyname = 'dormant_deny_all_deal_history') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_deal_history" ON _dormant."deal_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_deal_history" ON "_dormant"."deal_history" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1023$;
+DO $d3_1024$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."deal_products"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'deal_products' AND policyname = 'dormant_deny_all_deal_products') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_deal_products" ON _dormant."deal_products"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_deal_products" ON "_dormant"."deal_products" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1024$;
+DO $d3_1025$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."deal_products_catalog"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'deal_products_catalog' AND policyname = 'dormant_deny_all_deal_products_catalog') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_deal_products_catalog" ON _dormant."deal_products_catalog"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_deal_products_catalog" ON "_dormant"."deal_products_catalog" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1025$;
+DO $d3_1026$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."deals"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'deals' AND policyname = 'dormant_deny_all_deals') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_deals" ON _dormant."deals"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_deals" ON "_dormant"."deals" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1026$;
+DO $d3_1027$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."decision_criteria"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'decision_criteria' AND policyname = 'dormant_deny_all_decision_criteria') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_decision_criteria" ON _dormant."decision_criteria"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_decision_criteria" ON "_dormant"."decision_criteria" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1027$;
+DO $d3_1028$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."demand_forecasts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'demand_forecasts' AND policyname = 'dormant_deny_all_demand_forecasts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_demand_forecasts" ON _dormant."demand_forecasts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_demand_forecasts" ON "_dormant"."demand_forecasts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1028$;
+DO $d3_1029$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."digital_signatures"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'digital_signatures' AND policyname = 'dormant_deny_all_digital_signatures') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_digital_signatures" ON _dormant."digital_signatures"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_digital_signatures" ON "_dormant"."digital_signatures" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1029$;
+DO $d3_1030$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_analysis_history' AND policyname = 'Users can create their own DISC analysis') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own DISC analysis" ON _dormant."disc_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own DISC analysis" ON "_dormant"."disc_analysis_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1030$;
+DO $d3_1031$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_analysis_history' AND policyname = 'Users can delete their own DISC analysis') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own DISC analysis" ON _dormant."disc_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own DISC analysis" ON "_dormant"."disc_analysis_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1031$;
+DO $d3_1032$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_analysis_history' AND policyname = 'Users can update their own disc_analysis_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own disc_analysis_history" ON _dormant."disc_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own disc_analysis_history" ON "_dormant"."disc_analysis_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1032$;
+DO $d3_1033$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_analysis_history' AND policyname = 'Users can view their own DISC analysis history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own DISC analysis history" ON _dormant."disc_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own DISC analysis history" ON "_dormant"."disc_analysis_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1033$;
+DO $d3_1034$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_communication_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_communication_logs' AND policyname = 'Users can create their own DISC communication logs') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own DISC communication logs" ON _dormant."disc_communication_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own DISC communication logs" ON "_dormant"."disc_communication_logs" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1034$;
+DO $d3_1035$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_communication_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_communication_logs' AND policyname = 'Users can delete their own disc_communication_logs') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own disc_communication_logs" ON _dormant."disc_communication_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own disc_communication_logs" ON "_dormant"."disc_communication_logs" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1035$;
+DO $d3_1036$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_communication_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_communication_logs' AND policyname = 'Users can update their own DISC communication logs') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own DISC communication logs" ON _dormant."disc_communication_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own DISC communication logs" ON "_dormant"."disc_communication_logs" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1036$;
+DO $d3_1037$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_communication_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_communication_logs' AND policyname = 'Users can view their own DISC communication logs') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own DISC communication logs" ON _dormant."disc_communication_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own DISC communication logs" ON "_dormant"."disc_communication_logs" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1037$;
+DO $d3_1038$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_compatibility"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_compatibility' AND policyname = 'dormant_deny_all_disc_compatibility') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_disc_compatibility" ON _dormant."disc_compatibility"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_disc_compatibility" ON "_dormant"."disc_compatibility" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1038$;
+DO $d3_1039$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_conversion_metrics"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_conversion_metrics' AND policyname = 'Users can manage their own DISC conversion metrics') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can manage their own DISC conversion metrics" ON _dormant."disc_conversion_metrics"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can manage their own DISC conversion metrics" ON "_dormant"."disc_conversion_metrics" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1039$;
+DO $d3_1040$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_interaction_signals"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_interaction_signals' AND policyname = 'dormant_deny_all_disc_interaction_signals') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_disc_interaction_signals" ON _dormant."disc_interaction_signals"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_disc_interaction_signals" ON "_dormant"."disc_interaction_signals" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1040$;
+DO $d3_1041$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."disc_questions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'disc_questions' AND policyname = 'dormant_deny_all_disc_questions') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_disc_questions" ON _dormant."disc_questions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_disc_questions" ON "_dormant"."disc_questions" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1041$;
+DO $d3_1042$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."document_signers"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'document_signers' AND policyname = 'dormant_deny_all_document_signers') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_document_signers" ON _dormant."document_signers"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_document_signers" ON "_dormant"."document_signers" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1042$;
+DO $d3_1043$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."email_tracking_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'email_tracking_events' AND policyname = 'dormant_deny_all_email_tracking_events') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_email_tracking_events" ON _dormant."email_tracking_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_email_tracking_events" ON "_dormant"."email_tracking_events" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1043$;
+DO $d3_1044$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_anchors"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_anchors' AND policyname = 'dormant_deny_all_emotional_anchors') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_emotional_anchors" ON _dormant."emotional_anchors"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_emotional_anchors" ON "_dormant"."emotional_anchors" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1044$;
+DO $d3_1045$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_states"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_states' AND policyname = 'dormant_deny_all_emotional_states') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_emotional_states" ON _dormant."emotional_states"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_emotional_states" ON "_dormant"."emotional_states" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1045$;
+DO $d3_1046$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_states_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_states_history' AND policyname = 'Users can create their own emotional states history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own emotional states history" ON _dormant."emotional_states_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own emotional states history" ON "_dormant"."emotional_states_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1046$;
+DO $d3_1047$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_states_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_states_history' AND policyname = 'Users can delete their own emotional states history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own emotional states history" ON _dormant."emotional_states_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own emotional states history" ON "_dormant"."emotional_states_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1047$;
+DO $d3_1048$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_states_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_states_history' AND policyname = 'Users can update their own emotional_states_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own emotional_states_history" ON _dormant."emotional_states_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own emotional_states_history" ON "_dormant"."emotional_states_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1048$;
+DO $d3_1049$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."emotional_states_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'emotional_states_history' AND policyname = 'Users can view their own emotional states history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own emotional states history" ON _dormant."emotional_states_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own emotional states history" ON "_dormant"."emotional_states_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1049$;
+DO $d3_1050$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."entity_versions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'entity_versions' AND policyname = 'dormant_deny_all_entity_versions') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_entity_versions" ON _dormant."entity_versions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_entity_versions" ON "_dormant"."entity_versions" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1050$;
+DO $d3_1051$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."eq_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'eq_analysis_history' AND policyname = 'Users can create their own EQ analysis history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own EQ analysis history" ON _dormant."eq_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own EQ analysis history" ON "_dormant"."eq_analysis_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1051$;
+DO $d3_1052$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."eq_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'eq_analysis_history' AND policyname = 'Users can delete their own EQ analysis history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own EQ analysis history" ON _dormant."eq_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own EQ analysis history" ON "_dormant"."eq_analysis_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1052$;
+DO $d3_1053$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."eq_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'eq_analysis_history' AND policyname = 'Users can update their own eq_analysis_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own eq_analysis_history" ON _dormant."eq_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own eq_analysis_history" ON "_dormant"."eq_analysis_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1053$;
+DO $d3_1054$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."eq_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'eq_analysis_history' AND policyname = 'Users can view their own EQ analysis history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own EQ analysis history" ON _dormant."eq_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own EQ analysis history" ON "_dormant"."eq_analysis_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1054$;
+DO $d3_1055$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."eq_pillar_details"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'eq_pillar_details' AND policyname = 'dormant_deny_all_eq_pillar_details') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_eq_pillar_details" ON _dormant."eq_pillar_details"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_eq_pillar_details" ON "_dormant"."eq_pillar_details" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1055$;
+DO $d3_1056$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."favorite_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'favorite_templates' AND policyname = 'Users can delete their own favorites') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own favorites" ON _dormant."favorite_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own favorites" ON "_dormant"."favorite_templates" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1056$;
+DO $d3_1057$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."favorite_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'favorite_templates' AND policyname = 'Users can insert their own favorites') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own favorites" ON _dormant."favorite_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own favorites" ON "_dormant"."favorite_templates" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1057$;
+DO $d3_1058$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."favorite_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'favorite_templates' AND policyname = 'Users can view their own favorites') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own favorites" ON _dormant."favorite_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own favorites" ON "_dormant"."favorite_templates" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1058$;
+DO $d3_1059$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."feed_comments"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'feed_comments' AND policyname = 'dormant_deny_all_feed_comments') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_feed_comments" ON _dormant."feed_comments"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_feed_comments" ON "_dormant"."feed_comments" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1059$;
+DO $d3_1060$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."feed_reactions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'feed_reactions' AND policyname = 'dormant_deny_all_feed_reactions') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_feed_reactions" ON _dormant."feed_reactions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_feed_reactions" ON "_dormant"."feed_reactions" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1060$;
+DO $d3_1061$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."health_alert_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'health_alert_settings' AND policyname = 'Users can create their own health settings') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own health settings" ON _dormant."health_alert_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own health settings" ON "_dormant"."health_alert_settings" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1061$;
+DO $d3_1062$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."health_alert_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'health_alert_settings' AND policyname = 'Users can delete their own health_alert_settings') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own health_alert_settings" ON _dormant."health_alert_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own health_alert_settings" ON "_dormant"."health_alert_settings" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1062$;
+DO $d3_1063$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."health_alert_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'health_alert_settings' AND policyname = 'Users can update their own health settings') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own health settings" ON _dormant."health_alert_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own health settings" ON "_dormant"."health_alert_settings" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1063$;
+DO $d3_1064$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."health_alert_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'health_alert_settings' AND policyname = 'Users can view their own health settings') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own health settings" ON _dormant."health_alert_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own health settings" ON "_dormant"."health_alert_settings" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1064$;
+DO $d3_1065$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."health_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'health_alerts' AND policyname = 'dormant_deny_all_health_alerts') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_health_alerts" ON _dormant."health_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_health_alerts" ON "_dormant"."health_alerts" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1065$;
+DO $d3_1066$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."hidden_objections"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'hidden_objections' AND policyname = 'Users can create their own hidden objections') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own hidden objections" ON _dormant."hidden_objections"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own hidden objections" ON "_dormant"."hidden_objections" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1066$;
+DO $d3_1067$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."hidden_objections"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'hidden_objections' AND policyname = 'Users can delete their own hidden objections') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own hidden objections" ON _dormant."hidden_objections"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own hidden objections" ON "_dormant"."hidden_objections" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1067$;
+DO $d3_1068$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."hidden_objections"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'hidden_objections' AND policyname = 'Users can update their own hidden objections') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own hidden objections" ON _dormant."hidden_objections"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own hidden objections" ON "_dormant"."hidden_objections" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1068$;
+DO $d3_1069$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."hidden_objections"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'hidden_objections' AND policyname = 'Users can view their own hidden objections') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own hidden objections" ON _dormant."hidden_objections"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own hidden objections" ON "_dormant"."hidden_objections" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1069$;
+DO $d3_1070$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."icp_data"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'icp_data' AND policyname = 'dormant_deny_all_icp_data') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_icp_data" ON _dormant."icp_data"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_icp_data" ON "_dormant"."icp_data" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1070$;
+DO $d3_1071$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."inactivity_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'inactivity_alerts' AND policyname = 'dashboard_alert_owner_select') IS DISTINCT FROM '(PERMISSIVE,{authenticated},SELECT,"(((contact_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((contact_id IS NULL) OR (EXISTS ( SELECT 1
+   FROM contacts c
+  WHERE ((c.id = inactivity_alerts.contact_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1
+   FROM companies c
+  WHERE ((c.id = inactivity_alerts.company_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL))))))",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dashboard_alert_owner_select" ON _dormant."inactivity_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dashboard_alert_owner_select" ON "_dormant"."inactivity_alerts" AS PERMISSIVE FOR SELECT TO authenticated USING ((((contact_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((contact_id IS NULL) OR (EXISTS ( SELECT 1
+   FROM contacts c
+  WHERE ((c.id = inactivity_alerts.contact_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1
+   FROM companies c
+  WHERE ((c.id = inactivity_alerts.company_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL)))))))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1071$;
+DO $d3_1072$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."influence_network"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'influence_network' AND policyname = 'dormant_deny_all_influence_network') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_influence_network" ON _dormant."influence_network"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_influence_network" ON "_dormant"."influence_network" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1072$;
+DO $d3_1073$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."insights"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'insights' AND policyname = 'dormant_deny_all_insights') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_insights" ON _dormant."insights"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_insights" ON "_dormant"."insights" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1073$;
+DO $d3_1074$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."interaction_participants"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'interaction_participants' AND policyname = 'dormant_deny_all_interaction_participants') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_interaction_participants" ON _dormant."interaction_participants"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_interaction_participants" ON "_dormant"."interaction_participants" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1074$;
+DO $d3_1075$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."inventory_levels"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'inventory_levels' AND policyname = 'dormant_deny_all_inventory_levels') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_inventory_levels" ON _dormant."inventory_levels"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_inventory_levels" ON "_dormant"."inventory_levels" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1075$;
+DO $d3_1076$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."ip_whitelist"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'ip_whitelist' AND policyname = 'dormant_deny_all_ip_whitelist') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_ip_whitelist" ON _dormant."ip_whitelist"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_ip_whitelist" ON "_dormant"."ip_whitelist" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1076$;
+DO $d3_1077$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."known_devices"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'known_devices' AND policyname = 'dormant_deny_all_known_devices') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_known_devices" ON _dormant."known_devices"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_known_devices" ON "_dormant"."known_devices" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1077$;
+DO $d3_1078$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."kudos"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'kudos' AND policyname = 'dormant_deny_all_kudos') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_kudos" ON _dormant."kudos"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_kudos" ON "_dormant"."kudos" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1078$;
+DO $d3_1079$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lead_routing_log"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lead_routing_log' AND policyname = 'dormant_deny_all_lead_routing_log') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_lead_routing_log" ON _dormant."lead_routing_log"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_lead_routing_log" ON "_dormant"."lead_routing_log" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1079$;
+DO $d3_1080$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lead_scores"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lead_scores' AND policyname = 'dormant_deny_all_lead_scores') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_lead_scores" ON _dormant."lead_scores"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_lead_scores" ON "_dormant"."lead_scores" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1080$;
+DO $d3_1081$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."life_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'life_events' AND policyname = 'dormant_deny_all_life_events') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_life_events" ON _dormant."life_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_life_events" ON "_dormant"."life_events" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1081$;
+DO $d3_1082$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."login_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'login_alerts' AND policyname = 'dormant_deny_all_login_alerts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_login_alerts" ON _dormant."login_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_login_alerts" ON "_dormant"."login_alerts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1082$;
+DO $d3_1083$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."login_attempts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'login_attempts' AND policyname = 'dormant_deny_all_login_attempts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_login_attempts" ON _dormant."login_attempts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_login_attempts" ON "_dormant"."login_attempts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1083$;
+DO $d3_1084$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lux_intelligence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lux_intelligence' AND policyname = 'Users can delete their own lux intelligence') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own lux intelligence" ON _dormant."lux_intelligence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own lux intelligence" ON "_dormant"."lux_intelligence" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1084$;
+DO $d3_1085$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lux_intelligence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lux_intelligence' AND policyname = 'Users can insert their own lux intelligence') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own lux intelligence" ON _dormant."lux_intelligence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own lux intelligence" ON "_dormant"."lux_intelligence" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1085$;
+DO $d3_1086$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lux_intelligence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lux_intelligence' AND policyname = 'Users can update their own lux intelligence') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own lux intelligence" ON _dormant."lux_intelligence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own lux intelligence" ON "_dormant"."lux_intelligence" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1086$;
+DO $d3_1087$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."lux_intelligence"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'lux_intelligence' AND policyname = 'Users can view their own lux intelligence') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own lux intelligence" ON _dormant."lux_intelligence"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own lux intelligence" ON "_dormant"."lux_intelligence" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1087$;
+DO $d3_1088$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."metaprogram_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'metaprogram_analysis' AND policyname = 'Users can create their own metaprogram analysis') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own metaprogram analysis" ON _dormant."metaprogram_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own metaprogram analysis" ON "_dormant"."metaprogram_analysis" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1088$;
+DO $d3_1089$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."metaprogram_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'metaprogram_analysis' AND policyname = 'Users can delete their own metaprogram analysis') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own metaprogram analysis" ON _dormant."metaprogram_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own metaprogram analysis" ON "_dormant"."metaprogram_analysis" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1089$;
+DO $d3_1090$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."metaprogram_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'metaprogram_analysis' AND policyname = 'Users can update their own metaprogram_analysis') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own metaprogram_analysis" ON _dormant."metaprogram_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own metaprogram_analysis" ON "_dormant"."metaprogram_analysis" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1090$;
+DO $d3_1091$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."metaprogram_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'metaprogram_analysis' AND policyname = 'Users can view their own metaprogram analysis') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own metaprogram analysis" ON _dormant."metaprogram_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own metaprogram analysis" ON "_dormant"."metaprogram_analysis" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1091$;
+DO $d3_1092$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."metaprogram_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'metaprogram_templates' AND policyname = 'dormant_deny_all_metaprogram_templates') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_metaprogram_templates" ON _dormant."metaprogram_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_metaprogram_templates" ON "_dormant"."metaprogram_templates" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1092$;
+DO $d3_1093$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."mfa_verification_attempts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'mfa_verification_attempts' AND policyname = 'dormant_deny_all_mfa_verification_attempts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_mfa_verification_attempts" ON _dormant."mfa_verification_attempts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_mfa_verification_attempts" ON "_dormant"."mfa_verification_attempts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1093$;
+DO $d3_1094$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."notes"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'notes' AND policyname = 'dormant_deny_all_notes') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_notes" ON _dormant."notes"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_notes" ON "_dormant"."notes" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1094$;
+DO $d3_1095$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."notification_preferences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'notification_preferences' AND policyname = 'dormant_deny_all_notification_preferences') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_notification_preferences" ON _dormant."notification_preferences"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_notification_preferences" ON "_dormant"."notification_preferences" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1095$;
+DO $d3_1096$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."notifications"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'notifications' AND policyname = 'dormant_deny_all_notifications') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_notifications" ON _dormant."notifications"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_notifications" ON "_dormant"."notifications" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1096$;
+DO $d3_1097$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."objection_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'objection_templates' AND policyname = 'dormant_deny_all_objection_templates') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_objection_templates" ON _dormant."objection_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_objection_templates" ON "_dormant"."objection_templates" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1097$;
+DO $d3_1098$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."objections_library"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'objections_library' AND policyname = 'dormant_deny_all_objections_library') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_objections_library" ON _dormant."objections_library"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_objections_library" ON "_dormant"."objections_library" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1098$;
+DO $d3_1099$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."offer_suggestions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'offer_suggestions' AND policyname = 'dormant_deny_all_offer_suggestions') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_offer_suggestions" ON _dormant."offer_suggestions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_offer_suggestions" ON "_dormant"."offer_suggestions" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1099$;
+DO $d3_1100$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."password_reset_requests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'password_reset_requests' AND policyname = 'dormant_deny_all_password_reset_requests') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_password_reset_requests" ON _dormant."password_reset_requests"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_password_reset_requests" ON "_dormant"."password_reset_requests" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1100$;
+DO $d3_1101$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."performance_bets"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'performance_bets' AND policyname = 'dormant_deny_all_performance_bets') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_performance_bets" ON _dormant."performance_bets"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_performance_bets" ON "_dormant"."performance_bets" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1101$;
+DO $d3_1102$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."personalized_message_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'personalized_message_templates' AND policyname = 'dormant_deny_all_personalized_message_templates') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_personalized_message_templates" ON _dormant."personalized_message_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_personalized_message_templates" ON "_dormant"."personalized_message_templates" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1102$;
+DO $d3_1103$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."playbook_items"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'playbook_items' AND policyname = 'dormant_deny_all_playbook_items') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_playbook_items" ON _dormant."playbook_items"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_playbook_items" ON "_dormant"."playbook_items" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1103$;
+DO $d3_1104$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."playbook_progress"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'playbook_progress' AND policyname = 'dormant_deny_all_playbook_progress') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_playbook_progress" ON _dormant."playbook_progress"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_playbook_progress" ON "_dormant"."playbook_progress" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1104$;
+DO $d3_1105$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."playbooks"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'playbooks' AND policyname = 'dormant_deny_all_playbooks') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_playbooks" ON _dormant."playbooks"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_playbooks" ON "_dormant"."playbooks" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1105$;
+DO $d3_1106$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."price_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'price_alerts' AND policyname = 'dormant_deny_all_price_alerts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_price_alerts" ON _dormant."price_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_price_alerts" ON "_dormant"."price_alerts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1106$;
+DO $d3_1107$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."price_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'price_history' AND policyname = 'dormant_deny_all_price_history') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_price_history" ON _dormant."price_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_price_history" ON "_dormant"."price_history" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1107$;
+DO $d3_1108$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."prize_wheel_spins"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'prize_wheel_spins' AND policyname = 'dormant_deny_all_prize_wheel_spins') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_prize_wheel_spins" ON _dormant."prize_wheel_spins"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_prize_wheel_spins" ON "_dormant"."prize_wheel_spins" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1108$;
+DO $d3_1109$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."products"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'products' AND policyname = 'dormant_deny_all_products') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_products" ON _dormant."products"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_products" ON "_dormant"."products" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1109$;
+DO $d3_1110$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."progressive_goals"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'progressive_goals' AND policyname = 'dormant_deny_all_progressive_goals') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_progressive_goals" ON _dormant."progressive_goals"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_progressive_goals" ON "_dormant"."progressive_goals" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1110$;
+DO $d3_1111$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."prospect_cadences"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'prospect_cadences' AND policyname = 'dormant_deny_all_prospect_cadences') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_prospect_cadences" ON _dormant."prospect_cadences"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_prospect_cadences" ON "_dormant"."prospect_cadences" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1111$;
+DO $d3_1112$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."purchase_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'purchase_history' AND policyname = 'dormant_deny_all_purchase_history') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_purchase_history" ON _dormant."purchase_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_purchase_history" ON "_dormant"."purchase_history" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1112$;
+DO $d3_1113$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."push_subscriptions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'push_subscriptions' AND policyname = 'dormant_deny_all_push_subscriptions') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_push_subscriptions" ON _dormant."push_subscriptions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_push_subscriptions" ON "_dormant"."push_subscriptions" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1113$;
+DO $d3_1114$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."quote_sync_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'quote_sync_logs' AND policyname = 'dormant_deny_all_quote_sync_logs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_quote_sync_logs" ON _dormant."quote_sync_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_quote_sync_logs" ON "_dormant"."quote_sync_logs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1114$;
+DO $d3_1115$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."quotes"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'quotes' AND policyname = 'dormant_deny_all_quotes') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_quotes" ON _dormant."quotes"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_quotes" ON "_dormant"."quotes" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1115$;
+DO $d3_1116$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rank_change_notifications"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rank_change_notifications' AND policyname = 'dormant_deny_all_rank_change_notifications') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_rank_change_notifications" ON _dormant."rank_change_notifications"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_rank_change_notifications" ON "_dormant"."rank_change_notifications" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1116$;
+DO $d3_1117$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rate_limit_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rate_limit_logs' AND policyname = 'dormant_deny_all_rate_limit_logs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_rate_limit_logs" ON _dormant."rate_limit_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_rate_limit_logs" ON "_dormant"."rate_limit_logs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1117$;
+DO $d3_1118$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rate_limit_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rate_limit_settings' AND policyname = 'dormant_deny_all_rate_limit_settings') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_rate_limit_settings" ON _dormant."rate_limit_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_rate_limit_settings" ON "_dormant"."rate_limit_settings" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1118$;
+DO $d3_1119$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."reauthentication_requests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'reauthentication_requests' AND policyname = 'dormant_deny_all_reauthentication_requests') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_reauthentication_requests" ON _dormant."reauthentication_requests"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_reauthentication_requests" ON "_dormant"."reauthentication_requests" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1119$;
+DO $d3_1120$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rfm_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rfm_analysis' AND policyname = 'Users can manage their own RFM analysis') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can manage their own RFM analysis" ON _dormant."rfm_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can manage their own RFM analysis" ON "_dormant"."rfm_analysis" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1120$;
+DO $d3_1121$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rfm_calculations"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rfm_calculations' AND policyname = 'dormant_deny_all_rfm_calculations') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_rfm_calculations" ON _dormant."rfm_calculations"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_rfm_calculations" ON "_dormant"."rfm_calculations" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1121$;
+DO $d3_1122$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rfm_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rfm_history' AND policyname = 'dormant_deny_all_rfm_history') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_rfm_history" ON _dormant."rfm_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_rfm_history" ON "_dormant"."rfm_history" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1122$;
+DO $d3_1123$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."rfm_metrics"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'rfm_metrics' AND policyname = 'Users can view their RFM metrics') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their RFM metrics" ON _dormant."rfm_metrics"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their RFM metrics" ON "_dormant"."rfm_metrics" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1123$;
+DO $d3_1124$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sales_battles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sales_battles' AND policyname = 'dormant_deny_all_sales_battles') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sales_battles" ON _dormant."sales_battles"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sales_battles" ON "_dormant"."sales_battles" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1124$;
+DO $d3_1125$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sales_goals"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sales_goals' AND policyname = 'dormant_deny_all_sales_goals') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sales_goals" ON _dormant."sales_goals"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sales_goals" ON "_dormant"."sales_goals" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1125$;
+DO $d3_1126$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sales_streaks"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sales_streaks' AND policyname = 'dormant_deny_all_sales_streaks') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sales_streaks" ON _dormant."sales_streaks"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sales_streaks" ON "_dormant"."sales_streaks" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1126$;
+DO $d3_1127$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sales_territories"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sales_territories' AND policyname = 'dormant_deny_all_sales_territories') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sales_territories" ON _dormant."sales_territories"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sales_territories" ON "_dormant"."sales_territories" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1127$;
+DO $d3_1128$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."salesperson_badges"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'salesperson_badges' AND policyname = 'dormant_deny_all_salesperson_badges') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_salesperson_badges" ON _dormant."salesperson_badges"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_salesperson_badges" ON "_dormant"."salesperson_badges" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1128$;
+DO $d3_1129$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."salesperson_leagues"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'salesperson_leagues' AND policyname = 'dormant_deny_all_salesperson_leagues') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_salesperson_leagues" ON _dormant."salesperson_leagues"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_salesperson_leagues" ON "_dormant"."salesperson_leagues" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1129$;
+DO $d3_1130$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."saved_filters"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'saved_filters' AND policyname = 'Users can delete own filters') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete own filters" ON _dormant."saved_filters"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete own filters" ON "_dormant"."saved_filters" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1130$;
+DO $d3_1131$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."saved_filters"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'saved_filters' AND policyname = 'Users can insert own filters') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert own filters" ON _dormant."saved_filters"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert own filters" ON "_dormant"."saved_filters" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1131$;
+DO $d3_1132$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."saved_filters"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'saved_filters' AND policyname = 'Users can update own filters') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)","(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update own filters" ON _dormant."saved_filters"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update own filters" ON "_dormant"."saved_filters" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1132$;
+DO $d3_1133$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."saved_filters"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'saved_filters' AND policyname = 'Users can view own filters') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view own filters" ON _dormant."saved_filters"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view own filters" ON "_dormant"."saved_filters" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1133$;
+DO $d3_1134$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."score_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'score_history' AND policyname = 'Users can delete their own score history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own score history" ON _dormant."score_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own score history" ON "_dormant"."score_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1134$;
+DO $d3_1135$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."score_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'score_history' AND policyname = 'Users can insert their own score history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own score history" ON _dormant."score_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own score history" ON "_dormant"."score_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1135$;
+DO $d3_1136$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."score_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'score_history' AND policyname = 'Users can update their own score_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own score_history" ON _dormant."score_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own score_history" ON "_dormant"."score_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1136$;
+DO $d3_1137$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."score_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'score_history' AND policyname = 'Users can view their own score history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own score history" ON _dormant."score_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own score history" ON "_dormant"."score_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1137$;
+DO $d3_1138$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."script_usage_log"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'script_usage_log' AND policyname = 'dormant_deny_all_script_usage_log') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_script_usage_log" ON _dormant."script_usage_log"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_script_usage_log" ON "_dormant"."script_usage_log" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1138$;
+DO $d3_1139$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."security_alert_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'security_alert_history' AND policyname = 'dormant_deny_all_security_alert_history') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_security_alert_history" ON _dormant."security_alert_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_security_alert_history" ON "_dormant"."security_alert_history" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1139$;
+DO $d3_1140$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."security_alert_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'security_alert_settings' AND policyname = 'dormant_deny_all_security_alert_settings') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_security_alert_settings" ON _dormant."security_alert_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_security_alert_settings" ON "_dormant"."security_alert_settings" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1140$;
+DO $d3_1141$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sla_configs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sla_configs' AND policyname = 'dormant_deny_all_sla_configs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sla_configs" ON _dormant."sla_configs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sla_configs" ON "_dormant"."sla_configs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1141$;
+DO $d3_1142$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."sms_verification_codes"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'sms_verification_codes' AND policyname = 'dormant_deny_all_sms_verification_codes') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_sms_verification_codes" ON _dormant."sms_verification_codes"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_sms_verification_codes" ON "_dormant"."sms_verification_codes" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1142$;
+DO $d3_1143$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_behavior_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_behavior_analysis' AND policyname = 'Users can delete their own social behavior analysis') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own social behavior analysis" ON _dormant."social_behavior_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own social behavior analysis" ON "_dormant"."social_behavior_analysis" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1143$;
+DO $d3_1144$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_behavior_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_behavior_analysis' AND policyname = 'Users can insert their own social behavior analysis') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own social behavior analysis" ON _dormant."social_behavior_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own social behavior analysis" ON "_dormant"."social_behavior_analysis" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1144$;
+DO $d3_1145$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_behavior_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_behavior_analysis' AND policyname = 'Users can update their own social behavior analysis') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own social behavior analysis" ON _dormant."social_behavior_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own social behavior analysis" ON "_dormant"."social_behavior_analysis" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1145$;
+DO $d3_1146$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_behavior_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_behavior_analysis' AND policyname = 'Users can view their own social behavior analysis') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own social behavior analysis" ON _dormant."social_behavior_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own social behavior analysis" ON "_dormant"."social_behavior_analysis" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1146$;
+DO $d3_1147$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_life_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_life_events' AND policyname = 'Users can delete their own social life events') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own social life events" ON _dormant."social_life_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own social life events" ON "_dormant"."social_life_events" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1147$;
+DO $d3_1148$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_life_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_life_events' AND policyname = 'Users can insert their own social life events') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own social life events" ON _dormant."social_life_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own social life events" ON "_dormant"."social_life_events" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1148$;
+DO $d3_1149$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_life_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_life_events' AND policyname = 'Users can update their own social life events') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own social life events" ON _dormant."social_life_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own social life events" ON "_dormant"."social_life_events" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1149$;
+DO $d3_1150$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_life_events"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_life_events' AND policyname = 'Users can view their own social life events') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own social life events" ON _dormant."social_life_events"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own social life events" ON "_dormant"."social_life_events" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1150$;
+DO $d3_1151$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_mentions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_mentions' AND policyname = 'dormant_deny_all_social_mentions') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_social_mentions" ON _dormant."social_mentions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_social_mentions" ON "_dormant"."social_mentions" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1151$;
+DO $d3_1152$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_profiles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_profiles' AND policyname = 'Users can delete their own social profiles') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own social profiles" ON _dormant."social_profiles"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own social profiles" ON "_dormant"."social_profiles" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1152$;
+DO $d3_1153$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_profiles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_profiles' AND policyname = 'Users can insert their own social profiles') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own social profiles" ON _dormant."social_profiles"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own social profiles" ON "_dormant"."social_profiles" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1153$;
+DO $d3_1154$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_profiles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_profiles' AND policyname = 'Users can update their own social profiles') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own social profiles" ON _dormant."social_profiles"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own social profiles" ON "_dormant"."social_profiles" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1154$;
+DO $d3_1155$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_profiles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_profiles' AND policyname = 'Users can view their own social profiles') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own social profiles" ON _dormant."social_profiles"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own social profiles" ON "_dormant"."social_profiles" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1155$;
+DO $d3_1156$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_scraping_schedule"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_scraping_schedule' AND policyname = 'Users can delete their own scraping schedule') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own scraping schedule" ON _dormant."social_scraping_schedule"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own scraping schedule" ON "_dormant"."social_scraping_schedule" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1156$;
+DO $d3_1157$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_scraping_schedule"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_scraping_schedule' AND policyname = 'Users can insert their own scraping schedule') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own scraping schedule" ON _dormant."social_scraping_schedule"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own scraping schedule" ON "_dormant"."social_scraping_schedule" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1157$;
+DO $d3_1158$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_scraping_schedule"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_scraping_schedule' AND policyname = 'Users can update their own scraping schedule') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own scraping schedule" ON _dormant."social_scraping_schedule"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own scraping schedule" ON "_dormant"."social_scraping_schedule" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1158$;
+DO $d3_1159$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."social_scraping_schedule"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'social_scraping_schedule' AND policyname = 'Users can view their own scraping schedule') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own scraping schedule" ON _dormant."social_scraping_schedule"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own scraping schedule" ON "_dormant"."social_scraping_schedule" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1159$;
+DO $d3_1160$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."stakeholder_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'stakeholder_alerts' AND policyname = 'Users can create their own stakeholder alerts') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own stakeholder alerts" ON _dormant."stakeholder_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own stakeholder alerts" ON "_dormant"."stakeholder_alerts" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1160$;
+DO $d3_1161$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."stakeholder_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'stakeholder_alerts' AND policyname = 'Users can delete their own stakeholder alerts') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own stakeholder alerts" ON _dormant."stakeholder_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own stakeholder alerts" ON "_dormant"."stakeholder_alerts" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1161$;
+DO $d3_1162$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."stakeholder_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'stakeholder_alerts' AND policyname = 'Users can update their own stakeholder alerts') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own stakeholder alerts" ON _dormant."stakeholder_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own stakeholder alerts" ON "_dormant"."stakeholder_alerts" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1162$;
+DO $d3_1163$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."stakeholder_alerts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'stakeholder_alerts' AND policyname = 'Users can view their own stakeholder alerts') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own stakeholder alerts" ON _dormant."stakeholder_alerts"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own stakeholder alerts" ON "_dormant"."stakeholder_alerts" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1163$;
+DO $d3_1164$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."stock_movements"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'stock_movements' AND policyname = 'dormant_deny_all_stock_movements') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_stock_movements" ON _dormant."stock_movements"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_stock_movements" ON "_dormant"."stock_movements" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1164$;
+DO $d3_1165$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."supplier_contacts"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'supplier_contacts' AND policyname = 'dormant_deny_all_supplier_contacts') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_supplier_contacts" ON _dormant."supplier_contacts"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_supplier_contacts" ON "_dormant"."supplier_contacts" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1165$;
+DO $d3_1166$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."supplier_order_items"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'supplier_order_items' AND policyname = 'dormant_deny_all_supplier_order_items') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_supplier_order_items" ON _dormant."supplier_order_items"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_supplier_order_items" ON "_dormant"."supplier_order_items" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1166$;
+DO $d3_1167$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."supplier_orders"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'supplier_orders' AND policyname = 'dormant_deny_all_supplier_orders') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_supplier_orders" ON _dormant."supplier_orders"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_supplier_orders" ON "_dormant"."supplier_orders" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1167$;
+DO $d3_1168$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."supplier_products"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'supplier_products' AND policyname = 'dormant_deny_all_supplier_products') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_supplier_products" ON _dormant."supplier_products"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_supplier_products" ON "_dormant"."supplier_products" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1168$;
+DO $d3_1169$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."supplier_risk_assessments"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'supplier_risk_assessments' AND policyname = 'dormant_deny_all_supplier_risk_assessments') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_supplier_risk_assessments" ON _dormant."supplier_risk_assessments"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_supplier_risk_assessments" ON "_dormant"."supplier_risk_assessments" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1169$;
+DO $d3_1170$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."tasks"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'tasks' AND policyname = 'dormant_deny_all_tasks') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_tasks" ON _dormant."tasks"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_tasks" ON "_dormant"."tasks" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1170$;
+DO $d3_1171$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."team_closers"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'team_closers' AND policyname = 'dormant_deny_all_team_closers') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_team_closers" ON _dormant."team_closers"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_team_closers" ON "_dormant"."team_closers" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1171$;
+DO $d3_1172$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."teams"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'teams' AND policyname = 'dormant_deny_all_teams') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_teams" ON _dormant."teams"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_teams" ON "_dormant"."teams" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1172$;
+DO $d3_1173$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."template_performance"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'template_performance' AND policyname = 'dormant_deny_all_template_performance') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_template_performance" ON _dormant."template_performance"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_template_performance" ON "_dormant"."template_performance" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1173$;
+DO $d3_1174$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."territory_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'territory_history' AND policyname = 'dormant_deny_all_territory_history') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_territory_history" ON _dormant."territory_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_territory_history" ON "_dormant"."territory_history" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1174$;
+DO $d3_1175$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."time_analysis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'time_analysis' AND policyname = 'dormant_deny_all_time_analysis') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_time_analysis" ON _dormant."time_analysis"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_time_analysis" ON "_dormant"."time_analysis" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1175$;
+DO $d3_1176$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."tournament_matches"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'tournament_matches' AND policyname = 'dormant_deny_all_tournament_matches') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_tournament_matches" ON _dormant."tournament_matches"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_tournament_matches" ON "_dormant"."tournament_matches" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1176$;
+DO $d3_1177$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."tournament_participants"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'tournament_participants' AND policyname = 'dormant_deny_all_tournament_participants') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_tournament_participants" ON _dormant."tournament_participants"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_tournament_participants" ON "_dormant"."tournament_participants" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1177$;
+DO $d3_1178$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."tournaments"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'tournaments' AND policyname = 'dormant_deny_all_tournaments') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_tournaments" ON _dormant."tournaments"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_tournaments" ON "_dormant"."tournaments" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1178$;
+DO $d3_1179$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_ab_tests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_ab_tests' AND policyname = 'Users can create their own AB tests') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own AB tests" ON _dormant."trigger_ab_tests"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own AB tests" ON "_dormant"."trigger_ab_tests" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1179$;
+DO $d3_1180$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_ab_tests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_ab_tests' AND policyname = 'Users can delete their own AB tests') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own AB tests" ON _dormant."trigger_ab_tests"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own AB tests" ON "_dormant"."trigger_ab_tests" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1180$;
+DO $d3_1181$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_ab_tests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_ab_tests' AND policyname = 'Users can update their own AB tests') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own AB tests" ON _dormant."trigger_ab_tests"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own AB tests" ON "_dormant"."trigger_ab_tests" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1181$;
+DO $d3_1182$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_ab_tests"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_ab_tests' AND policyname = 'Users can view their own AB tests') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own AB tests" ON _dormant."trigger_ab_tests"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own AB tests" ON "_dormant"."trigger_ab_tests" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1182$;
+DO $d3_1183$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_channel_effectiveness"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_channel_effectiveness' AND policyname = 'Users can create their own channel effectiveness') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own channel effectiveness" ON _dormant."trigger_channel_effectiveness"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own channel effectiveness" ON "_dormant"."trigger_channel_effectiveness" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1183$;
+DO $d3_1184$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_channel_effectiveness"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_channel_effectiveness' AND policyname = 'Users can delete their own channel effectiveness') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own channel effectiveness" ON _dormant."trigger_channel_effectiveness"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own channel effectiveness" ON "_dormant"."trigger_channel_effectiveness" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1184$;
+DO $d3_1185$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_channel_effectiveness"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_channel_effectiveness' AND policyname = 'Users can update their own channel effectiveness') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own channel effectiveness" ON _dormant."trigger_channel_effectiveness"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own channel effectiveness" ON "_dormant"."trigger_channel_effectiveness" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1185$;
+DO $d3_1186$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_channel_effectiveness"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_channel_effectiveness' AND policyname = 'Users can view their own channel effectiveness') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own channel effectiveness" ON _dormant."trigger_channel_effectiveness"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own channel effectiveness" ON "_dormant"."trigger_channel_effectiveness" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1186$;
+DO $d3_1187$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_intensity_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_intensity_history' AND policyname = 'Users can create their own intensity history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own intensity history" ON _dormant."trigger_intensity_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own intensity history" ON "_dormant"."trigger_intensity_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1187$;
+DO $d3_1188$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_intensity_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_intensity_history' AND policyname = 'Users can delete their own intensity history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own intensity history" ON _dormant."trigger_intensity_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own intensity history" ON "_dormant"."trigger_intensity_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1188$;
+DO $d3_1189$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_intensity_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_intensity_history' AND policyname = 'Users can update their own intensity history') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own intensity history" ON _dormant."trigger_intensity_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own intensity history" ON "_dormant"."trigger_intensity_history" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1189$;
+DO $d3_1190$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_intensity_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_intensity_history' AND policyname = 'Users can view their own intensity history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own intensity history" ON _dormant."trigger_intensity_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own intensity history" ON "_dormant"."trigger_intensity_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1190$;
+DO $d3_1191$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_suggestions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_suggestions' AND policyname = 'dormant_deny_all_trigger_suggestions') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_trigger_suggestions" ON _dormant."trigger_suggestions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_trigger_suggestions" ON "_dormant"."trigger_suggestions" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1191$;
+DO $d3_1192$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_usage_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_usage_history' AND policyname = 'Users can delete their own trigger usage history') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own trigger usage history" ON _dormant."trigger_usage_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own trigger usage history" ON "_dormant"."trigger_usage_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1192$;
+DO $d3_1193$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_usage_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_usage_history' AND policyname = 'Users can insert their own trigger usage history') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own trigger usage history" ON _dormant."trigger_usage_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own trigger usage history" ON "_dormant"."trigger_usage_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1193$;
+DO $d3_1194$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_usage_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_usage_history' AND policyname = 'Users can update their own trigger usage history') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own trigger usage history" ON _dormant."trigger_usage_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own trigger usage history" ON "_dormant"."trigger_usage_history" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1194$;
+DO $d3_1195$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."trigger_usage_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'trigger_usage_history' AND policyname = 'Users can view their own trigger usage history') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own trigger usage history" ON _dormant."trigger_usage_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own trigger usage history" ON "_dormant"."trigger_usage_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1195$;
+DO $d3_1196$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."user_companies_link"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'user_companies_link' AND policyname = 'dormant_deny_all_user_companies_link') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_user_companies_link" ON _dormant."user_companies_link"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_user_companies_link" ON "_dormant"."user_companies_link" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1196$;
+DO $d3_1197$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."user_favorite_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'user_favorite_templates' AND policyname = 'dormant_deny_all_user_favorite_templates') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_user_favorite_templates" ON _dormant."user_favorite_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_user_favorite_templates" ON "_dormant"."user_favorite_templates" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1197$;
+DO $d3_1198$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."user_mfa_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'user_mfa_settings' AND policyname = 'dormant_deny_all_user_mfa_settings') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_user_mfa_settings" ON _dormant."user_mfa_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_user_mfa_settings" ON "_dormant"."user_mfa_settings" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1198$;
+DO $d3_1199$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."user_roles"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'user_roles' AND policyname = 'dormant_deny_all_user_roles') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_user_roles" ON _dormant."user_roles"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_user_roles" ON "_dormant"."user_roles" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1199$;
+DO $d3_1200$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."vak_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'vak_analysis_history' AND policyname = 'Users can delete their own VAK analysis') IS DISTINCT FROM '(PERMISSIVE,{public},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own VAK analysis" ON _dormant."vak_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own VAK analysis" ON "_dormant"."vak_analysis_history" AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1200$;
+DO $d3_1201$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."vak_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'vak_analysis_history' AND policyname = 'Users can insert their own VAK analysis') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can insert their own VAK analysis" ON _dormant."vak_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can insert their own VAK analysis" ON "_dormant"."vak_analysis_history" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1201$;
+DO $d3_1202$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."vak_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'vak_analysis_history' AND policyname = 'Users can update their own vak_analysis_history') IS DISTINCT FROM '(PERMISSIVE,{authenticated},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own vak_analysis_history" ON _dormant."vak_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own vak_analysis_history" ON "_dormant"."vak_analysis_history" AS PERMISSIVE FOR UPDATE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1202$;
+DO $d3_1203$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."vak_analysis_history"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'vak_analysis_history' AND policyname = 'Users can view their own VAK analysis') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own VAK analysis" ON _dormant."vak_analysis_history"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own VAK analysis" ON "_dormant"."vak_analysis_history" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1203$;
+DO $d3_1204$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."vak_templates"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'vak_templates' AND policyname = 'dormant_deny_all_vak_templates') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_vak_templates" ON _dormant."vak_templates"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_vak_templates" ON "_dormant"."vak_templates" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1204$;
+DO $d3_1205$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."victory_feed"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'victory_feed' AND policyname = 'dormant_deny_all_victory_feed') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_victory_feed" ON _dormant."victory_feed"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_victory_feed" ON "_dormant"."victory_feed" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1205$;
+DO $d3_1206$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."webauthn_challenges"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'webauthn_challenges' AND policyname = 'dormant_deny_all_webauthn_challenges') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_webauthn_challenges" ON _dormant."webauthn_challenges"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_webauthn_challenges" ON "_dormant"."webauthn_challenges" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1206$;
+DO $d3_1207$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."webauthn_credentials"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'webauthn_credentials' AND policyname = 'dormant_deny_all_webauthn_credentials') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_webauthn_credentials" ON _dormant."webauthn_credentials"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_webauthn_credentials" ON "_dormant"."webauthn_credentials" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1207$;
+DO $d3_1208$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_matchups"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_matchups' AND policyname = 'dormant_deny_all_weekly_matchups') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_weekly_matchups" ON _dormant."weekly_matchups"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_weekly_matchups" ON "_dormant"."weekly_matchups" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1208$;
+DO $d3_1209$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_report_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_report_settings' AND policyname = 'Users can create their own report settings') IS DISTINCT FROM '(PERMISSIVE,{public},INSERT,,"(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can create their own report settings" ON _dormant."weekly_report_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can create their own report settings" ON "_dormant"."weekly_report_settings" AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1209$;
+DO $d3_1210$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_report_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_report_settings' AND policyname = 'Users can delete their own weekly_report_settings') IS DISTINCT FROM '(PERMISSIVE,{authenticated},DELETE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can delete their own weekly_report_settings" ON _dormant."weekly_report_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can delete their own weekly_report_settings" ON "_dormant"."weekly_report_settings" AS PERMISSIVE FOR DELETE TO authenticated USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1210$;
+DO $d3_1211$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_report_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_report_settings' AND policyname = 'Users can update their own report settings') IS DISTINCT FROM '(PERMISSIVE,{public},UPDATE,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can update their own report settings" ON _dormant."weekly_report_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can update their own report settings" ON "_dormant"."weekly_report_settings" AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1211$;
+DO $d3_1212$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_report_settings"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_report_settings' AND policyname = 'Users can view their own report settings') IS DISTINCT FROM '(PERMISSIVE,{public},SELECT,"(( SELECT auth.uid() AS uid) = user_id)",)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can view their own report settings" ON _dormant."weekly_report_settings"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can view their own report settings" ON "_dormant"."weekly_report_settings" AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1212$;
+DO $d3_1213$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."weekly_reports"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'weekly_reports' AND policyname = 'dormant_deny_all_weekly_reports') IS DISTINCT FROM '(RESTRICTIVE,{public},ALL,false,)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_weekly_reports" ON _dormant."weekly_reports"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_weekly_reports" ON "_dormant"."weekly_reports" AS RESTRICTIVE FOR ALL TO public USING (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1213$;
+DO $d3_1214$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."whatsapp_instances"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'whatsapp_instances' AND policyname = 'Users can manage their own whatsapp_instances') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)","(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can manage their own whatsapp_instances" ON _dormant."whatsapp_instances"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can manage their own whatsapp_instances" ON "_dormant"."whatsapp_instances" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1214$;
+DO $d3_1215$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."whatsapp_kpis"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'whatsapp_kpis' AND policyname = 'Users can manage their own whatsapp_kpis') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)","(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can manage their own whatsapp_kpis" ON _dormant."whatsapp_kpis"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can manage their own whatsapp_kpis" ON "_dormant"."whatsapp_kpis" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1215$;
+DO $d3_1216$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."whatsapp_messages"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'whatsapp_messages' AND policyname = 'Users can manage their own whatsapp_messages') IS DISTINCT FROM '(PERMISSIVE,{public},ALL,"(( SELECT auth.uid() AS uid) = user_id)","(( SELECT auth.uid() AS uid) = user_id)")' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "Users can manage their own whatsapp_messages" ON _dormant."whatsapp_messages"$q0$;
+    EXECUTE $q0$CREATE POLICY "Users can manage their own whatsapp_messages" ON "_dormant"."whatsapp_messages" AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id))$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1216$;
+DO $d3_1217$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflow_action_logs"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflow_action_logs' AND policyname = 'dormant_deny_all_workflow_action_logs') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflow_action_logs" ON _dormant."workflow_action_logs"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflow_action_logs" ON "_dormant"."workflow_action_logs" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1217$;
+DO $d3_1218$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflow_actions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflow_actions' AND policyname = 'dormant_deny_all_workflow_actions') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflow_actions" ON _dormant."workflow_actions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflow_actions" ON "_dormant"."workflow_actions" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1218$;
+DO $d3_1219$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflow_executions"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflow_executions' AND policyname = 'dormant_deny_all_workflow_executions') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflow_executions" ON _dormant."workflow_executions"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflow_executions" ON "_dormant"."workflow_executions" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1219$;
+DO $d3_1220$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflow_rules"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflow_rules' AND policyname = 'dormant_deny_all_workflow_rules') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflow_rules" ON _dormant."workflow_rules"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflow_rules" ON "_dormant"."workflow_rules" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1220$;
+DO $d3_1221$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflow_triggers"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflow_triggers' AND policyname = 'dormant_deny_all_workflow_triggers') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflow_triggers" ON _dormant."workflow_triggers"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflow_triggers" ON "_dormant"."workflow_triggers" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1221$;
+DO $d3_1222$ DECLARE sp text := current_setting('search_path'); BEGIN
+  PERFORM set_config('search_path', 'public', true);
+  IF to_regclass('_dormant."workflows"') IS NOT NULL AND (SELECT row(permissive, roles::text, cmd, qual, with_check)::text FROM pg_policies WHERE schemaname = '_dormant' AND tablename = 'workflows' AND policyname = 'dormant_deny_all_workflows') IS DISTINCT FROM '(PERMISSIVE,"{anon,authenticated}",ALL,false,false)' THEN
+    EXECUTE $q0$DROP POLICY IF EXISTS "dormant_deny_all_workflows" ON _dormant."workflows"$q0$;
+    EXECUTE $q0$CREATE POLICY "dormant_deny_all_workflows" ON "_dormant"."workflows" AS PERMISSIVE FOR ALL TO anon,authenticated USING (false) WITH CHECK (false)$q0$;
+  END IF;
+  PERFORM set_config('search_path', sp, true);
+END $d3_1222$;
+DO $d3_1223$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."health_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."health_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1223$;
+DO $d3_1224$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."time_analysis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."time_analysis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1224$;
+DO $d3_1225$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."cognitive_bias_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."cognitive_bias_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1225$;
+DO $d3_1226$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."products"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."products" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1226$;
+DO $d3_1227$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sales_goals"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sales_goals" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1227$;
+DO $d3_1228$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."deals"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."deals" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1228$;
+DO $d3_1229$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."entity_versions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."entity_versions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1229$;
+DO $d3_1230$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."saved_filters"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."saved_filters" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1230$;
+DO $d3_1231$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."whatsapp_instances"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."whatsapp_instances" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1231$;
+DO $d3_1232$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."vak_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."vak_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1232$;
+DO $d3_1233$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflow_actions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflow_actions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1233$;
+DO $d3_1234$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."vak_analysis_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."vak_analysis_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1234$;
+DO $d3_1235$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."client_values"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."client_values" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1235$;
+DO $d3_1236$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."daily_metrics"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."daily_metrics" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1236$;
+DO $d3_1237$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."eq_analysis_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."eq_analysis_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1237$;
+DO $d3_1238$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."health_alert_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."health_alert_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1238$;
+DO $d3_1239$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."stakeholder_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."stakeholder_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1239$;
+DO $d3_1240$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."trigger_suggestions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."trigger_suggestions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1240$;
+DO $d3_1241$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."automation_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."automation_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1241$;
+DO $d3_1242$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_relatives"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_relatives" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1242$;
+DO $d3_1243$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."objection_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."objection_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1243$;
+DO $d3_1244$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."ip_whitelist"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."ip_whitelist" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1244$;
+DO $d3_1245$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."lead_scores"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."lead_scores" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1245$;
+DO $d3_1246$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."victory_feed"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."victory_feed" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1246$;
+DO $d3_1247$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."playbook_items"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."playbook_items" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1247$;
+DO $d3_1248$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."team_closers"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."team_closers" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1248$;
+DO $d3_1249$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."teams"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."teams" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1249$;
+DO $d3_1250$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."playbook_progress"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."playbook_progress" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1250$;
+DO $d3_1251$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."weekly_report_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."weekly_report_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1251$;
+DO $d3_1252$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."weekly_reports"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."weekly_reports" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1252$;
+DO $d3_1253$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."playbooks"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."playbooks" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1253$;
+DO $d3_1254$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rfm_calculations"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rfm_calculations" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1254$;
+DO $d3_1255$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rfm_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rfm_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1255$;
+DO $d3_1256$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."social_profiles"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."social_profiles" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1256$;
+DO $d3_1257$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."activity_log"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."activity_log" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1257$;
+DO $d3_1258$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."lux_intelligence"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."lux_intelligence" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1258$;
+DO $d3_1259$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."alert_log"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."alert_log" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1259$;
+DO $d3_1260$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."alertas_inativacao"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."alertas_inativacao" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1260$;
+DO $d3_1261$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."cadences"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."cadences" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1261$;
+DO $d3_1262$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."cadence_steps"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."cadence_steps" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1262$;
+DO $d3_1263$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."api_usage_log"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."api_usage_log" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1263$;
+DO $d3_1264$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."cognitive_biases"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."cognitive_biases" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1264$;
+DO $d3_1265$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."communication_cadence"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."communication_cadence" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1265$;
+DO $d3_1266$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."communication_preferences"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."communication_preferences" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1266$;
+DO $d3_1267$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."collectible_badges"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."collectible_badges" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1267$;
+DO $d3_1268$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_availability"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_availability" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1268$;
+DO $d3_1269$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_compatibility"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_compatibility" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1269$;
+DO $d3_1270$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."active_power_ups"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."active_power_ups" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1270$;
+DO $d3_1271$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_metaprograms"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_metaprograms" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1271$;
+DO $d3_1272$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_relationships"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_relationships" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1272$;
+DO $d3_1273$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_rfm_scores"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_rfm_scores" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1273$;
+DO $d3_1274$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."available_spins"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."available_spins" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1274$;
+DO $d3_1275$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."battle_participants"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."battle_participants" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1275$;
+DO $d3_1276$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."carrier_contacts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."carrier_contacts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1276$;
+DO $d3_1277$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."dashboard_widgets"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."dashboard_widgets" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1277$;
+DO $d3_1278$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."access_denied_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."access_denied_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1278$;
+DO $d3_1279$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."decision_criteria"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."decision_criteria" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1279$;
+DO $d3_1280$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_compatibility"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_compatibility" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1280$;
+DO $d3_1281$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_interaction_signals"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_interaction_signals" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1281$;
+DO $d3_1282$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_questions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_questions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1282$;
+DO $d3_1283$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."emotional_anchors"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."emotional_anchors" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1283$;
+DO $d3_1284$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."emotional_states"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."emotional_states" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1284$;
+DO $d3_1285$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rfm_metrics"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rfm_metrics" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1285$;
+DO $d3_1286$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."active_sessions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."active_sessions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1286$;
+DO $d3_1287$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."influence_network"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."influence_network" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1287$;
+DO $d3_1288$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."insights"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."insights" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1288$;
+DO $d3_1289$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."bitrix24_sync_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."bitrix24_sync_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1289$;
+DO $d3_1290$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."life_events"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."life_events" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1290$;
+DO $d3_1291$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."notes"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."notes" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1291$;
+DO $d3_1292$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."chat_conversations"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."chat_conversations" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1292$;
+DO $d3_1293$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."offer_suggestions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."offer_suggestions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1293$;
+DO $d3_1294$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."purchase_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."purchase_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1294$;
+DO $d3_1295$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."chat_messages"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."chat_messages" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1295$;
+DO $d3_1296$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."demand_forecasts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."demand_forecasts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1296$;
+DO $d3_1297$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."favorite_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."favorite_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1297$;
+DO $d3_1298$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."digital_signatures"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."digital_signatures" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1298$;
+DO $d3_1299$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."trigger_usage_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."trigger_usage_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1299$;
+DO $d3_1300$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."compatibility_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."compatibility_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1300$;
+DO $d3_1301$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."metaprogram_analysis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."metaprogram_analysis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1301$;
+DO $d3_1302$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."compatibility_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."compatibility_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1302$;
+DO $d3_1303$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."emotional_states_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."emotional_states_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1303$;
+DO $d3_1304$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."hidden_objections"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."hidden_objections" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1304$;
+DO $d3_1305$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."document_signers"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."document_signers" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1305$;
+DO $d3_1306$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."social_mentions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."social_mentions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1306$;
+DO $d3_1307$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."feed_comments"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."feed_comments" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1307$;
+DO $d3_1308$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_time_analysis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_time_analysis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1308$;
+DO $d3_1309$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_cadence"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_cadence" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1309$;
+DO $d3_1310$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_preferences"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_preferences" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1310$;
+DO $d3_1311$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."score_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."score_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1311$;
+DO $d3_1312$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."social_life_events"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."social_life_events" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1312$;
+DO $d3_1313$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."interaction_participants"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."interaction_participants" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1313$;
+DO $d3_1314$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."password_reset_requests"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."password_reset_requests" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1314$;
+DO $d3_1315$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."social_behavior_analysis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."social_behavior_analysis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1315$;
+DO $d3_1316$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."social_scraping_schedule"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."social_scraping_schedule" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1316$;
+DO $d3_1317$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."user_companies_link"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."user_companies_link" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1317$;
+DO $d3_1318$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_analysis_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_analysis_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1318$;
+DO $d3_1319$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rfm_analysis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rfm_analysis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1319$;
+DO $d3_1320$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_communication_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_communication_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1320$;
+DO $d3_1321$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."disc_conversion_metrics"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."disc_conversion_metrics" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1321$;
+DO $d3_1322$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."trigger_ab_tests"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."trigger_ab_tests" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1322$;
+DO $d3_1323$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."trigger_intensity_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."trigger_intensity_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1323$;
+DO $d3_1324$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."trigger_channel_effectiveness"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."trigger_channel_effectiveness" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1324$;
+DO $d3_1325$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."whatsapp_messages"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."whatsapp_messages" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1325$;
+DO $d3_1326$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."automation_rules"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."automation_rules" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1326$;
+DO $d3_1327$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."whatsapp_kpis"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."whatsapp_kpis" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1327$;
+DO $d3_1328$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."security_alert_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."security_alert_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1328$;
+DO $d3_1329$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."company_tags"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."company_tags" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1329$;
+DO $d3_1330$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."blocked_ips"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."blocked_ips" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1330$;
+DO $d3_1331$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."cadence_tasks"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."cadence_tasks" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1331$;
+DO $d3_1332$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."challenge_progress"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."challenge_progress" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1332$;
+DO $d3_1333$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."circuit_breaker_events"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."circuit_breaker_events" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1333$;
+DO $d3_1334$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."client_portfolio"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."client_portfolio" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1334$;
+DO $d3_1335$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."competitive_chat_messages"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."competitive_chat_messages" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1335$;
+DO $d3_1336$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."competitive_seasons"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."competitive_seasons" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1336$;
+DO $d3_1337$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."contact_tags"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."contact_tags" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1337$;
+DO $d3_1338$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."custom_field_values"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."custom_field_values" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1338$;
+DO $d3_1339$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."custom_fields"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."custom_fields" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1339$;
+DO $d3_1340$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."customer_contacts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."customer_contacts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1340$;
+DO $d3_1341$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."daily_challenge_progress"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."daily_challenge_progress" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1341$;
+DO $d3_1342$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."daily_streak_achievements"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."daily_streak_achievements" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1342$;
+DO $d3_1343$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."dashboard_layouts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."dashboard_layouts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1343$;
+DO $d3_1344$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."deal_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."deal_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1344$;
+DO $d3_1345$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."deal_products"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."deal_products" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1345$;
+DO $d3_1346$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."deal_products_catalog"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."deal_products_catalog" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1346$;
+DO $d3_1347$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."email_tracking_events"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."email_tracking_events" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1347$;
+DO $d3_1348$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."eq_pillar_details"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."eq_pillar_details" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1348$;
+DO $d3_1349$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."feed_reactions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."feed_reactions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1349$;
+DO $d3_1350$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."icp_data"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."icp_data" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1350$;
+DO $d3_1351$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."inventory_levels"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."inventory_levels" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1351$;
+DO $d3_1352$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."known_devices"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."known_devices" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1352$;
+DO $d3_1353$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."kudos"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."kudos" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1353$;
+DO $d3_1354$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."lead_routing_log"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."lead_routing_log" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1354$;
+DO $d3_1355$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."login_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."login_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1355$;
+DO $d3_1356$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."login_attempts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."login_attempts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1356$;
+DO $d3_1357$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."metaprogram_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."metaprogram_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1357$;
+DO $d3_1358$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."mfa_verification_attempts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."mfa_verification_attempts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1358$;
+DO $d3_1359$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."notification_preferences"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."notification_preferences" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1359$;
+DO $d3_1360$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."notifications"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."notifications" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1360$;
+DO $d3_1361$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."objections_library"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."objections_library" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1361$;
+DO $d3_1362$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."performance_bets"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."performance_bets" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1362$;
+DO $d3_1363$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."personalized_message_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."personalized_message_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1363$;
+DO $d3_1364$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."price_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."price_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1364$;
+DO $d3_1365$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."price_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."price_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1365$;
+DO $d3_1366$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."prize_wheel_spins"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."prize_wheel_spins" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1366$;
+DO $d3_1367$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."progressive_goals"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."progressive_goals" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1367$;
+DO $d3_1368$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."prospect_cadences"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."prospect_cadences" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1368$;
+DO $d3_1369$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."push_subscriptions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."push_subscriptions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1369$;
+DO $d3_1370$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."quote_sync_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."quote_sync_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1370$;
+DO $d3_1371$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."quotes"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."quotes" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1371$;
+DO $d3_1372$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rank_change_notifications"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rank_change_notifications" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1372$;
+DO $d3_1373$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rate_limit_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rate_limit_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1373$;
+DO $d3_1374$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."rate_limit_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."rate_limit_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1374$;
+DO $d3_1375$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."reauthentication_requests"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."reauthentication_requests" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1375$;
+DO $d3_1376$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sales_battles"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sales_battles" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1376$;
+DO $d3_1377$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sales_streaks"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sales_streaks" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1377$;
+DO $d3_1378$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sales_territories"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sales_territories" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1378$;
+DO $d3_1379$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."salesperson_badges"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."salesperson_badges" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1379$;
+DO $d3_1380$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."salesperson_leagues"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."salesperson_leagues" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1380$;
+DO $d3_1381$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."script_usage_log"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."script_usage_log" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1381$;
+DO $d3_1382$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."security_alert_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."security_alert_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1382$;
+DO $d3_1383$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sla_configs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sla_configs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1383$;
+DO $d3_1384$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."sms_verification_codes"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."sms_verification_codes" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1384$;
+DO $d3_1385$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."stock_movements"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."stock_movements" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1385$;
+DO $d3_1386$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."supplier_contacts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."supplier_contacts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1386$;
+DO $d3_1387$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."supplier_order_items"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."supplier_order_items" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1387$;
+DO $d3_1388$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."supplier_orders"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."supplier_orders" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1388$;
+DO $d3_1389$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."supplier_products"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."supplier_products" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1389$;
+DO $d3_1390$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."supplier_risk_assessments"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."supplier_risk_assessments" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1390$;
+DO $d3_1391$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."tasks"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."tasks" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1391$;
+DO $d3_1392$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."template_performance"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."template_performance" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1392$;
+DO $d3_1393$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."territory_history"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."territory_history" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1393$;
+DO $d3_1394$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."tournament_matches"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."tournament_matches" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1394$;
+DO $d3_1395$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."tournament_participants"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."tournament_participants" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1395$;
+DO $d3_1396$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."tournaments"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."tournaments" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1396$;
+DO $d3_1397$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."user_favorite_templates"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."user_favorite_templates" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1397$;
+DO $d3_1398$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."user_mfa_settings"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."user_mfa_settings" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1398$;
+DO $d3_1399$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."user_roles"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."user_roles" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1399$;
+DO $d3_1400$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."webauthn_challenges"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."webauthn_challenges" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1400$;
+DO $d3_1401$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."webauthn_credentials"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."webauthn_credentials" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1401$;
+DO $d3_1402$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."weekly_matchups"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."weekly_matchups" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1402$;
+DO $d3_1403$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflow_action_logs"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflow_action_logs" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1403$;
+DO $d3_1404$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflow_executions"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflow_executions" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1404$;
+DO $d3_1405$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflow_rules"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflow_rules" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1405$;
+DO $d3_1406$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflow_triggers"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflow_triggers" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1406$;
+DO $d3_1407$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."workflows"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."workflows" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1407$;
+DO $d3_1408$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = to_regclass('_dormant."inactivity_alerts"') AND NOT c.relrowsecurity) THEN
+    EXECUTE $q0$ALTER TABLE _dormant."inactivity_alerts" ENABLE ROW LEVEL SECURITY$q0$;
+  END IF;
+END $d3_1408$;
 COMMIT;
 
 -- DOWN MIGRATION (Rollback): na produção nada é alterado.
