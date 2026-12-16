@@ -103,3 +103,61 @@ o objetivo; a migration está completa em produção.
 O conteúdo das branches sem PR está preservado em tags `arquivo/2026-12-16/<nome>` no
 remoto. Qualquer branch apagada pode ser restaurada com
 `git push origin refs/tags/arquivo/2026-12-16/<nome>:refs/heads/<nome>`.
+
+---
+
+## Terceira varredura — 17/12/2026 (fecha o inventário das branches `copilot/*`)
+
+Método definitivo. As métricas anteriores (`git diff main origin/b`, "arquivos
+diferentes") davam falso positivo neste repositório porque **28 das 29 branches
+`copilot/*` não têm merge-base com a `main`** — cada uma nasceu de um root commit
+próprio (`git merge-base` vazio). Por isso o critério passou a ser:
+
+  para cada branch, listar os caminhos do seu tree e perguntar quais NÃO existem
+  em `origin/main`; zero caminhos exclusivos = conteúdo inteiro já está na main.
+
+Resultado:
+
+| Grupo | Branches | Decisão |
+| --- | --- | --- |
+| 0 arquivos exclusivos | 19 | tag `arquivo/2026-12-17/<nome>` + branch removida |
+| Migrations já aplicadas e registradas em produção | 6 | tag + remoção |
+| Código já substituído por versão viva na main | 2 | tag + remoção |
+| Trabalho real pendente | 1 (`merge-drift-d3`) | resgatado na PR #889 |
+| Trabalho real pendente | 1 (`resgata-grants-lgpd` → append-only) | resgatado na PR #889 |
+
+### O que estava realmente pendente e foi resgatado
+
+1. **`20261214020100_historico_append_only_remove_policies.sql`** — produção permitia
+   que o dono reescrevesse ou apagasse `disc_analysis_history`
+   (`Users can update their own disc_analysis_history`, `Users can delete their own
+   DISC analysis`). Resgatada na PR #889. Correção aplicada durante o resgate: a
+   versão original também removia o UPDATE de `vak_analysis_history`, que **não** é
+   append-only — a tela valida por UPDATE. O gate `canonical_contracts.sql:88`
+   acusou antes do merge.
+2. **`20261216240000_alinha_estrutura_com_a_producao.sql`** (8.066 linhas) — sem
+   ela, um banco montado só pelas migrations do repo não reproduz a produção.
+   Resgatada na PR #889.
+3. **`psql-com-retry.sh` no guard de RLS** (`ci.yml:284`) — falha de pooler derrubava
+   o job. Resgatado na PR #889.
+
+### Trabalho descartado com prova
+
+- **`src/**` de `feat-health-alerta-sino` e `chore-ci-concurrency-guards`** (23
+  arquivos: `useUIStore`, `ToastSystem`, `DensityChips`, `useTableDensity`,
+  `validationSchemas`...). Já removidos da main pela PR **#788** ("chore: remove 22
+  módulos órfãos já substituídos por versões vivas"), depois de verificação. Não são
+  trabalho pendente; são código morto removido de propósito.
+- **`check-rls-coverage.sql`, `get_contact_sidebar_by_phone.sql`, `replay/stub.sql`,
+  `tests/rls/merge_records_atomic.sql`** — conteúdo idêntico bit a bit ao da main.
+- **`canonical_contracts.sql`** (exigia VAK append-only) e **`objection-handler/index.ts`**
+  (regredia o fix de embed PostgREST) — a main está correta; descartados.
+
+### Estado final
+
+- Branches `copilot/*` no remoto: **4** — `chore-ci-concurrency-guards-261212-2305`
+  (só código órfão já removido), `feat-health-alerta-sino-261213-1610` (idem),
+  `merge-drift-d3-161216-1900` (conteúdo na PR #889), `chore-resgata-unico-171216`
+  (branch da PR #889).
+- Tags de arquivo publicadas: 31 (`refs/tags/arquivo/2026-12-17/*`).
+- Nada foi apagado sem tag apontando para o sha exato da branch.
