@@ -44,13 +44,6 @@ BEGIN
   INSERT INTO public.interactions (user_id, contact_id, company_id, type, title, channel, direction) VALUES
     (v_a, ct_a, co_a, 'note', 'QA Gestor', 'note', 'outbound'),
     (v_b, ct_b, co_b, 'note', 'QA Gestor', 'note', 'outbound');
-  SELECT CASE
-    WHEN to_regclass('public.deals') IS NULL
-      OR (SELECT is_nullable FROM information_schema.columns
-          WHERE table_schema = 'public' AND table_name = 'deals' AND column_name = 'titulo') = 'NO'
-    THEN set_config('rls.skip_gestor', '1', true)
-    ELSE set_config('rls.skip_gestor', '', true)
-  END;
   INSERT INTO public.deals (user_id, titulo, company_id) VALUES
     (v_a, 'QA Gestor A', co_a), (v_b, 'QA Gestor B', co_b);
   INSERT INTO public.customers (company_id) VALUES (co_a) RETURNING id INTO cu_a;
@@ -63,21 +56,7 @@ BEGIN
 END
 $fixture$;
 
--- Shape de public.deals difere entre o repositório (coluna nula) e a produção
--- (titulo NOT NULL): quando o banco alvo reprova o INSERT da fixture, o teste se
--- declara pulado, como nas demais fixtures que dependem de migration pendente.
-CREATE TABLE IF NOT EXISTS gestor_skip (motivo text);
-TRUNCATE gestor_skip;
-INSERT INTO gestor_skip
-SELECT 'public.deals.titulo é NOT NULL no banco alvo — fixture não se aplica'
-WHERE current_setting('rls.skip_gestor', true) = '1';
-DO $skip$
-\if :rls_skip_gestor
-  RAISE NOTICE 'SKIP: %', (SELECT motivo FROM gestor_skip);
-\else
-
 -- Contagem das linhas de prova visíveis para o perfil corrente, tabela a tabela.
--- (o runner reverte o SAVEPOINT de cada fixture, então este objeto não persiste)
 CREATE TEMP TABLE gestor_prova (perfil text, tabela text, linhas bigint) ON COMMIT DROP;
 GRANT ALL ON gestor_prova TO authenticated, anon;
 CREATE FUNCTION pg_temp.contar(p_perfil text) RETURNS void LANGUAGE plpgsql AS $f$
@@ -168,4 +147,3 @@ BEGIN
 END $$;
 
 ROLLBACK;
-END $skip$;
