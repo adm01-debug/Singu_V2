@@ -15,6 +15,7 @@ import { NpsCard } from './commercial-tab/NpsCard';
 import { CadenceEnrollmentsCard } from './commercial-tab/CadenceEnrollmentsCard';
 import { InactivityAlertsCard } from './commercial-tab/InactivityAlertsCard';
 import { PurchaseHistoryElite } from '@/components/crm/commercial/PurchaseHistoryElite';
+import { ComprasOrcamentosCard } from '@/components/commercial-history/ComprasOrcamentosCard';
 import { OfferSuggestionsElite } from '@/components/crm/commercial/OfferSuggestionsElite';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -246,6 +247,7 @@ export function ContactCommercialTab({ contactId, companyId }: Props) {
       {/* Advanced Commercial Intelligence */}
       <div className="md:col-span-2 grid gap-4 lg:grid-cols-2">
         <OfferSuggestionsElite contactId={contactId} />
+        <ComprasOrcamentosCard contactId={contactId} />
         <PurchaseHistoryElite contactId={contactId} />
       </div>
     </div>
