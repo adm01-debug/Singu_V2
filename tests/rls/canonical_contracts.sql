@@ -61,9 +61,11 @@ BEGIN
     RAISE EXCEPTION 'Pesquisa respondida aceita nota nula';
   EXCEPTION WHEN check_violation THEN NULL;
   END;
+  -- SEGU-163: vak_analysis_history e append-only, sem policy de UPDATE. O dono
+  -- nao pode reescrever a propria trilha de analise; o UPDATE tem de afetar 0 linhas.
   UPDATE public.vak_analysis_history SET is_validated=true, user_feedback='Validado' WHERE contact_id=cid;
   GET DIAGNOSTICS affected = ROW_COUNT;
-  IF affected <> 1 THEN RAISE EXCEPTION 'Dono não valida VAK'; END IF;
+  IF affected <> 0 THEN RAISE EXCEPTION 'Trilha VAK aceita UPDATE do dono (append-only violado)'; END IF;
   UPDATE public.metaprogram_analysis SET is_validated=true, user_feedback='Validado' WHERE contact_id=cid;
   GET DIAGNOSTICS affected = ROW_COUNT;
   IF affected <> 1 THEN RAISE EXCEPTION 'Dono não valida metaprograma'; END IF;
