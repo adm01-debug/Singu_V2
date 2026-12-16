@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7868d769a843825d47fa800648bce347a4fb0773",
+  "sha": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 00:00 UTC",
+  "generated_at": "2026-12-16 01:11 UTC",
   "files_total": 5056,
   "code_files": 4535,
   "code_lines": 632396
@@ -495046,10 +495046,19 @@
   }
  },
  "git": {
-  "sha": "7868d769a843825d47fa800648bce347a4fb0773",
+  "sha": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "fcc5e43",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)",
+    "files": [
+     "docs/RUNBOOK.md"
+    ]
+   },
    {
     "sha": "7868d76",
     "date": "2026-12-15",
@@ -495384,18 +495393,6 @@
      "src/lib/assinaturaDocumento.ts",
      "supabase/functions/send-signature-email/index.ts"
     ]
-   },
-   {
-    "sha": "546906a",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)",
-    "files": [
-     "src/components/dashboard/DashboardCharts.tsx",
-     "src/components/dashboard/charts/ChartComponents.tsx",
-     "src/components/dashboard/charts/ChartDataUtils.ts",
-     "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -495408,6 +495405,10 @@
     4
    ],
    [
+    "docs/RUNBOOK.md",
+    3
+   ],
+   [
     "supabase/functions/_shared/automation-runner.ts",
     3
    ],
@@ -495417,10 +495418,6 @@
    ],
    [
     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
-    2
-   ],
-   [
-    "docs/RUNBOOK.md",
     2
    ],
    [

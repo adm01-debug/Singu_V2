@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7868d769a843825d47fa800648bce347a4fb0773",
+  "commit": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
   "branch": "main",
-  "data_commit": "2026-12-15T20:57:35-03:00",
+  "data_commit": "2026-12-15T21:45:48-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "fcc5e43",
+    "data": "2026-12-15",
+    "assunto": "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)"
+   },
    {
     "sha": "7868d76",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "202b6c1",
     "data": "2026-12-14",
     "assunto": "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)"
-   },
-   {
-    "sha": "0e10f07",
-    "data": "2026-12-14",
-    "assunto": "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)"
    }
   ],
   "arquivos_mudados_7d": 915,
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/RUNBOOK.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "e2e/support/auth.ts",
     "mudancas": 8
    },
@@ -260,10 +264,6 @@
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 7
+    "arquivo": "deno.lock",
+    "mudancas": 6
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 6
    }
   ],
