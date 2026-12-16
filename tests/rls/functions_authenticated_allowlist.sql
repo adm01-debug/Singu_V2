@@ -97,6 +97,10 @@ INSERT INTO _definer_auth(sig) VALUES
   ('carteira_protecoes_listar(p_incluir_encerradas boolean)'),
   ('ic_fila_listar(p_incluir_decididas boolean)'),
   ('carteira_alertas_listar()');
+-- Visibilidade por carteira (20261216220000): helper de RLS que devolve só os ids das empresas da
+-- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_carteira_minhas_empresas()');
 -- Contatos de empresa reprovada pela IC (20261206231000): helpers de RLS que só respondem sim/não
 -- se o id informado (empresa ou contato) pertence a empresa reprovada.
 INSERT INTO _definer_auth(sig) VALUES
