@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7df7ea5f24f88b1b590630ae4a5f027ee897a0bd",
+  "sha": "3ea60624e25b4df2c4b0cb2aea5735dff0967cf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 18:11 UTC",
+  "generated_at": "2026-12-16 19:08 UTC",
   "files_total": 5104,
   "code_files": 4576,
   "code_lines": 644542
@@ -495603,10 +495603,19 @@
   }
  },
  "git": {
-  "sha": "7df7ea5f24f88b1b590630ae4a5f027ee897a0bd",
+  "sha": "3ea60624e25b4df2c4b0cb2aea5735dff0967cf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "3ea6062",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)",
+    "files": [
+     "tests/rls/run-parada-antecipada_test.sh"
+    ]
+   },
    {
     "sha": "7df7ea5",
     "date": "2026-12-16",
@@ -495983,24 +495992,12 @@
      "supabase/functions/smart-notify/notification_state_test.ts",
      "supabase/functions/smart-notify/provider_config_test.ts"
     ]
-   },
-   {
-    "sha": "12ed3df",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/whatsapp-channel.ts",
-     "supabase/functions/_shared/whatsapp-channel_test.ts",
-     "supabase/functions/smart-notify/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    7
+    6
    ],
    [
     "docs/RUNBOOK.md",
@@ -496009,6 +496006,10 @@
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     3
+   ],
+   [
+    "tests/rls/run-parada-antecipada_test.sh",
+    2
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
@@ -496047,18 +496048,6 @@
     2
    ],
    [
-    "supabase/functions/_shared/whatsapp-channel.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/whatsapp-channel_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/smart-notify/index.ts",
-    2
-   ],
-   [
     "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
     1
    ],
@@ -496076,6 +496065,14 @@
    ],
    [
     "supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
+    1
+   ],
+   [
+    "tests/rls/carteira_visibilidade_vendedor.sql",
     1
    ]
   ]

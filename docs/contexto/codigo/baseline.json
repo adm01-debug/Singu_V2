@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7df7ea5f24f88b1b590630ae4a5f027ee897a0bd",
+  "commit": "3ea60624e25b4df2c4b0cb2aea5735dff0967cf6",
   "branch": "main",
-  "data_commit": "2026-12-16T15:08:57-03:00",
+  "data_commit": "2026-12-16T18:56:15Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ea6062",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)"
+   },
    {
     "sha": "7df7ea5",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "071982a",
     "data": "2026-12-15",
     "assunto": "fix: admin passa a ler toda a telemetria de consulta (#833)"
-   },
-   {
-    "sha": "f0c56dd",
-    "data": "2026-12-15",
-    "assunto": "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)"
    }
   ],
   "arquivos_mudados_7d": 577,
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 8
    },
@@ -270,11 +266,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "e2e/gap-modules-smoke.spec.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 7
    },
    {
@@ -294,7 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/support/contacts.ts",
+    "arquivo": "e2e/gap-modules-smoke.spec.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 6
    }
   ],
