@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 05:15 UTC
+
+- **cron jobs** adicionado (11): `4876:vendas-metricas-categoria-diario`, `4877:singu-relatorios-agendados-diario`, `4878:singu-carrier-daily-check`, `4879:singu-supplier-daily-check`, `4880:singu-eventos-despachante-1min`, `4881:singu-generate-smart-alerts-daily`, `4882:singu-generate-auto-alerts-daily`, `4883:singu-generate-daily-alerts-crm`, `4884:singu-edge-intent-aggregator`, `4885:singu-edge-abm-account-scorer`, `4886:singu-edge-connection-anomaly-detector`
+- **cron jobs** removido (11): `4722:vendas-metricas-categoria-diario`, `4723:singu-relatorios-agendados-diario`, `4724:singu-carrier-daily-check`, `4725:singu-supplier-daily-check`, `4726:singu-eventos-despachante-1min`, `4727:singu-generate-smart-alerts-daily`, `4728:singu-generate-auto-alerts-daily`, `4729:singu-generate-daily-alerts-crm`, `4730:singu-edge-intent-aggregator`, `4731:singu-edge-abm-account-scorer`, `4732:singu-edge-connection-anomaly-detector`
+- **functions** alterado (7): `public.fn_carrier_cron_endpoint()`, `public.fn_supplier_cron_endpoint()`, `public.fn_vendas_metricas_categoria_recalcular(p_data date)`, `public.generate_auto_alerts()`, `public.generate_daily_alerts()`, `public.generate_smart_alerts()`, `public.generate_smart_alerts(p_user_id uuid)`
+
 ## 2026-12-16 04:19 UTC
 
 - **colunas** adicionado (7): `public.rodizio_teto_historico.alterado_em`, `public.rodizio_teto_historico.alterado_por`, `public.rodizio_teto_historico.alterado_por_nome`, `public.rodizio_teto_historico.chave`, `public.rodizio_teto_historico.id`, `public.rodizio_teto_historico.valor_anterior`, `public.rodizio_teto_historico.valor_novo`
