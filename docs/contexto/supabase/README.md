@@ -30,7 +30,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | extensões | 12 |
 | cron jobs | 60 |
 | filas pgmq | 0 |
-| migrations | 1321 |
+| migrations | 1322 |
 | buckets | 10 |
 | edge functions | n/d |
 | webhooks | 0 |

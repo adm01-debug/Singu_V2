@@ -197249,9 +197249,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -197288,9 +197292,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -213813,9 +213821,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -218323,9 +218335,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -228660,9 +228676,13 @@
             {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229169,9 +229189,13 @@
             {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -231363,7 +231387,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 128,
+          "code_total_files": 129,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -231906,9 +231930,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -231984,9 +232012,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -236546,9 +236578,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240842,9 +240878,13 @@
             {
               "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
               "hits": 36
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 50
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [],
           "triggers": [
@@ -241178,9 +241218,13 @@
             {
               "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -241965,9 +242009,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -242239,9 +242287,13 @@
             {
               "file": "supabase/migrations/20261207040000_liga_gatilho_espelho_contatos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -242991,9 +243043,13 @@
             {
               "file": "supabase/migrations/20261006120000_least_privilege_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -245339,9 +245395,13 @@
             {
               "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -245499,7 +245559,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 105,
+          "code_total_files": 106,
           "cron": [],
           "db": [],
           "triggers": [
@@ -252341,7 +252401,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 105,
+          "code_total_files": 106,
           "cron": [],
           "db": [],
           "triggers": [
@@ -301022,6 +301082,11 @@
         "name": "alinha_colunas_e_checks_com_a_producao",
         "statements": null,
         "version": "20261216235500"
+      },
+      {
+        "name": "alinha_estrutura_com_a_producao",
+        "statements": null,
+        "version": "20261216240000"
       }
     ],
     "policies": [
