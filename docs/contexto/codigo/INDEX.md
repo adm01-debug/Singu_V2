@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `655c108a6bc6bd553389b0e91c399454f243dca9` (2026-12-16T10:05:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c` (2026-12-16T13:00:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2811), SQL (1527), Markdown (194), Shell (154), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2811), SQL (1529), Markdown (194), Shell (154), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4986 |
+| arquivos_total | 4988 |
 | arquivos_codigo | 3041 |
 | linhas_codigo | 531616 |
 | rotas | 160 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1294 |
 | hooks | 519 |
 | edge_functions | 124 |
-| tabelas | 590 |
-| migrations | 1310 |
-| cron_jobs | 65 |
+| tabelas | 592 |
+| migrations | 1311 |
+| cron_jobs | 66 |
 | testes | 506 |
 | workflows | 14 |
 | scripts | 353 |
@@ -488,6 +488,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `singu-generate-daily-alerts-crm` 30 7 * * * → edge intent-aggregator (20261214000007_dedupe_e_cron_generate_daily_alerts.sql)
 - `singu-generate-smart-alerts-daily` 10 7 * * * (20261214000006_cron_geracao_alertas_crm.sql)
 - `singu-relatorios-agendados-diario` 17 6 * * * → edge relatorios-agendados (20261213185500_cron_relatorios_agendados.sql)
+- `singu-reporting-kpis-diario` 50 3 * * * (20261216200000_lote2_auditoria_alertas_acesso_kpis.sql)
 - `singu-rodizio-bloqueios` 10 7 * * * (20260924213115_t213_rodizio_pg_cron_jobs.sql)
 - `singu-rodizio-closer` 0 6 * * 1 (20260924213115_t213_rodizio_pg_cron_jobs.sql)
 - `singu-rodizio-sdr` 10 6 * * 1 (20260924213115_t213_rodizio_pg_cron_jobs.sql)
@@ -539,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36470 nós · 59018 arestas · 3749 comunidades · grafo do commit `655c108a`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), vitest (508), ref_components (470), ref_hooks (438), functions/_shared/auth.ts (376), ref_lib (369), Iniciado e parado no meio (360) (360), ref_types (338), framer-motion (318), react (307), lucide-react (302)
+- 36484 nós · 59031 arestas · 3752 comunidades · grafo do commit `d0cc6df5`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (453), sonner (396), ref_lib (374), Iniciado e parado no meio (360) (360), ref_integrations (328), ref_npm_supabase (325), react (315), framer-motion (306), lucide-react (300), react-router-dom (298)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -684,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `d0cc6df` fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)
 - 2026-12-16 `655c108` docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)
 - 2026-12-16 `9ff4ba1` fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)
 - 2026-12-16 `d118f24` feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)
@@ -698,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `5300479` ci: serializa os workflows que escrevem ou varrem a producao (#862)
 - 2026-12-15 `3e165c9` fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)
 - 2026-12-15 `42f9e80` fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)
-- 2026-12-15 `13f976c` chore(deps): bump supabase/setup-cli from 1 to 3 (#790)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

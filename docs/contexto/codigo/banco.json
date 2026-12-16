@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1310,
+ "migrations": 1311,
  "seeds": [],
  "avisos": [
   "410 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -4762,6 +4762,11 @@
    "chama_edge": "relatorios-agendados"
   },
   {
+   "nome": "singu-reporting-kpis-diario",
+   "agenda": "50 3 * * *",
+   "migration": "20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+  },
+  {
    "nome": "singu-rodizio-bloqueios",
    "agenda": "10 7 * * *",
    "migration": "20260924213115_t213_rodizio_pg_cron_jobs.sql"
@@ -5586,6 +5591,19 @@
     "contact_id->contacts"
    ],
    "criada_em": "20261013033428_scoped_dashboard_views_error_log.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "_dormant.lead_history": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -7897,14 +7915,14 @@
      "tipo": "permissive"
     },
     {
-     "nome": "activity_feed_insert",
-     "comando": "insert",
+     "nome": "activity_feed_gestor_select",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "activity_feed_read_authenticated",
-     "comando": "select",
+     "nome": "activity_feed_insert",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -41577,26 +41595,14 @@
    "rls": true,
    "policies": [
     {
-     "nome": "embedding_configs_delete",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "embedding_configs_insert",
-     "comando": "insert",
+     "nome": "embedding_configs_admin_all",
+     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "embedding_configs_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "embedding_configs_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -45131,9 +45137,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "grupos_economicos_all",
+     "nome": "grupos_economicos_admin_all",
      "comando": "all",
-     "para": "public",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grupos_economicos_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -50943,6 +50955,113 @@
    "triggers": [
     "update_lead_assignments_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "lead_history": {
+   "colunas": {
+    "campo": {
+     "tipo": "character varying(100)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "changed_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "changed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "lead_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "leads"
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stage_anterior_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "pipeline_stages"
+    },
+    "stage_novo_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "pipeline_stages"
+    },
+    "valor_anterior": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_novo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lead_history_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lead_history_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_lead_history_lead_id",
+     "colunas": "lead_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "lead_id->leads",
+    "stage_anterior_id->pipeline_stages",
+    "stage_novo_id->pipeline_stages"
+   ],
+   "criada_em": "20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -62052,6 +62171,18 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "products_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "products_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "products_select",
      "comando": "select",
@@ -75309,7 +75440,20 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "smart_segments_owner_or_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "smart_segments_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260720145800_create_production_baseline_tables.sql",
@@ -84384,26 +84528,14 @@
    "rls": true,
    "policies": [
     {
-     "nome": "trigger_types_delete",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "trigger_types_insert",
-     "comando": "insert",
+     "nome": "trigger_types_admin_all",
+     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "trigger_types_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "trigger_types_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }

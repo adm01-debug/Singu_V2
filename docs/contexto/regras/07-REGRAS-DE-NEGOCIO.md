@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `655c108a6b` · branch `main` · 2026-12-16 13:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d0cc6df5ac` · branch `main` · 2026-12-16 16:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1351 linhas — lista completa em `context.json` | | | | | | |
+| … +1354 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5130 linhas — lista completa em `context.json` | | |
+| … +5136 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1305,7 +1305,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `upsert_company_from_champion` | upsert_company_from_champion: p_name obrigatorio | `supabase/migrations/20261206180000_upsert_company_from_champion.sql` |
 | `carteira_expirar_protecoes` | This function is reserved for the service role | `supabase/migrations/20261206210300_carteira_20_protegidas.sql` |
 | `carteira_enviar_validacao_ic` | This function is reserved for the service role | `supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql` |
-| `carteira_gerar_alertas` | This function is reserved for the service role | `supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql` |
 | `trg_pix_accounts_imutavel` | chave PIX de fornecedor não se apaga (histórico guardado para sempre); bloqueie a chave | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
 | `trg_pix_accounts_imutavel` | chave PIX não muda depois de cadastrada; para trocar, cadastre uma chave nova | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
 | `trg_pix_accounts_imutavel` | chave PIX bloqueada não volta a valer; cadastre uma chave nova | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
@@ -1388,6 +1387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product_sku_primeiro` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_territory` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `criar_grupo_economico` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | … +107 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -1589,6 +1589,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `_dormant.alertas_inativacao` | `status` | `EM_ANDAMENTO`, `EXPIRADO`, `IGNORADO`, `PENDENTE`, `RESOLVIDO`, `VISTO` | `PENDENTE` |
 | `_dormant.deals` | `status` | `aberto`, `ganho`, `perdido`, `cancelado`, `suspenso` | `aberto` |
 | `_dormant.deals` | `sla_status` | **livre (sem enum/CHECK)** | `ok` |
+| `lead_history` | `stage_anterior_id` | **livre (sem enum/CHECK)** |  |
+| `lead_history` | `stage_novo_id` | **livre (sem enum/CHECK)** |  |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
 | `tarefas` | `status_mudou_em` | **livre (sem enum/CHECK)** | `now` |
@@ -3416,8 +3418,8 @@ _nenhum item encontrado_
 | `vw_interaction_timeline` | `SELECT i.id, i.company_id, i.contact_id, i.channel, i.direction, i.status, i.assunto, i.resumo, i.data_interacao, i.duracao_segundos, i.created_at, ct.full_name AS contato_nome, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = ct.id) AND (ce.is_primary = true)) LIMIT 1) AS con …` |
 | `vw_leads_full` | `SELECT l.id, l.codigo, l.pipeline_id, l.stage_id, l.status, l.company_id, l.contact_id, l.empresa_nome, l.empresa_cnpj, l.contato_nome, l.contato_email, l.contato_telefone, l.contato_cargo, l.source_id, l.campanha, l.utm_source, l.utm_medium, l.utm_campaign, l.temperatura, l.score, l.prioridade, l.v …` |
 | `vw_matriz_filiais` | `SELECT matriz.id AS matriz_id, matriz.nome_crm AS matriz_nome, matriz.cnpj AS matriz_cnpj, ge.nome AS grupo_economico, count(filial.id) AS total_filiais, string_agg(filial.nome_crm, ', '::text ORDER BY filial.nome_crm) AS filiais FROM ((public.companies matriz LEFT JOIN public.companies filial ON (( …` |
-| `vw_notification_dashboard` | `SELECT p.id AS user_id, p.email, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND (n.is_dismissed = false))) AS unread_notifications, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = fals …` |
-| `vw_pending_notifications` | `SELECT n.id, n.user_id, n.notification_type, n.category, n.priority, n.title, n.message, n.icon, n.contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, n.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, n.action_url, n.action_label, n.sc …` |
+| `vw_notification_dashboard` | `SELECT p.id AS user_id, p.email, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false) AS unread_notifications, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false AND n.type = ANY (ARRAY[' …` |
+| `vw_pending_notifications` | `SELECT n.id, n.user_id, n.type::character varying(50) AS notification_type, 'normal'::character varying(50) AS category, CASE n.type WHEN 'error' THEN 1 WHEN 'action_required' THEN 2 WHEN 'warning' THEN 3 ELSE 5 END AS priority, n.title::character varying(255) AS title, n.message, NULL::character va …` |
 | `vw_pipeline_stats` | `SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE l.deleted_at IS NULL) AS total_leads, count(DISTINCT d.id) AS total_deals, COALESCE(sum(d.valor), 0::numeric) AS valor_total, COALESCE …` |
 | `vw_primeiro_ativador` | `SELECT DISTINCT ON (ce.customer_id) ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS primeiro_ativador_id, ce.executado_por_nome AS primeiro_ativador_nome, ce.data_evento AS data_primeira_ativacao FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.compan …` |
 | `vw_quem_ativou` | `SELECT ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS ativador_id, ce.executado_por_nome AS ativador_nome, ce.data_evento AS data_ativacao, ce.evento_tipo, ce.observacoes FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.company_id = c.id))) WHERE (ce …` |
@@ -5857,7 +5859,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +341 linhas — lista completa em `context.json` | |
+| … +343 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

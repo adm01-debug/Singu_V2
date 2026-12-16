@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "655c108a6bc6bd553389b0e91c399454f243dca9",
+  "sha": "d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 13:16 UTC",
-  "files_total": 5092,
-  "code_files": 4567,
-  "code_lines": 636707
+  "generated_at": "2026-12-16 16:01 UTC",
+  "files_total": 5094,
+  "code_files": 4569,
+  "code_lines": 637665
  },
  "version": "1.3.2",
- "facts_hash": "f3499d508b99fc07",
+ "facts_hash": "a692400ac1eac100",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1527,
+   ".sql": 1529,
    ".tsx": 1492,
    ".ts": 1319,
    ".mjs": 130,
@@ -57087,6 +57087,84 @@
     "comment": "",
     "origin": "migration"
    },
+   "lead_history": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "lead_id",
+      "type": "uuid NOT NULL REFERENCES public.leads(id) ON DELETE CASCADE",
+      "fk": "leads.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "campo",
+      "type": "character varying(100) NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "valor_anterior",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "valor_novo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "stage_anterior_id",
+      "type": "uuid REFERENCES public.pipeline_stages(id)",
+      "fk": "pipeline_stages.id",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "stage_novo_id",
+      "type": "uuid REFERENCES public.pipeline_stages(id)",
+      "fk": "pipeline_stages.id",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "changed_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "changed_at",
+      "type": "timestamp with time zone DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     },
+     {
+      "name": "observacao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -61369,16 +61447,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "grupos_economicos_all",
-    "table": "grupos_economicos",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "company_cnaes_all",
     "table": "company_cnaes",
     "cmd": "ALL",
@@ -61952,36 +62020,6 @@
     "name": "embedding_configs_select",
     "table": "embedding_configs",
     "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_insert",
-    "table": "embedding_configs",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_update",
-    "table": "embedding_configs",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_delete",
-    "table": "embedding_configs",
-    "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
     "using": "true",
@@ -68759,16 +68797,6 @@
     "src": "supabase/migrations/20260721003157_fix_rls_user_private_tables.sql"
    },
    {
-    "name": "phone_to_contact_select",
-    "table": "zapp_history.phone_to_contact",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260721200643_zapp_history_phone_to_contact_rls.sql"
-   },
-   {
     "name": "authenticated_read_novelties",
     "table": "product_novelties",
     "cmd": "SELECT",
@@ -70836,16 +70864,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "activity_feed_read_authenticated",
-    "table": "activity_feed",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
@@ -74189,39 +74207,9 @@
     "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
    },
    {
-    "name": "trigger_types_delete",
-    "table": "trigger_types",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
-    "name": "trigger_types_insert",
-    "table": "trigger_types",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
     "name": "trigger_types_select",
     "table": "trigger_types",
     "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
-    "name": "trigger_types_update",
-    "table": "trigger_types",
-    "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
     "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
@@ -74497,6 +74485,126 @@
     "using": "(SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))",
     "check": "(SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))",
     "src": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql"
+   },
+   {
+    "name": "lead_history_select",
+    "table": "lead_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid()))) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "lead_history_insert",
+    "table": "lead_history",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid()))) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "activity_feed_gestor_select",
+    "table": "activity_feed",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "phone_to_contact_select",
+    "table": "zapp_history.phone_to_contact",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "zapp_history.user_can_access_contact(contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "grupos_economicos_read_authenticated",
+    "table": "grupos_economicos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "grupos_economicos_admin_all",
+    "table": "grupos_economicos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "products_read_authenticated",
+    "table": "products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "products_admin_all",
+    "table": "products",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "smart_segments_read_authenticated",
+    "table": "smart_segments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "smart_segments_owner_or_admin",
+    "table": "smart_segments",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "embedding_configs_admin_all",
+    "table": "embedding_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "trigger_types_admin_all",
+    "table": "trigger_types",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -80637,7 +80745,7 @@
     "args": "p_phone text, p_channel text DEFAULT 'whatsapp'::text, p_direction text DEFAULT 'inbound'::text, p_assunto text DEFAULT NULL::text, p_resumo text DEFAULT NULL::text, p_conteudo text DEFAULT NULL::text …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; v_phone_key TEXT; v_key_matches INT; v_candidates UUID[]; v_ambiguous BOOLEAN := false; v_pending BOOLEAN := false; v_responsavel UUID; v_nome TEXT; v_task_id UUID; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; IF p_zapp_conversation_id IS NOT NULL THEN IF EXISTS ( SELECT 1 FROM interactions WHERE external_id = p_zapp_ …",
@@ -83039,17 +83147,17 @@
     ]
    },
    "create_notification": {
-    "args": "p_user_id uuid, p_type character varying, p_title character varying, p_message text DEFAULT NULL::text, p_category character varying DEFAULT 'normal'::character varying, p_contact_id uuid DEFAULT NULL …",
+    "args": "p_user_id uuid, p_type text, p_title text, p_message text DEFAULT NULL::text, p_entity_type text DEFAULT NULL::text, p_entity_id uuid DEFAULT NULL::uuid, p_action_url text DEFAULT NULL::text",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721210234_fix_secdef_crlf_unguarded.sql",
-    "security_definer": true,
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_notification_id UUID; v_priority INTEGER; BEGIN PERFORM public.assert_self_user_id(p_user_id); v_priority := CASE p_category WHEN 'urgent' THEN 1 WHEN 'important' THEN 3 WHEN 'normal' THEN 5 ELSE 7 END; INSERT INTO notifications ( user_id, notification_type, category, priority, title, message, contact_id, action_url, action_label, metadata, icon ) VALUES ( p_user_id, p_type, p_category, v_priority, p_title, p_message, p_contact_id, p_action_url, p_action_label, p_metadata, CASE p_type WHEN 'follow_up' THEN '📞' WHEN 'meeting' THEN '📅' WHEN 'alert' THEN '⚠️' WHEN 'churn_risk' THEN '🚨' WHEN 'closing_opportunity' THEN '🎯' WHEN 'birthday' THEN '🎂' WHEN 'task' THEN '✅' ELSE '📌' END ) RET …",
+    "body": "DECLARE v_id uuid; BEGIN PERFORM public.assert_self_user_id(p_user_id); INSERT INTO notifications (user_id, type, title, message, entity_type, entity_id, action_url) VALUES (p_user_id, p_type, p_title, p_message, p_entity_type, p_entity_id, p_action_url) RETURNING id INTO v_id; RETURN v_id; END;",
     "raises": [],
     "tables": [
      "notifications",
-     "v_notification_id"
+     "v_id"
     ]
    },
    "create_smart_reminder": {
@@ -86434,7 +86542,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_trava text; v_aviso_dias int; v_devolve_dias int; v_desde date; v_ids uuid[]; v_saida int := 0; v_aviso int := 0; v_devolvidos int := 0; v_notif int := 0; v_n int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_trava := public.fn_rodizio_trava_motivo(true); SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS'), '')::int, 7), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRIMEIRO_CONTATO_DEVOLVE_DIAS'), '')::int, 15), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRIMEIRO_CONTATO_VIGENTE_DESDE'), '')::date, CURRENT_ …",
@@ -91929,10 +92037,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE result jsonb; alerts_created int := 0; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO alerts (company_id, contact_id, tipo_alerta, titulo, descricao, prioridade) SELECT DISTINCT cu.company_id, NULL, 'churn_risk', 'Cliente VIP sem interação', 'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text, 'high' FROM customers cu WHERE cu.ja_comprou = true AND cu.cliente_ativado = true AND cu.valor_total_compras > 5000 AND cu.deleted_at IS NULL AND NOT EXISTS ( SELECT 1 FROM interactions i WHERE i.company_id = cu.company_id …",
+    "body": "DECLARE result jsonb; alerts_created int := 0; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO alerts (user_id, company_id, contact_id, type, priority, title, message) SELECT DISTINCT ON (cu.company_id) p.id, cu.company_id, NULL, 'churn_risk', 'high', 'Cliente VIP sem interação', 'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text FROM customers cu JOIN profiles p ON p.bitrix_user_id = cu.vendedor_id AND p.is_active IS TRUE WHERE cu.ja_comprou = true AND cu.cliente_ativado = true AND cu.valor_total_compras > 5000 AND cu. …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -91940,6 +92048,7 @@
      "alerts",
      "customers",
      "interactions",
+     "profiles",
      "result"
     ]
    },
@@ -91947,10 +92056,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214000007_dedupe_e_cron_generate_daily_alerts.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_alerts jsonb := '[]'::jsonb; v_user RECORD; v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; FOR v_user IN SELECT id, COALESCE(full_name, email) as nome FROM profiles WHERE is_active = true LOOP SELECT COUNT(*) INTO v_count FROM interactions i JOIN companies c ON c.id = i.company_id WHERE c.user_id = v_user.id AND i.follow_up_date < CURRENT_DATE AND COALESCE(i.followup_concluido, false) = false; IF v_count > 0 THEN INSERT INTO notifications (user_id, type, title, message, entity_type, priority) SELECT v_user.id, 'warning', 'Follow-ups Atrasados', 'Você tem ' || v_coun …",
+    "body": "DECLARE v_alerts jsonb := '[]'::jsonb; v_user RECORD; v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; FOR v_user IN SELECT id, COALESCE(full_name, email) as nome FROM profiles WHERE is_active = true LOOP SELECT COUNT(*) INTO v_count FROM interactions i JOIN companies c ON c.id = i.company_id WHERE c.user_id = v_user.id AND i.follow_up_date < CURRENT_DATE AND COALESCE(i.followup_concluido, false) = false; IF v_count > 0 THEN INSERT INTO notifications (user_id, type, title, message, entity_type) SELECT v_user.id, 'warning', 'Follow-ups Atrasados', 'Você tem ' || v_count || ' fol …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -99690,10 +99799,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF OLD.stage_id IS DISTINCT FROM NEW.stage_id THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo, stage_anterior_id, stage_novo_id) VALUES (NEW.id, 'stage_id', OLD.stage_id::TEXT, NEW.stage_id::TEXT, OLD.stage_id, NEW.stage_id); END IF; IF OLD.status IS DISTINCT FROM NEW.status THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo) VALUES (NEW.id, 'status', OLD.status::TEXT, NEW.status::TEXT); END IF; IF OLD.owner_id IS DISTINCT FROM NEW.owner_id THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo) VALUES (NEW.id, 'owner_id', OLD.owner_id::TEXT, NEW.owner_id::TEXT); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF OLD.stage_id IS DISTINCT FROM NEW.stage_id THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, stage_anterior_id, stage_novo_id, changed_by) VALUES (NEW.id, 'stage_id', OLD.stage_id::TEXT, NEW.stage_id::TEXT, OLD.stage_id, NEW.stage_id, auth.uid()); END IF; IF OLD.status IS DISTINCT FROM NEW.status THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, changed_by) VALUES (NEW.id, 'status', OLD.status::TEXT, NEW.status::TEXT, auth.uid()); END IF; IF OLD.owner_id IS DISTINCT FROM NEW.owner_id THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, changed_by) VALUES (NEW.id, 'owner_id', OLD.owner_id::TE …",
     "raises": [],
     "tables": [
      "NEW",
@@ -118216,6 +118325,14 @@
     "src": "supabase/migrations/20261213234000_indice_chave_whatsapp_contact_phones.sql"
    },
    {
+    "name": "idx_lead_history_lead_id",
+    "table": "lead_history",
+    "columns": "lead_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -118488,6 +118605,12 @@
     "schedule": "40 7 * * *",
     "body": "SELECT public.carteira_gerar_alertas()",
     "src": "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql"
+   },
+   {
+    "job": "singu-reporting-kpis-diario",
+    "schedule": "50 3 * * *",
+    "body": "SELECT public.refresh_daily_kpis(); SELECT public.refresh_daily_stats();",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "job": "promo-tarefas-varrer-atrasos",
@@ -119162,12 +119285,12 @@
     "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
    },
    "vw_notification_dashboard": {
-    "body": "SELECT p.id AS user_id, p.email, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND (n.is_dismissed = false))) AS unread_notifications, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND ((n.category)::text = 'urgent'::text))) AS urgent_notifications, ( SELECT count(*) AS count FROM public.smart_reminders sr WHERE ((sr.user_id = p.id) AND ((sr.status)::text = 'pending'::text) AND (date(sr.remind_at) = CURRENT_DATE))) AS todays_reminders, ( SELECT count(*) AS count FROM public …",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
+    "body": "SELECT p.id AS user_id, p.email, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false) AS unread_notifications, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false AND n.type = ANY (ARRAY['error'::text, 'action_required'::text])) AS urgent_notifications, ( SELECT count(*) FROM public.smart_reminders sr WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND date(sr.remind_at) = CURRENT_DATE) AS todays_reminders, ( SELECT count(*) FROM public.smart_reminders sr WHERE sr.user_ …",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    "vw_pending_notifications": {
-    "body": "SELECT n.id, n.user_id, n.notification_type, n.category, n.priority, n.title, n.message, n.icon, n.contact_id, COALESCE(c.full_name, ((c.first_name || ' '::text) || c.last_name)) AS contact_name, n.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, n.action_url, n.action_label, n.scheduled_for, n.created_at, (EXTRACT(epoch FROM (now() - n.created_at)) / (3600)::numeric) AS hours_ago, CASE n.category WHEN 'urgent'::text THEN '🔴'::text WHEN 'important'::text THEN '🟠'::text WHEN 'normal'::text THEN '🔵'::text ELSE '⚪'::text END AS priority_icon, CASE n.notification_type WHEN 'foll …",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
+    "body": "SELECT n.id, n.user_id, n.type::character varying(50) AS notification_type, 'normal'::character varying(50) AS category, CASE n.type WHEN 'error' THEN 1 WHEN 'action_required' THEN 2 WHEN 'warning' THEN 3 ELSE 5 END AS priority, n.title::character varying(255) AS title, n.message, NULL::character varying(50) AS icon, CASE WHEN n.entity_type = 'contact' THEN n.entity_id END AS contact_id, COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name, CASE WHEN n.entity_type = 'company' THEN n.entity_id END AS company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name …",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    "vw_pipeline_stats": {
     "body": "SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE l.deleted_at IS NULL) AS total_leads, count(DISTINCT d.id) AS total_deals, COALESCE(sum(d.valor), 0::numeric) AS valor_total, COALESCE(sum(round(coalesce(d.valor, 0) * coalesce(d.probabilidade, 0) / 100.0, 2)), 0::numeric) AS valor_ponderado FROM public.pipelines p JOIN public.pipeline_stages ps ON ps.pipeline_id = p.id LEFT JOIN public.leads l ON l.stage_id = ps.id LEFT JOIN public.deals d ON public.fn_etapa_slug(d.pipeline_stage …",
@@ -120720,6 +120843,7 @@
    "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
    "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
    "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql",
+   "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -121285,6 +121409,7 @@
    "vak_profiles": "enabled",
    "evento_publicacao_falha": "enabled",
    "rodizio_teto_historico": "enabled",
+   "lead_history": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -152567,6 +152692,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_notification_legado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_notification",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_daily_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_daily_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reporting.mv_daily_stats",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, maintain",
+    "object": "reporting.mv_daily_stats",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -154132,11 +154337,6 @@
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    },
    {
-    "function": "carteira_gerar_alertas",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql"
-   },
-   {
     "function": "trg_pix_accounts_imutavel",
     "msg": "chave PIX de fornecedor não se apaga (histórico guardado para sempre); bloqueie a chave",
     "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql"
@@ -154558,11 +154758,6 @@
    },
    {
     "function": "find_duplicate_companies_by_cnpj",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql"
-   },
-   {
-    "function": "generate_auto_alerts",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql"
    },
@@ -155002,19 +155197,29 @@
     "src": "supabase/migrations/20261214000005_fix_revops_kpis_ganhos_perdidos.sql"
    },
    {
+    "function": "rodizio_teto_historico_so_acrescimo",
+    "msg": "rodizio_teto_historico e append-only: % nao permitido",
+    "src": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql"
+   },
+   {
+    "function": "carteira_gerar_alertas",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
     "function": "generate_daily_alerts",
     "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261214000007_dedupe_e_cron_generate_daily_alerts.sql"
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "function": "generate_auto_alerts",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "function": "sync_interaction_from_zapp",
     "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql"
-   },
-   {
-    "function": "rodizio_teto_historico_so_acrescimo",
-    "msg": "rodizio_teto_historico e append-only: % nao permitido",
-    "src": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql"
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "function": "eventos_publicar",
@@ -206330,8 +206535,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1308,
-   "lines": 147420,
+   "files": 1309,
+   "lines": 148226,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -206456,8 +206661,8 @@
   },
   {
    "module": "tests",
-   "files": 110,
-   "lines": 10095,
+   "files": 111,
+   "lines": 10247,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -206561,6 +206766,7 @@
     "tests/rls/legacy_sales_owner_scope.sql",
     "tests/rls/leitura_aberta_tabelas_de_negocio.sql",
     "tests/rls/live_rpc_relations_contract.sql",
+    "tests/rls/lote2_auditoria_alertas_acesso.sql",
     "tests/rls/merge_company_name_override.sql",
     "tests/rls/merge_records_atomic.sql",
     "tests/rls/mtta_sla_breach.sql",
@@ -206568,8 +206774,7 @@
     "tests/rls/pipeline_summary_contract.sql",
     "tests/rls/prepare-sql.mjs",
     "tests/rls/prepare-sql.node-test.mjs",
-    "tests/rls/psychographic_matrix.sql",
-    "tests/rls/public_endpoints_least_privilege.sql"
+    "tests/rls/psychographic_matrix.sql"
    ]
   }
  ],
@@ -216460,6 +216665,9 @@
    ],
    "webhooks": [
     "webhook_logs"
+   ],
+   "leads": [
+    "lead_history"
    ]
   },
   "tables_only_in_code": [
@@ -216639,6 +216847,7 @@
    "lalamove_position_log",
    "lalamove_route_cache",
    "lead_assignments",
+   "lead_history",
    "lead_routing_log",
    "lead_routing_rules",
    "lead_sources",
@@ -256812,6 +257021,36 @@
     "rule": "default now()"
    },
    {
+    "table": "lead_history",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "lead_history",
+    "column": "lead_id",
+    "rule": "obrigatório; FK → leads.id ON DELETE CASCADE"
+   },
+   {
+    "table": "lead_history",
+    "column": "campo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "lead_history",
+    "column": "stage_anterior_id",
+    "rule": "FK → pipeline_stages.id"
+   },
+   {
+    "table": "lead_history",
+    "column": "stage_novo_id",
+    "rule": "FK → pipeline_stages.id"
+   },
+   {
+    "table": "lead_history",
+    "column": "changed_at",
+    "rule": "default now()"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -279988,6 +280227,14 @@
    {
     "file": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
     "line": "-- tem `statement_timeout = 8s`; sob carga o PostgREST devolve 500 e o job `rls-baseline` reprova com"
+   },
+   {
+    "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    "line": "SELECT 1 FROM alerts a WHERE a.company_id = cu.company_id AND a.type = 'churn_risk' AND a.created_at >= now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    "line": "SELECT 1 FROM interactions i WHERE i.company_id = cu.company_id AND i.created_at >= now() - interval '60 days'"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -306104,16 +306351,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "grupos_economicos_all",
-    "table": "grupos_economicos",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "company_cnaes_all",
     "table": "company_cnaes",
     "cmd": "ALL",
@@ -306687,36 +306924,6 @@
     "name": "embedding_configs_select",
     "table": "embedding_configs",
     "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_insert",
-    "table": "embedding_configs",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_update",
-    "table": "embedding_configs",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260405210728_enable_rls_huggingface_tables.sql"
-   },
-   {
-    "name": "embedding_configs_delete",
-    "table": "embedding_configs",
-    "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
     "using": "true",
@@ -313494,16 +313701,6 @@
     "src": "supabase/migrations/20260721003157_fix_rls_user_private_tables.sql"
    },
    {
-    "name": "phone_to_contact_select",
-    "table": "zapp_history.phone_to_contact",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260721200643_zapp_history_phone_to_contact_rls.sql"
-   },
-   {
     "name": "authenticated_read_novelties",
     "table": "product_novelties",
     "cmd": "SELECT",
@@ -315571,16 +315768,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "activity_feed_read_authenticated",
-    "table": "activity_feed",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
@@ -318924,39 +319111,9 @@
     "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
    },
    {
-    "name": "trigger_types_delete",
-    "table": "trigger_types",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
-    "name": "trigger_types_insert",
-    "table": "trigger_types",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
     "name": "trigger_types_select",
     "table": "trigger_types",
     "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
-    "name": "trigger_types_update",
-    "table": "trigger_types",
-    "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
     "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
@@ -319232,6 +319389,126 @@
     "using": "(SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))",
     "check": "(SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))",
     "src": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql"
+   },
+   {
+    "name": "lead_history_select",
+    "table": "lead_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid()))) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "lead_history_insert",
+    "table": "lead_history",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_id = (SELECT auth.uid()))) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "activity_feed_gestor_select",
+    "table": "activity_feed",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "phone_to_contact_select",
+    "table": "zapp_history.phone_to_contact",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "zapp_history.user_can_access_contact(contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "grupos_economicos_read_authenticated",
+    "table": "grupos_economicos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "grupos_economicos_admin_all",
+    "table": "grupos_economicos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "products_read_authenticated",
+    "table": "products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "products_admin_all",
+    "table": "products",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "smart_segments_read_authenticated",
+    "table": "smart_segments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "smart_segments_owner_or_admin",
+    "table": "smart_segments",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "embedding_configs_admin_all",
+    "table": "embedding_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "name": "trigger_types_admin_all",
+    "table": "trigger_types",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "check": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -325372,7 +325649,7 @@
     "args": "p_phone text, p_channel text DEFAULT 'whatsapp'::text, p_direction text DEFAULT 'inbound'::text, p_assunto text DEFAULT NULL::text, p_resumo text DEFAULT NULL::text, p_conteudo text DEFAULT NULL::text …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; v_phone_key TEXT; v_key_matches INT; v_candidates UUID[]; v_ambiguous BOOLEAN := false; v_pending BOOLEAN := false; v_responsavel UUID; v_nome TEXT; v_task_id UUID; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; IF p_zapp_conversation_id IS NOT NULL THEN IF EXISTS ( SELECT 1 FROM interactions WHERE external_id = p_zapp_ …",
@@ -327774,17 +328051,17 @@
     ]
    },
    "create_notification": {
-    "args": "p_user_id uuid, p_type character varying, p_title character varying, p_message text DEFAULT NULL::text, p_category character varying DEFAULT 'normal'::character varying, p_contact_id uuid DEFAULT NULL …",
+    "args": "p_user_id uuid, p_type text, p_title text, p_message text DEFAULT NULL::text, p_entity_type text DEFAULT NULL::text, p_entity_id uuid DEFAULT NULL::uuid, p_action_url text DEFAULT NULL::text",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721210234_fix_secdef_crlf_unguarded.sql",
-    "security_definer": true,
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_notification_id UUID; v_priority INTEGER; BEGIN PERFORM public.assert_self_user_id(p_user_id); v_priority := CASE p_category WHEN 'urgent' THEN 1 WHEN 'important' THEN 3 WHEN 'normal' THEN 5 ELSE 7 END; INSERT INTO notifications ( user_id, notification_type, category, priority, title, message, contact_id, action_url, action_label, metadata, icon ) VALUES ( p_user_id, p_type, p_category, v_priority, p_title, p_message, p_contact_id, p_action_url, p_action_label, p_metadata, CASE p_type WHEN 'follow_up' THEN '📞' WHEN 'meeting' THEN '📅' WHEN 'alert' THEN '⚠️' WHEN 'churn_risk' THEN '🚨' WHEN 'closing_opportunity' THEN '🎯' WHEN 'birthday' THEN '🎂' WHEN 'task' THEN '✅' ELSE '📌' END ) RET …",
+    "body": "DECLARE v_id uuid; BEGIN PERFORM public.assert_self_user_id(p_user_id); INSERT INTO notifications (user_id, type, title, message, entity_type, entity_id, action_url) VALUES (p_user_id, p_type, p_title, p_message, p_entity_type, p_entity_id, p_action_url) RETURNING id INTO v_id; RETURN v_id; END;",
     "raises": [],
     "tables": [
      "notifications",
-     "v_notification_id"
+     "v_id"
     ]
    },
    "create_smart_reminder": {
@@ -331169,7 +331446,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_trava text; v_aviso_dias int; v_devolve_dias int; v_desde date; v_ids uuid[]; v_saida int := 0; v_aviso int := 0; v_devolvidos int := 0; v_notif int := 0; v_n int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_trava := public.fn_rodizio_trava_motivo(true); SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS'), '')::int, 7), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRIMEIRO_CONTATO_DEVOLVE_DIAS'), '')::int, 15), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRIMEIRO_CONTATO_VIGENTE_DESDE'), '')::date, CURRENT_ …",
@@ -336664,10 +336941,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE result jsonb; alerts_created int := 0; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO alerts (company_id, contact_id, tipo_alerta, titulo, descricao, prioridade) SELECT DISTINCT cu.company_id, NULL, 'churn_risk', 'Cliente VIP sem interação', 'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text, 'high' FROM customers cu WHERE cu.ja_comprou = true AND cu.cliente_ativado = true AND cu.valor_total_compras > 5000 AND cu.deleted_at IS NULL AND NOT EXISTS ( SELECT 1 FROM interactions i WHERE i.company_id = cu.company_id …",
+    "body": "DECLARE result jsonb; alerts_created int := 0; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO alerts (user_id, company_id, contact_id, type, priority, title, message) SELECT DISTINCT ON (cu.company_id) p.id, cu.company_id, NULL, 'churn_risk', 'high', 'Cliente VIP sem interação', 'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text FROM customers cu JOIN profiles p ON p.bitrix_user_id = cu.vendedor_id AND p.is_active IS TRUE WHERE cu.ja_comprou = true AND cu.cliente_ativado = true AND cu.valor_total_compras > 5000 AND cu. …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -336675,6 +336952,7 @@
      "alerts",
      "customers",
      "interactions",
+     "profiles",
      "result"
     ]
    },
@@ -336682,10 +336960,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214000007_dedupe_e_cron_generate_daily_alerts.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_alerts jsonb := '[]'::jsonb; v_user RECORD; v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; FOR v_user IN SELECT id, COALESCE(full_name, email) as nome FROM profiles WHERE is_active = true LOOP SELECT COUNT(*) INTO v_count FROM interactions i JOIN companies c ON c.id = i.company_id WHERE c.user_id = v_user.id AND i.follow_up_date < CURRENT_DATE AND COALESCE(i.followup_concluido, false) = false; IF v_count > 0 THEN INSERT INTO notifications (user_id, type, title, message, entity_type, priority) SELECT v_user.id, 'warning', 'Follow-ups Atrasados', 'Você tem ' || v_coun …",
+    "body": "DECLARE v_alerts jsonb := '[]'::jsonb; v_user RECORD; v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; FOR v_user IN SELECT id, COALESCE(full_name, email) as nome FROM profiles WHERE is_active = true LOOP SELECT COUNT(*) INTO v_count FROM interactions i JOIN companies c ON c.id = i.company_id WHERE c.user_id = v_user.id AND i.follow_up_date < CURRENT_DATE AND COALESCE(i.followup_concluido, false) = false; IF v_count > 0 THEN INSERT INTO notifications (user_id, type, title, message, entity_type) SELECT v_user.id, 'warning', 'Follow-ups Atrasados', 'Você tem ' || v_count || ' fol …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -344425,10 +344703,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF OLD.stage_id IS DISTINCT FROM NEW.stage_id THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo, stage_anterior_id, stage_novo_id) VALUES (NEW.id, 'stage_id', OLD.stage_id::TEXT, NEW.stage_id::TEXT, OLD.stage_id, NEW.stage_id); END IF; IF OLD.status IS DISTINCT FROM NEW.status THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo) VALUES (NEW.id, 'status', OLD.status::TEXT, NEW.status::TEXT); END IF; IF OLD.owner_id IS DISTINCT FROM NEW.owner_id THEN INSERT INTO lead_history (lead_id, campo, valor_anterior, valor_novo) VALUES (NEW.id, 'owner_id', OLD.owner_id::TEXT, NEW.owner_id::TEXT); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF OLD.stage_id IS DISTINCT FROM NEW.stage_id THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, stage_anterior_id, stage_novo_id, changed_by) VALUES (NEW.id, 'stage_id', OLD.stage_id::TEXT, NEW.stage_id::TEXT, OLD.stage_id, NEW.stage_id, auth.uid()); END IF; IF OLD.status IS DISTINCT FROM NEW.status THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, changed_by) VALUES (NEW.id, 'status', OLD.status::TEXT, NEW.status::TEXT, auth.uid()); END IF; IF OLD.owner_id IS DISTINCT FROM NEW.owner_id THEN INSERT INTO public.lead_history (lead_id, campo, valor_anterior, valor_novo, changed_by) VALUES (NEW.id, 'owner_id', OLD.owner_id::TE …",
     "raises": [],
     "tables": [
      "NEW",
@@ -348380,11 +348658,6 @@
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    },
    {
-    "function": "carteira_gerar_alertas",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql"
-   },
-   {
     "function": "trg_pix_accounts_imutavel",
     "msg": "chave PIX de fornecedor não se apaga (histórico guardado para sempre); bloqueie a chave",
     "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql"
@@ -348806,11 +349079,6 @@
    },
    {
     "function": "find_duplicate_companies_by_cnpj",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql"
-   },
-   {
-    "function": "generate_auto_alerts",
     "msg": "This function is reserved for the service role",
     "src": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql"
    },
@@ -349250,19 +349518,29 @@
     "src": "supabase/migrations/20261214000005_fix_revops_kpis_ganhos_perdidos.sql"
    },
    {
+    "function": "rodizio_teto_historico_so_acrescimo",
+    "msg": "rodizio_teto_historico e append-only: % nao permitido",
+    "src": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql"
+   },
+   {
+    "function": "carteira_gerar_alertas",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
     "function": "generate_daily_alerts",
     "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261214000007_dedupe_e_cron_generate_daily_alerts.sql"
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "function": "generate_auto_alerts",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "function": "sync_interaction_from_zapp",
     "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql"
-   },
-   {
-    "function": "rodizio_teto_historico_so_acrescimo",
-    "msg": "rodizio_teto_historico e append-only: % nao permitido",
-    "src": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql"
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
     "function": "eventos_publicar",
@@ -350048,12 +350326,12 @@
     "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
    },
    "vw_notification_dashboard": {
-    "body": "SELECT p.id AS user_id, p.email, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND (n.is_dismissed = false))) AS unread_notifications, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND ((n.category)::text = 'urgent'::text))) AS urgent_notifications, ( SELECT count(*) AS count FROM public.smart_reminders sr WHERE ((sr.user_id = p.id) AND ((sr.status)::text = 'pending'::text) AND (date(sr.remind_at) = CURRENT_DATE))) AS todays_reminders, ( SELECT count(*) AS count FROM public …",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
+    "body": "SELECT p.id AS user_id, p.email, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false) AS unread_notifications, ( SELECT count(*) FROM public.notifications n WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false AND n.type = ANY (ARRAY['error'::text, 'action_required'::text])) AS urgent_notifications, ( SELECT count(*) FROM public.smart_reminders sr WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND date(sr.remind_at) = CURRENT_DATE) AS todays_reminders, ( SELECT count(*) FROM public.smart_reminders sr WHERE sr.user_ …",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    "vw_pending_notifications": {
-    "body": "SELECT n.id, n.user_id, n.notification_type, n.category, n.priority, n.title, n.message, n.icon, n.contact_id, COALESCE(c.full_name, ((c.first_name || ' '::text) || c.last_name)) AS contact_name, n.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, n.action_url, n.action_label, n.scheduled_for, n.created_at, (EXTRACT(epoch FROM (now() - n.created_at)) / (3600)::numeric) AS hours_ago, CASE n.category WHEN 'urgent'::text THEN '🔴'::text WHEN 'important'::text THEN '🟠'::text WHEN 'normal'::text THEN '🔵'::text ELSE '⚪'::text END AS priority_icon, CASE n.notification_type WHEN 'foll …",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
+    "body": "SELECT n.id, n.user_id, n.type::character varying(50) AS notification_type, 'normal'::character varying(50) AS category, CASE n.type WHEN 'error' THEN 1 WHEN 'action_required' THEN 2 WHEN 'warning' THEN 3 ELSE 5 END AS priority, n.title::character varying(255) AS title, n.message, NULL::character varying(50) AS icon, CASE WHEN n.entity_type = 'contact' THEN n.entity_id END AS contact_id, COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name, CASE WHEN n.entity_type = 'company' THEN n.entity_id END AS company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name …",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    "vw_pipeline_stats": {
     "body": "SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE l.deleted_at IS NULL) AS total_leads, count(DISTINCT d.id) AS total_deals, COALESCE(sum(d.valor), 0::numeric) AS valor_total, COALESCE(sum(round(coalesce(d.valor, 0) * coalesce(d.probabilidade, 0) / 100.0, 2)), 0::numeric) AS valor_ponderado FROM public.pipelines p JOIN public.pipeline_stages ps ON ps.pipeline_id = p.id LEFT JOIN public.leads l ON l.stage_id = ps.id LEFT JOIN public.deals d ON public.fn_etapa_slug(d.pipeline_stage …",
@@ -353869,6 +354147,22 @@
      "type": "character varying(20) DEFAULT 'ok'::character varying"
     },
     {
+     "table": "lead_history",
+     "column": "stage_anterior_id",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "uuid REFERENCES public.pipeline_stages(id)"
+    },
+    {
+     "table": "lead_history",
+     "column": "stage_novo_id",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "uuid REFERENCES public.pipeline_stages(id)"
+    },
+    {
      "table": "tarefa_colunas",
      "column": "status",
      "enum": "",
@@ -357130,8 +357424,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: user_id = (SELECT auth.uid())",
-     "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin')",
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))"
     ],
     "INSERT": [
      "authenticated: user_id = (SELECT auth.uid())",
@@ -360342,16 +360636,17 @@
    "embedding_configs": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "INSERT": [
-     "authenticated: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "UPDATE": [
-     "authenticated: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "DELETE": [
-     "authenticated: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ]
    },
    "emotional_anchors": {
@@ -360761,16 +361056,17 @@
    "grupos_economicos": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: (SELECT auth.uid()) IS NOT NULL",
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "INSERT": [
-     "public: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "UPDATE": [
-     "public: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "DELETE": [
-     "public: true"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ]
    },
    "guardrail_ml_logs": {
@@ -361264,6 +361560,17 @@
      "authenticated: (SELECT auth.uid()) = user_id",
      "service_role: true"
     ]
+   },
+   "lead_history": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_"
+    ],
+    "INSERT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.leads l WHERE l.id = lead_history.lead_id AND (l.owner_id = (SELECT auth.uid()) OR l.created_by_"
+    ],
+    "UPDATE": [],
+    "DELETE": []
    },
    "lead_magnet_downloads": {
     "rls": "enabled",
@@ -362322,11 +362629,19 @@
    "products": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "public: true",
+     "authenticated: (SELECT auth.uid()) IS NOT NULL",
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ],
+    "UPDATE": [
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ],
+    "DELETE": [
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ]
    },
    "profiles": {
     "rls": "enabled",
@@ -363680,10 +363995,19 @@
    },
    "smart_segments": {
     "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "SELECT": [
+     "authenticated: (SELECT auth.uid()) IS NOT NULL",
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ],
+    "INSERT": [
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ],
+    "UPDATE": [
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ],
+    "DELETE": [
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
+    ]
    },
    "sms_campaign_recipients": {
     "rls": "enabled",
@@ -364587,16 +364911,17 @@
    "trigger_types": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)",
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "INSERT": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "UPDATE": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
     "DELETE": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ]
    },
    "trigger_usage_history": {
@@ -365386,7 +365711,7 @@
    "zapp_history.phone_to_contact": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: zapp_history.user_can_access_contact(contact_id)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -366085,6 +366410,7 @@
    "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
    "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
    "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql",
+   "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -366188,7 +366514,6 @@
    "connector_log_search",
    "contacts_evaluate_nurturing_triggers",
    "create_economic_group",
-   "create_notification",
    "create_template",
    "dashboard_summary",
    "decrypt_connection_config",
@@ -397772,6 +398097,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "lead_history",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_notification_legado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_notification",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_daily_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_daily_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reporting.mv_daily_stats",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, maintain",
+    "object": "reporting.mv_daily_stats",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -401834,6 +402239,7 @@
     "criado_em"
    ],
    "rodizio_teto_historico": [],
+   "lead_history": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -402840,6 +403246,16 @@
    ],
    [
     "rodizio_teto_historico",
+    "valor_novo",
+    "text"
+   ],
+   [
+    "lead_history",
+    "valor_anterior",
+    "text"
+   ],
+   [
+    "lead_history",
     "valor_novo",
     "text"
    ]
@@ -405395,8 +405811,10 @@
    "`smart_reminders.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`webhook_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_dormant.deals.sla_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "475/587 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "476/588 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -496222,6 +496640,15 @@
    "lines": 43,
    "uses_service_role": true
   },
+  "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql": {
+   "path": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+   "lines": 806,
+   "temporal": [
+    "SELECT 1 FROM alerts a WHERE a.company_id = cu.company_id AND a.type = 'churn_risk' AND a.created_at >= now() - interval '7 days'",
+    "SELECT 1 FROM interactions i WHERE i.company_id = cu.company_id AND i.created_at >= now() - interval '60 days'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -496883,6 +497310,11 @@
    "lines": 127,
    "is_test": true
   },
+  "tests/rls/lote2_auditoria_alertas_acesso.sql": {
+   "path": "tests/rls/lote2_auditoria_alertas_acesso.sql",
+   "lines": 152,
+   "is_test": true
+  },
   "tests/rls/merge_company_name_override.sql": {
    "path": "tests/rls/merge_company_name_override.sql",
    "lines": 103,
@@ -497198,10 +497630,20 @@
   }
  },
  "git": {
-  "sha": "655c108a6bc6bd553389b0e91c399454f243dca9",
+  "sha": "d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "d0cc6df",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)",
+    "files": [
+     "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+     "tests/rls/lote2_auditoria_alertas_acesso.sql"
+    ]
+   },
    {
     "sha": "655c108",
     "date": "2026-12-16",
@@ -497584,16 +498026,6 @@
      "src/lib/parseAiError.test.ts",
      "supabase/functions/next-best-action/index.ts"
     ]
-   },
-   {
-    "sha": "0e10f07",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)",
-    "files": [
-     "src/pages/ContatoDetalhe.errors.test.tsx",
-     "src/pages/ContatoDetalhe.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -497650,6 +498082,14 @@
     2
    ],
    [
+    "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+    1
+   ],
+   [
+    "tests/rls/lote2_auditoria_alertas_acesso.sql",
+    1
+   ],
+   [
     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
     1
    ],
@@ -497667,14 +498107,6 @@
    ],
    [
     "tests/rls/run-parada-antecipada_test.sh",
-    1
-   ],
-   [
-    "docs/qa/functions-authenticated-allowlist.md",
-    1
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
     1
    ]
   ]

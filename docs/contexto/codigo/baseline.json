@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "655c108a6bc6bd553389b0e91c399454f243dca9",
+  "commit": "d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c",
   "branch": "main",
-  "data_commit": "2026-12-16T10:05:04-03:00",
+  "data_commit": "2026-12-16T13:00:16-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0cc6df",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)"
+   },
    {
     "sha": "655c108",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "ce70082",
     "data": "2026-12-14",
     "assunto": "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)"
-   },
-   {
-    "sha": "4f7ecb6",
-    "data": "2026-12-14",
-    "assunto": "fix(automacao): create_insight grava colunas reais de insights (#817)"
    }
   ],
-  "arquivos_mudados_7d": 596,
+  "arquivos_mudados_7d": 591,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "pasta": "src/components/analytics",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4986,
+  "arquivos_total": 4988,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -321,9 +321,9 @@
   "componentes": 1294,
   "hooks": 519,
   "edge_functions": 124,
-  "tabelas": 590,
-  "migrations": 1310,
-  "cron_jobs": 65,
+  "tabelas": 592,
+  "migrations": 1311,
+  "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,
   "scripts": 353,
