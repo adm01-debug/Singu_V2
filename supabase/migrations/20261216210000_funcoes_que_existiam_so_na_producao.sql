@@ -168,6 +168,14 @@ AS $function$ DECLARE result jsonb; user_filter uuid := p_user_id; BEGIN SELECT 
 REVOKE ALL ON FUNCTION public.get_instant_kpis(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.get_instant_kpis(uuid) TO authenticated, service_role;
 
+-- enqueue_contact_validation: mesmo corpo nos dois lados, mas na produção é SECURITY DEFINER com
+-- search_path public, pg_temp (alterado fora das migrations). Como INVOKER, a fila de validação recusa
+-- a linha quando o e-mail principal muda por gatilho de outro usuário (contact_relations_owner_scope).
+ALTER FUNCTION public.enqueue_contact_validation() SECURITY DEFINER;
+ALTER FUNCTION public.enqueue_contact_validation() SET search_path = public, pg_temp;
+REVOKE ALL ON FUNCTION public.enqueue_contact_validation() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.enqueue_contact_validation() TO service_role;
+
 COMMIT;
 
 -- DOWN MIGRATION (Rollback): nada a desfazer na produção (as funções já existiam lá com este corpo).
