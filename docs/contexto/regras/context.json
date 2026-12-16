@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "9ff4ba142279713e45e173d314032d9765b0d403",
+  "sha": "655c108a6bc6bd553389b0e91c399454f243dca9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 11:10 UTC",
-  "files_total": 5091,
+  "generated_at": "2026-12-16 13:16 UTC",
+  "files_total": 5092,
   "code_files": 4567,
   "code_lines": 636707
  },
@@ -497198,10 +497198,19 @@
   }
  },
  "git": {
-  "sha": "9ff4ba142279713e45e173d314032d9765b0d403",
+  "sha": "655c108a6bc6bd553389b0e91c399454f243dca9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "655c108",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)",
+    "files": [
+     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md"
+    ]
+   },
    {
     "sha": "9ff4ba1",
     "date": "2026-12-16",
@@ -497585,15 +497594,6 @@
      "src/pages/ContatoDetalhe.errors.test.tsx",
      "src/pages/ContatoDetalhe.tsx"
     ]
-   },
-   {
-    "sha": "7d650ce",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)",
-    "files": [
-     "e2e/support/contacts.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -497650,6 +497650,10 @@
     2
    ],
    [
+    "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
+    1
+   ],
+   [
     "scripts/automation.config.json",
     1
    ],
@@ -497671,10 +497675,6 @@
    ],
    [
     "docs/qa/security-definer-audit.md",
-    1
-   ],
-   [
-    "scripts/migration/dr/replay-from-empty.sh",
     1
    ]
   ]

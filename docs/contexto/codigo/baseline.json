@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ff4ba142279713e45e173d314032d9765b0d403",
+  "commit": "655c108a6bc6bd553389b0e91c399454f243dca9",
   "branch": "main",
-  "data_commit": "2026-12-16T08:06:41-03:00",
+  "data_commit": "2026-12-16T10:05:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "655c108",
+    "data": "2026-12-16",
+    "assunto": "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)"
+   },
    {
     "sha": "9ff4ba1",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "4f7ecb6",
     "data": "2026-12-14",
     "assunto": "fix(automacao): create_insight grava colunas reais de insights (#817)"
-   },
-   {
-    "sha": "c41ad84",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump the minor-and-patch group with 5 updates (#797)"
    }
   ],
-  "arquivos_mudados_7d": 820,
+  "arquivos_mudados_7d": 596,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 155
+    "mudancas": 153
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -230,14 +230,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 9
    },
@@ -255,6 +247,14 @@
    },
    {
     "arquivo": "e2e/support/auth.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/auth_test.ts",
-    "mudancas": 7
+    "arquivo": "deno.lock",
+    "mudancas": 6
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "e2e/support/contacts.ts",
     "mudancas": 6
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4985,
+  "arquivos_total": 4986,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -327,7 +327,7 @@
   "testes": 506,
   "workflows": 14,
   "scripts": 353,
-  "docs_md": 193
+  "docs_md": 194
  },
  "por_pasta": {
   "commitlint.config.cjs": {
