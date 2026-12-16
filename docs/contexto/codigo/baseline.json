@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
+  "commit": "50e59fa42541ca9359f0fb5bcdf8df6d494c8963",
   "branch": "main",
-  "data_commit": "2026-12-15T21:45:48-03:00",
+  "data_commit": "2026-12-15T23:15:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "50e59fa",
+    "data": "2026-12-15",
+    "assunto": "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)"
+   },
    {
     "sha": "fcc5e43",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a87f7ab",
     "data": "2026-12-14",
     "assunto": "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)"
-   },
-   {
-    "sha": "202b6c1",
-    "data": "2026-12-14",
-    "assunto": "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)"
    }
   ],
-  "arquivos_mudados_7d": 915,
+  "arquivos_mudados_7d": 867,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -210,16 +210,20 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 12
+    "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/RUNBOOK.md",
+    "mudancas": 9
    },
    {
     "arquivo": "package-lock.json",
@@ -244,10 +248,6 @@
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 8
    },
    {
     "arquivo": "e2e/support/auth.ts",

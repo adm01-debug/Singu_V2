@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
+  "sha": "50e59fa42541ca9359f0fb5bcdf8df6d494c8963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 01:11 UTC",
+  "generated_at": "2026-12-16 03:12 UTC",
   "files_total": 5056,
   "code_files": 4535,
   "code_lines": 632396
@@ -495046,10 +495046,19 @@
   }
  },
  "git": {
-  "sha": "fcc5e43ac583d7bdcf8da2e131b125c47467d185",
+  "sha": "50e59fa42541ca9359f0fb5bcdf8df6d494c8963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "50e59fa",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)",
+    "files": [
+     "docs/RUNBOOK.md"
+    ]
+   },
    {
     "sha": "fcc5e43",
     "date": "2026-12-15",
@@ -495381,21 +495390,13 @@
      "supabase/functions/_shared/automation-runner_test.ts",
      "supabase/functions/automation-runner/index.ts"
     ]
-   },
-   {
-    "sha": "be0becd",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)",
-    "files": [
-     "src/hooks/useDocumentTemplates.ts",
-     "src/lib/assinaturaDocumento.test.ts",
-     "src/lib/assinaturaDocumento.ts",
-     "supabase/functions/send-signature-email/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/RUNBOOK.md",
+    4
+   ],
    [
     ".github/workflows/ci.yml",
     4
@@ -495403,10 +495404,6 @@
    [
     "supabase/functions/automation-runner/index.ts",
     4
-   ],
-   [
-    "docs/RUNBOOK.md",
-    3
    ],
    [
     "supabase/functions/_shared/automation-runner.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fcc5e43ac583d7bdcf8da2e131b125c47467d185` (2026-12-15T21:45:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `50e59fa42541ca9359f0fb5bcdf8df6d494c8963` (2026-12-15T23:15:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -532,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36313 nós · 58829 arestas · 3680 comunidades · grafo do commit `fcc5e43a`
+- 36313 nós · 58829 arestas · 3680 comunidades · grafo do commit `50e59fa4`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (430), functions/_shared/auth.ts (366), Iniciado e parado no meio (360) (360), ref_types (338), ref_hooks (334), ref_lib (327), react (320), framer-motion (313), lucide-react (298), react-router-dom (290)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -541,16 +541,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (24)
 - scripts/automation.config.json (17)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (14)
-- src/app/AppRoutes.tsx (12)
 - docs/qa/security-definer-audit.md (11)
+- src/app/AppRoutes.tsx (11)
 - tests/rls/security_definer_hardening.sql (11)
+- docs/RUNBOOK.md (9)
 - package-lock.json (9)
 - package.json (9)
 - src/components/layout/AppSidebar.tsx (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (9)
 - tests/rls/functions_authenticated_allowlist.sql (9)
-- docs/RUNBOOK.md (8)
 - e2e/support/auth.ts (8)
 - scripts/orphan-modules-baseline.json (8)
 
@@ -661,7 +661,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PR3_CLOSED_REFERENCE.md` — PR #3 — Fechado como referência histórica (28 linhas)
 - `docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md` — 🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM (883 linhas)
 - `docs/QA_ANALYSIS_REPORT.md` — 📋 Relatório de Análise QA - RelateIQ (377 linhas)
-- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (745 linhas)
+- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (747 linhas)
 - `docs/SECURITY.md` — SINGU CRM — Política de Segurança (83 linhas)
 - `docs/SIGNING_KEY_ROTATION.md` — Signing Key Rotation Runbook (79 linhas)
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `50e59fa` chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)
 - 2026-12-15 `fcc5e43` docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)
 - 2026-12-15 `7868d76` fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)
 - 2026-12-15 `ec7eb58` fix(db): whatsapp_phone_key volta a ser executavel por authenticated (#867)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `071982a` fix: admin passa a ler toda a telemetria de consulta (#833)
 - 2026-12-15 `f0c56dd` docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)
 - 2026-12-15 `eb21fa6` chore: inventario do estado real [auto] (#837)
-- 2026-12-15 `41b1418` feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
