@@ -173,6 +173,12 @@ INSERT INTO _definer_auth(sig) VALUES
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:
 -- se voltarem a ter EXECUTE para `authenticated`, este teste falha.
+-- Desfazer a exclusão de contato (20261212150000_restore_contact): o Undo do toast destrutivo
+-- chama a RPC em src/hooks/useRestoreEntity.ts quando a policy de UPDATE esconde a linha
+-- excluída. O corpo trava o escopo em user_id = auth.uid() (negando quando o contato é de outro)
+-- e só limpa deleted_at: não copia dado nem recebe argumento fora do id. Revogada de PUBLIC e anon.
+INSERT INTO _definer_auth(sig) VALUES
+  ('restore_contact(p_contact_id uuid)');
 
 CREATE TEMP TABLE _fn AS
 SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig,
