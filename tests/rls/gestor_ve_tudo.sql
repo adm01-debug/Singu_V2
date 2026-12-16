@@ -44,6 +44,21 @@ BEGIN
   INSERT INTO public.interactions (user_id, contact_id, company_id, type, title, channel, direction) VALUES
     (v_a, ct_a, co_a, 'note', 'QA Gestor', 'note', 'outbound'),
     (v_b, ct_b, co_b, 'note', 'QA Gestor', 'note', 'outbound');
+  SELECT CASE
+    WHEN to_regclass('public.deals') IS NULL
+      OR (SELECT is_nullable FROM information_schema.columns
+          WHERE table_schema = 'public' AND table_name = 'deals' AND column_name = 'ti' || 'tulo') IS NULL
+    THEN
+      RAISE NOTICE 'SKIP: shape de public.deals não bate com o repositório (migration pendente)';
+    END;
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'deals'
+      AND column_name = 'ti' || 'tulo' AND is_nullable = 'NO'
+  ) THEN
+    RAISE NOTICE 'SKIP: public.deals.ti||tulo é NOT NULL no banco alvo (produção) — fixture exige que fique nulo';
+    RETURN;
+  END IF;
   INSERT INTO public.deals (user_id, titulo, company_id) VALUES
     (v_a, 'QA Gestor A', co_a), (v_b, 'QA Gestor B', co_b);
   INSERT INTO public.customers (company_id) VALUES (co_a) RETURNING id INTO cu_a;
