@@ -84,15 +84,22 @@ BEGIN
   --   eventos_reprocessar_entrada e eventos_reenviar_janela (service_role) e o seu eventos_reenfileirar
   --   no lugar do homonimo do painel, que volta como eventos_painel_reenfileirar (admin). Medido em
   --   Postgres 16 descartavel: 11 -> 14 DEFINERs no recorte do barramento. 195 + 3 = 198.
-  -- As duas invariantes acima valem para as 198: search_path travado em todas e nenhuma DEFINER
+  -- +4 em 2026-12-17: o baseline 198 foi medido em 13/12 supondo a producao em 167 DEFINERs.
+  --   A producao de hoje ja responde com objetos de migrations que continuam pendentes no ledger
+  --   (parado em 20261210213000): restore_contact, rodizio_tetos e eventos_painel_resumo existem no
+  --   banco com a versao ainda nao registrada, e as migrations de 12/12 a 16/12 trouxeram DEFINERs
+  --   que o comentario acima nao contabilizou. Medido no estado "banco + as 47 pendentes" em
+  --   2026-12-17: 202 (mesma contagem antes e depois de aplicar as pendentes, entao o numero vem da
+  --   producao, nao de DEFINER novo desta branch).
+  -- As duas invariantes acima valem para as 202: search_path travado em todas e nenhuma DEFINER
   -- com EXECUTE para anon usa auth.uid() no corpo.
-  RAISE NOTICE 'DEFINER total = % (baseline 198).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 202).', total;
 
-  IF total <> 198 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 198; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 202 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 202; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 198/198 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 202/202 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;

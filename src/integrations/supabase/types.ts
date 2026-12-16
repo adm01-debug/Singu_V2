@@ -38203,6 +38203,36 @@ export type Database = {
           },
         ]
       }
+      rodizio_teto_historico: {
+        Row: {
+          alterado_em: string
+          alterado_por: string | null
+          alterado_por_nome: string | null
+          chave: string
+          id: number
+          valor_anterior: string | null
+          valor_novo: string
+        }
+        Insert: {
+          alterado_em?: string
+          alterado_por?: string | null
+          alterado_por_nome?: string | null
+          chave: string
+          id?: number
+          valor_anterior?: string | null
+          valor_novo: string
+        }
+        Update: {
+          alterado_em?: string
+          alterado_por?: string | null
+          alterado_por_nome?: string | null
+          chave?: string
+          id?: number
+          valor_anterior?: string | null
+          valor_novo?: string
+        }
+        Relationships: []
+      }
       rodizio_execucoes: {
         Row: {
           distribuicao: Json | null
@@ -68501,6 +68531,7 @@ export type Database = {
         Returns: boolean
       }
       restore_company: { Args: { p_company_id: string }; Returns: Json }
+      restore_contact: { Args: { p_contact_id: string }; Returns: Json }
       rodizio_aplicar_onda: {
         Args: { p_executado_por_id?: number; p_modo: string; p_onda: number }
         Returns: Json
@@ -68531,6 +68562,16 @@ export type Database = {
         Returns: Json
       }
       rodizio_definir_liberado: { Args: { p_liberado: boolean }; Returns: Json }
+      rodizio_teto_definir: { Args: { p_chave: string; p_valor: number }; Returns: Json }
+      rodizio_tetos: {
+        Args: never
+        Returns: {
+          chave: string
+          valor: number
+          descricao: string
+          updated_at: string
+        }[]
+      }
       rodizio_expirar_bloqueios: { Args: never; Returns: number }
       rodizio_reverter_execucao: {
         Args: { p_execucao_id: string; p_revertido_por_id?: number }

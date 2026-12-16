@@ -61,6 +61,10 @@ BEGIN
     RAISE EXCEPTION 'Pesquisa respondida aceita nota nula';
   EXCEPTION WHEN check_violation THEN NULL;
   END;
+  -- SEGU-163: vak_analysis_history NAO e append-only — a tela valida a analise
+  -- (UPDATE em src/hooks/useNLPAnalysisValidation.ts:14-18) e 20261214000003 deixa a
+  -- tabela de fora justamente por isso. O update de 85 linhas esta no fixture:
+  -- tests/rls/historico_append_only.sql.
   UPDATE public.vak_analysis_history SET is_validated=true, user_feedback='Validado' WHERE contact_id=cid;
   GET DIAGNOSTICS affected = ROW_COUNT;
   IF affected <> 1 THEN RAISE EXCEPTION 'Dono não valida VAK'; END IF;

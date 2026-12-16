@@ -1,9 +1,14 @@
-/**
+﻿/**
  * Hook utilitário para restaurar entidades excluídas via Undo do toast destrutivo.
  * contacts e companies são excluídos de forma lógica (`deleted_at`): o Desfazer
  * limpa a marca, preservando filhos (telefones, endereços, históricos).
  * Empresa usa a RPC restore_company porque só ela devolve os contatos e clientes
  * que a exclusão levou junto. tasks continuam sendo reinseridas pelo snapshot.
+ *
+ * Contato limpa a marca por updateExternalData (caminho histórico, que devolve a
+ * linha gravada para a confirmação de identidade). A RPC restore_contact entra
+ * como fallback: quando a policy de UPDATE esconde a linha, o update volta vazio
+ * e a RPC SECURITY DEFINER resolve o caso.
  */
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -28,6 +33,12 @@ async function restaurarEmpresa(id: string): Promise<void> {
   if ((data as { success?: boolean } | null)?.success !== true) {
     throw new Error('Restauração da empresa sem confirmação do banco.');
   }
+}
+
+async function restaurarContato(id: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('restore_contact', { p_contact_id: id });
+  if (error) throw error;
+  return (data as { success?: boolean } | null)?.success === true;
 }
 
 function limparSnapshot(table: ExternalTable, snapshot: Record<string, unknown>): Record<string, unknown> {
@@ -58,8 +69,14 @@ export function useRestoreEntity() {
         await restaurarEmpresa(snapshot.id);
       } else if (SOFT_DELETE_TABLES.has(table)) {
         const resposta = await updateExternalData<Record<string, unknown>>(table, snapshot.id, { deleted_at: null, deleted_by: null });
-        if (resposta.error) throw resposta.error;
         data = resposta.data;
+        // A policy de UPDATE pode esconder a linha: o PostgREST devolve erro de
+        // permissão (nunca linha vazia nesse caso). Aí a RPC SECURITY DEFINER resolve.
+        if (resposta.error && table === 'contacts' && await restaurarContato(snapshot.id)) {
+          data = { ...snapshot, deleted_at: null };
+        } else if (resposta.error) {
+          throw resposta.error;
+        }
       } else {
         const resposta = await insertExternalData<Record<string, unknown>>(table, limparSnapshot(table, snapshot));
         if (resposta.error) throw resposta.error;

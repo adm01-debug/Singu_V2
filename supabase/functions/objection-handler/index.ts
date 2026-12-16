@@ -43,17 +43,48 @@ Deno.serve(async (req) => {
     const { contactId, objectionId } = parsed.data;
 
     // 1. Gather Profile and Context — verify ownership with user_id filter
-    const { data: contact } = await supabase
+    const { data: contact, error: contactError } = await supabase
       .from('contacts')
-      .select('*, contact_behavior(*), contact_personality(*)')
+      .select('id, first_name, last_name')
       .eq('id', contactId)
       .eq('user_id', userId)
-      .single();
+      .maybeSingle();
 
+    if (contactError) {
+      console.error("Contact lookup error:", contactError);
+      return jsonError("Erro ao consultar o contato", 500, req);
+    }
     if (!contact) return jsonError("Contact not found", 404, req);
 
-    const behavior = contact.contact_behavior?.[0] || {};
-    const personality = contact.contact_personality?.[0] || {};
+    // As duas leituras vão em consultas separadas por contact_id: no embed, erro
+    // de relação ou de RLS devolvia contato nulo e o handler respondia 404 para
+    // qualquer id, escondendo a falha real.
+    const [{ data: behaviorRow }, { data: personalityRow }] = await Promise.all([
+      supabase
+        .from('contact_behavior')
+        .select('disc_primary, vak_primary, message_style')
+        .eq('contact_id', contactId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from('contact_personality')
+        .select('mbti_type, temperament_primary')
+        .eq('contact_id', contactId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+    ]);
+
+    const behavior: {
+      disc_primary?: string | null;
+      vak_primary?: string | null;
+      message_style?: string | null;
+    } = behaviorRow ?? {};
+    const personality: {
+      mbti_type?: string | null;
+      temperament_primary?: string | null;
+    } = personalityRow ?? {};
 
     // 2. AI Intelligence for Objection Handling
     const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
@@ -63,9 +94,11 @@ Sua especialidade é contornar objeções usando o perfil comportamental e senso
 Objeção atual: ${objectionId}
 
 ## Perfil do Cliente:
-- DISC: ${behavior.dominant_style || 'Não identificado'}
-- VAK: ${personality.vak_profile || 'Equilibrado'}
-- Tom preferido: ${behavior.communication_style || 'Neutro'}
+- DISC: ${behavior.disc_primary || 'Não identificado'}
+- VAK: ${behavior.vak_primary || 'Equilibrado'}
+- Tom preferido: ${behavior.message_style || 'Neutro'}
+- MBTI: ${personality.mbti_type || 'Não identificado'}
+- Temperamento: ${personality.temperament_primary || 'Não identificado'}
 
 ## Estratégias a Incorporar:
 1. Dale Carnegie: Demonstre interesse genuíno e valide o ponto de vista do outro.
@@ -133,9 +166,8 @@ Gere um script que:
      // 3. Persist for Audit and Intelligence Dashboard
      await bestEffortWrite(supabase.from('crm_objection_intelligence').insert({
        contact_id: contactId,
-       user_id: userId,
        objection_type: objectionId,
-       behavioral_profile: contact.behavior?.dominant_style || 'Não Identificado',
+       behavioral_profile: behavior.disc_primary ?? 'Não Identificado',
        suggested_strategy: result.title,
        script_content: result.suggested_message,
        success_rate: result.confidence
