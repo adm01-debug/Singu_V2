@@ -50,6 +50,15 @@ INSERT INTO _definer_auth(sig) VALUES
   ('publish_mtta_sla_breach_alert(_mtta_minutes integer, _sla_minutes integer)'),
   ('seed_conversation_topics(_user_id uuid)'),
   ('seed_forecast_period(_user_id uuid, _type text)');
+-- RPCs criadas depois da 20261006130000 que o frontend chama e que, SEM a entrada aqui,
+-- nascem inalcancaveis: SECURITY DEFINER nao roda sob RLS, e sem EXECUTE para authenticated a
+-- tela recebe 42501. Cada uma tem o escopo por auth.uid() checado por dentro.
+INSERT INTO _definer_auth(sig) VALUES
+  ('seed_win_loss_defaults(_user_id uuid)'),
+  ('rodizio_tetos()'),
+  ('rodizio_teto_pode_alterar(p_uid uuid)'),
+  ('rodizio_teto_definir(p_chave text, p_valor integer)'),
+  ('fn_contatos_de_empresa_reprovada_ic()');
 INSERT INTO _definer_auth(sig) VALUES
   ('confirm_sequence_manual_step(p_enrollment_id uuid, p_step_id uuid, p_note text)'),
   ('get_ai_gateway_health(_hours integer)'),
