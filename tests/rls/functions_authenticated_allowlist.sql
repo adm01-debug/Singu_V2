@@ -55,10 +55,11 @@ INSERT INTO _definer_auth(sig) VALUES
 -- tela recebe 42501. Cada uma tem o escopo por auth.uid() checado por dentro.
 INSERT INTO _definer_auth(sig) VALUES
   ('seed_win_loss_defaults(_user_id uuid)'),
-  ('rodizio_tetos()'),
-  ('rodizio_teto_pode_alterar(p_uid uuid)'),
-  ('rodizio_teto_definir(p_chave text, p_valor integer)'),
   ('fn_contatos_de_empresa_reprovada_ic()');
+-- rodizio_tetos e rodizio_teto_definir (20261216090000) entram abaixo, em formato de assinatura
+-- da propria migration (sem nome de parametro): pg_get_function_identity_arguments devolve
+-- "text, integer" e "rodizio_tetos()" - com nome de parametro o texto nao bate e o gate acusa
+-- "allowlist declara função(ões) sem EXECUTE para authenticated".
 INSERT INTO _definer_auth(sig) VALUES
   ('confirm_sequence_manual_step(p_enrollment_id uuid, p_step_id uuid, p_note text)'),
   ('get_ai_gateway_health(_hours integer)'),
@@ -73,8 +74,10 @@ INSERT INTO _definer_auth(sig) VALUES
 -- checam auth.uid()/papel por dentro e helpers de RLS que só devolvem dado do próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES
   ('rodizio_definir_liberado(p_liberado boolean)'),
-  -- Tetos ajustáveis (migration 20261216090000): helper de autorização e RPC de escrita,
-  -- as duas checam auth.uid()/papel internamente e revogam PUBLIC e anon.
+  -- Tetos ajustáveis (migration 20261216090000): RPC de leitura (INVOKER, mas com grant a
+  -- authenticated), helper de autorização e RPC de escrita. As duas primeiras checam
+  -- auth.uid()/papel internamente; todas revogam PUBLIC e anon.
+  ('rodizio_tetos()'),
   ('fn_rodizio_teto_pode_alterar(uuid)'),
   ('rodizio_teto_definir(text,integer)'),
   ('fn_usuario_app_id()'),
