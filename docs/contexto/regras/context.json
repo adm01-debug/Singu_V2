@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8d914bdcc727f4e3aae436e55d3a4aa5be769eb9",
+  "sha": "c56ecd05adb51efa1cd5a5625a76722daa02e052",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 20:04 UTC",
+  "generated_at": "2026-12-16 21:19 UTC",
   "files_total": 5105,
   "code_files": 4576,
   "code_lines": 644554
@@ -495607,10 +495607,19 @@
   }
  },
  "git": {
-  "sha": "8d914bdcc727f4e3aae436e55d3a4aa5be769eb9",
+  "sha": "c56ecd05adb51efa1cd5a5625a76722daa02e052",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c56ecd0",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)",
+    "files": [
+     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md"
+    ]
+   },
    {
     "sha": "8d914bd",
     "date": "2026-12-16",
@@ -495985,17 +495994,6 @@
      "supabase/functions/enrichlayer-linkedin/index.ts",
      "supabase/functions/firecrawl-scrape/index.ts"
     ]
-   },
-   {
-    "sha": "b2f3eb8",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)",
-    "files": [
-     "src/hooks/__tests__/weightedForecast.test.ts",
-     "src/hooks/usePipeline.ts",
-     "supabase/migrations/20261212120000_forecast_exclui_status_pt.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -496010,6 +496008,10 @@
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     3
+   ],
+   [
+    "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
+    2
    ],
    [
     "tests/rls/run-parada-antecipada_test.sh",
@@ -496073,10 +496075,6 @@
    ],
    [
     "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261216235000_alinha_permissoes_com_a_producao.sql",
     1
    ]
   ]

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)",
    "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)",
    "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)",
    "fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)",
-   "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)",
-   "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)"
+   "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)"
   ]
  },
  "pr_template": null,
