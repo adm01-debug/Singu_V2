@@ -231363,7 +231363,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 127,
+          "code_total_files": 128,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -301012,6 +301012,16 @@
         "name": "alinha_policies_com_a_producao",
         "statements": null,
         "version": "20261216234000"
+      },
+      {
+        "name": "alinha_permissoes_com_a_producao",
+        "statements": null,
+        "version": "20261216235000"
+      },
+      {
+        "name": "alinha_colunas_e_checks_com_a_producao",
+        "statements": null,
+        "version": "20261216235500"
       }
     ],
     "policies": [

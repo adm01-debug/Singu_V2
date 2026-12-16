@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 18:15 UTC
+
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **migrations** adicionado (2): `20261216235000_alinha_permissoes_com_a_producao`, `20261216235500_alinha_colunas_e_checks_com_a_producao`
+
 ## 2026-12-16 17:11 UTC
 
 - **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.singu_companies_compat_sync()`
