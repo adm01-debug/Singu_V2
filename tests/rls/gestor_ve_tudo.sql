@@ -66,7 +66,8 @@ $fixture$;
 -- Shape de public.deals difere entre o repositório (coluna nula) e a produção
 -- (titulo NOT NULL): quando o banco alvo reprova o INSERT da fixture, o teste se
 -- declara pulado, como nas demais fixtures que dependem de migration pendente.
-CREATE TEMP TABLE gestor_skip (motivo text) ON COMMIT DROP;
+CREATE TABLE IF NOT EXISTS gestor_skip (motivo text);
+TRUNCATE gestor_skip;
 INSERT INTO gestor_skip
 SELECT 'public.deals.titulo é NOT NULL no banco alvo — fixture não se aplica'
 WHERE current_setting('rls.skip_gestor', true) = '1';
@@ -78,6 +79,7 @@ BEGIN
   END IF;
 
 -- Contagem das linhas de prova visíveis para o perfil corrente, tabela a tabela.
+-- (o runner reverte o SAVEPOINT de cada fixture, então este objeto não persiste)
 CREATE TEMP TABLE gestor_prova (perfil text, tabela text, linhas bigint) ON COMMIT DROP;
 GRANT ALL ON gestor_prova TO authenticated, anon;
 CREATE FUNCTION pg_temp.contar(p_perfil text) RETURNS void LANGUAGE plpgsql AS $f$
