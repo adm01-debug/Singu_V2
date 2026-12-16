@@ -110,8 +110,8 @@ BEGIN
 
   -- `name` é NOT NULL no schema montado pelas migrations (previews); produção
   -- real divergeu e não tem a coluna — a RPC não a lê, então o valor é inerte.
-  INSERT INTO public.companies (id, user_id, name, razao_social, nome_crm, nome_fantasia, logo_url)
-  VALUES (v_company, v_user, 'Empresa XPTO SA', 'Empresa XPTO SA', 'Empresa XPTO SA', 'XPTO', 'https://exemplo.com/logo.png');
+  INSERT INTO public.companies (id, user_id, razao_social, nome_crm, nome_fantasia, logo_url)
+  VALUES (v_company, v_user, 'Empresa XPTO SA', 'Empresa XPTO SA', 'XPTO', 'https://exemplo.com/logo.png');
 
   -- `birthday` e `interests_array` são as canônicas desde 20261206235500; `data_nascimento` e
   -- `interests` são espelho automático. A fixture desliga os gatilhos
@@ -243,10 +243,10 @@ BEGIN
   ASSERT v_res#>>'{professional,departamento}' = 'Comercial', 'departamento errado';
   ASSERT v_res#>>'{professional,cargo}' = 'Diretor', 'cargo errado';
 
-  -- empresa com nome_fantasia/nome_crm nulos → coalesce deve chegar em
-  -- razao_social (e prova que `name`, quando existe, nunca é lida)
-  INSERT INTO public.companies (id, user_id, name, razao_social)
-  VALUES (v_company_rs, v_user, 'Nome Legado Ignorado', 'XPTO Razao Social LTDA');
+  -- empresa sem nome_fantasia e com nome_crm vazio (nome_crm é obrigatório, como na
+  -- produção) → coalesce deve chegar em razao_social
+  INSERT INTO public.companies (id, user_id, nome_crm, razao_social)
+  VALUES (v_company_rs, v_user, '', 'XPTO Razao Social LTDA');
   INSERT INTO public.contacts (id, user_id, company_id, first_name, last_name, is_duplicate)
   VALUES (v_contato_rs, v_user, v_company_rs, 'Razao', 'Social', false);
   INSERT INTO public.contact_phones (contact_id, numero, numero_normalizado, numero_e164)
