@@ -32,6 +32,7 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `carteira_desproteger(uuid)` | Vendedor dono da proteção, ou admin/gestor |
 | `ic_aprovar(uuid)` / `ic_reprovar(uuid, text)` | Só Inteligência Comercial ou admin; motivo obrigatório na reprovação |
 | `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
+| `fn_carteira_minhas_empresas()` | Helper de RLS: ids das empresas da carteira do próprio chamador (regra de 06/12/2026) |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
 | `fn_empresa_reprovada_ic(uuid)` / `fn_contato_de_empresa_reprovada_ic(uuid)` | Helpers de RLS (`20261206231000`): só sim/não se a empresa (ou a do contato) está reprovada pela IC |
 
