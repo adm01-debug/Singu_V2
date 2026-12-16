@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-16)
 
 ## Corpus Check
-- 5054 files · ~4,134,609 words
+- 5055 files · ~4,216,635 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
 ## Summary
-- 36527 nodes · 59073 edges · 3717 communities (1619 shown, 2098 thin omitted)
+- 36528 nodes · 59073 edges · 3718 communities (1619 shown, 2099 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2157 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e2c58cc8`
+- Built from commit: `600e2270`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2945,7 +2945,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3717 total, 2098 thin omitted)
+## Communities (3718 total, 2099 thin omitted)
 
 ### Community 0 - "ref_components"
 Cohesion: 0.01
@@ -9425,8 +9425,8 @@ Nodes (3): idx_deal_items_deal_id, idx_deal_items_product_id, public.deal_items
 
 ## Knowledge Gaps
 - **10898 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+10893 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 19398 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2098 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 19399 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2099 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

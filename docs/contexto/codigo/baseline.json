@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
+  "commit": "600e2270e72dc4ab37595d01549c214826c7c95e",
   "branch": "main",
-  "data_commit": "2026-12-16T16:48:24Z",
+  "data_commit": "2026-12-16T17:25:56Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "600e227",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)"
+   },
    {
     "sha": "e2c58cc",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "41b1418",
     "data": "2026-12-15",
     "assunto": "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)"
-   },
-   {
-    "sha": "b2f3eb8",
-    "data": "2026-12-15",
-    "assunto": "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)"
    }
   ],
-  "arquivos_mudados_7d": 599,
+  "arquivos_mudados_7d": 600,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4995,
+  "arquivos_total": 4996,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1315,
+  "migrations": 1316,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,

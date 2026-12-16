@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1315,
+ "migrations": 1316,
  "seeds": [],
  "avisos": [
-  "411 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "1242 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -6031,12 +6031,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "abm_plans_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "abm_plans_insert",
      "comando": "insert",
      "para": "public",
@@ -8039,12 +8033,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "activity_goals_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "activity_goals_dono",
      "comando": "select",
      "para": "authenticated",
@@ -8539,12 +8527,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can view ai_gateway_metrics",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Service role manages ai_gateway_metrics",
      "comando": "all",
      "para": "service_role",
@@ -8967,26 +8949,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Users can create their own recommendation logs v2",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own recommendation logs v2",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own recommendation logs v2",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [
     "contact_id->contacts",
@@ -9803,12 +9766,6 @@
     {
      "nome": "Users can delete own applied responses",
      "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own applied responses",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -11998,12 +11955,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Users can delete brain dominance analysis",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can update brain dominance analysis",
      "comando": "update",
      "para": "public",
@@ -13522,33 +13473,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "carrier_evaluations_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_evaluations_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_evaluations_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "carrier_evaluations_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_evaluations_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -13702,33 +13629,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "carrier_homologations_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_homologations_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_homologations_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "carrier_homologations_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_homologations_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -14059,32 +13962,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "carrier_qual_config_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_qual_config_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_qual_config_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_qual_config_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260330121130_create_carrier_enum_and_qualification_config.sql",
@@ -14241,33 +14119,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "carrier_score_history_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_score_history_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_score_history_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "carrier_score_history_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_score_history_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -14446,33 +14300,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "carrier_scores_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_scores_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_scores_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "carrier_scores_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carrier_scores_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -14668,33 +14498,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "carriers_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carriers_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carriers_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "carriers_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "carriers_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -15100,12 +14906,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Allow public read access to category_metrics",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "category_metrics_leitura",
      "comando": "select",
@@ -19704,14 +19504,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "company_cnaes_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_company_cnaes_canonico",
@@ -20657,32 +20450,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "company_social_media_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "company_social_media_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "company_social_media_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "company_social_media_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_company_social_active",
@@ -21669,14 +21437,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "users manage own competitors",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_competitors_user",
@@ -22718,12 +22479,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "contact_addresses_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "contact_addresses_reprovada_ic_restrita",
      "comando": "all",
@@ -24801,32 +24556,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Users can insert family history",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert their contact family history",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view family history for their contacts",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their contact family history",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_contact_family_history_contact",
@@ -27511,34 +27241,10 @@
    "rls": true,
    "policies": [
     {
-     "nome": "contact_social_media_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "contact_social_media_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "contact_social_media_reprovada_ic_restrita",
      "comando": "all",
      "para": "authenticated",
      "tipo": "restrictive"
-    },
-    {
-     "nome": "contact_social_media_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "contact_social_media_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -30530,38 +30236,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Enable all for authenticated users",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "System can manage objection intelligence",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view objection intelligence for their contacts",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Usuários podem gerenciar inteligência de objeções",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Usuários podem ver inteligência de objeções",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_objection_contact_id",
@@ -34696,12 +34371,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "deal_chat_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "deal_chat_history_dono",
      "comando": "select",
      "para": "authenticated",
@@ -35229,12 +34898,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "deal_outcomes_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "deal_outcomes_dono",
      "comando": "select",
      "para": "authenticated",
@@ -35320,18 +34983,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "dra_public_insert_buyer_view",
-     "comando": "insert",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "dra_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "owner_all_act",
      "comando": "all",
@@ -35424,12 +35075,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "drc_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "owner_all_cmt",
      "comando": "all",
@@ -35549,12 +35194,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "drd_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "owner_all_docs",
      "comando": "all",
@@ -35754,12 +35393,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "drm_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "owner_all_ms",
      "comando": "all",
      "para": "public",
@@ -35952,12 +35585,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "drs_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "owner_all_sh",
      "comando": "all",
@@ -36183,18 +35810,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "dr_public_increment_view",
-     "comando": "update",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "dr_public_read_shared",
-     "comando": "select",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "owner_all_rooms",
      "comando": "all",
      "para": "public",
@@ -36307,12 +35922,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "deal_stage_history_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "deal_stage_history_dono",
      "comando": "select",
@@ -42328,12 +41937,6 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "owners read entity_relationships",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -42865,12 +42468,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Admins can delete error_logs",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "Admins can view error logs",
      "comando": "select",
@@ -44944,12 +44541,6 @@
      "nome": "forms_owner_all",
      "comando": "all",
      "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "forms_public_increment_view",
-     "comando": "update",
-     "para": "anon, authenticated",
      "tipo": "permissive"
     },
     {
@@ -51334,12 +50925,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "lm_public_increment_view",
-     "comando": "update",
-     "para": "anon, authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "lm_public_read",
      "comando": "select",
      "para": "public",
@@ -53191,12 +52776,6 @@
      "nome": "lead_sources_read_authenticated",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "mcp_lead_sources_read",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -57042,12 +56621,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Users can delete neuro pnl sessions",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can update neuro pnl sessions",
      "comando": "update",
      "para": "public",
@@ -57942,19 +57515,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "notifications_delete_own",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "notifications_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "notifications_insert_own",
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
@@ -57966,19 +57527,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "notifications_select_own",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "notifications_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "notifications_update_own",
      "comando": "update",
      "para": "public",
      "tipo": "permissive"
@@ -60442,20 +59991,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Users can manage stages of their pipelines",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view stages of their pipelines",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_pipeline_stages_pipeline_id",
@@ -60608,32 +60144,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Users can delete their own pipelines",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert their own pipelines",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own pipelines",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own pipelines",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -62201,12 +61712,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "products_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -62438,12 +61943,6 @@
     {
      "nome": "Admins can view all profiles",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete their own profile",
-     "comando": "delete",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -63748,12 +63247,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Admins can delete any telemetry",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "Admins can view any telemetry",
      "comando": "select",
@@ -70435,12 +69928,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "xp_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -72105,26 +71592,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can delete secret rotation logs",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can insert secret rotation logs",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can view secret rotation logs",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_secret_rotation_name",
@@ -77564,18 +77032,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert own sync queue",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own sync queue",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -79596,33 +79052,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "supplier_evaluations_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_evaluations_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_evaluations_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "supplier_evaluations_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_evaluations_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -79778,33 +79210,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "supplier_homologations_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_homologations_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_homologations_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "supplier_homologations_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_homologations_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -80245,32 +79653,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "sqc_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "sqc_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "sqc_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "sqc_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260329175425_create_supplier_scores_and_qualification_config.sql",
@@ -80533,18 +79916,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "ssh_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "ssh_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "supplier_score_history_select_admin",
      "comando": "select",
      "para": "authenticated",
@@ -80718,33 +80089,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "supplier_scores_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_scores_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_scores_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "supplier_scores_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "supplier_scores_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -80967,33 +80314,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "suppliers_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "suppliers_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "suppliers_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "suppliers_select_admin",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "suppliers_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -81576,12 +80899,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Admins can insert system alerts",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins can view system alerts",
      "comando": "select",
      "para": "authenticated",
@@ -82019,19 +81336,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "tasks_delete_own",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "tasks_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "tasks_insert_own",
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
@@ -82043,19 +81348,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "tasks_select_own",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "tasks_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "tasks_update_own",
      "comando": "update",
      "para": "public",
      "tipo": "permissive"
@@ -89527,12 +88820,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete whatsapp messages index",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -90694,12 +89981,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "xp_history_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "xp_history_dono",
      "comando": "select",

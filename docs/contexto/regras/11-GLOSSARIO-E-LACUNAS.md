@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2c58cc8ec` · branch `main` · 2026-12-16 16:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `600e2270e7` · branch `main` · 2026-12-16 17:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -901,27 +901,27 @@
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
 | tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
 | rls | `calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
+| rls | `carrier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
+| rls | `company_social_media`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeCadastro.ts` |
+| rls | `competitors`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts`<br>`src/hooks/useWinLoss.ts` |
 | rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts`<br>`src/hooks/useRodizioTetos.ts` |
+| rls | `contact_family_history`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useFamilyHistory.ts` |
 | rls | `crm_automation_logs`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | rls | `crm_automation_reprocess_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
+| rls | `crm_objection_intelligence`: RLS ligado sem nenhuma política → só service_role acessa | `src/components/crm/RelationshipKPIsDashboard.tsx` |
 | rls | `customer_health_scores`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/pages/mapa/relationshipScores.ts` |
 | rls | `customer_rotation_state`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioAcoes.ts` |
 | rls | `economic_group_members`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
 | rls | `economic_groups`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
+| rls | `entity_relationships`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/hooks/useEntityRelationships.ts` |
+| rls | `error_logs`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useErrorLogs.ts` |
 | rls | `message_templates`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useModelosNpsCusto.ts` |
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
 | rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
-| rls | `sales_opportunities`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts` |
-| rls | `staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `envia-email` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-repo.test.mjs` |
-| edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| … +95 linhas — lista completa em `context.json` | | |
+| … +106 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

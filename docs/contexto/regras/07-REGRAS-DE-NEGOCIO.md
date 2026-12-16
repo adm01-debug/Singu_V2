@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2c58cc8ec` · branch `main` · 2026-12-16 16:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `600e2270e7` · branch `main` · 2026-12-16 17:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -201,7 +201,6 @@ Prospects e ex-clientes entram no **rodízio**:
 | `contact_metaprograms` | Owner or admin can update contact_metaprograms | UPDATE | authenticated | permissive | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_metaprograms.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_metaprograms.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |
 | `contact_personality` | Owner or admin can delete contact_personality | DELETE | authenticated | permissive | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |  |
 | `contact_personality` | Owner or admin can insert contact_personality | INSERT | authenticated | permissive |  | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |
-| `contact_personality` | Owner or admin can select contact_personality | SELECT | authenticated | permissive | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = auth.uid())))) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | `contact_personality` | Owner or admin can update contact_personality | UPDATE | authenticated | permissive | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |
 | `contact_rapport_strategy` | Owner or admin can delete contact_rapport_strategy | DELETE | authenticated | permissive | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |  |
 | `contact_rapport_strategy` | Owner or admin can insert contact_rapport_strategy | INSERT | authenticated | permissive |  | `((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))))) OR has_role((select auth.uid()), 'admin'::app_role))` |
@@ -290,24 +289,16 @@ Prospects e ex-clientes entram no **rodízio**:
 | `sales` | Allow authenticated update to sales | UPDATE | public | permissive | `true` |  |
 | `sales` | Allow authenticated delete on sales | DELETE | public | permissive | `true` |  |
 | `daily_metrics` | Allow public read access to daily_metrics | SELECT | public | permissive | `true` |  |
-| `category_metrics` | Allow public read access to category_metrics | SELECT | public | permissive | `true` |  |
 | `clients` | clients_all | ALL | public | permissive | `true` |  |
-| `products` | products_select | SELECT | public | permissive | `true` |  |
 | `teams` | teams_select | SELECT | public | permissive | `true` |  |
 | `teams` | teams_all | ALL | public | permissive | `true` |  |
 | `team_closers` | team_closers_select | SELECT | public | permissive | `true` |  |
 | `team_closers` | team_closers_all | ALL | public | permissive | `true` |  |
-| `deal_outcomes` | deal_outcomes_all | ALL | public | permissive | `true` |  |
-| `deal_stage_history` | deal_stage_history_all | ALL | public | permissive | `true` |  |
-| `deal_chat_history` | deal_chat_all | ALL | public | permissive | `true` |  |
 | `sales_activities` | sales_activities_all | ALL | public | permissive | `true` |  |
 | `sales_tasks` | sales_tasks_all | ALL | public | permissive | `true` |  |
 | `playbooks` | playbooks_all | ALL | public | permissive | `true` |  |
 | `cadences` | cadences_all | ALL | public | permissive | `true` |  |
-| `activity_goals` | activity_goals_all | ALL | public | permissive | `true` |  |
 | `achievements` | achievements_all | ALL | public | permissive | `true` |  |
-| `salesperson_xp` | xp_all | ALL | public | permissive | `true` |  |
-| `xp_history` | xp_history_all | ALL | public | permissive | `true` |  |
 | `weekly_challenges` | challenges_all | ALL | public | permissive | `true` |  |
 | `daily_challenges` | daily_challenges_all | ALL | public | permissive | `true` |  |
 | `collectible_badges` | badges_all | ALL | public | permissive | `true` |  |
@@ -456,10 +447,6 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_addresses` | company_addresses_insert | INSERT | public | permissive |  | `true` |
 | `company_addresses` | company_addresses_update | UPDATE | public | permissive | `true` |  |
 | `company_addresses` | company_addresses_delete | DELETE | public | permissive | `true` |  |
-| `company_social_media` | company_social_media_select | SELECT | public | permissive | `true` |  |
-| `company_social_media` | company_social_media_insert | INSERT | public | permissive |  | `true` |
-| `company_social_media` | company_social_media_update | UPDATE | public | permissive | `true` |  |
-| `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
 | `contact_phones` | contact_phones_update | UPDATE | public | permissive | `true` |  |
@@ -468,9 +455,22 @@ Prospects e ex-clientes entram no **rodízio**:
 | `contact_emails` | contact_emails_insert | INSERT | public | permissive |  | `true` |
 | `contact_emails` | contact_emails_update | UPDATE | public | permissive | `true` |  |
 | `contact_emails` | contact_emails_delete | DELETE | public | permissive | `true` |  |
-| `contact_social_media` | contact_social_media_select | SELECT | public | permissive | `true` |  |
-| `contact_social_media` | contact_social_media_insert | INSERT | public | permissive |  | `true` |
-| … +1357 linhas — lista completa em `context.json` | | | | | | |
+| `sync_log` | sync_log_select | SELECT | public | permissive | `true` |  |
+| `sync_log` | sync_log_insert | INSERT | public | permissive |  | `true` |
+| `email_logs` | email_logs_select | SELECT | public | permissive | `true` |  |
+| `email_logs` | email_logs_insert | INSERT | public | permissive |  | `true` |
+| `query_telemetry` | Users can view their own telemetry | SELECT | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `query_telemetry` | Users can insert their own telemetry | INSERT | authenticated | permissive |  | `((select auth.uid()) = user_id)` |
+| `query_telemetry` | Users can delete their own telemetry | DELETE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `user_roles` | Users can view their own roles | SELECT | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `storage.objects` | Anyone can view company logos | SELECT | public | permissive | `bucket_id = 'company-logos'` |  |
+| `storage.objects` | Users can upload logos to their folder | INSERT | authenticated | permissive |  | `bucket_id = 'company-logos' AND (storage.foldername(name))[1] = auth.uid()::text` |
+| `storage.objects` | Users can update logos in their folder | UPDATE | authenticated | permissive | `bucket_id = 'company-logos' AND (storage.foldername(name))[1] = auth.uid()::text` | `bucket_id = 'company-logos' AND (storage.foldername(name))[1] = auth.uid()::text` |
+| `storage.objects` | Users can delete logos in their folder | DELETE | authenticated | permissive | `bucket_id = 'company-logos' AND (storage.foldername(name))[1] = auth.uid()::text` |  |
+| `user_roles` | Admins can view all roles | SELECT | authenticated | permissive | `public.has_role_interno((SELECT auth.uid()), 'admin'::public.app_role)` |  |
+| `user_roles` | Admins can insert roles | INSERT | authenticated | permissive |  | `has_role((select auth.uid()), 'admin'::app_role)` |
+| `user_roles` | Admins can update roles | UPDATE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
+| … +1238 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

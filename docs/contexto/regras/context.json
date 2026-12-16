@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
+  "sha": "600e2270e72dc4ab37595d01549c214826c7c95e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 16:49 UTC",
-  "files_total": 5101,
+  "generated_at": "2026-12-16 17:26 UTC",
+  "files_total": 5102,
   "code_files": 4574,
   "code_lines": 639076
  },
  "version": "1.3.2",
- "facts_hash": "44e61beb6cd22bbb",
+ "facts_hash": "d0a89a204a1fffdb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1534,
+   ".sql": 1535,
    ".tsx": 1492,
    ".ts": 1319,
    ".mjs": 130,
@@ -58537,16 +58537,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Owner or admin can select contact_personality",
-    "table": "contact_personality",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = auth.uid())))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "scripts/migration/ddl/07_policies.sql"
-   },
-   {
     "name": "Owner or admin can update contact_personality",
     "table": "contact_personality",
     "cmd": "UPDATE",
@@ -59427,29 +59417,9 @@
     "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
    },
    {
-    "name": "Allow public read access to category_metrics",
-    "table": "category_metrics",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
-   },
-   {
     "name": "clients_all",
     "table": "clients",
     "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "products_select",
-    "table": "products",
-    "cmd": "SELECT",
     "roles": "public",
     "mode": "permissive",
     "using": "true",
@@ -59489,36 +59459,6 @@
    {
     "name": "team_closers_all",
     "table": "team_closers",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_outcomes_all",
-    "table": "deal_outcomes",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_stage_history_all",
-    "table": "deal_stage_history",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_chat_all",
-    "table": "deal_chat_history",
     "cmd": "ALL",
     "roles": "public",
     "mode": "permissive",
@@ -59567,38 +59507,8 @@
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
    },
    {
-    "name": "activity_goals_all",
-    "table": "activity_goals",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
     "name": "achievements_all",
     "table": "achievements",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "xp_all",
-    "table": "salesperson_xp",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "xp_history_all",
-    "table": "xp_history",
     "cmd": "ALL",
     "roles": "public",
     "mode": "permissive",
@@ -61087,46 +60997,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "company_social_media_select",
-    "table": "company_social_media",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_insert",
-    "table": "company_social_media",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_update",
-    "table": "company_social_media",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_delete",
-    "table": "company_social_media",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "contact_phones_select",
     "table": "contact_phones",
     "cmd": "SELECT",
@@ -61207,126 +61077,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "contact_social_media_select",
-    "table": "contact_social_media",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_insert",
-    "table": "contact_social_media",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_update",
-    "table": "contact_social_media",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_delete",
-    "table": "contact_social_media",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_select",
-    "table": "suppliers",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_insert",
-    "table": "suppliers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_update",
-    "table": "suppliers",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_delete",
-    "table": "suppliers",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_select",
-    "table": "carriers",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_insert",
-    "table": "carriers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_update",
-    "table": "carriers",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_delete",
-    "table": "carriers",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "sync_log_select",
     "table": "sync_log",
     "cmd": "SELECT",
@@ -61364,26 +61114,6 @@
     "mode": "permissive",
     "using": "",
     "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_cnaes_all",
-    "table": "company_cnaes",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_addresses_all",
-    "table": "contact_addresses",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
@@ -61425,386 +61155,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "",
     "src": "supabase/migrations/20260926200736_wave_rls_initplan_batch8_final.sql"
-   },
-   {
-    "name": "supplier_homologations_select",
-    "table": "supplier_homologations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_insert",
-    "table": "supplier_homologations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_update",
-    "table": "supplier_homologations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_delete",
-    "table": "supplier_homologations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_evaluations_select",
-    "table": "supplier_evaluations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_insert",
-    "table": "supplier_evaluations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_update",
-    "table": "supplier_evaluations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_delete",
-    "table": "supplier_evaluations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "sqc_select",
-    "table": "supplier_qualification_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_insert",
-    "table": "supplier_qualification_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_update",
-    "table": "supplier_qualification_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_delete",
-    "table": "supplier_qualification_config",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_select",
-    "table": "supplier_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_insert",
-    "table": "supplier_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_update",
-    "table": "supplier_scores",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_delete",
-    "table": "supplier_scores",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "ssh_select",
-    "table": "supplier_score_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175516_create_supplier_score_history_and_recalc_function.sql"
-   },
-   {
-    "name": "ssh_insert",
-    "table": "supplier_score_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175516_create_supplier_score_history_and_recalc_function.sql"
-   },
-   {
-    "name": "carrier_qual_config_select",
-    "table": "carrier_qualification_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_insert",
-    "table": "carrier_qualification_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_update",
-    "table": "carrier_qualification_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_delete",
-    "table": "carrier_qualification_config",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_homologations_select",
-    "table": "carrier_homologations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_insert",
-    "table": "carrier_homologations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_update",
-    "table": "carrier_homologations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_delete",
-    "table": "carrier_homologations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_evaluations_select",
-    "table": "carrier_evaluations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_insert",
-    "table": "carrier_evaluations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_update",
-    "table": "carrier_evaluations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_delete",
-    "table": "carrier_evaluations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_scores_select",
-    "table": "carrier_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_insert",
-    "table": "carrier_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_update",
-    "table": "carrier_scores",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_delete",
-    "table": "carrier_scores",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_score_history_select",
-    "table": "carrier_score_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_insert",
-    "table": "carrier_score_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_update",
-    "table": "carrier_score_history",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_delete",
-    "table": "carrier_score_history",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
    },
    {
     "name": "Anyone can view company logos",
@@ -62347,16 +61697,6 @@
     "src": "supabase/migrations/20260410164154_add_mcp_public_access_policies.sql"
    },
    {
-    "name": "mcp_lead_sources_read",
-    "table": "lead_sources",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260410164154_add_mcp_public_access_policies.sql"
-   },
-   {
     "name": "mcp_company_addr_read",
     "table": "company_addresses",
     "cmd": "SELECT",
@@ -62545,36 +61885,6 @@
     "using": "has_role((select auth.uid()), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260926200418_wave_rls_initplan_batch5.sql"
-   },
-   {
-    "name": "Admins can view secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role((select auth.uid()), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Admins can insert secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "has_role((select auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Admins can delete secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role((select auth.uid()), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
    },
    {
     "name": "Users can view their own team members",
@@ -64297,16 +63607,6 @@
     "src": "supabase/migrations/20260926195756_wave_rls_initplan_batch1.sql"
    },
    {
-    "name": "abm_plans_delete",
-    "table": "abm_account_plans",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416232800_aca98b93-9185-4f06-99ae-dd1cd5abafff.sql"
-   },
-   {
     "name": "abm_committee_select",
     "table": "abm_buying_committee",
     "cmd": "SELECT",
@@ -64655,16 +63955,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200736_wave_rls_initplan_batch8_final.sql"
-   },
-   {
-    "name": "users manage own competitors",
-    "table": "competitors",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260416235533_dfd48be7-fc61-445f-ab80-f484fa00dc41.sql"
    },
    {
     "name": "users manage own win_loss_records",
@@ -66447,16 +65737,6 @@
     "src": "supabase/migrations/20260926195756_wave_rls_initplan_batch1.sql"
    },
    {
-    "name": "Users can update own applied responses",
-    "table": "applied_objection_responses",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260425112649_c82c364c-c465-4a9a-b57c-08ce2baa2e9f.sql"
-   },
-   {
     "name": "Users can delete own applied responses",
     "table": "applied_objection_responses",
     "cmd": "DELETE",
@@ -66707,26 +65987,6 @@
     "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
    },
    {
-    "name": "Users can view family history for their contacts",
-    "table": "contact_family_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-    "check": "",
-    "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
-   },
-   {
-    "name": "Users can insert family history",
-    "table": "contact_family_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-    "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
-   },
-   {
     "name": "Users can manage their suggested rapport",
     "table": "suggested_rapport_intel",
     "cmd": "ALL",
@@ -66735,26 +65995,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Users can view their contact family history",
-    "table": "contact_family_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can insert their contact family history",
-    "table": "contact_family_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((select auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
     "name": "Users can manage their own call logs",
@@ -67197,26 +66437,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Usuários podem ver inteligência de objeções",
-    "table": "crm_objection_intelligence",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
-   },
-   {
-    "name": "Usuários podem gerenciar inteligência de objeções",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
-   },
-   {
     "name": "Users can view predictive roadmap for their contacts",
     "table": "contact_predictive_roadmap",
     "cmd": "SELECT",
@@ -67235,26 +66455,6 @@
     "using": "(((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
     "check": "",
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can view objection intelligence for their contacts",
-    "table": "crm_objection_intelligence",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = crm_objection_intelligence.contact_id) AND ((c.user_id = (select auth.uid())) OR (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)))))",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
-    "name": "System can manage objection intelligence",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
    },
    {
     "name": "Users can view analytical profiles of their contacts",
@@ -67295,16 +66495,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "",
     "src": "supabase/migrations/20260926200418_wave_rls_initplan_batch5.sql"
-   },
-   {
-    "name": "Enable all for authenticated users",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
    },
    {
     "name": "Users can view their own marketing stats",
@@ -67355,66 +66545,6 @@
     "using": "",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200541_wave_rls_initplan_batch6.sql"
-   },
-   {
-    "name": "Users can view their own pipelines",
-    "table": "pipelines",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can insert their own pipelines",
-    "table": "pipelines",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can update their own pipelines",
-    "table": "pipelines",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can delete their own pipelines",
-    "table": "pipelines",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can view stages of their pipelines",
-    "table": "pipeline_stages",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can manage stages of their pipelines",
-    "table": "pipeline_stages",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
    },
    {
     "name": "Leitura pública de transições",
@@ -67865,176 +66995,6 @@
     "using": "public_token IS NOT NULL AND status = 'pending'",
     "check": "public_token IS NOT NULL",
     "src": "supabase/migrations/20260720000001_sec1_fix_public_views_token_exposure.sql"
-   },
-   {
-    "name": "Users can delete their own profile",
-    "table": "profiles",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete brain dominance analysis",
-    "table": "brain_dominance_analysis",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = brain_dominance_analysis.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete neuro pnl sessions",
-    "table": "neuro_pnl_sessions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = neuro_pnl_sessions.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete whatsapp messages index",
-    "table": "whatsapp_messages_index",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = whatsapp_messages_index.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "notifications_select_own",
-    "table": "notifications",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_insert_own",
-    "table": "notifications",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_update_own",
-    "table": "notifications",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_delete_own",
-    "table": "notifications",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_select_own",
-    "table": "tasks",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_insert_own",
-    "table": "tasks",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_update_own",
-    "table": "tasks",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_delete_own",
-    "table": "tasks",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "owners read entity_relationships",
-    "table": "entity_relationships",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "created_by = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20260721000030_tighten_entity_relationships_rls.sql"
-   },
-   {
-    "name": "Admins can delete error_logs",
-    "table": "error_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Admins can delete any telemetry",
-    "table": "query_telemetry",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Users can insert own sync queue",
-    "table": "social_sync_queue",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Users can update own sync queue",
-    "table": "social_sync_queue",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
    },
    {
     "name": "logos_authenticated_insert",
@@ -70067,126 +69027,6 @@
     "src": "supabase/migrations/20260721223121_wave173_idx_and_final_isnull_fix.sql"
    },
    {
-    "name": "Admins can insert system alerts",
-    "table": "system_alerts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20260723123155_399da2e7-1f7c-4a1e-80a8-1031b008bf0a.sql"
-   },
-   {
-    "name": "forms_public_increment_view",
-    "table": "forms",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "is_published = true",
-    "check": "is_published = true",
-    "src": "supabase/migrations/20260723123740_483c5d83-5386-43e5-bef2-6b94cf354fb4.sql"
-   },
-   {
-    "name": "lm_public_increment_view",
-    "table": "lead_magnets",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "is_published = true",
-    "check": "is_published = true",
-    "src": "supabase/migrations/20260723123740_483c5d83-5386-43e5-bef2-6b94cf354fb4.sql"
-   },
-   {
-    "name": "dr_public_read_shared",
-    "table": "deal_rooms",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "share_enabled = true",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dr_public_increment_view",
-    "table": "deal_rooms",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "share_enabled = true",
-    "check": "share_enabled = true",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drm_public_read_shared",
-    "table": "deal_room_milestones",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drs_public_read_shared",
-    "table": "deal_room_stakeholders",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drd_public_read_shared",
-    "table": "deal_room_documents",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drc_public_read_shared",
-    "table": "deal_room_comments",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dra_public_read_shared",
-    "table": "deal_room_activities",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dra_public_insert_buyer_view",
-    "table": "deal_room_activities",
-    "cmd": "INSERT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "actor_side = 'buyer' AND activity_type = 'view' AND EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true AND r.user_id = deal_room_activities.user_id)",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "Admins can view ai_gateway_metrics",
-    "table": "ai_gateway_metrics",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260723154109_ad0a12c4-62a1-4a6a-928e-686b828d2fe1.sql"
-   },
-   {
     "name": "admin_select",
     "table": "users",
     "cmd": "SELECT",
@@ -70445,36 +69285,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261119000000_external_data_audit_log.sql"
-   },
-   {
-    "name": "Users can view their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
-   },
-   {
-    "name": "Users can create their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
-   },
-   {
-    "name": "Users can update their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
    },
    {
     "name": "social_insights_select_own",
@@ -120891,6 +119701,7 @@
    "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
    "supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql",
    "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
+   "supabase/migrations/20261216234000_alinha_policies_com_a_producao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -303646,16 +302457,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Owner or admin can select contact_personality",
-    "table": "contact_personality",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = auth.uid())))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "scripts/migration/ddl/07_policies.sql"
-   },
-   {
     "name": "Owner or admin can update contact_personality",
     "table": "contact_personality",
     "cmd": "UPDATE",
@@ -304536,29 +303337,9 @@
     "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
    },
    {
-    "name": "Allow public read access to category_metrics",
-    "table": "category_metrics",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
-   },
-   {
     "name": "clients_all",
     "table": "clients",
     "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "products_select",
-    "table": "products",
-    "cmd": "SELECT",
     "roles": "public",
     "mode": "permissive",
     "using": "true",
@@ -304598,36 +303379,6 @@
    {
     "name": "team_closers_all",
     "table": "team_closers",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_outcomes_all",
-    "table": "deal_outcomes",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_stage_history_all",
-    "table": "deal_stage_history",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
-    "name": "deal_chat_all",
-    "table": "deal_chat_history",
     "cmd": "ALL",
     "roles": "public",
     "mode": "permissive",
@@ -304676,38 +303427,8 @@
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
    },
    {
-    "name": "activity_goals_all",
-    "table": "activity_goals",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
     "name": "achievements_all",
     "table": "achievements",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "xp_all",
-    "table": "salesperson_xp",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "xp_history_all",
-    "table": "xp_history",
     "cmd": "ALL",
     "roles": "public",
     "mode": "permissive",
@@ -306196,46 +304917,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "company_social_media_select",
-    "table": "company_social_media",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_insert",
-    "table": "company_social_media",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_update",
-    "table": "company_social_media",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_social_media_delete",
-    "table": "company_social_media",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "contact_phones_select",
     "table": "contact_phones",
     "cmd": "SELECT",
@@ -306316,126 +304997,6 @@
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
-    "name": "contact_social_media_select",
-    "table": "contact_social_media",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_insert",
-    "table": "contact_social_media",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_update",
-    "table": "contact_social_media",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_social_media_delete",
-    "table": "contact_social_media",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_select",
-    "table": "suppliers",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_insert",
-    "table": "suppliers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_update",
-    "table": "suppliers",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "suppliers_delete",
-    "table": "suppliers",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_select",
-    "table": "carriers",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_insert",
-    "table": "carriers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_update",
-    "table": "carriers",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "carriers_delete",
-    "table": "carriers",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
     "name": "sync_log_select",
     "table": "sync_log",
     "cmd": "SELECT",
@@ -306473,26 +305034,6 @@
     "mode": "permissive",
     "using": "",
     "check": "true",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "company_cnaes_all",
-    "table": "company_cnaes",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
-   },
-   {
-    "name": "contact_addresses_all",
-    "table": "contact_addresses",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20260321191010_enable_rls_core_tables.sql"
    },
    {
@@ -306534,386 +305075,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "",
     "src": "supabase/migrations/20260926200736_wave_rls_initplan_batch8_final.sql"
-   },
-   {
-    "name": "supplier_homologations_select",
-    "table": "supplier_homologations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_insert",
-    "table": "supplier_homologations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_update",
-    "table": "supplier_homologations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_homologations_delete",
-    "table": "supplier_homologations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175349_create_supplier_homologation_status_enum_and_table.sql"
-   },
-   {
-    "name": "supplier_evaluations_select",
-    "table": "supplier_evaluations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_insert",
-    "table": "supplier_evaluations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_update",
-    "table": "supplier_evaluations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "supplier_evaluations_delete",
-    "table": "supplier_evaluations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
-   },
-   {
-    "name": "sqc_select",
-    "table": "supplier_qualification_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_insert",
-    "table": "supplier_qualification_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_update",
-    "table": "supplier_qualification_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "sqc_delete",
-    "table": "supplier_qualification_config",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_select",
-    "table": "supplier_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_insert",
-    "table": "supplier_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_update",
-    "table": "supplier_scores",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "supplier_scores_delete",
-    "table": "supplier_scores",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175425_create_supplier_scores_and_qualification_config.sql"
-   },
-   {
-    "name": "ssh_select",
-    "table": "supplier_score_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260329175516_create_supplier_score_history_and_recalc_function.sql"
-   },
-   {
-    "name": "ssh_insert",
-    "table": "supplier_score_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260329175516_create_supplier_score_history_and_recalc_function.sql"
-   },
-   {
-    "name": "carrier_qual_config_select",
-    "table": "carrier_qualification_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_insert",
-    "table": "carrier_qualification_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_update",
-    "table": "carrier_qualification_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_qual_config_delete",
-    "table": "carrier_qualification_config",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121130_create_carrier_enum_and_qualification_config.sql"
-   },
-   {
-    "name": "carrier_homologations_select",
-    "table": "carrier_homologations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_insert",
-    "table": "carrier_homologations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_update",
-    "table": "carrier_homologations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_homologations_delete",
-    "table": "carrier_homologations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121322_create_carrier_homologations.sql"
-   },
-   {
-    "name": "carrier_evaluations_select",
-    "table": "carrier_evaluations",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_insert",
-    "table": "carrier_evaluations",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_update",
-    "table": "carrier_evaluations",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_evaluations_delete",
-    "table": "carrier_evaluations",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121336_create_carrier_evaluations.sql"
-   },
-   {
-    "name": "carrier_scores_select",
-    "table": "carrier_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_insert",
-    "table": "carrier_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_update",
-    "table": "carrier_scores",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_scores_delete",
-    "table": "carrier_scores",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121348_create_carrier_scores.sql"
-   },
-   {
-    "name": "carrier_score_history_select",
-    "table": "carrier_score_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_insert",
-    "table": "carrier_score_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_update",
-    "table": "carrier_score_history",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
-   },
-   {
-    "name": "carrier_score_history_delete",
-    "table": "carrier_score_history",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260330121358_create_carrier_score_history.sql"
    },
    {
     "name": "Anyone can view company logos",
@@ -307456,16 +305617,6 @@
     "src": "supabase/migrations/20260410164154_add_mcp_public_access_policies.sql"
    },
    {
-    "name": "mcp_lead_sources_read",
-    "table": "lead_sources",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260410164154_add_mcp_public_access_policies.sql"
-   },
-   {
     "name": "mcp_company_addr_read",
     "table": "company_addresses",
     "cmd": "SELECT",
@@ -307654,36 +305805,6 @@
     "using": "has_role((select auth.uid()), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260926200418_wave_rls_initplan_batch5.sql"
-   },
-   {
-    "name": "Admins can view secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role((select auth.uid()), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Admins can insert secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "has_role((select auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Admins can delete secret rotation logs",
-    "table": "secret_rotation_log",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role((select auth.uid()), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
    },
    {
     "name": "Users can view their own team members",
@@ -309406,16 +307527,6 @@
     "src": "supabase/migrations/20260926195756_wave_rls_initplan_batch1.sql"
    },
    {
-    "name": "abm_plans_delete",
-    "table": "abm_account_plans",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416232800_aca98b93-9185-4f06-99ae-dd1cd5abafff.sql"
-   },
-   {
     "name": "abm_committee_select",
     "table": "abm_buying_committee",
     "cmd": "SELECT",
@@ -309764,16 +307875,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200736_wave_rls_initplan_batch8_final.sql"
-   },
-   {
-    "name": "users manage own competitors",
-    "table": "competitors",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260416235533_dfd48be7-fc61-445f-ab80-f484fa00dc41.sql"
    },
    {
     "name": "users manage own win_loss_records",
@@ -311556,16 +309657,6 @@
     "src": "supabase/migrations/20260926195756_wave_rls_initplan_batch1.sql"
    },
    {
-    "name": "Users can update own applied responses",
-    "table": "applied_objection_responses",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260425112649_c82c364c-c465-4a9a-b57c-08ce2baa2e9f.sql"
-   },
-   {
     "name": "Users can delete own applied responses",
     "table": "applied_objection_responses",
     "cmd": "DELETE",
@@ -311816,26 +309907,6 @@
     "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
    },
    {
-    "name": "Users can view family history for their contacts",
-    "table": "contact_family_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-    "check": "",
-    "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
-   },
-   {
-    "name": "Users can insert family history",
-    "table": "contact_family_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-    "src": "supabase/migrations/20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql"
-   },
-   {
     "name": "Users can manage their suggested rapport",
     "table": "suggested_rapport_intel",
     "cmd": "ALL",
@@ -311844,26 +309915,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200630_wave_rls_initplan_batch7.sql"
-   },
-   {
-    "name": "Users can view their contact family history",
-    "table": "contact_family_history",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can insert their contact family history",
-    "table": "contact_family_history",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((select auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
     "name": "Users can manage their own call logs",
@@ -312306,26 +310357,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Usuários podem ver inteligência de objeções",
-    "table": "crm_objection_intelligence",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
-   },
-   {
-    "name": "Usuários podem gerenciar inteligência de objeções",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
-   },
-   {
     "name": "Users can view predictive roadmap for their contacts",
     "table": "contact_predictive_roadmap",
     "cmd": "SELECT",
@@ -312344,26 +310375,6 @@
     "using": "(((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
     "check": "",
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can view objection intelligence for their contacts",
-    "table": "crm_objection_intelligence",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = crm_objection_intelligence.contact_id) AND ((c.user_id = (select auth.uid())) OR (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)))))",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
-    "name": "System can manage objection intelligence",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
    },
    {
     "name": "Users can view analytical profiles of their contacts",
@@ -312404,16 +310415,6 @@
     "using": "((select auth.uid()) = user_id)",
     "check": "",
     "src": "supabase/migrations/20260926200418_wave_rls_initplan_batch5.sql"
-   },
-   {
-    "name": "Enable all for authenticated users",
-    "table": "crm_objection_intelligence",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.role()) = 'authenticated'::text)",
-    "check": "",
-    "src": "supabase/migrations/20260926200849_wave_rls_initplan_batch9_authrole.sql"
    },
    {
     "name": "Users can view their own marketing stats",
@@ -312464,66 +310465,6 @@
     "using": "",
     "check": "((select auth.uid()) = user_id)",
     "src": "supabase/migrations/20260926200541_wave_rls_initplan_batch6.sql"
-   },
-   {
-    "name": "Users can view their own pipelines",
-    "table": "pipelines",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can insert their own pipelines",
-    "table": "pipelines",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can update their own pipelines",
-    "table": "pipelines",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can delete their own pipelines",
-    "table": "pipelines",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can view stages of their pipelines",
-    "table": "pipeline_stages",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
-   },
-   {
-    "name": "Users can manage stages of their pipelines",
-    "table": "pipeline_stages",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260512184042_fccf5358-81d7-4eae-9083-d92055f150d1.sql"
    },
    {
     "name": "Leitura pública de transições",
@@ -312974,176 +310915,6 @@
     "using": "public_token IS NOT NULL AND status = 'pending'",
     "check": "public_token IS NOT NULL",
     "src": "supabase/migrations/20260720000001_sec1_fix_public_views_token_exposure.sql"
-   },
-   {
-    "name": "Users can delete their own profile",
-    "table": "profiles",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete brain dominance analysis",
-    "table": "brain_dominance_analysis",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = brain_dominance_analysis.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete neuro pnl sessions",
-    "table": "neuro_pnl_sessions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = neuro_pnl_sessions.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "Users can delete whatsapp messages index",
-    "table": "whatsapp_messages_index",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = whatsapp_messages_index.contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260720000022_rls_missing_delete_policies_and_dedup.sql"
-   },
-   {
-    "name": "notifications_select_own",
-    "table": "notifications",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_insert_own",
-    "table": "notifications",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_update_own",
-    "table": "notifications",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "notifications_delete_own",
-    "table": "notifications",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_select_own",
-    "table": "tasks",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_insert_own",
-    "table": "tasks",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_update_own",
-    "table": "tasks",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "tasks_delete_own",
-    "table": "tasks",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260720000023_create_phantom_tables.sql"
-   },
-   {
-    "name": "owners read entity_relationships",
-    "table": "entity_relationships",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "created_by = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20260721000030_tighten_entity_relationships_rls.sql"
-   },
-   {
-    "name": "Admins can delete error_logs",
-    "table": "error_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Admins can delete any telemetry",
-    "table": "query_telemetry",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Users can insert own sync queue",
-    "table": "social_sync_queue",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
-   },
-   {
-    "name": "Users can update own sync queue",
-    "table": "social_sync_queue",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )",
-    "check": "",
-    "src": "supabase/migrations/20260721000031_fix_functional_bugs_rls.sql"
    },
    {
     "name": "logos_authenticated_insert",
@@ -315176,126 +312947,6 @@
     "src": "supabase/migrations/20260721223121_wave173_idx_and_final_isnull_fix.sql"
    },
    {
-    "name": "Admins can insert system alerts",
-    "table": "system_alerts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20260723123155_399da2e7-1f7c-4a1e-80a8-1031b008bf0a.sql"
-   },
-   {
-    "name": "forms_public_increment_view",
-    "table": "forms",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "is_published = true",
-    "check": "is_published = true",
-    "src": "supabase/migrations/20260723123740_483c5d83-5386-43e5-bef2-6b94cf354fb4.sql"
-   },
-   {
-    "name": "lm_public_increment_view",
-    "table": "lead_magnets",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "is_published = true",
-    "check": "is_published = true",
-    "src": "supabase/migrations/20260723123740_483c5d83-5386-43e5-bef2-6b94cf354fb4.sql"
-   },
-   {
-    "name": "dr_public_read_shared",
-    "table": "deal_rooms",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "share_enabled = true",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dr_public_increment_view",
-    "table": "deal_rooms",
-    "cmd": "UPDATE",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "share_enabled = true",
-    "check": "share_enabled = true",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drm_public_read_shared",
-    "table": "deal_room_milestones",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drs_public_read_shared",
-    "table": "deal_room_stakeholders",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drd_public_read_shared",
-    "table": "deal_room_documents",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "drc_public_read_shared",
-    "table": "deal_room_comments",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dra_public_read_shared",
-    "table": "deal_room_activities",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)",
-    "check": "",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "dra_public_insert_buyer_view",
-    "table": "deal_room_activities",
-    "cmd": "INSERT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "actor_side = 'buyer' AND activity_type = 'view' AND EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true AND r.user_id = deal_room_activities.user_id)",
-    "src": "supabase/migrations/20260723132318_35e7a45e-dd21-4ae8-8880-f6462f12ff5c.sql"
-   },
-   {
-    "name": "Admins can view ai_gateway_metrics",
-    "table": "ai_gateway_metrics",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260723154109_ad0a12c4-62a1-4a6a-928e-686b828d2fe1.sql"
-   },
-   {
     "name": "admin_select",
     "table": "users",
     "cmd": "SELECT",
@@ -315554,36 +313205,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261119000000_external_data_audit_log.sql"
-   },
-   {
-    "name": "Users can view their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
-   },
-   {
-    "name": "Users can create their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
-   },
-   {
-    "name": "Users can update their own recommendation logs v2",
-    "table": "ai_recommendation_audit_logs_v2",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20261121120000_create_ai_recommendation_audit_logs_v2.sql"
    },
    {
     "name": "social_insights_select_own",
@@ -357481,9 +355102,7 @@
     "UPDATE": [
      "public: ((select auth.uid()) = user_id)"
     ],
-    "DELETE": [
-     "public: auth.uid() = user_id"
-    ]
+    "DELETE": []
    },
    "abm_accounts": {
     "rls": "enabled",
@@ -357682,18 +355301,11 @@
    "activity_goals": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: salesperson_id = public.fn_vendas_meu_vendedor()"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "ai_chat_messages": {
     "rls": "enabled",
@@ -357743,7 +355355,6 @@
    "ai_gateway_metrics": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
      "service_role: true"
     ],
     "INSERT": [
@@ -357772,16 +355383,13 @@
    "ai_recommendation_audit_logs_v2": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "public: auth.uid() = user_id"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
-     "public: ((select auth.uid()) = user_id)",
-     "public: auth.uid() = user_id"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "UPDATE": [
-     "public: ((select auth.uid()) = user_id)",
-     "public: auth.uid() = user_id"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "DELETE": [
      "public: ((select auth.uid()) = user_id)"
@@ -357854,9 +355462,7 @@
     "INSERT": [
      "authenticated: ((select auth.uid()) = user_id)"
     ],
-    "UPDATE": [
-     "authenticated: auth.uid() = user_id"
-    ],
+    "UPDATE": [],
     "DELETE": [
      "authenticated: ((select auth.uid()) = user_id)"
     ]
@@ -358094,9 +355700,7 @@
     "UPDATE": [
      "public: (EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = brain_dominance_analysis.contact_id) AND (c.user_id = (select auth.uid())))))"
     ],
-    "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = brain_dominance_analysis.contact_id AND c.user_id = auth.uid() )"
-    ]
+    "DELETE": []
    },
    "cadence_enrollments": {
     "rls": "enabled",
@@ -358234,34 +355838,20 @@
    "carrier_evaluations": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carrier_homologations": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carrier_pracas": {
     "rls": "enabled",
@@ -358281,66 +355871,37 @@
    },
    "carrier_qualification_config": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carrier_score_history": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carrier_scores": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carriers": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "carteira_alertas": {
     "rls": "enabled",
@@ -358372,7 +355933,6 @@
    "category_metrics": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: true"
     ],
     "INSERT": [],
@@ -358824,18 +356384,10 @@
    },
    "company_cnaes": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "company_emails": {
     "rls": "enabled",
@@ -358923,18 +356475,10 @@
    },
    "company_social_media": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "company_stakeholder_map": {
     "rls": "enabled",
@@ -359038,18 +356582,10 @@
    },
    "competitors": {
     "rls": "enabled",
-    "SELECT": [
-     "public: auth.uid() = user_id"
-    ],
-    "INSERT": [
-     "public: auth.uid() = user_id"
-    ],
-    "UPDATE": [
-     "public: auth.uid() = user_id"
-    ],
-    "DELETE": [
-     "public: auth.uid() = user_id"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "config_regras_negocio": {
     "rls": "enabled",
@@ -359127,19 +356663,15 @@
    "contact_addresses": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "INSERT": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "UPDATE": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "DELETE": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ]
    },
@@ -359347,14 +356879,8 @@
    },
    "contact_family_history": {
     "rls": "enabled",
-    "SELECT": [
-     "public: EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-     "public: ((select auth.uid()) = user_id)"
-    ],
-    "INSERT": [
-     "public: EXISTS (SELECT 1 FROM public.contacts WHERE id = contact_id)",
-     "public: ((select auth.uid()) = user_id)"
-    ],
+    "SELECT": [],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -359440,7 +356966,6 @@
    "contact_personality": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = auth.uid())))) OR has_rol",
      "authenticated: true"
     ],
     "INSERT": [
@@ -359627,19 +357152,15 @@
    "contact_social_media": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "INSERT": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "UPDATE": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ],
     "DELETE": [
-     "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic()))"
     ]
    },
@@ -359880,28 +357401,10 @@
    },
    "crm_objection_intelligence": {
     "rls": "enabled",
-    "SELECT": [
-     "public: ((select auth.role()) = 'authenticated'::text)",
-     "public: ((select auth.role()) = 'authenticated'::text)",
-     "public: (EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = crm_objection_intelligence.contact_id) AND ((c.user_id = (select auth.uid())) OR (",
-     "public: (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-     "public: ((select auth.role()) = 'authenticated'::text)"
-    ],
-    "INSERT": [
-     "public: ((select auth.role()) = 'authenticated'::text)",
-     "public: (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-     "public: ((select auth.role()) = 'authenticated'::text)"
-    ],
-    "UPDATE": [
-     "public: ((select auth.role()) = 'authenticated'::text)",
-     "public: (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-     "public: ((select auth.role()) = 'authenticated'::text)"
-    ],
-    "DELETE": [
-     "public: ((select auth.role()) = 'authenticated'::text)",
-     "public: (((select auth.jwt()) ->> 'role'::text) = 'service_role'::text)",
-     "public: ((select auth.role()) = 'authenticated'::text)"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "crm_relationship_audit_logs": {
     "rls": "enabled",
@@ -360286,18 +357789,11 @@
    "deal_chat_history": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: salesperson_id = public.fn_vendas_meu_vendedor() or exists ( select 1 from public.sales s where s.id = deal_chat_history.deal"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "deal_competitors": {
     "rls": "enabled",
@@ -360342,28 +357838,19 @@
    "deal_outcomes": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: salesperson_id = public.fn_vendas_meu_vendedor() or exists ( select 1 from public.sales s where s.id = deal_outcomes.sale_id "
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "deal_room_activities": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: actor_side = 'buyer' AND activity_type = 'view' AND EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND "
+     "public: ((select auth.uid()) = user_id)"
     ],
     "UPDATE": [
      "public: ((select auth.uid()) = user_id)"
@@ -360375,8 +357862,7 @@
    "deal_room_comments": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
@@ -360391,8 +357877,7 @@
    "deal_room_documents": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
@@ -360407,8 +357892,7 @@
    "deal_room_milestones": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
@@ -360423,8 +357907,7 @@
    "deal_room_stakeholders": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: EXISTS (SELECT 1 FROM public.deal_rooms r WHERE r.id = room_id AND r.share_enabled = true)"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
@@ -360439,15 +357922,13 @@
    "deal_rooms": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: share_enabled = true"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
     ],
     "UPDATE": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: share_enabled = true"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "DELETE": [
      "public: ((select auth.uid()) = user_id)"
@@ -360456,18 +357937,11 @@
    "deal_stage_history": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: exists ( select 1 from public.sales s where s.id = deal_stage_history.sale_id and s.salesperson_id = public.fn_vendas_meu_ven"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "deal_velocity_analysis": {
     "rls": "enabled",
@@ -360972,9 +358446,7 @@
    },
    "entity_relationships": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: created_by = auth.uid()"
-    ],
+    "SELECT": [],
     "INSERT": [
      "authenticated: ((select auth.uid()) IS NOT NULL)"
     ],
@@ -361034,9 +358506,7 @@
      "authenticated: auth.uid() IS NOT NULL AND user_id = auth.uid()"
     ],
     "UPDATE": [],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
+    "DELETE": []
    },
    "estados": {
     "rls": "enabled",
@@ -361294,8 +358764,7 @@
      "public: ((select auth.uid()) = user_id)"
     ],
     "UPDATE": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: is_published = true"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "DELETE": [
      "public: ((select auth.uid()) = user_id)"
@@ -361856,8 +359325,7 @@
      "public: ((select auth.uid()) = user_id)"
     ],
     "UPDATE": [
-     "public: ((select auth.uid()) = user_id)",
-     "anon, authenticated: is_published = true"
+     "public: ((select auth.uid()) = user_id)"
     ],
     "DELETE": [
      "public: ((select auth.uid()) = user_id)"
@@ -362029,7 +359497,6 @@
    "lead_sources": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: true",
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
@@ -362344,9 +359811,7 @@
     "UPDATE": [
      "public: (EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = neuro_pnl_sessions.contact_id) AND (c.user_id = (select auth.uid())))))"
     ],
-    "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = neuro_pnl_sessions.contact_id AND c.user_id = auth.uid() )"
-    ]
+    "DELETE": []
    },
    "nlp_extractions": {
     "rls": "enabled",
@@ -362414,19 +359879,15 @@
    "notifications": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "INSERT": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "UPDATE": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "DELETE": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ]
    },
@@ -362671,34 +360132,17 @@
    },
    "pipeline_stages": {
     "rls": "enabled",
-    "SELECT": [
-     "public: EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())",
-     "public: EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())"
-    ],
-    "INSERT": [
-     "public: EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())"
-    ],
-    "UPDATE": [
-     "public: EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())"
-    ],
-    "DELETE": [
-     "public: EXISTS (SELECT 1 FROM public.pipelines p WHERE p.id = pipeline_id AND p.user_id = auth.uid())"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "pipelines": {
     "rls": "enabled",
-    "SELECT": [
-     "public: auth.uid() = user_id"
-    ],
-    "INSERT": [
-     "public: auth.uid() = user_id"
-    ],
-    "UPDATE": [
-     "public: auth.uid() = user_id"
-    ],
-    "DELETE": [
-     "public: auth.uid() = user_id"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "pix_accounts": {
     "rls": "enabled",
@@ -362892,7 +360336,6 @@
    "products": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT auth.uid()) IS NOT NULL",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
@@ -362918,9 +360361,7 @@
     "UPDATE": [
      "public: ((select auth.uid()) = id)"
     ],
-    "DELETE": [
-     "authenticated: id = auth.uid()"
-    ]
+    "DELETE": []
    },
    "progressive_goals": {
     "rls": "enabled",
@@ -363048,7 +360489,6 @@
     ],
     "DELETE": [
      "authenticated: ((select auth.uid()) = user_id)",
-     "authenticated: public.has_role(auth.uid(), 'admin')",
      "authenticated: user_id = (SELECT auth.uid())"
     ]
    },
@@ -363742,18 +361182,11 @@
    "salesperson_xp": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: salesperson_id = public.fn_vendas_meu_vendedor()"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "satisfaction_scores": {
     "rls": "enabled",
@@ -363931,16 +361364,10 @@
    },
    "secret_rotation_log": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: has_role((select auth.uid()), 'admin'::app_role)"
-    ],
-    "INSERT": [
-     "authenticated: has_role((select auth.uid()), 'admin'::app_role)"
-    ],
+    "SELECT": [],
+    "INSERT": [],
     "UPDATE": [],
-    "DELETE": [
-     "authenticated: has_role((select auth.uid()), 'admin'::app_role)"
-    ]
+    "DELETE": []
    },
    "security_alert_history": {
     "rls": "enabled",
@@ -364455,12 +361882,8 @@
     "SELECT": [
      "authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = social_sync_queue.contact_id) AND (c.user_id = (select auth.uid()))))) OR "
     ],
-    "INSERT": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )"
-    ],
-    "UPDATE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = contact_id AND c.user_id = auth.uid() )"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "staging_bitrix_companies": {
@@ -364580,34 +362003,20 @@
    "supplier_evaluations": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "supplier_homologations": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "supplier_order_items": {
     "rls": "enabled",
@@ -364659,18 +362068,10 @@
    },
    "supplier_qualification_config": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "supplier_risk_assessments": {
     "rls": "enabled",
@@ -364691,46 +362092,29 @@
    "supplier_score_history": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
    "supplier_scores": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "suppliers": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "support_tickets": {
     "rls": "enabled",
@@ -364763,9 +362147,7 @@
     "SELECT": [
      "authenticated: has_role((select auth.uid()), 'admin'::app_role)"
     ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
-    ],
+    "INSERT": [],
     "UPDATE": [
      "authenticated: has_role((select auth.uid()), 'admin'::app_role)"
     ],
@@ -364908,19 +362290,15 @@
    "tasks": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "INSERT": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "UPDATE": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "DELETE": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ]
    },
@@ -365725,9 +363103,7 @@
      "authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = whatsapp_messages_index.contact_id) AND (c.user_id = (select auth.uid())))"
     ],
     "UPDATE": [],
-    "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = whatsapp_messages_index.contact_id AND c.user_id = auth.uid() )"
-    ]
+    "DELETE": []
    },
    "whatsapp_sync_cursor": {
     "rls": "enabled",
@@ -365832,18 +363208,11 @@
    "xp_history": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
      "authenticated: salesperson_id = public.fn_vendas_meu_vendedor()"
     ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "zapp_history.admin_grants": {
     "rls": "enabled",
@@ -366018,12 +363387,41 @@
     ]
    },
    {
+    "table": "carrier_qualification_config",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useParceirosRotinas.ts"
+    ]
+   },
+   {
+    "table": "company_social_media",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useQualidadeCadastro.ts"
+    ]
+   },
+   {
+    "table": "competitors",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useOportunidades.ts",
+     "src/hooks/useWinLoss.ts"
+    ]
+   },
+   {
     "table": "config_regras_negocio",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
      "src/hooks/useRodizioEquipe.ts",
      "src/hooks/useRodizioLiberado.ts",
      "src/hooks/useRodizioTetos.ts"
+    ]
+   },
+   {
+    "table": "contact_family_history",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useFamilyHistory.ts"
     ]
    },
    {
@@ -366038,6 +363436,13 @@
     "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "files": [
      "src/components/crm/CRMAutomationAuditLog.tsx"
+    ]
+   },
+   {
+    "table": "crm_objection_intelligence",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/components/crm/RelationshipKPIsDashboard.tsx"
     ]
    },
    {
@@ -366066,6 +363471,20 @@
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
      "src/hooks/useEstruturaComercial.ts"
+    ]
+   },
+   {
+    "table": "entity_relationships",
+    "issue": "front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/useEntityRelationships.ts"
+    ]
+   },
+   {
+    "table": "error_logs",
+    "issue": "front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/useErrorLogs.ts"
     ]
    },
    {
@@ -366118,9 +363537,37 @@
     ]
    },
    {
+    "table": "secret_rotation_log",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useSecretRotation.ts"
+    ]
+   },
+   {
+    "table": "social_sync_queue",
+    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/commercial/useSocialSync.ts"
+    ]
+   },
+   {
+    "table": "social_sync_queue",
+    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/commercial/useSocialSync.ts"
+    ]
+   },
+   {
     "table": "staging_bitrix_companies",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": []
+   },
+   {
+    "table": "supplier_qualification_config",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/useParceirosRotinas.ts"
+    ]
    }
   ],
   "service_role_files": [
@@ -405303,11 +402750,40 @@
    },
    {
     "kind": "rls",
+    "msg": "`carrier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useParceirosRotinas.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`company_social_media`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useQualidadeCadastro.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`competitors`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useOportunidades.ts",
+     "src/hooks/useWinLoss.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": [
      "src/hooks/useRodizioEquipe.ts",
      "src/hooks/useRodizioLiberado.ts",
      "src/hooks/useRodizioTetos.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`contact_family_history`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useFamilyHistory.ts"
     ]
    },
    {
@@ -405322,6 +402798,13 @@
     "msg": "`crm_automation_reprocess_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
      "src/components/crm/CRMAutomationAuditLog.tsx"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`crm_objection_intelligence`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/components/crm/RelationshipKPIsDashboard.tsx"
     ]
    },
    {
@@ -405350,6 +402833,20 @@
     "msg": "`economic_groups`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useEstruturaComercial.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`entity_relationships`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/useEntityRelationships.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`error_logs`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/useErrorLogs.ts"
     ]
    },
    {
@@ -405403,8 +402900,36 @@
    },
    {
     "kind": "rls",
+    "msg": "`secret_rotation_log`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useSecretRotation.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`social_sync_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/commercial/useSocialSync.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`social_sync_queue`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/commercial/useSocialSync.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
+   },
+   {
+    "kind": "rls",
+    "msg": "`supplier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/useParceirosRotinas.ts"
+    ]
    },
    {
     "kind": "edge",
@@ -498059,10 +495584,19 @@
   }
  },
  "git": {
-  "sha": "e2c58cc8ec02ec82f0604e1e9858014e6c4c3f2f",
+  "sha": "600e2270e72dc4ab37595d01549c214826c7c95e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "600e227",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)",
+    "files": [
+     "supabase/migrations/20261216234000_alinha_policies_com_a_producao.sql"
+    ]
+   },
    {
     "sha": "e2c58cc",
     "date": "2026-12-16",
@@ -498442,16 +495976,6 @@
     "files": [
      "supabase/functions/automation-runner/index.ts"
     ]
-   },
-   {
-    "sha": "4f7ecb6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): create_insight grava colunas reais de insights (#817)",
-    "files": [
-     "supabase/functions/_shared/automation-runner.ts",
-     "supabase/functions/_shared/automation-runner_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -498520,6 +496044,10 @@
     2
    ],
    [
+    "supabase/migrations/20261216234000_alinha_policies_com_a_producao.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     1
    ],
@@ -498529,10 +496057,6 @@
    ],
    [
     "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
-    1
-   ],
-   [
-    "tests/rls/carteira_visibilidade_vendedor.sql",
     1
    ]
   ]
