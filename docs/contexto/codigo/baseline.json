@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec7eb58f82683600d3ed8a50978827cd9e1f120a",
+  "commit": "7868d769a843825d47fa800648bce347a4fb0773",
   "branch": "main",
-  "data_commit": "2026-12-15T19:31:36-03:00",
+  "data_commit": "2026-12-15T20:57:35-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7868d76",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)"
+   },
    {
     "sha": "ec7eb58",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "0e10f07",
     "data": "2026-12-14",
     "assunto": "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)"
-   },
-   {
-    "sha": "7d650ce",
-    "data": "2026-12-14",
-    "assunto": "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)"
    }
   ],
   "arquivos_mudados_7d": 915,
