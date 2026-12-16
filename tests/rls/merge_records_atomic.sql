@@ -23,6 +23,12 @@ INSERT INTO public.contacts(id, user_id, first_name, email, company_id) VALUES
   (current_setting('rls.merge_contact_primary')::uuid, current_setting('rls.merge_owner')::uuid, 'Principal', 'principal@example.test', NULL),
   (current_setting('rls.merge_contact_secondary')::uuid, current_setting('rls.merge_owner')::uuid, 'Secundário', 'secundario@example.test', current_setting('rls.merge_company_secondary')::uuid),
   (current_setting('rls.merge_contact_other')::uuid, current_setting('rls.merge_other')::uuid, 'Outro proprietário', 'outro@example.test', NULL);
+-- Na vida real o e-mail atual foi cadastrado antes da mesclagem. Tudo aqui roda numa transação só: sem
+-- recuar o created_at, o e-mail antigo e o confirmado empatam e singu_sync_contact_email escolhe ao acaso
+-- do plano de execução (passava na produção e falhava no banco descartável).
+UPDATE public.contact_emails SET created_at = now() - interval '1 day'
+WHERE contact_id IN (current_setting('rls.merge_contact_primary')::uuid,
+  current_setting('rls.merge_contact_secondary')::uuid, current_setting('rls.merge_contact_other')::uuid);
 INSERT INTO public.company_emails(company_id, email) VALUES
   (current_setting('rls.merge_company_primary')::uuid, 'duplicado@example.test'),
   (current_setting('rls.merge_company_secondary')::uuid, 'DUPLICADO@example.test'),
