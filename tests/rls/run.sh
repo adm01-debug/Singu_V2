@@ -179,7 +179,11 @@ fi
 
 for name in "${FIXTURES[@]}"; do
   seg="$WORK/seg_$name"
-  if grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
+  # Fixture que nem começou (a sessão do gate caiu antes dela) não pode contar como OK: sem o
+  # marcador dela na saída, o segmento não existe e o grep de ERROR abaixo dava "aprovado".
+  if ! grep -qxF "$FIXTURE_MARKER $name" "$WORK/gate.out"; then
+    FAILED+=("$name"); echo "❌ $name NÃO EXECUTOU (a matriz parou antes desta fixture)"
+  elif grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
     FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$seg"
   elif grep -q 'SKIP:' "$seg" 2>/dev/null; then
     SKIPPED+=("$name: $(grep -o 'SKIP:.*' "$seg" | head -1)"); echo "⏭️  $name PULADO"

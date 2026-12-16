@@ -320,7 +320,9 @@ jobs:
           PGHOST: banco-descartavel
           PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
           PSQL_DESCARTAVEL_DIRS: ${{ github.workspace }}/tests/rls
-        run: PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash tests/rls/run.sh
+        run: |
+          chmod +x scripts/ci/psql-descartavel/psql
+          PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash tests/rls/run.sh
 
       - name: Remover o banco descartavel
         if: always()
