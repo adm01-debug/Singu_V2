@@ -1,7 +1,9 @@
 import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { snippetJs } from "./snippet.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 30 });
+
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -26,12 +28,7 @@ Deno.serve(async (req) => {
   if (!projectRef) return new Response("// unavailable", { status: 503 });
   const endpoint = `https://${projectRef}.supabase.co/functions/v1/intent-tracker`;
 
-  const js = `(function(){var P=${JSON.stringify(pixelKey)},E=${JSON.stringify(endpoint)};
-function s(t,m){try{fetch(E,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pixel_key:P,signal_type:t,url:location.href,referrer:document.referrer||null,metadata:m||{}}),keepalive:true})}catch(e){}}
-window.SinguIntent={track:s,identify:function(email,company){window.__singuId={email:email,company:company}},pageView:function(){var d=window.__singuId||{};fetch(E,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pixel_key:P,signal_type:"page_view",url:location.href,referrer:document.referrer||null,contact_email:d.email||null,external_company_id:d.company||null}),keepalive:true})}};
-window.SinguIntent.pageView();
-document.addEventListener("submit",function(e){if(e.target&&e.target.tagName==="FORM")s("form_submit",{form:e.target.id||e.target.name||""})},true);
-if(/pric|plan|valor/i.test(location.pathname))s("pricing_view");})();`;
+  const js = snippetJs(pixelKey, endpoint);
 
   return new Response(js, {
     status: 200,

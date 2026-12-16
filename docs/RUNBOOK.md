@@ -270,15 +270,23 @@ de cada usuário.
 ```sql
 -- Top 10 queries mais lentas (24h)
 -- query_telemetry nao tem occurred_at nem error_code: as colunas reais sao created_at,
--- error_message, severity, operation, table_name, duration_ms (ver migration
+-- error_message, severity, operation, table_name, rpc_name, duration_ms (ver migration
 -- 20260323120657). As consultas abaixo usavam as colunas inexistentes e falhavam.
-SELECT operation, table_name, duration_ms, created_at
+SELECT operation, coalesce(rpc_name, table_name) AS alvo, duration_ms, severity, created_at
 FROM query_telemetry
 WHERE created_at > now() - interval '24 hours'
 ORDER BY duration_ms DESC LIMIT 10;
 
--- Conflitos 409 por hora
-SELECT date_trunc('hour', created_at) AS hour, COUNT(*) AS conflicts
+-- P95 por operação/tabela (24h) — comparar com a tabela de SLOs acima
+SELECT operation, coalesce(rpc_name, table_name) AS alvo, count(*) AS amostras,
+       round(percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms)) AS p95_ms
+FROM query_telemetry
+WHERE created_at > now() - interval '24 hours'
+GROUP BY 1, 2 HAVING count(*) >= 20
+ORDER BY p95_ms DESC LIMIT 20;
+
+-- Conflitos 409 por hora (a edge marca a linha de conflito com error_message)
+SELECT date_trunc('hour', created_at) AS hora, count(*) AS conflitos
 FROM query_telemetry
 WHERE error_message LIKE '%409%' AND created_at > now() - interval '24 hours'
 GROUP BY 1 ORDER BY 1 DESC;
