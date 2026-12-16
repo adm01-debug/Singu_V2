@@ -134,6 +134,9 @@ done
   for name in "${FIXTURES[@]}"; do
     echo "\\echo $FIXTURE_MARKER $name"
     echo "\\i '$WORK/body_$name'"
+    # Dez fixtures fazem \set ON_ERROR_STOP on, que vale para o resto da sessão: depois delas o primeiro
+    # erro encerrava o psql e as fixtures seguintes nunca rodavam. Volta ao modo da matriz a cada fixture.
+    echo "\\set ON_ERROR_STOP off"
     echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
   done
   echo 'ROLLBACK;'
@@ -179,7 +182,11 @@ fi
 
 for name in "${FIXTURES[@]}"; do
   seg="$WORK/seg_$name"
-  if grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
+  # Fixture que nem começou (a sessão do gate caiu antes dela) não pode contar como OK: sem o
+  # marcador dela na saída, o segmento não existe e o grep de ERROR abaixo dava "aprovado".
+  if ! grep -qxF "$FIXTURE_MARKER $name" "$WORK/gate.out"; then
+    FAILED+=("$name"); echo "❌ $name NÃO EXECUTOU (a matriz parou antes desta fixture)"
+  elif grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
     FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$seg"
   elif grep -q 'SKIP:' "$seg" 2>/dev/null; then
     SKIPPED+=("$name: $(grep -o 'SKIP:.*' "$seg" | head -1)"); echo "⏭️  $name PULADO"

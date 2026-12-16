@@ -44,6 +44,23 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
+      # A matriz RLS e a cobertura rodam no banco de PRODUCAO (aplicam as migrations da PR em transacao,
+      # seguram advisory lock e rodam ~70 fixtures entre os usuarios). So vale rodar quando a PR mexe em
+      # banco; push na main roda sempre. Comparacao por arvore (sem merge-base): no maximo roda a mais.
+      - name: A PR mexe em banco?
+        id: banco
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          if git diff --name-only FETCH_HEAD HEAD | grep -qE '^(supabase/migrations/|tests/rls/|scripts/migration/verify/rls-coverage\.sql|scripts/ci/)'; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::PR sem mudanca de banco: matriz RLS e cobertura nao rodam na producao"
+          fi
+
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -244,7 +261,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Run RLS matrix tests (anon / user_a / user_b / user_admin)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        if: ${{ steps.banco.outputs.mudou == 'true' && (github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]')) }}
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGPORT: ${{ secrets.PGPORT }}
@@ -257,7 +274,7 @@ jobs:
         run: bash tests/rls/run.sh
 
       - name: RLS coverage (public.* tables must have RLS + policy)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        if: ${{ steps.banco.outputs.mudou == 'true' && (github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]')) }}
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGPORT: ${{ secrets.PGPORT }}
@@ -272,3 +289,41 @@ jobs:
       - name: Lighthouse CI (performance budgets)
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx --yes @lhci/cli@0.13.x autorun
+
+  # INFORMATIVO (nao bloqueia): a mesma matriz RLS num PostgreSQL efemero SEM REDE, montado so com as
+  # migrations do repositorio (scripts/ci/banco-descartavel.sh). Mede o desvio repositorio x producao:
+  # em 16/12/2026 a producao tinha objetos alterados fora das migrations (61 funcoes DEFINER so la,
+  # 239 policies so la). Quando este job ficar verde de forma estavel, ele pode substituir a matriz
+  # que hoje roda na producao.
+  rls-descartavel:
+    name: Matriz RLS no banco descartavel (informativa)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '20'
+
+      - name: Banco descartavel (stub + todas as migrations, sem rede)
+        env:
+          IMAGEM_DESCARTAVEL: supabase/postgres:17.6.1.171
+        run: bash scripts/ci/banco-descartavel.sh singu-ci-descartavel
+
+      - name: Matriz RLS no banco descartavel
+        env:
+          PGHOST: banco-descartavel
+          PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
+          PSQL_DESCARTAVEL_DIRS: ${{ github.workspace }}/tests/rls
+        run: |
+          chmod +x scripts/ci/psql-descartavel/psql
+          PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash tests/rls/run.sh
+
+      - name: Remover o banco descartavel
+        if: always()
+        run: docker rm -fv singu-ci-descartavel >/dev/null 2>&1 || true

@@ -9,6 +9,7 @@ Detalhamento das regras resumidas em `AGENTS.md` (seção "Banco, Edge Functions
 - Toda tabela nova com `ENABLE ROW LEVEL SECURITY` e ao menos uma policy; mutações críticas encapsuladas em função `SECURITY DEFINER`.
 - Modelo: `supabase/migration_template.sql`.
 - Gates no CI: `scripts/migration/verify/rls-coverage.sql` (RLS + policy em 100% de `public.*`), `scripts/migration/verify/invalid-indexes-guard.sql`, matriz `tests/rls/run.sh` (perfis anon / user_a / user_b / user_admin).
+- A matriz `tests/rls/run.sh` e a cobertura rodam no banco de **produção** só quando a PR mexe em `supabase/migrations/**`, `tests/rls/**`, `scripts/ci/**` ou `rls-coverage.sql` (e sempre no push da `main`). O job `rls-descartavel` (informativo, não bloqueia) roda a mesma matriz num Postgres efêmero sem rede montado só com o repositório (`scripts/ci/banco-descartavel.sh`); falha ali = desvio repositório × produção, não regressão da PR.
 - `rls-exposure-guard.yml` roda em toda PR que toca `supabase/migrations/**` ou `scripts/rls-matrix/**` e compara exposição com `scripts/rls-matrix/rls-baseline.json`.
 - DDL/migration em produção = PR fica aberta para o dono (regra 8 do Fluxo Git).
 

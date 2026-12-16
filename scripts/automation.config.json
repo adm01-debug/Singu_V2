@@ -47,6 +47,22 @@
       "reason": "job replay-empty do restore-drill.yml roda o replay em PostgreSQL efemero; dispatcher local nao faz parte do motor de automacao"
     },
     {
+      "id": "ci-banco-descartavel",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/banco-descartavel.sh",
+        "scripts/ci/psql-descartavel/psql"
+      ],
+      "manual": [
+        "bash",
+        "scripts/ci/banco-descartavel.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "job rls-descartavel do ci.yml monta o PostgreSQL efemero sem rede e roda a matriz RLS nele; dispatcher local nao faz parte do motor de automacao"
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": [
