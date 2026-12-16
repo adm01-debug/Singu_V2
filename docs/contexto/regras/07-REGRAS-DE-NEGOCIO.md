@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d0cc6df5ac` · branch `main` · 2026-12-16 16:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df7d3fb56c` · branch `main` · 2026-12-16 16:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -440,14 +440,6 @@ Prospects e ex-clientes entram no **rodízio**:
 | `automation_logs` | Users can create their own automation logs | INSERT | authenticated | permissive |  | `((select auth.uid()) = user_id)` |
 | `automation_logs` | Users can delete their own automation logs | DELETE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
 | `automation_logs` | Users can only update own automation logs | UPDATE | authenticated | permissive | `((select auth.uid()) = user_id)` | `((select auth.uid()) = user_id)` |
-| `companies` | companies_select | SELECT | public | permissive | `true` |  |
-| `companies` | companies_insert | INSERT | public | permissive |  | `true` |
-| `companies` | companies_update | UPDATE | public | permissive | `true` |  |
-| `companies` | companies_delete | DELETE | public | permissive | `true` |  |
-| `contacts` | contacts_select | SELECT | public | permissive | `true` |  |
-| `contacts` | contacts_insert | INSERT | public | permissive |  | `true` |
-| `contacts` | contacts_update | UPDATE | public | permissive | `true` |  |
-| `contacts` | contacts_delete | DELETE | public | permissive | `true` |  |
 | `customers` | customers_select | SELECT | public | permissive | `true` |  |
 | `customers` | customers_insert | INSERT | public | permissive |  | `true` |
 | `customers` | customers_update | UPDATE | public | permissive | `true` |  |
@@ -470,7 +462,15 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1354 linhas — lista completa em `context.json` | | | | | | |
+| `contact_phones` | contact_phones_update | UPDATE | public | permissive | `true` |  |
+| `contact_phones` | contact_phones_delete | DELETE | public | permissive | `true` |  |
+| `contact_emails` | contact_emails_select | SELECT | public | permissive | `true` |  |
+| `contact_emails` | contact_emails_insert | INSERT | public | permissive |  | `true` |
+| `contact_emails` | contact_emails_update | UPDATE | public | permissive | `true` |  |
+| `contact_emails` | contact_emails_delete | DELETE | public | permissive | `true` |  |
+| `contact_social_media` | contact_social_media_select | SELECT | public | permissive | `true` |  |
+| `contact_social_media` | contact_social_media_insert | INSERT | public | permissive |  | `true` |
+| … +1357 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1346,7 +1346,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_cooperativa_indicadores_append_only` | cooperativa_indicadores_ifdata e historico append-only: registre uma nova revisao para corrigir o trimestre % (company %) | `supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql` |
 | `fn_cooperativa_indicadores_append_only` | cooperativa_indicadores_ifdata e historico append-only: DELETE bloqueado (company %, data-base %) | `supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql` |
 | `resolve_alerts_batch` | Unauthorized: one or more alerts do not belong to you | `supabase/migrations/20261207192000_funcoes_metricas_alertas_interacao.sql` |
-| `generate_smart_alerts` | This function is reserved for the service role | `supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql` |
 | `ativar_cliente` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `ativar_cliente` | customer_id obrigatório | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `ativar_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
@@ -1388,6 +1387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_product_sku_primeiro` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_territory` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `criar_grupo_economico` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `execute_automation_v2` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | … +107 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -5859,7 +5859,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +343 linhas — lista completa em `context.json` | |
+| … +346 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

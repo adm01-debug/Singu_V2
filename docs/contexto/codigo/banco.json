@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1311,
+ "migrations": 1313,
  "seeds": [],
  "avisos": [
   "410 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -844,6 +844,7 @@
   "fn_carrier_pracas_manual_vence",
   "fn_carrier_pracas_sync_arrays",
   "fn_carrier_stats",
+  "fn_carteira_minhas_empresas",
   "fn_carteira_situacao",
   "fn_carteira_teve_contato",
   "fn_cf_collect_sm_legacy_dispatch",
@@ -18887,9 +18888,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "companies_delete",
-     "comando": "delete",
-     "para": "public",
+     "nome": "companies_carteira_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "companies_carteira_update",
+     "comando": "update",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -18905,12 +18912,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "companies_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "companies_owner_or_admin",
      "comando": "all",
      "para": "authenticated",
@@ -18921,18 +18922,6 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "restrictive"
-    },
-    {
-     "nome": "companies_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "companies_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
     },
     {
      "nome": "mcp_companies_read",
@@ -19399,6 +19388,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "singu_company_relation_scope",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -19889,6 +19884,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "singu_company_relation_scope",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -20066,6 +20067,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "company_phones_carteira",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "company_phones_delete",
      "comando": "delete",
      "para": "public",
@@ -20094,6 +20101,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "singu_company_relation_scope",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -24471,6 +24484,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "contact_relation_active_owner_or_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "mcp_contact_emails_read",
      "comando": "select",
      "para": "public",
@@ -25906,6 +25925,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "contact_phones_carteira",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "contact_phones_delete",
      "comando": "delete",
      "para": "public",
@@ -25940,6 +25965,12 @@
      "comando": "update",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "contact_relation_active_owner_or_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "mcp_contact_phones_read",
@@ -28593,6 +28624,18 @@
    "rls": true,
    "policies": [
     {
+     "nome": "contacts_carteira_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contacts_carteira_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "contacts_compartilhado_select",
      "comando": "select",
      "para": "authenticated",
@@ -28605,21 +28648,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "contacts_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "contacts_gestor_select",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "contacts_insert",
-     "comando": "insert",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -28627,18 +28658,6 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "restrictive"
-    },
-    {
-     "nome": "contacts_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "contacts_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
     },
     {
      "nome": "mcp_contacts_read",

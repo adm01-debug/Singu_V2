@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c` (2026-12-16T13:00:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df7d3fb56c76f184ea1b06f097dbcf80b2d2374c` (2026-12-16T13:01:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2811), SQL (1529), Markdown (194), Shell (154), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2811), SQL (1532), Markdown (194), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4988 |
+| arquivos_total | 4993 |
 | arquivos_codigo | 3041 |
 | linhas_codigo | 531616 |
 | rotas | 160 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 519 |
 | edge_functions | 124 |
 | tabelas | 592 |
-| migrations | 1311 |
+| migrations | 1313 |
 | cron_jobs | 66 |
 | testes | 506 |
 | workflows | 14 |
-| scripts | 353 |
+| scripts | 354 |
 | docs_md | 194 |
 
 ## Onde ficam as coisas
@@ -540,26 +540,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36484 nós · 59031 arestas · 3752 comunidades · grafo do commit `d0cc6df5`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (453), sonner (396), ref_lib (374), Iniciado e parado no meio (360) (360), ref_integrations (328), ref_npm_supabase (325), react (315), framer-motion (306), lucide-react (300), react-router-dom (298)
+- 36502 nós · 59049 arestas · 3780 comunidades · grafo do commit `df7d3fb5`
+- comunidades maiores: @tanstack/react-query (785), Implementado OK (729) (730), react (700), 20261207261000_recupera_funcoes_somente_producao.sql (537), ref_types (429), Iniciado e parado no meio (360) (360), ref_lib (334), ref_hooks (315), framer-motion (312), functions/_shared/auth.ts (287), date-fns (283), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (26)
-- scripts/automation.config.json (18)
+- .github/workflows/ci.yml (27)
+- scripts/automation.config.json (19)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (15)
-- docs/qa/security-definer-audit.md (11)
+- docs/qa/security-definer-audit.md (12)
+- tests/rls/security_definer_hardening.sql (12)
 - src/app/AppRoutes.tsx (11)
-- tests/rls/security_definer_hardening.sql (11)
-- tests/rls/functions_authenticated_allowlist.sql (10)
+- tests/rls/functions_authenticated_allowlist.sql (11)
 - docs/RUNBOOK.md (9)
 - src/components/layout/AppSidebar.tsx (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (9)
+- docs/qa/functions-authenticated-allowlist.md (8)
 - e2e/support/auth.ts (8)
-- package-lock.json (8)
 - package.json (8)
 
 ## Workflows
@@ -685,6 +685,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `df7d3fb` feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)
+- 2026-12-16 `82ca9f0` ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)
 - 2026-12-16 `d0cc6df` fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)
 - 2026-12-16 `655c108` docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)
 - 2026-12-16 `9ff4ba1` fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)
@@ -698,8 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `47d0cb7` feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)
 - 2026-12-15 `ae58708` feat(ia): tipagem no parse de json de ferramenta (#849)
 - 2026-12-15 `5300479` ci: serializa os workflows que escrevem ou varrem a producao (#862)
-- 2026-12-15 `3e165c9` fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)
-- 2026-12-15 `42f9e80` fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

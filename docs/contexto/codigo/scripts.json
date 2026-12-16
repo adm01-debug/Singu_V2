@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 353,
+ "total": 354,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -558,6 +558,17 @@
    "npm_scripts": [],
    "workflows": [
     "higiene-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/banco-descartavel.sh",
+   "descricao": "Banco descartável para os gates de banco do CI (matriz RLS e cobertura de RLS). Antes estes gates rodavam no banco de PRODUÇÃO: aplicavam as migrations da PR numa transação,",
+   "linhas": 115,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },

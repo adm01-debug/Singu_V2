@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0cc6df5aceee9d65c227a20f9a8195c5b2b8d5c",
+  "commit": "df7d3fb56c76f184ea1b06f097dbcf80b2d2374c",
   "branch": "main",
-  "data_commit": "2026-12-16T13:00:16-03:00",
+  "data_commit": "2026-12-16T13:01:55-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "df7d3fb",
+    "data": "2026-12-16",
+    "assunto": "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)"
+   },
+   {
+    "sha": "82ca9f0",
+    "data": "2026-12-16",
+    "assunto": "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)"
+   },
    {
     "sha": "d0cc6df",
     "data": "2026-12-16",
@@ -121,19 +131,9 @@
     "sha": "12ed3df",
     "data": "2026-12-14",
     "assunto": "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)"
-   },
-   {
-    "sha": "8b7aab6",
-    "data": "2026-12-14",
-    "assunto": "fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)"
-   },
-   {
-    "sha": "ce70082",
-    "data": "2026-12-14",
-    "assunto": "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)"
    }
   ],
-  "arquivos_mudados_7d": 591,
+  "arquivos_mudados_7d": 597,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -211,19 +211,19 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 11
+    "mudancas": 12
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 12
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 11
-   },
-   {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -246,11 +246,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "e2e/support/auth.ts",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 8
    },
    {
@@ -270,15 +270,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
     "mudancas": 7
    },
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4988,
+  "arquivos_total": 4993,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,11 +322,11 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1311,
+  "migrations": 1313,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,
-  "scripts": 353,
+  "scripts": 354,
   "docs_md": 194
  },
  "por_pasta": {

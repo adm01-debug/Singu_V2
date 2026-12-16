@@ -4,9 +4,9 @@
  "stack": {
   "linguagens": [
    "TypeScript (2811)",
-   "SQL (1529)",
+   "SQL (1532)",
    "Markdown (194)",
-   "Shell (154)",
+   "Shell (155)",
    "JavaScript (150)",
    "Python (81)",
    "JSON (26)",
@@ -175,7 +175,8 @@
    ],
    "jobs": [
     "secret-scan",
-    "build-and-test"
+    "build-and-test",
+    "rls-descartavel"
    ],
    "permissoes": [
     "contents: read"
@@ -185,6 +186,7 @@
     "scripts/check-edge-cors.mjs",
     "scripts/check-orphan-modules.mjs",
     "scripts/check-promo-tarefas.mjs",
+    "scripts/ci/banco-descartavel.sh",
     "scripts/migration/functions/secrets-leak-scan.sh",
     "scripts/migration/verify/psql-com-retry_test.sh"
    ],
