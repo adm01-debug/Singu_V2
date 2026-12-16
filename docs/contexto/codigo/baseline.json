@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c56ecd05adb51efa1cd5a5625a76722daa02e052",
+  "commit": "0dc604546789ba49fc73adca271c3748a8276541",
   "branch": "main",
-  "data_commit": "2026-12-16T17:22:18-03:00",
+  "data_commit": "2026-12-16T18:59:51-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "0dc6045",
+    "data": "2026-12-16",
+    "assunto": "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)"
+   },
    {
     "sha": "c56ecd0",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "3e165c9",
     "data": "2026-12-15",
     "assunto": "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)"
-   },
-   {
-    "sha": "42f9e80",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)"
    }
   ],
-  "arquivos_mudados_7d": 581,
+  "arquivos_mudados_7d": 582,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 7
    },
@@ -286,15 +282,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/gap-modules-smoke.spec.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/_shared/auth_test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 6
    }
   ],

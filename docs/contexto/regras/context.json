@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c56ecd05adb51efa1cd5a5625a76722daa02e052",
+  "sha": "0dc604546789ba49fc73adca271c3748a8276541",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 21:19 UTC",
+  "generated_at": "2026-12-16 22:13 UTC",
   "files_total": 5105,
   "code_files": 4576,
-  "code_lines": 644554
+  "code_lines": 644567
  },
  "version": "1.3.2",
- "facts_hash": "689ca13023029462",
+ "facts_hash": "1ec59929c916f887",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205641,7 +205641,7 @@
   {
    "module": "tests",
    "files": 112,
-   "lines": 10369,
+   "lines": 10382,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -495235,7 +495235,7 @@
   },
   "tests/rls/frontend_rpcs_authenticated.sql": {
    "path": "tests/rls/frontend_rpcs_authenticated.sql",
-   "lines": 201,
+   "lines": 214,
    "is_test": true,
    "errors": [
     ";\nEND $$;\nRESET ROLE;\n\n\\echo "
@@ -495607,10 +495607,19 @@
   }
  },
  "git": {
-  "sha": "c56ecd05adb51efa1cd5a5625a76722daa02e052",
+  "sha": "0dc604546789ba49fc73adca271c3748a8276541",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "0dc6045",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)",
+    "files": [
+     "tests/rls/frontend_rpcs_authenticated.sql"
+    ]
+   },
    {
     "sha": "c56ecd0",
     "date": "2026-12-16",
@@ -495975,38 +495984,15 @@
      "inventario/estado/rotas.json",
      "inventario/estado/tabelas-uso.json"
     ]
-   },
-   {
-    "sha": "41b1418",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "deno.lock",
-     "docs/RUNBOOK.md",
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "supabase/functions/_shared/integration-flags.ts",
-     "supabase/functions/_shared/integration-flags_test.ts",
-     "supabase/functions/check-health-alerts/health.ts",
-     "supabase/functions/check-health-alerts/index.ts",
-     "supabase/functions/check-health-alerts/notificacao_test.ts",
-     "supabase/functions/enrichlayer-linkedin/index.ts",
-     "supabase/functions/firecrawl-scrape/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    6
+    5
    ],
    [
     "docs/RUNBOOK.md",
-    4
-   ],
-   [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     3
    ],
    [
@@ -496042,6 +496028,10 @@
     2
    ],
    [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    2
+   ],
+   [
     "src/pages/AdminAuditTrail.tsx",
     2
    ],
@@ -496052,6 +496042,10 @@
    [
     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
     2
+   ],
+   [
+    "tests/rls/frontend_rpcs_authenticated.sql",
+    1
    ],
    [
     "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
@@ -496071,10 +496065,6 @@
    ],
    [
     "tests/rls/merge_records_atomic.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
     1
    ]
   ]
