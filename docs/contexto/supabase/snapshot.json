@@ -194680,9 +194680,13 @@
             {
               "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
               "hits": 29
+            },
+            {
+              "file": "supabase/migrations/20261213201500_recupera_funcoes_csv_lembretes_resumo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.activate_customer",
@@ -194795,9 +194799,13 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.calculate_client_health_score",
@@ -195319,9 +195327,13 @@
             {
               "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213201500_recupera_funcoes_csv_lembretes_resumo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.complete_reminder",
@@ -195426,9 +195438,17 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213201500_recupera_funcoes_csv_lembretes_resumo.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.add_company_tag",
@@ -198634,9 +198654,13 @@
             {
               "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.sync_interaction_from_zapp",
@@ -199572,8 +199596,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261213233000_contato_em_risco_tipo_alerta_valido.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208096,9 +208125,13 @@
             {
               "file": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208127,8 +208160,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
+              "hits": 10
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208318,9 +208356,13 @@
             {
               "file": "supabase/migrations/20261207152000_company_regime_tributario.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208349,8 +208391,13 @@
       {
         "args": "p_texto text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209183100_views_do_negocio_leem_a_tabela_viva.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208685,8 +208732,13 @@
       {
         "args": "p_status text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209183100_views_do_negocio_leem_a_tabela_viva.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208750,9 +208802,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.ic_fila_listar"
@@ -209218,8 +209274,13 @@
       {
         "args": "p_uid uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.rodizio_teto_definir"
@@ -209274,9 +209335,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -210962,8 +211027,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "4882:singu-generate-auto-alerts-daily"
           ],
@@ -211024,8 +211094,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214000007_dedupe_e_cron_generate_daily_alerts.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "4883:singu-generate-daily-alerts-crm"
           ],
@@ -211060,9 +211135,13 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211585,9 +211664,13 @@
             {
               "file": "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "4881:singu-generate-smart-alerts-daily"
           ],
@@ -211622,9 +211705,13 @@
             {
               "file": "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "4881:singu-generate-smart-alerts-daily"
           ],
@@ -217678,9 +217765,13 @@
             {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213201500_recupera_funcoes_csv_lembretes_resumo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -217717,9 +217808,13 @@
             {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213201500_recupera_funcoes_csv_lembretes_resumo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -222099,9 +222194,13 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232932,9 +233031,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213233000_contato_em_risco_tipo_alerta_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -233981,9 +234084,13 @@
             {
               "file": "supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209183100_views_do_negocio_leem_a_tabela_viva.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -236313,9 +236420,13 @@
             {
               "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.calculate_all_rfm",
@@ -237780,8 +237891,13 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRestoreEntity.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237969,9 +238085,13 @@
             {
               "file": "supabase/migrations/20261206211000_rodizio_teto_por_closer_por_execucao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.cron_rodizio_closer_tick"
@@ -238251,9 +238371,13 @@
             {
               "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.cron_rodizio_sdr_tick"
@@ -238409,8 +238533,17 @@
       {
         "args": "p_chave text, p_valor integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRodizioTetos.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238439,8 +238572,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -238546,9 +238684,13 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240124,9 +240266,13 @@
             {
               "file": "supabase/migrations/20260924144037_t203_fase1_fix_public_grant_gap_secdef_internal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214000002_recupera_seed_win_loss_defaults.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241649,9 +241795,13 @@
             {
               "file": "supabase/migrations/20261212090000_normaliza_caminhos_de_arquivo.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261214020400_normaliza_caminhos_de_arquivo.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241880,9 +242030,13 @@
             {
               "file": "supabase/migrations/20261209160000_conserta_quatro_funcoes_sem_chamador.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -244507,9 +244661,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213233000_contato_em_risco_tipo_alerta_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -246489,11 +246647,19 @@
               "hits": 5
             },
             {
+              "file": "supabase/migrations/20261213234000_indice_chave_whatsapp_contact_phones.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.ingest_zapp_whatsapp_messages",
@@ -300424,6 +300590,16 @@
         "version": "20261208170000"
       },
       {
+        "name": "nota_fornecedor_dd137",
+        "statements": null,
+        "version": "20261208200000"
+      },
+      {
+        "name": "vw_supplier_ranking_dd137",
+        "statements": null,
+        "version": "20261209103000"
+      },
+      {
         "name": "revoga_execute_diagnostico_e_teste",
         "statements": 1,
         "statements_sha": "174875ce27ba41c7",
@@ -300447,6 +300623,16 @@
         "version": "20261209120000"
       },
       {
+        "name": "remove_duplicate_index_health_snapshots",
+        "statements": null,
+        "version": "20261209122000"
+      },
+      {
+        "name": "barramento_painel_rpc",
+        "statements": null,
+        "version": "20261209123000"
+      },
+      {
         "name": "corrige_predict_churn_e_update_goal_progress",
         "statements": null,
         "version": "20261209130000"
@@ -300460,6 +300646,11 @@
         "name": "remove_funcoes_duplicadas_orfas",
         "statements": null,
         "version": "20261209150000"
+      },
+      {
+        "name": "conserta_quatro_funcoes_sem_chamador",
+        "statements": null,
+        "version": "20261209160000"
       },
       {
         "name": "cria_busca_semantica_invoker",
@@ -300477,10 +300668,220 @@
         "version": "20261209170100"
       },
       {
+        "name": "habilita_compartilhamento_de_contato",
+        "statements": null,
+        "version": "20261209171000"
+      },
+      {
+        "name": "corrige_gatilho_qualificacao_enum",
+        "statements": null,
+        "version": "20261209172000"
+      },
+      {
+        "name": "habilita_compartilhamento_de_contato",
+        "statements": null,
+        "version": "20261209173000"
+      },
+      {
+        "name": "vendas_desempenho_e_historico_do_negocio",
+        "statements": null,
+        "version": "20261209174600"
+      },
+      {
+        "name": "cron_consolida_frequencia_automaticos_internos",
+        "statements": null,
+        "version": "20261209180000"
+      },
+      {
+        "name": "historico_de_entidade_le_o_log_vivo",
+        "statements": null,
+        "version": "20261209181000"
+      },
+      {
+        "name": "historico_de_entidade_le_o_log_vivo",
+        "statements": null,
+        "version": "20261209183000"
+      },
+      {
+        "name": "views_do_negocio_leem_a_tabela_viva",
+        "statements": null,
+        "version": "20261209183100"
+      },
+      {
+        "name": "barramento_produtor_cadastro",
+        "statements": null,
+        "version": "20261209190000"
+      },
+      {
         "name": "retencao_mantem_historico_de_interacoes",
         "statements": 1,
         "statements_sha": "1af6a6ba4341dba2",
         "version": "20261210213000"
+      },
+      {
+        "name": "normaliza_caminhos_de_arquivo",
+        "statements": null,
+        "version": "20261212090000"
+      },
+      {
+        "name": "forecast_exclui_status_pt",
+        "statements": null,
+        "version": "20261212120000"
+      },
+      {
+        "name": "restore_contact",
+        "statements": null,
+        "version": "20261212150000"
+      },
+      {
+        "name": "busca_semantica_nao_derruba_o_gate",
+        "statements": null,
+        "version": "20261212190000"
+      },
+      {
+        "name": "compartilhamento_de_contato_sem_recursao",
+        "statements": null,
+        "version": "20261212200000"
+      },
+      {
+        "name": "sincronismo_de_contato_nao_publica_espurio",
+        "statements": null,
+        "version": "20261212210000"
+      },
+      {
+        "name": "helpers_de_evento_sem_execute_publico",
+        "statements": null,
+        "version": "20261213120000"
+      },
+      {
+        "name": "cron_relatorios_agendados",
+        "statements": null,
+        "version": "20261213185500"
+      },
+      {
+        "name": "interacao_zapp_casa_telefone_sem_nono_digito",
+        "statements": null,
+        "version": "20261213190000"
+      },
+      {
+        "name": "realtime_publication_tabelas_escritas_front",
+        "statements": null,
+        "version": "20261213200000"
+      },
+      {
+        "name": "recupera_funcoes_csv_lembretes_resumo",
+        "statements": null,
+        "version": "20261213201500"
+      },
+      {
+        "name": "cron_espalha_minutos_alivia_startup_timeout",
+        "statements": null,
+        "version": "20261213203000"
+      },
+      {
+        "name": "libera_funcoes_do_resumo_operacional",
+        "statements": null,
+        "version": "20261213204500"
+      },
+      {
+        "name": "admin_ve_auditoria_de_parentes",
+        "statements": null,
+        "version": "20261213221000"
+      },
+      {
+        "name": "agenda_crons_homologacao_parceiros",
+        "statements": null,
+        "version": "20261213223000"
+      },
+      {
+        "name": "barramento_kit_0155_despachante",
+        "statements": null,
+        "version": "20261213231500"
+      },
+      {
+        "name": "contato_em_risco_tipo_alerta_valido",
+        "statements": null,
+        "version": "20261213233000"
+      },
+      {
+        "name": "indice_chave_whatsapp_contact_phones",
+        "statements": null,
+        "version": "20261213234000"
+      },
+      {
+        "name": "retencao_preserva_ultima_interacao_do_contato",
+        "statements": null,
+        "version": "20261214000001"
+      },
+      {
+        "name": "recupera_seed_win_loss_defaults",
+        "statements": null,
+        "version": "20261214000002"
+      },
+      {
+        "name": "historico_append_only_remove_policies",
+        "statements": null,
+        "version": "20261214000003"
+      },
+      {
+        "name": "nurturing_trigger_type_vocabulario_ui",
+        "statements": null,
+        "version": "20261214000004"
+      },
+      {
+        "name": "fix_revops_kpis_ganhos_perdidos",
+        "statements": null,
+        "version": "20261214000005"
+      },
+      {
+        "name": "cron_geracao_alertas_crm",
+        "statements": null,
+        "version": "20261214000006"
+      },
+      {
+        "name": "dedupe_e_cron_generate_daily_alerts",
+        "statements": null,
+        "version": "20261214000007"
+      },
+      {
+        "name": "cron_intent_abm",
+        "statements": null,
+        "version": "20261214010000"
+      },
+      {
+        "name": "normaliza_caminhos_de_arquivo",
+        "statements": null,
+        "version": "20261214020400"
+      },
+      {
+        "name": "admin_ve_auditoria_cadencia_interacoes",
+        "statements": null,
+        "version": "20261214021000"
+      },
+      {
+        "name": "interacao_zapp_cria_cadastro_pendente",
+        "statements": null,
+        "version": "20261214030000"
+      },
+      {
+        "name": "telemetria_admin_le_todos",
+        "statements": null,
+        "version": "20261215030000"
+      },
+      {
+        "name": "rodizio_tetos_ajustaveis",
+        "statements": null,
+        "version": "20261216090000"
+      },
+      {
+        "name": "rls_dado_pessoal_responde_sem_varredura",
+        "statements": null,
+        "version": "20261216130000"
+      },
+      {
+        "name": "whatsapp_phone_key_volta_ao_authenticated",
+        "statements": null,
+        "version": "20261216190000"
       }
     ],
     "policies": [
