@@ -6,9 +6,12 @@
 # usuários (incidente de 10/12/2026). Aqui o mesmo gate roda num PostgreSQL efêmero:
 #   - imagem supabase/postgres (mesma versão de produção), SEM REDE (--network none), pg_cron sem
 #     disparar jobs: nada chega à produção, nem por pg_net;
-#   - stub de plataforma (supabase/tests/replay/stub.sql) como supabase_admin e TODAS as migrations do
-#     checkout como `postgres`, o mesmo papel que aplica migrations em produção (assim os privilégios
-#     padrão e o dono dos objetos ficam iguais aos da produção);
+#   - stub de plataforma (supabase/tests/replay/stub.sql) e TODAS as migrations do checkout, como em
+#     scripts/migration/dr/replay-from-empty.sh. Em produção quem cria os objetos é `postgres`, cujos
+#     privilégios padrão em public NÃO dão nada a anon; no container quem cria é supabase_admin, que
+#     dá tudo a anon. Antes das migrations os privilégios padrão de supabase_admin em public passam a
+#     ser os de `postgres` em produção (pg_default_acl medido em 16/12/2026), senão o gate acusaria
+#     grants a anon que a produção não tem;
 #   - ledger supabase_migrations preenchido e três usuários de prova (RLS_USER_A/B/ADMIN).
 # O psql do gate fala com o container por scripts/ci/psql-descartavel/psql (docker exec).
 #
@@ -30,19 +33,28 @@ docker run -d --name "$NOME" --network none -e POSTGRES_PASSWORD=pw "$IMAGEM" \
   || { echo "FALHA: não subiu $IMAGEM" >&2; exit 1; }
 
 ADMIN=(docker exec -i "$NOME" env PGPASSWORD=pw psql -h 127.0.0.1 -U supabase_admin -d postgres -X -q -v ON_ERROR_STOP=1)
-PG=(docker exec -i "$NOME" env PGPASSWORD=pw psql -h 127.0.0.1 -U postgres -d postgres -X -q -v ON_ERROR_STOP=1)
 for _ in $(seq 1 90); do "${ADMIN[@]}" -tAc 'select 1' >/dev/null 2>&1 && break; sleep 2; done
 "${ADMIN[@]}" -tAc 'select 1' >/dev/null 2>&1 || { echo "FALHA: PostgreSQL não ficou pronto" >&2; exit 1; }
 
 echo "== stub de plataforma"
 "${ADMIN[@]}" < "$STUB" > /tmp/descartavel-stub.log 2>&1 || { grep -m5 ERROR /tmp/descartavel-stub.log >&2; exit 1; }
 
-echo "== migrations (como postgres)"
+echo "== privilégios padrão iguais aos de postgres em produção"
+"${ADMIN[@]}" <<'SQL' > /tmp/descartavel-acl.log 2>&1 || { cat /tmp/descartavel-acl.log >&2; exit 1; }
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO authenticated;
+SQL
+
+echo "== migrations"
 total=0; falhas=(); versoes=()
 while IFS= read -r m; do
   total=$((total + 1))
   v="$(basename "$m")"; versoes+=("${v%%_*}")
-  if ! "${PG[@]}" < "$m" > /tmp/descartavel-m.log 2>&1 || grep -q 'ERROR:' /tmp/descartavel-m.log; then
+  if ! "${ADMIN[@]}" < "$m" > /tmp/descartavel-m.log 2>&1 || grep -q 'ERROR:' /tmp/descartavel-m.log; then
     falhas+=("$(basename "$m")"); echo "  FALHA $(basename "$m"): $(grep -m1 ERROR /tmp/descartavel-m.log)"
   fi
 done < <(find "$MIGRATIONS" -maxdepth 1 -name '*.sql' | sort)
