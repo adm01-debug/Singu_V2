@@ -137,7 +137,6 @@ Uso e tamanho em `stats.md`.
 | _dormant.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
 | _dormant.known_devices | known_devices_pkey | btree | id | sim | sim |  |
 | _dormant.kudos | kudos_pkey | btree | id | sim | sim |  |
-| _dormant.lead_history | lead_history_pkey | btree | id | sim | sim |  |
 | _dormant.lead_routing_log | lead_routing_log_pkey | btree | id | sim | sim |  |
 | _dormant.lead_scores | lead_scores_pkey | btree | id | sim | sim |  |
 | _dormant.lead_scores | lead_scores_sale_id_key | btree | sale_id | sim | sim |  |
@@ -1077,6 +1076,8 @@ Uso e tamanho em `stats.md`.
 | public.lead_assignments | idx_assignments_type | btree | assignment_type | não | sim |  |
 | public.lead_assignments | idx_lead_assignments_user_id | btree | user_id | não | sim |  |
 | public.lead_assignments | lead_assignments_pkey | btree | id | sim | sim |  |
+| public.lead_history | idx_lead_history_lead_id | btree | lead_id | não | sim |  |
+| public.lead_history | lead_history_pkey | btree | id | sim | sim |  |
 | public.lead_magnet_downloads | idx_lmd_magnet | btree | magnet_id | não | sim |  |
 | public.lead_magnet_downloads | idx_lmd_user | btree | user_id | não | sim |  |
 | public.lead_magnet_downloads | lead_magnet_downloads_pkey | btree | id | sim | sim |  |

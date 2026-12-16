@@ -127,9 +127,6 @@
 | _dormant.known_devices | user_id | auth.users | id | CASCADE | NO ACTION |
 | _dormant.kudos | from_salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
 | _dormant.kudos | to_salesperson_id | public.salespeople | id | CASCADE | NO ACTION |
-| _dormant.lead_history | lead_id | public.leads | id | CASCADE | NO ACTION |
-| _dormant.lead_history | stage_anterior_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
-| _dormant.lead_history | stage_novo_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
 | _dormant.lead_routing_log | client_id | public.clients | id | SET NULL | NO ACTION |
 | _dormant.lead_routing_log | from_salesperson_id | public.salespeople | id | NO ACTION | NO ACTION |
 | _dormant.lead_routing_log | to_salesperson_id | public.salespeople | id | NO ACTION | NO ACTION |
@@ -512,6 +509,9 @@
 | public.interactions | usuario_responsavel_id | public.users | id | NO ACTION | NO ACTION |
 | public.lead_assignments | previous_owner | public.sales_team_members | id | SET NULL | NO ACTION |
 | public.lead_assignments | routing_rule_id | public.lead_routing_rules | id | SET NULL | NO ACTION |
+| public.lead_history | lead_id | public.leads | id | CASCADE | NO ACTION |
+| public.lead_history | stage_anterior_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
+| public.lead_history | stage_novo_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
 | public.lead_magnet_downloads | magnet_id | public.lead_magnets | id | CASCADE | NO ACTION |
 | public.lead_magnets | form_id | public.forms | id | SET NULL | NO ACTION |
 | public.lead_routing_rules | fallback_rule_id | public.lead_routing_rules | id | SET NULL | NO ACTION |

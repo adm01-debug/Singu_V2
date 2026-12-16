@@ -78,9 +78,9 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | _dormant.deals | deals_lead_id_fkey | lead_id | NO ACTION |
-| _dormant.lead_history | lead_history_lead_id_fkey | lead_id | CASCADE |
 | _dormant.tasks | tasks_lead_id_fkey | lead_id | CASCADE |
 | _dormant.workflow_executions | workflow_executions_lead_id_fkey | lead_id | SET NULL |
+| public.lead_history | lead_history_lead_id_fkey | lead_id | CASCADE |
 
 
 ## Índices

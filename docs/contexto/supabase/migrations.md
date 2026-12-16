@@ -1317,3 +1317,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216090000 | [rodizio_tetos_ajustaveis](migrations/20261216090000_rodizio_tetos_ajustaveis.sql) | 0 |
 | 20261216130000 | [rls_dado_pessoal_responde_sem_varredura](migrations/20261216130000_rls_dado_pessoal_responde_sem_varredura.sql) | 0 |
 | 20261216190000 | [whatsapp_phone_key_volta_ao_authenticated](migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql) | 0 |
+| 20261216200000 | [lote2_auditoria_alertas_acesso_kpis](migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql) | 0 |
+| 20261216210000 | [funcoes_que_existiam_so_na_producao](migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql) | 0 |
+| 20261216220000 | [carteira_visibilidade_do_vendedor](migrations/20261216220000_carteira_visibilidade_do_vendedor.sql) | 0 |

@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.create_notification(p_user_id uuid, p_type character varying, p_title character varying, p_message text DEFAULT NULL::text, p_category character varying DEFAULT 'normal'::character varying, p_contact_id uuid DEFAULT NULL::uuid, p_action_url text DEFAULT NULL::text, p_action_label character varying DEFAULT NULL::character varying, p_metadata jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.create_notification_legado(p_user_id uuid, p_type character varying, p_title character varying, p_message text DEFAULT NULL::text, p_category character varying DEFAULT 'normal'::character varying, p_contact_id uuid DEFAULT NULL::uuid, p_action_url text DEFAULT NULL::text, p_action_label character varying DEFAULT NULL::character varying, p_metadata jsonb DEFAULT NULL::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
  SET search_path TO 'public', 'pg_catalog'

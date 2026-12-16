@@ -128,7 +128,7 @@ BEGIN
   END IF;
 
   -- 3. Notificações (uma por vendedor e uma por gestor, resumindo o que é novo nesta execução)
-  INSERT INTO public.notifications (user_id, title, message, type, action_url, metadata)
+  INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
   SELECT pr.id,
          'Carteira: clientes precisam de atenção',
          concat_ws(' ',
@@ -140,15 +140,14 @@ BEGIN
              || ' cliente(s) recebido(s) no rodízio sem primeiro contato.' END,
            CASE WHEN sum(n.devolvido::int) > 0 THEN
              sum(n.devolvido::int) || ' cliente(s) voltaram ao gestor por falta de contato.' END),
-         'carteira', '/minha-carteira',
-         jsonb_build_object('origem', 'carteira_gerar_alertas', 'vendedor_id', n.vendedor_id)
+         'action_required', 'carteira', '/minha-carteira'
   FROM _carteira_alertas_novos n
   JOIN public.profiles pr ON pr.bitrix_user_id = n.vendedor_id
   GROUP BY pr.id, n.vendedor_id;
   GET DIAGNOSTICS v_n = ROW_COUNT;
   v_notif := v_n;
 
-  INSERT INTO public.notifications (user_id, title, message, type, action_url, metadata)
+  INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
   SELECT g.user_id,
          'Carteira: primeiro contato atrasado',
          concat_ws(' ',
@@ -156,8 +155,7 @@ BEGIN
              sum((NOT n.devolvido)::int) || ' cliente(s) recebido(s) no rodízio sem primeiro contato do vendedor.' END,
            CASE WHEN sum(n.devolvido::int) > 0 THEN
              sum(n.devolvido::int) || ' cliente(s) voltaram para você redistribuir.' END),
-         'carteira', '/minha-carteira',
-         jsonb_build_object('origem', 'carteira_gerar_alertas')
+         'action_required', 'carteira', '/minha-carteira'
   FROM _carteira_alertas_novos n
   CROSS JOIN (SELECT DISTINCT ur.user_id FROM public.user_roles ur WHERE ur.role::text = 'manager') g
   WHERE n.tipo = 'PRIMEIRO_CONTATO'

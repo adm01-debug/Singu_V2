@@ -111,13 +111,12 @@ BEGIN
     v_nome := NULLIF(btrim(COALESCE(p_contact_name, '')), '');
 
     INSERT INTO contacts (
-      user_id, first_name, last_name, full_name, source, tags, notes,
+      user_id, first_name, last_name, source, tags, notes,
       relationship_score, last_interaction_at
     ) VALUES (
       v_responsavel,
       COALESCE(v_nome, 'Contato Zapp'),
       '',
-      v_nome,
       'WHATSAPP',
       ARRAY['cadastro_pendente'],
       LEFT('Cadastro pendente criado pela conversa encerrada no Zapp (WhatsApp). '
@@ -140,7 +139,7 @@ BEGIN
       true,
       false,
       'zapp',
-      'mobile',
+      'celular_corporativo',
       'Criado automaticamente pelo sync do Zapp em ' || NOW()::date
     )
     ON CONFLICT DO NOTHING;
@@ -160,8 +159,8 @@ BEGIN
         || CASE WHEN p_zapp_conversation_id IS NOT NULL
              THEN '. Conversa Zapp: ' || p_zapp_conversation_id ELSE '' END
         || '. Fazer: juntar com o cliente existente ou completar o cadastro.', 2000),
-      'pendente',
-      CASE WHEN v_ambiguous THEN 'alta' ELSE 'normal' END,
+      'pending',
+      CASE WHEN v_ambiguous THEN 'high' ELSE 'medium' END,
       'todo',
       CURRENT_DATE + 2
     )

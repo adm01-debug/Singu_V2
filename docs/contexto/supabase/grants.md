@@ -268,9 +268,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.kudos | anon | SELECT |
 | _dormant.kudos | authenticated | SELECT |
 | _dormant.kudos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| _dormant.lead_history | anon | SELECT |
-| _dormant.lead_history | authenticated | SELECT |
-| _dormant.lead_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | _dormant.lead_routing_log | anon | SELECT |
 | _dormant.lead_routing_log | authenticated | SELECT |
 | _dormant.lead_routing_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1080,6 +1077,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.landing_pages_public | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_assignments | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_assignments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lead_history | authenticated | INSERT, SELECT |
+| public.lead_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_magnet_downloads | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_magnet_downloads | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_magnets | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1626,11 +1625,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_leads_full | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_matriz_filiais | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_matriz_filiais | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_notification_dashboard | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_notification_dashboard | authenticated | SELECT |
 | public.vw_notification_dashboard | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_pending_followups | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_pending_followups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_pending_notifications | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_pending_notifications | authenticated | SELECT |
 | public.vw_pending_notifications | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_pipeline_stats | authenticated | SELECT |
 | public.vw_pipeline_stats | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

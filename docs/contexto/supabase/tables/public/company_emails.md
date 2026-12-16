@@ -115,8 +115,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
-| WITH CHECK | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
+| USING | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
+| WITH CHECK | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
 
 
 ## Triggers

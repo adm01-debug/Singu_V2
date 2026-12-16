@@ -12,7 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.vw_active_alerts, public.vw_notification_dashboard |
+| usada por views | public.vw_active_alerts |
 
 
 ## Colunas

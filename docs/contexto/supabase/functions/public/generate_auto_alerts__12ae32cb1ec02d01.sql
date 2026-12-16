@@ -12,23 +12,27 @@ BEGIN
       USING ERRCODE = 'insufficient_privilege';
   END IF;
   -- Alerta: Clientes VIP sem interação há 60+ dias
-  INSERT INTO alerts (company_id, contact_id, tipo_alerta, titulo, descricao, prioridade)
-  SELECT DISTINCT cu.company_id, NULL, 'churn_risk', 
+  -- alerts.user_id é obrigatório: o alerta vai para o vendedor da carteira (customers.vendedor_id ->
+  -- profiles.bitrix_user_id). Cliente sem vendedor com login não gera alerta (fica com o gestor pela carteira).
+  INSERT INTO alerts (user_id, company_id, contact_id, type, priority, title, message)
+  SELECT DISTINCT ON (cu.company_id) p.id, cu.company_id, NULL, 'churn_risk', 'high',
     'Cliente VIP sem interação',
-    'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text,
-    'high'
+    'Cliente VIP sem interação há mais de 60 dias. Valor total: R$ ' || COALESCE(cu.valor_total_compras, 0)::text
   FROM customers cu
-  WHERE cu.ja_comprou = true 
+  JOIN profiles p ON p.bitrix_user_id = cu.vendedor_id AND p.is_active IS TRUE
+  WHERE cu.ja_comprou = true
   AND cu.cliente_ativado = true
   AND cu.valor_total_compras > 5000
   AND cu.deleted_at IS NULL
+  AND cu.company_id IS NOT NULL
   AND NOT EXISTS (
     SELECT 1 FROM interactions i WHERE i.company_id = cu.company_id AND i.created_at >= now() - interval '60 days'
   )
   AND NOT EXISTS (
-    SELECT 1 FROM alerts a WHERE a.company_id = cu.company_id AND a.tipo_alerta = 'churn_risk' AND a.created_at >= now() - interval '7 days'
-  );
-  
+    SELECT 1 FROM alerts a WHERE a.company_id = cu.company_id AND a.type = 'churn_risk' AND a.created_at >= now() - interval '7 days'
+  )
+  ORDER BY cu.company_id, p.created_at;
+
   GET DIAGNOSTICS alerts_created = ROW_COUNT;
   
   SELECT jsonb_build_object(

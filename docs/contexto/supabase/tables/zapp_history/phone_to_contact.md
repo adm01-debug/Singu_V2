@@ -47,7 +47,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `zapp_history.user_can_access_contact(contact_id)` |
 | WITH CHECK |  |
 
 

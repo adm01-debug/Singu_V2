@@ -91,7 +91,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [_dormant.ip_whitelist](tables/dormant/ip_whitelist.md) | table | sim | 1 | 6 | não |  |
 | [_dormant.known_devices](tables/dormant/known_devices.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.kudos](tables/dormant/kudos.md) | table | sim | 1 | 6 | não |  |
-| [_dormant.lead_history](tables/dormant/lead_history.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.lead_routing_log](tables/dormant/lead_routing_log.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.lead_scores](tables/dormant/lead_scores.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.life_events](tables/dormant/life_events.md) | table | sim | 1 | 19 | não | SINGU: Eventos de vida importantes dos contatos |
@@ -264,15 +263,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cnpj_cache](tables/public/cnpj_cache.md) | table | sim | 1 | 22 | não |  |
 | [public.coaching_scorecards](tables/public/coaching_scorecards.md) | table | sim | 4 | 17 | não |  |
 | [public.cognitive_bias_history](tables/public/cognitive_bias_history.md) | table | sim | 8 | 13 | não | SINGU: Vieses cognitivos detectados em contatos para estratégias de vendas. |
-| [public.commission_rules](tables/public/commission_rules.md) | table | sim | 3 | 10 | não |  |
+| [public.commission_rules](tables/public/commission_rules.md) | table | sim | 2 | 10 | não |  |
 | [public.commissions](tables/public/commissions.md) | table | sim | 5 | 11 | não |  |
 | [public.communication_preferences](tables/public/communication_preferences.md) | table | sim | 8 | 13 | não | SINGU: Dados analíticos de comunicação com taxas de resposta por canal. |
-| [public.companies](tables/public/companies.md) | table | sim | 13 | 86 | sim | Cadastro mestre de organizações do CRM. Uma linha representa uma empresa, que pode atuar como cliente, fornecedor e/ou transportadora conforme os indicadores de papel. Centraliza identificação cadastral, vínculo com Bitrix24, hierarquia empresarial/cooperativista, dados de contato e atributos de qualificação comercial. PK: id. Relacionamentos confirmados: company_addresses.company_id, company_phones.company_id, company_emails.company_id, contacts.company_id, customers.company_id, suppliers.company_id, carriers.company_id e diversas tabelas operacionais apontam para companies.id. Valores monetários e métricas textuais devem ser interpretados conforme a unidade de origem; não inferir moeda ou escala quando não explicitadas. |
+| [public.companies](tables/public/companies.md) | table | sim | 15 | 86 | sim | Cadastro mestre de organizações do CRM. Uma linha representa uma empresa, que pode atuar como cliente, fornecedor e/ou transportadora conforme os indicadores de papel. Centraliza identificação cadastral, vínculo com Bitrix24, hierarquia empresarial/cooperativista, dados de contato e atributos de qualificação comercial. PK: id. Relacionamentos confirmados: company_addresses.company_id, company_phones.company_id, company_emails.company_id, contacts.company_id, customers.company_id, suppliers.company_id, carriers.company_id e diversas tabelas operacionais apontam para companies.id. Valores monetários e métricas textuais devem ser interpretados conforme a unidade de origem; não inferir moeda ou escala quando não explicitadas. |
 | [public.company_addresses](tables/public/company_addresses.md) | table | sim | 6 | 24 | não | Endereços associados a empresas do CRM. Cada registro pertence a uma empresa e pode incluir tipo, endereço postal, coordenadas geográficas e referências de geocodificação. company_id referencia public.companies.id; cidade_ibge referencia public.cidades.ibge_code. A coluna tipo tem um DEFAULT legado cujo conteúdo é ambíguo; não interpretá-lo como lista oficial de categorias sem validar os dados. |
 | [public.company_cadences](tables/public/company_cadences.md) | table | sim | 6 | 11 | não |  |
 | [public.company_cnaes](tables/public/company_cnaes.md) | table | sim | 2 | 7 | não | Vínculo empresa ↔ CNAEs. Cada empresa tem 1 principal (is_principal=true) e N secundários. |
 | [public.company_emails](tables/public/company_emails.md) | table | sim | 6 | 14 | não | Endereços de e-mail associados a empresas, com finalidade, sinalização de principal/verificado e metadados de origem/contexto. Cada registro referencia public.companies.id. |
-| [public.company_phones](tables/public/company_phones.md) | table | sim | 6 | 16 | não | Telefones de empresas com tipo, número normalizado, ramal, departamento e indicadores de principal/WhatsApp. Cada registro referencia public.companies.id. |
+| [public.company_phones](tables/public/company_phones.md) | table | sim | 7 | 16 | não | Telefones de empresas com tipo, número normalizado, ramal, departamento e indicadores de principal/WhatsApp. Cada registro referencia public.companies.id. |
 | [public.company_regime_tributario](tables/public/company_regime_tributario.md) | table | sim | 3 | 12 | não | Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta), com a fonte do dado. Uma linha por empresa e ano-base. |
 | [public.company_rfm_scores](tables/public/company_rfm_scores.md) | table | sim | 5 | 18 | não | SINGU: Scores RFM agregados por empresa |
 | [public.company_social_media](tables/public/company_social_media.md) | table | sim | 2 | 16 | não |  |
@@ -308,7 +307,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_notes](tables/public/contact_notes.md) | table | sim | 4 | 9 | não | ZAPP WEB: Notas rápidas de contato. Criadas pelo painel Contact 360° durante atendimento. FK contacts(id). |
 | [public.contact_objection_scripts](tables/public/contact_objection_scripts.md) | table | sim | 2 | 9 | não |  |
 | [public.contact_personality](tables/public/contact_personality.md) | table | sim | 3 | 21 | não |  |
-| [public.contact_phones](tables/public/contact_phones.md) | table | sim | 7 | 15 | não | Telefones associados a contatos, com tipo, normalização, sinalizadores de principal/WhatsApp/verificação e metadados de origem. Cada registro referencia public.contacts.id. |
+| [public.contact_phones](tables/public/contact_phones.md) | table | sim | 8 | 15 | não | Telefones associados a contatos, com tipo, normalização, sinalizadores de principal/WhatsApp/verificação e metadados de origem. Cada registro referencia public.contacts.id. |
 | [public.contact_predictive_roadmap](tables/public/contact_predictive_roadmap.md) | table | sim | 5 | 10 | não |  |
 | [public.contact_preferences](tables/public/contact_preferences.md) | table | sim | 8 | 13 | não | SINGU: Preferências pessoais de comunicação (canal, horários, restrições). |
 | [public.contact_preferences_audit](tables/public/contact_preferences_audit.md) | table | sim | 1 | 9 | não |  |
@@ -323,11 +322,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_time_analysis_audit](tables/public/contact_time_analysis_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.contact_trigger_preferences](tables/public/contact_trigger_preferences.md) | table | sim | 2 | 16 | não | SINGU: Preferências de gatilhos mentais aprendidas por contato |
 | [public.contact_values](tables/public/contact_values.md) | table | sim | 2 | 11 | não | SINGU: Valores pessoais e profissionais identificados |
-| [public.contacts](tables/public/contacts.md) | table | sim | 14 | 74 | sim | Cadastro de pessoas/contatos comerciais vinculados opcionalmente a uma empresa. Reúne identificação, canais de contato, papéis de compra, atributos comportamentais e dados derivados. PK: id. company_id referencia public.companies.id; duplicate_of referencia public.contacts.id; assigned_by_id referencia public.users.id. Preferir as tabelas contact_emails, contact_phones e contact_social_media para múltiplos canais quando apropriado; não assumir que os campos legados equivalem a essas tabelas. |
+| [public.contacts](tables/public/contacts.md) | table | sim | 16 | 74 | sim | Cadastro de pessoas/contatos comerciais vinculados opcionalmente a uma empresa. Reúne identificação, canais de contato, papéis de compra, atributos comportamentais e dados derivados. PK: id. company_id referencia public.companies.id; duplicate_of referencia public.contacts.id; assigned_by_id referencia public.users.id. Preferir as tabelas contact_emails, contact_phones e contact_social_media para múltiplos canais quando apropriado; não assumir que os campos legados equivalem a essas tabelas. |
 | [public.conversation_analyses](tables/public/conversation_analyses.md) | table | sim | 4 | 23 | não |  |
 | [public.conversation_topics_catalog](tables/public/conversation_topics_catalog.md) | table | sim | 4 | 10 | não |  |
 | [public.conversational_search_cache](tables/public/conversational_search_cache.md) | table | sim | 4 | 8 | não |  |
-| [public.coop_sistemas](tables/public/coop_sistemas.md) | table | sim | 3 | 14 | não |  |
+| [public.coop_sistemas](tables/public/coop_sistemas.md) | table | sim | 2 | 14 | não |  |
 | [public.cooperativa_indicadores_ifdata](tables/public/cooperativa_indicadores_ifdata.md) | table | sim | 2 | 19 | não | Bureau de cooperativas: numeros oficiais do Banco Central (IF.data) por data-base trimestral. APPEND-ONLY: nunca sobrescreve trimestre anterior; correcao entra como nova revisao. Cobre confederacao, central e singular. |
 | [public.crm_alerts](tables/public/crm_alerts.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_automation_logs](tables/public/crm_automation_logs.md) | table | sim | 1 | 10 | não |  |
@@ -396,7 +395,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.email_logs](tables/public/email_logs.md) | table | sim | 2 | 14 | não |  |
 | [public.email_thread_summaries](tables/public/email_thread_summaries.md) | table | sim | 4 | 12 | não |  |
 | [public.email_verifications](tables/public/email_verifications.md) | table | sim | 4 | 17 | não |  |
-| [public.embedding_configs](tables/public/embedding_configs.md) | table | sim | 4 | 11 | não |  |
+| [public.embedding_configs](tables/public/embedding_configs.md) | table | sim | 2 | 11 | não |  |
 | [public.emotional_anchors](tables/public/emotional_anchors.md) | table | sim | 8 | 10 | não | SINGU: Palavras/temas gatilho que desencadeiam reações emocionais específicas. |
 | [public.emotional_states_history](tables/public/emotional_states_history.md) | table | sim | 8 | 9 | não | SINGU: Evolução emocional do contato ao longo das interações. |
 | [public.emotional_trend_snapshots](tables/public/emotional_trend_snapshots.md) | table | sim | 2 | 21 | não | Snapshots periódicos de tendência emocional |
@@ -423,7 +422,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.form_submissions](tables/public/form_submissions.md) | table | sim | 2 | 15 | não |  |
 | [public.forms](tables/public/forms.md) | table | sim | 3 | 15 | não |  |
 | [public.geo_allowed_countries](tables/public/geo_allowed_countries.md) | table | sim | 5 | 6 | não | SINGU: Países permitidos por usuário (ISO 3166-1 alpha-2). Usado se access_security_settings.geo_restriction_enabled=true. |
-| [public.grupos_economicos](tables/public/grupos_economicos.md) | table | sim | 1 | 9 | não | Grupos econômicos (Sicoob, Sicredi, Cresol, etc) |
+| [public.grupos_economicos](tables/public/grupos_economicos.md) | table | sim | 2 | 9 | não | Grupos econômicos (Sicoob, Sicredi, Cresol, etc) |
 | [public.guardrail_ml_logs](tables/public/guardrail_ml_logs.md) | table | sim | 2 | 10 | não |  |
 | [public.handoff_requests](tables/public/handoff_requests.md) | table | sim | 9 | 31 | não | SINGU: Fila de handoff SDR→Closer com qualificação BANT (Budget/Authority/Need/Timing), SLA de aceite de 4h (configurável) e tracking completo. Estados: pending → accepted/rejected/expired. |
 | [public.health_alert_settings](tables/public/health_alert_settings.md) | table | sim | 8 | 12 | não | SINGU: Config de alertas de saúde por usuário. Thresholds e canais de notificação. |
@@ -450,6 +449,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.landing_page_submissions](tables/public/landing_page_submissions.md) | table | sim | 7 | 29 | não | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. |
 | [public.landing_pages](tables/public/landing_pages.md) | table | sim | 7 | 29 | não | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. |
 | [public.lead_assignments](tables/public/lead_assignments.md) | table | sim | 9 | 23 | não | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. |
+| [public.lead_history](tables/public/lead_history.md) | table | sim | 2 | 10 | não |  |
 | [public.lead_magnet_downloads](tables/public/lead_magnet_downloads.md) | table | sim | 3 | 10 | não |  |
 | [public.lead_magnets](tables/public/lead_magnets.md) | table | sim | 2 | 16 | não |  |
 | [public.lead_routing_rules](tables/public/lead_routing_rules.md) | table | sim | 9 | 16 | não | SINGU: Regras configuráveis de roteamento de leads (round-robin, ponderado, por território/indústria/fonte). Prioridade define ordem de avaliação. role_filter e team_pool definem o universo elegível. |
@@ -511,7 +511,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.portfolio_settings](tables/public/portfolio_settings.md) | table | sim | 4 | 5 | não |  |
 | [public.pre_contact_briefings](tables/public/pre_contact_briefings.md) | table | sim | 2 | 30 | não |  |
 | [public.product_novelties](tables/public/product_novelties.md) | table | sim | 2 | 13 | não | Ciclo de vida do selo NOVO. Pipeline popula via fn_populate_novelties_from_supplier. Trigger sincroniza products.is_new automaticamente. |
-| [public.products](tables/public/products.md) | table | sim | 1 | 14 | não | Catálogo de produtos/serviços comercializados. Contém SKU, preço, custo, estoque e metadados. PK: id; SKU é opcional e UNIQUE. Relaciona-se a itens de oportunidade por public.deal_items.product_id e a novidades por public.product_novelties.product_id. |
+| [public.products](tables/public/products.md) | table | sim | 2 | 14 | não | Catálogo de produtos/serviços comercializados. Contém SKU, preço, custo, estoque e metadados. PK: id; SKU é opcional e UNIQUE. Relaciona-se a itens de oportunidade por public.deal_items.product_id e a novidades por public.product_novelties.product_id. |
 | [public.profiles](tables/public/profiles.md) | table | sim | 8 | 26 | não | SINGU: Perfis de usuários do sistema, vinculados ao Supabase Auth |
 | [public.proposals](tables/public/proposals.md) | table | sim | 5 | 22 | não | Propostas comerciais/orçamentos vinculados opcionalmente a empresa, contato e oportunidade. Mantém totais, desconto, estado do ciclo de envio/resposta, validade e itens em JSONB. PK: id. Relacionamentos: company_id → public.companies.id; contact_id → public.contacts.id; deal_id → public.deals.id; user_id → public.profiles.id. |
 | [public.proximo_passo_feedback](tables/public/proximo_passo_feedback.md) | table | sim | 3 | 9 | não |  |
@@ -544,7 +544,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.rpc_plan_snapshots](tables/public/rpc_plan_snapshots.md) | table | sim | 2 | 9 | não |  |
 | [public.sales](tables/public/sales.md) | table | sim | 2 | 13 | não | Registro simplificado de venda/atividade comercial legado, com nome de cliente e produto como snapshots textuais, valor e estado do ciclo comercial. Não confundir com public.deals, que é a entidade de oportunidade vinculada a company/contact. PK: id; salesperson_id → public.salespeople.id; deleted_by → auth.users.id. |
 | [public.sales_activities](tables/public/sales_activities.md) | table | sim | 2 | 12 | não |  |
-| [public.sales_cadences](tables/public/sales_cadences.md) | table | sim | 3 | 9 | não |  |
+| [public.sales_cadences](tables/public/sales_cadences.md) | table | sim | 2 | 9 | não |  |
 | [public.sales_forecasts](tables/public/sales_forecasts.md) | table | sim | 1 | 10 | não |  |
 | [public.sales_goals](tables/public/sales_goals.md) | table | sim | 4 | 9 | não |  |
 | [public.sales_opportunities](tables/public/sales_opportunities.md) | table | sim | 2 | 17 | não |  |
@@ -575,14 +575,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 6 | 22 | não | SINGU: Passos individuais de uma sequência. Ordem via step_number. Delay em dias+horas. Canal: email/whatsapp/sms/call/linkedin/task/wait. |
 | [public.sequences](tables/public/sequences.md) | table | sim | 5 | 30 | não | SINGU: Sequências (cadências) multi-canal de contato. Mãe dos steps individuais em sequence_steps. |
 | [public.shared_interests](tables/public/shared_interests.md) | table | sim | 3 | 14 | não |  |
-| [public.sla_rules](tables/public/sla_rules.md) | table | sim | 3 | 9 | não |  |
+| [public.sla_rules](tables/public/sla_rules.md) | table | sim | 2 | 9 | não |  |
 | [public.sla_violations](tables/public/sla_violations.md) | table | sim | 6 | 10 | não |  |
 | [public.sleight_of_mouth_examples](tables/public/sleight_of_mouth_examples.md) | table | sim | 2 | 11 | não |  |
 | [public.sleight_of_mouth_patterns](tables/public/sleight_of_mouth_patterns.md) | table | sim | 2 | 16 | não |  |
 | [public.sm_upload_mapping](tables/public/sm_upload_mapping.md) | table | sim | 1 | 7 | não |  |
 | [public.smart_notifications](tables/public/smart_notifications.md) | table | sim | 4 | 21 | sim |  |
 | [public.smart_reminders](tables/public/smart_reminders.md) | table | sim | 2 | 25 | não | Lembretes inteligentes com contexto |
-| [public.smart_segments](tables/public/smart_segments.md) | table | sim | 1 | 11 | não |  |
+| [public.smart_segments](tables/public/smart_segments.md) | table | sim | 2 | 11 | não |  |
 | [public.sms_campaign_recipients](tables/public/sms_campaign_recipients.md) | table | sim | 8 | 18 | não | SINGU: Destinatários individuais de sms_campaigns. |
 | [public.sms_campaigns](tables/public/sms_campaigns.md) | table | sim | 5 | 21 | não | SINGU: Campanhas de SMS com provider configurável, segmentação e tracking de custo. |
 | [public.sms_opt_outs](tables/public/sms_opt_outs.md) | table | sim | 5 | 10 | não | SINGU: Lista de telefones que fizeram opt-out de SMS (compliance LGPD). Check obrigatório antes de envio. |
@@ -619,7 +619,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trigger_channel_effectiveness](tables/public/trigger_channel_effectiveness.md) | table | sim | 8 | 23 | não |  |
 | [public.trigger_intensity_history](tables/public/trigger_intensity_history.md) | table | sim | 6 | 22 | não | SINGU: Histórico temporal de intensidade dos gatilhos mentais aplicados por contato. Trackeia escalação progressiva (1-5) para analytics de quais níveis converteram. Append-only. is_escalation e reached_max_intensity são computed. |
 | [public.trigger_templates](tables/public/trigger_templates.md) | table | sim | 9 | 14 | não | Templates prontos utilizando gatilhos mentais de Cialdini |
-| [public.trigger_types](tables/public/trigger_types.md) | table | sim | 4 | 18 | não | SINGU: Catálogo de tipos de gatilhos mentais |
+| [public.trigger_types](tables/public/trigger_types.md) | table | sim | 2 | 18 | não | SINGU: Catálogo de tipos de gatilhos mentais |
 | [public.trigger_usage_history](tables/public/trigger_usage_history.md) | table | sim | 8 | 24 | não |  |
 | [public.trigger_usage_log](tables/public/trigger_usage_log.md) | table | sim | 2 | 15 | não | SINGU: Log de uso de gatilhos mentais e seus resultados |
 | [public.uapi_sessions](tables/public/uapi_sessions.md) | table | sim | 1 | 28 | não | Sessões UAPI Lalamove - tokens e credenciais para integração com br-uapi.lalamove.com |

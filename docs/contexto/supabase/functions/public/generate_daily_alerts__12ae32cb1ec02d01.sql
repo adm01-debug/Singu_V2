@@ -24,10 +24,10 @@ BEGIN
       AND COALESCE(i.followup_concluido, false) = false;
 
     IF v_count > 0 THEN
-      INSERT INTO notifications (user_id, type, title, message, entity_type, priority)
+      INSERT INTO notifications (user_id, type, title, message, entity_type)
       SELECT v_user.id, 'warning', 'Follow-ups Atrasados',
         'Você tem ' || v_count || ' follow-ups atrasados. Regularize hoje!',
-        'interaction', 'high'
+        'interaction'
       WHERE NOT EXISTS (
         SELECT 1 FROM notifications n
         WHERE n.user_id = v_user.id
@@ -45,10 +45,10 @@ BEGIN
       AND status = 'pending';
 
     IF v_count > 0 THEN
-      INSERT INTO notifications (user_id, type, title, message, entity_type, priority)
+      INSERT INTO notifications (user_id, type, title, message, entity_type)
       SELECT v_user.id, 'warning', 'Tarefas Vencidas',
         'Você tem ' || v_count || ' tarefas vencidas. Revise suas prioridades!',
-        'task', 'high'
+        'task'
       WHERE NOT EXISTS (
         SELECT 1 FROM notifications n
         WHERE n.user_id = v_user.id
@@ -66,10 +66,10 @@ BEGIN
       AND d.updated_at < NOW() - INTERVAL '7 days';
 
     IF v_count > 0 THEN
-      INSERT INTO notifications (user_id, type, title, message, entity_type, priority)
+      INSERT INTO notifications (user_id, type, title, message, entity_type)
       SELECT v_user.id, 'info', 'Deals Parados',
         v_count || ' deals sem movimentação há mais de 7 dias.',
-        'deal', 'medium'
+        'deal'
       WHERE NOT EXISTS (
         SELECT 1 FROM notifications n
         WHERE n.user_id = v_user.id

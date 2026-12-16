@@ -115,9 +115,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | _dormant.known_devices.known_devices_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | _dormant.kudos.kudos_from_salesperson_id_fkey | FK sem índice nas colunas ['from_salesperson_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | _dormant.kudos.kudos_to_salesperson_id_fkey | FK sem índice nas colunas ['to_salesperson_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | _dormant.lead_history.lead_history_lead_id_fkey | FK sem índice nas colunas ['lead_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | _dormant.lead_history.lead_history_stage_anterior_id_fkey | FK sem índice nas colunas ['stage_anterior_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | _dormant.lead_history.lead_history_stage_novo_id_fkey | FK sem índice nas colunas ['stage_novo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | _dormant.lead_routing_log.lead_routing_log_client_id_fkey | FK sem índice nas colunas ['client_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | _dormant.lead_routing_log.lead_routing_log_from_salesperson_id_fkey | FK sem índice nas colunas ['from_salesperson_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | _dormant.lead_routing_log.lead_routing_log_to_salesperson_id_fkey | FK sem índice nas colunas ['to_salesperson_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -280,6 +277,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.emotional_trend_snapshots.emotional_trend_snapshots_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_assignments.lead_assignments_previous_owner_fkey | FK sem índice nas colunas ['previous_owner']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_assignments.lead_assignments_routing_rule_id_fkey | FK sem índice nas colunas ['routing_rule_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lead_history.lead_history_stage_anterior_id_fkey | FK sem índice nas colunas ['stage_anterior_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lead_history.lead_history_stage_novo_id_fkey | FK sem índice nas colunas ['stage_novo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_magnets.lead_magnets_form_id_fkey | FK sem índice nas colunas ['form_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_routing_rules.lead_routing_rules_fallback_rule_id_fkey | FK sem índice nas colunas ['fallback_rule_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_score_threshold_log.lead_score_threshold_log_automation_id_fkey | FK sem índice nas colunas ['automation_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

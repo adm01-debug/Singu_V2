@@ -4120,7 +4120,7 @@ SELECT matriz.id AS matriz_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.inactivity_alerts, _dormant.notifications, public.contacts, public.digest_history, public.notification_settings, public.profiles, public.smart_reminders |
+| depende de | public.contacts, public.digest_history, public.inactivity_alerts, public.notification_settings, public.notifications, public.profiles, public.smart_reminders |
 | populada | n/a |
 | comentário |  |
 
@@ -4129,11 +4129,11 @@ SELECT matriz.id AS matriz_id,
 SELECT p.id AS user_id,
     p.email,
     ( SELECT count(*) AS count
-           FROM _dormant.notifications n
-          WHERE n.user_id = p.id AND n.is_read = false AND n.is_dismissed = false) AS unread_notifications,
+           FROM notifications n
+          WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false) AS unread_notifications,
     ( SELECT count(*) AS count
-           FROM _dormant.notifications n
-          WHERE n.user_id = p.id AND n.is_read = false AND n.category::text = 'urgent'::text) AS urgent_notifications,
+           FROM notifications n
+          WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false AND (n.type = ANY (ARRAY['error'::text, 'action_required'::text]))) AS urgent_notifications,
     ( SELECT count(*) AS count
            FROM smart_reminders sr
           WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND date(sr.remind_at) = CURRENT_DATE) AS todays_reminders,
@@ -4141,15 +4141,15 @@ SELECT p.id AS user_id,
            FROM smart_reminders sr
           WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND sr.remind_at < now()) AS overdue_reminders,
     ( SELECT count(*) AS count
-           FROM _dormant.inactivity_alerts ia
+           FROM inactivity_alerts ia
              JOIN contacts c ON ia.contact_id = c.id
-          WHERE ia.status::text = 'active'::text) AS active_alerts,
-    ( SELECT max(notifications.created_at) AS max
-           FROM _dormant.notifications
-          WHERE notifications.user_id = p.id) AS last_notification,
-    ( SELECT max(digest_history.sent_at) AS max
-           FROM digest_history
-          WHERE digest_history.user_id = p.id) AS last_digest,
+          WHERE ia.status = 'active'::text) AS active_alerts,
+    ( SELECT max(n.created_at) AS max
+           FROM notifications n
+          WHERE n.user_id = p.id) AS last_notification,
+    ( SELECT max(dh.sent_at) AS max
+           FROM digest_history dh
+          WHERE dh.user_id = p.id) AS last_digest,
     ns.email_enabled,
     ns.push_enabled,
     ns.daily_digest_enabled,
@@ -4228,7 +4228,7 @@ SELECT i.id AS interaction_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.notifications, public.companies, public.contacts |
+| depende de | public.companies, public.contacts, public.notifications |
 | populada | n/a |
 | comentário |  |
 
@@ -4236,41 +4236,55 @@ SELECT i.id AS interaction_id,
 ```sql
 SELECT n.id,
     n.user_id,
-    n.notification_type,
-    n.category,
-    n.priority,
-    n.title,
+    n.type::character varying(50) AS notification_type,
+    'normal'::character varying(50) AS category,
+        CASE n.type
+            WHEN 'error'::text THEN 1
+            WHEN 'action_required'::text THEN 2
+            WHEN 'warning'::text THEN 3
+            ELSE 5
+        END AS priority,
+    n.title::character varying(255) AS title,
     n.message,
-    n.icon,
-    n.contact_id,
+    NULL::character varying(50) AS icon,
+        CASE
+            WHEN n.entity_type = 'contact'::text THEN n.entity_id
+            ELSE NULL::uuid
+        END AS contact_id,
     COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name,
-    n.company_id,
+        CASE
+            WHEN n.entity_type = 'company'::text THEN n.entity_id
+            ELSE NULL::uuid
+        END AS company_id,
     COALESCE(co.nome_crm, co.razao_social) AS company_name,
     n.action_url,
-    n.action_label,
-    n.scheduled_for,
+    NULL::character varying(100) AS action_label,
+    n.created_at AS scheduled_for,
     n.created_at,
     EXTRACT(epoch FROM now() - n.created_at) / 3600::numeric AS hours_ago,
-        CASE n.category
-            WHEN 'urgent'::text THEN '🔴'::text
-            WHEN 'important'::text THEN '🟠'::text
-            WHEN 'normal'::text THEN '🔵'::text
-            ELSE '⚪'::text
+        CASE n.type
+            WHEN 'error'::text THEN '🔴'::text
+            WHEN 'action_required'::text THEN '🟠'::text
+            ELSE '🔵'::text
         END AS priority_icon,
-        CASE n.notification_type
-            WHEN 'follow_up'::text THEN '📞 Follow-up'::text
-            WHEN 'meeting'::text THEN '📅 Reunião'::text
-            WHEN 'alert'::text THEN '⚠️ Alerta'::text
-            WHEN 'churn_risk'::text THEN '🚨 Risco Churn'::text
-            WHEN 'closing_opportunity'::text THEN '🎯 Oportunidade'::text
-            WHEN 'birthday'::text THEN '🎂 Aniversário'::text
-            ELSE '📌 '::text || n.notification_type::text
+        CASE n.type
+            WHEN 'warning'::text THEN '⚠️ Alerta'::text
+            WHEN 'action_required'::text THEN '🎯 Ação necessária'::text
+            WHEN 'error'::text THEN '🚨 Erro'::text
+            WHEN 'success'::text THEN '✅ Concluído'::text
+            ELSE '📌 Aviso'::text
         END AS type_label
-   FROM _dormant.notifications n
-     LEFT JOIN contacts c ON n.contact_id = c.id
-     LEFT JOIN companies co ON n.company_id = co.id
-  WHERE n.is_read = false AND n.is_dismissed = false AND (n.expires_at IS NULL OR n.expires_at > now()) AND n.scheduled_for <= now()
-  ORDER BY n.priority, n.created_at DESC;
+   FROM notifications n
+     LEFT JOIN contacts c ON n.entity_type = 'contact'::text AND c.id = n.entity_id
+     LEFT JOIN companies co ON n.entity_type = 'company'::text AND co.id = n.entity_id
+  WHERE COALESCE(n.is_read, false) = false
+  ORDER BY (
+        CASE n.type
+            WHEN 'error'::text THEN 1
+            WHEN 'action_required'::text THEN 2
+            WHEN 'warning'::text THEN 3
+            ELSE 5
+        END), n.created_at DESC;
 ```
 
 ## public.vw_pipeline_stats (view)

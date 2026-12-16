@@ -65,6 +65,16 @@
 | USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
+### `activity_feed_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |
+| WITH CHECK |  |
+
 ### `activity_feed_insert`
 
 | campo | valor |
@@ -74,16 +84,6 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
-
-### `activity_feed_read_authenticated`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `true` |
-| WITH CHECK |  |
 
 ### `activity_feed_select`
 

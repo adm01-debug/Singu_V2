@@ -12820,136 +12820,6 @@
         "nullable": false,
         "position": 1,
         "schema": "_dormant",
-        "table": "lead_history",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "lead_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "campo",
-        "nullable": false,
-        "position": 3,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "character varying(100)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "valor_anterior",
-        "nullable": true,
-        "position": 4,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "valor_novo",
-        "nullable": true,
-        "position": 5,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "stage_anterior_id",
-        "nullable": true,
-        "position": 6,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "stage_novo_id",
-        "nullable": true,
-        "position": 7,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "changed_by",
-        "nullable": true,
-        "position": 8,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "changed_at",
-        "nullable": true,
-        "position": 9,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "observacao",
-        "nullable": true,
-        "position": 10,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "_dormant",
         "table": "lead_routing_log",
         "type": "uuid"
       },
@@ -75430,6 +75300,136 @@
         "schema": "public",
         "table": "lead_assignments",
         "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "character varying(100)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_anterior",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_novo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stage_anterior_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stage_novo_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_by",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "text"
       },
       {
         "comment": null,
@@ -156978,80 +156978,6 @@
       },
       {
         "columns": [
-          "lead_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE",
-        "name": "lead_history_lead_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "leads",
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "lead_history_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "stage_anterior_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (stage_anterior_id) REFERENCES pipeline_stages(id)",
-        "name": "lead_history_stage_anterior_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "pipeline_stages",
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "stage_novo_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (stage_novo_id) REFERENCES pipeline_stages(id)",
-        "name": "lead_history_stage_novo_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "pipeline_stages",
-        "schema": "_dormant",
-        "table": "lead_history",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "client_id"
         ],
         "deferrable": false,
@@ -166376,8 +166302,8 @@
       },
       {
         "columns": [
-          "expira_em",
-          "protegida_em"
+          "protegida_em",
+          "expira_em"
         ],
         "deferrable": false,
         "definition": "CHECK (expira_em > protegida_em)",
@@ -167191,8 +167117,8 @@
       },
       {
         "columns": [
-          "matriz_id",
-          "id"
+          "id",
+          "matriz_id"
         ],
         "deferrable": false,
         "definition": "CHECK (matriz_id IS NULL OR matriz_id <> id)",
@@ -172853,11 +172779,11 @@
       },
       {
         "columns": [
-          "status",
-          "survey_type",
           "score",
           "nps_score",
-          "ces_score"
+          "ces_score",
+          "survey_type",
+          "status"
         ],
         "deferrable": false,
         "definition": "CHECK (status <> 'answered'::text OR\nCASE survey_type\n    WHEN 'csat'::text THEN score IS NOT NULL\n    WHEN 'nps'::text THEN nps_score IS NOT NULL\n    WHEN 'ces'::text THEN ces_score IS NOT NULL\n    WHEN 'custom'::text THEN true\n    ELSE false\nEND)",
@@ -174192,8 +174118,8 @@
       },
       {
         "columns": [
-          "is_active",
-          "table_name"
+          "table_name",
+          "is_active"
         ],
         "deferrable": false,
         "definition": "CHECK (NOT is_active OR (table_name <> ALL (ARRAY['interactions'::text, 'interactions_audit'::text, 'whatsapp_messages'::text, 'call_logs'::text])))",
@@ -176712,8 +176638,8 @@
       {
         "columns": [
           "from_type",
-          "to_type",
           "from_id",
+          "to_type",
           "to_id"
         ],
         "deferrable": false,
@@ -176731,8 +176657,8 @@
       },
       {
         "columns": [
-          "ended_at",
-          "started_at"
+          "started_at",
+          "ended_at"
         ],
         "deferrable": false,
         "definition": "CHECK (ended_at IS NULL OR started_at IS NULL OR ended_at >= started_at)",
@@ -178094,8 +178020,8 @@
       {
         "columns": [
           "is_active",
-          "require_signature",
-          "webhook_secret"
+          "webhook_secret",
+          "require_signature"
         ],
         "deferrable": false,
         "definition": "CHECK (NOT is_active OR require_signature AND webhook_secret IS NOT NULL AND length(webhook_secret) >= 32)",
@@ -179032,6 +178958,80 @@
         "schema": "public",
         "table": "lead_assignments",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "lead_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE",
+        "name": "lead_history_lead_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "leads",
+        "schema": "public",
+        "table": "lead_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "lead_history_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_history",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "stage_anterior_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (stage_anterior_id) REFERENCES pipeline_stages(id)",
+        "name": "lead_history_stage_anterior_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pipeline_stages",
+        "schema": "public",
+        "table": "lead_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "stage_novo_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (stage_novo_id) REFERENCES pipeline_stages(id)",
+        "name": "lead_history_stage_novo_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pipeline_stages",
+        "schema": "public",
+        "table": "lead_history",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -182160,8 +182160,8 @@
       },
       {
         "columns": [
-          "status",
           "is_active",
+          "status",
           "bloqueada_em",
           "motivo_bloqueio"
         ],
@@ -182199,10 +182199,10 @@
       },
       {
         "columns": [
-          "gravacao_url",
-          "gravacao_plataforma",
           "status",
+          "gravacao_url",
           "gravacao_arquivo",
+          "gravacao_plataforma",
           "gravacao_realizada_em",
           "gravacao_registrada_por",
           "gravacao_registrada_em"
@@ -182290,13 +182290,13 @@
       },
       {
         "columns": [
+          "created_by",
           "status",
           "titular_documento",
           "liberada_em",
+          "gravacao_registrada_por",
           "validada_por",
-          "validada_em",
-          "created_by",
-          "gravacao_registrada_por"
+          "validada_em"
         ],
         "deferrable": false,
         "definition": "CHECK (status <> 'validada'::text OR titular_documento IS NOT NULL AND liberada_em IS NOT NULL AND validada_por IS NOT NULL AND validada_em IS NOT NULL AND validada_em >= liberada_em AND validada_por IS DISTINCT FROM created_by AND validada_por IS DISTINCT FROM gravacao_registrada_por)",
@@ -191643,8 +191643,8 @@
       },
       {
         "columns": [
-          "period_end",
-          "period_start"
+          "period_start",
+          "period_end"
         ],
         "deferrable": false,
         "definition": "CHECK (period_end >= period_start)",
@@ -192586,8 +192586,8 @@
       },
       {
         "columns": [
-          "content",
-          "message_type"
+          "message_type",
+          "content"
         ],
         "deferrable": false,
         "definition": "CHECK (content IS NOT NULL OR (message_type = ANY (ARRAY['audio'::text, 'image'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'contact'::text])))",
@@ -193571,6 +193571,15 @@
           "jobid": 4886,
           "jobname": "singu-edge-connection-anomaly-detector",
           "schedule": "27 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.refresh_daily_kpis(); SELECT public.refresh_daily_stats();",
+          "database": "postgres",
+          "jobid": 4956,
+          "jobname": "singu-reporting-kpis-diario",
+          "schedule": "50 3 * * *",
           "username": "postgres"
         }
       ]
@@ -194814,7 +194823,7 @@
             "public.calculate_emotional_trend",
             "public.calculate_eq_score",
             "public.check_relationship_consistency",
-            "public.create_notification",
+            "public.create_notification_legado",
             "public.create_smart_reminder",
             "public.generate_pre_contact_briefing",
             "public.get_best_closing_moment",
@@ -195446,9 +195455,17 @@
             {
               "file": "supabase/migrations/20261213204500_libera_funcoes_do_resumo_operacional.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 22,
           "cron": [],
           "db": [
             "public.add_company_tag",
@@ -195473,6 +195490,7 @@
             "public.create_interaction_template",
             "public.create_meeting",
             "public.create_notification",
+            "public.create_notification_legado",
             "public.create_proposal",
             "public.create_reminder",
             "public.create_reminder_vinculos",
@@ -198658,9 +198676,13 @@
             {
               "file": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.sync_interaction_from_zapp",
@@ -199092,7 +199114,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "d99d9d0e7ee030ea",
+        "definition_sha": "8fee51c12a7d6032",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -199110,8 +199132,13 @@
       {
         "args": "p_busca text, p_filtro text, p_limit integer, p_offset integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -202605,47 +202632,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_user_id uuid, p_type character varying, p_title character varying, p_message text, p_category character varying, p_contact_id uuid, p_action_url text, p_action_label character varying, p_metadata jsonb",
-        "callers": {
-          "code": [
-            {
-              "file": "src/hooks/useAgendaDocumentos.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
-              "hits": 2
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [
-            "public.trigger_notify_deal_changes"
-          ],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "ad592db097fa5ec3",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "create_notification",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_user_id uuid, p_type text, p_title text, p_message text, p_entity_type text, p_entity_id uuid, p_action_url text",
         "callers": {
           "code": [
@@ -202656,9 +202642,13 @@
             {
               "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trigger_notify_deal_changes"
@@ -202679,6 +202669,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "create_notification",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_type character varying, p_title character varying, p_message text, p_category character varying, p_contact_id uuid, p_action_url text, p_action_label character varying, p_metadata jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "9f315efe1f29bc30",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "create_notification_legado",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -207676,6 +207696,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
+              "hits": 21
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RLS: ids das empresas da carteira do próprio chamador (customers.vendedor_id = fn_usuario_app_id() e proteções ativas). Regra do dono de 06/12/2026.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "bf624ab552e37fb7",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_carteira_minhas_empresas",
+        "owner": "postgres",
+        "returns": "SETOF uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_customer_ids uuid[]",
         "callers": {
           "code": [
@@ -207690,9 +207745,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -207734,9 +207793,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -209339,9 +209402,13 @@
             {
               "file": "supabase/migrations/20261216090000_rodizio_tetos_ajustaveis.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -210034,9 +210101,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -210045,7 +210116,8 @@
             "public.carteira_minhas_vagas",
             "public.carteira_pesquisar_existencia",
             "public.carteira_proteger",
-            "public.carteira_selos"
+            "public.carteira_selos",
+            "public.fn_carteira_minhas_empresas"
           ],
           "triggers": [],
           "views": []
@@ -211046,7 +211118,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "77319d2b2229e160",
+        "definition_sha": "4b6accaf28feff11",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211113,7 +211185,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5c905ee23941f048",
+        "definition_sha": "bf1e402341f973ce",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231291,7 +231363,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 124,
+          "code_total_files": 126,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -232868,7 +232940,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a10407e6ed8728b7",
+        "definition_sha": "24ca2f6c843063cc",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -236424,9 +236496,13 @@
             {
               "file": "supabase/migrations/20261214030000_interacao_zapp_cria_cadastro_pendente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.calculate_all_rfm",
@@ -236697,9 +236773,16 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
+          "code": [
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "4956:singu-reporting-kpis-diario"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -236710,7 +236793,7 @@
         ],
         "definition": null,
         "definition_sha": "1dc263dbb4a13f3a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -236727,9 +236810,16 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
+          "code": [
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "4956:singu-reporting-kpis-diario"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -236740,7 +236830,7 @@
         ],
         "definition": null,
         "definition_sha": "5e7cb4577ede59f7",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -237200,7 +237290,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "30f68ae9735d8d79",
+        "definition_sha": "84df66b18720ce1c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -242312,7 +242402,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9b451540895b356b",
+        "definition_sha": "8ad3598408645151",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -246657,9 +246747,13 @@
             {
               "file": "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.ingest_zapp_whatsapp_messages",
@@ -252297,9 +252391,13 @@
             {
               "file": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "zapp_history.get_contact_intelligence_v2"
@@ -254456,24 +254554,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "_dormant",
           "table": "kudos"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "SELECT",
-          "schema": "_dormant",
-          "table": "lead_history"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "_dormant",
-          "table": "lead_history"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "_dormant",
-          "table": "lead_history"
         },
         {
           "grantee": "anon",
@@ -259331,6 +259411,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "INSERT, SELECT",
+          "schema": "public",
+          "table": "lead_history"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "lead_history"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "lead_magnet_downloads"
@@ -262607,7 +262699,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "vw_notification_dashboard"
         },
@@ -262631,7 +262723,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "vw_pending_notifications"
         },
@@ -266319,20 +266411,6 @@
         "predicate": null,
         "schema": "_dormant",
         "table": "kudos"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX lead_history_pkey ON _dormant.lead_history USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "lead_history_pkey",
-        "predicate": null,
-        "schema": "_dormant",
-        "table": "lead_history"
       },
       {
         "columns": [
@@ -279689,6 +279767,34 @@
       },
       {
         "columns": [
+          "lead_id"
+        ],
+        "definition": "CREATE INDEX idx_lead_history_lead_id ON public.lead_history USING btree (lead_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_lead_history_lead_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_history"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_history_pkey ON public.lead_history USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_history_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_history"
+      },
+      {
+        "columns": [
           "magnet_id"
         ],
         "definition": "CREATE INDEX idx_lmd_magnet ON public.lead_magnet_downloads USING btree (magnet_id)",
@@ -290318,24 +290424,6 @@
       },
       {
         "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['lead_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "_dormant.lead_history.lead_history_lead_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['stage_anterior_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "_dormant.lead_history.lead_history_stage_anterior_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['stage_novo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "_dormant.lead_history.lead_history_stage_novo_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['client_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "_dormant.lead_routing_log.lead_routing_log_client_id_fkey",
         "severity": "BAIXA"
@@ -291304,6 +291392,18 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['routing_rule_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.lead_assignments.lead_assignments_routing_rule_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['stage_anterior_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.lead_history.lead_history_stage_anterior_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['stage_novo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.lead_history.lead_history_stage_novo_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -300882,6 +300982,21 @@
         "name": "whatsapp_phone_key_volta_ao_authenticated",
         "statements": null,
         "version": "20261216190000"
+      },
+      {
+        "name": "lote2_auditoria_alertas_acesso_kpis",
+        "statements": null,
+        "version": "20261216200000"
+      },
+      {
+        "name": "funcoes_que_existiam_so_na_producao",
+        "statements": null,
+        "version": "20261216210000"
+      },
+      {
+        "name": "carteira_visibilidade_do_vendedor",
+        "statements": null,
+        "version": "20261216220000"
       }
     ],
     "policies": [
@@ -302571,19 +302686,6 @@
         ],
         "schema": "_dormant",
         "table": "kudos",
-        "using": "false",
-        "with_check": "false"
-      },
-      {
-        "cmd": "ALL",
-        "name": "dormant_deny_all_lead_history",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "anon",
-          "authenticated"
-        ],
-        "schema": "_dormant",
-        "table": "lead_history",
         "using": "false",
         "with_check": "false"
       },
@@ -304810,6 +304912,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "activity_feed_gestor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "activity_feed",
+        "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "activity_feed_insert",
         "permissive": "PERMISSIVE",
@@ -304820,18 +304934,6 @@
         "table": "activity_feed",
         "using": null,
         "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "activity_feed_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "activity_feed",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -306971,18 +307073,6 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "commission_rules_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "commission_rules",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
-      },
-      {
         "cmd": "SELECT",
         "name": "commission_rules_read_authenticated",
         "permissive": "PERMISSIVE",
@@ -307200,6 +307290,30 @@
       },
       {
         "cmd": "SELECT",
+        "name": "companies_carteira_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "companies",
+        "using": "(id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "companies_carteira_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "companies",
+        "using": "(id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))",
+        "with_check": "(id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))"
+      },
+      {
+        "cmd": "SELECT",
         "name": "companies_gestor_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -307375,8 +307489,8 @@
         ],
         "schema": "public",
         "table": "company_addresses",
-        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))",
-        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))"
+        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))"
       },
       {
         "cmd": "ALL",
@@ -307543,8 +307657,20 @@
         ],
         "schema": "public",
         "table": "company_emails",
-        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))",
-        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))"
+        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_emails.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "company_phones_carteira",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "company_phones",
+        "using": "(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))",
+        "with_check": "(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))"
       },
       {
         "cmd": "DELETE",
@@ -307615,8 +307741,8 @@
         ],
         "schema": "public",
         "table": "company_phones",
-        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))",
-        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))"
+        "using": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))"
       },
       {
         "cmd": "ALL",
@@ -308671,8 +308797,8 @@
         ],
         "schema": "public",
         "table": "contact_emails",
-        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))",
-        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))"
+        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)) OR (EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)) OR (EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_emails.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))))))"
       },
       {
         "cmd": "ALL",
@@ -308987,6 +309113,18 @@
         "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_personality.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
       },
       {
+        "cmd": "ALL",
+        "name": "contact_phones_carteira",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_phones",
+        "using": "(EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))))"
+      },
+      {
         "cmd": "DELETE",
         "name": "contact_phones_delete",
         "permissive": "PERMISSIVE",
@@ -309067,8 +309205,8 @@
         ],
         "schema": "public",
         "table": "contact_phones",
-        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))",
-        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))"
+        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)) OR (EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)) OR (EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))))))"
       },
       {
         "cmd": "ALL",
@@ -309756,6 +309894,30 @@
       },
       {
         "cmd": "SELECT",
+        "name": "contacts_carteira_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contacts",
+        "using": "((deleted_at IS NULL) AND (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "contacts_carteira_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contacts",
+        "using": "((deleted_at IS NULL) AND (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))",
+        "with_check": "(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))"
+      },
+      {
+        "cmd": "SELECT",
         "name": "contacts_compartilhado_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -310017,18 +310179,6 @@
         "table": "coop_sistemas",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "coop_sistemas_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "coop_sistemas",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
       },
       {
         "cmd": "SELECT",
@@ -312755,44 +312905,20 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "embedding_configs_delete",
+        "cmd": "ALL",
+        "name": "embedding_configs_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "embedding_configs",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "embedding_configs_insert",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "embedding_configs",
-        "using": null,
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
+        "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)",
+        "with_check": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)"
       },
       {
         "cmd": "SELECT",
         "name": "embedding_configs_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "embedding_configs",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "embedding_configs_update",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -313885,7 +314011,19 @@
       },
       {
         "cmd": "ALL",
-        "name": "grupos_economicos_all",
+        "name": "grupos_economicos_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "grupos_economicos",
+        "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)",
+        "with_check": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "grupos_economicos_read_authenticated",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -313893,7 +314031,7 @@
         "schema": "public",
         "table": "grupos_economicos",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
+        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -315312,6 +315450,30 @@
         "schema": "public",
         "table": "lead_assignments",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "lead_history_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_history",
+        "using": null,
+        "with_check": "((EXISTS ( SELECT 1\n   FROM leads l\n  WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "lead_history_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_history",
+        "using": "((EXISTS ( SELECT 1\n   FROM leads l\n  WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))",
         "with_check": null
       },
       {
@@ -317754,7 +317916,19 @@
       },
       {
         "cmd": "ALL",
-        "name": "products_all",
+        "name": "products_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "products",
+        "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)",
+        "with_check": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "products_read_authenticated",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -317762,7 +317936,7 @@
         "schema": "public",
         "table": "products",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -319289,18 +319463,6 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "sales_cadences_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sales_cadences",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
-      },
-      {
         "cmd": "SELECT",
         "name": "sales_cadences_read_authenticated",
         "permissive": "PERMISSIVE",
@@ -320549,18 +320711,6 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "sla_rules_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sla_rules",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
-      },
-      {
         "cmd": "SELECT",
         "name": "sla_rules_read_authenticated",
         "permissive": "PERMISSIVE",
@@ -320779,7 +320929,19 @@
       },
       {
         "cmd": "ALL",
-        "name": "smart_segments_all",
+        "name": "smart_segments_owner_or_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "smart_segments",
+        "using": "((created_by = ( SELECT auth.uid() AS uid)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))",
+        "with_check": "((created_by = ( SELECT auth.uid() AS uid)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "smart_segments_read_authenticated",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -320787,7 +320949,7 @@
         "schema": "public",
         "table": "smart_segments",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -322794,44 +322956,20 @@
         "with_check": "((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))"
       },
       {
-        "cmd": "DELETE",
-        "name": "trigger_types_delete",
+        "cmd": "ALL",
+        "name": "trigger_types_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "trigger_types",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "trigger_types_insert",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "trigger_types",
-        "using": null,
-        "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
+        "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)",
+        "with_check": "( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)"
       },
       {
         "cmd": "SELECT",
         "name": "trigger_types_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "trigger_types",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "trigger_types_update",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -324941,7 +325079,7 @@
         ],
         "schema": "zapp_history",
         "table": "phone_to_contact",
-        "using": "true",
+        "using": "zapp_history.user_can_access_contact(contact_id)",
         "with_check": null
       },
       {
@@ -326979,21 +327117,6 @@
         "is_partition": false,
         "kind": "table",
         "name": "kudos",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "_dormant"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "lead_history",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -332364,6 +332487,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "lead_assignments",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lead_history",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -344137,13 +344275,13 @@
       },
       {
         "comment": null,
-        "definition": " SELECT p.id AS user_id,\n    p.email,\n    ( SELECT count(*) AS count\n           FROM _dormant.notifications n\n          WHERE n.user_id = p.id AND n.is_read = false AND n.is_dismissed = false) AS unread_notifications,\n    ( SELECT count(*) AS count\n           FROM _dormant.notifications n\n          WHERE n.user_id = p.id AND n.is_read = false AND n.category::text = 'urgent'::text) AS urgent_notifications,\n    ( SELECT count(*) AS count\n           FROM smart_reminders sr\n          WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND date(sr.remind_at) = CURRENT_DATE) AS todays_reminders,\n    ( SELECT count(*) AS count\n           FROM smart_reminders sr\n          WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND sr.remind_at < now()) AS overdue_reminders,\n    ( SELECT count(*) AS count\n           FROM _dormant.inactivity_alerts ia\n             JOIN contacts c ON ia.contact_id = c.id\n          WHERE ia.status::text = 'active'::text) AS active_alerts,\n    ( SELECT max(notifications.created_at) AS max\n           FROM _dormant.notifications\n          WHERE notifications.user_id = p.id) AS last_notification,\n    ( SELECT max(digest_history.sent_at) AS max\n           FROM digest_history\n          WHERE digest_history.user_id = p.id) AS last_digest,\n    ns.email_enabled,\n    ns.push_enabled,\n    ns.daily_digest_enabled,\n    ns.weekly_digest_enabled\n   FROM profiles p\n     LEFT JOIN notification_settings ns ON p.id = ns.user_id;",
+        "definition": " SELECT p.id AS user_id,\n    p.email,\n    ( SELECT count(*) AS count\n           FROM notifications n\n          WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false) AS unread_notifications,\n    ( SELECT count(*) AS count\n           FROM notifications n\n          WHERE n.user_id = p.id AND COALESCE(n.is_read, false) = false AND (n.type = ANY (ARRAY['error'::text, 'action_required'::text]))) AS urgent_notifications,\n    ( SELECT count(*) AS count\n           FROM smart_reminders sr\n          WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND date(sr.remind_at) = CURRENT_DATE) AS todays_reminders,\n    ( SELECT count(*) AS count\n           FROM smart_reminders sr\n          WHERE sr.user_id = p.id AND sr.status::text = 'pending'::text AND sr.remind_at < now()) AS overdue_reminders,\n    ( SELECT count(*) AS count\n           FROM inactivity_alerts ia\n             JOIN contacts c ON ia.contact_id = c.id\n          WHERE ia.status = 'active'::text) AS active_alerts,\n    ( SELECT max(n.created_at) AS max\n           FROM notifications n\n          WHERE n.user_id = p.id) AS last_notification,\n    ( SELECT max(dh.sent_at) AS max\n           FROM digest_history dh\n          WHERE dh.user_id = p.id) AS last_digest,\n    ns.email_enabled,\n    ns.push_enabled,\n    ns.daily_digest_enabled,\n    ns.weekly_digest_enabled\n   FROM profiles p\n     LEFT JOIN notification_settings ns ON p.id = ns.user_id;",
         "depends_on": [
-          "_dormant.inactivity_alerts",
-          "_dormant.notifications",
           "public.contacts",
           "public.digest_history",
+          "public.inactivity_alerts",
           "public.notification_settings",
+          "public.notifications",
           "public.profiles",
           "public.smart_reminders"
         ],
@@ -344180,11 +344318,11 @@
       },
       {
         "comment": null,
-        "definition": " SELECT n.id,\n    n.user_id,\n    n.notification_type,\n    n.category,\n    n.priority,\n    n.title,\n    n.message,\n    n.icon,\n    n.contact_id,\n    COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name,\n    n.company_id,\n    COALESCE(co.nome_crm, co.razao_social) AS company_name,\n    n.action_url,\n    n.action_label,\n    n.scheduled_for,\n    n.created_at,\n    EXTRACT(epoch FROM now() - n.created_at) / 3600::numeric AS hours_ago,\n        CASE n.category\n            WHEN 'urgent'::text THEN '🔴'::text\n            WHEN 'important'::text THEN '🟠'::text\n            WHEN 'normal'::text THEN '🔵'::text\n            ELSE '⚪'::text\n        END AS priority_icon,\n        CASE n.notification_type\n            WHEN 'follow_up'::text THEN '📞 Follow-up'::text\n            WHEN 'meeting'::text THEN '📅 Reunião'::text\n            WHEN 'alert'::text THEN '⚠️ Alerta'::text\n            WHEN 'churn_risk'::text THEN '🚨 Risco Churn'::text\n            WHEN 'closing_opportunity'::text THEN '🎯 Oportunidade'::text\n            WHEN 'birthday'::text THEN '🎂 Aniversário'::text\n            ELSE '📌 '::text || n.notification_type::text\n        END AS type_label\n   FROM _dormant.notifications n\n     LEFT JOIN contacts c ON n.contact_id = c.id\n     LEFT JOIN companies co ON n.company_id = co.id\n  WHERE n.is_read = false AND n.is_dismissed = false AND (n.expires_at IS NULL OR n.expires_at > now()) AND n.scheduled_for <= now()\n  ORDER BY n.priority, n.created_at DESC;",
+        "definition": " SELECT n.id,\n    n.user_id,\n    n.type::character varying(50) AS notification_type,\n    'normal'::character varying(50) AS category,\n        CASE n.type\n            WHEN 'error'::text THEN 1\n            WHEN 'action_required'::text THEN 2\n            WHEN 'warning'::text THEN 3\n            ELSE 5\n        END AS priority,\n    n.title::character varying(255) AS title,\n    n.message,\n    NULL::character varying(50) AS icon,\n        CASE\n            WHEN n.entity_type = 'contact'::text THEN n.entity_id\n            ELSE NULL::uuid\n        END AS contact_id,\n    COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name,\n        CASE\n            WHEN n.entity_type = 'company'::text THEN n.entity_id\n            ELSE NULL::uuid\n        END AS company_id,\n    COALESCE(co.nome_crm, co.razao_social) AS company_name,\n    n.action_url,\n    NULL::character varying(100) AS action_label,\n    n.created_at AS scheduled_for,\n    n.created_at,\n    EXTRACT(epoch FROM now() - n.created_at) / 3600::numeric AS hours_ago,\n        CASE n.type\n            WHEN 'error'::text THEN '🔴'::text\n            WHEN 'action_required'::text THEN '🟠'::text\n            ELSE '🔵'::text\n        END AS priority_icon,\n        CASE n.type\n            WHEN 'warning'::text THEN '⚠️ Alerta'::text\n            WHEN 'action_required'::text THEN '🎯 Ação necessária'::text\n            WHEN 'error'::text THEN '🚨 Erro'::text\n            WHEN 'success'::text THEN '✅ Concluído'::text\n            ELSE '📌 Aviso'::text\n        END AS type_label\n   FROM notifications n\n     LEFT JOIN contacts c ON n.entity_type = 'contact'::text AND c.id = n.entity_id\n     LEFT JOIN companies co ON n.entity_type = 'company'::text AND co.id = n.entity_id\n  WHERE COALESCE(n.is_read, false) = false\n  ORDER BY (\n        CASE n.type\n            WHEN 'error'::text THEN 1\n            WHEN 'action_required'::text THEN 2\n            WHEN 'warning'::text THEN 3\n            ELSE 5\n        END), n.created_at DESC;",
         "depends_on": [
-          "_dormant.notifications",
           "public.companies",
-          "public.contacts"
+          "public.contacts",
+          "public.notifications"
         ],
         "kind": "view",
         "name": "vw_pending_notifications",

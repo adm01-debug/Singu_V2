@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -60,6 +60,16 @@
 
 
 ## Policies (RLS)
+
+### `company_phones_carteira`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))` |
+| WITH CHECK | `(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))` |
 
 ### `company_phones_delete`
 
@@ -118,8 +128,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
-| WITH CHECK | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
+| USING | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
+| WITH CHECK | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) OR (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
 
 
 ## Triggers

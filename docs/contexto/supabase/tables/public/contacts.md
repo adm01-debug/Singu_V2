@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 14 |
+| policies | 16 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -381,6 +381,26 @@
 | roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
+
+### `contacts_carteira_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NULL) AND (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
+| WITH CHECK |  |
+
+### `contacts_carteira_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NULL) AND (company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas)))` |
+| WITH CHECK | `(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))` |
 
 ### `contacts_compartilhado_select`
 

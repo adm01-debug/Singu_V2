@@ -1,4 +1,4 @@
-# _dormant.lead_history
+# public.lead_history
 
 | propriedade | valor |
 |---|---|
@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -42,20 +42,31 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| lead_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lead_history_pkey ON _dormant.lead_history USING btree (id)` |
+| idx_lead_history_lead_id | btree | lead_id | não | sim |  | `CREATE INDEX idx_lead_history_lead_id ON public.lead_history USING btree (lead_id)` |
+| lead_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lead_history_pkey ON public.lead_history USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `dormant_deny_all_lead_history`
+### `lead_history_insert`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | anon, authenticated |
-| USING | `false` |
-| WITH CHECK | `false` |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((EXISTS ( SELECT 1    FROM leads l   WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
+
+### `lead_history_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((EXISTS ( SELECT 1    FROM leads l   WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
+| WITH CHECK |  |
 
 
 ## Triggers
@@ -67,6 +78,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
-| authenticated | SELECT |
+| authenticated | INSERT, SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
