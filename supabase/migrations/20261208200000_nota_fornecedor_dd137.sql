@@ -43,15 +43,27 @@
 -- leitores atrás dela) e tenta de novo. O SET LOCAL fica em bloco BEGIN simples, sem
 -- exceção, porque depois de um erro o SET LOCAL é descartado em silêncio e o ALTER
 -- voltaria a esperar 5s. Só quando o lock é conseguido o timeout volta ao da sessão.
+--
+-- A janela de espera era 6 x ~1,5s (12s no total) e não bastava: com o gate de RLS
+-- serializado por advisory lock, quem segura supplier_evaluations não é outro run de
+-- CI, é o tráfego de produção (views e relatórios que leem a tabela em ACCESS SHARE,
+-- continuamente). Em 15/12/2026 oito PRs de banco ficaram vermelhas em build-and-test
+-- com "DD-137: supplier_evaluations ocupada (lock) apos 6 tentativas" — sem nada de
+-- errado no codigo delas. A tabela tem 0 linhas: o lock e instantaneo quando sai, o
+-- problema e so achar a janela. 20 tentativas de 2s com 1s de intervalo (~59s no pior
+-- caso) cabem no statement_timeout de 180s da matriz e continuam desistindo rapido por
+-- tentativa, sem montar fila atras dos leitores.
 DO $migration$
 DECLARE
   v_tentativa integer := 0;
   v_longe boolean := false;
 BEGIN
-  WHILE v_tentativa < 6 AND NOT v_longe LOOP
+  WHILE v_tentativa < 20 AND NOT v_longe LOOP
     v_tentativa := v_tentativa + 1;
     BEGIN
-      EXECUTE 'SET LOCAL lock_timeout = ''1500ms''';
+      -- 2s de espera por tentativa: menos tempo parado na fila de lock, mais
+      -- tentativas, total ainda dentro do statement_timeout da matriz (180s).
+      EXECUTE 'SET LOCAL lock_timeout = ''2000ms''';
       LOCK TABLE public.supplier_evaluations IN ACCESS EXCLUSIVE MODE;
     EXCEPTION WHEN lock_not_available OR object_in_use THEN
       PERFORM pg_sleep(1);
