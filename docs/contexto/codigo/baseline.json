@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ea60624e25b4df2c4b0cb2aea5735dff0967cf6",
+  "commit": "8d914bdcc727f4e3aae436e55d3a4aa5be769eb9",
   "branch": "main",
-  "data_commit": "2026-12-16T18:56:15Z",
+  "data_commit": "2026-12-16T17:03:08-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d914bd",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)"
+   },
    {
     "sha": "3ea6062",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "13f976c",
     "data": "2026-12-15",
     "assunto": "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)"
-   },
-   {
-    "sha": "071982a",
-    "data": "2026-12-15",
-    "assunto": "fix: admin passa a ler toda a telemetria de consulta (#833)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 581,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4998,
+  "arquivos_total": 4999,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1318,
+  "migrations": 1319,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,

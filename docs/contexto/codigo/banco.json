@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1318,
+ "migrations": 1319,
  "seeds": [],
  "avisos": [
-  "2080 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "3488 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -2307,6 +2307,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "a_singu_normalize_companies",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "companies",
+   "funcao": "singu_companies_compat_sync"
+  },
+  {
    "nome": "a_singu_sync_legacy_company_name",
    "quando": "before",
    "evento": "insert or update",
@@ -3487,7 +3494,7 @@
    "quando": "before",
    "evento": "update",
    "tabela": "life_events",
-   "funcao": "update_updated_at_column"
+   "funcao": "set_updated_at"
   },
   {
    "nome": "set_updated_at_life_events",
@@ -18972,6 +18979,7 @@
     "whatsapp-import"
    ],
    "triggers": [
+    "a_singu_normalize_companies",
     "a_singu_sync_legacy_company_name",
     "audit_companies",
     "companies_increment_version",

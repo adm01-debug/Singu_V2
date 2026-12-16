@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ea60624e25b4df2c4b0cb2aea5735dff0967cf6` (2026-12-16T18:56:15Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d914bdcc727f4e3aae436e55d3a4aa5be769eb9` (2026-12-16T17:03:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2811), SQL (1537), Markdown (194), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2811), SQL (1538), Markdown (194), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4998 |
+| arquivos_total | 4999 |
 | arquivos_codigo | 3041 |
 | linhas_codigo | 531616 |
 | rotas | 160 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 519 |
 | edge_functions | 124 |
 | tabelas | 592 |
-| migrations | 1318 |
+| migrations | 1319 |
 | cron_jobs | 66 |
 | testes | 506 |
 | workflows | 14 |
@@ -540,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36530 nós · 59073 arestas · 3720 comunidades · grafo do commit `3ea60624`
+- 36531 nós · 59073 arestas · 3721 comunidades · grafo do commit `8d914bdc`
 - comunidades maiores: @tanstack/react-query (939), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_hooks (515), ref_components (381), functions/_shared/auth.ts (362), Iniciado e parado no meio (360) (360), ref_lib (331), react-router-dom (326), lucide-react (324), framer-motion (322), ref_types (308)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -685,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `8d914bd` fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)
 - 2026-12-16 `3ea6062` fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)
 - 2026-12-16 `7df7ea5` fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)
 - 2026-12-16 `0b9c721` fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)
@@ -699,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `d118f24` feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)
 - 2026-12-15 `50e59fa` chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)
 - 2026-12-15 `fcc5e43` docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)
-- 2026-12-15 `7868d76` fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
