@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 17:11 UTC
+
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.singu_companies_compat_sync()`
+- **migrations** adicionado (3): `20261216230000_alinha_atributos_de_funcoes_com_a_producao`, `20261216233000_alinha_corpo_de_funcoes_com_a_producao`, `20261216234000_alinha_policies_com_a_producao`
+
 ## 2026-12-16 16:13 UTC
 
 - **colunas** adicionado (10): `public.lead_history.campo`, `public.lead_history.changed_at`, `public.lead_history.changed_by`, `public.lead_history.id`, `public.lead_history.lead_id`, `public.lead_history.observacao`, `public.lead_history.stage_anterior_id`, `public.lead_history.stage_novo_id`, `public.lead_history.valor_anterior`, `public.lead_history.valor_novo`

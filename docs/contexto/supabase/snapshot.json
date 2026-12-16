@@ -231363,7 +231363,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 126,
+          "code_total_files": 127,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -241193,7 +241193,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "bd63ad75bd48b282",
+        "definition_sha": "2c4d858bd740b6b6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -300997,6 +300997,21 @@
         "name": "carteira_visibilidade_do_vendedor",
         "statements": null,
         "version": "20261216220000"
+      },
+      {
+        "name": "alinha_atributos_de_funcoes_com_a_producao",
+        "statements": null,
+        "version": "20261216230000"
+      },
+      {
+        "name": "alinha_corpo_de_funcoes_com_a_producao",
+        "statements": null,
+        "version": "20261216233000"
+      },
+      {
+        "name": "alinha_policies_com_a_producao",
+        "statements": null,
+        "version": "20261216234000"
       }
     ],
     "policies": [

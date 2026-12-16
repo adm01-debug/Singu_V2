@@ -1320,3 +1320,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216200000 | [lote2_auditoria_alertas_acesso_kpis](migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql) | 0 |
 | 20261216210000 | [funcoes_que_existiam_so_na_producao](migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql) | 0 |
 | 20261216220000 | [carteira_visibilidade_do_vendedor](migrations/20261216220000_carteira_visibilidade_do_vendedor.sql) | 0 |
+| 20261216230000 | [alinha_atributos_de_funcoes_com_a_producao](migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql) | 0 |
+| 20261216233000 | [alinha_corpo_de_funcoes_com_a_producao](migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql) | 0 |
+| 20261216234000 | [alinha_policies_com_a_producao](migrations/20261216234000_alinha_policies_com_a_producao.sql) | 0 |
