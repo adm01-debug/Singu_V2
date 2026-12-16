@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)",
    "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)",
    "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)",
    "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)",
-   "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)",
-   "fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)"
+   "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)"
   ]
  },
  "pr_template": null,

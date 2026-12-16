@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df7d3fb56c76f184ea1b06f097dbcf80b2d2374c",
+  "commit": "a9b149d580fc82fa2808542b18cac25571bfc6d9",
   "branch": "main",
-  "data_commit": "2026-12-16T13:01:55-03:00",
+  "data_commit": "2026-12-16T13:26:13-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9b149d",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)"
+   },
    {
     "sha": "df7d3fb",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "c284b8b",
     "data": "2026-12-14",
     "assunto": "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)"
-   },
-   {
-    "sha": "12ed3df",
-    "data": "2026-12-14",
-    "assunto": "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)"
    }
   ],
-  "arquivos_mudados_7d": 597,
+  "arquivos_mudados_7d": 598,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4993,
+  "arquivos_total": 4994,
   "arquivos_codigo": 3041,
   "linhas_codigo": 531616,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1313,
+  "migrations": 1314,
   "cron_jobs": 66,
   "testes": 506,
   "workflows": 14,

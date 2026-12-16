@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df7d3fb56c` · branch `main` · 2026-12-16 16:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9b149d580` · branch `main` · 2026-12-16 16:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -7054,6 +7054,10 @@ _nenhum item encontrado_
 | `notify_task_assigned` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
 | `notify_user` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
 | `notify` | `supabase/migrations/20261209170000_unifica_execute_readonly_query.sql` |
+| `notify_admins_on_critical_behavioral_alert` | `supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql` |
+| `notify_connection_failures` | `supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql` |
+| `notify_critical_next_action` | `supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql` |
+| `notify_webhook_errors` | `supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql` |
 
 ## N. Regras citadas em comentários do código
 
