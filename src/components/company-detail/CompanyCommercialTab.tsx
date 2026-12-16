@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { ExternalDataCard } from '@/components/ui/external-data-card';
 import { NovaPropostaForm } from '@/components/contact-detail/commercial-tab/NovaPropostaForm';
 import { ProposalActions } from '@/components/contact-detail/commercial-tab/ProposalActions';
+import { ComprasOrcamentosCard } from '@/components/commercial-history/ComprasOrcamentosCard';
 import { useCompanyDeals, useCompanyProposals, useCompanyMeetings, useCompanyTasks } from '@/hooks/useCompanyCommercial';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -63,6 +64,9 @@ export function CompanyCommercialTab({ companyId }: Props) {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+      {/* Compras (Champions) e orçamentos (Gifts) que chegam pelos eventos */}
+      <ComprasOrcamentosCard companyId={companyId} />
+
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="border-border/50">
