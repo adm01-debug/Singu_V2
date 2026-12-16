@@ -52,6 +52,34 @@ renumeradas). Blob não encontrado → comparação textual com o equivalente na
    `zz_rt_pol` (objeto do #576) foi **removida de propósito** por
    `20261206120000_zz_rt_pol_drop.sql`: era resquício de teste, sem consumidor.
 
+## Segunda varredura (mesmo dia, apos a #874)
+
+Refeita do zero sobre `main` em `3ea60624e`, cruzando as 63 branches remotas reais com as
+500 PRs mergeadas mais recentes:
+
+| Situação | Quantidade | Conclusão |
+|---|---|---|
+| Branches não contidas na `main` | 63 | 15 têm PR mergeada (squash: o commit da branch nunca entra na main) — 14 conferidas por blob, 0 arquivos exclusivos |
+| Branches sem PR mergeada | 48 (+ `contexto`) | 47 sem um único blob exclusivo; `claude/fix-drift-estrutura-261216-1430` era a única com conteúdo ainda não publicado |
+| PRs abertas | 1 (#883) | era exatamente essa branch — trabalhada e mergeada como #885 |
+
+Resultado: **nenhum trabalho inédito ficou para trás.** A migration
+`20261216240000_alinha_estrutura_com_a_producao.sql` (1.408 blocos condicionais) e os 4 testes
+da #883 estão na `main` desde `8d914bdcc` (#885). A #883 foi fechada e a branch dela preservada
+na tag `arquivo/2026-12-16/fix-drift-estrutura-261216-1430`.
+
+Verificações feitas antes do merge: `BEGIN`/`COMMIT` único com `ROLLBACK` no dry-run
+(`PSQL_EXIT=0`), nenhum `TRUNCATE`/`DELETE` de dados, `DROP COLUMN` só em colunas que a produção
+não tem e que nenhum código lê (`useCompanies.ts` deriva `name`/`city`/`state`/`phone` de
+`nome_crm`, `company_addresses` e `company_phones`).
+
+## Worktrees locais
+
+50 worktrees removidos (46 via `git worktree remove`, 4 diretórios sem `.git`) e
+`msg_e2e.txt`. Os 4 sem `.git` não tinham nenhum arquivo mais novo que a `main`; mesmo assim
+foram salvos antes de apagar na tag `arquivo/2026-12-16/worktrees-orfaos-sem-git`
+(`content.tar.gz`). De ~2,7 GB para 151 MB, sobrando só os worktrees ativos.
+
 ## O que continua pendente (não é perda — é divergência conhecida)
 
 Verificado em 16/12/2026: a migration `20261208200000_nota_fornecedor_dd137.sql` está
