@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1317,
+ "migrations": 1318,
  "seeds": [],
  "avisos": [
-  "1792 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "2080 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -7657,7 +7657,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "description": {
@@ -8902,7 +8902,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "id": {
@@ -9502,7 +9502,7 @@
     },
     "message": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -10235,14 +10235,14 @@
     },
     "record_id": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
     },
     "table_name": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -10345,7 +10345,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "entity_id": {
@@ -10401,7 +10401,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''pending''::text'",
      "ref": null
     },
     "trigger_type": {
@@ -15218,7 +15218,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_current": {
@@ -18310,7 +18310,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "is_supplier": {
@@ -18331,7 +18331,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "lead_score_updated_at": {
@@ -18345,7 +18345,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''novo''::text'",
      "ref": null
     },
     "linkedin": {
@@ -18448,7 +18448,7 @@
     },
     "nome_crm": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -19069,7 +19069,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "instrucoes_entrega": {
@@ -19614,7 +19614,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_primary": {
@@ -19790,7 +19790,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_primary": {
@@ -20375,7 +20375,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_active": {
@@ -21390,7 +21390,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "ARRAY[]::text[]",
+     "default": null,
      "ref": null
     },
     "typical_price_range": {
@@ -21418,7 +21418,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "ARRAY[]::text[]",
+     "default": null,
      "ref": null
     },
     "website": {
@@ -23486,7 +23486,7 @@
      "tipo": "varchar(20)",
      "nn": false,
      "pk": false,
-     "default": "'medium'",
+     "default": "''medium''::character varying'",
      "ref": null
     },
     "updated_at": {
@@ -24181,7 +24181,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_primary": {
@@ -25585,7 +25585,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_primary": {
@@ -25965,7 +25965,7 @@
      "tipo": "varchar(50)",
      "nn": false,
      "pk": false,
-     "default": "'whatsapp'",
+     "default": "''whatsapp''::character varying'",
      "ref": null
     },
     "preferred_days": {
@@ -27171,7 +27171,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_active": {
@@ -27819,7 +27819,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{\"vakProfile\": {\"scores\": {\"visual\": 0, \"digital\": 0, \"auditory\": 0, \"kinesthetic\": 0}, \"primary\": null}, \"discProfile\": null, \"supportLevel\": 5, \"decisionPower\": 5, \"influencesIds\": [], \"needsApproval\": false, \"discConfidence\": 0, \"formalityLevel\": 3, \"competitorsUsed\": [], \"influencedByIds\": [], \"decisionCriteria\": [], \"preferredChannel\": \"whatsapp\", \"currentChallenges\": [], \"temperamentProfile\": {\"primary\": null}}''::jsonb'",
      "ref": null
     },
     "birthday": {
@@ -28029,7 +28029,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     },
     "is_duplicate": {
@@ -28183,7 +28183,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "50'",
      "ref": null
     },
     "relationship_stage": {
@@ -28253,7 +28253,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     },
     "tem_filhos": {
@@ -36001,7 +36001,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "recommended_actions": {
@@ -36211,7 +36211,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''lead''::text'",
      "ref": null
     },
     "previsao_fechamento": {
@@ -36253,7 +36253,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": "'open'",
+     "default": "''aberto''::text'",
      "ref": null
     },
     "tags": {
@@ -36272,7 +36272,7 @@
     },
     "titulo": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -36295,7 +36295,7 @@
      "tipo": "numeric",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "value": {
@@ -38106,7 +38106,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     },
     "closing_techniques_pt": {
@@ -38195,7 +38195,7 @@
     },
     "description": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -38590,7 +38590,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "is_active": {
@@ -43612,7 +43612,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''whatsapp''::text'",
      "ref": null
     },
     "contact_id": {
@@ -46090,7 +46090,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "days_inactive": {
@@ -46104,7 +46104,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "id": {
@@ -46125,7 +46125,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''[]''::jsonb'",
      "ref": null
     },
     "resolved_at": {
@@ -46146,28 +46146,28 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "severity": {
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''medium''::text'",
      "ref": null
     },
     "status": {
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''active''::text'",
      "ref": null
     },
     "updated_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "urgency_reason": {
@@ -47106,7 +47106,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "created_by": {
@@ -47120,7 +47120,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "id": {
@@ -47134,7 +47134,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "last_sync_at": {
@@ -47162,7 +47162,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "sync_error": {
@@ -47176,7 +47176,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''idle''::text'",
      "ref": null
     },
     "type": {
@@ -47190,7 +47190,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     }
    },
@@ -47987,7 +47987,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''[]''::jsonb'",
      "ref": null
     },
     "assunto": {
@@ -48020,7 +48020,7 @@
     },
     "channel": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -48090,7 +48090,7 @@
     },
     "direction": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -48141,7 +48141,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "false'",
      "ref": null
     },
     "id": {
@@ -48169,7 +48169,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "nlp_analysis": {
@@ -48197,7 +48197,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "false'",
      "ref": null
     },
     "response_time": {
@@ -48232,7 +48232,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''concluido''::text'",
      "ref": null
     },
     "tags": {
@@ -48246,7 +48246,7 @@
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     },
     "title": {
@@ -50280,7 +50280,7 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": "'automatic'",
+     "default": "''automatic''::text'",
      "ref": null
     },
     "company_id": {
@@ -51133,7 +51133,7 @@
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "100",
+     "default": "100'",
      "ref": null
     },
     "role_filter": {
@@ -51339,26 +51339,26 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "6",
+     "default": "6'",
      "ref": null
     },
     "threshold_hot": {
      "tipo": "integer",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "60",
      "ref": null
     },
     "threshold_on_fire": {
      "tipo": "integer",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "85",
      "ref": null
     },
     "threshold_warm": {
      "tipo": "integer",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "30",
      "ref": null
@@ -52431,7 +52431,7 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": "'D'",
+     "default": "''cold''::text'",
      "ref": null
     },
     "id": {
@@ -53192,7 +53192,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "7",
+     "default": null,
      "ref": null
     },
     "title": {
@@ -53788,7 +53788,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'::jsonb",
+     "default": null,
      "ref": null
     },
     "completed_at": {
@@ -53830,14 +53830,14 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'[]'::jsonb",
+     "default": null,
      "ref": null
     },
     "fiscal_data": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'::jsonb",
+     "default": null,
      "ref": null
     },
     "id": {
@@ -53858,7 +53858,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'::jsonb",
+     "default": null,
      "ref": null
     },
     "request_type": {
@@ -53872,21 +53872,21 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'::jsonb",
+     "default": null,
      "ref": null
     },
     "social_profiles": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'[]'::jsonb",
+     "default": null,
      "ref": null
     },
     "stakeholders": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'[]'::jsonb",
+     "default": null,
      "ref": null
     },
     "started_at": {
@@ -54860,7 +54860,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''[]''::jsonb'",
      "ref": null
     },
     "objections": {
@@ -54874,7 +54874,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''[]''::jsonb'",
      "ref": null
     },
     "questions_raised": {
@@ -55300,7 +55300,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "created_by": {
@@ -55321,7 +55321,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "name": {
@@ -55342,21 +55342,21 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "use_count": {
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "variables": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     }
    },
@@ -55404,14 +55404,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "away_from_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "contact_id": {
@@ -55446,14 +55446,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "external_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "general_score": {
@@ -55488,14 +55488,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "internal_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "is_validated": {
@@ -55509,14 +55509,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "options_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "proactive_score": {
@@ -55537,14 +55537,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "procedures_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "reactive_score": {
@@ -55593,14 +55593,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "toward_words": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": "'{}'",
+     "default": null,
      "ref": null
     },
     "user_feedback": {
@@ -57460,7 +57460,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": "''",
+     "default": null,
      "ref": null
     },
     "metadata": {
@@ -57495,7 +57495,7 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": "'info'",
+     "default": null,
      "ref": null
     },
     "user_id": {
@@ -58086,7 +58086,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": "true",
+     "default": "true'",
      "ref": null
     },
     "metadata": {
@@ -58652,7 +58652,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": "50",
+     "default": null,
      "ref": null
     },
     "contact_id": {
@@ -58734,7 +58734,7 @@
     },
     "updated_at": {
      "tipo": "timestamp with time zone",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
@@ -59935,14 +59935,14 @@
     },
     "nome": {
      "tipo": "character varying(100)",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
     },
     "ordem": {
      "tipo": "integer",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -60095,7 +60095,7 @@
     },
     "nome": {
      "tipo": "character varying(100)",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -61576,14 +61576,14 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": "'subscription'",
+     "default": null,
      "ref": null
     },
     "cost_price": {
      "tipo": "numeric(12,2)",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "created_at": {
@@ -61611,7 +61611,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "margin_pct": {
@@ -61632,7 +61632,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "name": {
@@ -61681,14 +61681,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "unit_price": {
      "tipo": "numeric(12,2)",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "updated_at": {
@@ -61759,7 +61759,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{\"autoAnalyze\": true, \"discEnabled\": true, \"emotionEnabled\": true, \"suggestionsEnabled\": true}''::jsonb'",
      "ref": null
     },
     "avatar_url": {
@@ -61822,7 +61822,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "job_title": {
@@ -61850,35 +61850,35 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "monthly_interactions": {
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "nlp_profile": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{ \"vakProfile\":",
+     "default": "''{\"vakProfile\": null, \"discProfile\": null, \"metaprograms\": {\"chunkSize\": null, \"actionFilter\": null, \"workingStyle\": null, \"referenceFrame\": null, \"comparisonStyle\": null, \"motivationDirection\": null}}''::jsonb'",
      "ref": null
     },
     "onboarding_completed": {
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "false'",
      "ref": null
     },
     "onboarding_step": {
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "phone": {
@@ -61892,7 +61892,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''free''::text'",
      "ref": null
     },
     "plan_expires_at": {
@@ -61920,7 +61920,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{\"theme\": \"light\", \"language\": \"pt-BR\", \"timezone\": \"America/Sao_Paulo\", \"dashboard\": {\"showTips\": true, \"defaultView\": \"contacts\"}, \"notifications\": {\"sms\": false, \"push\": true, \"email\": true}}''::jsonb'",
      "ref": null
     },
     "updated_at": {
@@ -62795,7 +62795,7 @@
    "colunas": {
     "amount": {
      "tipo": "decimal(12,2)",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -66656,14 +66656,14 @@
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "5",
+     "default": null,
      "ref": null
     },
     "frequency_min": {
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "1",
+     "default": null,
      "ref": null
     },
     "icon": {
@@ -66691,19 +66691,19 @@
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "5",
+     "default": null,
      "ref": null
     },
     "monetary_min": {
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "1",
+     "default": null,
      "ref": null
     },
     "name": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -66733,21 +66733,21 @@
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "5",
+     "default": null,
      "ref": null
     },
     "recency_min": {
      "tipo": "integer",
      "nn": true,
      "pk": false,
-     "default": "1",
+     "default": null,
      "ref": null
     },
     "recommended_actions": {
      "tipo": "text[]",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::text[]'",
      "ref": null
     },
     "recommended_actions_pt": {
@@ -66759,7 +66759,7 @@
     },
     "segment_code": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -68031,21 +68031,21 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "confidence_level": {
      "tipo": "numeric",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0.5'",
      "ref": null
     },
     "created_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "forecast_month": {
@@ -68059,7 +68059,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''pipeline''::text'",
      "ref": null
     },
     "id": {
@@ -68073,14 +68073,14 @@
      "tipo": "numeric",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "updated_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "user_id": {
@@ -68300,7 +68300,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "description": {
@@ -68321,7 +68321,7 @@
      "tipo": "numeric",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "id": {
@@ -68342,7 +68342,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "notes": {
@@ -68363,21 +68363,21 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''medium''::text'",
      "ref": null
     },
     "source": {
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''system''::text'",
      "ref": null
     },
     "status": {
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''identified''::text'",
      "ref": null
     },
     "title": {
@@ -68391,7 +68391,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     }
    },
@@ -71988,7 +71988,7 @@
      "tipo": "timestamp with time zone",
      "nn": true,
      "pk": false,
-     "default": "(now() + interval '24 hours')",
+     "default": "(now() + ''24:00:00''::interval)'",
      "ref": null
     },
     "id": {
@@ -73010,7 +73010,7 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "delay_hours": {
@@ -74852,14 +74852,14 @@
      "tipo": "integer",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "0'",
      "ref": null
     },
     "created_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     },
     "created_by": {
@@ -74880,14 +74880,14 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "''company''::text'",
      "ref": null
     },
     "filters": {
      "tipo": "jsonb",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "''{}''::jsonb'",
      "ref": null
     },
     "id": {
@@ -74901,7 +74901,7 @@
      "tipo": "boolean",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "true'",
      "ref": null
     },
     "last_calculated_at": {
@@ -74922,7 +74922,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "now()'",
      "ref": null
     }
    },
@@ -75771,7 +75771,7 @@
      "tipo": "numeric(3,2)",
      "nn": false,
      "pk": false,
-     "default": "0.7",
+     "default": "0.7'",
      "ref": null
     },
     "contact_id": {
@@ -76260,7 +76260,7 @@
      "tipo": "numeric(3,2)",
      "nn": false,
      "pk": false,
-     "default": "0.8",
+     "default": "0.8'",
      "ref": null
     },
     "contact_id": {
@@ -80695,7 +80695,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": "gen_random_uuid()",
+     "default": "uuid_generate_v4()'",
      "ref": null
     },
     "records_created": {
@@ -82376,7 +82376,7 @@
     },
     "metric_to_optimize": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -82418,7 +82418,7 @@
     },
     "test_name": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -82453,7 +82453,7 @@
     },
     "variant_a_config": {
      "tipo": "jsonb",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -82502,7 +82502,7 @@
     },
     "variant_b_config": {
      "tipo": "jsonb",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -82678,7 +82678,7 @@
    "colunas": {
     "code": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -82820,7 +82820,7 @@
      "tipo": "numeric(5,2)",
      "nn": false,
      "pk": false,
-     "default": "0",
+     "default": null,
      "ref": null
     },
     "total_uses": {
@@ -82832,7 +82832,7 @@
     },
     "trigger_codes": {
      "tipo": "text[]",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -83073,14 +83073,14 @@
     },
     "period_end": {
      "tipo": "date",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
     },
     "period_start": {
      "tipo": "date",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -83891,7 +83891,7 @@
    "colunas": {
     "channel": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -83996,7 +83996,7 @@
     },
     "sent_at": {
      "tipo": "timestamp with time zone",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
@@ -84317,7 +84317,7 @@
     },
     "auth_type": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "'token_query'::text",
      "ref": null
@@ -88425,7 +88425,7 @@
     },
     "direction": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
