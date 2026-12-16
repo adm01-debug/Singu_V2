@@ -4,39 +4,39 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
-| [_dormant.access_denied_logs](tables/dormant/access_denied_logs.md) | table | não | 0 | 9 | não |  |
-| [_dormant.active_power_ups](tables/dormant/active_power_ups.md) | table | não | 0 | 7 | não |  |
-| [_dormant.active_sessions](tables/dormant/active_sessions.md) | table | não | 0 | 12 | não |  |
-| [_dormant.activity_log](tables/dormant/activity_log.md) | table | não | 0 | 12 | não | Log de auditoria de todas as ações no sistema |
-| [_dormant.alert_log](tables/dormant/alert_log.md) | table | não | 0 | 10 | não | Log de alertas disparados |
-| [_dormant.alertas_inativacao](tables/dormant/alertas_inativacao.md) | table | não | 0 | 21 | não | Alertas de risco de inativação de clientes |
+| [_dormant.access_denied_logs](tables/dormant/access_denied_logs.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.active_power_ups](tables/dormant/active_power_ups.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.active_sessions](tables/dormant/active_sessions.md) | table | sim | 1 | 12 | não |  |
+| [_dormant.activity_log](tables/dormant/activity_log.md) | table | sim | 1 | 12 | não | Log de auditoria de todas as ações no sistema |
+| [_dormant.alert_log](tables/dormant/alert_log.md) | table | sim | 1 | 10 | não | Log de alertas disparados |
+| [_dormant.alertas_inativacao](tables/dormant/alertas_inativacao.md) | table | sim | 1 | 21 | não | Alertas de risco de inativação de clientes |
 | [_dormant.api_usage_log](tables/dormant/api_usage_log.md) | table | sim | 1 | 15 | não | SINGU: Log de consumo de APIs externas |
 | [_dormant.automation_logs](tables/dormant/automation_logs.md) | table | sim | 4 | 9 | não |  |
 | [_dormant.automation_rules](tables/dormant/automation_rules.md) | table | sim | 4 | 14 | não |  |
-| [_dormant.available_spins](tables/dormant/available_spins.md) | table | não | 0 | 6 | não |  |
-| [_dormant.battle_participants](tables/dormant/battle_participants.md) | table | não | 0 | 7 | não |  |
-| [_dormant.bitrix24_sync_logs](tables/dormant/bitrix24_sync_logs.md) | table | não | 0 | 11 | não |  |
-| [_dormant.blocked_ips](tables/dormant/blocked_ips.md) | table | não | 0 | 10 | não |  |
-| [_dormant.cadence_steps](tables/dormant/cadence_steps.md) | table | não | 0 | 9 | não |  |
-| [_dormant.cadence_tasks](tables/dormant/cadence_tasks.md) | table | não | 0 | 8 | não |  |
+| [_dormant.available_spins](tables/dormant/available_spins.md) | table | sim | 1 | 6 | não |  |
+| [_dormant.battle_participants](tables/dormant/battle_participants.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.bitrix24_sync_logs](tables/dormant/bitrix24_sync_logs.md) | table | sim | 1 | 11 | não |  |
+| [_dormant.blocked_ips](tables/dormant/blocked_ips.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.cadence_steps](tables/dormant/cadence_steps.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.cadence_tasks](tables/dormant/cadence_tasks.md) | table | sim | 1 | 8 | não |  |
 | [_dormant.cadences](tables/dormant/cadences.md) | table | sim | 1 | 6 | não |  |
-| [_dormant.carrier_contacts](tables/dormant/carrier_contacts.md) | table | não | 0 | 10 | não |  |
-| [_dormant.challenge_progress](tables/dormant/challenge_progress.md) | table | não | 0 | 8 | não |  |
-| [_dormant.chat_conversations](tables/dormant/chat_conversations.md) | table | não | 0 | 5 | não |  |
-| [_dormant.chat_messages](tables/dormant/chat_messages.md) | table | não | 0 | 8 | não |  |
-| [_dormant.circuit_breaker_events](tables/dormant/circuit_breaker_events.md) | table | não | 0 | 6 | não |  |
-| [_dormant.client_portfolio](tables/dormant/client_portfolio.md) | table | não | 0 | 10 | não |  |
+| [_dormant.carrier_contacts](tables/dormant/carrier_contacts.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.challenge_progress](tables/dormant/challenge_progress.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.chat_conversations](tables/dormant/chat_conversations.md) | table | sim | 1 | 5 | não |  |
+| [_dormant.chat_messages](tables/dormant/chat_messages.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.circuit_breaker_events](tables/dormant/circuit_breaker_events.md) | table | sim | 1 | 6 | não |  |
+| [_dormant.client_portfolio](tables/dormant/client_portfolio.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.client_values](tables/dormant/client_values.md) | table | sim | 4 | 11 | não |  |
 | [_dormant.cognitive_bias_history](tables/dormant/cognitive_bias_history.md) | table | sim | 4 | 13 | não |  |
 | [_dormant.cognitive_biases](tables/dormant/cognitive_biases.md) | table | sim | 1 | 12 | não | SINGU: Vieses cognitivos detectados por contato |
 | [_dormant.collectible_badges](tables/dormant/collectible_badges.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.communication_cadence](tables/dormant/communication_cadence.md) | table | sim | 1 | 18 | não | SINGU: Gestão de cadência de comunicação por contato |
 | [_dormant.communication_preferences](tables/dormant/communication_preferences.md) | table | sim | 1 | 28 | não | SINGU: Preferências de comunicação por contato |
-| [_dormant.company_tags](tables/dormant/company_tags.md) | table | sim | 0 | 3 | não |  |
+| [_dormant.company_tags](tables/dormant/company_tags.md) | table | sim | 1 | 3 | não |  |
 | [_dormant.compatibility_alerts](tables/dormant/compatibility_alerts.md) | table | sim | 4 | 11 | não |  |
 | [_dormant.compatibility_settings](tables/dormant/compatibility_settings.md) | table | sim | 4 | 8 | não |  |
-| [_dormant.competitive_chat_messages](tables/dormant/competitive_chat_messages.md) | table | não | 0 | 5 | não |  |
-| [_dormant.competitive_seasons](tables/dormant/competitive_seasons.md) | table | não | 0 | 7 | não |  |
+| [_dormant.competitive_chat_messages](tables/dormant/competitive_chat_messages.md) | table | sim | 1 | 5 | não |  |
+| [_dormant.competitive_seasons](tables/dormant/competitive_seasons.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.contact_availability](tables/dormant/contact_availability.md) | table | sim | 1 | 12 | não | SINGU: Mapa de disponibilidade semanal do contato |
 | [_dormant.contact_cadence](tables/dormant/contact_cadence.md) | table | sim | 4 | 11 | não |  |
 | [_dormant.contact_compatibility](tables/dormant/contact_compatibility.md) | table | sim | 1 | 15 | não | SINGU: Análise de compatibilidade DISC entre usuário e contato |
@@ -45,152 +45,152 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [_dormant.contact_relationships](tables/dormant/contact_relationships.md) | table | sim | 1 | 17 | não | SINGU: Mapeamento de relacionamentos entre contatos |
 | [_dormant.contact_relatives](tables/dormant/contact_relatives.md) | table | sim | 4 | 15 | não |  |
 | [_dormant.contact_rfm_scores](tables/dormant/contact_rfm_scores.md) | table | sim | 1 | 21 | não | SINGU: Scores RFM calculados para cada contato |
-| [_dormant.contact_tags](tables/dormant/contact_tags.md) | table | não | 0 | 3 | não |  |
+| [_dormant.contact_tags](tables/dormant/contact_tags.md) | table | sim | 1 | 3 | não |  |
 | [_dormant.contact_time_analysis](tables/dormant/contact_time_analysis.md) | table | sim | 4 | 9 | não |  |
-| [_dormant.custom_field_values](tables/dormant/custom_field_values.md) | table | não | 0 | 11 | não |  |
-| [_dormant.custom_fields](tables/dormant/custom_fields.md) | table | não | 0 | 10 | não |  |
-| [_dormant.customer_contacts](tables/dormant/customer_contacts.md) | table | não | 0 | 10 | não |  |
-| [_dormant.daily_challenge_progress](tables/dormant/daily_challenge_progress.md) | table | não | 0 | 8 | não |  |
+| [_dormant.custom_field_values](tables/dormant/custom_field_values.md) | table | sim | 1 | 11 | não |  |
+| [_dormant.custom_fields](tables/dormant/custom_fields.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.customer_contacts](tables/dormant/customer_contacts.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.daily_challenge_progress](tables/dormant/daily_challenge_progress.md) | table | sim | 1 | 8 | não |  |
 | [_dormant.daily_metrics](tables/dormant/daily_metrics.md) | table | sim | 1 | 9 | não |  |
-| [_dormant.daily_streak_achievements](tables/dormant/daily_streak_achievements.md) | table | não | 0 | 7 | não |  |
-| [_dormant.dashboard_layouts](tables/dormant/dashboard_layouts.md) | table | não | 0 | 7 | não |  |
+| [_dormant.daily_streak_achievements](tables/dormant/daily_streak_achievements.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.dashboard_layouts](tables/dormant/dashboard_layouts.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.dashboard_widgets](tables/dormant/dashboard_widgets.md) | table | sim | 1 | 11 | não | SINGU: Configuração personalizada do dashboard |
-| [_dormant.deal_history](tables/dormant/deal_history.md) | table | não | 0 | 10 | não |  |
-| [_dormant.deal_products](tables/dormant/deal_products.md) | table | não | 0 | 11 | não |  |
-| [_dormant.deal_products_catalog](tables/dormant/deal_products_catalog.md) | table | não | 0 | 10 | não |  |
-| [_dormant.deals](tables/dormant/deals.md) | table | não | 0 | 37 | não |  |
+| [_dormant.deal_history](tables/dormant/deal_history.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.deal_products](tables/dormant/deal_products.md) | table | sim | 1 | 11 | não |  |
+| [_dormant.deal_products_catalog](tables/dormant/deal_products_catalog.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.deals](tables/dormant/deals.md) | table | sim | 1 | 37 | não |  |
 | [_dormant.decision_criteria](tables/dormant/decision_criteria.md) | table | sim | 1 | 13 | não | SINGU: Critérios de decisão de compra por contato |
-| [_dormant.demand_forecasts](tables/dormant/demand_forecasts.md) | table | não | 0 | 10 | não |  |
-| [_dormant.digital_signatures](tables/dormant/digital_signatures.md) | table | não | 0 | 10 | não |  |
+| [_dormant.demand_forecasts](tables/dormant/demand_forecasts.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.digital_signatures](tables/dormant/digital_signatures.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.disc_analysis_history](tables/dormant/disc_analysis_history.md) | table | sim | 4 | 23 | não |  |
 | [_dormant.disc_communication_logs](tables/dormant/disc_communication_logs.md) | table | sim | 4 | 12 | não |  |
 | [_dormant.disc_compatibility](tables/dormant/disc_compatibility.md) | table | sim | 1 | 13 | não | SINGU: Matriz de compatibilidade entre perfis DISC |
 | [_dormant.disc_conversion_metrics](tables/dormant/disc_conversion_metrics.md) | table | sim | 1 | 17 | não |  |
 | [_dormant.disc_interaction_signals](tables/dormant/disc_interaction_signals.md) | table | sim | 1 | 11 | não | SINGU: Sinais de perfil DISC detectados em interações |
 | [_dormant.disc_questions](tables/dormant/disc_questions.md) | table | sim | 1 | 9 | não | SINGU: Perguntas do questionário DISC |
-| [_dormant.document_signers](tables/dormant/document_signers.md) | table | não | 0 | 8 | não |  |
-| [_dormant.email_tracking_events](tables/dormant/email_tracking_events.md) | table | não | 0 | 5 | não |  |
+| [_dormant.document_signers](tables/dormant/document_signers.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.email_tracking_events](tables/dormant/email_tracking_events.md) | table | sim | 1 | 5 | não |  |
 | [_dormant.emotional_anchors](tables/dormant/emotional_anchors.md) | table | sim | 1 | 15 | não | SINGU: Âncoras emocionais identificadas por contato |
 | [_dormant.emotional_states](tables/dormant/emotional_states.md) | table | sim | 1 | 16 | não | SINGU: Estados emocionais detectados em interações |
 | [_dormant.emotional_states_history](tables/dormant/emotional_states_history.md) | table | sim | 4 | 9 | não |  |
 | [_dormant.entity_versions](tables/dormant/entity_versions.md) | table | sim | 1 | 8 | não |  |
 | [_dormant.eq_analysis_history](tables/dormant/eq_analysis_history.md) | table | sim | 4 | 16 | não |  |
-| [_dormant.eq_pillar_details](tables/dormant/eq_pillar_details.md) | table | não | 0 | 10 | não | Detalhamento dos 4 pilares do EQ |
+| [_dormant.eq_pillar_details](tables/dormant/eq_pillar_details.md) | table | sim | 1 | 10 | não | Detalhamento dos 4 pilares do EQ |
 | [_dormant.favorite_templates](tables/dormant/favorite_templates.md) | table | sim | 3 | 4 | não |  |
-| [_dormant.feed_comments](tables/dormant/feed_comments.md) | table | não | 0 | 5 | não |  |
-| [_dormant.feed_reactions](tables/dormant/feed_reactions.md) | table | não | 0 | 5 | não |  |
+| [_dormant.feed_comments](tables/dormant/feed_comments.md) | table | sim | 1 | 5 | não |  |
+| [_dormant.feed_reactions](tables/dormant/feed_reactions.md) | table | sim | 1 | 5 | não |  |
 | [_dormant.health_alert_settings](tables/dormant/health_alert_settings.md) | table | sim | 4 | 12 | não |  |
 | [_dormant.health_alerts](tables/dormant/health_alerts.md) | table | sim | 1 | 18 | não | SINGU: Alertas de saúde do relacionamento |
 | [_dormant.hidden_objections](tables/dormant/hidden_objections.md) | table | sim | 4 | 14 | não |  |
-| [_dormant.icp_data](tables/dormant/icp_data.md) | table | não | 0 | 10 | não |  |
+| [_dormant.icp_data](tables/dormant/icp_data.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.inactivity_alerts](tables/dormant/inactivity_alerts.md) | table | sim | 1 | 22 | não | Alertas de inatividade e queda de engajamento |
 | [_dormant.influence_network](tables/dormant/influence_network.md) | table | sim | 1 | 12 | não | SINGU: Métricas de influência de cada contato na rede |
 | [_dormant.insights](tables/dormant/insights.md) | table | sim | 1 | 21 | não | SINGU: Insights gerados por análise de IA |
-| [_dormant.interaction_participants](tables/dormant/interaction_participants.md) | table | não | 0 | 7 | não |  |
-| [_dormant.inventory_levels](tables/dormant/inventory_levels.md) | table | não | 0 | 10 | não |  |
-| [_dormant.ip_whitelist](tables/dormant/ip_whitelist.md) | table | não | 0 | 6 | não |  |
-| [_dormant.known_devices](tables/dormant/known_devices.md) | table | não | 0 | 10 | não |  |
-| [_dormant.kudos](tables/dormant/kudos.md) | table | não | 0 | 6 | não |  |
-| [_dormant.lead_history](tables/dormant/lead_history.md) | table | não | 0 | 10 | não |  |
-| [_dormant.lead_routing_log](tables/dormant/lead_routing_log.md) | table | não | 0 | 7 | não |  |
-| [_dormant.lead_scores](tables/dormant/lead_scores.md) | table | não | 0 | 7 | não |  |
+| [_dormant.interaction_participants](tables/dormant/interaction_participants.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.inventory_levels](tables/dormant/inventory_levels.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.ip_whitelist](tables/dormant/ip_whitelist.md) | table | sim | 1 | 6 | não |  |
+| [_dormant.known_devices](tables/dormant/known_devices.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.kudos](tables/dormant/kudos.md) | table | sim | 1 | 6 | não |  |
+| [_dormant.lead_history](tables/dormant/lead_history.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.lead_routing_log](tables/dormant/lead_routing_log.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.lead_scores](tables/dormant/lead_scores.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.life_events](tables/dormant/life_events.md) | table | sim | 1 | 19 | não | SINGU: Eventos de vida importantes dos contatos |
-| [_dormant.login_alerts](tables/dormant/login_alerts.md) | table | não | 0 | 7 | não |  |
-| [_dormant.login_attempts](tables/dormant/login_attempts.md) | table | não | 0 | 7 | não |  |
+| [_dormant.login_alerts](tables/dormant/login_alerts.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.login_attempts](tables/dormant/login_attempts.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.lux_intelligence](tables/dormant/lux_intelligence.md) | table | sim | 4 | 21 | não |  |
 | [_dormant.metaprogram_analysis](tables/dormant/metaprogram_analysis.md) | table | sim | 4 | 18 | não |  |
-| [_dormant.metaprogram_templates](tables/dormant/metaprogram_templates.md) | table | não | 0 | 15 | não | Templates adaptados por metaprograma de PNL |
-| [_dormant.mfa_verification_attempts](tables/dormant/mfa_verification_attempts.md) | table | não | 0 | 6 | não |  |
+| [_dormant.metaprogram_templates](tables/dormant/metaprogram_templates.md) | table | sim | 1 | 15 | não | Templates adaptados por metaprograma de PNL |
+| [_dormant.mfa_verification_attempts](tables/dormant/mfa_verification_attempts.md) | table | sim | 1 | 6 | não |  |
 | [_dormant.notes](tables/dormant/notes.md) | table | sim | 1 | 11 | não | Notas e observações livres |
-| [_dormant.notification_preferences](tables/dormant/notification_preferences.md) | table | não | 0 | 12 | não |  |
-| [_dormant.notifications](tables/dormant/notifications.md) | table | não | 0 | 30 | não | Notificações e alertas do sistema |
+| [_dormant.notification_preferences](tables/dormant/notification_preferences.md) | table | sim | 1 | 12 | não |  |
+| [_dormant.notifications](tables/dormant/notifications.md) | table | sim | 1 | 30 | não | Notificações e alertas do sistema |
 | [_dormant.objection_templates](tables/dormant/objection_templates.md) | table | sim | 1 | 16 | não | SINGU: Templates de resposta para objeções comuns |
-| [_dormant.objections_library](tables/dormant/objections_library.md) | table | não | 0 | 9 | não |  |
+| [_dormant.objections_library](tables/dormant/objections_library.md) | table | sim | 1 | 9 | não |  |
 | [_dormant.offer_suggestions](tables/dormant/offer_suggestions.md) | table | sim | 1 | 22 | não | SINGU: Sugestões de ofertas personalizadas |
-| [_dormant.password_reset_requests](tables/dormant/password_reset_requests.md) | table | não | 0 | 9 | não |  |
-| [_dormant.performance_bets](tables/dormant/performance_bets.md) | table | não | 0 | 9 | não |  |
-| [_dormant.personalized_message_templates](tables/dormant/personalized_message_templates.md) | table | não | 0 | 18 | não |  |
-| [_dormant.playbook_items](tables/dormant/playbook_items.md) | table | não | 0 | 7 | não |  |
-| [_dormant.playbook_progress](tables/dormant/playbook_progress.md) | table | não | 0 | 5 | não |  |
+| [_dormant.password_reset_requests](tables/dormant/password_reset_requests.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.performance_bets](tables/dormant/performance_bets.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.personalized_message_templates](tables/dormant/personalized_message_templates.md) | table | sim | 1 | 18 | não |  |
+| [_dormant.playbook_items](tables/dormant/playbook_items.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.playbook_progress](tables/dormant/playbook_progress.md) | table | sim | 1 | 5 | não |  |
 | [_dormant.playbooks](tables/dormant/playbooks.md) | table | sim | 1 | 6 | não |  |
-| [_dormant.price_alerts](tables/dormant/price_alerts.md) | table | não | 0 | 9 | não |  |
-| [_dormant.price_history](tables/dormant/price_history.md) | table | não | 0 | 8 | não |  |
-| [_dormant.prize_wheel_spins](tables/dormant/prize_wheel_spins.md) | table | não | 0 | 6 | não |  |
+| [_dormant.price_alerts](tables/dormant/price_alerts.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.price_history](tables/dormant/price_history.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.prize_wheel_spins](tables/dormant/prize_wheel_spins.md) | table | sim | 1 | 6 | não |  |
 | [_dormant.products](tables/dormant/products.md) | table | sim | 1 | 9 | não |  |
-| [_dormant.progressive_goals](tables/dormant/progressive_goals.md) | table | não | 0 | 9 | não |  |
-| [_dormant.prospect_cadences](tables/dormant/prospect_cadences.md) | table | não | 0 | 11 | não |  |
+| [_dormant.progressive_goals](tables/dormant/progressive_goals.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.prospect_cadences](tables/dormant/prospect_cadences.md) | table | sim | 1 | 11 | não |  |
 | [_dormant.purchase_history](tables/dormant/purchase_history.md) | table | sim | 1 | 23 | não | SINGU: Histórico de compras dos contatos/empresas |
-| [_dormant.push_subscriptions](tables/dormant/push_subscriptions.md) | table | não | 0 | 7 | não |  |
-| [_dormant.quote_sync_logs](tables/dormant/quote_sync_logs.md) | table | não | 0 | 8 | não |  |
-| [_dormant.quotes](tables/dormant/quotes.md) | table | não | 0 | 16 | não |  |
-| [_dormant.rank_change_notifications](tables/dormant/rank_change_notifications.md) | table | não | 0 | 7 | não |  |
-| [_dormant.rate_limit_logs](tables/dormant/rate_limit_logs.md) | table | não | 0 | 9 | não |  |
-| [_dormant.rate_limit_settings](tables/dormant/rate_limit_settings.md) | table | não | 0 | 8 | não |  |
-| [_dormant.reauthentication_requests](tables/dormant/reauthentication_requests.md) | table | não | 0 | 8 | não |  |
+| [_dormant.push_subscriptions](tables/dormant/push_subscriptions.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.quote_sync_logs](tables/dormant/quote_sync_logs.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.quotes](tables/dormant/quotes.md) | table | sim | 1 | 16 | não |  |
+| [_dormant.rank_change_notifications](tables/dormant/rank_change_notifications.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.rate_limit_logs](tables/dormant/rate_limit_logs.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.rate_limit_settings](tables/dormant/rate_limit_settings.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.reauthentication_requests](tables/dormant/reauthentication_requests.md) | table | sim | 1 | 8 | não |  |
 | [_dormant.rfm_analysis](tables/dormant/rfm_analysis.md) | table | sim | 1 | 30 | não |  |
 | [_dormant.rfm_calculations](tables/dormant/rfm_calculations.md) | table | sim | 1 | 13 | não | SINGU: Log de execução dos cálculos RFM |
 | [_dormant.rfm_history](tables/dormant/rfm_history.md) | table | sim | 1 | 13 | não | SINGU: Histórico de mudanças nos scores RFM |
 | [_dormant.rfm_metrics](tables/dormant/rfm_metrics.md) | table | sim | 1 | 22 | não |  |
-| [_dormant.sales_battles](tables/dormant/sales_battles.md) | table | não | 0 | 10 | não |  |
+| [_dormant.sales_battles](tables/dormant/sales_battles.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.sales_goals](tables/dormant/sales_goals.md) | table | sim | 1 | 5 | não |  |
-| [_dormant.sales_streaks](tables/dormant/sales_streaks.md) | table | não | 0 | 8 | não |  |
-| [_dormant.sales_territories](tables/dormant/sales_territories.md) | table | não | 0 | 10 | não |  |
-| [_dormant.salesperson_badges](tables/dormant/salesperson_badges.md) | table | não | 0 | 5 | não |  |
-| [_dormant.salesperson_leagues](tables/dormant/salesperson_leagues.md) | table | não | 0 | 7 | não |  |
+| [_dormant.sales_streaks](tables/dormant/sales_streaks.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.sales_territories](tables/dormant/sales_territories.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.salesperson_badges](tables/dormant/salesperson_badges.md) | table | sim | 1 | 5 | não |  |
+| [_dormant.salesperson_leagues](tables/dormant/salesperson_leagues.md) | table | sim | 1 | 7 | não |  |
 | [_dormant.saved_filters](tables/dormant/saved_filters.md) | table | sim | 4 | 8 | não |  |
 | [_dormant.score_history](tables/dormant/score_history.md) | table | sim | 4 | 10 | não |  |
-| [_dormant.script_usage_log](tables/dormant/script_usage_log.md) | table | não | 0 | 16 | não |  |
-| [_dormant.security_alert_history](tables/dormant/security_alert_history.md) | table | não | 0 | 8 | não |  |
-| [_dormant.security_alert_settings](tables/dormant/security_alert_settings.md) | table | não | 0 | 10 | não |  |
-| [_dormant.sla_configs](tables/dormant/sla_configs.md) | table | não | 0 | 9 | não |  |
-| [_dormant.sms_verification_codes](tables/dormant/sms_verification_codes.md) | table | não | 0 | 8 | não |  |
+| [_dormant.script_usage_log](tables/dormant/script_usage_log.md) | table | sim | 1 | 16 | não |  |
+| [_dormant.security_alert_history](tables/dormant/security_alert_history.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.security_alert_settings](tables/dormant/security_alert_settings.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.sla_configs](tables/dormant/sla_configs.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.sms_verification_codes](tables/dormant/sms_verification_codes.md) | table | sim | 1 | 8 | não |  |
 | [_dormant.social_behavior_analysis](tables/dormant/social_behavior_analysis.md) | table | sim | 4 | 21 | não |  |
 | [_dormant.social_life_events](tables/dormant/social_life_events.md) | table | sim | 4 | 15 | não |  |
 | [_dormant.social_mentions](tables/dormant/social_mentions.md) | table | sim | 1 | 12 | não | SINGU: Registro de quando um contato menciona outro |
 | [_dormant.social_profiles](tables/dormant/social_profiles.md) | table | sim | 4 | 24 | não |  |
 | [_dormant.social_scraping_schedule](tables/dormant/social_scraping_schedule.md) | table | sim | 4 | 14 | não |  |
 | [_dormant.stakeholder_alerts](tables/dormant/stakeholder_alerts.md) | table | sim | 4 | 14 | não |  |
-| [_dormant.stock_movements](tables/dormant/stock_movements.md) | table | não | 0 | 8 | não |  |
-| [_dormant.supplier_contacts](tables/dormant/supplier_contacts.md) | table | não | 0 | 10 | não |  |
-| [_dormant.supplier_order_items](tables/dormant/supplier_order_items.md) | table | não | 0 | 7 | não |  |
-| [_dormant.supplier_orders](tables/dormant/supplier_orders.md) | table | não | 0 | 12 | não |  |
-| [_dormant.supplier_products](tables/dormant/supplier_products.md) | table | não | 0 | 10 | não |  |
-| [_dormant.supplier_risk_assessments](tables/dormant/supplier_risk_assessments.md) | table | não | 0 | 12 | não |  |
-| [_dormant.tasks](tables/dormant/tasks.md) | table | não | 0 | 24 | não |  |
+| [_dormant.stock_movements](tables/dormant/stock_movements.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.supplier_contacts](tables/dormant/supplier_contacts.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.supplier_order_items](tables/dormant/supplier_order_items.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.supplier_orders](tables/dormant/supplier_orders.md) | table | sim | 1 | 12 | não |  |
+| [_dormant.supplier_products](tables/dormant/supplier_products.md) | table | sim | 1 | 10 | não |  |
+| [_dormant.supplier_risk_assessments](tables/dormant/supplier_risk_assessments.md) | table | sim | 1 | 12 | não |  |
+| [_dormant.tasks](tables/dormant/tasks.md) | table | sim | 1 | 24 | não |  |
 | [_dormant.team_closers](tables/dormant/team_closers.md) | table | sim | 1 | 4 | não |  |
 | [_dormant.teams](tables/dormant/teams.md) | table | sim | 1 | 7 | não |  |
-| [_dormant.template_performance](tables/dormant/template_performance.md) | table | não | 0 | 14 | não | Registro de uso e performance de templates para melhoria contínua |
-| [_dormant.territory_history](tables/dormant/territory_history.md) | table | não | 0 | 6 | não |  |
+| [_dormant.template_performance](tables/dormant/template_performance.md) | table | sim | 1 | 14 | não | Registro de uso e performance de templates para melhoria contínua |
+| [_dormant.territory_history](tables/dormant/territory_history.md) | table | sim | 1 | 6 | não |  |
 | [_dormant.time_analysis](tables/dormant/time_analysis.md) | table | sim | 1 | 15 | não | SINGU: Análise de melhores horários para contato |
-| [_dormant.tournament_matches](tables/dormant/tournament_matches.md) | table | não | 0 | 13 | não |  |
-| [_dormant.tournament_participants](tables/dormant/tournament_participants.md) | table | não | 0 | 8 | não |  |
-| [_dormant.tournaments](tables/dormant/tournaments.md) | table | não | 0 | 14 | não |  |
+| [_dormant.tournament_matches](tables/dormant/tournament_matches.md) | table | sim | 1 | 13 | não |  |
+| [_dormant.tournament_participants](tables/dormant/tournament_participants.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.tournaments](tables/dormant/tournaments.md) | table | sim | 1 | 14 | não |  |
 | [_dormant.trigger_ab_tests](tables/dormant/trigger_ab_tests.md) | table | sim | 4 | 22 | não |  |
 | [_dormant.trigger_channel_effectiveness](tables/dormant/trigger_channel_effectiveness.md) | table | sim | 4 | 11 | não |  |
 | [_dormant.trigger_intensity_history](tables/dormant/trigger_intensity_history.md) | table | sim | 4 | 9 | não |  |
 | [_dormant.trigger_suggestions](tables/dormant/trigger_suggestions.md) | table | sim | 1 | 18 | não | SINGU: Sugestões de gatilhos mentais geradas por IA |
 | [_dormant.trigger_usage_history](tables/dormant/trigger_usage_history.md) | table | sim | 4 | 14 | não |  |
 | [_dormant.user_companies_link](tables/dormant/user_companies_link.md) | table | sim | 1 | 6 | não | SINGU: Vínculo de permissão entre usuários e empresas compartilhadas |
-| [_dormant.user_favorite_templates](tables/dormant/user_favorite_templates.md) | table | não | 0 | 8 | não | Templates favoritos salvos por cada usuário |
-| [_dormant.user_mfa_settings](tables/dormant/user_mfa_settings.md) | table | não | 0 | 13 | não |  |
-| [_dormant.user_roles](tables/dormant/user_roles.md) | table | não | 0 | 5 | não |  |
+| [_dormant.user_favorite_templates](tables/dormant/user_favorite_templates.md) | table | sim | 1 | 8 | não | Templates favoritos salvos por cada usuário |
+| [_dormant.user_mfa_settings](tables/dormant/user_mfa_settings.md) | table | sim | 1 | 13 | não |  |
+| [_dormant.user_roles](tables/dormant/user_roles.md) | table | sim | 1 | 5 | não |  |
 | [_dormant.vak_analysis_history](tables/dormant/vak_analysis_history.md) | table | sim | 4 | 14 | não |  |
-| [_dormant.vak_templates](tables/dormant/vak_templates.md) | table | não | 0 | 14 | não | Templates adaptados por modalidade sensorial VAK |
+| [_dormant.vak_templates](tables/dormant/vak_templates.md) | table | sim | 1 | 14 | não | Templates adaptados por modalidade sensorial VAK |
 | [_dormant.victory_feed](tables/dormant/victory_feed.md) | table | sim | 1 | 8 | não |  |
-| [_dormant.webauthn_challenges](tables/dormant/webauthn_challenges.md) | table | não | 0 | 5 | não |  |
-| [_dormant.webauthn_credentials](tables/dormant/webauthn_credentials.md) | table | não | 0 | 8 | não |  |
-| [_dormant.weekly_matchups](tables/dormant/weekly_matchups.md) | table | não | 0 | 10 | não |  |
+| [_dormant.webauthn_challenges](tables/dormant/webauthn_challenges.md) | table | sim | 1 | 5 | não |  |
+| [_dormant.webauthn_credentials](tables/dormant/webauthn_credentials.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.weekly_matchups](tables/dormant/weekly_matchups.md) | table | sim | 1 | 10 | não |  |
 | [_dormant.weekly_report_settings](tables/dormant/weekly_report_settings.md) | table | sim | 4 | 15 | não |  |
 | [_dormant.weekly_reports](tables/dormant/weekly_reports.md) | table | sim | 1 | 26 | não | SINGU: Relatórios semanais de atividade e performance |
 | [_dormant.whatsapp_instances](tables/dormant/whatsapp_instances.md) | table | sim | 1 | 15 | não |  |
 | [_dormant.whatsapp_kpis](tables/dormant/whatsapp_kpis.md) | table | sim | 1 | 14 | não |  |
 | [_dormant.whatsapp_messages](tables/dormant/whatsapp_messages.md) | table | sim | 1 | 21 | não |  |
-| [_dormant.workflow_action_logs](tables/dormant/workflow_action_logs.md) | table | não | 0 | 7 | não |  |
-| [_dormant.workflow_actions](tables/dormant/workflow_actions.md) | table | não | 0 | 8 | não |  |
-| [_dormant.workflow_executions](tables/dormant/workflow_executions.md) | table | não | 0 | 12 | não |  |
-| [_dormant.workflow_rules](tables/dormant/workflow_rules.md) | table | não | 0 | 11 | não |  |
-| [_dormant.workflow_triggers](tables/dormant/workflow_triggers.md) | table | não | 0 | 9 | não |  |
-| [_dormant.workflows](tables/dormant/workflows.md) | table | não | 0 | 11 | não |  |
+| [_dormant.workflow_action_logs](tables/dormant/workflow_action_logs.md) | table | sim | 1 | 7 | não |  |
+| [_dormant.workflow_actions](tables/dormant/workflow_actions.md) | table | sim | 1 | 8 | não |  |
+| [_dormant.workflow_executions](tables/dormant/workflow_executions.md) | table | sim | 1 | 12 | não |  |
+| [_dormant.workflow_rules](tables/dormant/workflow_rules.md) | table | sim | 1 | 11 | não |  |
+| [_dormant.workflow_triggers](tables/dormant/workflow_triggers.md) | table | sim | 1 | 9 | não |  |
+| [_dormant.workflows](tables/dormant/workflows.md) | table | sim | 1 | 11 | não |  |
 | [ops_backup.acl_snapshot](tables/ops_backup/acl_snapshot.md) | table | não | 0 | 5 | não |  |
 | [public._stg_pac_nums](tables/public/stg_pac_nums.md) | table | sim | 0 | 2 | não | Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para anon/authenticated (SEGU-034). |
 | [public.abm_account_plans](tables/public/abm_account_plans.md) | table | sim | 3 | 15 | não |  |
@@ -201,7 +201,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 3 | 17 | não | SINGU: Log append-only de bloqueios de acesso (brute force, IP, geo, device). Base para dashboards de segurança. |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 5 | 23 | não | SINGU: Config de segurança por usuário (MFA, IP whitelist, device trust, password policy, brute force thresholds). |
 | [public.achievements](tables/public/achievements.md) | table | sim | 1 | 6 | não |  |
-| [public.activities](tables/public/activities.md) | table | sim | 9 | 16 | não | SINGU: Log de atividades dos usuários no sistema |
+| [public.activities](tables/public/activities.md) | table | sim | 6 | 16 | não | SINGU: Log de atividades dos usuários no sistema |
 | [public.activity_feed](tables/public/activity_feed.md) | table | sim | 6 | 9 | não |  |
 | [public.activity_goals](tables/public/activity_goals.md) | table | sim | 2 | 9 | não | Meta diaria de atividade por canal; os canais sao os valores do enum activity_type. |
 | [public.ai_chat_messages](tables/public/ai_chat_messages.md) | table | sim | 5 | 13 | não | SINGU: Mensagens do Ask CRM Chat. Role user/assistant/system/tool. Mensagens assistant podem carregar generated_sql + query_result para auditoria. |
@@ -295,7 +295,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_behavior](tables/public/contact_behavior.md) | table | sim | 4 | 35 | não |  |
 | [public.contact_business_context](tables/public/contact_business_context.md) | table | sim | 4 | 9 | não |  |
 | [public.contact_cadence](tables/public/contact_cadence.md) | table | sim | 8 | 11 | não | SINGU: Cadência ideal de contato por lead/cliente. Auto-remind e next_contact_due. |
-| [public.contact_cadence_audit](tables/public/contact_cadence_audit.md) | table | sim | 1 | 9 | não |  |
+| [public.contact_cadence_audit](tables/public/contact_cadence_audit.md) | table | sim | 2 | 9 | não |  |
 | [public.contact_communication_style](tables/public/contact_communication_style.md) | table | sim | 3 | 20 | não |  |
 | [public.contact_decision_making](tables/public/contact_decision_making.md) | table | sim | 4 | 9 | não |  |
 | [public.contact_education](tables/public/contact_education.md) | table | sim | 2 | 15 | não | Formacao academica do contato (multipla). Guarda a fonte e a data do dado (linkedin/importacao/manual). |
@@ -332,10 +332,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.crm_alerts](tables/public/crm_alerts.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_automation_logs](tables/public/crm_automation_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_automation_reprocess_queue](tables/public/crm_automation_reprocess_queue.md) | table | sim | 1 | 8 | não |  |
-| [public.crm_cadence_rules](tables/public/crm_cadence_rules.md) | table | sim | 1 | 11 | não |  |
+| [public.crm_cadence_rules](tables/public/crm_cadence_rules.md) | table | sim | 1 | 11 | sim |  |
 | [public.crm_consent_audit_logs](tables/public/crm_consent_audit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_metric_overrides](tables/public/crm_metric_overrides.md) | table | sim | 1 | 8 | não |  |
-| [public.crm_objection_intelligence](tables/public/crm_objection_intelligence.md) | table | sim | 1 | 9 | não |  |
+| [public.crm_objection_intelligence](tables/public/crm_objection_intelligence.md) | table | sim | 1 | 9 | sim |  |
 | [public.crm_relationship_audit_logs](tables/public/crm_relationship_audit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.cron_secrets](tables/public/cron_secrets.md) | table | sim | 1 | 4 | não |  |
 | [public.cs_accounts](tables/public/cs_accounts.md) | table | sim | 4 | 17 | não |  |
@@ -376,7 +376,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.decision_criteria](tables/public/decision_criteria.md) | table | sim | 8 | 10 | não | SINGU: Critérios que o contato usa para decidir compras (preço, qualidade, confiança). |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 5 | 14 | não | SINGU: Notificações enviadas em eventos de login anômalos. Trackeia resposta do usuário (trusted/reported_fraud). |
 | [public.digest_history](tables/public/digest_history.md) | table | sim | 2 | 21 | não | Histórico de digests enviados |
-| [public.disc_analysis_history](tables/public/disc_analysis_history.md) | table | sim | 8 | 24 | não | SINGU: Histórico de análises DISC por contato. Cada registro = 1 análise (manual ou IA). FK contacts(id). |
+| [public.disc_analysis_history](tables/public/disc_analysis_history.md) | table | sim | 4 | 24 | não | SINGU: Histórico de análises DISC por contato. Cada registro = 1 análise (manual ou IA). FK contacts(id). |
 | [public.disc_analysis_history_audit](tables/public/disc_analysis_history_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.disc_approach_recommendations](tables/public/disc_approach_recommendations.md) | table | sim | 2 | 13 | não | Recomendações estratégicas de abordagem por perfil DISC |
 | [public.disc_assessments](tables/public/disc_assessments.md) | table | sim | 3 | 20 | não | SINGU: Avaliações DISC realizadas para contatos |
@@ -444,7 +444,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.interaction_summaries](tables/public/interaction_summaries.md) | table | sim | 2 | 11 | não |  |
 | [public.interaction_templates](tables/public/interaction_templates.md) | table | sim | 6 | 14 | não |  |
 | [public.interactions](tables/public/interactions.md) | table | sim | 11 | 43 | sim | Histórico de interações comerciais e de relacionamento com contatos e/ou empresas. Registra canal, direção, estado, conteúdo, agendamento, responsável e metadados. Uma interação pode referenciar contato, empresa e usuário responsável; as tabelas de análise podem referenciar interactions.id. PK: id. |
-| [public.interactions_audit](tables/public/interactions_audit.md) | table | sim | 1 | 9 | não |  |
+| [public.interactions_audit](tables/public/interactions_audit.md) | table | sim | 2 | 9 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 5 | 12 | não | SINGU: IPs/CIDRs permitidos por usuário. Usado se access_security_settings.ip_whitelist_enabled=true. |
 | [public.knowledge_base_articles](tables/public/knowledge_base_articles.md) | table | sim | 5 | 20 | não | SINGU: Artigos da base de conhecimento público/interno. search_vector para busca full-text. Workflow draft→published→archived. |
 | [public.landing_page_submissions](tables/public/landing_page_submissions.md) | table | sim | 7 | 29 | não | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. |
@@ -480,7 +480,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.model_pricing_v2](tables/public/model_pricing_v2.md) | table | sim | 1 | 11 | não |  |
 | [public.mql_classifications](tables/public/mql_classifications.md) | table | sim | 1 | 14 | não |  |
 | [public.mql_criteria](tables/public/mql_criteria.md) | table | sim | 1 | 20 | não |  |
-| [public.neuro_behavioral_history](tables/public/neuro_behavioral_history.md) | table | sim | 2 | 10 | não |  |
+| [public.neuro_behavioral_history](tables/public/neuro_behavioral_history.md) | table | sim | 2 | 10 | sim |  |
 | [public.neuro_pnl_sessions](tables/public/neuro_pnl_sessions.md) | table | sim | 3 | 13 | não |  |
 | [public.nlp_extractions](tables/public/nlp_extractions.md) | table | sim | 2 | 12 | não |  |
 | [public.nlp_feedback](tables/public/nlp_feedback.md) | table | sim | 2 | 10 | não |  |
@@ -538,6 +538,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.rfm_segment_config](tables/public/rfm_segment_config.md) | table | sim | 5 | 28 | não | SINGU: Configuração dos segmentos RFM |
 | [public.rodizio_distribuicao_staging](tables/public/rodizio_distribuicao_staging.md) | table | sim | 4 | 12 | não |  |
 | [public.rodizio_execucoes](tables/public/rodizio_execucoes.md) | table | sim | 3 | 12 | não |  |
+| [public.rodizio_teto_historico](tables/public/rodizio_teto_historico.md) | table | sim | 1 | 7 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 4 | 5 | não |  |
 | [public.rpc_perf_samples](tables/public/rpc_perf_samples.md) | table | sim | 1 | 4 | não |  |
 | [public.rpc_plan_snapshots](tables/public/rpc_plan_snapshots.md) | table | sim | 2 | 9 | não |  |
@@ -594,7 +595,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.social_scraping_schedule](tables/public/social_scraping_schedule.md) | table | sim | 8 | 14 | não |  |
 | [public.social_sync_queue](tables/public/social_sync_queue.md) | table | sim | 1 | 9 | não |  |
 | [public.staging_portal_sicoob](tables/public/staging_portal_sicoob.md) | table | sim | 1 | 22 | não |  |
-| [public.stakeholder_alerts](tables/public/stakeholder_alerts.md) | table | sim | 8 | 14 | não |  |
+| [public.stakeholder_alerts](tables/public/stakeholder_alerts.md) | table | sim | 8 | 14 | sim |  |
 | [public.suggested_life_events](tables/public/suggested_life_events.md) | table | sim | 5 | 13 | não |  |
 | [public.suggested_rapport_intel](tables/public/suggested_rapport_intel.md) | table | sim | 4 | 9 | não |  |
 | [public.supplier_evaluations](tables/public/supplier_evaluations.md) | table | sim | 2 | 14 | não | Avaliações de fornecedores por entrega ou período. Notas de 1-5 em 4 critérios. Trigger recalcula score automaticamente. |
@@ -641,7 +642,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhooks](tables/public/webhooks.md) | table | sim | 1 | 11 | não |  |
 | [public.weekly_challenges](tables/public/weekly_challenges.md) | table | sim | 1 | 11 | não |  |
 | [public.weekly_report_settings](tables/public/weekly_report_settings.md) | table | sim | 8 | 15 | não |  |
-| [public.weekly_reports](tables/public/weekly_reports.md) | table | sim | 8 | 5 | não |  |
+| [public.weekly_reports](tables/public/weekly_reports.md) | table | sim | 4 | 5 | não |  |
 | [public.whatsapp_ingestion_logs](tables/public/whatsapp_ingestion_logs.md) | table | sim | 2 | 8 | não |  |
 | [public.whatsapp_instances](tables/public/whatsapp_instances.md) | table | sim | 5 | 15 | não |  |
 | [public.whatsapp_kpis](tables/public/whatsapp_kpis.md) | table | sim | 5 | 14 | não |  |

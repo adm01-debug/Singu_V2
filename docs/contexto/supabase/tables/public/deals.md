@@ -12,7 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.v_company_summary, public.v_daily_kpis, public.v_deal_summary, public.v_pipeline_summary, reporting.mv_daily_stats |
+| usada por views | public.v_company_summary, public.v_daily_kpis, public.v_deal_summary, public.v_pipeline_summary, public.vw_deals_full, public.vw_forecast_mensal, public.vw_pipeline_stats, reporting.mv_daily_stats |
 
 
 ## Colunas

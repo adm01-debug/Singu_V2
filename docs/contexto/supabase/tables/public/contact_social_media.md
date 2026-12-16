@@ -73,8 +73,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
-| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
+| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 
 ### `contact_social_media_select_admin`
 

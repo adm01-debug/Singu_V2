@@ -54,6 +54,7 @@
 | idx_contact_phones_normalizado | btree | numero_normalizado | não | sim |  | `CREATE INDEX idx_contact_phones_normalizado ON public.contact_phones USING btree (numero_normalizado)` |
 | idx_contact_phones_primary | btree | contact_id | não | sim | `(is_primary = true)` | `CREATE INDEX idx_contact_phones_primary ON public.contact_phones USING btree (contact_id) WHERE (is_primary = true)` |
 | idx_contact_phones_whatsapp | btree | contact_id | não | sim | `(is_whatsapp = true)` | `CREATE INDEX idx_contact_phones_whatsapp ON public.contact_phones USING btree (contact_id) WHERE (is_whatsapp = true)` |
+| idx_contact_phones_whatsapp_key | btree |  | não | sim |  | `CREATE INDEX idx_contact_phones_whatsapp_key ON public.contact_phones USING btree (whatsapp_phone_key((numero_normalizado)::text))` |
 
 
 ## Policies (RLS)
@@ -95,8 +96,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
-| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
+| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 
 ### `contact_phones_select`
 

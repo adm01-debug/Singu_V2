@@ -56,12 +56,15 @@ BEGIN
     'follow_ups_pending',   v_follow_ups_pending
   );
 
+  -- O usuario e sempre quem chama (assert_self_user_id acima); sem isso a policy
+  -- digest_history_owner_access rejeita a linha com 42501, porque auth.uid() vem do JWT
+  -- e nao da chamada aninhada.
   INSERT INTO digest_history (
     user_id, digest_type, period_start, period_end,
     summary_data, total_interactions, new_contacts,
     follow_ups_completed, follow_ups_pending, highlights, alerts
   ) VALUES (
-    p_user_id, 'daily', v_start, v_end,
+    auth.uid(), 'daily', v_start, v_end,
     v_summary, v_interactions, v_new_contacts,
     v_follow_ups_done, v_follow_ups_pending, v_highlights, v_alerts
   )

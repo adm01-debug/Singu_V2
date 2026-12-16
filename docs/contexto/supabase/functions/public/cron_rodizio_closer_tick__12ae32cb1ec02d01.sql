@@ -6,6 +6,7 @@ AS $function$
 DECLARE
   v_ativo boolean;
   v_trava text;
+  v_limit integer;
 BEGIN
   v_trava := public.fn_rodizio_trava_motivo(true);
   IF v_trava IS NOT NULL THEN
@@ -19,7 +20,9 @@ BEGIN
   SELECT COALESCE(valor,'false')='true' INTO v_ativo
     FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO';
   IF v_ativo THEN
-    PERFORM public.rodizio_closer_executar('REAL', 250);
+    SELECT COALESCE(NULLIF(btrim(valor), '')::integer, 250) INTO v_limit
+      FROM public.config_regras_negocio WHERE chave = 'RODIZIO_MAX_POR_EXECUCAO';
+    PERFORM public.rodizio_closer_executar('REAL', COALESCE(v_limit, 250));
   END IF;
 END;
 $function$

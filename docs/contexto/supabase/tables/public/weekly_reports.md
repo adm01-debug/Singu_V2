@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -50,26 +50,6 @@
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
-### `Users can delete their own weekly_reports`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
-
-### `Users can update their own weekly_reports`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
-
 ### `Users can view their own reports`
 
 | campo | valor |
@@ -78,16 +58,6 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
-
-### `weekly_reports_delete`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
 ### `weekly_reports_insert`
@@ -109,16 +79,6 @@
 | roles | authenticated |
 | USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
-
-### `weekly_reports_update`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(user_id = ( SELECT auth.uid() AS uid))` |
-| WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
 
 
 ## Triggers

@@ -9,6 +9,7 @@
 | public.pix_accounts_historico_id_seq | bigint | 1 | 1 | não | public.pix_accounts_historico.id |
 | public.proposal_number_seq | bigint | 1000 | 1 | não |  |
 | public.quote_number_seq | bigint | 1 | 1 | não |  |
+| public.rodizio_teto_historico_id_seq | bigint | 1 | 1 | não | public.rodizio_teto_historico.id |
 | public.rpc_perf_samples_id_seq | bigint | 1 | 1 | não | public.rpc_perf_samples.id |
 | public.staging_portal_sicoob_id_seq | integer | 1 | 1 | não | public.staging_portal_sicoob.id |
 | public.support_tickets_ticket_number_seq | bigint | 1 | 1 | não | public.support_tickets.ticket_number |

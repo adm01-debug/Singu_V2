@@ -657,6 +657,7 @@ Uso e tamanho em `stats.md`.
 | public.contact_phones | idx_contact_phones_normalizado | btree | numero_normalizado | não | sim |  |
 | public.contact_phones | idx_contact_phones_primary | btree | contact_id | não | sim | `(is_primary = true)` |
 | public.contact_phones | idx_contact_phones_whatsapp | btree | contact_id | não | sim | `(is_whatsapp = true)` |
+| public.contact_phones | idx_contact_phones_whatsapp_key | btree |  | não | sim |  |
 | public.contact_predictive_roadmap | contact_predictive_roadmap_pkey | btree | id | sim | sim |  |
 | public.contact_predictive_roadmap | idx_contact_roadmap_month | btree | contact_id, forecast_month | sim | sim |  |
 | public.contact_preferences | contact_preferences_pkey | btree | id | sim | sim |  |
@@ -1307,6 +1308,7 @@ Uso e tamanho em `stats.md`.
 | public.rodizio_distribuicao_staging | rodizio_distribuicao_staging_onda_customer_id_key | btree | onda, customer_id | sim | sim |  |
 | public.rodizio_distribuicao_staging | rodizio_distribuicao_staging_pkey | btree | id | sim | sim |  |
 | public.rodizio_execucoes | rodizio_execucoes_pkey | btree | id | sim | sim |  |
+| public.rodizio_teto_historico | rodizio_teto_historico_pkey | btree | id | sim | sim |  |
 | public.role_permissions | idx_role_permissions_permission_id | btree | permission_id | não | sim |  |
 | public.role_permissions | role_permissions_pkey | btree | id | sim | sim |  |
 | public.role_permissions | role_permissions_role_permission_id_key | btree | role, permission_id | sim | sim |  |

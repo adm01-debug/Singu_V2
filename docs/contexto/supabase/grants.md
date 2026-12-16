@@ -1258,6 +1258,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.rodizio_distribuicao_staging | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rodizio_execucoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rodizio_execucoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.rodizio_teto_historico | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.rodizio_teto_historico | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.role_permissions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.role_permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rpc_perf_samples | authenticated | SELECT |
@@ -1584,7 +1586,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_dashboard_vendedor_v2 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_deal_velocity_benchmark | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_deal_velocity_benchmark | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_deals_full | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_deals_full | authenticated | SELECT |
 | public.vw_deals_full | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_disc_compatibility | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_disc_compatibility | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1600,7 +1602,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_eq_dashboard | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_eq_evolution | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_eq_evolution | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_forecast_mensal | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_forecast_mensal | authenticated | SELECT |
 | public.vw_forecast_mensal | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_grupos_economicos_resumo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_grupos_economicos_resumo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1630,7 +1632,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_pending_followups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_pending_notifications | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_pending_notifications | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_pipeline_stats | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_pipeline_stats | authenticated | SELECT |
 | public.vw_pipeline_stats | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_pix_accounts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_pix_accounts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1967,6 +1969,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.proposal_number_seq | service_role | USAGE, SELECT, UPDATE |
 | public.quote_number_seq | authenticated | USAGE, SELECT |
 | public.quote_number_seq | service_role | USAGE, SELECT, UPDATE |
+| public.rodizio_teto_historico_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.rodizio_teto_historico_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.rpc_perf_samples_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.staging_portal_sicoob_id_seq | authenticated | USAGE, SELECT |
 | public.staging_portal_sicoob_id_seq | service_role | USAGE, SELECT, UPDATE |

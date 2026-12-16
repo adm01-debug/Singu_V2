@@ -5,6 +5,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 
 | tabela | policy | cmd | tipo | roles | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
+| _dormant.access_denied_logs | dormant_deny_all_access_denied_logs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.active_power_ups | dormant_deny_all_active_power_ups | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.active_sessions | dormant_deny_all_active_sessions | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.activity_log | dormant_deny_all_activity_log | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.alert_log | dormant_deny_all_alert_log | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.alertas_inativacao | dormant_deny_all_alertas_inativacao | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.api_usage_log | dormant_deny_all_api_usage_log | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.automation_logs | Users can create their own automation logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.automation_logs | Users can delete their own automation logs | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -14,7 +20,19 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.automation_rules | Users can delete their own automation rules | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.automation_rules | Users can update their own automation rules | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.automation_rules | Users can view their own automation rules | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.available_spins | dormant_deny_all_available_spins | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.battle_participants | dormant_deny_all_battle_participants | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.bitrix24_sync_logs | dormant_deny_all_bitrix24_sync_logs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.blocked_ips | dormant_deny_all_blocked_ips | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.cadence_steps | dormant_deny_all_cadence_steps | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.cadence_tasks | dormant_deny_all_cadence_tasks | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.cadences | dormant_deny_all_cadences | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.carrier_contacts | dormant_deny_all_carrier_contacts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.challenge_progress | dormant_deny_all_challenge_progress | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.chat_conversations | dormant_deny_all_chat_conversations | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.chat_messages | dormant_deny_all_chat_messages | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.circuit_breaker_events | dormant_deny_all_circuit_breaker_events | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.client_portfolio | dormant_deny_all_client_portfolio | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.client_values | Users can create their own client values | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.client_values | Users can delete their own client values | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.client_values | Users can update their own client values | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -27,6 +45,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.collectible_badges | dormant_deny_all_collectible_badges | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.communication_cadence | dormant_deny_all_communication_cadence | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.communication_preferences | dormant_deny_all_communication_preferences | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.company_tags | dormant_deny_all_company_tags | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.compatibility_alerts | Users can create their own compatibility alerts | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.compatibility_alerts | Users can delete their own compatibility alerts | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.compatibility_alerts | Users can update their own compatibility alerts | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -35,6 +54,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.compatibility_settings | Users can delete their own compatibility_settings | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.compatibility_settings | Users can update their own compatibility settings | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.compatibility_settings | Users can view their own compatibility settings | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.competitive_chat_messages | dormant_deny_all_competitive_chat_messages | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.competitive_seasons | dormant_deny_all_competitive_seasons | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.contact_availability | dormant_deny_all_contact_availability | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.contact_cadence | Users can create their own contact cadence | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.contact_cadence | Users can delete their own contact cadence | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -52,13 +73,26 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.contact_relatives | Users can update their own contact_relatives | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.contact_relatives | Users can view their own contact_relatives | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.contact_rfm_scores | dormant_deny_all_contact_rfm_scores | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.contact_tags | dormant_deny_all_contact_tags | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.contact_time_analysis | Users can delete their own contact time analysis | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.contact_time_analysis | Users can insert their own contact time analysis | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.contact_time_analysis | Users can update their own contact time analysis | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.contact_time_analysis | Users can view their own contact time analysis | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.custom_field_values | dormant_deny_all_custom_field_values | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.custom_fields | dormant_deny_all_custom_fields | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.customer_contacts | dormant_deny_all_customer_contacts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.daily_challenge_progress | dormant_deny_all_daily_challenge_progress | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.daily_metrics | dormant_deny_all_daily_metrics | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.daily_streak_achievements | dormant_deny_all_daily_streak_achievements | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.dashboard_layouts | dormant_deny_all_dashboard_layouts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.dashboard_widgets | dormant_deny_all_dashboard_widgets | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.deal_history | dormant_deny_all_deal_history | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.deal_products | dormant_deny_all_deal_products | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.deal_products_catalog | dormant_deny_all_deal_products_catalog | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.deals | dormant_deny_all_deals | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.decision_criteria | dormant_deny_all_decision_criteria | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.demand_forecasts | dormant_deny_all_demand_forecasts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.digital_signatures | dormant_deny_all_digital_signatures | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.disc_analysis_history | Users can create their own DISC analysis | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.disc_analysis_history | Users can delete their own DISC analysis | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.disc_analysis_history | Users can update their own disc_analysis_history | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -71,6 +105,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.disc_conversion_metrics | Users can manage their own DISC conversion metrics | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.disc_interaction_signals | dormant_deny_all_disc_interaction_signals | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.disc_questions | dormant_deny_all_disc_questions | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.document_signers | dormant_deny_all_document_signers | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.email_tracking_events | dormant_deny_all_email_tracking_events | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.emotional_anchors | dormant_deny_all_emotional_anchors | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.emotional_states | dormant_deny_all_emotional_states | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.emotional_states_history | Users can create their own emotional states history | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -82,9 +118,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.eq_analysis_history | Users can delete their own EQ analysis history | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.eq_analysis_history | Users can update their own eq_analysis_history | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.eq_analysis_history | Users can view their own EQ analysis history | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.eq_pillar_details | dormant_deny_all_eq_pillar_details | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.favorite_templates | Users can delete their own favorites | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.favorite_templates | Users can insert their own favorites | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.favorite_templates | Users can view their own favorites | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.feed_comments | dormant_deny_all_feed_comments | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.feed_reactions | dormant_deny_all_feed_reactions | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.health_alert_settings | Users can create their own health settings | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.health_alert_settings | Users can delete their own health_alert_settings | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.health_alert_settings | Users can update their own health settings | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -94,10 +133,21 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.hidden_objections | Users can delete their own hidden objections | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.hidden_objections | Users can update their own hidden objections | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.hidden_objections | Users can view their own hidden objections | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.icp_data | dormant_deny_all_icp_data | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.inactivity_alerts | dashboard_alert_owner_select | SELECT | PERMISSIVE | authenticated | `(((contact_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((contact_id IS NULL) OR (EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = inactivity_alerts.contact_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = inactivity_alerts.company_id) AND (c.user_id = auth.uid()) AND (c.deleted_at IS NULL))))))` |  |
 | _dormant.influence_network | dormant_deny_all_influence_network | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.insights | dormant_deny_all_insights | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.interaction_participants | dormant_deny_all_interaction_participants | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.inventory_levels | dormant_deny_all_inventory_levels | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.ip_whitelist | dormant_deny_all_ip_whitelist | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.known_devices | dormant_deny_all_known_devices | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.kudos | dormant_deny_all_kudos | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.lead_history | dormant_deny_all_lead_history | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.lead_routing_log | dormant_deny_all_lead_routing_log | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.lead_scores | dormant_deny_all_lead_scores | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.life_events | dormant_deny_all_life_events | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.login_alerts | dormant_deny_all_login_alerts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.login_attempts | dormant_deny_all_login_attempts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.lux_intelligence | Users can delete their own lux intelligence | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.lux_intelligence | Users can insert their own lux intelligence | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.lux_intelligence | Users can update their own lux intelligence | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -106,17 +156,44 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.metaprogram_analysis | Users can delete their own metaprogram analysis | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.metaprogram_analysis | Users can update their own metaprogram_analysis | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.metaprogram_analysis | Users can view their own metaprogram analysis | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.metaprogram_templates | dormant_deny_all_metaprogram_templates | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.mfa_verification_attempts | dormant_deny_all_mfa_verification_attempts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.notes | dormant_deny_all_notes | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.notification_preferences | dormant_deny_all_notification_preferences | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.notifications | dormant_deny_all_notifications | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.objection_templates | dormant_deny_all_objection_templates | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.objections_library | dormant_deny_all_objections_library | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.offer_suggestions | dormant_deny_all_offer_suggestions | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.password_reset_requests | dormant_deny_all_password_reset_requests | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.performance_bets | dormant_deny_all_performance_bets | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.personalized_message_templates | dormant_deny_all_personalized_message_templates | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.playbook_items | dormant_deny_all_playbook_items | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.playbook_progress | dormant_deny_all_playbook_progress | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.playbooks | dormant_deny_all_playbooks | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.price_alerts | dormant_deny_all_price_alerts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.price_history | dormant_deny_all_price_history | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.prize_wheel_spins | dormant_deny_all_prize_wheel_spins | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.products | dormant_deny_all_products | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.progressive_goals | dormant_deny_all_progressive_goals | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.prospect_cadences | dormant_deny_all_prospect_cadences | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.purchase_history | dormant_deny_all_purchase_history | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.push_subscriptions | dormant_deny_all_push_subscriptions | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.quote_sync_logs | dormant_deny_all_quote_sync_logs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.quotes | dormant_deny_all_quotes | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.rank_change_notifications | dormant_deny_all_rank_change_notifications | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.rate_limit_logs | dormant_deny_all_rate_limit_logs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.rate_limit_settings | dormant_deny_all_rate_limit_settings | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.reauthentication_requests | dormant_deny_all_reauthentication_requests | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.rfm_analysis | Users can manage their own RFM analysis | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.rfm_calculations | dormant_deny_all_rfm_calculations | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.rfm_history | dormant_deny_all_rfm_history | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.rfm_metrics | Users can view their RFM metrics | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.sales_battles | dormant_deny_all_sales_battles | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.sales_goals | dormant_deny_all_sales_goals | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.sales_streaks | dormant_deny_all_sales_streaks | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.sales_territories | dormant_deny_all_sales_territories | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.salesperson_badges | dormant_deny_all_salesperson_badges | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.salesperson_leagues | dormant_deny_all_salesperson_leagues | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.saved_filters | Users can delete own filters | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.saved_filters | Users can insert own filters | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.saved_filters | Users can update own filters | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -125,6 +202,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.score_history | Users can insert their own score history | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.score_history | Users can update their own score_history | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.score_history | Users can view their own score history | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.script_usage_log | dormant_deny_all_script_usage_log | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.security_alert_history | dormant_deny_all_security_alert_history | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.security_alert_settings | dormant_deny_all_security_alert_settings | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.sla_configs | dormant_deny_all_sla_configs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.sms_verification_codes | dormant_deny_all_sms_verification_codes | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.social_behavior_analysis | Users can delete their own social behavior analysis | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.social_behavior_analysis | Users can insert their own social behavior analysis | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.social_behavior_analysis | Users can update their own social behavior analysis | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -146,9 +228,21 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.stakeholder_alerts | Users can delete their own stakeholder alerts | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.stakeholder_alerts | Users can update their own stakeholder alerts | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.stakeholder_alerts | Users can view their own stakeholder alerts | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.stock_movements | dormant_deny_all_stock_movements | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.supplier_contacts | dormant_deny_all_supplier_contacts | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.supplier_order_items | dormant_deny_all_supplier_order_items | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.supplier_orders | dormant_deny_all_supplier_orders | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.supplier_products | dormant_deny_all_supplier_products | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.supplier_risk_assessments | dormant_deny_all_supplier_risk_assessments | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.tasks | dormant_deny_all_tasks | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.team_closers | dormant_deny_all_team_closers | ALL | RESTRICTIVE | public | `false` |  |
 | _dormant.teams | dormant_deny_all_teams | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.template_performance | dormant_deny_all_template_performance | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.territory_history | dormant_deny_all_territory_history | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.time_analysis | dormant_deny_all_time_analysis | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.tournament_matches | dormant_deny_all_tournament_matches | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.tournament_participants | dormant_deny_all_tournament_participants | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.tournaments | dormant_deny_all_tournaments | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.trigger_ab_tests | Users can create their own AB tests | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.trigger_ab_tests | Users can delete their own AB tests | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.trigger_ab_tests | Users can update their own AB tests | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -167,11 +261,18 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.trigger_usage_history | Users can update their own trigger usage history | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.trigger_usage_history | Users can view their own trigger usage history | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.user_companies_link | dormant_deny_all_user_companies_link | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.user_favorite_templates | dormant_deny_all_user_favorite_templates | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.user_mfa_settings | dormant_deny_all_user_mfa_settings | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.user_roles | dormant_deny_all_user_roles | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.vak_analysis_history | Users can delete their own VAK analysis | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.vak_analysis_history | Users can insert their own VAK analysis | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.vak_analysis_history | Users can update their own vak_analysis_history | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.vak_analysis_history | Users can view their own VAK analysis | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| _dormant.vak_templates | dormant_deny_all_vak_templates | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.victory_feed | dormant_deny_all_victory_feed | ALL | RESTRICTIVE | public | `false` |  |
+| _dormant.webauthn_challenges | dormant_deny_all_webauthn_challenges | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.webauthn_credentials | dormant_deny_all_webauthn_credentials | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.weekly_matchups | dormant_deny_all_weekly_matchups | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | _dormant.weekly_report_settings | Users can create their own report settings | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.weekly_report_settings | Users can delete their own weekly_report_settings | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | _dormant.weekly_report_settings | Users can update their own report settings | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -180,6 +281,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | _dormant.whatsapp_instances | Users can manage their own whatsapp_instances | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.whatsapp_kpis | Users can manage their own whatsapp_kpis | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | _dormant.whatsapp_messages | Users can manage their own whatsapp_messages | ALL | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| _dormant.workflow_action_logs | dormant_deny_all_workflow_action_logs | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.workflow_actions | dormant_deny_all_workflow_actions | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.workflow_executions | dormant_deny_all_workflow_executions | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.workflow_rules | dormant_deny_all_workflow_rules | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.workflow_triggers | dormant_deny_all_workflow_triggers | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| _dormant.workflows | dormant_deny_all_workflows | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | public.abm_account_plans | abm_plans_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.abm_account_plans | abm_plans_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.abm_account_plans | abm_plans_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -208,15 +315,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.access_security_settings | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.access_security_settings | Users manage own security settings | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.achievements | achievements_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
-| public.activities | Users can delete their own activities | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.activities | Users can insert their own activities | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
-| public.activities | Users can update their own activities | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.activities | Users can view their own activities | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
-| public.activities | service_role_full_activities | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.activities | singu_activities_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.activities | historico_append_only_insercao_activities_2c4f2425 | INSERT | PERMISSIVE | service_role |  | `true` |
+| public.activities | historico_append_only_leitura_activities_2c4f2425 | SELECT | PERMISSIVE | service_role | `true` |  |
 | public.activities | singu_activities_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.activities | singu_activities_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.activities | singu_activities_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.activity_feed | activity_feed_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.activity_feed | activity_feed_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.activity_feed | activity_feed_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
@@ -500,7 +604,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.connection_test_logs | admins read connection_test_logs | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.connector_log | cl_admin_read | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM zapp_history.admin_grants g   WHERE (g.user_id = ( SELECT auth.uid() AS uid))))` |  |
 | public.contact_addresses | contact_addresses_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_addresses.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_addresses.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
-| public.contact_addresses | contact_addresses_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| public.contact_addresses | contact_addresses_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 | public.contact_addresses | contact_addresses_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_analytical_profile_versions | Users insert own profile versions | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.contact_analytical_profile_versions | Users read own profile versions | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -524,6 +628,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_cadence | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_cadence | Users can view their own contact cadence | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.contact_cadence_audit | Users can view their own cadence audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.contact_cadence_audit | contact_cadence_audit_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.contact_communication_style | contact_communication_style_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
 | public.contact_communication_style | contact_communication_style_owner_rw | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.contact_communication_style | service_role_full_contact_communication_style | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -535,7 +640,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_education | contact_education_owner_all | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_education.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_education.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))` |
 | public.contact_emails | contact_emails_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.contact_emails | contact_emails_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
-| public.contact_emails | contact_emails_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| public.contact_emails | contact_emails_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 | public.contact_emails | contact_emails_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.contact_emails | contact_emails_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_emails | contact_emails_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -569,7 +674,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_phones | contact_phones_delete | DELETE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.contact_phones | contact_phones_insert | INSERT | PERMISSIVE | authenticated |  | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.contact_phones | contact_phones_owner_access | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)) AND (c.deleted_at IS NULL))))` | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)) AND (c.deleted_at IS NULL))))` |
-| public.contact_phones | contact_phones_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| public.contact_phones | contact_phones_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 | public.contact_phones | contact_phones_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.contact_phones | contact_phones_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.contact_phones | contact_relation_active_owner_or_admin | ALL | RESTRICTIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
@@ -601,7 +706,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_relatives | Users can update their own contact_relatives | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.contact_relatives | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_relatives | Users can view their own contact_relatives | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
-| public.contact_relatives | contact_relatives_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| public.contact_relatives | contact_relatives_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 | public.contact_relatives_audit | Users can view their own relatives audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_relatives_audit | contact_relatives_audit_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.contact_report_overrides | Users can insert report overrides | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
@@ -610,7 +715,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_sensitive_personal_data | contact_sensitive_personal_data_manager_select | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))` |  |
 | public.contact_sensitive_personal_data | contact_sensitive_personal_data_owner_all | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_sensitive_personal_data.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_sensitive_personal_data.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))` |
 | public.contact_social_media | contact_social_media_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_social_media.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_social_media.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
-| public.contact_social_media | contact_social_media_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| public.contact_social_media | contact_social_media_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT (contact_id IN ( SELECT fn_contatos_de_empresa_reprovada_ic() AS fn_contatos_de_empresa_reprovada_ic))))` |
 | public.contact_social_media | contact_social_media_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_time_analysis | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_time_analysis | Users can delete their own contact time analysis | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
@@ -799,11 +904,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.digest_history | digest_history_owner_access | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.digest_history | service_role_full_digest_history | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.disc_analysis_history | Users can create their own DISC analysis | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
-| public.disc_analysis_history | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.disc_analysis_history | Users can delete their own DISC analysis | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.disc_analysis_history | Users can insert own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
-| public.disc_analysis_history | Users can update own | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.disc_analysis_history | Users can update their own disc_analysis_history | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.disc_analysis_history | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.disc_analysis_history | Users can view their own DISC analysis history | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.disc_analysis_history_audit | Users can view their own DISC audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -1063,6 +1164,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.interactions | singu_interactions_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.interactions | singu_interactions_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.interactions_audit | Users can view their own interactions audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.interactions_audit | interactions_audit_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.ip_whitelist | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.ip_whitelist | Users can insert own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.ip_whitelist | Users can update own | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1414,6 +1516,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.rodizio_execucoes | admin_insert | INSERT | PERMISSIVE | authenticated |  | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.rodizio_execucoes | admin_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.rodizio_execucoes | admin_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
+| public.rodizio_teto_historico | rodizio_teto_historico_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.role_permissions | Admins manage role_permissions | ALL | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.role_permissions | Authenticated read role_permissions | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.role_permissions | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -1814,13 +1917,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.weekly_report_settings | weekly_report_settings_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.weekly_report_settings | weekly_report_settings_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.weekly_reports | Users can create their own reports | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
-| public.weekly_reports | Users can delete their own weekly_reports | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
-| public.weekly_reports | Users can update their own weekly_reports | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.weekly_reports | Users can view their own reports | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
-| public.weekly_reports | weekly_reports_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.weekly_reports | weekly_reports_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.weekly_reports | weekly_reports_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
-| public.weekly_reports | weekly_reports_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.whatsapp_ingestion_logs | Users can insert their own ingestion logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.whatsapp_ingestion_logs | Users can view their own ingestion logs | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.whatsapp_instances | Users can manage their own whatsapp_instances | ALL | PERMISSIVE | authenticated | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |

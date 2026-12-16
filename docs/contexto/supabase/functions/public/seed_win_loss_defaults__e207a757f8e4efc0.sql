@@ -2,9 +2,15 @@ CREATE OR REPLACE FUNCTION public.seed_win_loss_defaults(_user_id uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+ SET search_path TO 'public'
 AS $function$
 BEGIN
+  -- A lista e do proprio usuario: sem esta checagem o DEFINER deixaria gravar motivo na conta alheia.
+  IF _user_id IS DISTINCT FROM auth.uid() THEN
+    RAISE EXCEPTION 'seed_win_loss_defaults: _user_id (%) nao corresponde ao usuario autenticado', _user_id
+      USING ERRCODE = '42501';
+  END IF;
+
   INSERT INTO public.win_loss_reasons (user_id, category, label, outcome_type, sort_order) VALUES
     -- WON
     (_user_id, 'product', 'Melhor adequação técnica', 'won', 1),

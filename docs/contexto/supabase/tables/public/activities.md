@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 9 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,16 +63,6 @@
 
 ## Policies (RLS)
 
-### `Users can delete their own activities`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
-
 ### `Users can insert their own activities`
 
 | campo | valor |
@@ -82,16 +72,6 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
-
-### `Users can update their own activities`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
 
 ### `Users can view their own activities`
 
@@ -103,24 +83,24 @@
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
-### `service_role_full_activities`
+### `historico_append_only_insercao_activities_2c4f2425`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING |  |
+| WITH CHECK | `true` |
+
+### `historico_append_only_leitura_activities_2c4f2425`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | service_role |
 | USING | `true` |
-| WITH CHECK | `true` |
-
-### `singu_activities_delete`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
 | WITH CHECK |  |
 
 ### `singu_activities_insert`
@@ -138,16 +118,6 @@
 | campo | valor |
 |---|---|
 | comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK |  |
-
-### `singu_activities_update`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) = user_id)` |

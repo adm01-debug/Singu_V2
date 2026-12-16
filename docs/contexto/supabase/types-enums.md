@@ -13,7 +13,7 @@
 | public.contact_role | enum | decisor, comprador, financeiro, operacional, marketing, ti, juridico, recepcao, outros |  |
 | public.cor_grupo | enum | branco, preto, cinza, prata, dourado, vermelho, laranja, amarelo, verde, azul, azul_marinho, roxo, rosa, marrom, bege, transparente, multicolor |  |
 | public.data_source | enum | CRM, SPA_CLIENTE, SPA_FORNECEDOR, SPA_TRANSPORTADORA, MERGED, MANUAL, LINKEDIN, LUSHA, LEADCONTACT, WHATSAPP | public.contacts.source |
-| public.deal_status | enum | aberto, ganho, perdido, cancelado, suspenso | _dormant.deals.status, public.vw_deals_full.status |
+| public.deal_status | enum | aberto, ganho, perdido, cancelado, suspenso | _dormant.deals.status |
 | public.email_type | enum | corporativo, pessoal, financeiro, nfe, marketing, comercial, compras | public.company_emails.email_type, public.contact_emails.email_type |
 | public.entity_relationship_role | enum | buyer, manager, owner, decision_maker, influencer, user, sponsor, partner, supplier, subsidiary, parent, employee_of, other | public.entity_relationships.role |
 | public.entity_type | enum | company, contact | public.entity_relationships.from_type, public.entity_relationships.to_type, public.v_entities.entity_type |
@@ -26,7 +26,7 @@
 | public.motivo_carteira | enum | NOVO_CLIENTE, RODIZIO_ANUAL, TRANSFERENCIA, REATIVACAO, IMPORTACAO_INICIAL |  |
 | public.passo_outcome | enum | respondeu_positivo, respondeu_neutro, nao_respondeu, nao_atendeu, pulou | public.proximo_passo_feedback.outcome |
 | public.phone_type | enum | celular_corporativo, fixo_comercial, celular_pessoal, invalido | public.company_phones.phone_type, public.contact_phones.phone_type |
-| public.priority_level | enum | baixa, media, alta, urgente | _dormant.deals.prioridade, _dormant.tasks.prioridade, public.leads.prioridade, public.vw_deals_full.prioridade, public.vw_leads_full.prioridade |
+| public.priority_level | enum | baixa, media, alta, urgente | _dormant.deals.prioridade, _dormant.tasks.prioridade, public.leads.prioridade, public.vw_leads_full.prioridade |
 | public.salesperson_role | enum | sdr, closer, hybrid | public.salespeople.role |
 | public.social_media_platform | enum | linkedin, instagram, facebook, x, youtube, tiktok, whatsapp, google_business, website | public.company_social_media.plataforma, public.contact_social_media.plataforma |
 | public.supplier_alert_severity | enum | info, atencao, critico |  |

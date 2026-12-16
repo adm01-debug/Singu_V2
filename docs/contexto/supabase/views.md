@@ -3187,65 +3187,71 @@ SELECT c.id AS contact_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.deals, public.companies, public.contacts, public.lead_sources, public.loss_reasons, public.pipeline_stages, public.pipelines |
+| depende de | public.companies, public.contacts, public.deals, public.loss_reasons, public.pipeline_stages, public.pipelines |
 | populada | n/a |
-| comentário |  |
+| comentário | Negócios de public.deals (a tabela que o aplicativo escreve) com pipeline, etapa, motivo de perda, empresa e contato resolvidos. Colunas do modelo arquivado que a tabela viva não tem vêm NULL. Lia _dormant.deals, que tem 0 linhas e nenhum escritor. |
 
 
 ```sql
 SELECT d.id,
-    d.codigo,
+    NULL::character varying AS codigo,
     d.titulo,
-    d.pipeline_id,
-    d.stage_id,
+    ps.pipeline_id,
+    ps.id AS stage_id,
     d.status,
     d.company_id,
     d.contact_id,
-    d.lead_id,
-    d.source_id,
+    NULL::uuid AS lead_id,
+    NULL::uuid AS source_id,
     d.valor,
-    d.valor_mensal_recorrente,
-    d.desconto_percentual,
-    d.desconto_valor,
-    d.valor_final,
+    NULL::numeric AS valor_mensal_recorrente,
+    NULL::numeric AS desconto_percentual,
+    NULL::numeric AS desconto_valor,
+    d.valor AS valor_final,
     d.probabilidade,
-    d.valor_ponderado,
-    d.data_previsao_fechamento,
-    d.data_fechamento,
-    d.owner_id,
-    d.created_by_id,
+    round(COALESCE(d.valor, 0::numeric) * COALESCE(d.probabilidade, 0)::numeric / 100.0, 2) AS valor_ponderado,
+    d.previsao_fechamento AS data_previsao_fechamento,
+    d.closed_at AS data_fechamento,
+    d.user_id AS owner_id,
+    NULL::uuid AS created_by_id,
     d.loss_reason_id,
-    d.loss_reason_detalhe,
-    d.concorrente_vencedor,
-    d.sla_expira_em,
-    d.sla_status,
-    d.prioridade,
-    d.descricao,
-    d.proximos_passos,
-    d.observacoes,
-    d.tags_array,
-    d.dados_extras,
-    d.dias_no_pipeline,
-    d.dias_no_estagio_atual,
+    d.motivo_perda AS loss_reason_detalhe,
+    NULL::text AS concorrente_vencedor,
+    NULL::timestamp with time zone AS sla_expira_em,
+    NULL::character varying AS sla_status,
+    NULL::character varying AS prioridade,
+    NULL::text AS descricao,
+    NULL::text AS proximos_passos,
+    d.notas AS observacoes,
+    NULL::text[] AS tags_array,
+    d.metadata AS dados_extras,
+    GREATEST(0, COALESCE(d.closed_at, now())::date - d.created_at::date) AS dias_no_pipeline,
+    NULL::integer AS dias_no_estagio_atual,
     d.created_at,
     d.updated_at,
-    d.deleted_at,
+    NULL::timestamp with time zone AS deleted_at,
     p.nome AS pipeline_nome,
     ps.nome AS stage_nome,
     ps.cor AS stage_cor,
-    ls.nome AS source_nome,
+    NULL::character varying AS source_nome,
     lr.nome AS loss_reason_nome,
     c.nome_crm AS company_nome,
     c.cnpj AS company_cnpj,
     ct.full_name AS contact_nome
-   FROM _dormant.deals d
-     LEFT JOIN pipelines p ON d.pipeline_id = p.id
-     LEFT JOIN pipeline_stages ps ON d.stage_id = ps.id
-     LEFT JOIN lead_sources ls ON d.source_id = ls.id
-     LEFT JOIN loss_reasons lr ON d.loss_reason_id = lr.id
-     LEFT JOIN companies c ON d.company_id = c.id
-     LEFT JOIN contacts ct ON d.contact_id = ct.id
-  WHERE d.deleted_at IS NULL;
+   FROM deals d
+     LEFT JOIN LATERAL ( SELECT s.id,
+            s.nome,
+            s.cor,
+            s.pipeline_id,
+            s.ordem
+           FROM pipeline_stages s
+          WHERE fn_etapa_slug(s.nome::text) = fn_etapa_slug(d.pipeline_stage)
+          ORDER BY s.ordem
+         LIMIT 1) ps ON true
+     LEFT JOIN pipelines p ON p.id = ps.pipeline_id
+     LEFT JOIN loss_reasons lr ON lr.id = d.loss_reason_id
+     LEFT JOIN companies c ON c.id = d.company_id
+     LEFT JOIN contacts ct ON ct.id = d.contact_id;
 ```
 
 ## public.vw_disc_compatibility (view)
@@ -3663,25 +3669,32 @@ SELECT c.id AS contact_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.deals, public.pipelines |
+| depende de | public.deals, public.pipeline_stages, public.pipelines |
 | populada | n/a |
-| comentário |  |
+| comentário | Previsão mensal a partir de public.deals. Em jogo = aberto, negociando ou proposta. valor_ponderado = valor x probabilidade. Lia _dormant.deals, vazia. |
 
 
 ```sql
-SELECT date_trunc('month'::text, d.data_previsao_fechamento::timestamp with time zone) AS mes,
-    d.pipeline_id,
+SELECT date_trunc('month'::text, d.previsao_fechamento::timestamp with time zone) AS mes,
+    ps.pipeline_id,
     p.nome AS pipeline_nome,
-    d.owner_id,
+    d.user_id AS owner_id,
     count(*) AS total_deals,
-    sum(d.valor_final) AS valor_total,
-    sum(d.valor_ponderado) AS valor_ponderado,
+    sum(d.valor) AS valor_total,
+    sum(round(COALESCE(d.valor, 0::numeric) * COALESCE(d.probabilidade, 0)::numeric / 100.0, 2)) AS valor_ponderado,
     avg(d.probabilidade) AS probabilidade_media
-   FROM _dormant.deals d
-     JOIN pipelines p ON d.pipeline_id = p.id
-  WHERE d.status = 'aberto'::deal_status AND d.deleted_at IS NULL AND d.data_previsao_fechamento IS NOT NULL
-  GROUP BY (date_trunc('month'::text, d.data_previsao_fechamento::timestamp with time zone)), d.pipeline_id, p.nome, d.owner_id
-  ORDER BY (date_trunc('month'::text, d.data_previsao_fechamento::timestamp with time zone)), p.nome;
+   FROM deals d
+     LEFT JOIN LATERAL ( SELECT s.id,
+            s.pipeline_id,
+            s.ordem
+           FROM pipeline_stages s
+          WHERE fn_etapa_slug(s.nome::text) = fn_etapa_slug(d.pipeline_stage)
+          ORDER BY s.ordem
+         LIMIT 1) ps ON true
+     JOIN pipelines p ON p.id = ps.pipeline_id
+  WHERE fn_negocio_em_jogo(d.status) AND d.previsao_fechamento IS NOT NULL
+  GROUP BY (date_trunc('month'::text, d.previsao_fechamento::timestamp with time zone)), ps.pipeline_id, p.nome, d.user_id
+  ORDER BY (date_trunc('month'::text, d.previsao_fechamento::timestamp with time zone)), p.nome;
 ```
 
 ## public.vw_grupos_economicos_resumo (view)
@@ -4267,9 +4280,9 @@ SELECT n.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.deals, public.leads, public.pipeline_stages, public.pipelines |
+| depende de | public.deals, public.leads, public.pipeline_stages, public.pipelines |
 | populada | n/a |
-| comentário |  |
+| comentário | Leads e negócios por etapa do pipeline. Negócio vem de public.deals, casado pela etapa normalizada, só em jogo. Lia _dormant.deals, vazia. |
 
 
 ```sql
@@ -4281,13 +4294,13 @@ SELECT p.id AS pipeline_id,
     ps.cor,
     ps.probabilidade,
     count(DISTINCT l.id) FILTER (WHERE l.deleted_at IS NULL) AS total_leads,
-    count(DISTINCT d.id) FILTER (WHERE d.deleted_at IS NULL AND d.status = 'aberto'::deal_status) AS total_deals,
-    COALESCE(sum(d.valor_final) FILTER (WHERE d.deleted_at IS NULL AND d.status = 'aberto'::deal_status), 0::numeric) AS valor_total,
-    COALESCE(sum(d.valor_ponderado) FILTER (WHERE d.deleted_at IS NULL AND d.status = 'aberto'::deal_status), 0::numeric) AS valor_ponderado
+    count(DISTINCT d.id) AS total_deals,
+    COALESCE(sum(d.valor), 0::numeric) AS valor_total,
+    COALESCE(sum(round(COALESCE(d.valor, 0::numeric) * COALESCE(d.probabilidade, 0)::numeric / 100.0, 2)), 0::numeric) AS valor_ponderado
    FROM pipelines p
-     JOIN pipeline_stages ps ON p.id = ps.pipeline_id
+     JOIN pipeline_stages ps ON ps.pipeline_id = p.id
      LEFT JOIN leads l ON l.stage_id = ps.id
-     LEFT JOIN _dormant.deals d ON d.stage_id = ps.id
+     LEFT JOIN deals d ON fn_etapa_slug(d.pipeline_stage) = fn_etapa_slug(ps.nome::text) AND fn_negocio_em_jogo(d.status)
   WHERE p.is_active = true
   GROUP BY p.id, p.nome, ps.id, ps.nome, ps.ordem, ps.cor, ps.probabilidade
   ORDER BY p.ordem, ps.ordem;

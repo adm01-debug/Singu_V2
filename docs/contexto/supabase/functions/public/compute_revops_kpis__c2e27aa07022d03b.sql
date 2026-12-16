@@ -11,6 +11,7 @@ DECLARE
   _won_count INT := 0;
   _lost_count INT := 0;
   _won_value NUMERIC := 0;
+  _won_value_deals NUMERIC := 0;
   _open_pipeline NUMERIC := 0;
   _quota NUMERIC := 0;
   _avg_cycle NUMERIC := 0;
@@ -51,20 +52,26 @@ BEGIN
   WHERE user_id = _user_id
     AND category IN ('commit','best_case','pipeline');
 
-  -- Won/lost counts via audit if available
-  SELECT COUNT(*) INTO _won_count
-  FROM public.audit_log
+  -- VEND-220: ganhos e perdidos vem de public.deals (audit_log nunca teve esses valores)
+  SELECT COUNT(*), COALESCE(SUM(valor), 0)
+  INTO _won_count, _won_value_deals
+  FROM public.deals
   WHERE user_id = _user_id
-    AND entity_type = 'deal_forecasts'
-    AND (new_data->>'category') = 'won'
-    AND created_at::date BETWEEN _period_start AND _period_end;
+    AND status IN ('ganho', 'won')
+    AND closed_at IS NOT NULL
+    AND closed_at::date BETWEEN _period_start AND _period_end;
 
   SELECT COUNT(*) INTO _lost_count
-  FROM public.audit_log
+  FROM public.deals
   WHERE user_id = _user_id
-    AND entity_type = 'deal_forecasts'
-    AND (new_data->>'category') = 'lost'
-    AND created_at::date BETWEEN _period_start AND _period_end;
+    AND status IN ('perdido', 'lost')
+    AND closed_at IS NOT NULL
+    AND closed_at::date BETWEEN _period_start AND _period_end;
+
+  -- Sem realizado lancado em forecast_periods, usa o valor fechado nos negocios ganhos
+  IF _won_value = 0 AND _won_value_deals > 0 THEN
+    _won_value := _won_value_deals;
+  END IF;
 
   RETURN jsonb_build_object(
     'mql_count', _mql_count,
