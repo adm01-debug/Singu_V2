@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# psql que fala com o banco descartável (scripts/ci/banco-descartavel.sh), que não tem rede:
+# executa dentro do container e copia para lá os arquivos passados com -f e os diretórios de
+# PSQL_DESCARTAVEL_DIRS (o gate de RLS usa \i com caminhos absolutos do runner).
+set -euo pipefail
+C="${PSQL_DESCARTAVEL_CONTAINER:-singu-ci-descartavel}"
+copiar() { docker exec "$C" mkdir -p "$1"; docker cp -q "$1/." "$C:$1/"; }
+anterior=""
+for a in "$@"; do
+  if [ "$anterior" = "-f" ] && [ -f "$a" ]; then copiar "$(cd "$(dirname "$a")" && pwd)"; fi
+  anterior="$a"
+done
+for d in ${PSQL_DESCARTAVEL_DIRS:-}; do copiar "$d"; done
+docker exec "$C" mkdir -p "$PWD" >/dev/null 2>&1 || true
+exec docker exec -i -w "$PWD" -e PGPASSWORD=pw "$C" psql -h 127.0.0.1 -U "${PSQL_DESCARTAVEL_USUARIO:-postgres}" -d postgres "$@"
