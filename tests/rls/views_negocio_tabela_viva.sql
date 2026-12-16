@@ -94,7 +94,7 @@ BEGIN
   JOIN pg_namespace n ON n.oid = c.relnamespace
   WHERE n.nspname = 'public' AND c.relname = 'deals' AND con.conname = 'deals_status_check';
   IF def IS NULL THEN
-    RAISE EXCEPTION 'deals_status_check desapareceu — a regra de status perdeu a referência';
+  RAISE EXCEPTION 'deals_status_check desapareceu — a regra de status perdeu a referência';
   END IF;
   FOREACH v IN ARRAY ARRAY['aberto', 'negociando', 'proposta'] LOOP
     IF position('''' || v || '''' IN def) = 0 THEN
@@ -138,7 +138,13 @@ BEGIN
   VALUES (v_owner, v_owner::text || '@fixture.local', true),
          (v_other, v_other::text || '@fixture.local', true)
   ON CONFLICT (id) DO NOTHING;
-  SET LOCAL ROLE authenticated;
+
+  -- A semeadura (etapa e negócios dos dois donos) roda como dono do banco: a
+  -- etapa vem de pipeline_stages, cuja policy exige auth.uid() já resolvido, e
+  -- os negócios pertencem a dois usuários diferentes. As asserções de leitura
+  -- abaixo voltam para `authenticated` com o JWT do dono, que é onde a RLS
+  -- precisa valer — semear sob RLS só testaria a policy de INSERT do deals.
+  -- a etapa vem da própria tabela, não de nome fixo: o teste não depende do seed
 
   -- a etapa vem da própria tabela, não de nome fixo: o teste não depende do seed
   SELECT ps.id, ps.nome, ps.cor, ps.pipeline_id, p.nome AS pipeline_nome
