@@ -5,7 +5,7 @@
  * Le o codigo, nao documentacao:
  *  - URLs:   src/app/AppRoutes.tsx (path, componente, wrapper de acesso, Navigate, fallback)
  *  - Paginas: src/app/lazyPages.tsx (arquivo de cada pagina lazy) + os imports diretos do AppRoutes
- *  - Menu:   src/components/layout/AppSidebar.tsx (navSections: secao, rotulo, url)
+ *  - Menu:   src/components/layout/navegacao.ts (navSections: secao, rotulo, url)
  *            e src/components/layout/MobileBottomNav.tsx (rotulo, path)
  *  - Para cada rota: segue os imports a partir do arquivo da pagina (src/hooks, src/lib, src/domain,
  *    src/integrations, src/contexts, src/store(s), src/data, src/config e a pasta da pagina) e lista
@@ -33,7 +33,7 @@ const EXTENSOES = ['.tsx', '.ts', '.jsx', '.js', '/index.tsx', '/index.ts'];
 export const FONTES = {
   rotas: 'src/app/AppRoutes.tsx',
   lazy: 'src/app/lazyPages.tsx',
-  sidebar: 'src/components/layout/AppSidebar.tsx',
+  sidebar: 'src/components/layout/navegacao.ts',
   mobile: 'src/components/layout/MobileBottomNav.tsx',
 };
 
@@ -180,7 +180,7 @@ export function lerUrls(raiz) {
   }).filter((u) => u.caminho).sort((a, b) => a.caminho.localeCompare(b.caminho));
 }
 
-/** Itens do menu lateral (AppSidebar.navSections): [{ secao, chave, rotulo, url }]. */
+/** Itens do menu lateral (navegacao.ts navSections): [{ secao, chave, rotulo, url }]. */
 export function lerMenuSidebar(raiz) {
   const texto = ler(raiz, FONTES.sidebar);
   const inicio = texto.indexOf('const navSections');

@@ -1,15 +1,15 @@
 {
   "format_version": 1,
-  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/app/AppRoutes.tsx, src/app/lazyPages.tsx, src/components/layout/AppSidebar.tsx, src/components/layout/MobileBottomNav.tsx e os imports de cada pagina)",
+  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/app/AppRoutes.tsx, src/app/lazyPages.tsx, src/components/layout/navegacao.ts, src/components/layout/MobileBottomNav.tsx e os imports de cada pagina)",
   "resumo": {
     "urls": 160,
     "publicas": 12,
     "autenticadas": 1,
     "protegidas": 108,
     "admin": 39,
-    "itens_menu_sidebar": 68,
+    "itens_menu_sidebar": 81,
     "itens_menu_mobile": 12,
-    "hooks_distintos": 906,
+    "hooks_distintos": 910,
     "problemas": 2
   },
   "rotas": [
@@ -645,7 +645,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -706,7 +706,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuditAnalytics",
@@ -2315,7 +2315,7 @@
           "rotulo": "Analytics"
         }
       ],
-      "arquivos_lidos": 251,
+      "arquivos_lidos": 249,
       "hooks": [
         {
           "nome": "useAccountChurnPrediction",
@@ -2386,14 +2386,6 @@
           "arquivo": "src/hooks/useClosingScoreRanking.ts"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCohortAnalysis",
           "arquivo": "src/hooks/useReportsAnalytics.ts"
         },
@@ -2420,10 +2412,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useConversionFunnel",
@@ -2699,8 +2687,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -2717,20 +2703,16 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
         "client_values",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "disc_analysis_history",
         "emotional_states_history",
@@ -3369,7 +3351,7 @@
           "rotulo": "Calendário"
         }
       ],
-      "arquivos_lidos": 96,
+      "arquivos_lidos": 94,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -3396,14 +3378,6 @@
           "arquivo": "src/components/celebrations/CelebrationProvider.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -3414,10 +3388,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -3553,8 +3523,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -3569,19 +3537,15 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -4059,7 +4023,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 137,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4102,14 +4066,6 @@
           "arquivo": "src/hooks/useGatilhosMedidos.ts"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -4120,10 +4076,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCriarModeloDeGatilho",
@@ -4325,8 +4277,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -4344,20 +4294,16 @@
         "log_audit",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "compatibility_settings",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "custom_field_values",
         "custom_fields",
@@ -4403,7 +4349,7 @@
           "rotulo": "Contatos"
         }
       ],
-      "arquivos_lidos": 154,
+      "arquivos_lidos": 153,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4446,20 +4392,16 @@
           "arquivo": "src/hooks/useBulkImport.ts"
         },
         {
+          "nome": "useBulkSelection",
+          "arquivo": "src/hooks/useBulkSelection.ts"
+        },
+        {
           "nome": "useButtonHaptic",
           "arquivo": "src/hooks/useHapticFeedback.ts"
         },
         {
           "nome": "useCarteiraSelo",
           "arquivo": "src/hooks/useCarteiraSelo.ts"
-        },
-        {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCompanies",
@@ -4472,10 +4414,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDebounce",
@@ -4665,8 +4603,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -4680,21 +4616,18 @@
       "rpcs": [
         "has_role",
         "restore_company",
+        "restore_contact",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -4724,7 +4657,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 206,
+      "arquivos_lidos": 205,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -4761,14 +4694,6 @@
         {
           "nome": "useCarnegieAnalysis",
           "arquivo": "src/hooks/useCarnegieAnalysis.ts"
-        },
-        {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCompanies",
@@ -4821,10 +4746,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCreateNeuroPnlSession",
@@ -5138,7 +5059,6 @@
         "attribution-calculator",
         "bitrix-outbound",
         "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -5166,7 +5086,6 @@
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent",
-        "seed_conversation_topics",
         "toggle_favorite"
       ],
       "tabelas": [
@@ -5176,7 +5095,6 @@
         "attribution_touchpoints",
         "battle_cards",
         "call_logs",
-        "coaching_scorecards",
         "cognitive_bias_history",
         "communication_preferences",
         "companies",
@@ -5194,8 +5112,6 @@
         "contact_sensitive_personal_data",
         "contact_time_analysis",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "custom_field_values",
         "custom_fields",
@@ -5266,7 +5182,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -5297,14 +5213,6 @@
           "arquivo": "src/hooks/useBestContactTime.ts"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -5327,10 +5235,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCreateContactQuickInteraction",
@@ -5602,8 +5506,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -5619,22 +5521,18 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "audit_log",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contact_family_history",
         "contact_next_actions",
         "contact_relatives",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_anchors",
         "emotional_states_history",
         "error_logs",
@@ -5811,7 +5709,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Customer Success"
+        }
+      ],
       "arquivos_lidos": 29,
       "hooks": [
         {
@@ -5992,7 +5896,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Salas de negociação"
+        }
+      ],
       "arquivos_lidos": 15,
       "hooks": [
         {
@@ -6244,7 +6154,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 81,
+      "arquivos_lidos": 79,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -6267,14 +6177,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -6285,10 +6187,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -6412,8 +6310,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -6426,18 +6322,14 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_states_history",
         "error_logs",
         "health_alerts",
@@ -6622,7 +6514,7 @@
           "rotulo": "Empresas"
         }
       ],
-      "arquivos_lidos": 161,
+      "arquivos_lidos": 160,
       "hooks": [
         {
           "nome": "useActionToast",
@@ -6657,20 +6549,16 @@
           "arquivo": "src/hooks/useBulkImport.ts"
         },
         {
+          "nome": "useBulkSelection",
+          "arquivo": "src/hooks/useBulkSelection.ts"
+        },
+        {
           "nome": "useButtonHaptic",
           "arquivo": "src/hooks/useHapticFeedback.ts"
         },
         {
           "nome": "useCarteiraSelo",
           "arquivo": "src/hooks/useCarteiraSelo.ts"
-        },
-        {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCompanies",
@@ -6707,10 +6595,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -6910,8 +6794,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -6925,21 +6807,18 @@
       "rpcs": [
         "has_role",
         "restore_company",
+        "restore_contact",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -6969,7 +6848,7 @@
         "companyId"
       ],
       "menu": [],
-      "arquivos_lidos": 91,
+      "arquivos_lidos": 89,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -6992,14 +6871,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -7014,10 +6885,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -7145,8 +7012,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -7159,21 +7024,17 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "call_logs",
-        "coaching_scorecards",
         "communication_preferences",
         "companies",
         "company_addresses",
         "contact_analytical_profiles",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_states_history",
         "error_logs",
         "health_alerts",
@@ -7202,7 +7063,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 224,
+      "arquivos_lidos": 223,
       "hooks": [
         {
           "nome": "useAccountChurnPrediction",
@@ -7287,14 +7148,6 @@
         {
           "nome": "useChurnRisk",
           "arquivo": "src/hooks/useCompanyIntelligence.ts"
-        },
-        {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCoalitionDetection",
@@ -7407,10 +7260,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCooperativaIndicadores",
@@ -7708,8 +7557,6 @@
         "ai-writing-assistant",
         "ask-crm",
         "bitrix-outbound",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -7751,7 +7598,6 @@
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent",
-        "seed_conversation_topics",
         "toggle_favorite",
         "toggle_note_pin",
         "update_company_status",
@@ -7764,13 +7610,10 @@
         "alerts",
         "carrier_pracas",
         "carriers",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "company_regime_tributario",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "cooperativa_indicadores_ifdata",
         "custom_field_values",
         "custom_fields",
@@ -7814,7 +7657,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 82,
+      "arquivos_lidos": 80,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -7837,14 +7680,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -7855,10 +7690,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -7990,8 +7821,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -8006,18 +7835,14 @@
         "restore_company",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_states_history",
         "error_logs",
         "health_alerts",
@@ -8170,7 +7995,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Catálogo ERP"
+        }
+      ],
       "arquivos_lidos": 10,
       "hooks": [
         {
@@ -8434,7 +8265,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "Previsão de vendas"
+        }
+      ],
       "arquivos_lidos": 22,
       "hooks": [
         {
@@ -8571,7 +8408,7 @@
           "rotulo": "Funil de vendas"
         }
       ],
-      "arquivos_lidos": 84,
+      "arquivos_lidos": 82,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -8598,14 +8435,6 @@
           "arquivo": "src/hooks/useVazamentosFunil.ts"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -8616,10 +8445,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -8751,8 +8576,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -8767,18 +8590,14 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_states_history",
         "error_logs",
         "health_alerts",
@@ -8847,7 +8666,7 @@
           "rotulo": "Histórico Unificado"
         }
       ],
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9027,7 +8846,7 @@
           "rotulo": "Insights"
         }
       ],
-      "arquivos_lidos": 138,
+      "arquivos_lidos": 136,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -9062,14 +8881,6 @@
           "arquivo": "src/hooks/useCarnegieAnalysis.ts"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -9080,10 +8891,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -9239,8 +9046,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -9259,20 +9064,16 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "compatibility_alerts",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -9307,7 +9108,7 @@
           "rotulo": "Inteligência por ramo"
         }
       ],
-      "arquivos_lidos": 82,
+      "arquivos_lidos": 80,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -9330,14 +9131,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -9348,10 +9141,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -9483,8 +9272,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -9497,18 +9284,14 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "emotional_states_history",
         "error_logs",
         "health_alerts",
@@ -9767,7 +9550,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "Intent Data"
+        }
+      ],
       "arquivos_lidos": 15,
       "hooks": [
         {
@@ -9888,7 +9677,7 @@
           "rotulo": "Conversas"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useActivityHeatmap",
@@ -9925,14 +9714,6 @@
         {
           "nome": "useChannelSyncMode",
           "arquivo": "src/hooks/useChannelSyncMode.ts"
-        },
-        {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCompanies",
@@ -10238,7 +10019,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Base de conhecimento"
+        }
+      ],
       "arquivos_lidos": 16,
       "hooks": [
         {
@@ -11202,7 +10989,7 @@
           "rotulo": "Network"
         }
       ],
-      "arquivos_lidos": 100,
+      "arquivos_lidos": 98,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -11225,14 +11012,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -11243,10 +11022,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useDeviceDetection",
@@ -11386,8 +11161,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -11402,19 +11175,15 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -11448,7 +11217,7 @@
           "rotulo": "Análise PNL"
         }
       ],
-      "arquivos_lidos": 131,
+      "arquivos_lidos": 129,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -11471,14 +11240,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useCoachingDigest",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
-          "nome": "useCoachingMetrics",
-          "arquivo": "src/hooks/useConversationIntel.ts"
-        },
-        {
           "nome": "useCompanies",
           "arquivo": "src/hooks/useCompanies.ts"
         },
@@ -11489,10 +11250,6 @@
         {
           "nome": "useConversationalSearch",
           "arquivo": "src/hooks/useConversationalSearch.ts"
-        },
-        {
-          "nome": "useConversationAnalyses",
-          "arquivo": "src/hooks/useConversationIntel.ts"
         },
         {
           "nome": "useCopywritingAdvanced",
@@ -11652,8 +11409,6 @@
         "ai-email-refine",
         "ai-writing-assistant",
         "ask-crm",
-        "conversation-analyzer",
-        "conversation-coaching-digest",
         "conversational-search",
         "detect-new-device",
         "disc-analyzer",
@@ -11668,19 +11423,15 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent",
-        "seed_conversation_topics"
+        "search_interactions_unaccent"
       ],
       "tabelas": [
         "activities",
         "alerts",
         "churn_risk_scores",
-        "coaching_scorecards",
         "companies",
         "company_addresses",
         "contacts",
-        "conversation_analyses",
-        "conversation_topics_catalog",
         "csat_surveys",
         "emotional_states_history",
         "error_logs",
@@ -11974,7 +11725,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Nutrição"
+        }
+      ],
       "arquivos_lidos": 22,
       "hooks": [
         {
@@ -12560,7 +12317,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Playbooks"
+        }
+      ],
       "arquivos_lidos": 16,
       "hooks": [
         {
@@ -13295,7 +13058,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "Relatórios customizáveis"
+        }
+      ],
       "arquivos_lidos": 18,
       "hooks": [
         {
@@ -13335,7 +13104,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "Construtor de relatórios"
+        }
+      ],
       "arquivos_lidos": 25,
       "hooks": [
         {
@@ -13455,7 +13230,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "RevOps"
+        }
+      ],
       "arquivos_lidos": 18,
       "hooks": [
         {
@@ -13634,7 +13415,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13653,6 +13434,10 @@
           "arquivo": "src/hooks/useRodizioLiberado.ts"
         },
         {
+          "nome": "useDefinirTetoRodizio",
+          "arquivo": "src/hooks/useRodizioTetos.ts"
+        },
+        {
           "nome": "useDeviceDetection",
           "arquivo": "src/hooks/useDeviceDetection.ts"
         },
@@ -13665,8 +13450,16 @@
           "arquivo": "src/hooks/useRodizioAcoes.ts"
         },
         {
+          "nome": "useHistoricoTetos",
+          "arquivo": "src/hooks/useRodizioTetos.ts"
+        },
+        {
           "nome": "useRodizioLiberado",
           "arquivo": "src/hooks/useRodizioLiberado.ts"
+        },
+        {
+          "nome": "useRodizioTetos",
+          "arquivo": "src/hooks/useRodizioTetos.ts"
         },
         {
           "nome": "useRotacionarCliente",
@@ -13686,6 +13479,7 @@
         "rodizio_closer_rotacionar_cliente",
         "rodizio_definir_liberado",
         "rodizio_sdr_rotacionar_cliente",
+        "rodizio_teto_definir",
         "sync_bitrix_company",
         "validar_functions_implementacao"
       ],
@@ -13694,7 +13488,8 @@
         "config_regras_negocio",
         "customer_rotation_state",
         "customers",
-        "error_logs"
+        "error_logs",
+        "rodizio_teto_historico"
       ],
       "imports_quebrados": []
     },
@@ -14373,8 +14168,14 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
-      "arquivos_lidos": 15,
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Operacional",
+          "rotulo": "Importar WhatsApp"
+        }
+      ],
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14420,7 +14221,13 @@
       "skeleton": null,
       "redireciona": null,
       "parametros": [],
-      "menu": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Análise",
+          "rotulo": "Ganhos e perdas"
+        }
+      ],
       "arquivos_lidos": 18,
       "hooks": [
         {
@@ -14701,6 +14508,30 @@
       {
         "secao": "Análise",
         "chave": "analise",
+        "rotulo": "Previsão de vendas",
+        "url": "/forecasting"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
+        "rotulo": "Ganhos e perdas",
+        "url": "/win-loss"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
+        "rotulo": "RevOps",
+        "url": "/revops"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
+        "rotulo": "Intent Data",
+        "url": "/intent"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
         "rotulo": "Suporte",
         "url": "/suporte"
       },
@@ -14727,6 +14558,18 @@
         "chave": "analise",
         "rotulo": "Biblioteca de relatórios",
         "url": "/biblioteca-relatorios"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
+        "rotulo": "Relatórios customizáveis",
+        "url": "/relatorios-customizaveis"
+      },
+      {
+        "secao": "Análise",
+        "chave": "analise",
+        "rotulo": "Construtor de relatórios",
+        "url": "/report-builder"
       },
       {
         "secao": "Análise",
@@ -14791,8 +14634,38 @@
       {
         "secao": "Operacional",
         "chave": "ops",
+        "rotulo": "Salas de negociação",
+        "url": "/deal-rooms"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Customer Success",
+        "url": "/customer-success"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Playbooks",
+        "url": "/playbooks"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Base de conhecimento",
+        "url": "/knowledge-base"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
         "rotulo": "Cadências e automações",
         "url": "/cadencias-automacoes"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Nutrição",
+        "url": "/nurturing"
       },
       {
         "secao": "Operacional",
@@ -14877,6 +14750,18 @@
         "chave": "ops",
         "rotulo": "Conversation Intel",
         "url": "/conversation-intelligence"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Catálogo ERP",
+        "url": "/erp"
+      },
+      {
+        "secao": "Operacional",
+        "chave": "ops",
+        "rotulo": "Importar WhatsApp",
+        "url": "/whatsapp/importar"
       },
       {
         "secao": "Operacional",
@@ -15775,6 +15660,13 @@
         "/enrichment"
       ]
     },
+    "useBulkSelection": {
+      "arquivo": "src/hooks/useBulkSelection.ts",
+      "rotas": [
+        "/contatos",
+        "/empresas"
+      ]
+    },
     "useBuscaContatos": {
       "arquivo": "src/hooks/useQualidadeCadastro.ts",
       "rotas": [
@@ -16127,47 +16019,13 @@
     "useCoachingDigest": {
       "arquivo": "src/hooks/useConversationIntel.ts",
       "rotas": [
-        "/analytics",
-        "/calendario",
-        "/configuracoes",
-        "/contatos",
-        "/contatos/:id",
-        "/contatos/:id/ficha-360",
-        "/conversation-intelligence",
-        "/design-system",
-        "/empresas",
-        "/empresas/:companyId/analytics",
-        "/empresas/:id",
-        "/empresas/lixeira",
-        "/funil-vendas",
-        "/insights",
-        "/inteligencia-ramos",
-        "/interacoes",
-        "/network",
-        "/nlp-analytics"
+        "/conversation-intelligence"
       ]
     },
     "useCoachingMetrics": {
       "arquivo": "src/hooks/useConversationIntel.ts",
       "rotas": [
-        "/analytics",
-        "/calendario",
-        "/configuracoes",
-        "/contatos",
-        "/contatos/:id",
-        "/contatos/:id/ficha-360",
-        "/conversation-intelligence",
-        "/design-system",
-        "/empresas",
-        "/empresas/:companyId/analytics",
-        "/empresas/:id",
-        "/empresas/lixeira",
-        "/funil-vendas",
-        "/insights",
-        "/inteligencia-ramos",
-        "/interacoes",
-        "/network",
-        "/nlp-analytics"
+        "/conversation-intelligence"
       ]
     },
     "useCoachingScorecards": {
@@ -16667,24 +16525,8 @@
     "useConversationAnalyses": {
       "arquivo": "src/hooks/useConversationIntel.ts",
       "rotas": [
-        "/analytics",
-        "/calendario",
-        "/configuracoes",
-        "/contatos",
-        "/contatos/:id",
-        "/contatos/:id/ficha-360",
         "/conversation-intelligence",
-        "/design-system",
-        "/empresas",
-        "/empresas/:companyId/analytics",
-        "/empresas/:id",
-        "/empresas/lixeira",
-        "/funil-vendas",
-        "/insights",
-        "/inteligencia-ramos",
-        "/interacoes",
-        "/network",
-        "/nlp-analytics"
+        "/interacoes"
       ]
     },
     "useConversationalSearch": {
@@ -17110,6 +16952,12 @@
     },
     "useDefinirRodizioLiberado": {
       "arquivo": "src/hooks/useRodizioLiberado.ts",
+      "rotas": [
+        "/rodizio-acoes"
+      ]
+    },
+    "useDefinirTetoRodizio": {
+      "arquivo": "src/hooks/useRodizioTetos.ts",
       "rotas": [
         "/rodizio-acoes"
       ]
@@ -18315,6 +18163,12 @@
       "arquivo": "src/hooks/useMeuPerfilDisc.ts",
       "rotas": [
         "/configuracoes"
+      ]
+    },
+    "useHistoricoTetos": {
+      "arquivo": "src/hooks/useRodizioTetos.ts",
+      "rotas": [
+        "/rodizio-acoes"
       ]
     },
     "useHomologarParceiro": {
@@ -20337,6 +20191,12 @@
       "arquivo": "src/hooks/useRodizioOndas.ts",
       "rotas": [
         "/rodizio"
+      ]
+    },
+    "useRodizioTetos": {
+      "arquivo": "src/hooks/useRodizioTetos.ts",
+      "rotas": [
+        "/rodizio-acoes"
       ]
     },
     "useRoomActivities": {
