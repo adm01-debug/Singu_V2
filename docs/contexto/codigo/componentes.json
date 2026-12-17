@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1292,
+ "total": 1293,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -2807,6 +2807,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/atividades/TrilhaAtividadesCard.tsx",
+   "exports": [
+    "TrilhaAtividadesCard",
+    "TrilhaAtividadesCardProps"
+   ],
+   "export_default": "TrilhaAtividadesCard",
+   "linhas": 156,
+   "dominio": "components/atividades",
+   "hooks_locais": [
+    "useTrilhaAtividades"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -17215,7 +17232,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 660,
+   "usado_por": 661,
    "orfao": false
   },
   {
@@ -17230,7 +17247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 718,
+   "usado_por": 719,
    "orfao": false
   },
   {
@@ -17265,7 +17282,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 740,
+   "usado_por": 741,
    "orfao": false
   },
   {
@@ -18037,7 +18054,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 303,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -18626,7 +18643,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 425,
+   "usado_por": 426,
    "orfao": false
   },
   {
@@ -18825,7 +18842,7 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 307,
+   "linhas": 311,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"
@@ -19762,7 +19779,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 490,
+   "linhas": 494,
    "dominio": "pages",
    "hooks_locais": [
     "useCompanies",
@@ -20074,7 +20091,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 407,
+   "linhas": 408,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

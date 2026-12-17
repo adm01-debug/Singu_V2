@@ -802,18 +802,22 @@
     "useQuery",
     "useQueryClient",
     "useRef",
-    "useState"
+    "useState",
+    "useTrilhaAtividades"
    ],
    "hooks_locais": [
     "useAuditAnalytics",
     "useAuth",
     "useDeviceDetection",
-    "useIsAdmin"
+    "useIsAdmin",
+    "useTrilhaAtividades"
    ],
    "tabelas": [
+    "activities",
     "audit_log",
     "contact_relatives_audit",
     "error_logs",
+    "profiles",
     "sync_log"
    ],
    "rpcs": [
@@ -828,7 +832,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -8526,6 +8530,7 @@
     "useTriggerAnalyticsData",
     "useTriggerHistory",
     "useTriggerQueueWorker",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedNotifications",
     "useUnifiedTimeline",
@@ -9067,6 +9072,7 @@
     "useTriggerAnalyticsData",
     "useTriggerHistory",
     "useTriggerQueueWorker",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedNotifications",
     "useUnifiedTimeline",
@@ -9407,7 +9413,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 1206
+   "arquivos_puxados": 1208
   },
   {
    "protegida": true,
@@ -15108,6 +15114,7 @@
     "useTriggerAnalyticsData",
     "useTriggerHistory",
     "useTriggerQueueWorker",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedNotifications",
     "useUnsavedChangesGuard",
@@ -15582,6 +15589,7 @@
     "useTriggerAnalyticsData",
     "useTriggerHistory",
     "useTriggerQueueWorker",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedNotifications",
     "useUnsavedChangesGuard",
@@ -15884,7 +15892,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 981
+   "arquivos_puxados": 983
   },
   {
    "protegida": true,

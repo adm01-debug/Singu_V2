@@ -1515,6 +1515,13 @@
    "src/hooks/useAskCrm.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/atividades/TrilhaAtividadesCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useTrilhaAtividades.ts"
+  ],
   "src/components/auth/ForgotPasswordForm.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -11886,6 +11893,10 @@
    "src/lib/logger.ts",
    "src/types/triggers.ts"
   ],
+  "src/hooks/useTrilhaAtividades.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useUiPreferencesSync.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -12232,6 +12243,7 @@
    "src/components/admin/AdminLayout.tsx",
    "src/components/admin/AuditAnalyticsPanel.tsx",
    "src/components/admin/AuditDiffViewer.tsx",
+   "src/components/atividades/TrilhaAtividadesCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -12763,6 +12775,7 @@
   ],
   "src/pages/ContatoDetalhe.tsx": [
    "src/components/ai/AIEmailComposerTrigger.tsx",
+   "src/components/atividades/TrilhaAtividadesCard.tsx",
    "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/carnegie/CarnegieQuickAccess.tsx",
    "src/components/contact-detail/ContactEmailThreadsSection.tsx",
@@ -12978,6 +12991,7 @@
    "src/hooks/useCompleteDashboard.ts"
   ],
   "src/pages/EmpresaDetalhe.tsx": [
+   "src/components/atividades/TrilhaAtividadesCard.tsx",
    "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/carteira/PainelCarteiraEmpresa.tsx",
    "src/components/company-detail/CompanyCommercialTab.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 520,
+ "total": 521,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1307,7 +1307,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 425,
+   "usado_por": 426,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -13021,6 +13021,30 @@
     "src/hooks/useTemplatePerformanceData.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useTrilhaAtividades.ts",
+   "hooks_exportados": [
+    "useTrilhaAtividades"
+   ],
+   "linhas": 113,
+   "dominio": "hooks",
+   "tabelas": [
+    "activities",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/atividades/TrilhaAtividadesCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useUiPreferencesSync.ts",

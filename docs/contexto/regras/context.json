@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
+  "sha": "048f4ca31503cbb370addec65d7205bb772d6c1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 09:24 UTC",
-  "files_total": 5117,
-  "code_files": 4587,
-  "code_lines": 643040
+  "generated_at": "2026-12-17 09:27 UTC",
+  "files_total": 5123,
+  "code_files": 4593,
+  "code_lines": 643705
  },
  "version": "1.3.2",
- "facts_hash": "4d162614691eebc0",
+ "facts_hash": "86dd368c0b6b3dad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1539,
-   ".tsx": 1500,
-   ".ts": 1321,
+   ".sql": 1541,
+   ".tsx": 1503,
+   ".ts": 1322,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -73447,6 +73447,16 @@
     "src": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql"
    },
    {
+    "name": "activities_select_admin",
+    "table": "activities",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -117210,6 +117220,30 @@
     "src": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
    },
    {
+    "name": "idx_activities_entidade",
+    "table": "activities",
+    "columns": "entity_type, entity_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE entity_id IS NOT NULL",
+    "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
+   },
+   {
+    "name": "idx_activities_contact",
+    "table": "activities",
+    "columns": "contact_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE contact_id IS NOT NULL",
+    "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
+   },
+   {
+    "name": "idx_activities_company",
+    "table": "activities",
+    "columns": "company_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE company_id IS NOT NULL",
+    "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -119730,6 +119764,7 @@
    "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
    "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
    "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql",
+   "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -189985,9 +190020,11 @@
     "file": "src/pages/AdminAuditTrail.tsx",
     "component": "AdminAuditTrail",
     "tables_transitive": [
+     "activities",
      "audit_log",
      "contact_relatives_audit",
      "error_logs",
+     "profiles",
      "sync_log"
     ],
     "invokes_transitive": [
@@ -189998,7 +190035,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 24
+    "deps_count": 26
    },
    {
     "path": "",
@@ -191044,7 +191081,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 370
+    "deps_count": 372
    },
    {
     "path": "",
@@ -191160,7 +191197,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 370
+    "deps_count": 372
    },
    {
     "path": "",
@@ -191576,7 +191613,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 280
+    "deps_count": 282
    },
    {
     "path": "",
@@ -193992,7 +194029,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 538
+    "deps_count": 540
    },
    {
     "path": "/survey/:token",
@@ -198659,7 +198696,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1236,
+  "components_count": 1238,
   "hooks": [
    {
     "name": "useContacts",
@@ -202586,6 +202623,10 @@
     "file": "src/hooks/useTriggerHistory.ts"
    },
    {
+    "name": "useTrilhaAtividades",
+    "file": "src/hooks/useTrilhaAtividades.ts"
+   },
+   {
     "name": "useUiPreferencesSync",
     "file": "src/hooks/useUiPreferencesSync.ts"
    },
@@ -203830,8 +203871,8 @@
   },
   {
    "module": "src/components",
-   "files": 1236,
-   "lines": 175744,
+   "files": 1238,
+   "lines": 175979,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204292,8 +204333,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 684,
-   "lines": 88700,
+   "files": 686,
+   "lines": 88966,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204932,7 +204973,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 38961,
+   "lines": 38972,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -205622,8 +205663,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1316,
-   "lines": 155013,
+   "files": 1317,
+   "lines": 155042,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -205748,8 +205789,8 @@
   },
   {
    "module": "tests",
-   "files": 112,
-   "lines": 10382,
+   "files": 113,
+   "lines": 10506,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -205813,6 +205854,7 @@
     "tests/rbac/steps/B_simples.sql",
     "tests/rbac/steps/C_sem_papel.sql",
     "tests/rbac/steps/D_has_role_exposta.sql",
+    "tests/rls/activities_admin_le_trilha.sql",
     "tests/rls/activities_audit_events_contract.sql",
     "tests/rls/admin.sql",
     "tests/rls/ai_gateway_health_mttr.sql",
@@ -205860,8 +205902,7 @@
     "tests/rls/mtta_sla_breach.sql",
     "tests/rls/nota_fornecedor_dd137.sql",
     "tests/rls/pipeline_summary_contract.sql",
-    "tests/rls/prepare-sql.mjs",
-    "tests/rls/prepare-sql.node-test.mjs"
+    "tests/rls/prepare-sql.mjs"
    ]
   }
  ],
@@ -205967,6 +206008,9 @@
     "insert": [
      "src/hooks/useActivityLogger.ts",
      "src/lib/externalData.ts"
+    ],
+    "select": [
+     "src/hooks/useTrilhaAtividades.ts"
     ]
    },
    "agent_sessions": {
@@ -208459,6 +208503,7 @@
      "src/hooks/usePortfolioCompatibility.ts",
      "src/hooks/useTemplateNotifications.ts",
      "src/hooks/useTerritoryAssignments.ts",
+     "src/hooks/useTrilhaAtividades.ts",
      "src/pages/Configuracoes.tsx",
      "src/pages/Notificacoes.tsx",
      "src/pages/RolesPage.tsx",
@@ -259174,6 +259219,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/atividades/TrilhaAtividadesCard.tsx",
+    "field": "tipo",
+    "value": "global",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/automation/ActionConfigForm.tsx",
     "field": "type",
     "value": "create_alert",
@@ -266608,6 +266659,36 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useTrilhaAtividades.ts",
+    "field": "tipo",
+    "value": "cadastro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useTrilhaAtividades.ts",
+    "field": "tipo",
+    "value": "global",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useTrilhaAtividades.ts",
+    "field": "tipo",
+    "value": "cadastro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useTrilhaAtividades.ts",
+    "field": "tipo",
+    "value": "cadastro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useTrilhaAtividades.ts",
+    "field": "tipo",
+    "value": "global",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useUnifiedHistory.ts",
     "field": "type",
     "value": "audio",
@@ -267256,6 +267337,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/AdminAuditTrail.tsx",
+    "field": "tipo",
+    "value": "global",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/AdminCatalogoRpc.tsx",
     "field": "tipo",
     "value": "leitura",
@@ -267581,6 +267668,12 @@
    },
    {
     "file": "src/pages/ContatoDetalhe.tsx",
+    "field": "tipo",
+    "value": "cadastro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/ContatoDetalhe.tsx",
     "field": "status",
     "value": "processing",
     "kind": "compara"
@@ -267637,6 +267730,12 @@
     "file": "src/pages/EmpresaDetalhe.tsx",
     "field": "type",
     "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/EmpresaDetalhe.tsx",
+    "field": "tipo",
+    "value": "cadastro",
     "kind": "escreve"
    },
    {
@@ -283886,6 +283985,30 @@
     "name": "abre quando o AppLayout dispara open-ask-crm"
    },
    {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "TrilhaAtividadesCard"
+   },
+   {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "mostra o que foi registrado, com autor e rótulo em português"
+   },
+   {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "mostra estado vazio quando nada foi registrado"
+   },
+   {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "mostra o erro e o botão de tentar de novo"
+   },
+   {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "mostra carregando antes da resposta"
+   },
+   {
+    "file": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    "name": "usa o título informado"
+   },
+   {
     "file": "src/components/auth/__tests__/RequirePermission.test.tsx",
     "name": "RequirePermission"
    },
@@ -294432,6 +294555,38 @@
    {
     "file": "src/hooks/__tests__/territoryAssignmentsHooks.test.tsx",
     "name": "não duplica responsável já atribuído"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "useTrilhaAtividades"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "filtra pela entidade do cadastro aberto"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "traduz a linha do banco para a tela, com autor e contagem"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "cai no e-mail quando o perfil não tem nome e aceita metadata sem contagem"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "perfil com nome em branco cai no e-mail"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "no escopo global não filtra por entidade"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "propaga erro do banco em vez de mostrar lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    "name": "não consulta sem usuário autenticado"
    },
    {
     "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
@@ -317470,6 +317625,16 @@
     "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_phones.contact_id AND c.deleted_at IS NULL AND c.company_id IN (SELECT public.fn_carteira_minhas_empresas()))",
     "check": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_phones.contact_id AND c.deleted_at IS NULL AND c.company_id IN (SELECT public.fn_carteira_minhas_empresas()))",
     "src": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql"
+   },
+   {
+    "name": "activities_select_admin",
+    "table": "activities",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -354350,6 +354515,12 @@
       "escreve:src/components/agenda-documentos/ModelosPropostasPanel.tsx",
       "escreve:src/domain/relatoriosCatalogo.ts"
      ],
+     "global": [
+      "compara:src/components/atividades/TrilhaAtividadesCard.tsx",
+      "compara:src/hooks/useTrilhaAtividades.ts",
+      "escreve:src/hooks/useTrilhaAtividades.ts",
+      "escreve:src/pages/AdminAuditTrail.tsx"
+     ],
      "fornecedor": [
       "compara:src/components/avaliacao-parceiros/AvaliarDialog.tsx",
       "compara:src/components/avaliacao-parceiros/HomologarDialog.tsx",
@@ -354504,6 +354675,12 @@
      ],
      "jsonb": [
       "compara:src/hooks/useRpcCatalog.ts"
+     ],
+     "cadastro": [
+      "compara:src/hooks/useTrilhaAtividades.ts",
+      "escreve:src/hooks/useTrilhaAtividades.ts",
+      "escreve:src/pages/ContatoDetalhe.tsx",
+      "escreve:src/pages/EmpresaDetalhe.tsx"
      ],
      "leitura": [
       "compara:src/pages/AdminCatalogoRpc.tsx"
@@ -355363,7 +355540,8 @@
     "rls": "enabled",
     "SELECT": [
      "public: ((select auth.uid()) = user_id)",
-     "public: true"
+     "public: true",
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [
      "public: ((select auth.uid()) = user_id)"
@@ -415186,6 +415364,34 @@
     "abre quando o AppLayout dispara open-ask-crm"
    ]
   },
+  "src/components/atividades/TrilhaAtividadesCard.tsx": {
+   "path": "src/components/atividades/TrilhaAtividadesCard.tsx",
+   "lines": 156,
+   "exports": [
+    "interface TrilhaAtividadesCardProps",
+    "function TrilhaAtividadesCard"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "global",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx": {
+   "path": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "TrilhaAtividadesCard",
+    "mostra o que foi registrado, com autor e rótulo em português",
+    "mostra estado vazio quando nada foi registrado",
+    "mostra o erro e o botão de tentar de novo",
+    "mostra carregando antes da resposta",
+    "usa o título informado"
+   ]
+  },
   "src/components/auth/ForgotPasswordForm.tsx": {
    "path": "src/components/auth/ForgotPasswordForm.tsx",
    "lines": 80,
@@ -459341,6 +459547,62 @@
     "500"
    ]
   },
+  "src/hooks/useTrilhaAtividades.ts": {
+   "path": "src/hooks/useTrilhaAtividades.ts",
+   "lines": 113,
+   "exports": [
+    "interface AtividadeRegistrada",
+    "type EscopoTrilha",
+    "function useTrilhaAtividades"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "activities",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "email",
+     "full_name",
+     "id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "cadastro",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "global",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "cadastro",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "cadastro",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "global",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useTrilhaAtividades"
+   ]
+  },
   "src/hooks/useUiPreferencesSync.ts": {
    "path": "src/hooks/useUiPreferencesSync.ts",
    "lines": 143,
@@ -462767,6 +463029,21 @@
     "lista a equipe ativa com nome de exibição",
     "atribui e remove responsável",
     "não duplica responsável já atribuído"
+   ]
+  },
+  "src/hooks/__tests__/trilhaAtividades.test.tsx": {
+   "path": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+   "lines": 153,
+   "is_test": true,
+   "tests": [
+    "useTrilhaAtividades",
+    "filtra pela entidade do cadastro aberto",
+    "traduz a linha do banco para a tela, com autor e contagem",
+    "cai no e-mail quando o perfil não tem nome e aceita metadata sem contagem",
+    "perfil com nome em branco cai no e-mail",
+    "no escopo global não filtra por entidade",
+    "propaga erro do banco em vez de mostrar lista vazia",
+    "não consulta sem usuário autenticado"
    ]
   },
   "src/hooks/__tests__/unifiedNotifications.test.tsx": {
@@ -467179,9 +467456,16 @@
   },
   "src/pages/AdminAuditTrail.tsx": {
    "path": "src/pages/AdminAuditTrail.tsx",
-   "lines": 307,
+   "lines": 311,
    "exports": [
     "function AdminAuditTrail"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "global",
+     "kind": "escreve"
+    }
    ]
   },
   "src/pages/AdminAutomacoes.tsx": {
@@ -468155,7 +468439,7 @@
   },
   "src/pages/ContatoDetalhe.errors.test.tsx": {
    "path": "src/pages/ContatoDetalhe.errors.test.tsx",
-   "lines": 115,
+   "lines": 116,
    "is_test": true,
    "routes": [
     {
@@ -468178,7 +468462,7 @@
   },
   "src/pages/ContatoDetalhe.playbooks.test.tsx": {
    "path": "src/pages/ContatoDetalhe.playbooks.test.tsx",
-   "lines": 92,
+   "lines": 93,
    "is_test": true,
    "routes": [
     {
@@ -468195,7 +468479,7 @@
   },
   "src/pages/ContatoDetalhe.tsx": {
    "path": "src/pages/ContatoDetalhe.tsx",
-   "lines": 490,
+   "lines": 494,
    "exports": [
     "default ContatoDetalhe"
    ],
@@ -468206,6 +468490,11 @@
     {
      "field": "type",
      "value": "contact",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "cadastro",
      "kind": "escreve"
     },
     {
@@ -468414,7 +468703,7 @@
   },
   "src/pages/EmpresaDetalhe.tsx": {
    "path": "src/pages/EmpresaDetalhe.tsx",
-   "lines": 407,
+   "lines": 408,
    "exports": [
     "default EmpresaDetalhe"
    ],
@@ -468451,6 +468740,11 @@
     {
      "field": "type",
      "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "cadastro",
      "kind": "escreve"
     },
     {
@@ -494503,6 +494797,10 @@
    "path": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql",
    "lines": 26
   },
+  "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql": {
+   "path": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
+   "lines": 29
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -494910,9 +495208,14 @@
     "salesperson"
    ]
   },
+  "tests/rls/activities_admin_le_trilha.sql": {
+   "path": "tests/rls/activities_admin_le_trilha.sql",
+   "lines": 117,
+   "is_test": true
+  },
   "tests/rls/activities_audit_events_contract.sql": {
    "path": "tests/rls/activities_audit_events_contract.sql",
-   "lines": 61,
+   "lines": 68,
    "is_test": true
   },
   "tests/rls/admin.sql": {
@@ -495492,10 +495795,30 @@
   }
  },
  "git": {
-  "sha": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
+  "sha": "048f4ca31503cbb370addec65d7205bb772d6c1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "048f4ca",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)",
+    "files": [
+     "src/components/atividades/TrilhaAtividadesCard.tsx",
+     "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+     "src/hooks/__tests__/trilhaAtividades.test.tsx",
+     "src/hooks/useTrilhaAtividades.ts",
+     "src/pages/AdminAuditTrail.tsx",
+     "src/pages/ContatoDetalhe.errors.test.tsx",
+     "src/pages/ContatoDetalhe.playbooks.test.tsx",
+     "src/pages/ContatoDetalhe.tsx",
+     "src/pages/EmpresaDetalhe.tsx",
+     "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
+     "tests/rls/activities_admin_le_trilha.sql",
+     "tests/rls/activities_audit_events_contract.sql"
+    ]
+   },
    {
     "sha": "bc56ccd",
     "date": "2026-12-17",
@@ -495888,18 +496211,13 @@
      "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
      "tests/rls/lote2_auditoria_alertas_acesso.sql"
     ]
-   },
-   {
-    "sha": "655c108",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)",
-    "files": [
-     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/AdminAuditTrail.tsx",
+    2
+   ],
    [
     "src/components/layout/AppSidebar.tsx",
     2
@@ -495917,8 +496235,48 @@
     2
    ],
    [
-    "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
-    2
+    "src/components/atividades/TrilhaAtividadesCard.tsx",
+    1
+   ],
+   [
+    "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/trilhaAtividades.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useTrilhaAtividades.ts",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.errors.test.tsx",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.playbooks.test.tsx",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.tsx",
+    1
+   ],
+   [
+    "src/pages/EmpresaDetalhe.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
+    1
+   ],
+   [
+    "tests/rls/activities_admin_le_trilha.sql",
+    1
+   ],
+   [
+    "tests/rls/activities_audit_events_contract.sql",
+    1
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
@@ -495934,50 +496292,6 @@
    ],
    [
     "scripts/inventario/gerar-rotas.mjs",
-    1
-   ],
-   [
-    "scripts/inventario/gerar-rotas.test.mjs",
-    1
-   ],
-   [
-    "src/components/admin/adminTools.ts",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/navegacao.cobertura.test.ts",
-    1
-   ],
-   [
-    "src/components/layout/navegacao.ts",
-    1
-   ],
-   [
-    "src/pages/AdminDashboard.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/fetch-utils.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/fetch-utils_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-assistant/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-suggest-mapping/index.ts",
     1
    ]
   ]

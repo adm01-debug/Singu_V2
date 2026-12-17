@@ -988,6 +988,7 @@
     "useTriggerHistory",
     "useTriggerQueueWorker",
     "useTriggerRevOpsSnapshot",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedHistory",
     "useUnifiedNotifications",
@@ -2608,6 +2609,60 @@
     "lib"
    ],
    "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/atividades",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 156,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useDeviceDetection",
+    "useTrilhaAtividades"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "validate-access"
+   ],
+   "tabelas": [
+    "activities",
+    "error_logs",
+    "profiles"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "PROD",
+    "VITE_APP_VERSION",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "date-fns",
     "lucide-react"
    ]
   },
@@ -12474,6 +12529,7 @@
     "components/alerts",
     "components/analytics",
     "components/ask-crm",
+    "components/atividades",
     "components/auth",
     "components/automation",
     "components/avaliacao-parceiros",
@@ -13298,9 +13354,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 511,
+   "arquivos": 512,
    "testes": 30,
-   "linhas": 70350,
+   "linhas": 70463,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14225,6 +14281,7 @@
     "useTriggerHistory",
     "useTriggerQueueWorker",
     "useTriggerRevOpsSnapshot",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedHistory",
     "useUnifiedNotifications",
@@ -15272,6 +15329,7 @@
     "useTouchpointSequences",
     "useTriggerAnalytics",
     "useTriggerHistory",
+    "useTrilhaAtividades",
     "useUiPreferencesSync",
     "useUnifiedHistory",
     "useUnifiedNotifications",
@@ -16487,6 +16545,7 @@
     "components/alerts",
     "components/analytics",
     "components/ask-crm",
+    "components/atividades",
     "components/auth",
     "components/automation",
     "components/avaliacao-parceiros",
@@ -16653,7 +16712,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 128,
+   "testes": 129,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -17333,7 +17392,7 @@
    "modulo": "pages",
    "arquivos": 148,
    "testes": 12,
-   "linhas": 29906,
+   "linhas": 29915,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",
@@ -18533,6 +18592,7 @@
     "useTriggerHistory",
     "useTriggerQueueWorker",
     "useTriggerRevOpsSnapshot",
+    "useTrilhaAtividades",
     "useUnifiedCommunicationHistory",
     "useUnifiedHistory",
     "useUnifiedNotifications",
@@ -19334,6 +19394,7 @@
     "components/ai",
     "components/alerts",
     "components/analytics",
+    "components/atividades",
     "components/auth",
     "components/automation",
     "components/avaliacao-parceiros",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
+  "commit": "048f4ca31503cbb370addec65d7205bb772d6c1d",
   "branch": "main",
-  "data_commit": "2026-12-17T06:16:37-03:00",
+  "data_commit": "2026-12-17T06:17:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "048f4ca",
+    "data": "2026-12-17",
+    "assunto": "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)"
+   },
    {
     "sha": "bc56ccd",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "600e227",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)"
-   },
-   {
-    "sha": "e2c58cc",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha o corpo de 13 funções com a produção (#879)"
    }
   ],
-  "arquivos_mudados_7d": 681,
+  "arquivos_mudados_7d": 688,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/components/ui",
@@ -258,6 +258,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
    },
@@ -266,11 +270,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    },
    {
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/AdminAuditTrail.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5011,
-  "arquivos_codigo": 3051,
-  "linhas_codigo": 530192,
+  "arquivos_total": 5017,
+  "arquivos_codigo": 3055,
+  "linhas_codigo": 530704,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
-  "modulos": 177,
-  "componentes": 1292,
-  "hooks": 520,
+  "modulos": 178,
+  "componentes": 1293,
+  "hooks": 521,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1320,
+  "migrations": 1321,
   "cron_jobs": 66,
-  "testes": 515,
+  "testes": 517,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 195
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1236,
-   "linhas": 175744
+   "arquivos": 1238,
+   "linhas": 175979
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 684,
-   "linhas": 88700
+   "arquivos": 686,
+   "linhas": 88966
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38961
+   "linhas": 38972
   },
   "src/store": {
    "arquivos": 1,

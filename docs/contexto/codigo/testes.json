@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 515,
+ "total": 517,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 411
+  "unit": 413
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 266
+   "arquivos": 268
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -885,6 +885,16 @@
     "src/components/ask-crm/AskCrmChat.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/components/atividades/TrilhaAtividadesCard.tsx",
+    "src/hooks/useTrilhaAtividades.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/auth/__tests__/RequirePermission.test.tsx",
@@ -2951,6 +2961,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/trilhaAtividades.test.tsx",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "src/hooks/useTrilhaAtividades.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/unifiedNotifications.test.tsx",
    "tipo": "unit",
    "linhas": 168,
@@ -4139,7 +4158,7 @@
   {
    "arquivo": "src/pages/ContatoDetalhe.errors.test.tsx",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 116,
    "testa": [
     "src/hooks/useContactDetail.ts",
     "src/hooks/useContacts.ts",
@@ -4150,7 +4169,7 @@
   {
    "arquivo": "src/pages/ContatoDetalhe.playbooks.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 93,
    "testa": [
     "src/hooks/useContactDetail.ts",
     "src/hooks/useContacts.ts",
@@ -4767,6 +4786,7 @@
   "src/components/analytics/DataHealthWidget.tsx": 1,
   "src/components/analytics/churn/planoPorRisco.ts": 1,
   "src/components/ask-crm/AskCrmChat.tsx": 1,
+  "src/components/atividades/TrilhaAtividadesCard.tsx": 1,
   "src/components/auth/MFAGuard.tsx": 1,
   "src/components/auth/RequirePermission.tsx": 1,
   "src/components/bi/BiLayoutEditor.tsx": 1,
@@ -5064,6 +5084,7 @@
   "src/hooks/useTerritories.ts": 1,
   "src/hooks/useTerritoryAssignments.ts": 3,
   "src/hooks/useTriggerHistory.ts": 1,
+  "src/hooks/useTrilhaAtividades.ts": 2,
   "src/hooks/useUnifiedHistory.ts": 1,
   "src/hooks/useUnifiedNotifications.ts": 2,
   "src/hooks/useVazamentosFunil.ts": 1,

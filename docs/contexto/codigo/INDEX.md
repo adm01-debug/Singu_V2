@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc56ccd1cdddda7942a0f0e57d52b3e5393b700d` (2026-12-17T06:16:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `048f4ca31503cbb370addec65d7205bb772d6c1d` (2026-12-17T06:17:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2821), SQL (1539), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2825), SQL (1541), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5011 |
-| arquivos_codigo | 3051 |
-| linhas_codigo | 530192 |
+| arquivos_total | 5017 |
+| arquivos_codigo | 3055 |
+| linhas_codigo | 530704 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 126 |
-| modulos | 177 |
-| componentes | 1292 |
-| hooks | 520 |
+| modulos | 178 |
+| componentes | 1293 |
+| hooks | 521 |
 | edge_functions | 124 |
 | tabelas | 592 |
-| migrations | 1320 |
+| migrations | 1321 |
 | cron_jobs | 66 |
-| testes | 515 |
+| testes | 517 |
 | workflows | 14 |
 | scripts | 354 |
 | docs_md | 195 |
 
 ## Onde ficam as coisas
 - telas: src/pages (157)
-- componentes: src/components (1098), src/pages (185), src/app (4)
-- hooks: src/hooks (492), src/components (17), src/stores (4)
+- componentes: src/components (1099), src/pages (185), src/app (4)
+- hooks: src/hooks (493), src/components (17), src/stores (4)
 - servicos_logica: src/lib (100), src/data (47), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (266), co-localizado (*.test) (175), outro (38)
+- testes: co-localizado (__tests__) (268), co-localizado (*.test) (175), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (181), scripts/bitrix (17), scripts/conversas (16)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 5 | 1025 | 79 | 300 |
+| app | 0 | 0 | 5 | 1026 | 79 | 300 |
 | components/abm | 0 | 0 | 9 | 19 | 3 | 6 |
 | components/admin | 0 | 0 | 60 | 55 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 32 | 1 | 13 |
@@ -129,10 +129,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 17 | 3 | 5 |
 | data | 0 | 0 | 47 | 5 | 1 | 6 |
 | domain | 0 | 0 | 9 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 511 | 996 | 62 | 275 |
+| hooks | 0 | 0 | 512 | 997 | 62 | 275 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 95 | 24 | 4 | 16 |
-| pages | 112 | 150 | 148 | 1006 | 77 | 296 |
+| pages | 112 | 150 | 148 | 1007 | 77 | 296 |
 | pages/admin | 7 | 8 | 8 | 20 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 7 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36467 nós · 59004 arestas · 3806 comunidades · grafo do commit `bc56ccd1`
-- comunidades maiores: ref_hooks (978), Implementado OK (729) (730), @tanstack/react-query (613), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (446), ref_types (407), Iniciado e parado no meio (360) (360), framer-motion (309), ref_components (290), functions/_shared/auth.ts (280), date-fns (277), @testing-library/react (272)
+- 36500 nós · 59055 arestas · 3763 comunidades · grafo do commit `048f4ca3`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_integrations (516), lucide-react (414), functions/_shared/auth.ts (371), ref_lib (364), Iniciado e parado no meio (360) (360), framer-motion (330), ref_types (318), react (317), react-router-dom (298), date-fns (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `048f4ca` feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)
 - 2026-12-17 `bc56ccd` feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)
 - 2026-12-17 `4610278` fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)
 - 2026-12-17 `8d7ff66` docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `1303583` feat: quem usa iPhone passa a ver como instalar o app (#895)
 - 2026-12-17 `79b3715` feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)
 - 2026-12-17 `989441d` feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)
-- 2026-12-16 `905b076` docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
