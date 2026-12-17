@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 10:12 UTC
+
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-17 05:26 UTC
 
 - **functions** alterado (2): `public.mark_all_notifications_read(p_user_id uuid)`, `public.mark_notification_read(p_notification_id uuid, p_user_id uuid)`
