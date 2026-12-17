@@ -38,6 +38,7 @@ const navSections = [
       { title: "Minha carteira", url: "/minha-carteira", icon: Briefcase },
       { title: "Fila da IC", url: "/fila-ic", icon: ClipboardCheck, roles: ["inteligencia_comercial", "manager", "admin"] },
       { title: "Contatos", url: "/contatos", icon: Users },
+      { title: "Leads", url: "/leads", icon: Target },
       { title: "Pipeline", url: "/pipeline", icon: Kanban },
       { title: "Inbox", url: "/inbox", icon: Inbox },
       { title: "Conversas", url: "/interacoes", icon: MessageSquare },

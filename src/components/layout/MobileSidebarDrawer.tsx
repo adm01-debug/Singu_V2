@@ -68,6 +68,7 @@ const navItems = [
   { icon: Home, label: 'Dashboard', path: '/', section: 'Principal' },
   { icon: Building2, label: 'Empresas', path: '/empresas', section: 'Principal' },
   { icon: Users, label: 'Contatos', path: '/contatos', section: 'Principal' },
+  { icon: Target, label: 'Leads', path: '/leads', section: 'Principal' },
   { icon: Kanban, label: 'Pipeline', path: '/pipeline', section: 'Principal' },
   { icon: Inbox, label: 'Inbox', path: '/inbox', section: 'Principal' },
   { icon: MessageSquare, label: 'Conversas', path: '/interacoes', section: 'Principal' },
