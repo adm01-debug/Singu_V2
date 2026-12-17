@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6715e114c` · branch `main` · 2026-12-17 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6894b64d` · branch `main` · 2026-12-17 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -921,6 +921,7 @@
 | /lead-scoring | Protected |  | `src/app/AppRoutes.tsx` |
 | /lead-scoring/automations | Protected |  | `src/app/AppRoutes.tsx` |
 | /lead-scoring/config | Protected |  | `src/app/AppRoutes.tsx` |
+| /leads | Protected |  | `src/app/AppRoutes.tsx` |
 | /mapa-empresas | Protected |  | `src/app/AppRoutes.tsx` |
 | /marketing | Protected |  | `src/app/AppRoutes.tsx` |
 | /marketing/forms/:id | Protected |  | `src/app/AppRoutes.tsx` |

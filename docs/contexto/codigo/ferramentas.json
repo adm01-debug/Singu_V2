@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2809)",
-   "SQL (1538)",
+   "TypeScript (2817)",
+   "SQL (1539)",
    "Markdown (194)",
    "Shell (155)",
    "JavaScript (150)",
@@ -1751,6 +1751,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "manager",
+    "ocorrencias": 3
+   },
+   {
     "papel": "meter",
     "ocorrencias": 3
    },
@@ -1780,10 +1784,6 @@
    },
    {
     "papel": "inteligencia_comercial",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "manager",
     "ocorrencias": 2
    },
    {
@@ -1828,6 +1828,10 @@
    },
    {
     "papel": "branch",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "buyer",
     "ocorrencias": 1
    },
    {
@@ -1938,7 +1942,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 148,
+  "rotas_protegidas": 149,
   "rotas_publicas": [
    "/*",
    "/auth",

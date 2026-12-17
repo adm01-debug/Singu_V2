@@ -35,7 +35,7 @@
    "modulo": "app",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 701,
+   "linhas": 703,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -108,6 +108,7 @@
     "useAtualizarRealizadoPrevisao",
     "useAtualizarRelatorio",
     "useAtualizarStatusEvento",
+    "useAtualizarStatusLead",
     "useAtualizarStatusOportunidade",
     "useAuditAnalytics",
     "useAuth",
@@ -599,6 +600,7 @@
     "useLeadScoreDistribution",
     "useLeadScoreHistory",
     "useLeaderboard",
+    "useLeads",
     "useLeadsFullView",
     "useLembretesPendentes",
     "useListDensity",
@@ -1316,6 +1318,7 @@
     "lead_score_threshold_log",
     "lead_score_thresholds",
     "lead_scores",
+    "leads",
     "life_events",
     "lux_intelligence",
     "lux_webhook_config",
@@ -1427,6 +1430,7 @@
     "vw_churn_risk_ranking",
     "vw_closing_score_alerts",
     "vw_communication_dashboard",
+    "vw_leads_full",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
     "vw_rodizio_carga_sdrs",
@@ -5223,8 +5227,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 47,
-   "testes": 3,
-   "linhas": 7713,
+   "testes": 4,
+   "linhas": 7643,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7509,7 +7513,7 @@
    "modulo": "components/layout",
    "arquivos": 10,
    "testes": 3,
-   "linhas": 1905,
+   "linhas": 1908,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8023,6 +8027,7 @@
     "mql_criteria",
     "nlp_feedback",
     "notification_preferences",
+    "notifications",
     "nurturing_enrollments",
     "nurturing_executions",
     "nurturing_workflows",
@@ -8084,6 +8089,8 @@
     "get_top_companies_by_interactions",
     "has_role",
     "log_audit",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "persist_lead_score_results",
     "restore_company",
     "restore_contact",
@@ -8414,6 +8421,62 @@
     "lucide-react",
     "react-router-dom",
     "recharts"
+   ]
+  },
+  {
+   "modulo": "components/leads",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 131,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAtualizarStatusLead",
+    "useAuth",
+    "useDeviceDetection",
+    "useLeads"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "validate-access"
+   ],
+   "tabelas": [
+    "error_logs",
+    "leads",
+    "vw_leads_full"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "PROD",
+    "VITE_APP_VERSION",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -9336,6 +9399,7 @@
     "mql_criteria",
     "nlp_feedback",
     "notification_preferences",
+    "notifications",
     "nurturing_enrollments",
     "nurturing_executions",
     "nurturing_workflows",
@@ -9397,6 +9461,8 @@
     "get_top_companies_by_interactions",
     "has_role",
     "log_audit",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "persist_lead_score_results",
     "restore_company",
     "restore_contact",
@@ -9759,8 +9825,8 @@
   {
    "modulo": "components/notifications",
    "arquivos": 4,
-   "testes": 0,
-   "linhas": 470,
+   "testes": 1,
+   "linhas": 513,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9789,9 +9855,13 @@
     "health_alerts",
     "insights",
     "notification_preferences",
+    "notifications",
     "smart_notifications"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "mark_all_notifications_read",
+    "mark_notification_read"
+   ],
    "buckets": [],
    "canais_realtime": [
     "realtime-notifications:${user.id}",
@@ -12470,6 +12540,7 @@
     "components/lead-routing",
     "components/lead-score",
     "components/lead-scoring",
+    "components/leads",
     "components/lux",
     "components/marketing",
     "components/meeting-summary",
@@ -13230,9 +13301,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 510,
+   "arquivos": 511,
    "testes": 30,
-   "linhas": 70029,
+   "linhas": 70350,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13303,6 +13374,7 @@
     "useAtualizarRealizadoPrevisao",
     "useAtualizarRelatorio",
     "useAtualizarStatusEvento",
+    "useAtualizarStatusLead",
     "useAtualizarStatusOportunidade",
     "useAuditAnalytics",
     "useAuth",
@@ -13784,6 +13856,7 @@
     "useLeadScoreDistribution",
     "useLeadScoreHistory",
     "useLeaderboard",
+    "useLeads",
     "useLeadsFullView",
     "useLembretesPendentes",
     "useListDensity",
@@ -14822,6 +14895,8 @@
     "useLazySection",
     "useLeadMagnets",
     "useMagnetDownloads",
+    "useAtualizarStatusLead",
+    "useLeads",
     "useLeadScore",
     "useLeadScoreConfig",
     "useLeadScore",
@@ -15467,6 +15542,7 @@
     "lead_score_threshold_log",
     "lead_score_thresholds",
     "lead_scores",
+    "leads",
     "life_events",
     "lux_intelligence",
     "lux_webhook_config",
@@ -15568,6 +15644,7 @@
     "vw_churn_risk_ranking",
     "vw_closing_score_alerts",
     "vw_communication_dashboard",
+    "vw_leads_full",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
     "vw_rodizio_carga_sdrs",
@@ -16058,6 +16135,7 @@
      "lead_score_threshold_log",
      "lead_score_thresholds",
      "lead_scores",
+     "leads",
      "life_events",
      "lux_intelligence",
      "lux_webhook_config",
@@ -16158,6 +16236,7 @@
      "vw_churn_risk_ranking",
      "vw_closing_score_alerts",
      "vw_communication_dashboard",
+     "vw_leads_full",
      "vw_rodizio_bloqueios",
      "vw_rodizio_carga_closers",
      "vw_rodizio_carga_sdrs",
@@ -16469,6 +16548,7 @@
     "components/lead-routing",
     "components/lead-score",
     "components/lead-scoring",
+    "components/leads",
     "components/lux",
     "components/marketing",
     "components/meeting-summary",
@@ -16576,7 +16656,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 126,
+   "testes": 128,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -16815,7 +16895,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 70154,
+   "linhas": 70283,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17254,9 +17334,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 147,
-   "testes": 11,
-   "linhas": 29764,
+   "arquivos": 148,
+   "testes": 12,
+   "linhas": 29924,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",
@@ -17317,6 +17397,7 @@
     "Knowledge Export",
     "Landing Pages",
     "Lead Scoring",
+    "Leads",
     "Lux Intelligence",
     "Mapa",
     "Marketing & Campanhas",
@@ -17450,6 +17531,7 @@
     "/lead-scoring",
     "/lead-scoring/automations",
     "/lead-scoring/config",
+    "/leads",
     "/lm/:slug",
     "/lp/:slug",
     "/mapa-empresas",
@@ -17508,7 +17590,7 @@
     "/win-loss/setup"
    ],
    "rotas_http": [],
-   "componentes": 147,
+   "componentes": 148,
    "hooks_locais": [
     "useABMAccount",
     "useABMAccountPlans",
@@ -17575,6 +17657,7 @@
     "useAtualizarRealizadoPrevisao",
     "useAtualizarRelatorio",
     "useAtualizarStatusEvento",
+    "useAtualizarStatusLead",
     "useAtualizarStatusOportunidade",
     "useAuditAnalytics",
     "useAuth",
@@ -18062,6 +18145,7 @@
     "useLeadScoreDistribution",
     "useLeadScoreHistory",
     "useLeaderboard",
+    "useLeads",
     "useLeadsFullView",
     "useLembretesPendentes",
     "useListDensity",
@@ -18763,6 +18847,7 @@
     "lead_score_threshold_log",
     "lead_score_thresholds",
     "lead_scores",
+    "leads",
     "life_events",
     "lux_intelligence",
     "lux_webhook_config",
@@ -18871,6 +18956,7 @@
     "vw_churn_risk_ranking",
     "vw_closing_score_alerts",
     "vw_communication_dashboard",
+    "vw_leads_full",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
     "vw_rodizio_carga_sdrs",
@@ -19291,6 +19377,7 @@
     "components/lead-routing",
     "components/lead-score",
     "components/lead-scoring",
+    "components/leads",
     "components/lux",
     "components/marketing",
     "components/meu-dia",
@@ -19925,12 +20012,15 @@
     "csat_surveys",
     "error_logs",
     "interactions",
+    "notifications",
     "score_history",
     "smart_notifications",
     "user_ui_preferences"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "mark_all_notifications_read",
+    "mark_notification_read"
    ],
    "buckets": [],
    "canais_realtime": [

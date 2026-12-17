@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6715e114cb30baca02a5ed5000ef42276a19906",
+  "commit": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
   "branch": "main",
-  "data_commit": "2026-12-17T03:52:07Z",
+  "data_commit": "2026-12-17T01:32:55-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f6894b",
+    "data": "2026-12-17",
+    "assunto": "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)"
+   },
+   {
+    "sha": "85a75de",
+    "data": "2026-12-17",
+    "assunto": "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)"
+   },
+   {
+    "sha": "95a4c4a",
+    "data": "2026-12-17",
+    "assunto": "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)"
+   },
    {
     "sha": "c6715e1",
     "data": "2026-12-17",
@@ -116,24 +131,9 @@
     "sha": "d0cc6df",
     "data": "2026-12-16",
     "assunto": "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)"
-   },
-   {
-    "sha": "655c108",
-    "data": "2026-12-16",
-    "assunto": "docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)"
-   },
-   {
-    "sha": "9ff4ba1",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)"
-   },
-   {
-    "sha": "d118f24",
-    "data": "2026-12-16",
-    "assunto": "feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)"
    }
   ],
-  "arquivos_mudados_7d": 621,
+  "arquivos_mudados_7d": 633,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 140
+    "mudancas": 142
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 63
+    "mudancas": 66
    },
    {
     "pasta": "src/components/crm",
@@ -214,16 +214,24 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 12
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -234,19 +242,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -258,7 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -266,7 +262,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/components/layout/pageTitles.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 6
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4997,
-  "arquivos_codigo": 3039,
-  "linhas_codigo": 529665,
-  "rotas": 160,
+  "arquivos_total": 5006,
+  "arquivos_codigo": 3047,
+  "linhas_codigo": 531111,
+  "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 111,
-  "modulos": 176,
-  "componentes": 1290,
-  "hooks": 519,
+  "itens_menu": 112,
+  "modulos": 177,
+  "componentes": 1292,
+  "hooks": 520,
   "edge_functions": 124,
   "tabelas": 592,
-  "migrations": 1319,
+  "migrations": 1320,
   "cron_jobs": 66,
-  "testes": 508,
+  "testes": 513,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 194
@@ -684,11 +684,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 1011
+   "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1229,
-   "linhas": 175266
+   "arquivos": 1232,
+   "linhas": 175606
   },
   "src/config": {
    "arquivos": 1,
@@ -707,12 +707,12 @@
    "linhas": 1877
   },
   "src/hooks": {
-   "arquivos": 681,
-   "linhas": 88019
+   "arquivos": 684,
+   "linhas": 88700
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70193
+   "linhas": 70322
   },
   "src/lib": {
    "arquivos": 155,
@@ -723,8 +723,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 208,
-   "linhas": 38685
+   "arquivos": 210,
+   "linhas": 38979
   },
   "src/store": {
    "arquivos": 1,
@@ -806,7 +806,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 70131
+   "linhas": 70260
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1152,6 +1152,7 @@
    "LeadScoringAutomationsPage",
    "LeadScoringConfigPage",
    "LeadScoringPage",
+   "Leads",
    "MapaEmpresas",
    "MarketingFormDetail",
    "MarketingHub",

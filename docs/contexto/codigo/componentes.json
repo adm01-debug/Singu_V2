@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1290,
+ "total": 1292,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -324,6 +324,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/LeadScoring.tsx"
   ],
+  "Leads": [
+   "src/app/lazyPages.tsx",
+   "src/pages/Leads.tsx"
+  ],
   "MapaEmpresas": [
    "src/app/lazyPages.tsx",
    "src/pages/MapaEmpresas.tsx"
@@ -636,7 +640,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 279,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -750,6 +754,7 @@
     "LeadScoringAutomationsPage",
     "LeadScoringConfigPage",
     "LeadScoringPage",
+    "Leads",
     "MFAGuardLazy",
     "MapaEmpresas",
     "MarketingFormDetail",
@@ -818,7 +823,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 218,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -8222,7 +8227,7 @@
     "SentimentChart"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 294,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -12220,7 +12225,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 391,
+   "linhas": 392,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12285,7 +12290,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12650,6 +12655,20 @@
    "export_default": null,
    "linhas": 69,
    "dominio": "components/lead-scoring",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/leads/LeadCard.tsx",
+   "exports": [
+    "LeadCard"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "dominio": "components/leads",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
@@ -14136,7 +14155,7 @@
     "UnifiedNotificationsBell"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 158,
    "dominio": "components/notifications",
    "hooks_locais": [
     "useUnifiedNotifications"
@@ -17195,7 +17214,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 659,
+   "usado_por": 660,
    "orfao": false
   },
   {
@@ -17210,7 +17229,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 716,
+   "usado_por": 718,
    "orfao": false
   },
   {
@@ -17245,7 +17264,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 738,
+   "usado_por": 740,
    "orfao": false
   },
   {
@@ -17428,7 +17447,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -17510,7 +17529,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 316,
    "orfao": false
   },
   {
@@ -17857,7 +17876,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "orfao": false
   },
   {
@@ -18017,7 +18036,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 302,
+   "usado_por": 303,
    "orfao": false
   },
   {
@@ -18606,7 +18625,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 424,
+   "usado_por": 425,
    "orfao": false
   },
   {
@@ -20590,6 +20609,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Leads.tsx",
+   "exports": [
+    "Leads"
+   ],
+   "export_default": "Leads",
+   "linhas": 160,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAtualizarStatusLead",
+    "useDebounce",
+    "useLeads"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {

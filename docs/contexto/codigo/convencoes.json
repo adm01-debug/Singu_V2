@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (156)"
+   "src/pages (157)"
   ],
   "componentes": [
-   "src/components (1097)",
-   "src/pages (184)",
+   "src/components (1098)",
+   "src/pages (185)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (491)",
+   "src/hooks (492)",
    "src/components (17)",
    "src/stores (4)"
   ],
@@ -21,8 +21,8 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (260)",
-   "co-localizado (*.test) (174)",
+   "co-localizado (__tests__) (264)",
+   "co-localizado (*.test) (175)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1290)"
+  ".tsx (1292)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)",
+   "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)",
+   "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)",
    "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)",
-   "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)",
-   "fix: modo compacto global passa a valer também para as listas (#897)",
-   "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)",
-   "feat: quem usa iPhone passa a ver como instalar o app (#895)"
+   "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)"
   ]
  },
  "pr_template": null,

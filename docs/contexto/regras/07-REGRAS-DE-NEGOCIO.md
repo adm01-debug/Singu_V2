@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6715e114c` · branch `main` · 2026-12-17 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6894b64d` · branch `main` · 2026-12-17 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1906,7 +1906,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +255 linhas — lista completa em `context.json` | | | |
+| … +258 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2119,6 +2119,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TrendDirection | up \| stable \| down | `src/hooks/useInteractionsInsights.ts` |
 | LeadGrade | cold \| warm \| hot \| on_fire | `src/hooks/useLeadScore.ts` |
 | LeadScoreGrade | A \| B \| C \| D | `src/hooks/useLeadScoring.ts` |
+| STATUS_LEAD | 'novo', 'contatado', 'qualificando', 'qualificado', 'desqualificado', 'convertido', | `src/hooks/useLeads.ts` |
 | ROI_CHANNELS | 'Google Ads', 'Meta Ads', 'LinkedIn Ads', 'E-mail', 'WhatsApp', 'Eventos', 'Indicação', 'Orgânico', | `src/hooks/useMarketingRoi.ts` |
 | MergeEntity | contacts \| companies | `src/hooks/useMergeRecords.ts` |
 | TIPOS_META | { value: 'deals_count', label: 'Negócios fechados' }, { value: 'deals_value', label: 'Valor em negócios (R$)' }, { value: 'interactions', label: 'Interações' }, { value: 'new_companies', label: 'Novas empresas' }, { value: 'proposals', label: 'Propostas' }, | `src/hooks/useMetasPessoais.ts` |
@@ -2211,8 +2212,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FocusType | motivation \| reference \| sorting | `src/lib/tab-utils.ts` |
 | TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
 | EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
-| MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
-| … +116 linhas — lista completa em `context.json` | | |
+| … +117 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4594,6 +4594,10 @@ _nenhum item encontrado_
   ```
   return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);
   ```
+- **invalidar()** — `src/hooks/useUnifiedNotifications.ts`
+  ```
+  void queryClient.invalidateQueries({ queryKey: ['unified-notifications'] }); void queryClient.invalidateQueries({ queryKey: [CHAVE_LISTA] });
+  ```
 - **validarUrlWebhook(url: string)** — `src/hooks/useWebhooksSaida.ts`
   ```
   const u = url.trim(); if (!u) return 'Informe a URL de destino.'; if (u.length > LIMITES_WEBHOOK.url) return `A URL pode ter até ${LIMITES_WEBHOOK.url} caracteres.`; let parsed: URL; try { parsed = new URL(u); } catch { return 'URL inválida. Exemplo: https://exemplo.com.br/webhook.'; } if (parsed.protocol !== 'https:') return 'Use uma URL https:// (conexão segura).'; if (parsed.username || parsed.password) return 'Não coloque usuário e senha na URL; use cabeçalhos ou o segredo.'; if (hostInterno …
@@ -5429,6 +5433,8 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/hooks/useInteractions.ts` |
 | `DEFAULT_PER_PAGE` | `25` | `src/hooks/useInteractionsAdvancedFilter.ts` |
 | `STALE` | `5` | `src/hooks/useLeadScoring.ts` |
+| `TAMANHO_PAGINA` | `25` | `src/hooks/useLeads.ts` |
+| `CHAVE_LEADS` | `'leads-lista'` | `src/hooks/useLeads.ts` |
 | `STALE` | `5` | `src/hooks/useManagementPanel.ts` |
 | `CHAVE` | `'meu-perfil-disc'` | `src/hooks/useMeuPerfilDisc.ts` |
 | `TAMANHO_PAGINA_CARTEIRA` | `50` | `src/hooks/useMinhaCarteira.ts` |
@@ -5467,6 +5473,7 @@ _nenhum item encontrado_
 | `CRITICAL_THRESHOLD_MS` | `8000` | `src/hooks/useSlowQueryDetector.ts` |
 | `CLEAR_DELAY_MS` | `5000` | `src/hooks/useSlowQueryDetector.ts` |
 | `STATUS_GANHO` | `'ganho'` | `src/hooks/useTeamDashboard.ts` |
+| `CHAVE_LISTA` | `'notificacoes-lista'` | `src/hooks/useUnifiedNotifications.ts` |
 | `SESSION_START_TIMEOUT_MS` | `8000` | `src/hooks/useVoiceAgent.ts` |
 | `COMPANY_LIGHT_SELECT` | `'id, nome_crm'` | `src/hooks/useYourDay.ts` |
 | `LIMITE_ID_WHATSAPP` | `120` | `src/hooks/whatsappMensagem.regras.ts` |
@@ -5518,10 +5525,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
-| `RENDER_BATCH` | `60` | `src/pages/empresas/EmpresasContent.tsx` |
-| `PAGE_SIZE` | `500` | `src/pages/mapa/companyQueries.ts` |
-| … +111 linhas — lista completa em `context.json` | | |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6109,6 +6113,7 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useTriggerHistory.ts` |
 | 10 | `src/hooks/useUnifiedNotifications.ts` |
 | 20 | `src/hooks/useUnifiedNotifications.ts` |
+| 30 | `src/hooks/useUnifiedNotifications.ts` |
 | 100 | `src/hooks/useUnifiedTimeline.ts` |
 | 50 | `src/hooks/useUnifiedTimeline.ts` |
 | 100 | `src/hooks/useUpcomingLifeEvents.ts` |
@@ -6132,8 +6137,7 @@ _nenhum item encontrado_
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
 | 100 | `src/hooks/commercial/useSocialSync.ts` |
 | 400 | `src/lib/admin-audit-trail.ts` |
-| 500 | `src/lib/contactBehaviorAudit.ts` |
-| … +79 linhas — lista completa em `context.json` | |
+| … +80 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6439,7 +6443,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1093 linhas — lista completa em `context.json` | |
+| … +1097 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6483,7 +6487,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5248 testes em 464 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5295 testes em 469 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6589,6 +6593,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/discAdvancedData.test.ts` | 14 | DISC Advanced Data Integrity · has exactly 4 DISC profiles · includes D, I, S, C · Profile %s … |
 | `src/hooks/__tests__/closingScoreRanking.test.ts` | 14 | tendência de engajamento · mais interações agora do que antes é subida · menos interações agora do que antes é queda · mesma quantidade é estável, inclusive zero contra zero … |
 | `src/hooks/__tests__/company-contracts.test.ts` | 14 | contrato canônico de empresas · produz aliases reais exclusivamente de colunas e relações canônicas · escolhe relação primária deterministicamente sem depender da ordem do payload · usa nome fantasia/razão social e mantém fallback de localização do nome … |
+| `src/hooks/__tests__/leads.test.tsx` | 14 | useLeads · lê vw_leads_full com paginação no servidor e devolve o total · filtra por status só quando o filtro não é  · busca nos campos da captação e nos nomes do cadastro vinculado … |
 | `src/lib/__tests__/carteiraTextos.test.ts` | 14 | selosSituacao · prospect conta os dias na carteira · ex-cliente e ativo contam desde a última compra · sem compras no Singu não inventa número: diz  … |
 | `tests/rls/prepare-sql.node-test.mjs` | 14 | preserva BEGIN/COMMIT em funções e comentários, removendo só o wrapper externo · preserva blocos DO, dollar tags Unicode e transações dentro de strings · preserva comentários aninhados e aspas duplicadas/escapadas · remove wrapper BEGIN/ROLLBACK da fixture mesmo na mesma linha … |
 | `scripts/lib/seguranca-processo.test.mjs` | 13 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
@@ -6630,6 +6635,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `tests/integration/web-push-sender.test.ts` | 11 | allowlist de endpoint (anti-SSRF) · aceita %s · bloqueia %s · readVapidConfig … |
 | `scripts/maintenance/tests/transaction.mjs` | 10 | gate baseline falha sem criar branch ou tocar clone sujo · patch isolado é validado, commitado localmente e não duplicado · gate após patch falha sem commit nem branch restante · formatter fora do escopo é descartado antes de commit … |
+| `src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx` | 10 | Gráficos do dashboard sem dado no período · atividades: avisa que não há interação em vez de mostrar a série fixa · distribuição de contatos: avisa em vez de mostrar os papéis fixos · scores: avisa em vez de mostrar os grupos fixos e não inventa variação … |
 | `src/components/interactions/__tests__/IncrementalLoadStickyBar.test.tsx` | 10 | IncrementalLoadStickyBar · não renderiza quando total=0 · exibe estado de  · usa singular  … |
 | `src/components/navigation/__tests__/ScrollToTopButton.test.tsx` | 10 | ScrollToTopButton · não fica visível com scrollY=0 (default threshold) · fica visível quando scrollY > 400 (default) · respeita threshold customizado … |
 | `src/components/security/TwoFactorSetup.test.tsx` | 10 | Configuração e confirmação MFA · solicita código para um fator já cadastrado em uma sessão AAL1 · oferece confirmação explícita na recuperação mesmo que o SDK ainda retorne AAL2 · retoma configuração interrompida e não libera acesso com código inválido … |
@@ -6688,11 +6694,13 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/perfilVendedorERapport.test.tsx` | 8 | useSalvarMeuPerfilDisc · desliga a vigente ANTES de inserir a nova · deriva primário e secundário dos scores e grava o método da tabela do vendedor · espelha a letra no nlp_profile preservando vakProfile e metaprograms … |
 | `src/hooks/__tests__/rodizioERfm.test.ts` | 8 | chave geral do rodízio · só o texto  · interpreta sucesso com e sem trava · traduz os erros de regra do banco … |
 | `src/hooks/__tests__/teamDashboardDeals.test.ts` | 8 | negócios do painel do time · pipeline soma todo negócio em jogo: aberto, negociando e proposta · ganho soma só status ganho · perdido e arquivado ficam fora das duas somas … |
+| `src/hooks/__tests__/unifiedNotifications.test.tsx` | 8 | useUnifiedNotifications — avisos persistidos · traz a tabela notifications como fonte do sino · usa o type do banco para a prioridade e o action_url como destino · marca uma notificação como lida pela RPC mark_notification_read … |
 | `src/hooks/__tests__/useChavesPix.test.ts` | 8 | motivoParaNaoValidar · libera o Financeiro depois das 24 h com a gravação registrada · segura sem gravação · segura antes das 24 h … |
 | `src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx` | 8 | useDistribuicaoGradeEmpresas · chama get_lead_grade_distribution e valida o payload · falha quando o payload perde uma grade · useEmpresasPorScore … |
 | `src/lib/externalData.delete-audit.test.ts` | 8 | Auditoria única após exclusão confirmada · grava somente um evento para %s com contexto do dono · preserva o sucesso se a auditoria lançar uma exceção · não registra exclusão se a mutação falhar … |
 | `src/lib/__tests__/triggerPlaybook.test.ts` | 8 | montarRoteiro · todo cenário tem roteiro, com um passo por gatilho do pacote · todo gatilho dos roteiros tem nome em português no catálogo · sem perfil escolhido não traz modelo de frase por perfil … |
 | `src/pages/Comissoes.contract.test.tsx` | 8 | Tela de comissões · mostra o valor a receber por situação · sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia · erro no resumo oferece tentar de novo em vez de mostrar zero … |
+| `src/pages/Leads.test.tsx` | 8 | Tela de leads · mostra o lead com nome, origem e link para as fichas · mudar o status chama a gravação com o novo status · o filtro de status volta para a primeira página … |
 | `src/pages/mapa/relationshipScores.contract.test.ts` | 8 | Score real de empresa no mapa · usa a medição mais recente e mantém score zero e ausência de score · não consulta a tabela global quando não há empresas autorizadas · pagina o histórico sem truncar empresas ainda não encontradas … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
 | `scripts/apply-e2e.test.mjs` | 7 | ${script}: banco vazio → aplica tudo; reexecução é idempotente (mesmo banco, saída 0, zero falha) · o SQL impresso por --sql, executado pelo psql (divisor independente), dá o mesmo banco que --apply · fix-enums → retry-failed → apply-missing → apply-remaining reconstroem o banco; cada passo é idempotente · instrução inválida de verdade num lote: as vizinhas entram, a culpada é nomeada, saída 1 — e o resultado é estável … |
@@ -6701,6 +6709,7 @@ _nenhum item encontrado_
 | `src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx` | 7 | CampaignDetailDrawer · returns null when no campaign provided · renders campaign name, subject and computed metric percentages · shows the send CTA only for drafts and triggers mutation on click … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.density.test.tsx` | 7 | InfiniteScrollSentinel — densidade ambiente · usa  · lê  · DensityProvider tem prioridade sobre localStorage … |
 | `src/components/layout/__tests__/SidebarPendingBadge.test.tsx` | 7 | Badge de pendência do menu lateral · mostra a contagem de tarefas atrasadas · corta em 9+ acima de nove · não mostra nada com zero pendências — nunca um  … |
+| `src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx` | 7 | UnifiedNotificationsBell · mostra o aviso persistido e o contador no sino · o botão de marcar como lida chama a RPC com o id da notificação · marcar todas aparece só quando há aviso não lido … |
 | `src/components/performance/__tests__/ManagementPanel.render.test.tsx` | 7 | ManagementPanel · admin vê os blocos com os valores · não-admin não vê nada · enquanto confere o papel, não renderiza … |
 | `src/components/security/ConfigSecurityActions.test.tsx` | 7 | Configurações › Segurança: alterar senha · recusa senha fora da política sem chamar o Supabase · recusa quando a confirmação não coincide · troca a senha no Supabase quando a política é atendida … |
 | `src/data/__tests__/cognitiveBiasesData.test.ts` | 7 | Cognitive Biases Data Integrity · has at least 4 bias categories · all categories have required fields · all category colors are valid tailwind classes … |
@@ -6782,12 +6791,7 @@ _nenhum item encontrado_
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/cityWhitelist.test.ts` | 5 | lista de cidades permitidas · país precisa de 2 letras · cidade entre 2 e 120 caracteres · duplicidade ignora acento e caixa … |
-| `src/hooks/__tests__/companyNotesNps.test.ts` | 5 | notas rápidas e NPS da empresa · nota: 3 a 2000 caracteres · NPS: inteiro de 0 a 10 (o banco não valida) · categorias seguem a regra do banco (9+ promotor, 7–8 neutro, até 6 detrator) … |
-| `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
-| `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
-| `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
-| `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
-| … +164 linhas — lista completa em `context.json` | | |
+| … +169 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7070,7 +7074,6 @@ _nenhum item encontrado_
 | é a regra que as quatro funções consomem. | `src/components/contact-detail/relacionamento/AvaliacaoDiscCard.tsx` |
 | reações", "Pergunte sobre o dia", objeções Preço/Prazo/Aprovação) — o aviso abaixo explica | `src/components/contact-detail/relacionamento/BriefingPreContatoCard.tsx` |
 | Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas | `src/components/crm/consent/ConsentRegisterDialog.tsx` |
-| existindo apenas como retrato de uma base sem nenhuma linha (tela nova). | `src/components/dashboard/charts/ChartDataUtils.ts` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
 | * Escolhe uma ou várias empresas por nome (maximo = 1 troca a escolha; acima disso acumula sem repetir). */ | `src/components/exportacoes/SeletorEmpresasExport.tsx` |
 | nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario. | `src/components/feedback/ErrorBoundary.tsx` |
@@ -7220,6 +7223,7 @@ _nenhum item encontrado_
 | * Restaura SOMENTE preferências de visualização (density, perPage, view, sort) | `src/hooks/useInteractionsAdvancedFilter.ts` |
 | PostgREST nao encontrar a funcao. O `companyId` segue apenas governando | `src/hooks/useInteractionsRpc.ts` |
 | A RPC canônica aceita somente p_company_id; contatos usam os mesmos campos reais. | `src/hooks/useInteractionsRpc.ts` |
+| * Status que a tela pode aplicar; `convertido` depende de criar o negócio e fica fora. */ | `src/hooks/useLeads.ts` |
 | ')) throw new Error('URL do webhook deve usar HTTPS'); | `src/hooks/useLuxWebhookConfig.ts` |
 | Busca apenas analyses cujo array `objections` contém algum item — filtro | `src/hooks/useMarkObjectionHandled.ts` |
 | Calcula apenas as linhas que precisam realmente mudar (idempotente). | `src/hooks/useMarkObjectionHandled.ts` |

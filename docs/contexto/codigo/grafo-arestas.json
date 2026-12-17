@@ -451,6 +451,7 @@
    "src/pages/LeadScoring.tsx",
    "src/pages/LeadScoringAutomations.tsx",
    "src/pages/LeadScoringConfig.tsx",
+   "src/pages/Leads.tsx",
    "src/pages/MapaEmpresas.tsx",
    "src/pages/MarketingFormDetail.tsx",
    "src/pages/MarketingHub.tsx",
@@ -6690,6 +6691,13 @@
   "src/components/lead-scoring/automation-templates.ts": [
    "src/hooks/useScoreAutomations.ts"
   ],
+  "src/components/leads/LeadCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/useLeads.ts"
+  ],
   "src/components/lux/CompanyIntelligence.tsx": [
    "src/components/lux/LuxSharedComponents.tsx",
    "src/components/ui/badge.tsx",
@@ -11086,6 +11094,12 @@
    "src/lib/errorMessages.ts",
    "supabase/functions/_shared/lead-score-contract.ts"
   ],
+  "src/hooks/useLeads.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useLeadsFullView.ts": [
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
@@ -11881,7 +11895,8 @@
   ],
   "src/hooks/useUnifiedNotifications.ts": [
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useUnifiedTimeline.ts": [
    "src/hooks/useAuth.tsx",
@@ -13421,6 +13436,16 @@
    "src/components/lead-scoring/ThresholdsEditor.tsx",
    "src/components/navigation/SmartBackButton.tsx",
    "src/hooks/useLeadScoring.ts"
+  ],
+  "src/pages/Leads.tsx": [
+   "src/components/leads/LeadCard.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useDebounce.ts",
+   "src/hooks/useLeads.ts"
   ],
   "src/pages/MapaEmpresas.tsx": [
    "src/components/layout/Header.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6715e114cb30baca02a5ed5000ef42276a19906",
+  "sha": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 04:11 UTC",
-  "files_total": 5103,
-  "code_files": 4574,
-  "code_lines": 642616
+  "generated_at": "2026-12-17 04:48 UTC",
+  "files_total": 5112,
+  "code_files": 4583,
+  "code_lines": 643959
  },
  "version": "1.3.2",
- "facts_hash": "8e857497d45edfef",
+ "facts_hash": "8ee83a29c5c52925",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1538,
-   ".tsx": 1492,
-   ".ts": 1317,
+   ".sql": 1539,
+   ".tsx": 1499,
+   ".ts": 1318,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -117186,6 +117186,30 @@
     "src": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql"
    },
    {
+    "name": "idx_leads_owner_criado",
+    "table": "leads",
+    "columns": "owner_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
+   },
+   {
+    "name": "idx_leads_criador_criado",
+    "table": "leads",
+    "columns": "created_by_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
+   },
+   {
+    "name": "idx_leads_status_criado",
+    "table": "leads",
+    "columns": "status, created_at DESC",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -119705,6 +119729,7 @@
    "supabase/migrations/20261216235000_alinha_permissoes_com_a_producao.sql",
    "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
    "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
+   "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -190348,6 +190373,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "purchase_history",
      "push_subscriptions",
@@ -190378,6 +190404,8 @@
      "batch_calculate_customer_health",
      "calculate_all_rfm",
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -190445,6 +190473,7 @@
      "crm_objection_intelligence",
      "csat_surveys",
      "error_logs",
+     "notifications",
      "smart_notifications"
     ],
     "invokes_transitive": [
@@ -190455,7 +190484,9 @@
      "validate-access"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read"
     ],
     "deps_count": 60
    },
@@ -190629,6 +190660,7 @@
      "insights",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "role_permissions",
      "score_history",
@@ -190648,6 +190680,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -190862,6 +190896,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "push_subscriptions",
      "role_permissions",
@@ -190888,6 +190923,8 @@
     "rpc_transitive": [
      "has_role",
      "log_audit",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -191142,6 +191179,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "role_permissions",
      "score_history",
      "smart_notifications",
@@ -191159,6 +191197,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "restore_company",
      "restore_contact"
     ],
@@ -191556,6 +191596,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "role_permissions",
      "score_history",
      "smart_notifications",
@@ -191573,6 +191614,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "restore_company",
      "restore_contact"
     ],
@@ -191596,6 +191639,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "role_permissions",
      "score_history",
      "smart_notifications",
@@ -191613,6 +191657,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "restore_company",
      "restore_contact"
     ],
@@ -191639,6 +191685,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "role_permissions",
      "score_history",
@@ -191658,6 +191705,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "restore_company",
      "restore_contact",
      "snooze_reminder",
@@ -192017,6 +192066,7 @@
      "error_logs",
      "interactions",
      "metaprogram_analysis",
+     "notifications",
      "smart_notifications",
      "vak_analysis_history"
     ],
@@ -192030,6 +192080,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder"
     ],
     "deps_count": 58
@@ -192051,6 +192103,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "profiles",
      "role_permissions",
      "smart_notifications",
@@ -192070,7 +192123,9 @@
      "get_inactive_companies",
      "get_stale_companies",
      "get_top_companies_by_interactions",
-     "has_role"
+     "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read"
     ],
     "deps_count": 150
    },
@@ -192091,6 +192146,7 @@
      "health_alerts",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "profiles",
      "role_permissions",
@@ -192114,6 +192170,8 @@
      "get_stale_companies",
      "get_top_companies_by_interactions",
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -192234,6 +192292,7 @@
      "insights",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "role_permissions",
      "score_history",
@@ -192254,6 +192313,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite",
      "track_email_click",
@@ -192355,6 +192416,38 @@
    },
    {
     "path": "",
+    "file": "src/pages/Leads.test.tsx",
+    "component": "Leads.test",
+    "tables_transitive": [
+     "error_logs",
+     "leads",
+     "vw_leads_full"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "validate-access"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 20
+   },
+   {
+    "path": "",
+    "file": "src/pages/Leads.tsx",
+    "component": "Leads",
+    "tables_transitive": [
+     "error_logs",
+     "leads",
+     "vw_leads_full"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "validate-access"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 19
+   },
+   {
+    "path": "",
     "file": "src/pages/MapaEmpresas.batch.test.tsx",
     "component": "MapaEmpresas.batch.test",
     "tables_transitive": [
@@ -192366,6 +192459,7 @@
      "csat_surveys",
      "customer_health_scores",
      "error_logs",
+     "notifications",
      "smart_notifications"
     ],
     "invokes_transitive": [
@@ -192375,7 +192469,9 @@
      "validate-access"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read"
     ],
     "deps_count": 51
    },
@@ -192391,6 +192487,7 @@
      "csat_surveys",
      "customer_health_scores",
      "error_logs",
+     "notifications",
      "smart_notifications"
     ],
     "invokes_transitive": [
@@ -192400,7 +192497,9 @@
      "validate-access"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read"
     ],
     "deps_count": 52
    },
@@ -192575,6 +192674,7 @@
      "metaprogram_analysis",
      "nlp_feedback",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "reframing_analysis",
      "role_permissions",
@@ -192597,6 +192697,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -192656,6 +192758,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "role_permissions",
      "score_history",
@@ -192675,6 +192778,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "snooze_reminder",
      "toggle_favorite"
     ],
@@ -193207,6 +193312,7 @@
      "churn_risk_scores",
      "csat_surveys",
      "error_logs",
+     "notifications",
      "smart_notifications"
     ],
     "invokes_transitive": [
@@ -193216,7 +193322,9 @@
      "validate-access"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read"
     ],
     "deps_count": 36
    },
@@ -193696,6 +193804,7 @@
      "interactions",
      "metaprogram_analysis",
      "notification_preferences",
+     "notifications",
      "objection_example_feedback",
      "role_permissions",
      "score_history",
@@ -193715,6 +193824,8 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "mark_all_notifications_read",
+     "mark_notification_read",
      "restore_company",
      "restore_contact",
      "snooze_reminder",
@@ -198015,6 +198126,13 @@
     "file": "src/app/AppRoutes.tsx"
    },
    {
+    "path": "/leads",
+    "component": "P",
+    "guard": "Protected",
+    "roles": [],
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
     "path": "/lm/:slug",
     "component": "LazyPage",
     "guard": "",
@@ -198541,7 +198659,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1229,
+  "components_count": 1232,
   "hooks": [
    {
     "name": "useContacts",
@@ -201012,6 +201130,14 @@
     "file": "src/hooks/useLeadScoring.ts"
    },
    {
+    "name": "useLeads",
+    "file": "src/hooks/useLeads.ts"
+   },
+   {
+    "name": "useAtualizarStatusLead",
+    "file": "src/hooks/useLeads.ts"
+   },
+   {
     "name": "useLeadsFullView",
     "file": "src/hooks/useLeadsFullView.ts"
    },
@@ -203188,6 +203314,10 @@
    },
    {
     "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
@@ -203654,7 +203784,7 @@
   {
    "module": "src/app",
    "files": 9,
-   "lines": 1011,
+   "lines": 1013,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
@@ -203696,8 +203826,8 @@
   },
   {
    "module": "src/components",
-   "files": 1229,
-   "lines": 175266,
+   "files": 1232,
+   "lines": 175606,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204158,8 +204288,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 681,
-   "lines": 88019,
+   "files": 684,
+   "lines": 88700,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204310,6 +204440,7 @@
     "lead_score_threshold_log",
     "lead_score_thresholds",
     "lead_scores",
+    "leads",
     "life_events",
     "lux_intelligence",
     "lux_webhook_config",
@@ -204413,6 +204544,7 @@
     "vw_churn_risk_ranking",
     "vw_closing_score_alerts",
     "vw_communication_dashboard",
+    "vw_leads_full",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
     "vw_rodizio_carga_sdrs",
@@ -204795,8 +204927,8 @@
   },
   {
    "module": "src/pages",
-   "files": 208,
-   "lines": 38685,
+   "files": 210,
+   "lines": 38979,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -205486,8 +205618,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1315,
-   "lines": 154987,
+   "files": 1316,
+   "lines": 155013,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -207916,6 +208048,11 @@
      "supabase/functions/mql-evaluator/index.ts"
     ]
    },
+   "leads": {
+    "update": [
+     "src/hooks/useLeads.ts"
+    ]
+   },
    "life_events": {
     "select": [
      "src/components/contact-detail/ContactOverviewTab.tsx",
@@ -208129,6 +208266,7 @@
    "notifications": {
     "select": [
      "src/hooks/useNotificacoesLista.ts",
+     "src/hooks/useUnifiedNotifications.ts",
      "supabase/functions/send-push-notification/index.ts"
     ],
     "insert": [
@@ -209248,6 +209386,11 @@
    "vw_communication_dashboard": {
     "select": [
      "src/hooks/useNLPClosingProbability.ts"
+    ]
+   },
+   "vw_leads_full": {
+    "select": [
+     "src/hooks/useLeads.ts"
     ]
    },
    "vw_rodizio_bloqueios": {
@@ -211162,6 +211305,9 @@
     "total_score",
     "user_id"
    ],
+   "leads": [
+    "id"
+   ],
    "life_events": [
     "contact_id",
     "created_at",
@@ -211370,6 +211516,8 @@
    "notifications": [
     "action_url",
     "created_at",
+    "entity_id",
+    "entity_type",
     "id",
     "is_read",
     "message",
@@ -212356,6 +212504,9 @@
     "rapport_level",
     "rapport_score",
     "vak_type"
+   ],
+   "vw_leads_full": [
+    "deleted_at"
    ],
    "vw_rodizio_bloqueios": [
     "status"
@@ -214165,7 +214316,8 @@
     "src/hooks/useRegistrarWhatsapp.ts"
    ],
    "mark_all_notifications_read": [
-    "src/hooks/useNotificacoesLista.ts"
+    "src/hooks/useNotificacoesLista.ts",
+    "src/hooks/useUnifiedNotifications.ts"
    ],
    "mark_as_purchased": [
     "src/hooks/useCicloCliente.ts"
@@ -214174,7 +214326,8 @@
     "src/hooks/useCicloCliente.ts"
    ],
    "mark_notification_read": [
-    "src/hooks/useNotificacoesLista.ts"
+    "src/hooks/useNotificacoesLista.ts",
+    "src/hooks/useUnifiedNotifications.ts"
    ],
    "merge_duplicate_companies": [
     "src/hooks/useCarteiraEstrutura.ts"
@@ -215759,7 +215912,6 @@
    "lead_routing_log",
    "lead_routing_rules",
    "lead_sources",
-   "leads",
    "life_events_history",
    "location_dictionary",
    "login_alerts",
@@ -216433,6 +216585,14 @@
    {
     "table": "contact_next_actions",
     "column": "was_successful"
+   },
+   {
+    "table": "notifications",
+    "column": "entity_id"
+   },
+   {
+    "table": "notifications",
+    "column": "entity_type"
    },
    {
     "table": "notifications",
@@ -219914,6 +220074,11 @@
     "file": "src/hooks/useLeadScoring.ts",
     "name": "LeadScoreGrade",
     "values": "A | B | C | D"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "name": "STATUS_LEAD",
+    "values": "'novo', 'contatado', 'qualificando', 'qualificado', 'desqualificado', 'convertido',"
    },
    {
     "file": "src/hooks/useMarketingRoi.ts",
@@ -224351,6 +224516,10 @@
     "msg": "Não autenticado"
    },
    {
+    "file": "src/hooks/useLeads.ts",
+    "msg": "Não foi possível atualizar o status do lead."
+   },
+   {
     "file": "src/hooks/useLuxIntelligence.ts",
     "msg": "Enriquecimento temporariamente indisponível"
    },
@@ -225025,6 +225194,18 @@
    {
     "file": "src/hooks/useUnifiedNotifications.ts",
     "msg": ",\n          priority: ((a.priority as UnifiedNotification["
+   },
+   {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "msg": "Não foi possível marcar a notificação como lida."
+   },
+   {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "msg": "Não foi possível marcar as notificações como lidas."
+   },
+   {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "msg": "Sessão sem usuário autenticado."
    },
    {
     "file": "src/hooks/useUnifiedTimeline.ts",
@@ -226839,10 +227020,6 @@
     "text": "Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas"
    },
    {
-    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
-    "text": "existindo apenas como retrato de uma base sem nenhuma linha (tela nova)."
-   },
-   {
     "file": "src/components/dashboard/tabs/OverviewTab.tsx",
     "text": "3c. Business Alerts + Strategic Accounts */}"
    },
@@ -227437,6 +227614,10 @@
    {
     "file": "src/hooks/useInteractionsRpc.ts",
     "text": "A RPC canônica aceita somente p_company_id; contatos usam os mesmos campos reais."
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "text": "* Status que a tela pode aplicar; `convertido` depende de criar o negócio e fica fora. */"
    },
    {
     "file": "src/hooks/useLuxWebhookConfig.ts",
@@ -257487,6 +257668,16 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useLeads.ts",
+    "name": "TAMANHO_PAGINA",
+    "value": "25"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "name": "CHAVE_LEADS",
+    "value": "'leads-lista'"
+   },
+   {
     "file": "src/hooks/useManagementPanel.ts",
     "name": "STALE",
     "value": "5"
@@ -257675,6 +257866,11 @@
     "file": "src/hooks/useTeamDashboard.ts",
     "name": "STATUS_GANHO",
     "value": "'ganho'"
+   },
+   {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "name": "CHAVE_LISTA",
+    "value": "'notificacoes-lista'"
    },
    {
     "file": "src/hooks/useVoiceAgent.ts",
@@ -261011,6 +261207,12 @@
     "field": "tipo",
     "value": "sdr",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/leads/LeadCard.tsx",
+    "field": "status",
+    "value": "desqualificado",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/LuxHistoryTimeline.tsx",
@@ -265429,6 +265631,36 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useLeads.ts",
+    "field": "status",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "field": "status",
+    "value": "contatado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "field": "status",
+    "value": "qualificando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "field": "status",
+    "value": "qualificado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useLeads.ts",
+    "field": "status",
+    "value": "desqualificado",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useLeadsFullView.ts",
     "field": "type",
     "value": "eq",
@@ -267502,6 +267734,12 @@
     "file": "src/pages/Index.tsx",
     "field": "status",
     "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Leads.tsx",
+    "field": "status",
+    "value": "todos",
     "kind": "compara"
    },
    {
@@ -275901,6 +276139,12 @@
     "body": "return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);"
    },
    {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: ['unified-notifications'] }); void queryClient.invalidateQueries({ queryKey: [CHAVE_LISTA] });"
+   },
+   {
     "file": "src/hooks/useWebhooksSaida.ts",
     "name": "validarUrlWebhook",
     "params": "url: string",
@@ -284125,6 +284369,46 @@
     "name": "oferece criar uma pesquisa e mantém a nota selecionada até confirmar a gravação"
    },
    {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "Gráficos do dashboard sem dado no período"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "atividades: avisa que não há interação em vez de mostrar a série fixa"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "distribuição de contatos: avisa em vez de mostrar os papéis fixos"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "scores: avisa em vez de mostrar os grupos fixos e não inventa variação"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "sentimento: avisa em vez de mostrar a série fixa"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "evolução do relacionamento: avisa quando nenhum contato foi atualizado"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "Gráficos do dashboard com dado real"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "atividades: a tabela acessível traz a contagem das interações carregadas"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "distribuição: usa os papéis dos contatos carregados"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+    "name": "scores: mostra a contagem de excelentes, sem comparação inventada"
+   },
+   {
     "file": "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx",
     "name": "alertas do painel de saude"
    },
@@ -285347,6 +285631,34 @@
    {
     "file": "src/components/navigation/__tests__/ScrollToTopButton.test.tsx",
     "name": "compactRatio=1 desabilita o ajuste de densidade"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "UnifiedNotificationsBell"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "mostra o aviso persistido e o contador no sino"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "o botão de marcar como lida chama a RPC com o id da notificação"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "marcar todas aparece só quando há aviso não lido"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "abre as preferências de notificação e a lista completa"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "item sem origem no banco não oferece marcar como lida"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+    "name": "sem notificação mostra o estado vazio"
    },
    {
     "file": "src/components/performance/SellerCoachingPanel.test.tsx",
@@ -292245,6 +292557,62 @@
     "name": "um intervalo de um unico dia nao vira janela de duracao zero"
    },
    {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "useLeads"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "lê vw_leads_full com paginação no servidor e devolve o total"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "filtra por status só quando o filtro não é "
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "busca nos campos da captação e nos nomes do cadastro vinculado"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "o nome do cadastro vinculado vence o que veio na captação"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "sem usuário autenticado não consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "termoDeBusca"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "tira vírgula e parênteses, que são sintaxe do or() do PostgREST"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "nomeDoLead"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "cai do contato para a empresa, telefone e código antes de desistir"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "useAtualizarStatusLead"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "grava na tabela leads e carimba a data do contato"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "desqualificar guarda o motivo e qualificar carimba a data de qualificação"
+   },
+   {
+    "file": "src/hooks/__tests__/leads.test.tsx",
+    "name": "erro do banco vira aviso na tela e log"
+   },
+   {
     "file": "src/hooks/__tests__/lixeiraAlertas.test.ts",
     "name": "lixeira de empresas"
    },
@@ -294059,6 +294427,38 @@
    {
     "file": "src/hooks/__tests__/territoryAssignmentsHooks.test.tsx",
     "name": "não duplica responsável já atribuído"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "useUnifiedNotifications — avisos persistidos"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "traz a tabela notifications como fonte do sino"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "usa o type do banco para a prioridade e o action_url como destino"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "marca uma notificação como lida pela RPC mark_notification_read"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "marca todas como lidas e avisa quantas foram"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "erro da RPC vira aviso na tela e log, sem derrubar o sino"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "sem usuário autenticado não consulta nada"
+   },
+   {
+    "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+    "name": "mantém as demais fontes (alertas) junto dos avisos persistidos"
    },
    {
     "file": "src/hooks/__tests__/useAuth.test.tsx",
@@ -297719,6 +298119,38 @@
    {
     "file": "src/pages/Insights.contract.test.tsx",
     "name": "sem ?tab abre a aba Insights IA"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "Tela de leads"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "mostra o lead com nome, origem e link para as fichas"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "mudar o status chama a gravação com o novo status"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "o filtro de status volta para a primeira página"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "a busca chega ao hook depois do debounce"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "mostra o estado de erro com botão de tentar de novo"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "diferencia lista vazia de filtro sem resultado"
+   },
+   {
+    "file": "src/pages/Leads.test.tsx",
+    "name": "mostra o esqueleto enquanto carrega"
    },
    {
     "file": "src/pages/MapaEmpresas.batch.test.tsx",
@@ -349107,6 +349539,10 @@
     "limit": "20"
    },
    {
+    "file": "src/hooks/useUnifiedNotifications.ts",
+    "limit": "30"
+   },
+   {
     "file": "src/hooks/useUnifiedTimeline.ts",
     "limit": "100"
    },
@@ -353204,7 +353640,9 @@
      "todos": [
       "compara:src/components/admin/barramento/FilaBarramento.tsx",
       "compara:src/hooks/useBarramento.ts",
+      "compara:src/hooks/useLeads.ts",
       "compara:src/pages/Clientes.tsx",
+      "compara:src/pages/Leads.tsx",
       "compara:src/types/relatoriosSalvos.ts",
       "escreve:src/types/relatoriosSalvos.ts"
      ],
@@ -353563,6 +354001,10 @@
      "APROVADO": [
       "compara:src/components/lead-routing/tabs/RoutingRulesTab.tsx"
      ],
+     "desqualificado": [
+      "compara:src/components/leads/LeadCard.tsx",
+      "compara:src/hooks/useLeads.ts"
+     ],
      "used": [
       "compara:src/components/nlp/SleightOfMouthPanel.tsx",
       "escreve:src/components/nlp/SleightOfMouthPanel.tsx"
@@ -353674,6 +354116,16 @@
       "escreve:src/hooks/useSupportTickets.ts",
       "filtra:src/hooks/useForecasting.ts",
       "filtra:supabase/functions/forecast-snapshot-cron/index.ts"
+     ],
+     "contatado": [
+      "compara:src/hooks/useLeads.ts"
+     ],
+     "qualificando": [
+      "compara:src/hooks/useLeads.ts"
+     ],
+     "qualificado": [
+      "compara:src/hooks/useLeads.ts",
+      "compara:supabase/migrations/20261209172000_corrige_gatilho_qualificacao_enum.sql"
      ],
      "degraded": [
       "compara:supabase/functions/error-budget/index.ts",
@@ -353850,9 +354302,6 @@
      ],
      "bounced": [
       "compara:supabase/functions/sequence-processor/index.ts"
-     ],
-     "qualificado": [
-      "compara:supabase/migrations/20261209172000_corrige_gatilho_qualificacao_enum.sql"
      ]
     },
     "tipo": {
@@ -396640,6 +397089,10 @@
    },
    {
     "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
@@ -397023,6 +397476,13 @@
    },
    {
     "path": "/lead-scoring/config",
+    "component": "P",
+    "guard": "Protected",
+    "roles": [],
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "path": "/leads",
     "component": "P",
     "guard": "Protected",
     "roles": [],
@@ -401943,6 +402403,16 @@
    {
     "kind": "coluna",
     "msg": "coluna `was_successful` usada no código não existe no schema de `contact_next_actions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `entity_id` usada no código não existe no schema de `notifications`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `entity_type` usada no código não existe no schema de `notifications`",
     "where": []
    },
    {
@@ -411717,7 +412187,7 @@
   },
   "src/app/AppRoutes.tsx": {
    "path": "src/app/AppRoutes.tsx",
-   "lines": 278,
+   "lines": 279,
    "exports": [
     "const AppRoutes"
    ],
@@ -411937,6 +412407,12 @@
     },
     {
      "path": "/territory-optimization",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/leads",
      "component": "P",
      "guard": "Protected",
      "roles": []
@@ -412699,12 +413175,13 @@
     "Protected",
     "Protected",
     "Protected",
+    "Protected",
     "Protected"
    ]
   },
   "src/app/lazyPages.tsx": {
    "path": "src/app/lazyPages.tsx",
-   "lines": 217,
+   "lines": 218,
    "exports": [
     "const AdminObservability",
     "const Analytics",
@@ -420102,7 +420579,7 @@
   },
   "src/components/dashboard/DashboardCharts.tsx": {
    "path": "src/components/dashboard/DashboardCharts.tsx",
-   "lines": 285,
+   "lines": 294,
    "exports": [
     "interface ChartContact",
     "interface ChartInteraction",
@@ -420424,6 +420901,23 @@
     "transition={{ duration: 0.2, delay: idx * 0.05 }}"
    ]
   },
+  "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx": {
+   "path": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "Gráficos do dashboard sem dado no período",
+    "atividades: avisa que não há interação em vez de mostrar a série fixa",
+    "distribuição de contatos: avisa em vez de mostrar os papéis fixos",
+    "scores: avisa em vez de mostrar os grupos fixos e não inventa variação",
+    "sentimento: avisa em vez de mostrar a série fixa",
+    "evolução do relacionamento: avisa quando nenhum contato foi atualizado",
+    "Gráficos do dashboard com dado real",
+    "atividades: a tabela acessível traz a contagem das interações carregadas",
+    "distribuição: usa os papéis dos contatos carregados",
+    "scores: mostra a contagem de excelentes, sem comparação inventada"
+   ]
+  },
   "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx": {
    "path": "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx",
    "lines": 53,
@@ -420447,20 +420941,11 @@
   },
   "src/components/dashboard/charts/ChartDataUtils.ts": {
    "path": "src/components/dashboard/charts/ChartDataUtils.ts",
-   "lines": 283,
+   "lines": 204,
    "exports": [
     "type PeriodFilter",
     "interface PeriodComparison",
     "const calcChange",
-    "const getActivityData",
-    "const getActivityStats",
-    "const getEvolutionData",
-    "const getEvolutionStats",
-    "const getRelationshipData",
-    "const getRelationshipStats",
-    "const contactsByRole",
-    "const getSentimentData",
-    "const getSentimentStats",
     "interface ChartContactLike",
     "interface ChartInteractionLike",
     "const periodWindows",
@@ -420493,9 +420978,6 @@
      "value": "call",
      "kind": "compara"
     }
-   ],
-   "rule_comments": [
-    "existindo apenas como retrato de uma base sem nenhuma linha (tela nova)."
    ],
    "calc_fns": [
     {
@@ -424429,7 +424911,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 391,
+   "lines": 392,
    "exports": [
     "const AppSidebar"
    ],
@@ -424493,7 +424975,7 @@
   },
   "src/components/layout/MobileSidebarDrawer.tsx": {
    "path": "src/components/layout/MobileSidebarDrawer.tsx",
-   "lines": 274,
+   "lines": 275,
    "exports": [
     "function MobileSidebarDrawer"
    ],
@@ -424547,7 +425029,7 @@
   },
   "src/components/layout/pageTitles.ts": {
    "path": "src/components/layout/pageTitles.ts",
-   "lines": 156,
+   "lines": 157,
    "exports": [
     "const PAGE_TITLES",
     "function getPageTitle"
@@ -424849,6 +425331,20 @@
    ],
    "side_effects": [
     "notify"
+   ]
+  },
+  "src/components/leads/LeadCard.tsx": {
+   "path": "src/components/leads/LeadCard.tsx",
+   "lines": 131,
+   "exports": [
+    "function LeadCard"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desqualificado",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/lux/CompanyIntelligence.tsx": {
@@ -426737,9 +427233,26 @@
   },
   "src/components/notifications/UnifiedNotificationsBell.tsx": {
    "path": "src/components/notifications/UnifiedNotificationsBell.tsx",
-   "lines": 115,
+   "lines": 158,
    "exports": [
     "function UnifiedNotificationsBell"
+   ]
+  },
+  "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx": {
+   "path": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+   "lines": 143,
+   "is_test": true,
+   "errors": [
+    ", priority: "
+   ],
+   "tests": [
+    "UnifiedNotificationsBell",
+    "mostra o aviso persistido e o contador no sino",
+    "o botão de marcar como lida chama a RPC com o id da notificação",
+    "marcar todas aparece só quando há aviso não lido",
+    "abre as preferências de notificação e a lista completa",
+    "item sem origem no banco não oferece marcar como lida",
+    "sem notificação mostra o estado vazio"
    ]
   },
   "src/components/nps/AnswerSurveyDialog.tsx": {
@@ -450170,6 +450683,95 @@
     "5000"
    ]
   },
+  "src/hooks/useLeads.ts": {
+   "path": "src/hooks/useLeads.ts",
+   "lines": 229,
+   "exports": [
+    "const STATUS_LEAD",
+    "type StatusLead",
+    "const ROTULO_STATUS",
+    "const STATUS_APLICAVEIS",
+    "const TAMANHO_PAGINA",
+    "type FiltroLeads",
+    "type LeadLinha",
+    "const CHAVE_LEADS",
+    "function termoDeBusca",
+    "function nomeDoLead",
+    "function useLeads",
+    "function useAtualizarStatusLead"
+   ],
+   "tables": [
+    {
+     "table": "vw_leads_full",
+     "op": "select"
+    },
+    {
+     "table": "leads",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "vw_leads_full": [
+     "deleted_at"
+    ],
+    "leads": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Não foi possível atualizar o status do lead."
+   ],
+   "enums": [
+    {
+     "name": "STATUS_LEAD",
+     "values": "'novo', 'contatado', 'qualificando', 'qualificado', 'desqualificado', 'convertido',"
+    }
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA",
+     "value": "25"
+    },
+    {
+     "name": "CHAVE_LEADS",
+     "value": "'leads-lista'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "contatado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "qualificando",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "qualificado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "desqualificado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Status que a tela pode aplicar; `convertido` depende de criar o negócio e fica fora. */"
+   ],
+   "hooks": [
+    "useLeads",
+    "useAtualizarStatusLead"
+   ]
+  },
   "src/hooks/useLeadsFullView.ts": {
    "path": "src/hooks/useLeadsFullView.ts",
    "lines": 62,
@@ -458882,12 +459484,16 @@
   },
   "src/hooks/useUnifiedNotifications.ts": {
    "path": "src/hooks/useUnifiedNotifications.ts",
-   "lines": 109,
+   "lines": 201,
    "exports": [
     "type UnifiedNotification",
     "function useUnifiedNotifications"
    ],
    "tables": [
+    {
+     "table": "notifications",
+     "op": "select"
+    },
     {
      "table": "alerts",
      "op": "select"
@@ -458902,6 +459508,18 @@
     }
    ],
    "table_cols": {
+    "notifications": [
+     "action_url",
+     "created_at",
+     "entity_id",
+     "entity_type",
+     "id",
+     "is_read",
+     "message",
+     "title",
+     "type",
+     "user_id"
+    ],
     "alerts": [
      "action_url",
      "contact_id",
@@ -458933,8 +459551,21 @@
      "user_id"
     ]
    },
+   "rpc": [
+    "mark_all_notifications_read",
+    "mark_notification_read"
+   ],
    "errors": [
-    ",\n          priority: ((a.priority as UnifiedNotification["
+    ",\n          priority: ((a.priority as UnifiedNotification[",
+    "Não foi possível marcar a notificação como lida.",
+    "Não foi possível marcar as notificações como lidas.",
+    "Sessão sem usuário autenticado."
+   ],
+   "params": [
+    {
+     "name": "CHAVE_LISTA",
+     "value": "'notificacoes-lista'"
+    }
    ],
    "status_values": [
     {
@@ -458951,9 +459582,17 @@
    "hooks": [
     "useUnifiedNotifications"
    ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: ['unified-notifications'] }); void queryClient.invalidateQueries({ queryKey: [CHAVE_LISTA] });"
+    }
+   ],
    "pagination": [
     "10",
-    "20"
+    "20",
+    "30"
    ]
   },
   "src/hooks/useUnifiedTimeline.ts": {
@@ -461368,6 +462007,27 @@
     "um intervalo de um unico dia nao vira janela de duracao zero"
    ]
   },
+  "src/hooks/__tests__/leads.test.tsx": {
+   "path": "src/hooks/__tests__/leads.test.tsx",
+   "lines": 192,
+   "is_test": true,
+   "tests": [
+    "useLeads",
+    "lê vw_leads_full com paginação no servidor e devolve o total",
+    "filtra por status só quando o filtro não é ",
+    "busca nos campos da captação e nos nomes do cadastro vinculado",
+    "o nome do cadastro vinculado vence o que veio na captação",
+    "sem usuário autenticado não consulta",
+    "termoDeBusca",
+    "tira vírgula e parênteses, que são sintaxe do or() do PostgREST",
+    "nomeDoLead",
+    "cai do contato para a empresa, telefone e código antes de desistir",
+    "useAtualizarStatusLead",
+    "grava na tabela leads e carimba a data do contato",
+    "desqualificar guarda o motivo e qualificar carimba a data de qualificação",
+    "erro do banco vira aviso na tela e log"
+   ]
+  },
   "src/hooks/__tests__/lixeiraAlertas.test.ts": {
    "path": "src/hooks/__tests__/lixeiraAlertas.test.ts",
    "lines": 38,
@@ -462107,6 +462767,21 @@
     "lista a equipe ativa com nome de exibição",
     "atribui e remove responsável",
     "não duplica responsável já atribuído"
+   ]
+  },
+  "src/hooks/__tests__/unifiedNotifications.test.tsx": {
+   "path": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+   "lines": 168,
+   "is_test": true,
+   "tests": [
+    "useUnifiedNotifications — avisos persistidos",
+    "traz a tabela notifications como fonte do sino",
+    "usa o type do banco para a prioridade e o action_url como destino",
+    "marca uma notificação como lida pela RPC mark_notification_read",
+    "marca todas como lidas e avisa quantas foram",
+    "erro da RPC vira aviso na tela e log, sem derrubar o sino",
+    "sem usuário autenticado não consulta nada",
+    "mantém as demais fontes (alertas) junto dos avisos persistidos"
    ]
   },
   "src/hooks/__tests__/useAuth.test.tsx": {
@@ -468315,6 +468990,39 @@
    "lines": 37,
    "exports": [
     "function LeadScoringConfigPage"
+   ]
+  },
+  "src/pages/Leads.test.tsx": {
+   "path": "src/pages/Leads.test.tsx",
+   "lines": 134,
+   "is_test": true,
+   "temporal": [
+    "await waitFor(() => expect(mocks.filtros.at(-1)?.busca).toBe('padaria'), { timeout: 2000 });",
+    "await waitFor(() => expect(screen.getByText('Nenhum lead com esse filtro.')).toBeInTheDocument(), { timeout: 2000 });"
+   ],
+   "tests": [
+    "Tela de leads",
+    "mostra o lead com nome, origem e link para as fichas",
+    "mudar o status chama a gravação com o novo status",
+    "o filtro de status volta para a primeira página",
+    "a busca chega ao hook depois do debounce",
+    "mostra o estado de erro com botão de tentar de novo",
+    "diferencia lista vazia de filtro sem resultado",
+    "mostra o esqueleto enquanto carrega"
+   ]
+  },
+  "src/pages/Leads.tsx": {
+   "path": "src/pages/Leads.tsx",
+   "lines": 160,
+   "exports": [
+    "function Leads"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    }
    ]
   },
   "src/pages/MapaEmpresas.batch.test.tsx": {
@@ -493867,6 +494575,10 @@
    "path": "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql",
    "lines": 1461
   },
+  "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql": {
+   "path": "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql",
+   "lines": 26
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -494856,10 +495568,53 @@
   }
  },
  "git": {
-  "sha": "c6715e114cb30baca02a5ed5000ef42276a19906",
+  "sha": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "4f6894b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)",
+    "files": [
+     "src/app/AppRoutes.tsx",
+     "src/app/lazyPages.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/MobileSidebarDrawer.tsx",
+     "src/components/layout/pageTitles.ts",
+     "src/components/leads/LeadCard.tsx",
+     "src/hooks/__tests__/leads.test.tsx",
+     "src/hooks/useLeads.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Leads.test.tsx",
+     "src/pages/Leads.tsx",
+     "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
+    ]
+   },
+   {
+    "sha": "85a75de",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)",
+    "files": [
+     "src/components/dashboard/DashboardCharts.tsx",
+     "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+     "src/components/dashboard/charts/ChartDataUtils.ts"
+    ]
+   },
+   {
+    "sha": "95a4c4a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)",
+    "files": [
+     "src/components/notifications/UnifiedNotificationsBell.tsx",
+     "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+     "src/hooks/__tests__/unifiedNotifications.test.tsx",
+     "src/hooks/useUnifiedNotifications.ts"
+    ]
+   },
    {
     "sha": "c6715e1",
     "date": "2026-12-17",
@@ -495223,42 +495978,20 @@
     "files": [
      "docs/RUNBOOK.md"
     ]
-   },
-   {
-    "sha": "7868d76",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)",
-    "files": [
-     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql"
-    ]
-   },
-   {
-    "sha": "ec7eb58",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(db): whatsapp_phone_key volta a ser executavel por authenticated (#867)",
-    "files": [
-     "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql"
-    ]
-   },
-   {
-    "sha": "f70ad73",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/consent-log.ts",
-     "supabase/functions/_shared/consent-log_test.ts",
-     "supabase/functions/evolution-webhook/messages.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    4
+    3
+   ],
+   [
+    "src/app/lazyPages.tsx",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/pages/AdminAuditTrail.tsx",
@@ -495297,43 +496030,35 @@
     2
    ],
    [
-    "scripts/docs/citacoes-baseline.json",
+    "src/app/AppRoutes.tsx",
     1
    ],
    [
-    "scripts/orphan-modules-baseline.json",
+    "src/components/layout/AppSidebar.tsx",
     1
    ],
    [
-    "src/components/celebrations/MiniCelebration.tsx",
+    "src/components/layout/MobileSidebarDrawer.tsx",
     1
    ],
    [
-    "src/components/contact-detail/ContactIntelligenceTab.tsx",
+    "src/components/layout/pageTitles.ts",
     1
    ],
    [
-    "src/components/feedback/ErrorBoundary.tsx",
+    "src/components/leads/LeadCard.tsx",
     1
    ],
    [
-    "src/components/feedback/ErrorState.tsx",
+    "src/hooks/__tests__/leads.test.tsx",
     1
    ],
    [
-    "src/components/feedback/index.ts",
+    "src/hooks/useLeads.ts",
     1
    ],
    [
-    "src/components/inline-edit/InlineEdit.tsx",
-    1
-   ],
-   [
-    "src/components/intel/RecentSnapshotsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
+    "src/pages/Leads.test.tsx",
     1
    ]
   ]

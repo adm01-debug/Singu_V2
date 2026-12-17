@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 508,
+ "total": 513,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 404
+  "unit": 409
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 260
+   "arquivos": 264
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 174
+   "arquivos": 175
   },
   {
    "padrao": "outro",
@@ -1168,6 +1168,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/dashboard/DashboardCharts.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx",
    "tipo": "unit",
    "linhas": 53,
@@ -1488,6 +1497,16 @@
     "src/components/navigation/ScrollToTopButton.tsx"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/components/notifications/UnifiedNotificationsBell.tsx",
+    "src/hooks/useUnifiedNotifications.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
@@ -2562,6 +2581,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/leads.test.tsx",
+   "tipo": "unit",
+   "linhas": 192,
+   "testa": [
+    "src/hooks/useLeads.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/hooks/__tests__/lixeiraAlertas.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -2902,6 +2930,15 @@
     "src/hooks/useTerritoryAssignments.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/unifiedNotifications.test.tsx",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "src/hooks/useUnifiedNotifications.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useAuth.test.tsx",
@@ -4141,6 +4178,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/Leads.test.tsx",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [
+    "src/hooks/useLeads.ts",
+    "src/pages/Leads.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/mapa/companyQueries.contract.test.ts",
    "tipo": "contrato",
    "linhas": 56,
@@ -4732,6 +4779,7 @@
   "src/components/crm/marketing/components/MQLCriteriaDialog.tsx": 1,
   "src/components/crm/marketing/components/MQLManager.tsx": 1,
   "src/components/csat/CSATPanel.tsx": 1,
+  "src/components/dashboard/DashboardCharts.tsx": 1,
   "src/components/dashboard/HealthAlertsPanel.tsx": 1,
   "src/components/dashboard/YourDaySection.tsx": 1,
   "src/components/dashboard/charts/ChartDataUtils.ts": 1,
@@ -4770,6 +4818,7 @@
   "src/components/layout/sidebarPendingBadges.ts": 1,
   "src/components/navigation/BackButton.tsx": 1,
   "src/components/navigation/ScrollToTopButton.tsx": 1,
+  "src/components/notifications/UnifiedNotificationsBell.tsx": 1,
   "src/components/performance/ManagementPanel.tsx": 1,
   "src/components/performance/SellerCoachingPanel.tsx": 1,
   "src/components/pipeline/CreateDealWidget.tsx": 1,
@@ -4940,6 +4989,7 @@
   "src/hooks/useIsAdmin.ts": 1,
   "src/hooks/useKeyboardShortcutsEnhanced.ts": 1,
   "src/hooks/useLeadScoring.ts": 1,
+  "src/hooks/useLeads.ts": 2,
   "src/hooks/useLuxWebhookConfig.ts": 2,
   "src/hooks/useMQL.ts": 1,
   "src/hooks/useManagementPanel.ts": 2,
@@ -4993,6 +5043,7 @@
   "src/hooks/useTerritoryAssignments.ts": 3,
   "src/hooks/useTriggerHistory.ts": 1,
   "src/hooks/useUnifiedHistory.ts": 1,
+  "src/hooks/useUnifiedNotifications.ts": 2,
   "src/hooks/useVazamentosFunil.ts": 1,
   "src/hooks/useWebhooksSaida.ts": 1,
   "src/hooks/useWhatsAppImport.ts": 1,
@@ -5056,6 +5107,7 @@
   "src/pages/Empresas.tsx": 2,
   "src/pages/Index.tsx": 1,
   "src/pages/Insights.tsx": 1,
+  "src/pages/Leads.tsx": 1,
   "src/pages/MapaEmpresas.tsx": 1,
   "src/pages/NPS.tsx": 1,
   "src/pages/PermissionsPage.tsx": 1,
@@ -5591,7 +5643,6 @@
    "src/hooks/useTouchpointSequences.ts",
    "src/hooks/useTriggerAnalytics.ts",
    "src/hooks/useUiPreferencesSync.ts",
-   "src/hooks/useUnifiedNotifications.ts",
    "src/hooks/useUnifiedTimeline.ts",
    "src/hooks/useUnsavedChangesGuard.ts",
    "src/hooks/useUpcomingLifeEvents.ts",

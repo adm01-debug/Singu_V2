@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6715e114c` · branch `main` · 2026-12-17 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6894b64d` · branch `main` · 2026-12-17 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
 | `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +704 linhas — lista completa em `context.json` | | | |
+| … +705 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -827,6 +827,8 @@
 | coluna | coluna `completion_notes` usada no código não existe no schema de `contact_next_actions` |  |
 | coluna | coluna `contextual_tone` usada no código não existe no schema de `contact_next_actions` |  |
 | coluna | coluna `was_successful` usada no código não existe no schema de `contact_next_actions` |  |
+| coluna | coluna `entity_id` usada no código não existe no schema de `notifications` |  |
+| coluna | coluna `entity_type` usada no código não existe no schema de `notifications` |  |
 | coluna | coluna `type` usada no código não existe no schema de `notifications` |  |
 | coluna | coluna `completed_count` usada no código não existe no schema de `nurturing_workflows` |  |
 | coluna | coluna `enrolled_count` usada no código não existe no schema de `nurturing_workflows` |  |
@@ -919,9 +921,7 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
-| rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
-| … +106 linhas — lista completa em `context.json` | | |
+| … +108 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

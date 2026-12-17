@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1319,
+ "migrations": 1320,
  "seeds": [],
  "avisos": [
   "3488 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -53109,6 +53109,21 @@
    ],
    "indices": [
     {
+     "nome": "idx_leads_criador_criado",
+     "colunas": "created_by_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_leads_owner_criado",
+     "colunas": "owner_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_leads_status_criado",
+     "colunas": "status, created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "leads_bitrix_lead_id_key",
      "colunas": "bitrix_lead_id",
      "unico": true
@@ -53122,14 +53137,60 @@
     "stage_id->pipeline_stages"
    ],
    "criada_em": "20261207260000_recupera_relacoes_somente_producao.sql",
-   "usada_no_front": 0,
+   "colunas_types": {
+    "bitrix_lead_id": "number | null",
+    "campanha": "string | null",
+    "codigo": "string | null",
+    "company_id": "string | null",
+    "contact_id": "string | null",
+    "contato_cargo": "string | null",
+    "contato_email": "string | null",
+    "contato_nome": "string | null",
+    "contato_telefone": "string | null",
+    "convertido_para_deal_id": "string | null",
+    "created_at": "string | null",
+    "created_by_id": "string | null",
+    "dados_extras": "Json | null",
+    "data_conversao": "string | null",
+    "data_primeiro_contato": "string | null",
+    "data_qualificacao": "string | null",
+    "data_ultimo_contato": "string | null",
+    "deleted_at": "string | null",
+    "empresa_cnpj": "string | null",
+    "empresa_nome": "string | null",
+    "id": "string",
+    "interesse": "string | null",
+    "motivo_desqualificacao": "string | null",
+    "observacoes": "string | null",
+    "owner_id": "string | null",
+    "pipeline_id": "string",
+    "prioridade": "Database[\"public\"][\"Enums\"][\"priority_level\"] | null",
+    "score": "number | null",
+    "sla_expira_em": "string | null",
+    "sla_status": "string | null",
+    "source_id": "string | null",
+    "stage_id": "string",
+    "status": "Database[\"public\"][\"Enums\"][\"lead_status\"] | null",
+    "tags_array": "string[] | null",
+    "temperatura": "string | null",
+    "updated_at": "string | null",
+    "utm_campaign": "string | null",
+    "utm_medium": "string | null",
+    "utm_source": "string | null",
+    "valor_estimado": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "tr_lead_codigo",
     "tr_lead_history"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "life_events": {
    "colunas": {
@@ -57587,7 +57648,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
     "check-health-alerts",
@@ -94553,7 +94614,7 @@
   {
    "nome": "mark_all_notifications_read",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "mark_as_purchased",
@@ -94568,7 +94629,7 @@
   {
    "nome": "mark_notification_read",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "merge_duplicate_companies",
