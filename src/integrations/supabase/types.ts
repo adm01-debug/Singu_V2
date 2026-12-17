@@ -30958,6 +30958,135 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          bitrix_lead_id: number | null
+          campanha: string | null
+          codigo: string | null
+          company_id: string | null
+          contact_id: string | null
+          contato_cargo: string | null
+          contato_email: string | null
+          contato_nome: string | null
+          contato_telefone: string | null
+          convertido_para_deal_id: string | null
+          created_at: string | null
+          created_by_id: string | null
+          dados_extras: Json | null
+          data_conversao: string | null
+          data_primeiro_contato: string | null
+          data_qualificacao: string | null
+          data_ultimo_contato: string | null
+          deleted_at: string | null
+          empresa_cnpj: string | null
+          empresa_nome: string | null
+          id: string
+          interesse: string | null
+          motivo_desqualificacao: string | null
+          observacoes: string | null
+          owner_id: string | null
+          pipeline_id: string
+          prioridade: Database["public"]["Enums"]["priority_level"] | null
+          score: number | null
+          sla_expira_em: string | null
+          sla_status: string | null
+          source_id: string | null
+          stage_id: string
+          status: Database["public"]["Enums"]["lead_status"] | null
+          tags_array: string[] | null
+          temperatura: string | null
+          updated_at: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          valor_estimado: number | null
+        }
+        Insert: {
+          bitrix_lead_id?: number | null
+          campanha?: string | null
+          codigo?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          contato_cargo?: string | null
+          contato_email?: string | null
+          contato_nome?: string | null
+          contato_telefone?: string | null
+          convertido_para_deal_id?: string | null
+          created_at?: string | null
+          created_by_id?: string | null
+          dados_extras?: Json | null
+          data_conversao?: string | null
+          data_primeiro_contato?: string | null
+          data_qualificacao?: string | null
+          data_ultimo_contato?: string | null
+          deleted_at?: string | null
+          empresa_cnpj?: string | null
+          empresa_nome?: string | null
+          id?: string
+          interesse?: string | null
+          motivo_desqualificacao?: string | null
+          observacoes?: string | null
+          owner_id?: string | null
+          pipeline_id: string
+          prioridade?: Database["public"]["Enums"]["priority_level"] | null
+          score?: number | null
+          sla_expira_em?: string | null
+          sla_status?: string | null
+          source_id?: string | null
+          stage_id: string
+          status?: Database["public"]["Enums"]["lead_status"] | null
+          tags_array?: string[] | null
+          temperatura?: string | null
+          updated_at?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          valor_estimado?: number | null
+        }
+        Update: {
+          bitrix_lead_id?: number | null
+          campanha?: string | null
+          codigo?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          contato_cargo?: string | null
+          contato_email?: string | null
+          contato_nome?: string | null
+          contato_telefone?: string | null
+          convertido_para_deal_id?: string | null
+          created_at?: string | null
+          created_by_id?: string | null
+          dados_extras?: Json | null
+          data_conversao?: string | null
+          data_primeiro_contato?: string | null
+          data_qualificacao?: string | null
+          data_ultimo_contato?: string | null
+          deleted_at?: string | null
+          empresa_cnpj?: string | null
+          empresa_nome?: string | null
+          id?: string
+          interesse?: string | null
+          motivo_desqualificacao?: string | null
+          observacoes?: string | null
+          owner_id?: string | null
+          pipeline_id?: string
+          prioridade?: Database["public"]["Enums"]["priority_level"] | null
+          score?: number | null
+          sla_expira_em?: string | null
+          sla_status?: string | null
+          source_id?: string | null
+          stage_id?: string
+          status?: Database["public"]["Enums"]["lead_status"] | null
+          tags_array?: string[] | null
+          temperatura?: string | null
+          updated_at?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          valor_estimado?: number | null
+        }
+        Relationships: []
+      }
       life_events: {
         Row: {
           contact_id: string

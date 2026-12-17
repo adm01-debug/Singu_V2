@@ -150,6 +150,7 @@ export const SchemaDriftBannerLazy = lazy(() =>
 
 export const IntentPage = lazy(() => import("@/pages/Intent"));
 export const IntentSetupPage = lazy(() => import("@/pages/IntentSetup"));
+export const Leads = lazy(() => import("@/pages/Leads"));
 export const LeadScoringPage = lazy(() => import("@/pages/LeadScoring"));
 export const LeadScoringConfigPage = lazy(() => import("@/pages/LeadScoringConfig"));
 export const LeadScoringAutomationsPage = lazy(() => import("@/pages/LeadScoringAutomations"));

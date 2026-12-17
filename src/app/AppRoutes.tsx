@@ -158,6 +158,7 @@ export const AppRoutes = () => {
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />
+        <Route path="/leads" element={<Protected><P.Leads /></Protected>} />
         <Route path="/lead-scoring" element={<Protected><P.LeadScoringPage /></Protected>} />
         <Route path="/lead-scoring/config" element={<Protected><P.LeadScoringConfigPage /></Protected>} />
         <Route path="/lead-scoring/automations" element={<Protected><P.LeadScoringAutomationsPage /></Protected>} />
