@@ -39,7 +39,6 @@ vi.mock('@/components/layout/AppLayout', () => ({ AppLayout: ({ children }: { ch
 vi.mock('@/components/seo/SEOHead', () => ({ SEOHead: () => null }));
 vi.mock('@/components/forms/ContactForm', () => ({ ContactForm: () => null }));
 vi.mock('@/components/quick-actions/FloatingQuickActions', () => ({ FloatingQuickActions: () => null }));
-vi.mock('@/components/keyboard/KeyboardShortcutsCheatsheet', () => ({ KeyboardShortcutsCheatsheet: () => null }));
 vi.mock('@/components/navigation/BackButton', () => ({ BackButton: () => null }));
 vi.mock('@/components/notifications/UnifiedNotificationsBell', () => ({ UnifiedNotificationsBell: () => null }));
 vi.mock('@/components/notifications/SmartNotificationsBell', () => ({ SmartNotificationsBell: () => null }));

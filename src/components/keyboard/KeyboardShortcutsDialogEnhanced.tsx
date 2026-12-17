@@ -12,10 +12,15 @@ import {
   useKeyboardShortcutsEnhanced, 
   shortcutCategoryLabels 
 } from '@/hooks/useKeyboardShortcutsEnhanced';
+import { atalhosDaPagina, getRegisteredShortcuts, subscribeShortcuts, type ScopedShortcut } from '@/lib/keyboardShortcutRegistry';
 
 export function KeyboardShortcutsDialogEnhanced() {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [registrados, setRegistrados] = useState<ScopedShortcut[]>(() => getRegisteredShortcuts());
+
+  // Páginas registram e removem atalhos (useScopedShortcut) ao montar/desmontar; o guia acompanha.
+  useEffect(() => subscribeShortcuts(() => setRegistrados(getRegisteredShortcuts())), []);
   
   const { groupedShortcuts, formatShortcut } = useKeyboardShortcutsEnhanced({ enabled: false });
 
@@ -37,6 +42,11 @@ export function KeyboardShortcutsDialogEnhanced() {
     });
     return filtered;
   }, [groupedShortcuts, searchQuery]);
+
+  const daPagina = React.useMemo(
+    () => atalhosDaPagina(registrados).filter(s => s.description.toLowerCase().includes(searchQuery.toLowerCase())),
+    [registrados, searchQuery],
+  );
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -60,6 +70,31 @@ export function KeyboardShortcutsDialogEnhanced() {
 
         <ScrollArea className="max-h-96 pr-4">
           <div className="space-y-6">
+            {daPagina.length > 0 && (
+              <div>
+                <h3 className="text-sm font-medium text-muted-foreground mb-3">Nesta página</h3>
+                <div className="grid gap-1">
+                  {daPagina.map((atalho) => (
+                    <div
+                      key={`${atalho.keys.join('+')}-${atalho.description}`}
+                      className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-muted/50"
+                    >
+                      <span className="text-sm">{atalho.description}</span>
+                      <div className="flex items-center gap-1">
+                        {atalho.keys.map((key, i, arr) => (
+                          <React.Fragment key={`${key}-${i}`}>
+                            <kbd className="min-w-[24px] h-6 px-1.5 text-xs font-mono bg-muted border rounded">
+                              {key}
+                            </kbd>
+                            {i < arr.length - 1 && <span className="text-xs">+</span>}
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {Object.entries(filteredShortcuts).map(([category, shortcuts]) => (
               <div key={category}>
                 <h3 className="text-sm font-medium text-muted-foreground mb-3">
