@@ -105,6 +105,7 @@ export function IOSInstallInstructions() {
                 setShow(false);
                 sessionStorage.setItem('ios-install-dismissed', 'true');
               }}
+              aria-label="Fechar instruções de instalação"
               className="p-1 hover:bg-muted rounded-full"
             >
               <X className="h-4 w-4 text-muted-foreground" />
