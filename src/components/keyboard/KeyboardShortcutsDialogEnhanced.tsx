@@ -97,18 +97,3 @@ export function KeyboardShortcutsDialogEnhanced() {
     </Dialog>
   );
 }
-
-export function ShortcutHint({ keys }: { keys: string[] }) {
-  return (
-    <span className="hidden md:inline-flex items-center gap-0.5">
-      {keys.map((key, i) => (
-        <React.Fragment key={key}>
-          <kbd className="min-w-[18px] h-5 px-1 text-[10px] font-mono bg-muted/50 border rounded">
-            {key}
-          </kbd>
-          {i < keys.length - 1 && <span className="text-[10px]">+</span>}
-        </React.Fragment>
-      ))}
-    </span>
-  );
-}
