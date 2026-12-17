@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Bell, AlertTriangle, TrendingDown, Star, CheckSquare, Inbox } from 'lucide-react';
+import {
+  Bell, AlertTriangle, TrendingDown, Star, CheckSquare, Inbox, BellRing, CheckCheck,
+  Settings as SettingsIcon, Check,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -10,6 +13,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 const SOURCE_META: Record<UnifiedNotification['source'], { label: string; icon: React.ElementType }> = {
+  persisted: { label: 'Aviso', icon: BellRing },
   alert: { label: 'Alerta', icon: AlertTriangle },
   churn: { label: 'Churn', icon: TrendingDown },
   nps:   { label: 'NPS',   icon: Star },
@@ -24,7 +28,10 @@ const PRIORITY_STYLES: Record<UnifiedNotification['priority'], string> = {
 };
 
 export function UnifiedNotificationsBell() {
-  const { items, count, criticalCount, isLoading } = useUnifiedNotifications();
+  const {
+    items, count, criticalCount, isLoading,
+    persistidasNaoLidas, marcarComoLida, marcandoComoLida, marcarTodasComoLidas, marcandoTodas,
+  } = useUnifiedNotifications();
 
   return (
     <Popover>
@@ -50,16 +57,36 @@ export function UnifiedNotificationsBell() {
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[380px] p-0" sideOffset={8}>
-        <div className="flex items-center justify-between px-4 py-3">
-          <div>
+        <div className="flex items-center justify-between px-4 py-3 gap-2">
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold">Central de notificações</h3>
             <p className="text-[11px] text-muted-foreground">
               {count === 0 ? 'Tudo em dia' : `${count} item(ns) — ${criticalCount} prioritário(s)`}
             </p>
           </div>
-          <Link to="/notificacoes" className="text-xs text-primary hover:underline">
-            Ver tudo
-          </Link>
+          <div className="flex items-center gap-1 shrink-0">
+            {persistidasNaoLidas > 0 && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                title="Marcar avisos como lidos"
+                aria-label="Marcar avisos como lidos"
+                disabled={marcandoTodas}
+                onClick={() => marcarTodasComoLidas()}
+              >
+                <CheckCheck className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            )}
+            <Button variant="ghost" size="icon" className="h-7 w-7" asChild>
+              <Link to="/notificacoes/configuracoes" title="Preferências de notificação" aria-label="Preferências de notificação">
+                <SettingsIcon className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Link to="/notificacoes" className="text-xs text-primary hover:underline">
+              Ver tudo
+            </Link>
+          </div>
         </div>
         <Separator />
         <ScrollArea className="max-h-[420px]">
@@ -77,10 +104,13 @@ export function UnifiedNotificationsBell() {
                 const meta = SOURCE_META[n.source];
                 const Icon = meta.icon;
                 return (
-                  <li key={n.id}>
+                  <li key={n.id} className="flex items-start">
                     <Link
                       to={n.href}
-                      className="flex gap-3 px-4 py-3 hover:bg-muted/40 transition-colors"
+                      className="flex gap-3 px-4 py-3 hover:bg-muted/40 transition-colors flex-1 min-w-0"
+                      onClick={() => {
+                        if (n.notificationId) marcarComoLida(n.notificationId);
+                      }}
                     >
                       <div className={`shrink-0 w-8 h-8 rounded-lg border flex items-center justify-center ${PRIORITY_STYLES[n.priority]}`}>
                         <Icon className="w-4 h-4" />
@@ -102,6 +132,19 @@ export function UnifiedNotificationsBell() {
                         )}
                       </div>
                     </Link>
+                    {n.notificationId && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 mt-3 mr-2 shrink-0"
+                        title="Marcar como lida"
+                        aria-label={`Marcar "${n.title}" como lida`}
+                        disabled={marcandoComoLida === n.notificationId}
+                        onClick={() => marcarComoLida(n.notificationId as string)}
+                      >
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Button>
+                    )}
                   </li>
                 );
               })}

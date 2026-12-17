@@ -1,48 +1,81 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { logger } from '@/lib/logger';
 
 export type UnifiedNotification = {
   id: string;
-  source: 'alert' | 'churn' | 'nps' | 'task';
+  source: 'persisted' | 'alert' | 'churn' | 'nps' | 'task';
   priority: 'low' | 'medium' | 'high' | 'critical';
   title: string;
   description?: string | null;
   href: string;
   createdAt: string;
+  /** id real na tabela notifications; só vem preenchido quando source === 'persisted'. */
+  notificationId?: string;
 };
 
 const PRIORITY_RANK: Record<UnifiedNotification['priority'], number> = {
   critical: 4, high: 3, medium: 2, low: 1,
 };
 
+/** type da tabela notifications (CHECK notifications_type_check) → prioridade exibida no sino. */
+const PRIORIDADE_POR_TIPO: Record<string, UnifiedNotification['priority']> = {
+  error: 'critical',
+  action_required: 'high',
+  warning: 'high',
+  info: 'medium',
+  success: 'low',
+};
+
+const CHAVE_LISTA = 'notificacoes-lista';
+
+function destinoDaNotificacao(
+  actionUrl: string | null,
+  entityType: string | null,
+  entityId: string | null,
+): string {
+  if (actionUrl) return actionUrl;
+  if (entityId && entityType === 'contact') return `/contatos/${entityId}`;
+  if (entityId && entityType === 'company') return `/empresas/${entityId}`;
+  return '/notificacoes';
+}
+
 export function useUnifiedNotifications() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const uid = user?.id;
 
   const query = useQuery({
-    queryKey: ['unified-notifications', user?.id],
-    enabled: !!user?.id,
+    queryKey: ['unified-notifications', uid],
+    enabled: !!uid,
     staleTime: 30_000,
     refetchInterval: 60_000,
     refetchOnWindowFocus: false,
     queryFn: async (): Promise<UnifiedNotification[]> => {
-      const uid = user!.id;
-      const [alertsRes, churnRes, npsRes] = await Promise.all([
+      const [persistidasRes, alertsRes, churnRes, npsRes] = await Promise.all([
+        supabase.from('notifications')
+          .select('id, type, title, message, action_url, entity_type, entity_id, created_at')
+          .eq('user_id', uid as string)
+          .eq('is_read', false)
+          .order('created_at', { ascending: false })
+          .limit(30),
         supabase.from('alerts')
           .select('id, title, description, priority, contact_id, action_url, created_at')
-          .eq('user_id', uid)
+          .eq('user_id', uid as string)
           .eq('dismissed', false)
           .order('created_at', { ascending: false })
           .limit(20),
         supabase.from('churn_risk_scores')
           .select('id, contact_id, risk_level, risk_score, analyzed_at')
-          .eq('user_id', uid)
+          .eq('user_id', uid as string)
           .in('risk_level', ['high', 'critical'])
           .order('risk_score', { ascending: false })
           .limit(10),
         supabase.from('csat_surveys')
           .select('id, contact_id, channel, sent_at, created_at, expires_at, status')
-          .eq('user_id', uid)
+          .eq('user_id', uid as string)
           .eq('survey_type', 'nps')
           .in('status', ['pending', 'sent'])
           .order('created_at', { ascending: false })
@@ -50,6 +83,19 @@ export function useUnifiedNotifications() {
       ]);
 
       const items: UnifiedNotification[] = [];
+
+      (persistidasRes.data ?? []).forEach((n) => {
+        items.push({
+          id: `notificacao-${n.id}`,
+          source: 'persisted',
+          priority: PRIORIDADE_POR_TIPO[n.type] ?? 'medium',
+          title: n.title,
+          description: n.message,
+          href: destinoDaNotificacao(n.action_url, n.entity_type, n.entity_id),
+          createdAt: n.created_at ?? '',
+          notificationId: n.id,
+        });
+      });
 
       (alertsRes.data ?? []).forEach((a) => {
         items.push({
@@ -97,12 +143,58 @@ export function useUnifiedNotifications() {
     },
   });
 
+  const invalidar = () => {
+    void queryClient.invalidateQueries({ queryKey: ['unified-notifications'] });
+    void queryClient.invalidateQueries({ queryKey: [CHAVE_LISTA] });
+  };
+
+  const marcarLida = useMutation({
+    mutationFn: async (notificationId: string): Promise<boolean> => {
+      if (!uid) throw new Error('Sessão sem usuário autenticado.');
+      const { data, error } = await supabase.rpc('mark_notification_read', {
+        p_notification_id: notificationId,
+        p_user_id: uid,
+      });
+      if (error) throw error;
+      return data === true;
+    },
+    onSuccess: invalidar,
+    onError: (erro) => {
+      logger.error('Falha ao marcar notificação como lida pelo sino', { erro });
+      toast.error('Não foi possível marcar a notificação como lida.');
+    },
+  });
+
+  const marcarTodasLidas = useMutation({
+    mutationFn: async (): Promise<number> => {
+      if (!uid) throw new Error('Sessão sem usuário autenticado.');
+      const { data, error } = await supabase.rpc('mark_all_notifications_read', { p_user_id: uid });
+      if (error) throw error;
+      return typeof data === 'number' ? data : 0;
+    },
+    onSuccess: (total) => {
+      toast.success(total === 1 ? '1 notificação marcada como lida.' : `${total} notificações marcadas como lidas.`);
+      invalidar();
+    },
+    onError: (erro) => {
+      logger.error('Falha ao marcar todas as notificações como lidas pelo sino', { erro });
+      toast.error('Não foi possível marcar as notificações como lidas.');
+    },
+  });
+
   const items = query.data ?? [];
+  const persistidas = items.filter((i) => i.source === 'persisted');
+
   return {
     items,
     count: items.length,
     criticalCount: items.filter(i => i.priority === 'critical' || i.priority === 'high').length,
+    persistidasNaoLidas: persistidas.length,
     isLoading: query.isLoading,
     refetch: query.refetch,
+    marcarComoLida: marcarLida.mutate,
+    marcandoComoLida: marcarLida.isPending ? marcarLida.variables : undefined,
+    marcarTodasComoLidas: marcarTodasLidas.mutate,
+    marcandoTodas: marcarTodasLidas.isPending,
   };
 }
