@@ -177,3 +177,51 @@ A missão — *"encontrar todas as falhas e gaps do sistema, módulo a módulo, 
 **Achados totais: 3 CRÍTICOS · 12 ALTOS · 20 MÉDIOS · 15+ BAIXOS.**
 
 > **Escopo desta entrega:** apenas descoberta e documentação. Nenhuma correção de código é aplicada — conforme instrução "de início apenas descubra as falhas e documente".
+
+---
+
+## Recontagem das 5 alegações numéricas — 17/12/2026
+
+O plano afirma que cinco conclusões da documentação anterior eram falsas. Recontado
+no commit `e34822b15` com delimitador correto. O resultado muda a conclusão: **as
+métricas antigas não estavam falsas, estavam mal medidas** — o padrão de busca
+casava a palavra portuguesa *TODOS* e *MÉTODO*.
+
+| Alegação original | Recontagem 17/12/2026 | Veredito |
+| --- | --- | --- |
+| `strict` está `false` | `tsconfig.app.json:17` e `tsconfig.node.json:16` têm `"strict": true` (com `noImplicitAny` e `strictNullChecks` explícitos) | **FALSA** — strict já está ligado |
+| Existem 68 `any` | **0** anotações `any` reais. As 3 ocorrências que uma busca simples encontra são texto em comentários (`src/lib/rodizioRpc.ts:9` cita "`as any`" num comentário explicativo; `src/lib/tab-utils.ts:9` idem; `src/main.tsx:54` tem a palavra inglesa "any") | **FALSA** |
+| Existem 319 TODO/FIXME | **0** marcadores reais. Os 50 achados por `grep TODO` são: a constante `TODOS = '__todos__'` de filtros (`FiltroRelatorio.tsx`, `CartaoExportacao.tsx`, `BuscaParceiros.tsx`), o rótulo "TODOS (AND)", e `MÉTODOS` — todos em português | **FALSA** — a métrica nunca mediu dívida técnica |
+| 81 edges usam `service_role` | **98** de 125 edges usam `SUPABASE_SERVICE_ROLE_KEY` (mais que o alegado) | **VERDADEIRA e subestimada** |
+| (implícito) edges com `service_role` são risco sistêmico | Verificado: das 98, **16 não usam a guarda padrão** (`requireAuth`/`withAuth`/`getUser`/`requireRole`/`requireCron`/`admin-guard`), mas **todas as 16 validam por outro mecanismo adequado ao seu papel** | **Risco residual baixo** — ver detalhe abaixo |
+
+### Detalhe das 16 edges sem a guarda padrão
+
+| Edge | Mecanismo real de autorização |
+| --- | --- |
+| `dual-write-proxy` | `requireWebhookSecret(req, "DUAL_WRITE_SECRET", "x-dual-write-secret")` (`index.ts:37`) |
+| `eventos-inbox` | HMAC obrigatório com `x-timestamp` (`PROMO_EVENTOS_ASSINATURA`, modo estrito) |
+| `eventos-despachante` | `x-cron-secret` contra `PROMO_EVENTOS_CRON_SECRET`; `verify_jwt = false` declarado no cabeçalho |
+| `mcp-server` | `X-MCP-Token` conferido contra `connection_configs.mcp_claude.config.token`, rate limit de 120 req/min e log em `mcp_tool_calls` |
+| `bitrix24-webhook`, `evolution-webhook`, `evolution-bitrix-connector`, `lux-webhook` | assinatura/secret de integração do provedor |
+| `get-signature`, `submit-signature`, `deal-room-buyer-view` | token de uso único no corpo/query, validado por `guardBody`, com rate limit |
+| `form-submit-handler`, `intent-tracker`, `sequence-track` | token de tracking/formulário público + rate limit (5, 60 e 120 req/min) |
+| `health-aggregate`, `system-health` | públicos **por design** (RUNBOOK seção C), com rate limit por IP; `system-health` manda o erro cru do provedor **apenas para o log** e devolve mensagem genérica ao cliente (`publicError`, `index.ts:29-31`) |
+
+Conclusão: o uso de `service_role` é deliberado em edges que precisam falar com o
+banco sem RLS, e cada uma tem um mecanismo de autorização proporcional ao que
+expõe. O risco residual real é o de sempre para endpoint público: rate limit por IP
+pode ser contornado com IPs distribuídos.
+
+### Método de recontagem (para não repetir o erro)
+
+```bash
+grep -c '"strict"' tsconfig.app.json
+grep -rE '(:\s*any\b|<any>|as\s+any\b)' src/ --include=*.ts --include=*.tsx | grep -v '\.test\.' | grep -vE ':\s*(\*|//|/\*)'
+grep -rE '(//|/\*|--|#)\s*(TODO|FIXME|HACK|XXX)\b' src/ supabase/functions/
+grep -l 'SERVICE_ROLE_KEY' supabase/functions/*/index.ts | wc -l
+```
+
+O `\b` no fim e o delimitador de comentário no início são o que separa `TODO` de
+`TODOS` e de `MÉTODO`. Sem eles a métrica superestima a dívida em três ordens de
+grandeza.
