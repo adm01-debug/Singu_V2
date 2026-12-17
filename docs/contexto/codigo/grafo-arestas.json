@@ -9523,7 +9523,6 @@
    "src/lib/tab-utils.ts"
   ],
   "src/data/carnegieAppreciation.ts": [
-   "src/types/carnegie-extended.ts",
    "src/types/carnegie.ts"
   ],
   "src/data/carnegieCriticismDetector.ts": [

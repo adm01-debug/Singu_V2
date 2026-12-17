@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6894b64d` · branch `main` · 2026-12-17 04:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a86fd13b1c` · branch `main` · 2026-12-17 05:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
 | `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +705 linhas — lista completa em `context.json` | | | |
+| … +698 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -670,7 +670,6 @@
 | status | valor `recording` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/VoiceAITestPanel.tsx` |
 | status | valor `test1` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/TOTEModelMapper.tsx` |
 | status | valor `test2` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/TOTEModelMapper.tsx` |
-| status | valor `initial` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/carnegieIdentityLabels.ts` |
 | status | valor `Estágio` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm/relationship/RelationshipAuditPanel.tsx` |
 | status | valor `problem` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/copywritingAdvancedData.ts`<br>`escreve:src/types/copywriting.ts` |
 | status | valor `agitate` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/copywritingAdvancedData.ts` |
@@ -921,7 +920,8 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
-| … +108 linhas — lista completa em `context.json` | | |
+| rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

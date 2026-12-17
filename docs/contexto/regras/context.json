@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
+  "sha": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 04:48 UTC",
+  "generated_at": "2026-12-17 05:03 UTC",
   "files_total": 5112,
   "code_files": 4583,
-  "code_lines": 643959
+  "code_lines": 642891
  },
  "version": "1.3.2",
- "facts_hash": "8ee83a29c5c52925",
+ "facts_hash": "0fdaab3e82fb5cbf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204049,10 +204049,10 @@
   {
    "module": "src/config",
    "files": 1,
-   "lines": 29,
+   "lines": 27,
    "tables": [],
    "exports": [
-    "channelPersistence.config.ts: CHANNEL_PERSISTENCE_TTL_DAYS, CHANNEL_PERSISTENCE_TTL_MS, CHANNEL_PERSISTENCE_KEY, CHANNEL_PERSISTENCE_VALID_VALUES, PersistedChannel"
+    "channelPersistence.config.ts: CHANNEL_PERSISTENCE_TTL_DAYS, CHANNEL_PERSISTENCE_TTL_MS, CHANNEL_PERSISTENCE_KEY, CHANNEL_PERSISTENCE_VALID_VALUES"
    ],
    "docs": [
     "channelPersistence.config.ts: Configuração da persistência dos filtros de canal em localStorage. Ajuste estes valores para alterar TTL, chave de storage e canais válidos sem precisar tocar na lógica em `src/lib/channelPersistence.ts`."
@@ -204093,37 +204093,37 @@
   {
    "module": "src/data",
    "files": 77,
-   "lines": 22303,
+   "lines": 21663,
    "tables": [],
    "exports": [
     "analyticsData.ts: PeriodComparison, calcChange, periodOptions, getSentimentColors, PontoEvolucao, toRelationshipEvolution",
     "anchorTrackingData.ts: AnchorSuggestion, COMMON_POSITIVE_ANCHORS, COMMON_NEGATIVE_ANCHORS",
-    "carnegieAppreciation.ts: APPRECIATION_TEMPLATES, APPRECIATION_TIMING, APPRECIATION_BY_DISC, APPRECIATION_GAP_THRESHOLDS, APPRECIATION_FORMULAS, RECIPROCITY_INDICATORS",
+    "carnegieAppreciation.ts: APPRECIATION_TEMPLATES",
     "carnegieCriticismDetector.ts: CRITICAL_PATTERNS, POSITIVE_ALTERNATIVES, CRITICISM_PRINCIPLES, detectCriticalLanguage, calculateCriticismScore, rewriteWithoutCriticism",
     "carnegieEagerWant.ts: EAGER_WANTS, ALL_EAGER_WANT_KEYWORDS, detectEagerWants, getEagerWantByCategory, getTechniquesForWant, getEagerWantsByDISC",
     "carnegieEmpathyTemplates.ts: EMPATHY_TEMPLATES, EMPATHY_PHRASES, EMPATHY_DETECTION, getEmpathyTemplatesByType, getEmpathyForSituation, analyzeEmpathyInText",
     "carnegieEncouragement.ts: ENCOURAGEMENT_TEMPLATES, MINIMIZATION_PHRASES, CONFIDENCE_BOOSTERS, DISCOURAGEMENT_PATTERNS, getEncouragementForContext, detectDiscouragement",
-    "carnegieFaceSaving.ts: FACE_SAVING_TECHNIQUES, FACE_SAVING_DETECTION, detectFaceSavingScenario, getTechniqueForScenario, getTechniqueForDISC, getAllTechniquesForScenario",
+    "carnegieFaceSaving.ts: FACE_SAVING_TECHNIQUES, FACE_SAVING_DETECTION, detectFaceSavingScenario, getTechniqueForScenario, getTechniqueForDISC",
     "carnegieGenuineInterest.ts: INTEREST_INDICATORS, GENUINE_INTEREST_PATTERNS, INTEREST_TECHNIQUES, INTEREST_SCORING, INTEREST_SUGGESTIONS, countInterestIndicators",
-    "carnegieIdentityLabels.ts: IDENTITY_LABELS, IDENTITY_DETECTION_PATTERNS, IDENTITY_REINFORCEMENT_SCRIPTS, getLabelsByCategory, getLabelsByDISC, getTopLabelsForContact",
+    "carnegieIdentityLabels.ts: IDENTITY_LABELS, IDENTITY_DETECTION_PATTERNS, IDENTITY_REINFORCEMENT_SCRIPTS, getTopLabelsForContact",
     "carnegieNobleCauses.ts: NOBLE_CAUSES, NOBLE_CAUSE_KEYWORDS, NOBLE_CAUSE_INTENSIFIERS, getNobleCausesByCategory, getNobleCausesByDISC, getRandomTemplate",
     "carnegieOwnershipTransfer.ts: OWNERSHIP_TECHNIQUES, OWNERSHIP_LANGUAGE, OWNERSHIP_BY_DISC, getOwnershipTechnique, getTechniquesForDISC, analyzeOwnershipLanguage",
     "carnegieProgressCelebration.ts: PROGRESS_CELEBRATIONS, CELEBRATION_INTENSITY_GUIDELINES, PROGRESS_DETECTION_PATTERNS, CELEBRATION_BY_DISC, getCelebrationTemplate, detectProgressType",
     "carnegieQuestionInfluence.ts: ORDER_TO_QUESTION, QUESTION_TYPES, ORDER_PATTERNS, QUESTION_BY_DISC, detectOrders, countQuestionsVsOrders",
     "carnegieStorytelling.ts: STORY_TEMPLATES, STORY_ELEMENTS, STORY_BY_DISC, getStoryTemplateByType, getStoriesForDISC, analyzeStorytellingInText",
     "carnegieTalkRatio.ts: IDEAL_TALK_RATIOS, QUESTION_PATTERNS, LISTENING_INDICATORS, INTERRUPTION_INDICATORS, TALK_RATIO_RECOMMENDATIONS, TALK_RATIO_QUALITY",
-    "carnegieVulnerability.ts: VULNERABILITY_TEMPLATES, VULNERABILITY_GUIDELINES, VULNERABILITY_TIMING, getVulnerabilityTemplate, getVulnerabilityForDISC, getRandomVulnerabilityTemplate",
+    "carnegieVulnerability.ts: VULNERABILITY_TEMPLATES, VULNERABILITY_GUIDELINES",
     "carnegieWarmth.ts: WARMTH_PATTERNS, WARMTH_LEVELS, WARMTH_TEMPLATES, WARMTH_BY_DISC, detectWarmthIndicators, detectColdIndicators",
     "carnegieYesLadder.ts: YES_LADDER_TEMPLATES, UNIVERSAL_YES_QUESTIONS, YES_MOMENTUM_PRINCIPLES, countYesOpportunities, suggestYesQuestions, calculateYesReadiness",
-    "cognitiveBiasesData.ts: BIAS_CATEGORY_INFO, COGNITIVE_BIAS_INFO, getBiasesByCategory, getAllBiasIndicators",
+    "cognitiveBiasesData.ts: BIAS_CATEGORY_INFO, COGNITIVE_BIAS_INFO",
     "communicationTrainingData.ts: SalespersonProfile, TrainingScenario, TrainingTip, DISC_TRAINING, VAK_TRAINING, generateScenarios",
     "copywritingAdvancedData.ts: PAS_TEMPLATES, FOUR_PS_TEMPLATES, STORYTELLING_TEMPLATES, EMOJI_CONTEXTS, CHANNEL_LIMITS, READABILITY_LEVELS",
     "copywritingData.ts: FAB_TEMPLATES, AIDA_TEMPLATES, CTA_TEMPLATES, TRANSITION_WORDS, PERSUASIVE_CONNECTORS, HEADLINE_FORMULAS",
     "discAdvancedData.ts: DISCProfileInfo, DISC_PROFILES, BlendProfileInfo, DISC_BLEND_PROFILES, CompatibilityInfo, DISC_COMPATIBILITY_MATRIX",
     "discTemplatesData.ts: DISCTemplate, DISC_TEMPLATES",
-    "emotionalIntelligenceData.ts: EQ_PILLAR_INFO, EQ_KEYWORDS, EQ_LEVEL_INFO, EQ_SALES_STRATEGIES, getEQLevel, generatePillarInsights",
+    "emotionalIntelligenceData.ts: EQ_PILLAR_INFO, EQ_KEYWORDS, EQ_SALES_STRATEGIES, getEQLevel, generatePillarInsights",
     "exporterConfigs.ts: EntityType, ColumnConfig, entityConfigs, extractColumnValue, buildSelectExpression",
-    "metaprogramTemplates.ts: MetaprogramTemplate, METAPROGRAM_TEMPLATES, getAdaptedMessage, combineTemplateMessage",
+    "metaprogramTemplates.ts: MetaprogramTemplate, METAPROGRAM_TEMPLATES, getAdaptedMessage",
     "neuroEducation.ts: BRAIN_EDUCATION, STIMULUS_EDUCATION, CHEMICAL_EDUCATION",
     "neuroObjectionData.ts: ObjectionTemplate, OBJECTION_TEMPLATES",
     "neuroScriptSections.ts: ScriptSection, generateScriptSections",
@@ -204133,7 +204133,7 @@
     "nlpAnalyticsConstants.ts: periodOptions, emotionColors, vakColors, discColors, CHART_COLORS",
     "nlpTrainingScenarios.ts: TrainingScenario, TRAINING_SCENARIOS",
     "persuasionTemplates.ts: DISC_TRIGGER_PRIORITY, STAGE_TRIGGER_PRIORITY, PERSUASION_TEMPLATES",
-    "sleightOfMouth.ts: SleightOfMouthPattern, SleightPattern, SleightTemplate, SLEIGHT_OF_MOUTH_PATTERNS, SLEIGHT_TEMPLATES, getTemplatesByPattern",
+    "sleightOfMouth.ts: SleightOfMouthPattern, SleightPattern, SleightTemplate, SLEIGHT_OF_MOUTH_PATTERNS, SLEIGHT_TEMPLATES",
     "stateElicitationData.ts: EmotionalStateData, EMOTIONAL_STATES_DATA",
     "triggerBundles.ts: TriggerBundle, TRIGGER_BUNDLES, getBundleByScenario, getBundlesForProfile, getBundleById, getRecommendedBundle"
    ],
@@ -204236,11 +204236,11 @@
   {
    "module": "src/domain",
    "files": 14,
-   "lines": 1877,
+   "lines": 1874,
    "tables": [],
    "exports": [
     "churnRisk.ts: ProntidaoFactorContribution, ProntidaoTrendPoint, computeProntidaoTrend, computeTrendSlope, TrendDirection, classifyTrend",
-    "demoEntities.ts: DEMO_CONTACT, DEMO_TEMPERAMENT_PROFILE",
+    "demoEntities.ts: DEMO_CONTACT",
     "forecastSimulation.ts: SimulationPreset, SIMULATION_PRESETS, SimulationResult, applySimulation, hasActiveOverrides",
     "leadScoring.ts: ProntidaoStatus, ProntidaoLevel, ProntidaoFactor, ProntidaoBreakdown, ProntidaoResult, ProntidaoWeights",
     "nextStepLogic.ts: ProximoPassoChannel, ProximoPassoPriority, ProximoPasso, PassoFeedbackOutcomeHint, FeedbackHint, ComputeProximosPassosInput",
@@ -204754,7 +204754,7 @@
   {
    "module": "src/lib",
    "files": 155,
-   "lines": 12852,
+   "lines": 12429,
    "tables": [
     "activities",
     "audit_log",
@@ -204772,14 +204772,14 @@
     "assinaturaDocumento.ts: EntradaEnvioAssinatura, PayloadEnvioAssinatura, linkAssinatura, montarPayloadEnvio, envioConfirmado",
     "baixarArquivo.ts: baixarArquivo",
     "behavioralAlertStats.ts: AlertRowLike, AlertStats, computeAlertStats, formatMtta",
-    "brazilianStates.ts: BRAZILIAN_STATES, BrazilianUF, getRegion",
-    "canaisInteracao.ts: INTERACTION_CHANNELS, InteractionChannel, INTERACTION_CHANNELS_SET, FICHA360_CHANNELS, Ficha360Channel, FICHA360_CHANNELS_SET",
+    "brazilianStates.ts: BRAZILIAN_STATES, getRegion",
+    "canaisInteracao.ts: INTERACTION_CHANNELS, INTERACTION_CHANNELS_SET, FICHA360_CHANNELS, FICHA360_CHANNELS_SET, normalizeChannelToken, parseCanaisFromString",
     "carnegieMessageReview.ts: PerfilDisc, RevisaoMensagem, revisarMensagemCarnegie",
     "carteiraRpc.ts: CarteiraRpc, callCarteiraRpc",
     "carteiraTextos.ts: TomSelo, SeloTexto, dias, formatarDataBr, selosSituacao, seloSaida",
     "celebrate.ts: celebrate",
-    "channelCountsCache.ts: getChannelCountsCached, clearChannelCountsCache, channelCountsCacheSize",
-    "channelPersistence.ts: readAppliedCanais, writeAppliedCanais, clearAppliedCanais",
+    "channelCountsCache.ts: getChannelCountsCached",
+    "channelPersistence.ts: readAppliedCanais, writeAppliedCanais",
     "chartExport.ts: exportSvgContainerAsPng, slugifyFilename",
     "chunkLoadError.ts: ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk",
     "circuitBreaker.ts: CircuitState, CircuitBreaker, CircuitOpenError, getCircuitBreaker",
@@ -220457,11 +220457,6 @@
    },
    {
     "file": "src/lib/rodizioRpc.ts",
-    "name": "RodizioTable",
-    "values": "vw_rodizio_carga_closers | vw_rodizio_carga_sdrs | vw_rodizio_execucoes | vw_rodizio_bloqueios | vw_rodizio_kpis | rodizio_distribuicao_staging"
-   },
-   {
-    "file": "src/lib/rodizioRpc.ts",
     "name": "RodizioRpc",
     "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar"
    },
@@ -220514,36 +220509,6 @@
     "file": "src/lib/tab-utils.ts",
     "name": "PeriodFilter",
     "values": "7d | 30d | 90d | 365d | all"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "EITabType",
-    "values": "overview | pillars | sales | evolution"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "TriggerAnalyticsTab",
-    "values": "overview | disc | triggers"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "FocusType",
-    "values": "motivation | reference | sorting"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "TriggerCategoryTab",
-    "values": "all | urgency | social_proof | scarcity | authority | reciprocity | commitment | liking"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "EITabWithHistory",
-    "values": "overview | pillars | sales | history"
-   },
-   {
-    "file": "src/lib/tab-utils.ts",
-    "name": "MetaprogramFocusType",
-    "values": "motivation | reference | working"
    },
    {
     "file": "src/lib/triggerPlaybook.ts",
@@ -262841,12 +262806,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/data/carnegieIdentityLabels.ts",
-    "field": "phase",
-    "value": "initial",
-    "kind": "escreve"
-   },
-   {
     "file": "src/data/carnegieProgressCelebration.ts",
     "field": "type",
     "value": "milestone_reached",
@@ -274805,12 +274764,6 @@
     "name": "taxaPositiva",
     "params": "dados?: ResumoAtividade",
     "body": "const total = dados?.totais.interacoes ?? 0; if (total === 0) return 0; const positivas = (dados?.por_sentimento ?? []) .filter(s => s.sentimento === 'positivo' || s.sentimento === 'positive') .reduce((soma, s) => soma + s.total, 0); return Math.round((positivas / total) * 100);"
-   },
-   {
-    "file": "src/data/carnegieAppreciation.ts",
-    "name": "generateAppreciationSuggestion",
-    "params": "contactName: string, discProfile: DiscProfileKey, daysSinceLast: number",
-    "body": "const profile = APPRECIATION_BY_DISC[discProfile]; const preferredType = profile.preferredTypes[0]; const template = APPRECIATION_TEMPLATES[preferredType]; if (!template) return null; const urgency: 'low' | 'medium' | 'high' = daysSinceLast > APPRECIATION_GAP_THRESHOLDS.critical ? 'high' : daysSinceLast > APPRECIATION_GAP_THRESHOLDS.warning ? 'medium' : 'low'; return { contactId: '', // To be filled by caller contactName, type: preferredType, reason: `${contactName} não recebe apreciação há ${da …"
    },
    {
     "file": "src/data/carnegieCriticismDetector.ts",
@@ -354638,9 +354591,6 @@
      "processing": [
       "compara:src/components/search/VoiceSearchOverlay.tsx",
       "compara:src/hooks/useVoiceAgent.ts"
-     ],
-     "initial": [
-      "escreve:src/data/carnegieIdentityLabels.ts"
      ]
     },
     "stage": {
@@ -401578,13 +401528,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `initial` para `phase` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/data/carnegieIdentityLabels.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `Estágio` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/crm/relationship/RelationshipAuditPanel.tsx"
@@ -431458,13 +431401,12 @@
   },
   "src/config/channelPersistence.config.ts": {
    "path": "src/config/channelPersistence.config.ts",
-   "lines": 29,
+   "lines": 27,
    "exports": [
     "const CHANNEL_PERSISTENCE_TTL_DAYS",
     "const CHANNEL_PERSISTENCE_TTL_MS",
     "const CHANNEL_PERSISTENCE_KEY",
-    "const CHANNEL_PERSISTENCE_VALID_VALUES",
-    "type PersistedChannel"
+    "const CHANNEL_PERSISTENCE_VALID_VALUES"
    ],
    "enums": [
     {
@@ -431656,26 +431598,11 @@
   },
   "src/data/carnegieAppreciation.ts": {
    "path": "src/data/carnegieAppreciation.ts",
-   "lines": 409,
+   "lines": 154,
    "exports": [
-    "const APPRECIATION_TEMPLATES",
-    "const APPRECIATION_TIMING",
-    "const APPRECIATION_BY_DISC",
-    "const APPRECIATION_GAP_THRESHOLDS",
-    "const APPRECIATION_FORMULAS",
-    "const RECIPROCITY_INDICATORS",
-    "function getAppreciationTemplates",
-    "function getAppreciationForDISC",
-    "function generateAppreciationSuggestion"
+    "const APPRECIATION_TEMPLATES"
    ],
-   "doc": "============================================== APPRECIATION TRACKER - DATA \"Give honest and sincere appreciation\" - Dale Carnegie ==============================================",
-   "calc_fns": [
-    {
-     "name": "generateAppreciationSuggestion",
-     "params": "contactName: string, discProfile: DiscProfileKey, daysSinceLast: number",
-     "body": "const profile = APPRECIATION_BY_DISC[discProfile]; const preferredType = profile.preferredTypes[0]; const template = APPRECIATION_TEMPLATES[preferredType]; if (!template) return null; const urgency: 'low' | 'medium' | 'high' = daysSinceLast > APPRECIATION_GAP_THRESHOLDS.critical ? 'high' : daysSinceLast > APPRECIATION_GAP_THRESHOLDS.warning ? 'medium' : 'low'; return { contactId: '', // To be filled by caller contactName, type: preferredType, reason: `${contactName} não recebe apreciação há ${da …"
-    }
-   ]
+   "doc": "============================================== APPRECIATION TRACKER - DATA \"Give honest and sincere appreciation\" - Dale Carnegie =============================================="
   },
   "src/data/carnegieCriticismDetector.ts": {
    "path": "src/data/carnegieCriticismDetector.ts",
@@ -431806,14 +431733,13 @@
   },
   "src/data/carnegieFaceSaving.ts": {
    "path": "src/data/carnegieFaceSaving.ts",
-   "lines": 525,
+   "lines": 521,
    "exports": [
     "const FACE_SAVING_TECHNIQUES",
     "const FACE_SAVING_DETECTION",
     "function detectFaceSavingScenario",
     "function getTechniqueForScenario",
-    "function getTechniqueForDISC",
-    "function getAllTechniquesForScenario"
+    "function getTechniqueForDISC"
    ],
    "rule_comments": [
     "MISSED DEADLINE"
@@ -431872,22 +431798,12 @@
   },
   "src/data/carnegieIdentityLabels.ts": {
    "path": "src/data/carnegieIdentityLabels.ts",
-   "lines": 496,
+   "lines": 480,
    "exports": [
     "const IDENTITY_LABELS",
     "const IDENTITY_DETECTION_PATTERNS",
     "const IDENTITY_REINFORCEMENT_SCRIPTS",
-    "function getLabelsByCategory",
-    "function getLabelsByDISC",
-    "function getTopLabelsForContact",
-    "function getReinforcementScript"
-   ],
-   "status_values": [
-    {
-     "field": "phase",
-     "value": "initial",
-     "kind": "escreve"
-    }
+    "function getTopLabelsForContact"
    ],
    "doc": "============================================== IDENTITY LABELING - DATA \"Give the other person a fine reputation to live up to\" - Dale Carnegie ==============================================",
    "percents": [
@@ -431922,7 +431838,7 @@
   },
   "src/data/carnegieProgressCelebration.ts": {
    "path": "src/data/carnegieProgressCelebration.ts",
-   "lines": 473,
+   "lines": 456,
    "exports": [
     "const PROGRESS_CELEBRATIONS",
     "const CELEBRATION_INTENSITY_GUIDELINES",
@@ -431930,8 +431846,7 @@
     "const CELEBRATION_BY_DISC",
     "function getCelebrationTemplate",
     "function detectProgressType",
-    "function getCelebrationForDISC",
-    "function selectCelebrationIntensity"
+    "function getCelebrationForDISC"
    ],
    "status_values": [
     {
@@ -432168,15 +432083,10 @@
   },
   "src/data/carnegieVulnerability.ts": {
    "path": "src/data/carnegieVulnerability.ts",
-   "lines": 528,
+   "lines": 474,
    "exports": [
     "const VULNERABILITY_TEMPLATES",
-    "const VULNERABILITY_GUIDELINES",
-    "const VULNERABILITY_TIMING",
-    "function getVulnerabilityTemplate",
-    "function getVulnerabilityForDISC",
-    "function getRandomVulnerabilityTemplate",
-    "function isSafeToShareVulnerability"
+    "const VULNERABILITY_GUIDELINES"
    ],
    "status_values": [
     {
@@ -432277,12 +432187,10 @@
   },
   "src/data/cognitiveBiasesData.ts": {
    "path": "src/data/cognitiveBiasesData.ts",
-   "lines": 609,
+   "lines": 590,
    "exports": [
     "const BIAS_CATEGORY_INFO",
-    "const COGNITIVE_BIAS_INFO",
-    "function getBiasesByCategory",
-    "function getAllBiasIndicators"
+    "const COGNITIVE_BIAS_INFO"
    ],
    "doc": "Cognitive Biases Data for Sales Intelligence"
   },
@@ -432580,7 +432488,7 @@
   },
   "src/data/discAdvancedData.ts": {
    "path": "src/data/discAdvancedData.ts",
-   "lines": 904,
+   "lines": 843,
    "exports": [
     "interface DISCProfileInfo",
     "const DISC_PROFILES",
@@ -432588,7 +432496,6 @@
     "const DISC_BLEND_PROFILES",
     "interface CompatibilityInfo",
     "const DISC_COMPATIBILITY_MATRIX",
-    "const DISC_STRESS_SHIFTS",
     "interface DetectionPattern",
     "const DISC_DETECTION_PATTERNS",
     "function getProfileInfo",
@@ -432620,11 +432527,10 @@
   },
   "src/data/emotionalIntelligenceData.ts": {
    "path": "src/data/emotionalIntelligenceData.ts",
-   "lines": 378,
+   "lines": 325,
    "exports": [
     "const EQ_PILLAR_INFO",
     "const EQ_KEYWORDS",
-    "const EQ_LEVEL_INFO",
     "const EQ_SALES_STRATEGIES",
     "function getEQLevel",
     "function generatePillarInsights"
@@ -432657,12 +432563,11 @@
   },
   "src/data/metaprogramTemplates.ts": {
    "path": "src/data/metaprogramTemplates.ts",
-   "lines": 227,
+   "lines": 207,
    "exports": [
     "interface MetaprogramTemplate",
     "const METAPROGRAM_TEMPLATES",
-    "function getAdaptedMessage",
-    "function combineTemplateMessage"
+    "function getAdaptedMessage"
    ],
    "doc": "Metaprogram-adapted templates for persuasion"
   },
@@ -432756,7 +432661,7 @@
   },
   "src/data/neuromarketingData.ts": {
    "path": "src/data/neuromarketingData.ts",
-   "lines": 575,
+   "lines": 557,
    "exports": [
     "const BRAIN_SYSTEM_INFO",
     "const PRIMAL_STIMULUS_INFO",
@@ -432764,8 +432669,7 @@
     "const TRIGGER_BRAIN_MAPPING",
     "const BIAS_BRAIN_MAPPING",
     "const DISC_BRAIN_CORRELATION",
-    "const PAIN_KEYWORDS",
-    "const GAIN_KEYWORDS"
+    "const PAIN_KEYWORDS"
    ],
    "doc": "============================================== NEUROMARKETING DATA - Complete Neuroscience Reference Based on Latest Research 2024-2025 =============================================="
   },
@@ -432860,16 +432764,13 @@
   },
   "src/data/sleightOfMouth.ts": {
    "path": "src/data/sleightOfMouth.ts",
-   "lines": 612,
+   "lines": 596,
    "exports": [
     "type SleightOfMouthPattern",
     "interface SleightPattern",
     "interface SleightTemplate",
     "const SLEIGHT_OF_MOUTH_PATTERNS",
-    "const SLEIGHT_TEMPLATES",
-    "function getTemplatesByPattern",
-    "function getTemplatesByObjection",
-    "function getRecommendedPatterns"
+    "const SLEIGHT_TEMPLATES"
    ],
    "doc": "Sleight of Mouth - 14 Padrões de Robert Dilts para Ressignificação de Crenças"
   },
@@ -432925,13 +432826,11 @@
   },
   "src/data/triggerTemplatesVAK.ts": {
    "path": "src/data/triggerTemplatesVAK.ts",
-   "lines": 199,
+   "lines": 149,
    "exports": [
     "interface VAKTriggerTemplate",
     "const VAK_TRIGGER_TEMPLATES",
-    "function getVAKTemplatesForTrigger",
-    "function getVAKKeywords",
-    "function adaptTemplateToVAK"
+    "function getVAKTemplatesForTrigger"
    ],
    "doc": "============================================== VAK-SPECIFIC TRIGGER TEMPLATES Templates adaptados por Sistema Representacional (Visual, Auditivo, Cinestésico) =============================================="
   },
@@ -432959,14 +432858,13 @@
   },
   "src/data/triggersExtendedData.ts": {
    "path": "src/data/triggersExtendedData.ts",
-   "lines": 538,
+   "lines": 529,
    "exports": [
     "type ExtendedTriggerType",
     "const EXTENDED_MENTAL_TRIGGERS",
     "const EXTENDED_TRIGGER_CONFLICTS",
     "const EXTENDED_TRIGGER_SYNERGIES",
-    "const EXTENDED_TRIGGER_FALLBACKS",
-    "const ALL_EXTENDED_TRIGGER_IDS"
+    "const EXTENDED_TRIGGER_FALLBACKS"
    ],
    "enums": [
     {
@@ -432978,13 +432876,11 @@
   },
   "src/data/vakTemplates.ts": {
    "path": "src/data/vakTemplates.ts",
-   "lines": 578,
+   "lines": 530,
    "exports": [
     "interface VAKTemplateVariation",
     "interface VAKAdaptedTemplate",
-    "const VAK_ADAPTED_TEMPLATES",
-    "function getVAKAdaptedTemplate",
-    "function getAllTemplatesForVAK"
+    "const VAK_ADAPTED_TEMPLATES"
    ],
    "doc": "Templates adaptados para cada Sistema Representacional VAK"
   },
@@ -434078,10 +433974,9 @@
   },
   "src/domain/demoEntities.ts": {
    "path": "src/domain/demoEntities.ts",
-   "lines": 108,
+   "lines": 105,
    "exports": [
-    "const DEMO_CONTACT",
-    "const DEMO_TEMPERAMENT_PROFILE"
+    "const DEMO_CONTACT"
    ],
    "status_values": [
     {
@@ -463994,22 +463889,19 @@
   },
   "src/lib/brazilianStates.ts": {
    "path": "src/lib/brazilianStates.ts",
-   "lines": 45,
+   "lines": 43,
    "exports": [
     "const BRAZILIAN_STATES",
-    "type BrazilianUF",
     "function getRegion"
    ]
   },
   "src/lib/canaisInteracao.ts": {
    "path": "src/lib/canaisInteracao.ts",
-   "lines": 98,
+   "lines": 96,
    "exports": [
     "const INTERACTION_CHANNELS",
-    "type InteractionChannel",
     "const INTERACTION_CHANNELS_SET",
     "const FICHA360_CHANNELS",
-    "type Ficha360Channel",
     "const FICHA360_CHANNELS_SET",
     "function normalizeChannelToken",
     "function parseCanaisFromString",
@@ -464123,11 +464015,9 @@
   },
   "src/lib/channelCountsCache.ts": {
    "path": "src/lib/channelCountsCache.ts",
-   "lines": 66,
+   "lines": 56,
    "exports": [
-    "function getChannelCountsCached",
-    "function clearChannelCountsCache",
-    "function channelCountsCacheSize"
+    "function getChannelCountsCached"
    ],
    "params": [
     {
@@ -464138,11 +464028,10 @@
   },
   "src/lib/channelPersistence.ts": {
    "path": "src/lib/channelPersistence.ts",
-   "lines": 64,
+   "lines": 55,
    "exports": [
     "function readAppliedCanais",
-    "function writeAppliedCanais",
-    "function clearAppliedCanais"
+    "function writeAppliedCanais"
    ]
   },
   "src/lib/chartExport.ts": {
@@ -464257,7 +464146,7 @@
   },
   "src/lib/contact-utils.ts": {
    "path": "src/lib/contact-utils.ts",
-   "lines": 158,
+   "lines": 104,
    "exports": [
     "const DEFAULT_VAK_PROFILE",
     "interface MetaprogramProfile",
@@ -464267,13 +464156,7 @@
     "function getDominantVAK",
     "function getDISCProfile",
     "function getMetaprogramProfile",
-    "function getDISCConfidence",
-    "function getDecisionRole",
-    "function getCareerStage",
-    "function getDecisionSpeed",
-    "function getDecisionPower",
-    "function getSupportLevel",
-    "function hasCompleteBehaviorProfile"
+    "function getDISCConfidence"
    ],
    "doc": "Type-safe utilities for working with Contact behavior data"
   },
@@ -465120,13 +465003,10 @@
   },
   "src/lib/haptics.ts": {
    "path": "src/lib/haptics.ts",
-   "lines": 32,
+   "lines": 17,
    "exports": [
-    "function hapticLight",
-    "function hapticMedium",
     "function hapticHeavy",
-    "function hapticSuccess",
-    "function hapticWarning"
+    "function hapticSuccess"
    ],
    "doc": "Haptic feedback utility for mobile devices. Uses the Vibration API (navigator.vibrate) with graceful fallback."
   },
@@ -465184,7 +465064,7 @@
   },
   "src/lib/intelSnapshot.ts": {
    "path": "src/lib/intelSnapshot.ts",
-   "lines": 92,
+   "lines": 90,
    "exports": [
     "const BASE_STORAGE_KEY",
     "interface IntelSnapshotPayload",
@@ -465193,8 +465073,7 @@
     "function decodeSnapshot",
     "function readRecentSnapshots",
     "function pushRecentSnapshot",
-    "function buildShareUrl",
-    "const SNAPSHOT_LIMIT"
+    "function buildShareUrl"
    ],
    "params": [
     {
@@ -465206,12 +465085,11 @@
   },
   "src/lib/interactionTags.ts": {
    "path": "src/lib/interactionTags.ts",
-   "lines": 151,
+   "lines": 134,
    "exports": [
     "const TAG_DICTIONARY",
     "type InteractionTag",
     "const ALL_TAGS",
-    "function extractTags",
     "function interactionMatchesTags",
     "function countByTag",
     "function sanitizeTags"
@@ -465360,7 +465238,7 @@
   },
   "src/lib/proactiveIntelligence.ts": {
    "path": "src/lib/proactiveIntelligence.ts",
-   "lines": 94,
+   "lines": 81,
    "exports": [
     "type ActionPriority",
     "type ActionCategory",
@@ -465370,8 +465248,7 @@
     "interface ProactiveIntelligenceResult",
     "const DISC_APPROACH_STYLE",
     "const VAK_LANGUAGE",
-    "const NEURO_BRAIN_HOOKS",
-    "const CARNEGIE_PRINCIPLES"
+    "const NEURO_BRAIN_HOOKS"
    ],
    "enums": [
     {
@@ -465724,11 +465601,10 @@
   },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
-   "lines": 37,
+   "lines": 23,
    "exports": [
     "function newTraceId",
-    "const TRACE_HEADER_NAME",
-    "function withTraceHeaders"
+    "const TRACE_HEADER_NAME"
    ],
    "params": [
     {
@@ -465758,18 +465634,12 @@
   },
   "src/lib/rodizioRpc.ts": {
    "path": "src/lib/rodizioRpc.ts",
-   "lines": 64,
+   "lines": 40,
    "exports": [
-    "type RodizioTable",
     "type RodizioRpc",
-    "function rodizioFrom",
     "function callRodizioRpc"
    ],
    "enums": [
-    {
-     "name": "RodizioTable",
-     "values": "vw_rodizio_carga_closers | vw_rodizio_carga_sdrs | vw_rodizio_execucoes | vw_rodizio_bloqueios | vw_rodizio_kpis | rodizio_distribuicao_staging"
-    },
     {
      "name": "RodizioRpc",
      "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar"
@@ -466180,62 +466050,15 @@
   },
   "src/lib/tab-utils.ts": {
    "path": "src/lib/tab-utils.ts",
-   "lines": 131,
+   "lines": 28,
    "exports": [
     "function createTabHandler",
-    "type PeriodFilter",
-    "const PERIOD_FILTER_VALUES",
-    "function createPeriodFilterHandler",
-    "type EITabType",
-    "const EI_TAB_VALUES",
-    "function createEITabHandler",
-    "type TriggerAnalyticsTab",
-    "const TRIGGER_ANALYTICS_TAB_VALUES",
-    "function createTriggerAnalyticsTabHandler",
-    "type FocusType",
-    "const FOCUS_TYPE_VALUES",
-    "function createFocusTypeHandler",
-    "type TriggerCategoryTab",
-    "const TRIGGER_CATEGORY_VALUES",
-    "function createTriggerCategoryHandler",
-    "type EITabWithHistory",
-    "const EI_TAB_WITH_HISTORY_VALUES",
-    "function createEITabWithHistoryHandler",
-    "type MetaprogramFocusType",
-    "const METAPROGRAM_FOCUS_VALUES",
-    "function createMetaprogramFocusHandler",
-    "type TriggerCategoryWithTipsTab",
-    "const TRIGGER_CATEGORY_WITH_TIPS_VALUES",
-    "function createTriggerCategoryWithTipsHandler"
+    "type PeriodFilter"
    ],
    "enums": [
     {
      "name": "PeriodFilter",
      "values": "7d | 30d | 90d | 365d | all"
-    },
-    {
-     "name": "EITabType",
-     "values": "overview | pillars | sales | evolution"
-    },
-    {
-     "name": "TriggerAnalyticsTab",
-     "values": "overview | disc | triggers"
-    },
-    {
-     "name": "FocusType",
-     "values": "motivation | reference | sorting"
-    },
-    {
-     "name": "TriggerCategoryTab",
-     "values": "all | urgency | social_proof | scarcity | authority | reciprocity | commitment | liking"
-    },
-    {
-     "name": "EITabWithHistory",
-     "values": "overview | pillars | sales | history"
-    },
-    {
-     "name": "MetaprogramFocusType",
-     "values": "motivation | reference | working"
     }
    ]
   },
@@ -466294,19 +466117,13 @@
   },
   "src/lib/ux-messages.ts": {
    "path": "src/lib/ux-messages.ts",
-   "lines": 247,
+   "lines": 89,
    "exports": [
-    "const loadingMessages",
-    "const successMessages",
     "const errorMessages",
-    "const emptyStateMessages",
     "const greetingMessages",
     "function getRandomMessage",
-    "function getLoadingMessage",
-    "function getSuccessMessage",
     "function getErrorMessage",
-    "function getGreeting",
-    "function getEmptyStateMessage"
+    "function getGreeting"
    ],
    "doc": "============================================ UX MESSAGES - Mensagens Variadas e Empáticas ============================================"
   },
@@ -495568,10 +495385,48 @@
   }
  },
  "git": {
-  "sha": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
+  "sha": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a86fd13",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)",
+    "files": [
+     "scripts/docs/citacoes-baseline.json",
+     "src/config/channelPersistence.config.ts",
+     "src/data/carnegieAppreciation.ts",
+     "src/data/carnegieFaceSaving.ts",
+     "src/data/carnegieIdentityLabels.ts",
+     "src/data/carnegieProgressCelebration.ts",
+     "src/data/carnegieVulnerability.ts",
+     "src/data/cognitiveBiasesData.ts",
+     "src/data/discAdvancedData.ts",
+     "src/data/emotionalIntelligenceData.ts",
+     "src/data/metaprogramTemplates.ts",
+     "src/data/neuromarketingData.ts",
+     "src/data/sleightOfMouth.ts",
+     "src/data/triggerTemplatesVAK.ts",
+     "src/data/triggersExtendedData.ts",
+     "src/data/vakTemplates.ts",
+     "src/domain/demoEntities.ts",
+     "src/lib/brazilianStates.ts",
+     "src/lib/canaisInteracao.ts",
+     "src/lib/channelCountsCache.ts",
+     "src/lib/channelPersistence.ts",
+     "src/lib/contact-utils.ts",
+     "src/lib/haptics.ts",
+     "src/lib/intelSnapshot.ts",
+     "src/lib/interactionTags.ts",
+     "src/lib/proactiveIntelligence.ts",
+     "src/lib/requestId.ts",
+     "src/lib/rodizioRpc.ts",
+     "src/lib/tab-utils.ts",
+     "src/lib/ux-messages.ts"
+    ]
+   },
    {
     "sha": "4f6894b",
     "date": "2026-12-17",
@@ -495969,21 +495824,16 @@
     "files": [
      "docs/RUNBOOK.md"
     ]
-   },
-   {
-    "sha": "fcc5e43",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)",
-    "files": [
-     "docs/RUNBOOK.md"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "scripts/docs/citacoes-baseline.json",
+    2
    ],
    [
     "src/app/lazyPages.tsx",
@@ -496026,39 +495876,35 @@
     2
    ],
    [
-    "docs/RUNBOOK.md",
-    2
-   ],
-   [
-    "src/app/AppRoutes.tsx",
+    "src/config/channelPersistence.config.ts",
     1
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
+    "src/data/carnegieAppreciation.ts",
     1
    ],
    [
-    "src/components/layout/MobileSidebarDrawer.tsx",
+    "src/data/carnegieFaceSaving.ts",
     1
    ],
    [
-    "src/components/layout/pageTitles.ts",
+    "src/data/carnegieIdentityLabels.ts",
     1
    ],
    [
-    "src/components/leads/LeadCard.tsx",
+    "src/data/carnegieProgressCelebration.ts",
     1
    ],
    [
-    "src/hooks/__tests__/leads.test.tsx",
+    "src/data/carnegieVulnerability.ts",
     1
    ],
    [
-    "src/hooks/useLeads.ts",
+    "src/data/cognitiveBiasesData.ts",
     1
    ],
    [
-    "src/pages/Leads.test.tsx",
+    "src/data/discAdvancedData.ts",
     1
    ]
   ]

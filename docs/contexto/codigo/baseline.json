@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f6894b64d65756af6b2c5e63b4f392fa8cea134",
+  "commit": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
   "branch": "main",
-  "data_commit": "2026-12-17T01:32:55-03:00",
+  "data_commit": "2026-12-17T04:46:04Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a86fd13",
+    "data": "2026-12-17",
+    "assunto": "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)"
+   },
    {
     "sha": "4f6894b",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "82ca9f0",
     "data": "2026-12-16",
     "assunto": "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)"
-   },
-   {
-    "sha": "d0cc6df",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)"
    }
   ],
-  "arquivos_mudados_7d": 633,
+  "arquivos_mudados_7d": 662,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -254,15 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
@@ -274,7 +266,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5006,
   "arquivos_codigo": 3047,
-  "linhas_codigo": 531111,
+  "linhas_codigo": 530043,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "src/config": {
    "arquivos": 1,
-   "linhas": 29
+   "linhas": 27
   },
   "src/contexts": {
    "arquivos": 3,
@@ -700,11 +700,11 @@
   },
   "src/data": {
    "arquivos": 77,
-   "linhas": 22303
+   "linhas": 21663
   },
   "src/domain": {
    "arquivos": 14,
-   "linhas": 1877
+   "linhas": 1874
   },
   "src/hooks": {
    "arquivos": 684,
@@ -716,7 +716,7 @@
   },
   "src/lib": {
    "arquivos": 155,
-   "linhas": 12852
+   "linhas": 12429
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -821,12 +821,12 @@
    "linhas": 972
   },
   {
-   "arquivo": "src/data/discAdvancedData.ts",
-   "linhas": 904
-  },
-  {
    "arquivo": "src/components/interactions/InteracoesPresetsMenu.tsx",
    "linhas": 878
+  },
+  {
+   "arquivo": "src/data/discAdvancedData.ts",
+   "linhas": 843
   },
   {
    "arquivo": "src/pages/admin/BehavioralRegenAudit.tsx",
@@ -901,8 +901,8 @@
    "linhas": 625
   },
   {
-   "arquivo": "src/data/sleightOfMouth.ts",
-   "linhas": 612
+   "arquivo": "src/data/triggerConflictsMatrix.ts",
+   "linhas": 606
   }
  ],
  "qualidade": {
@@ -911,7 +911,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 58
+  "arquivos_acima_500_linhas": 57
  },
  "todos": [
   {

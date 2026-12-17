@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f6894b64d65756af6b2c5e63b4f392fa8cea134` (2026-12-17T01:32:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a86fd13b1cad9533959bdb72dbdb1b79684db6d1` (2026-12-17T04:46:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5006 |
 | arquivos_codigo | 3047 |
-| linhas_codigo | 531111 |
+| linhas_codigo | 530043 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36528 nós · 59046 arestas · 3805 comunidades · grafo do commit `4f6894b6`
-- comunidades maiores: @tanstack/react-query (780), Implementado OK (729) (730), ref_hooks (577), 20261207261000_recupera_funcoes_somente_producao.sql (543), lucide-react (460), functions/_shared/auth.ts (388), Iniciado e parado no meio (360) (360), ref_lib (334), ref_types (326), framer-motion (313), date-fns (276), Planejado, nunca iniciado (263) (264)
+- 36444 nós · 58937 arestas · 3798 comunidades · grafo do commit `a86fd13b`
+- comunidades maiores: @tanstack/react-query (828), ref_hooks (733), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (377), functions/_shared/auth.ts (361), Iniciado e parado no meio (360) (360), ref_lib (342), react-router-dom (332), framer-motion (314), date-fns (282), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -561,7 +561,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
 - package.json (8)
-- src/pages/ContatoDetalhe.tsx (8)
+- src/pages/Empresas.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `a86fd13` chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)
 - 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
 - 2026-12-17 `85a75de` fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)
 - 2026-12-17 `95a4c4a` feat: sino do topo lê a tabela notifications e grava "já lida" (#905)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `e34822b` fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)
 - 2026-12-16 `bf63c29` docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)
 - 2026-12-16 `0dc6045` test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)
-- 2026-12-16 `c56ecd0` docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

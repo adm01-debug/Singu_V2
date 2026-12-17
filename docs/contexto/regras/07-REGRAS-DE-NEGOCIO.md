@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6894b64d` · branch `main` · 2026-12-17 04:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a86fd13b1c` · branch `main` · 2026-12-17 05:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1906,7 +1906,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +258 linhas — lista completa em `context.json` | | | |
+| … +257 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2195,7 +2195,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RecentEntityType | contact \| company \| interaction \| page | `src/lib/recentItems.ts` |
 | TabelaRelacionamento | disc_assessments \| contact_communication_style \| shared_interests \| satisfaction_scores \| contact_values \| contact_trigger_preferences \| trigger_usage_log \| notification_settings \| user_disc_profile \| smart_reminders \| custom_reports \| trigger_templates \| trigger_types \| digest_history \| rapport_score_history \| user_contacts_link \| audit_log | `src/lib/relacionamentoDb.ts` |
 | RpcRelacionamento | calculate_client_health_score \| generate_rapport_suggestions \| generate_pre_contact_briefing \| get_adapted_script \| suggest_triggers_for_contact \| create_smart_reminder \| generate_daily_digest \| get_notification_summary \| get_available_reports \| save_custom_report \| get_entity_history \| compare_entity_versions \| fn_listar_colegas | `src/lib/relacionamentoDb.ts` |
-| RodizioTable | vw_rodizio_carga_closers \| vw_rodizio_carga_sdrs \| vw_rodizio_execucoes \| vw_rodizio_bloqueios \| vw_rodizio_kpis \| rodizio_distribuicao_staging | `src/lib/rodizioRpc.ts` |
 | RodizioRpc | rodizio_sugerir_distribuicao \| rodizio_aplicar_onda \| rodizio_bloquear_cliente \| rodizio_aprovar_bloqueio \| rodizio_reverter_execucao \| rodizio_closer_executar \| rodizio_sdr_executar | `src/lib/rodizioRpc.ts` |
 | APP_ROLES | 'admin', 'manager', 'salesperson', 'moderator', 'user', 'compras', 'financeiro' | `src/lib/roleAssignment.ts` |
 | CHURN_WINDOW_VALUES | '6', '24', '168' | `src/lib/rpcChurn.ts` |
@@ -2207,12 +2206,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SocialScrapePlatform | linkedin \| twitter \| instagram | `src/lib/socialPlatform.ts` |
 | SortKey | recent \| oldest \| relevance \| entity \| channel | `src/lib/sortInteractions.ts` |
 | PeriodFilter | 7d \| 30d \| 90d \| 365d \| all | `src/lib/tab-utils.ts` |
-| EITabType | overview \| pillars \| sales \| evolution | `src/lib/tab-utils.ts` |
-| TriggerAnalyticsTab | overview \| disc \| triggers | `src/lib/tab-utils.ts` |
-| FocusType | motivation \| reference \| sorting | `src/lib/tab-utils.ts` |
-| TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
-| EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
-| … +117 linhas — lista completa em `context.json` | | |
+| PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
+| PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
+| MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
+| EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
+| FieldType | text \| number \| date \| enum \| boolean | `src/lib/reports/reportEngine.ts` |
+| FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| contains \| starts_with \| is_null \| is_not_null | `src/lib/reports/reportEngine.ts` |
+| … +110 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3705,10 +3705,6 @@ _nenhum item encontrado_
 - **taxaPositiva(dados?: ResumoAtividade)** — `src/data/analyticsData.ts`
   ```
   const total = dados?.totais.interacoes ?? 0; if (total === 0) return 0; const positivas = (dados?.por_sentimento ?? []) .filter(s => s.sentimento === 'positivo' || s.sentimento === 'positive') .reduce((soma, s) => soma + s.total, 0); return Math.round((positivas / total) * 100);
-  ```
-- **generateAppreciationSuggestion(contactName: string, discProfile: DiscProfileKey, daysSinceLast: number)** — `src/data/carnegieAppreciation.ts`
-  ```
-  const profile = APPRECIATION_BY_DISC[discProfile]; const preferredType = profile.preferredTypes[0]; const template = APPRECIATION_TEMPLATES[preferredType]; if (!template) return null; const urgency: 'low' | 'medium' | 'high' = daysSinceLast > APPRECIATION_GAP_THRESHOLDS.critical ? 'high' : daysSinceLast > APPRECIATION_GAP_THRESHOLDS.warning ? 'medium' : 'low'; return { contactId: '', // To be filled by caller contactName, type: preferredType, reason: `${contactName} não recebe apreciação há ${da …
   ```
 - **calculateCriticismScore(text: string)** — `src/data/carnegieCriticismDetector.ts`
   ```
