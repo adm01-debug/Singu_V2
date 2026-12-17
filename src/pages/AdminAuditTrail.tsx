@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { TrilhaAtividadesCard } from '@/components/atividades/TrilhaAtividadesCard';
 import { AuditDiffViewer } from '@/components/admin/AuditDiffViewer';
 import { AuditAnalyticsPanel } from '@/components/admin/AuditAnalyticsPanel';
 import { Card, CardContent } from '@/components/ui/card';
@@ -300,6 +301,9 @@ export default function AdminAuditTrail() {
             })
           )}
         </div>
+
+        {/* Trilha de `activities`: criação, alteração, exclusão e acesso a cadastro (LGPD). */}
+        <TrilhaAtividadesCard escopo={{ tipo: 'global' }} titulo="Trilha de atividades e acessos" limite={100} />
       </div>
     </AdminLayout>
   );
