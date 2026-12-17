@@ -41,3 +41,25 @@ Os grupos podem citar um mesmo ID: segurança, contrato e UX avaliam riscos dife
 - [Contratos frontend/backend](MATRIZ_RECONCILIADA_20261012_CONTRATOS.md)
 - [Edge Functions](MATRIZ_RECONCILIADA_20261012_EDGE.md)
 - [Banco, migrations, CI e operação](MATRIZ_RECONCILIADA_20261012_BANCO_CI.md)
+
+---
+
+## Verificação dos 8 itens da ordem de execução — 17/12/2026
+
+Reavaliação contra `main` @ `0dc604546` (código) e produção
+`pgxfvjmuubtbowutlide`. Cada item foi conferido no código-fonte e, quando
+aplicável, no banco — não apenas na documentação.
+
+| # | Item | Estado em 17/12/2026 | Evidência |
+| --- | --- | --- | --- |
+| 1 | Reconciliar histórico de migrations | **PARCIAL** — 47 versões remotas sem arquivo local ainda pendentes | ver `docs/auditoria/` e o ledger de produção |
+| 2 | SEC-6 — bloquear URLs privadas/reservadas, IPv6 mapeado | **RESOLVIDO no código** | `supabase/functions/_shared/safe-http.ts` usa `ipaddr.process()` (normaliza `::ffff:127.0.0.1` para IPv4 antes de classificar) e exige `range() === "unicast"`; recusa protocolo não-http(s), credenciais na URL e porta 0; resolve A **e** AAAA e bloqueia se qualquer endereço não for público. Testes em `safe-http_test.ts` (189 linhas). Usado por `connection-tester`, `lead-score-threshold-runner` e `lux-trigger`. Risco residual de DNS rebinding/egress permanece documentado. |
+| 3 | A9 — enrollment/challenge de MFA em AAL1 | **RESOLVIDO no código** | `src/hooks/use2FA.ts` + `src/components/security/TwoFactorSetup.tsx`, com testes em `TwoFactorSetup.test.tsx` (enroll, challenge, verify, unenroll e caminho do fator reserva) |
+| 4 | A6 — proteção da `main` e gate de deploy | **RESOLVIDO na configuração** | API de proteção confirma `enforce_admins: true`, `allow_force_pushes: false`, `allow_deletions: false` e check obrigatório `build-and-test` |
+| 5 | Contratos ativos (RPCs, views) | **VERIFICADO por gate automatizado** | `tests/rls/canonical_contracts.sql` roda no job "Matriz RLS"; a #889 estende a cobertura |
+| 6 | X-02 — filas e mensagens (sent sem prova de entrega) | **PARCIAL** | `supabase/functions/_shared/notification-delivery.ts` centraliza a entrega; a distinção `sent` × `entregue` segue como risco residual |
+| 7 | UX — métricas inventadas, handlers e rotas | **RESOLVIDO no que era verificável** | `Observability.tsx` tem rota (`AppRoutes.tsx:269`); os `Math.random()` restantes são legítimos (sorteio de conteúdo Carnegie, ID de arquivo de voz, partículas visuais), não métricas inventadas |
+| 8 | Reconstrução/operação (ledger, replay, Deno no CI) | **PARCIAL** | Deno e o gate RLS entram no CI pela #889; o replay do histórico do ledger segue pendente |
+
+`NÃO VERIFICADO NO RUNTIME` continua sendo o status de itens que exigem execução
+autenticada (fluxos de interface e entrega real de mensagens).
