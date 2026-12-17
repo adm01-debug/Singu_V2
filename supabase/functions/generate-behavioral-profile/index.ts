@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { guardBody, scopedCorsHeaders, requireCronCaller, timingSafeStringEqual } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
     const LOVABLE_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
     if (!LOVABLE_API_KEY) return jsonWithCors({ error: 'DEEPSEEK_API_KEY ausente' }, 500);
 
-    const model = 'google/gemini-2.5-flash';
+    const model = openRouterModel();
     const aiResp = await fetchAI('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {

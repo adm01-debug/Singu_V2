@@ -7,7 +7,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { z } from "npm:zod@3.23.8";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -149,7 +149,7 @@ Deno.serve(async (req) => {
         "x-trace-id": traceId
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model,
         messages,
         temperature: 0.7,
         max_tokens: 1500,

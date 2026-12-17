@@ -8,7 +8,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20 });
 
@@ -121,6 +121,7 @@ Deno.serve(async (req) => {
   }
 
   const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+  const model = openRouterModel();
   if (!LOVABLE_API_KEY) return jsonError("API key não configurada", 500, req);
 
   const prompt = `Você é um assistente CRM. Analise esta thread de emails (${interactions.length} mensagens) e gere resumo estruturado em JSON.
@@ -150,7 +151,7 @@ Responda APENAS com JSON válido:
       Authorization: `Bearer ${LOVABLE_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "google/gemini-2.5-flash",
+      model,
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
       temperature: 0.3,
@@ -196,7 +197,7 @@ Responda APENAS com JSON válido:
         action_items: parsedAI.action_items ?? [],
         sentiment: parsedAI.sentiment ?? null,
         next_steps: parsedAI.next_steps ?? [],
-        generated_by_model: "google/gemini-2.5-flash",
+        generated_by_model: model,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "user_id,thread_key" },
