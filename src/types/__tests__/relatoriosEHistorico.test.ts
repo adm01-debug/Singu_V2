@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ENTRADA_VAZIA,
   descricaoDoFiltro,
+  entradaDoRelatorio,
   montarQueryConfig,
   problemasDoRelatorio,
 } from '@/types/relatoriosSalvos';
@@ -42,6 +43,41 @@ describe('query_config dos relatórios', () => {
   it('exige nome de verdade, que o NOT NULL do banco não garante', () => {
     expect(problemasDoRelatorio({ ...ENTRADA_VAZIA, name: '  ' })).toHaveLength(1);
     expect(problemasDoRelatorio({ ...ENTRADA_VAZIA, name: 'Empresas ativas' })).toHaveLength(0);
+  });
+
+  it('reabre um relatório salvo no formulário e volta ao mesmo query_config', () => {
+    const salvo = {
+      id: 'r1',
+      name: 'Gráficas ativas',
+      description: null,
+      report_type: 'table',
+      is_public: true,
+      owner_name: 'Ana',
+      run_count: 0,
+      last_run_at: null,
+    };
+    const entrada = entradaDoRelatorio(salvo, { status: 'ativo', segment: 'gráfica' });
+    expect(entrada).toEqual({
+      name: 'Gráficas ativas',
+      description: '',
+      report_type: 'table',
+      status: 'ativo',
+      segment: 'gráfica',
+      is_public: true,
+    });
+    expect(montarQueryConfig(entrada)).toEqual({ status: 'ativo', segment: 'gráfica' });
+  });
+
+  it('valor fora do conhecido no relatório salvo cai no padrão do formulário', () => {
+    const salvo = {
+      id: 'r2', name: 'X', description: 'd', report_type: 'outro', is_public: null,
+      owner_name: null, run_count: null, last_run_at: null,
+    };
+    const entrada = entradaDoRelatorio(salvo, { status: 'arquivado' });
+    expect(entrada.status).toBe('todos');
+    expect(entrada.report_type).toBe('summary');
+    expect(entrada.is_public).toBe(false);
+    expect(montarQueryConfig(entrada)).toEqual({});
   });
 });
 
