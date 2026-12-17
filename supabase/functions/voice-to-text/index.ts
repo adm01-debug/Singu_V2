@@ -90,6 +90,7 @@ Deno.serve(async (req) => {
       throw new Error('DEEPSEEK_API_KEY is not configured');
     }
 
+    const model = openRouterModel();
     const response = await fetchAI('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {

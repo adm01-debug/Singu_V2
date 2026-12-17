@@ -82,6 +82,7 @@ Deno.serve(async (req) => {
     }
     const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
 
+    const model = openRouterModel();
     // Step 1: Generate SQL from question
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
