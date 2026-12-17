@@ -2,14 +2,14 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/app/AppRoutes.tsx, src/app/lazyPages.tsx, src/components/layout/navegacao.ts, src/components/layout/MobileBottomNav.tsx e os imports de cada pagina)",
   "resumo": {
-    "urls": 160,
+    "urls": 161,
     "publicas": 12,
     "autenticadas": 1,
-    "protegidas": 108,
+    "protegidas": 109,
     "admin": 39,
-    "itens_menu_sidebar": 81,
+    "itens_menu_sidebar": 82,
     "itens_menu_mobile": 12,
-    "hooks_distintos": 910,
+    "hooks_distintos": 915,
     "problemas": 2
   },
   "rotas": [
@@ -375,7 +375,8 @@
         "validate-access"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "snooze_reminder"
       ],
       "tabelas": [
         "activities",
@@ -2315,7 +2316,7 @@
           "rotulo": "Analytics"
         }
       ],
-      "arquivos_lidos": 249,
+      "arquivos_lidos": 250,
       "hooks": [
         {
           "nome": "useAccountChurnPrediction",
@@ -2678,6 +2679,10 @@
           "arquivo": "src/hooks/useVAKAnalysis.ts"
         },
         {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
+        },
+        {
           "nome": "useYoyComparison",
           "arquivo": "src/hooks/useReportsAnalytics.ts"
         }
@@ -2701,9 +2706,12 @@
         "batch_calculate_customer_health",
         "calculate_all_rfm",
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent"
+        "search_interactions_unaccent",
+        "snooze_reminder"
       ],
       "tabelas": [
         "activities",
@@ -2724,6 +2732,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "purchase_history",
         "push_subscriptions",
         "reframing_analysis",
@@ -2934,7 +2943,9 @@
         "validate-access"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read"
       ],
       "tabelas": [
         "alerts",
@@ -2948,6 +2959,7 @@
         "crm_objection_intelligence",
         "csat_surveys",
         "error_logs",
+        "notifications",
         "smart_notifications"
       ],
       "imports_quebrados": []
@@ -3351,7 +3363,7 @@
           "rotulo": "Calendário"
         }
       ],
-      "arquivos_lidos": 94,
+      "arquivos_lidos": 95,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -3516,6 +3528,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -3535,6 +3551,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent"
@@ -3554,6 +3572,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "role_permissions",
         "score_history",
         "smart_notifications",
@@ -4023,7 +4042,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 138,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4056,6 +4075,10 @@
         {
           "nome": "useAtualizarModeloDeGatilho",
           "arquivo": "src/hooks/useModelosDeGatilho.ts"
+        },
+        {
+          "nome": "useAtualizarRelatorio",
+          "arquivo": "src/hooks/useRelatoriosSalvos.ts"
         },
         {
           "nome": "useAuth",
@@ -4268,6 +4291,10 @@
         {
           "nome": "useWeeklyReport",
           "arquivo": "src/hooks/useWeeklyReport.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [
@@ -4292,6 +4319,8 @@
       "rpcs": [
         "has_role",
         "log_audit",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent"
@@ -4314,6 +4343,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "profiles",
         "push_subscriptions",
         "role_permissions",
@@ -4349,7 +4379,7 @@
           "rotulo": "Contatos"
         }
       ],
-      "arquivos_lidos": 153,
+      "arquivos_lidos": 154,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4594,6 +4624,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [
@@ -4615,6 +4649,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "restore_company",
         "restore_contact",
         "search_companies_unaccent",
@@ -4636,6 +4672,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "role_permissions",
         "score_history",
         "smart_notifications",
@@ -4657,7 +4694,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 205,
+      "arquivos_lidos": 206,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -5046,6 +5083,10 @@
         {
           "nome": "useVisitCheckins",
           "arquivo": "src/hooks/useVisitCheckins.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [
@@ -5086,6 +5127,7 @@
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent",
+        "snooze_reminder",
         "toggle_favorite"
       ],
       "tabelas": [
@@ -5497,6 +5539,10 @@
           "arquivo": "src/hooks/useVAKAnalysis.ts"
         },
         {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
+        },
+        {
           "nome": "useWhyScoreDrawerPreference",
           "arquivo": "src/hooks/useWhyScoreDrawerPreference.ts"
         }
@@ -5521,7 +5567,8 @@
         "has_role",
         "search_companies_unaccent",
         "search_contacts_unaccent",
-        "search_interactions_unaccent"
+        "search_interactions_unaccent",
+        "snooze_reminder"
       ],
       "tabelas": [
         "activities",
@@ -6154,7 +6201,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 79,
+      "arquivos_lidos": 80,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -6303,6 +6350,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -6514,7 +6565,7 @@
           "rotulo": "Empresas"
         }
       ],
-      "arquivos_lidos": 160,
+      "arquivos_lidos": 161,
       "hooks": [
         {
           "nome": "useActionToast",
@@ -6787,6 +6838,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -6806,6 +6861,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "restore_company",
         "restore_contact",
         "search_companies_unaccent",
@@ -6827,6 +6884,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "role_permissions",
         "score_history",
         "smart_notifications",
@@ -6848,7 +6906,7 @@
         "companyId"
       ],
       "menu": [],
-      "arquivos_lidos": 89,
+      "arquivos_lidos": 90,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -7005,6 +7063,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -7063,7 +7125,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 223,
+      "arquivos_lidos": 224,
       "hooks": [
         {
           "nome": "useAccountChurnPrediction",
@@ -7544,6 +7606,10 @@
         {
           "nome": "useVendedores",
           "arquivo": "src/hooks/useBibliotecaRelatorios.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [
@@ -7598,6 +7664,7 @@
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent",
+        "snooze_reminder",
         "toggle_favorite",
         "toggle_note_pin",
         "update_company_status",
@@ -7657,7 +7724,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 80,
+      "arquivos_lidos": 81,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -7814,6 +7881,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -8408,7 +8479,7 @@
           "rotulo": "Funil de vendas"
         }
       ],
-      "arquivos_lidos": 82,
+      "arquivos_lidos": 83,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -8569,6 +8640,10 @@
         {
           "nome": "useVazamentosFunil",
           "arquivo": "src/hooks/useVazamentosFunil.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -8807,7 +8882,10 @@
         "validate-access"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
+        "snooze_reminder"
       ],
       "tabelas": [
         "activities",
@@ -8820,6 +8898,7 @@
         "error_logs",
         "interactions",
         "metaprogram_analysis",
+        "notifications",
         "smart_notifications",
         "vak_analysis_history"
       ],
@@ -8846,7 +8925,7 @@
           "rotulo": "Insights"
         }
       ],
-      "arquivos_lidos": 136,
+      "arquivos_lidos": 137,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -9039,6 +9118,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -9062,6 +9145,8 @@
         "get_stale_companies",
         "get_top_companies_by_interactions",
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent"
@@ -9082,6 +9167,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "profiles",
         "role_permissions",
         "score_history",
@@ -9108,7 +9194,7 @@
           "rotulo": "Inteligência por ramo"
         }
       ],
-      "arquivos_lidos": 80,
+      "arquivos_lidos": 81,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -9265,6 +9351,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -9488,7 +9578,9 @@
         "validate-access"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read"
       ],
       "tabelas": [
         "ai_recommendation_audit_logs_v2",
@@ -9496,6 +9588,7 @@
         "churn_risk_scores",
         "csat_surveys",
         "error_logs",
+        "notifications",
         "smart_notifications"
       ],
       "imports_quebrados": []
@@ -9946,6 +10039,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [
@@ -9972,6 +10069,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent",
@@ -9998,6 +10097,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "objection_example_feedback",
         "role_permissions",
         "score_history",
@@ -10292,6 +10392,58 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/leads",
+      "componente": "Leads",
+      "arquivo": "src/pages/Leads.tsx",
+      "acesso": "protegida",
+      "mfa_setup_liberado": false,
+      "skeleton": null,
+      "redireciona": null,
+      "parametros": [],
+      "menu": [
+        {
+          "onde": "sidebar",
+          "secao": "Principal",
+          "rotulo": "Leads"
+        }
+      ],
+      "arquivos_lidos": 12,
+      "hooks": [
+        {
+          "nome": "useAtualizarStatusLead",
+          "arquivo": "src/hooks/useLeads.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useDebounce",
+          "arquivo": "src/hooks/useDebounce.ts"
+        },
+        {
+          "nome": "useDeviceDetection",
+          "arquivo": "src/hooks/useDeviceDetection.ts"
+        },
+        {
+          "nome": "useLeads",
+          "arquivo": "src/hooks/useLeads.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "detect-new-device",
+        "validate-access"
+      ],
+      "rpcs": [],
+      "tabelas": [
+        "error_logs",
+        "leads",
+        "vw_leads_full"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/lm/:slug",
       "componente": "PublicLeadMagnet",
       "arquivo": "src/pages/PublicLeadMagnet.tsx",
@@ -10405,7 +10557,9 @@
         "validate-access"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read"
       ],
       "tabelas": [
         "activities",
@@ -10416,6 +10570,7 @@
         "csat_surveys",
         "customer_health_scores",
         "error_logs",
+        "notifications",
         "smart_notifications"
       ],
       "imports_quebrados": []
@@ -10715,7 +10870,7 @@
           "rotulo": "Meu dia"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10762,6 +10917,10 @@
           "arquivo": "src/hooks/useSmartNotifications.ts"
         },
         {
+          "nome": "useSnoozeReminder",
+          "arquivo": "src/hooks/useTasks.ts"
+        },
+        {
           "nome": "useTeamUsers",
           "arquivo": "src/hooks/useTerritoryAssignments.ts"
         },
@@ -10773,6 +10932,7 @@
       "buckets": [],
       "edges": [
         "detect-new-device",
+        "external-data",
         "smart-notify",
         "validate-access"
       ],
@@ -10791,11 +10951,13 @@
         "recalculate_all_lead_scores",
         "recalculate_rfm_for_company",
         "set_sales_goal",
+        "snooze_reminder",
         "update_all_lead_scores",
         "update_goal_progress",
         "update_user_goals_progress"
       ],
       "tabelas": [
+        "activities",
         "companies",
         "contacts",
         "error_logs",
@@ -10989,7 +11151,7 @@
           "rotulo": "Network"
         }
       ],
-      "arquivos_lidos": 98,
+      "arquivos_lidos": 99,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -11154,6 +11316,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -11173,6 +11339,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent"
@@ -11192,6 +11360,7 @@
         "interactions",
         "metaprogram_analysis",
         "notification_preferences",
+        "notifications",
         "role_permissions",
         "score_history",
         "smart_notifications",
@@ -11217,7 +11386,7 @@
           "rotulo": "Análise PNL"
         }
       ],
-      "arquivos_lidos": 129,
+      "arquivos_lidos": 130,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -11402,6 +11571,10 @@
         {
           "nome": "useVAKAnalysis",
           "arquivo": "src/hooks/useVAKAnalysis.ts"
+        },
+        {
+          "nome": "useWhatsNew",
+          "arquivo": "src/components/features/WhatsNewModal.tsx"
         }
       ],
       "buckets": [],
@@ -11421,6 +11594,8 @@
       ],
       "rpcs": [
         "has_role",
+        "mark_all_notifications_read",
+        "mark_notification_read",
         "search_companies_unaccent",
         "search_contacts_unaccent",
         "search_interactions_unaccent"
@@ -11441,6 +11616,7 @@
         "metaprogram_analysis",
         "nlp_feedback",
         "notification_preferences",
+        "notifications",
         "reframing_analysis",
         "role_permissions",
         "score_history",
@@ -13912,7 +14088,9 @@
         "external-data",
         "validate-access"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "snooze_reminder"
+      ],
       "tabelas": [
         "activities",
         "companies",
@@ -14402,6 +14580,12 @@
         "chave": "principal",
         "rotulo": "Contatos",
         "url": "/contatos"
+      },
+      {
+        "secao": "Principal",
+        "chave": "principal",
+        "rotulo": "Leads",
+        "url": "/leads"
       },
       {
         "secao": "Principal",
@@ -15369,10 +15553,22 @@
         "/qualidade-cadastro"
       ]
     },
+    "useAtualizarRelatorio": {
+      "arquivo": "src/hooks/useRelatoriosSalvos.ts",
+      "rotas": [
+        "/configuracoes"
+      ]
+    },
     "useAtualizarStatusEvento": {
       "arquivo": "src/hooks/useEventoStatus.ts",
       "rotas": [
         "/central-notificacoes"
+      ]
+    },
+    "useAtualizarStatusLead": {
+      "arquivo": "src/hooks/useLeads.ts",
+      "rotas": [
+        "/leads"
       ]
     },
     "useAtualizarStatusOportunidade": {
@@ -15473,6 +15669,7 @@
         "/lead-scoring",
         "/lead-scoring/automations",
         "/lead-scoring/config",
+        "/leads",
         "/mapa-empresas",
         "/marketing",
         "/marketing/forms/:id",
@@ -16909,6 +17106,7 @@
         "/contatos",
         "/contatos/:id/ficha-360",
         "/interacoes",
+        "/leads",
         "/minha-carteira",
         "/nlp-analytics",
         "/relatorios-agendados"
@@ -17199,6 +17397,7 @@
         "/lead-scoring",
         "/lead-scoring/automations",
         "/lead-scoring/config",
+        "/leads",
         "/mapa-empresas",
         "/marketing",
         "/marketing/forms/:id",
@@ -18551,6 +18750,12 @@
       "arquivo": "src/hooks/useGamification.ts",
       "rotas": [
         "/metas"
+      ]
+    },
+    "useLeads": {
+      "arquivo": "src/hooks/useLeads.ts",
+      "rotas": [
+        "/leads"
       ]
     },
     "useLembretesPendentes": {
@@ -20659,6 +20864,12 @@
         "/sms-marketing"
       ]
     },
+    "useSnoozeReminder": {
+      "arquivo": "src/hooks/useTasks.ts",
+      "rotas": [
+        "/meu-dia"
+      ]
+    },
     "useSocialInsights": {
       "arquivo": "src/hooks/useSocialInsights.ts",
       "rotas": [
@@ -21454,6 +21665,28 @@
       "arquivo": "src/hooks/useWhatsAppImport.ts",
       "rotas": [
         "/whatsapp/importar"
+      ]
+    },
+    "useWhatsNew": {
+      "arquivo": "src/components/features/WhatsNewModal.tsx",
+      "rotas": [
+        "/analytics",
+        "/calendario",
+        "/configuracoes",
+        "/contatos",
+        "/contatos/:id",
+        "/contatos/:id/ficha-360",
+        "/design-system",
+        "/empresas",
+        "/empresas/:companyId/analytics",
+        "/empresas/:id",
+        "/empresas/lixeira",
+        "/funil-vendas",
+        "/insights",
+        "/inteligencia-ramos",
+        "/interacoes",
+        "/network",
+        "/nlp-analytics"
       ]
     },
     "useWhitespaceOpportunities": {
