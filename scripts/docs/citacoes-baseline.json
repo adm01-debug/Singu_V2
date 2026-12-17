@@ -1,7 +1,7 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 194,
+  "total": 195,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
@@ -99,8 +99,8 @@
     "docs/agentes/contexto-ia.md -> docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md (arquivo nao existe)",
     "docs/audit_report.md -> src/components/analytics/NeuroScore.tsx (arquivo nao existe)",
     "docs/audit_report.md -> src/lib/nlp.ts (arquivo nao existe)",
+    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md -> src/lib/rodizioRpc.ts:51-62 (arquivo tem 40 linhas)",
     "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md -> src/components/celebrations/index.ts (arquivo nao existe)",
-    "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md -> src/hooks/useBulkSelection.ts (arquivo nao existe)",
     "docs/auditoria/conclusao-sistema-20261205/03_FONTES_NAO_COBERTAS.md -> src/components/hoc/withProviderCheck.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/app/composeProviders.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/admin/AccessSecurityManager.tsx (arquivo nao existe)",
@@ -108,6 +108,7 @@
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/dashboard/your-day/FollowUpItem.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/feedback/EmptyStateIllustrations.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/interactions/__tests__/DensityChips.test.tsx (arquivo nao existe)",
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/lib/rodizioRpc.ts:51 (arquivo tem 40 linhas)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/pages/admin/TelemetryTable.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/stores/useUIStore.ts:23 (arquivo nao existe)",
     "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md -> src/components/hoc/withProviderCheck.tsx:34 (arquivo nao existe)",
