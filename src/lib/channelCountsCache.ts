@@ -53,13 +53,3 @@ export function getChannelCountsCached<T extends { type?: string | null; channel
   }
   return value;
 }
-
-/** Limpa o cache (útil para testes). */
-export function clearChannelCountsCache(): void {
-  cache.clear();
-}
-
-/** Tamanho atual do cache (útil para testes). */
-export function channelCountsCacheSize(): number {
-  return cache.size;
-}

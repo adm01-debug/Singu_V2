@@ -249,59 +249,6 @@ export const EQ_KEYWORDS: Record<EQPillar, { positive: string[]; negative: strin
 };
 
 // ============================================
-// LEVEL THRESHOLDS AND INFO
-// ============================================
-export const EQ_LEVEL_INFO: Record<EQLevel, {
-  name: string;
-  namePt: string;
-  range: [number, number];
-  color: string;
-  bgColor: string;
-  description: string;
-}> = {
-  low: {
-    name: 'Low',
-    namePt: 'Baixo',
-    range: [0, 25],
-    color: 'text-destructive',
-    bgColor: 'bg-destructive/10',
-    description: 'Área com significativo potencial de desenvolvimento'
-  },
-  developing: {
-    name: 'Developing',
-    namePt: 'Em Desenvolvimento',
-    range: [26, 45],
-    color: 'text-warning',
-    bgColor: 'bg-warning/10',
-    description: 'Mostra consciência básica, com espaço para crescimento'
-  },
-  moderate: {
-    name: 'Moderate',
-    namePt: 'Moderado',
-    range: [46, 65],
-    color: 'text-warning',
-    bgColor: 'bg-warning/10',
-    description: 'Competência adequada para a maioria das situações'
-  },
-  high: {
-    name: 'High',
-    namePt: 'Alto',
-    range: [66, 85],
-    color: 'text-success',
-    bgColor: 'bg-success/10',
-    description: 'Demonstra forte capacidade nesta área'
-  },
-  exceptional: {
-    name: 'Exceptional',
-    namePt: 'Excepcional',
-    range: [86, 100],
-    color: 'text-secondary',
-    bgColor: 'bg-secondary/10',
-    description: 'Domínio excepcional, potencial para mentoria'
-  }
-};
-
-// ============================================
 // SALES IMPLICATIONS BY EQ PROFILE
 // ============================================
 export const EQ_SALES_STRATEGIES: Record<EQPillar, {

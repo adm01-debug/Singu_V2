@@ -20,17 +20,3 @@ export function newTraceId(): string {
 
 /** Header padrão para propagação. */
 export const TRACE_HEADER_NAME = TRACE_HEADER;
-
-/**
- * Wrapper para enriquecer headers de fetch/invoke com trace ID.
- * Reusa trace existente se fornecido, senão gera novo.
- */
-export function withTraceHeaders(
-  headers: Record<string, string> = {},
-  traceId?: string,
-): Record<string, string> {
-  return {
-    ...headers,
-    [TRACE_HEADER]: traceId || newTraceId(),
-  };
-}

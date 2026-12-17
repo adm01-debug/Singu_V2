@@ -13,15 +13,6 @@
  */
 import { supabase } from '@/integrations/supabase/client';
 
-/** Nome das views/tabelas novas do rodízio ainda não presentes nos tipos gerados. */
-export type RodizioTable =
-  | 'vw_rodizio_carga_closers'
-  | 'vw_rodizio_carga_sdrs'
-  | 'vw_rodizio_execucoes'
-  | 'vw_rodizio_bloqueios'
-  | 'vw_rodizio_kpis'
-  | 'rodizio_distribuicao_staging';
-
 /** Nome das RPCs novas do rodízio ainda não presentes nos tipos gerados. */
 export type RodizioRpc =
   | 'rodizio_sugerir_distribuicao'
@@ -31,21 +22,6 @@ export type RodizioRpc =
   | 'rodizio_reverter_execucao'
   | 'rodizio_closer_executar'
   | 'rodizio_sdr_executar';
-
-/**
- * `supabase.from(...)` para views/tabelas do rodízio ainda fora dos tipos
- * gerados. Preserva o tipo de retorno do cliente e limita o cast ao nome
- * tipagem completa do `PostgrestQueryBuilder` aqui à mão, o que quebraria
- * assim que os tipos forem regenerados. Os hooks fazem `as unknown as T`
- * no retorno de `.select(...)` para recuperar tipagem no nível de uso.
- */
-export function rodizioFrom(table: RodizioTable): ReturnType<typeof supabase.from> {
-  return (
-    supabase.from as unknown as (
-      tableName: string,
-    ) => ReturnType<typeof supabase.from>
-  )(table);
-}
 
 /** `supabase.rpc(...)` para as RPCs do rodízio ainda fora dos tipos gerados. */
 export async function callRodizioRpc<T = unknown>(

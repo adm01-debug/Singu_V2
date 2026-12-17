@@ -52,12 +52,3 @@ export function writeAppliedCanais(canais: string[], userId?: string): void {
     /* noop */
   }
 }
-
-export function clearAppliedCanais(userId?: string): void {
-  try {
-    if (typeof localStorage === 'undefined') return;
-    localStorage.removeItem(scopedKey(userId));
-  } catch {
-    /* noop */
-  }
-}

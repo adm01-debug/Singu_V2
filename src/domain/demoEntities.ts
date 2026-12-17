@@ -102,6 +102,3 @@ export const DEMO_CONTACT: Contact = {
   updatedAt: new Date(),
   behavior: DEMO_BEHAVIOR
 };
-
-// Export temperament for direct access
-export const DEMO_TEMPERAMENT_PROFILE = DEMO_TEMPERAMENT;

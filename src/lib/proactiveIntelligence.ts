@@ -78,16 +78,3 @@ export const NEURO_BRAIN_HOOKS: Record<string, { trigger: string; approach: stri
   limbic: { trigger: 'Conexão emocional + pertencimento', approach: 'Conectar com histórias e valores pessoais' },
   neocortex: { trigger: 'Dados + lógica comprovada', approach: 'Apresentar evidências e comparativos racionais' },
 };
-
-export const CARNEGIE_PRINCIPLES: string[] = [
-  'Demonstre interesse genuíno',
-  'Sorria e use o nome da pessoa',
-  'Deixe a outra pessoa falar',
-  'Fale sobre interesses do outro',
-  'Faça a pessoa se sentir importante',
-  'Evite discussões e críticas',
-  'Admita erros rapidamente',
-  'Comece de forma amigável',
-  'Obtenha "sim" logo cedo',
-  'Apele para motivos nobres',
-];
