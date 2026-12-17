@@ -80,6 +80,7 @@ ${JSON.stringify(example_payload, null, 2)}
 
 Produza o mapeamento JSON conforme instruído.`;
 
+    const model = openRouterModel();
     const aiRes = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },

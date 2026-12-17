@@ -141,6 +141,7 @@ Deno.serve(async (req) => {
       ...(history || []).map(m => ({ role: m.role, content: m.content })),
     ];
 
+    const model = openRouterModel();
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {

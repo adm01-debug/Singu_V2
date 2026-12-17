@@ -159,6 +159,7 @@ Deno.serve(async (req) => {
       return jsonOk({ ...cached.response, cached: true }, req);
     }
 
+    const model = openRouterModel();
     // 2) Call Lovable AI gateway with tool calling
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
