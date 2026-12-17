@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ff1b4ba98` · branch `main` · 2026-12-17 02:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7c2724a22` · branch `main` · 2026-12-17 03:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6515,7 +6515,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5303 testes em 464 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5306 testes em 465 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6819,7 +6819,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
-| … +164 linhas — lista completa em `context.json` | | |
+| … +165 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

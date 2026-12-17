@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ff1b4ba98552402c58495b14e705dc53b19be85",
+  "commit": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
   "branch": "main",
-  "data_commit": "2026-12-17T02:32:55Z",
+  "data_commit": "2026-12-17T02:42:16Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7c2724",
+    "data": "2026-12-17",
+    "assunto": "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)"
+   },
    {
     "sha": "8ff1b4b",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "50e59fa",
     "data": "2026-12-15",
     "assunto": "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)"
-   },
-   {
-    "sha": "fcc5e43",
-    "data": "2026-12-15",
-    "assunto": "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)"
    }
   ],
-  "arquivos_mudados_7d": 594,
+  "arquivos_mudados_7d": 596,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -172,11 +172,11 @@
     "mudancas": 58
    },
    {
-    "pasta": "src/components/analytics",
-    "mudancas": 55
+    "pasta": ".lovable/memory/features",
+    "mudancas": 54
    },
    {
-    "pasta": ".lovable/memory/features",
+    "pasta": "src/components/analytics",
     "mudancas": 54
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5001,
-  "arquivos_codigo": 3043,
-  "linhas_codigo": 531708,
+  "arquivos_total": 5002,
+  "arquivos_codigo": 3044,
+  "linhas_codigo": 531759,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 592,
   "migrations": 1319,
   "cron_jobs": 66,
-  "testes": 508,
+  "testes": 509,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 194
@@ -687,8 +687,8 @@
    "linhas": 1011
   },
   "src/components": {
-   "arquivos": 1231,
-   "linhas": 176403
+   "arquivos": 1232,
+   "linhas": 176454
   },
   "src/config": {
    "arquivos": 1,

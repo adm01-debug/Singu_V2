@@ -7548,14 +7548,15 @@
   {
    "modulo": "components/keyboard",
    "arquivos": 2,
-   "testes": 0,
-   "linhas": 366,
+   "testes": 1,
+   "linhas": 387,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useKeyboardShortcutsEnhanced",
+    "useScopedShortcut",
     "useVimNavigation"
    ],
    "hooks_definidos": [],

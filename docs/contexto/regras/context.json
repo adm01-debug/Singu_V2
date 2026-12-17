@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8ff1b4ba98552402c58495b14e705dc53b19be85",
+  "sha": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 02:59 UTC",
-  "files_total": 5107,
-  "code_files": 4578,
-  "code_lines": 644659
+  "generated_at": "2026-12-17 03:23 UTC",
+  "files_total": 5108,
+  "code_files": 4579,
+  "code_lines": 644710
  },
  "version": "1.3.2",
- "facts_hash": "37ce3ac1251b66e0",
+ "facts_hash": "c0746c86816e1071",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1538,
-   ".tsx": 1494,
+   ".tsx": 1495,
    ".ts": 1319,
    ".mjs": 130,
    ".py": 81,
@@ -191162,7 +191162,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -193720,7 +193720,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "/contatos/:id",
@@ -198541,7 +198541,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1231,
+  "components_count": 1232,
   "hooks": [
    {
     "name": "useContacts",
@@ -203748,8 +203748,8 @@
   },
   {
    "module": "src/components",
-   "files": 1231,
-   "lines": 176403,
+   "files": 1232,
+   "lines": 176454,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -285413,6 +285413,18 @@
    {
     "file": "src/components/interactions/insights/__tests__/weekUtils.test.ts",
     "name": "retorna estrutura vazia para data null/undefined"
+   },
+   {
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    "name": "cheatsheet — atalhos registrados pela página"
+   },
+   {
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    "name": "converte e remove duplicados do mesmo atalho"
+   },
+   {
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    "name": "mostra o atalho enquanto a página o mantém registrado e some quando ela sai"
    },
    {
     "file": "src/components/layout/Header.search.test.tsx",
@@ -424806,8 +424818,9 @@
   },
   "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx": {
    "path": "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-   "lines": 251,
+   "lines": 272,
    "exports": [
+    "function atalhosDaPagina",
     "const KeyboardShortcutsCheatsheet",
     "function KeyboardShortcutsButton"
    ],
@@ -424822,6 +424835,16 @@
    "exports": [
     "function KeyboardShortcutsDialogEnhanced",
     "function ShortcutHint"
+   ]
+  },
+  "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx": {
+   "path": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "cheatsheet — atalhos registrados pela página",
+    "converte e remove duplicados do mesmo atalho",
+    "mostra o atalho enquanto a página o mantém registrado e some quando ela sai"
    ]
   },
   "src/components/layout/AppLayout.tsx": {
@@ -495632,10 +495655,20 @@
   }
  },
  "git": {
-  "sha": "8ff1b4ba98552402c58495b14e705dc53b19be85",
+  "sha": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e7c2724",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)",
+    "files": [
+     "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+     "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx"
+    ]
+   },
    {
     "sha": "8ff1b4b",
     "date": "2026-12-16",
@@ -495987,19 +496020,6 @@
      "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
      "tests/rls/contact_cadence_audit_interactions_audit_admin.sql"
     ]
-   },
-   {
-    "sha": "47d0cb7",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)",
-    "files": [
-     "src/hooks/useUnifiedHistory.ts",
-     "src/hooks/useWhatsAppImport.ts",
-     "src/lib/__tests__/storageUrls.test.ts",
-     "src/lib/storageUrls.ts",
-     "supabase/migrations/20261212090000_normaliza_caminhos_de_arquivo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -496044,6 +496064,14 @@
     2
    ],
    [
+    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+    1
+   ],
+   [
+    "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    1
+   ],
+   [
     "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
     1
    ],
@@ -496073,14 +496101,6 @@
    ],
    [
     "src/components/meu-dia/LembretesPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/meuDia.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useMeuDia.ts",
     1
    ]
   ]

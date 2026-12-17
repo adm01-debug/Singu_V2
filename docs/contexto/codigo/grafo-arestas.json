@@ -6422,6 +6422,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/keyboardShortcutRegistry.ts",
    "src/lib/utils.ts"
   ],
   "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx": [

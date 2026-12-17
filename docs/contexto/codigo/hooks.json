@@ -13825,13 +13825,14 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/interactions/insights/SentimentDistributionChart.tsx",
+    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
     "src/hooks/useFicha360FilterShortcuts.ts",
     "src/pages/interacoes/InteracoesContent.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/pages/analytics/useAnalyticsActions.ts",
