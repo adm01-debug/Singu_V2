@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { BASE_TABLE_DENSITY_KEY, notifyDensityChange } from '@/contexts/DensityContext';
 
 export type GlobalDensity = 'comfortable' | 'compact';
 
@@ -19,6 +20,7 @@ function readInitial(storageKey: string): GlobalDensity {
 export function useGlobalDensity() {
   const { user } = useAuth();
   const storageKey = `${BASE_STORAGE_KEY}-${user?.id ?? 'anon'}`;
+  const listKey = `${BASE_TABLE_DENSITY_KEY}-${user?.id ?? 'anon'}`;
   const [density, setDensity] = useState<GlobalDensity>('comfortable');
 
   useEffect(() => {
@@ -31,10 +33,14 @@ export function useGlobalDensity() {
     else root.classList.remove(CLASS_NAME);
     try {
       window.localStorage.setItem(storageKey, density);
+      // As listas (useListDensity) leem a própria chave; sem esta escrita o toggle
+      // global nunca chegava a elas e ficavam sempre no modo confortável.
+      window.localStorage.setItem(listKey, density);
     } catch {
       /* noop */
     }
-  }, [density, storageKey]);
+    notifyDensityChange();
+  }, [density, storageKey, listKey]);
 
   const toggle = useCallback(() => {
     setDensity((prev) => (prev === 'compact' ? 'comfortable' : 'compact'));

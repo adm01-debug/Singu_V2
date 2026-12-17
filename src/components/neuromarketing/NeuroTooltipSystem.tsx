@@ -166,55 +166,12 @@ const NeuroTooltip = ({
 // ============================================
 // CONVENIENCE COMPONENTS
 // ============================================
-export const BrainTooltip = ({ 
-  brain, 
-  children,
-  ...props 
-}: { brain: BrainSystem; children: React.ReactNode } & Partial<NeuroTooltipProps>) => (
-  <NeuroTooltip type="brain" concept={brain} {...props}>
-    {children}
-  </NeuroTooltip>
-);
-
-export const StimulusTooltip = ({ 
-  stimulus, 
-  children,
-  ...props 
-}: { stimulus: PrimalStimulus; children: React.ReactNode } & Partial<NeuroTooltipProps>) => (
-  <NeuroTooltip type="stimulus" concept={stimulus} {...props}>
-    {children}
-  </NeuroTooltip>
-);
-
 export const ChemicalTooltip = ({ 
   chemical, 
   children,
   ...props 
 }: { chemical: Neurochemical; children: React.ReactNode } & Partial<NeuroTooltipProps>) => (
   <NeuroTooltip type="chemical" concept={chemical} {...props}>
-    {children}
-  </NeuroTooltip>
-);
-
-export const CustomNeuroTooltip = ({ 
-  title, 
-  description, 
-  tips,
-  children,
-  ...props 
-}: { 
-  title: string; 
-  description: string; 
-  tips?: string[];
-  children: React.ReactNode;
-} & Partial<NeuroTooltipProps>) => (
-  <NeuroTooltip 
-    type="custom" 
-    customTitle={title}
-    customDescription={description}
-    customTips={tips}
-    {...props}
-  >
     {children}
   </NeuroTooltip>
 );

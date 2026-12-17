@@ -15,6 +15,7 @@ import { useGlobalDensity } from '@/hooks/useGlobalDensity';
 import { useAuth } from '@/hooks/useAuth';
 import { useRBAC } from '@/hooks/useRBAC';
 import { canAccessRoute } from '@/lib/routePermissions';
+import { useWhatsNew } from '@/components/features/WhatsNewModal';
 
 type Mode = 'navigate' | 'actions' | 'search' | 'ask';
 
@@ -57,6 +58,8 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
     },
     [navigate, close, user?.id],
   );
+
+  const { show: abrirNovidades } = useWhatsNew();
 
   const actions: CommandAction[] = useMemo(
     () => [
@@ -127,6 +130,16 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
         },
       },
       {
+        id: 'a-whats-new',
+        label: 'Novidades do sistema',
+        icon: Sparkles,
+        description: 'Rever o que mudou na última versão',
+        run: () => {
+          close();
+          abrirNovidades();
+        },
+      },
+      {
         id: 'a-open-search',
         label: 'Busca avançada (federada)',
         icon: Search,
@@ -151,7 +164,7 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
         },
       },
     ],
-    [navigate, close, toggleDensity, isCompact, onOpenLegacySearch, onOpenAsk],
+    [navigate, close, toggleDensity, isCompact, onOpenLegacySearch, onOpenAsk, abrirNovidades],
   );
 
   const visibleRoutes = useMemo(

@@ -187,18 +187,3 @@ export class ErrorBoundary extends Component<Props, State> {
     return children;
   }
 }
-
-// Wrapper component for easier use with hooks
-interface ErrorBoundaryWrapperProps {
-  children: ReactNode;
-  fallback?: ReactNode;
-  showDetails?: boolean;
-}
-
-export function WithErrorBoundary({ children, fallback, showDetails }: ErrorBoundaryWrapperProps) {
-  return (
-    <ErrorBoundary fallback={fallback} showDetails={showDetails}>
-      {children}
-    </ErrorBoundary>
-  );
-}

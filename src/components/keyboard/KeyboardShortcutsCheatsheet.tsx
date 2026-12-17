@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { getRegisteredShortcuts, subscribeShortcuts, type ScopedShortcut } from '@/lib/keyboardShortcutRegistry';
 
 interface Shortcut {
   keys: string[];
@@ -56,6 +57,22 @@ const shortcuts: Shortcut[] = [
   { keys: ['?'], description: 'Mostrar atalhos', category: 'Visualização' },
 ];
 
+/** Atalhos que a página aberta registrou via useScopedShortcut, no formato da lista. */
+// eslint-disable-next-line react-refresh/only-export-components -- conversor puro, exportado para teste
+export function atalhosDaPagina(registrados: ScopedShortcut[]): Shortcut[] {
+  const vistos = new Set<string>();
+  const lista: Shortcut[] = [];
+  for (const s of registrados) {
+    const keys = [s.ctrl ? 'Ctrl' : null, s.alt ? 'Alt' : null, s.shift ? 'Shift' : null, s.keys.toUpperCase()]
+      .filter((k): k is string => k !== null);
+    const chave = `${keys.join('+')}|${s.description}`;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    lista.push({ keys, description: s.description, category: 'Nesta página' });
+  }
+  return lista;
+}
+
 interface KeyboardShortcutsCheatsheetProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -67,6 +84,10 @@ export const KeyboardShortcutsCheatsheet = forwardRef<HTMLDivElement, KeyboardSh
 }, _ref) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [registrados, setRegistrados] = useState<ScopedShortcut[]>(() => getRegisteredShortcuts());
+
+  // Páginas registram e removem atalhos ao montar/desmontar; a lista acompanha.
+  useEffect(() => subscribeShortcuts(() => setRegistrados(getRegisteredShortcuts())), []);
   
   const open = controlledOpen ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
@@ -88,7 +109,7 @@ export const KeyboardShortcutsCheatsheet = forwardRef<HTMLDivElement, KeyboardSh
   }, [setOpen]);
 
   // Filter shortcuts based on search
-  const filteredShortcuts = shortcuts.filter(shortcut => {
+  const filteredShortcuts = [...atalhosDaPagina(registrados), ...shortcuts].filter(shortcut => {
     if (!searchTerm) return true;
     const search = searchTerm.toLowerCase();
     return (

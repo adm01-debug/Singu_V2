@@ -47,24 +47,6 @@ export function useModelosDeGatilho() {
   });
 }
 
-/** Um modelo pelo id — é o que `suggest_triggers_for_contact` devolve em `suggested_template_id`. */
-export function useModeloDeGatilho(id: string | null | undefined) {
-  return useQuery<ModeloDeGatilho | null>({
-    queryKey: [CHAVE, id],
-    enabled: Boolean(id),
-    staleTime: 2 * 60 * 1000,
-    queryFn: async () => {
-      const linhas = await lerRelacionamento('trigger_templates', {
-        colunas: COLUNAS,
-        filtros: [{ coluna: 'id', valor: id }],
-        limite: 1,
-      });
-      if (linhas.length === 0) return null;
-      return modeloDeGatilhoSchema.parse(linhas[0]);
-    },
-  });
-}
-
 function registroDaEntrada(entrada: EntradaDeModelo): Record<string, unknown> {
   return {
     trigger_type_id: entrada.trigger_type_id,
