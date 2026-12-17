@@ -35,7 +35,7 @@
    "modulo": "app",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 699,
+   "linhas": 701,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1059,6 +1059,7 @@
     "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
+    "useWhatsNew",
     "useWhatsappMessages",
     "useWhitespaceOpportunities",
     "useWhyScoreDrawerPreference",
@@ -1666,6 +1667,7 @@
     "singu_insert",
     "singu_query",
     "singu_update",
+    "snooze_reminder",
     "submit_public_csat_survey",
     "sync_bitrix_company",
     "sync_conversation_status",
@@ -2520,7 +2522,8 @@
     "vw_closing_score_alerts"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "snooze_reminder"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -3623,7 +3626,7 @@
    "modulo": "components/command",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 440,
+   "linhas": 453,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3633,7 +3636,9 @@
     "useDeviceDetection",
     "useErrorReporter",
     "useGlobalDensity",
-    "useRBAC"
+    "useListDensity",
+    "useRBAC",
+    "useWhatsNew"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -3667,6 +3672,7 @@
     "components/layout"
    ],
    "depende_de_modulos": [
+    "components/features",
     "components/ui",
     "hooks",
     "lib"
@@ -4101,6 +4107,7 @@
     "reschedule_followup",
     "reschedule_visit",
     "schedule_visit",
+    "snooze_reminder",
     "toggle_note_pin",
     "update_company_status",
     "update_deal_status",
@@ -4631,6 +4638,7 @@
     "persist_lead_score_results",
     "predict_churn",
     "seed_conversation_topics",
+    "snooze_reminder",
     "validate_behavioral_consistency"
    ],
    "buckets": [],
@@ -5459,7 +5467,8 @@
     "weekly_reports"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "snooze_reminder"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -6252,8 +6261,8 @@
   {
    "modulo": "components/features",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 191,
+   "testes": 1,
+   "linhas": 193,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6261,9 +6270,12 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter"
+    "useErrorReporter",
+    "useWhatsNew"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useWhatsNew"
+   ],
    "edges": [
     "validate-access"
    ],
@@ -6290,7 +6302,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "app"
+    "app",
+    "components/command"
    ],
    "depende_de_modulos": [
     "components/ui",
@@ -6476,7 +6489,9 @@
     "user_ui_preferences",
     "vak_analysis_history"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "snooze_reminder"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -7982,6 +7997,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -8165,6 +8181,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -8702,18 +8719,23 @@
    "modulo": "components/meu-dia",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 292,
+   "linhas": 301,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
+    "useAllTasks",
     "useAtualizarProgressoMetas",
     "useAuth",
     "useAvaliarRegrasAlerta",
     "useBuscaEmpresas",
     "useBuscaEntidade",
+    "useCompleteTask",
     "useConsolidarMetricasRfm",
+    "useContactTasks",
+    "useCreateTask",
+    "useDeleteTask",
     "useDeviceDetection",
     "useErrorReporter",
     "useGerarPrevisaoPipeline",
@@ -8722,23 +8744,30 @@
     "useMetasAcoes",
     "useMetasPessoais",
     "useMeuDiaAcoes",
+    "useOverdueTasks",
+    "usePendingTasks",
     "useRecalcularRfmEmpresa",
     "useRecalcularScoreLeads",
+    "useReopenTask",
     "useReunioesProximas",
     "useRodarRelatorio",
     "useRpcCatalog",
     "useRunRpc",
+    "useSnoozeReminder",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
     "useTerritoryAssignmentActions",
+    "useUpdateTask",
     "useVendedores"
    ],
    "hooks_definidos": [],
    "edges": [
+    "external-data",
     "validate-access"
    ],
    "tabelas": [
+    "activities",
     "companies",
     "contacts",
     "error_logs",
@@ -8763,6 +8792,7 @@
     "recalculate_all_lead_scores",
     "recalculate_rfm_for_company",
     "set_sales_goal",
+    "snooze_reminder",
     "update_all_lead_scores",
     "update_goal_progress",
     "update_user_goals_progress"
@@ -9318,6 +9348,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -9503,6 +9534,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -10648,7 +10680,7 @@
    "modulo": "components/pwa",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 521,
+   "linhas": 522,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12486,6 +12518,7 @@
     "useGlobalDensity",
     "useHapticFeedback",
     "useIsMobile",
+    "useListDensity",
     "useMotionSafe",
     "useReducedMotion",
     "useSidebar",
@@ -13177,7 +13210,8 @@
    "importado_por_outros_modulos": [
     "app",
     "components/interactions",
-    "components/navigation"
+    "components/navigation",
+    "hooks"
    ],
    "depende_de_modulos": [
     "hooks"
@@ -13374,7 +13408,7 @@
    "modulo": "hooks",
    "arquivos": 510,
    "testes": 30,
-   "linhas": 70590,
+   "linhas": 70610,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13931,6 +13965,7 @@
     "useLeaderboard",
     "useLeadsFullView",
     "useLembretesPendentes",
+    "useListDensity",
     "useLocalChurnRisks",
     "useLocalDay",
     "useLogDeAcessos",
@@ -15949,6 +15984,7 @@
     "singu_insert",
     "singu_query",
     "singu_update",
+    "snooze_reminder",
     "sync_bitrix_company",
     "sync_conversation_status",
     "toggle_favorite",
@@ -16537,6 +16573,7 @@
      "singu_insert",
      "singu_query",
      "singu_update",
+     "snooze_reminder",
      "sync_bitrix_company",
      "sync_conversation_status",
      "toggle_favorite",
@@ -16701,6 +16738,7 @@
     "components/filters",
     "components/triggers",
     "components/ui",
+    "contexts",
     "data",
     "domain",
     "hooks/approach",
@@ -16734,7 +16772,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 125,
+   "testes": 126,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -18671,6 +18709,7 @@
     "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
+    "useWhatsNew",
     "useWhatsappMessages",
     "useWhitespaceOpportunities",
     "useWhyScoreDrawerPreference",
@@ -19262,6 +19301,7 @@
     "singu_insert",
     "singu_query",
     "singu_update",
+    "snooze_reminder",
     "submit_public_csat_survey",
     "sync_bitrix_company",
     "sync_conversation_status",
@@ -20074,6 +20114,7 @@
     "useHapticFeedback",
     "useInteractionsAdvancedFilter",
     "useIsAdmin",
+    "useListDensity",
     "useMergeRecords",
     "useNavigationStack",
     "usePrefetch",
@@ -20662,7 +20703,9 @@
     "contacts",
     "error_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "snooze_reminder"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [

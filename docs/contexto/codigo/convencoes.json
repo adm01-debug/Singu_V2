@@ -12,7 +12,7 @@
   ],
   "hooks": [
    "src/hooks (491)",
-   "src/components (16)",
+   "src/components (17)",
    "src/stores (4)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (258)",
+   "co-localizado (__tests__) (260)",
    "co-localizado (*.test) (174)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)",
-   "docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)",
-   "fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)",
-   "docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)",
-   "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)"
+   "fix: modo compacto global passa a valer também para as listas (#897)",
+   "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)",
+   "feat: quem usa iPhone passa a ver como instalar o app (#895)",
+   "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)",
+   "feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)"
   ]
  },
  "pr_template": null,

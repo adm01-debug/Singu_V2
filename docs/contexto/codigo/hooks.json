@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 519,
+ "total": 520,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -101,6 +101,31 @@
     "src/pages/empresas/EmpresasContent.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/features/WhatsNewModal.tsx",
+   "hooks_exportados": [
+    "useWhatsNew"
+   ],
+   "linhas": 193,
+   "dominio": "components/features",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/app/lazyPages.tsx",
+    "src/components/command/GlobalCommandBar.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/feedback/AriaLiveRegion.tsx",
@@ -204,7 +229,7 @@
    "hooks_exportados": [
     "useShareTarget"
    ],
-   "linhas": 248,
+   "linhas": 249,
    "dominio": "components/pwa",
    "tabelas": [],
    "rpcs": [],
@@ -437,12 +462,13 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/interactions/InfiniteScrollSentinel.tsx",
-    "src/components/navigation/ScrollToTopButton.tsx"
+    "src/components/navigation/ScrollToTopButton.tsx",
+    "src/hooks/useGlobalDensity.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/contexts/NavigationStackContext.tsx",
@@ -7302,7 +7328,7 @@
    "hooks_exportados": [
     "useGlobalDensity"
    ],
-   "linhas": 45,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7318,7 +7344,7 @@
     "src/components/command/GlobalCommandBar.tsx",
     "src/components/ui/global-density-toggle.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGlobalSearch.ts",
@@ -8818,7 +8844,7 @@
     "useMeuDiaAcoes",
     "useReunioesProximas"
    ],
-   "linhas": 164,
+   "linhas": 175,
    "dominio": "hooks",
    "tabelas": [
     "meetings",
@@ -12610,10 +12636,12 @@
     "useSnoozeReminder",
     "useUpdateTask"
    ],
-   "linhas": 352,
+   "linhas": 355,
    "dominio": "hooks",
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "snooze_reminder"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -12622,7 +12650,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/analytics/ChurnPredictionPanel.tsx",
     "src/components/company-detail/QuickFollowUpGenerator.tsx",
@@ -12631,6 +12659,7 @@
     "src/components/ficha-360/ProximaAcaoCTA.tsx",
     "src/components/ficha-360/ProximoPassoQuickForm.tsx",
     "src/components/layout/SidebarPendingBadge.tsx",
+    "src/components/meu-dia/LembretesPanel.tsx",
     "src/pages/Inbox.tsx",
     "src/pages/Tarefas.tsx",
     "src/pages/tarefas/CreateTaskDialog.tsx",

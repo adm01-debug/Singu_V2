@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "989441d7f32b8ad0240194371352c5632c0372a3",
+  "sha": "8ff1b4ba98552402c58495b14e705dc53b19be85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 02:21 UTC",
-  "files_total": 5105,
-  "code_files": 4576,
-  "code_lines": 644538
+  "generated_at": "2026-12-17 02:59 UTC",
+  "files_total": 5107,
+  "code_files": 4578,
+  "code_lines": 644659
  },
  "version": "1.3.2",
- "facts_hash": "50a67ed3830c0c35",
+ "facts_hash": "37ce3ac1251b66e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1538,
-   ".tsx": 1492,
+   ".tsx": 1494,
    ".ts": 1319,
    ".mjs": 130,
    ".py": 81,
@@ -190378,6 +190378,7 @@
      "batch_calculate_customer_health",
      "calculate_all_rfm",
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 305
@@ -190456,7 +190457,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -190647,6 +190648,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 138
@@ -190832,6 +190834,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 133
@@ -190885,6 +190888,7 @@
     "rpc_transitive": [
      "has_role",
      "log_audit",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 195
@@ -191000,6 +191004,7 @@
      "evaluate_mql",
      "get_score_explicability",
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 369
@@ -191115,6 +191120,7 @@
      "evaluate_mql",
      "get_score_explicability",
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 369
@@ -191382,6 +191388,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 124
@@ -191521,6 +191528,7 @@
      "reschedule_followup",
      "reschedule_visit",
      "schedule_visit",
+     "snooze_reminder",
      "toggle_favorite",
      "toggle_note_pin",
      "update_company_status",
@@ -191652,6 +191660,7 @@
      "has_role",
      "restore_company",
      "restore_contact",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 224
@@ -191694,6 +191703,7 @@
      "has_role",
      "list_deleted_companies",
      "restore_company",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 124
@@ -191841,6 +191851,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 242
@@ -191945,6 +191956,7 @@
      "get_funnel_leakage_analysis",
      "get_reactivation_candidates",
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 128
@@ -192017,9 +192029,10 @@
      "validate-access"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "snooze_reminder"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -192101,6 +192114,7 @@
      "get_stale_companies",
      "get_top_companies_by_interactions",
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 190
@@ -192141,6 +192155,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 125
@@ -192239,6 +192254,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite",
      "track_email_click",
      "track_email_open"
@@ -192386,7 +192402,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -192466,6 +192482,7 @@
     "file": "src/pages/MeuDia.tsx",
     "component": "MeuDia",
     "tables_transitive": [
+     "activities",
      "companies",
      "contacts",
      "meetings",
@@ -192494,11 +192511,12 @@
      "recalculate_all_lead_scores",
      "recalculate_rfm_for_company",
      "set_sales_goal",
+     "snooze_reminder",
      "update_all_lead_scores",
      "update_goal_progress",
      "update_user_goals_progress"
     ],
-    "deps_count": 37
+    "deps_count": 40
    },
    {
     "path": "",
@@ -192579,6 +192597,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 196
@@ -192656,6 +192675,7 @@
     ],
     "rpc_transitive": [
      "has_role",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 143
@@ -192698,7 +192718,7 @@
      "mark_notification_read",
      "resolve_alerts_batch"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -193198,7 +193218,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -193476,7 +193496,9 @@
      "detect-new-device",
      "validate-access"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "snooze_reminder"
+    ],
     "deps_count": 33
    },
    {
@@ -193695,6 +193717,7 @@
      "has_role",
      "restore_company",
      "restore_contact",
+     "snooze_reminder",
      "toggle_favorite"
     ],
     "deps_count": 224
@@ -193854,6 +193877,7 @@
      "get_score_explicability",
      "has_role",
      "seed_conversation_topics",
+     "snooze_reminder",
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
@@ -198517,7 +198541,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1230,
+  "components_count": 1231,
   "hooks": [
    {
     "name": "useContacts",
@@ -198542,6 +198566,10 @@
    {
     "name": "useGroupExpansion",
     "file": "src/components/companies/CompanyGrouping.tsx"
+   },
+   {
+    "name": "useWhatsNew",
+    "file": "src/components/features/WhatsNewModal.tsx"
    },
    {
     "name": "useAriaLiveRegion",
@@ -203678,7 +203706,7 @@
   {
    "module": "src/app",
    "files": 9,
-   "lines": 1009,
+   "lines": 1011,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
@@ -203720,8 +203748,8 @@
   },
   {
    "module": "src/components",
-   "files": 1230,
-   "lines": 176353,
+   "files": 1231,
+   "lines": 176403,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204186,8 +204214,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 680,
-   "lines": 88531,
+   "files": 681,
+   "lines": 88600,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204530,6 +204558,7 @@
    "imports_modules": [
     "src/app",
     "src/components",
+    "src/contexts",
     "src/data",
     "src/domain",
     "src/integrations",
@@ -214408,6 +214437,9 @@
    ],
    "singu_update": [
     "src/hooks/useConsoleDados.ts"
+   ],
+   "snooze_reminder": [
+    "src/hooks/useTasks.ts"
    ],
    "sobrecarga": [
     "scripts/audit-ausentes.test.mjs"
@@ -224986,10 +225018,6 @@
    },
    {
     "file": "src/hooks/useTasks.ts",
-    "msg": "Erro ao adiar lembrete"
-   },
-   {
-    "file": "src/hooks/useTasks.ts",
     "msg": "Erro ao atualizar tarefa"
    },
    {
@@ -225007,6 +225035,14 @@
    {
     "file": "src/hooks/useTasks.ts",
     "msg": "Erro ao reabrir tarefa"
+   },
+   {
+    "file": "src/hooks/useTasks.ts",
+    "msg": "Lembrete não encontrado."
+   },
+   {
+    "file": "src/hooks/useTasks.ts",
+    "msg": "Não foi possível adiar o lembrete."
    },
    {
     "file": "src/hooks/useTasks.ts",
@@ -284347,6 +284383,14 @@
     "name": "confirma ausência somente após uma consulta bem-sucedida"
    },
    {
+    "file": "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx",
+    "name": "Novidades — reabrir sob demanda"
+   },
+   {
+    "file": "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx",
+    "name": "versão já vista não abre sozinha, e o disparador da barra de comandos reabre"
+   },
+   {
     "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
     "name": "ErrorBoundary — chunk desatualizado apos deploy"
    },
@@ -292491,6 +292535,18 @@
     "name": "percentual limitado a 0–100"
    },
    {
+    "file": "src/hooks/__tests__/meuDia.test.ts",
+    "name": "Meu dia — adiar lembrete"
+   },
+   {
+    "file": "src/hooks/__tests__/meuDia.test.ts",
+    "name": "lembrete futuro anda as horas pedidas a partir da própria data"
+   },
+   {
+    "file": "src/hooks/__tests__/meuDia.test.ts",
+    "name": "lembrete vencido vai para daqui a X horas, não para X horas depois da data antiga"
+   },
+   {
     "file": "src/hooks/__tests__/modelosWebhooks.test.ts",
     "name": "validarModelo"
    },
@@ -294641,6 +294697,18 @@
    {
     "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
     "name": "devolve o foco ao elemento anterior quando desativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+    "name": "densidade global chega às listas"
+   },
+   {
+    "file": "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+    "name": "alternar o toggle global muda a densidade lida pelas listas na mesma aba"
+   },
+   {
+    "file": "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+    "name": "preferência compacta salva continua compacta ao recarregar"
    },
    {
     "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
@@ -301529,6 +301597,10 @@
    {
     "file": "src/hooks/useForecasting.ts",
     "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useGlobalDensity.ts",
+    "call": "notifyDensityChange"
    },
    {
     "file": "src/hooks/useHealthAlerts.ts",
@@ -413044,7 +413116,7 @@
   },
   "src/app/lazyPages.tsx": {
    "path": "src/app/lazyPages.tsx",
-   "lines": 215,
+   "lines": 217,
    "exports": [
     "const AdminObservability",
     "const Analytics",
@@ -416225,7 +416297,7 @@
   },
   "src/components/command/GlobalCommandBar.tsx": {
    "path": "src/components/command/GlobalCommandBar.tsx",
-   "lines": 296,
+   "lines": 309,
    "exports": [
     "function GlobalCommandBar"
    ],
@@ -421841,9 +421913,10 @@
   },
   "src/components/features/WhatsNewModal.tsx": {
    "path": "src/components/features/WhatsNewModal.tsx",
-   "lines": 191,
+   "lines": 193,
    "exports": [
-    "function WhatsNewModal"
+    "function WhatsNewModal",
+    "function useWhatsNew"
    ],
    "params": [
     {
@@ -421857,6 +421930,18 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "hooks": [
+    "useWhatsNew"
+   ]
+  },
+  "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx": {
+   "path": "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "Novidades — reabrir sob demanda",
+    "versão já vista não abre sozinha, e o disparador da barra de comandos reabre"
    ]
   },
   "src/components/feedback/AriaLiveRegion.tsx": {
@@ -425538,7 +425623,7 @@
   },
   "src/components/meu-dia/LembretesPanel.tsx": {
    "path": "src/components/meu-dia/LembretesPanel.tsx",
-   "lines": 90,
+   "lines": 99,
    "exports": [
     "function LembretesPanel"
    ],
@@ -428070,7 +428155,7 @@
   },
   "src/components/pwa/NotificationAndMisc.tsx": {
    "path": "src/components/pwa/NotificationAndMisc.tsx",
-   "lines": 248,
+   "lines": 249,
    "exports": [
     "function UpdateAvailable",
     "function IOSInstallInstructions",
@@ -448888,7 +448973,7 @@
   },
   "src/hooks/useGlobalDensity.ts": {
    "path": "src/hooks/useGlobalDensity.ts",
-   "lines": 45,
+   "lines": 51,
    "exports": [
     "type GlobalDensity",
     "function useGlobalDensity"
@@ -448901,6 +448986,9 @@
    ],
    "hooks": [
     "useGlobalDensity"
+   ],
+   "side_effects": [
+    "notifyDensityChange"
    ]
   },
   "src/hooks/useGlobalSearch.ts": {
@@ -451523,7 +451611,7 @@
   },
   "src/hooks/useMeuDia.ts": {
    "path": "src/hooks/useMeuDia.ts",
-   "lines": 164,
+   "lines": 175,
    "exports": [
     "const PRIORIDADES_LEMBRETE",
     "const TIPOS_REUNIAO",
@@ -451534,6 +451622,7 @@
     "interface ReuniaoInput",
     "function validarReuniao",
     "function lembreteVencido",
+    "function horasParaAdiar",
     "function useLembretesPendentes",
     "function useReunioesProximas",
     "function useMeuDiaAcoes"
@@ -458601,7 +458690,7 @@
   },
   "src/hooks/useTasks.ts": {
    "path": "src/hooks/useTasks.ts",
-   "lines": 352,
+   "lines": 355,
    "exports": [
     "interface Task",
     "function usePendingTasks",
@@ -458616,14 +458705,18 @@
     "function useReopenTask",
     "function useSnoozeReminder"
    ],
+   "rpc": [
+    "snooze_reminder"
+   ],
    "errors": [
     "Data de vencimento inválida",
-    "Erro ao adiar lembrete",
     "Erro ao atualizar tarefa",
     "Erro ao concluir tarefa",
     "Erro ao criar tarefa",
     "Erro ao excluir tarefa",
     "Erro ao reabrir tarefa",
+    "Lembrete não encontrado.",
+    "Não foi possível adiar o lembrete.",
     "Título da tarefa é obrigatório"
    ],
    "status_values": [
@@ -462030,7 +462123,7 @@
   },
   "src/hooks/__tests__/meuDia.test.ts": {
    "path": "src/hooks/__tests__/meuDia.test.ts",
-   "lines": 66,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "Meu dia — lembretes e reuniões",
@@ -462042,7 +462135,10 @@
     "meta pessoal: tipo, período, alvo positivo e inteiro (exceto valor em R$)",
     "meta de vendas: inteiro e período coerente",
     "início do período: semana na segunda, mês, trimestre e ano",
-    "percentual limitado a 0–100"
+    "percentual limitado a 0–100",
+    "Meu dia — adiar lembrete",
+    "lembrete futuro anda as horas pedidas a partir da própria data",
+    "lembrete vencido vai para daqui a X horas, não para X horas depois da data antiga"
    ]
   },
   "src/hooks/__tests__/modelosWebhooks.test.ts": {
@@ -462960,6 +463056,16 @@
     "Shift+Tab no primeiro volta ao ultimo",
     "Escape chama onEscape",
     "devolve o foco ao elemento anterior quando desativa"
+   ]
+  },
+  "src/hooks/__tests__/useGlobalDensity.listas.test.tsx": {
+   "path": "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "densidade global chega às listas",
+    "alternar o toggle global muda a densidade lida pelas listas na mesma aba",
+    "preferência compacta salva continua compacta ao recarregar"
    ]
   },
   "src/hooks/__tests__/useLeadScoring.test.tsx": {
@@ -495526,10 +495632,53 @@
   }
  },
  "git": {
-  "sha": "989441d7f32b8ad0240194371352c5632c0372a3",
+  "sha": "8ff1b4ba98552402c58495b14e705dc53b19be85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8ff1b4b",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix: modo compacto global passa a valer também para as listas (#897)",
+    "files": [
+     "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+     "src/hooks/useGlobalDensity.ts"
+    ]
+   },
+   {
+    "sha": "894bac7",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)",
+    "files": [
+     "src/components/command/GlobalCommandBar.tsx",
+     "src/components/features/WhatsNewModal.tsx",
+     "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx"
+    ]
+   },
+   {
+    "sha": "1303583",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat: quem usa iPhone passa a ver como instalar o app (#895)",
+    "files": [
+     "src/app/lazyPages.tsx",
+     "src/components/pwa/NotificationAndMisc.tsx"
+    ]
+   },
+   {
+    "sha": "79b3715",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)",
+    "files": [
+     "src/components/meu-dia/LembretesPanel.tsx",
+     "src/hooks/__tests__/meuDia.test.ts",
+     "src/hooks/useMeuDia.ts",
+     "src/hooks/useTasks.ts"
+    ]
+   },
    {
     "sha": "989441d",
     "date": "2026-12-16",
@@ -495851,62 +496000,12 @@
      "src/lib/storageUrls.ts",
      "supabase/migrations/20261212090000_normaliza_caminhos_de_arquivo.sql"
     ]
-   },
-   {
-    "sha": "ae58708",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(ia): tipagem no parse de json de ferramenta (#849)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/ai-tool-json.ts",
-     "supabase/functions/_shared/ai-tool-json_test.ts",
-     "supabase/functions/demand-forecast/index.ts",
-     "supabase/functions/intent-pixel-snippet/index.ts",
-     "supabase/functions/intent-pixel-snippet/snippet.ts",
-     "supabase/functions/intent-pixel-snippet/snippet_test.ts",
-     "supabase/functions/objection-handler/index.ts",
-     "supabase/functions/visual-search/index.ts"
-    ]
-   },
-   {
-    "sha": "5300479",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
-    "files": [
-     ".github/workflows/fix-jwt-proxies-externas.yml",
-     ".github/workflows/monitoring-lint.yml",
-     ".github/workflows/restore-drill.yml",
-     ".github/workflows/rls-exposure-guard.yml"
-    ]
-   },
-   {
-    "sha": "3e165c9",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)",
-    "files": [
-     "supabase/functions/_shared/auth_test.ts"
-    ]
-   },
-   {
-    "sha": "42f9e80",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)",
-    "files": [
-     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
-     "supabase/migrations/20261209123000_barramento_painel_rpc.sql",
-     "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
-     "tests/rls/run.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    5
+    4
    ],
    [
     "src/pages/AdminAuditTrail.tsx",
@@ -495941,47 +496040,47 @@
     2
    ],
    [
-    "tests/rls/run.sh",
-    2
-   ],
-   [
-    "supabase/functions/objection-handler/index.ts",
-    2
-   ],
-   [
     "docs/RUNBOOK.md",
     2
    ],
    [
-    "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
-    2
-   ],
-   [
-    "src/components/relatorios/RelatoriosSalvosCard.tsx",
+    "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
     1
    ],
    [
-    "src/hooks/useRelatoriosSalvos.ts",
+    "src/hooks/useGlobalDensity.ts",
     1
    ],
    [
-    "src/types/__tests__/relatoriosEHistorico.test.ts",
+    "src/components/command/GlobalCommandBar.tsx",
     1
    ],
    [
-    "src/types/relatoriosSalvos.ts",
+    "src/components/features/WhatsNewModal.tsx",
     1
    ],
    [
-    "docs/auditoria/00_PLANO_MESTRE_AUDITORIA.md",
+    "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx",
     1
    ],
    [
-    "docs/lacunas/MATRIZ_RECONCILIADA_20261012.md",
+    "src/app/lazyPages.tsx",
     1
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
+    "src/components/pwa/NotificationAndMisc.tsx",
+    1
+   ],
+   [
+    "src/components/meu-dia/LembretesPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/meuDia.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useMeuDia.ts",
     1
    ]
   ]

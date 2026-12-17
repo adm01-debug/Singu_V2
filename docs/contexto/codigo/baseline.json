@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "989441d7f32b8ad0240194371352c5632c0372a3",
+  "commit": "8ff1b4ba98552402c58495b14e705dc53b19be85",
   "branch": "main",
-  "data_commit": "2026-12-17T01:58:16Z",
+  "data_commit": "2026-12-17T02:32:55Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8ff1b4b",
+    "data": "2026-12-17",
+    "assunto": "fix: modo compacto global passa a valer também para as listas (#897)"
+   },
+   {
+    "sha": "894bac7",
+    "data": "2026-12-17",
+    "assunto": "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)"
+   },
+   {
+    "sha": "1303583",
+    "data": "2026-12-17",
+    "assunto": "feat: quem usa iPhone passa a ver como instalar o app (#895)"
+   },
+   {
+    "sha": "79b3715",
+    "data": "2026-12-17",
+    "assunto": "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)"
+   },
    {
     "sha": "989441d",
     "data": "2026-12-17",
@@ -111,29 +131,9 @@
     "sha": "fcc5e43",
     "data": "2026-12-15",
     "assunto": "docs(runbook): consulta de P95 e colunas reais da query_telemetry (#870)"
-   },
-   {
-    "sha": "7868d76",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): DD-137 espera a janela de lock em vez de reprovar o gate (#863)"
-   },
-   {
-    "sha": "ec7eb58",
-    "data": "2026-12-15",
-    "assunto": "fix(db): whatsapp_phone_key volta a ser executavel por authenticated (#867)"
-   },
-   {
-    "sha": "f70ad73",
-    "data": "2026-12-15",
-    "assunto": "feat(lgpd): descadastro pelo WhatsApp vira fato no log de consentimento (#848)"
-   },
-   {
-    "sha": "52264db",
-    "data": "2026-12-15",
-    "assunto": "feat(admin): auditoria de cadência e interações visível ao admin (#856)"
    }
   ],
-  "arquivos_mudados_7d": 585,
+  "arquivos_mudados_7d": 594,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 138
+    "mudancas": 140
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/crm",
@@ -230,6 +230,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 8
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4999,
-  "arquivos_codigo": 3041,
-  "linhas_codigo": 531587,
+  "arquivos_total": 5001,
+  "arquivos_codigo": 3043,
+  "linhas_codigo": 531708,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 111,
   "modulos": 176,
   "componentes": 1294,
-  "hooks": 519,
+  "hooks": 520,
   "edge_functions": 124,
   "tabelas": 592,
   "migrations": 1319,
   "cron_jobs": 66,
-  "testes": 506,
+  "testes": 508,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 194
@@ -684,11 +684,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 1009
+   "linhas": 1011
   },
   "src/components": {
-   "arquivos": 1230,
-   "linhas": 176353
+   "arquivos": 1231,
+   "linhas": 176403
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 680,
-   "linhas": 88531
+   "arquivos": 681,
+   "linhas": 88600
   },
   "src/integrations": {
    "arquivos": 3,

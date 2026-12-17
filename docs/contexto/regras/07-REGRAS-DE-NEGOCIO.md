@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `989441d7f3` · branch `main` · 2026-12-17 02:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ff1b4ba98` · branch `main` · 2026-12-17 02:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6471,7 +6471,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1095 linhas — lista completa em `context.json` | |
+| … +1096 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6515,7 +6515,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5295 testes em 462 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5303 testes em 464 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6630,6 +6630,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/vakTemplates.test.ts` | 13 | VAK Adapted Templates · has at least 5 templates · all templates have unique IDs · all templates have base title … |
 | `src/hooks/__tests__/canonical-next-action-contract.test.tsx` | 13 | Contrato real da próxima melhor ação · confirma pelo ID persistido enviado pelo produtor e mantém o escopo do contato · envia contactId e recupera o ID persistido quando o produtor não retorna ID · rejeita resposta incompatível sem anunciar sucesso: %j … |
 | `src/hooks/__tests__/companyQuickActions.test.ts` | 13 | validarAtividade · exige vendedor · exige resumo mínimo em ligação · aceita ligação válida sem follow-up … |
+| `src/hooks/__tests__/meuDia.test.ts` | 13 | Meu dia — lembretes e reuniões · data local vira ISO e inválida vira null · lembrete: título, data futura e limites · reunião: empresa, duração de 5 a 480 e data futura … |
 | `src/hooks/__tests__/useManagementPanel.test.ts` | 13 | parseExecutiveKpis · normaliza o payload real, mantendo nulos onde o banco devolve null · não quebra com entrada inválida · converte número vindo como texto (numeric do Postgres) … |
 | `src/lib/__tests__/carnegieMessageReview.test.ts` | 13 | revisarMensagemCarnegie · devolve null para texto vazio ou só com espaços · não inventa nota quando o texto não traz nenhum sinal · aponta ordens diretas e conta como ponto de atenção … |
 | `src/lib/__tests__/helloWeb.test.ts` | 13 | normalizarTelefoneHello · aceita celular com 11 digitos e devolve com o 55 na frente · nao duplica o 55 de quem ja veio em E.164 · aceita fixo com 10 digitos … |
@@ -6671,7 +6672,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-delivery-retry-contract.test.tsx` | 10 | Conclusão parcial não duplica a interação na mesma instância · repete apenas o update quando a interação já foi gravada · compartilha a gravação entre duas tentativas simultâneas · permite repetir a interação quando seu insert falhou … |
 | `src/hooks/__tests__/confianca-metaprogramas.test.ts` | 10 | direcaoEConfianca · sem sinal nenhum, confiança é zero · empate técnico fica equilibrado em 50 · margem decidida aponta a direção e eleva a confiança … |
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
-| `src/hooks/__tests__/meuDia.test.ts` | 10 | Meu dia — lembretes e reuniões · data local vira ISO e inválida vira null · lembrete: título, data futura e limites · reunião: empresa, duração de 5 a 480 e data futura … |
 | `src/hooks/__tests__/rodizioTetos.test.ts` | 10 | tetos do rodízio — leitura · só aceita as duas chaves conhecidas · texto inválido cai no padrão da chave, nunca em zero · sem linha no banco, a tela mostra o padrão das duas chaves … |
 | `src/hooks/__tests__/useDashboardStats.test.tsx` | 10 | useDashboardStats · enquanto carrega devolve o retrato zerado · usa os totais do servidor quando existem e conta a carteira em memoria · prefere as contagens por semana do servidor ao que veio na primeira pagina … |
 | `src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx` | 10 | useCandidatosUpsell · chama get_upsell_candidates com o periodo em dias · aceita cliente sem negocio fechado com valores nulos · devolve lista vazia quando a RPC retorna null … |
@@ -6819,7 +6819,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
-| … +162 linhas — lista completa em `context.json` | | |
+| … +164 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6907,6 +6907,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useErrorBudget.ts` |
 | `invoke(` | `src/hooks/useFicha360ConversationSummary.ts` |
 | `invoke(` | `src/hooks/useForecasting.ts` |
+| `notifyDensityChange` | `src/hooks/useGlobalDensity.ts` |
 | `invoke(` | `src/hooks/useHealthAlerts.ts` |
 | `notify_on_critical` | `src/hooks/useHealthAlerts.ts` |
 | `notify_on_warning` | `src/hooks/useHealthAlerts.ts` |

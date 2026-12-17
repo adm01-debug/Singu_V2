@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2538,
- "arestas": 11115,
+ "arestas": 11119,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 435
+   "importado_por": 436
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -283,7 +283,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 16,
+   "depende_de": 17,
    "importado_por": 132
   },
   {

@@ -826,7 +826,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 217,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -3866,12 +3866,13 @@
     "GlobalCommandBar"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 309,
    "dominio": "components/command",
    "hooks_locais": [
     "useAuth",
     "useGlobalDensity",
-    "useRBAC"
+    "useRBAC",
+    "useWhatsNew"
    ],
    "tabelas": [],
    "edges": [],
@@ -9541,14 +9542,15 @@
     "WhatsNewModal"
    ],
    "export_default": "WhatsNewModal",
-   "linhas": 191,
+   "linhas": 193,
    "dominio": "components/features",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useWhatsNew"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -12918,11 +12920,12 @@
     "LembretesPanel"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 99,
    "dominio": "components/meu-dia",
    "hooks_locais": [
     "useLembretesPendentes",
-    "useMeuDiaAcoes"
+    "useMeuDiaAcoes",
+    "useSnoozeReminder"
    ],
    "tabelas": [],
    "edges": [],
@@ -14965,7 +14968,7 @@
     "UpdateAvailable"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 249,
    "dominio": "components/pwa",
    "hooks_locais": [
     "useShareTarget"
@@ -18673,7 +18676,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {

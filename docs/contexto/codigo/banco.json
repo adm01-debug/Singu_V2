@@ -94851,6 +94851,11 @@
    "usada_em": 1
   },
   {
+   "nome": "snooze_reminder",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "soft_delete_company",
    "definida": true,
    "usada_em": 1

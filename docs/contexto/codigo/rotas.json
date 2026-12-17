@@ -394,7 +394,8 @@
    ],
    "rpcs": [
     "has_role",
-    "persist_lead_score_results"
+    "persist_lead_score_results",
+    "snooze_reminder"
    ],
    "edges": [
     "check-health-alerts",
@@ -3171,6 +3172,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -3580,6 +3582,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -3726,6 +3729,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -3802,7 +3806,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -3987,6 +3991,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -4008,6 +4013,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useNavigationStack",
     "usePageTitle",
     "useSmartNotifications",
@@ -4045,7 +4051,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -4908,6 +4914,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -5317,6 +5324,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -5463,6 +5471,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -5539,7 +5548,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -6397,6 +6406,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -6806,6 +6816,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -6952,6 +6963,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -7028,7 +7040,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -7475,6 +7487,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -7884,6 +7897,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -8030,6 +8044,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -8106,7 +8121,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -8693,6 +8708,7 @@
     "useWeeklyReport",
     "useWeightedForecast",
     "useWhatsAppData",
+    "useWhatsNew",
     "useWhatsappMessages",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
@@ -9241,6 +9257,7 @@
     "useWeeklyReport",
     "useWeightedForecast",
     "useWhatsAppData",
+    "useWhatsNew",
     "useWhatsappMessages",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
@@ -9456,6 +9473,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open",
@@ -9546,7 +9564,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1204
+   "arquivos_puxados": 1205
   },
   {
    "protegida": true,
@@ -10025,6 +10043,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWhyScoreDrawerPreference",
     "useWinLossInsights",
@@ -10467,6 +10486,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWhyScoreDrawerPreference",
     "useWinLossInsights",
@@ -10620,6 +10640,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -10701,7 +10722,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 951
+   "arquivos_puxados": 952
   },
   {
    "protegida": true,
@@ -11811,6 +11832,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -12220,6 +12242,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -12366,6 +12389,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -12442,7 +12466,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -13106,6 +13130,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -13515,6 +13540,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -13661,6 +13687,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -13737,7 +13764,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -14189,6 +14216,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -14603,6 +14631,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -14754,6 +14783,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -14830,7 +14860,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 882
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -15350,6 +15380,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -15829,6 +15860,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -16014,6 +16046,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "toggle_note_pin",
     "track_email_click",
@@ -16098,7 +16131,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 979
+   "arquivos_puxados": 980
   },
   {
    "protegida": true,
@@ -16547,6 +16580,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -16958,6 +16992,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -17105,6 +17140,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -17181,7 +17217,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -18244,6 +18280,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -18656,6 +18693,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -18804,6 +18842,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -18880,7 +18919,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 877
   },
   {
    "protegida": true,
@@ -19020,6 +19059,7 @@
     "useInfiniteQuery",
     "useInteractions",
     "useIsAdmin",
+    "useListDensity",
     "useLocation",
     "useMemo",
     "useMetaprogramAnalysis",
@@ -19059,6 +19099,7 @@
     "useGlobalDensity",
     "useInteractions",
     "useIsAdmin",
+    "useListDensity",
     "useMetaprogramAnalysis",
     "useNLPAutoAnalysis",
     "useNavigationStack",
@@ -19088,7 +19129,8 @@
     "vak_analysis_history"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "snooze_reminder"
    ],
    "edges": [
     "disc-analyzer",
@@ -19106,7 +19148,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -19553,6 +19595,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -19962,6 +20005,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -20108,6 +20152,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -20184,7 +20229,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -20633,6 +20678,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -21044,6 +21090,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -21190,6 +21237,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -21266,7 +21314,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -21403,6 +21451,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -21422,6 +21471,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useNavigationStack",
     "useSmartNotifications",
     "useUnifiedNotifications"
@@ -21449,7 +21499,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -22095,6 +22145,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -22504,6 +22555,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -22650,6 +22702,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -22726,7 +22779,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -23193,6 +23246,7 @@
     "useGlobalDensity",
     "useInfiniteQuery",
     "useIsAdmin",
+    "useListDensity",
     "useLocation",
     "useMap",
     "useMemo",
@@ -23217,6 +23271,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useNavigationStack",
     "usePageTitle",
     "useSmartNotifications",
@@ -23251,7 +23306,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -23581,14 +23636,19 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAllTasks",
     "useAtualizarProgressoMetas",
     "useAuth",
     "useAvaliarRegrasAlerta",
     "useBuscaEmpresas",
     "useBuscaEntidade",
     "useCallback",
+    "useCompleteTask",
     "useConsolidarMetricasRfm",
+    "useContactTasks",
     "useContext",
+    "useCreateTask",
+    "useDeleteTask",
     "useDeviceDetection",
     "useEffect",
     "useErrorReporter",
@@ -23602,30 +23662,40 @@
     "useMeuDiaAcoes",
     "useMutation",
     "useNavigate",
+    "useOverdueTasks",
+    "usePendingTasks",
     "useQuery",
     "useQueryClient",
     "useRecalcularRfmEmpresa",
     "useRecalcularScoreLeads",
     "useRef",
+    "useReopenTask",
     "useReunioesProximas",
     "useRodarRelatorio",
     "useRpcCatalog",
     "useRunRpc",
     "useSmartNotifications",
+    "useSnoozeReminder",
     "useState",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
     "useTerritoryAssignmentActions",
+    "useUpdateTask",
     "useVendedores"
    ],
    "hooks_locais": [
+    "useAllTasks",
     "useAtualizarProgressoMetas",
     "useAuth",
     "useAvaliarRegrasAlerta",
     "useBuscaEmpresas",
     "useBuscaEntidade",
+    "useCompleteTask",
     "useConsolidarMetricasRfm",
+    "useContactTasks",
+    "useCreateTask",
+    "useDeleteTask",
     "useDeviceDetection",
     "useErrorReporter",
     "useGerarPrevisaoPipeline",
@@ -23634,20 +23704,26 @@
     "useMetasAcoes",
     "useMetasPessoais",
     "useMeuDiaAcoes",
+    "useOverdueTasks",
+    "usePendingTasks",
     "useRecalcularRfmEmpresa",
     "useRecalcularScoreLeads",
+    "useReopenTask",
     "useReunioesProximas",
     "useRodarRelatorio",
     "useRpcCatalog",
     "useRunRpc",
     "useSmartNotifications",
+    "useSnoozeReminder",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
     "useTerritoryAssignmentActions",
+    "useUpdateTask",
     "useVendedores"
    ],
    "tabelas": [
+    "activities",
     "companies",
     "contacts",
     "error_logs",
@@ -23673,11 +23749,13 @@
     "recalculate_all_lead_scores",
     "recalculate_rfm_for_company",
     "set_sales_goal",
+    "snooze_reminder",
     "update_all_lead_scores",
     "update_goal_progress",
     "update_user_goals_progress"
    ],
    "edges": [
+    "external-data",
     "smart-notify",
     "validate-access"
    ],
@@ -23688,7 +23766,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -24290,6 +24368,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -24699,6 +24778,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -24845,6 +24925,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -24921,7 +25002,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -25369,6 +25450,7 @@
     "useWatch",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -25778,6 +25860,7 @@
     "useVoiceState",
     "useWeeklyReport",
     "useWeightedForecast",
+    "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
     "useWinLossMetrics",
@@ -25924,6 +26007,7 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "snooze_reminder",
     "toggle_favorite",
     "track_email_click",
     "track_email_open"
@@ -26000,7 +26084,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -26028,6 +26112,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -26058,6 +26143,7 @@
     "useErrorReporter",
     "useGlobalDensity",
     "useIsAdmin",
+    "useListDensity",
     "useNavigationStack",
     "useNotificacoesLista",
     "useNotifications",
@@ -26102,7 +26188,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -28727,7 +28813,9 @@
     "contacts",
     "error_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "snooze_reminder"
+   ],
    "edges": [
     "external-data",
     "validate-access"
