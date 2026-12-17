@@ -1,62 +1,14 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Home, 
-  Users, 
-  Building2, 
-  MessageSquare, 
-  BarChart3,
-  Lightbulb,
-  Calendar,
-  Bell,
-  Network,
-  Settings,
-  X,
-  Search,
-  LogOut,
-  User,
-  Zap,
-  Workflow,
-  MapPin,
-  Trophy,
-  Activity,
-  Shield,
-  ShieldCheck,
-  BrainCircuit,
-  LifeBuoy,
-  Star,
-  Globe,
-  Target,
-  Gauge,
-  Sparkles,
-  Brain,
-  BookOpen,
-  Kanban,
-  Layers,
-  Factory,
-  BadgeDollarSign,
-  PackagePlus,
-  ListChecks,
-  CalendarCheck,
-  FolderKanban,
-  RefreshCw,
-  FileDown,
-  Handshake,
-  FileText,
-  CalendarClock,
-  BellRing,
-  DatabaseZap,
-  Truck,
-  FileBarChart,
-  Inbox,
-  GitMerge,
-} from 'lucide-react';
+import { Zap, X, Search, LogOut, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useRBAC } from '@/hooks/useRBAC';
 import { canAccessRoute } from '@/lib/routePermissions';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { navSections, adminSection, itemVisivelPorPapel, type NavItem } from '@/components/layout/navegacao';
 
 interface MobileSidebarDrawerProps {
   open: boolean;
@@ -64,67 +16,12 @@ interface MobileSidebarDrawerProps {
   onSearchClick?: () => void;
 }
 
-const navItems = [
-  { icon: Home, label: 'Dashboard', path: '/', section: 'Principal' },
-  { icon: Building2, label: 'Empresas', path: '/empresas', section: 'Principal' },
-  { icon: Users, label: 'Contatos', path: '/contatos', section: 'Principal' },
-  { icon: Target, label: 'Leads', path: '/leads', section: 'Principal' },
-  { icon: Kanban, label: 'Pipeline', path: '/pipeline', section: 'Principal' },
-  { icon: Inbox, label: 'Inbox', path: '/inbox', section: 'Principal' },
-  { icon: MessageSquare, label: 'Conversas', path: '/interacoes', section: 'Principal' },
-  { icon: Calendar, label: 'Calendário', path: '/calendario', section: 'Principal' },
-
-  { icon: Network, label: 'Network', path: '/network', section: 'Análise' },
-  { icon: Layers, label: 'Grupos Econômicos', path: '/grupos-economicos', section: 'Análise' },
-  { icon: Factory, label: 'Inteligência por ramo', path: '/inteligencia-ramos', section: 'Análise' },
-  { icon: Activity, label: 'Intelligence', path: '/intelligence', section: 'Análise' },
-  { icon: Shield, label: 'Auditoria IA', path: '/intelligence/auditoria', section: 'Análise' },
-  { icon: ShieldCheck, label: 'Auditoria de relacionamento', path: '/intelligence/relacionamento/auditoria', section: 'Análise' },
-  { icon: Lightbulb, label: 'Insights', path: '/insights', section: 'Análise' },
-  { icon: BarChart3, label: 'Analytics', path: '/analytics', section: 'Análise' },
-  { icon: Target, label: 'Funil de vendas', path: '/funil-vendas', section: 'Análise' },
-  { icon: Zap, label: 'Performance', path: '/performance', section: 'Análise' },
-  { icon: BrainCircuit, label: 'BI Avançado', path: '/bi', section: 'Análise' },
-  { icon: FileBarChart, label: 'Biblioteca de relatórios', path: '/biblioteca-relatorios', section: 'Análise' },
-  { icon: LifeBuoy, label: 'Suporte', path: '/suporte', section: 'Análise' },
-  { icon: Star, label: 'NPS & Satisfação', path: '/nps', section: 'Análise' },
-
-  { icon: MapPin, label: 'Mapa', path: '/mapa-empresas', section: 'Operacional' },
-  { icon: Globe, label: 'Territórios', path: '/territorios', section: 'Operacional' },
-  { icon: PackagePlus, label: 'Novidades de produtos', path: '/novidades-produtos', section: 'Operacional' },
-  { icon: ListChecks, label: 'Tarefas de vendas', path: '/tarefas-vendas', section: 'Operacional' },
-  { icon: CalendarCheck, label: 'Meu dia', path: '/meu-dia', section: 'Operacional' },
-  { icon: FolderKanban, label: 'Agenda e documentos', path: '/agenda-documentos', section: 'Operacional' },
-  { icon: RefreshCw, label: 'Recálculos', path: '/recalculos', section: 'Operacional' },
-  { icon: FileDown, label: 'Exportações e auditoria', path: '/exportacoes', section: 'Operacional' },
-  { icon: Handshake, label: 'Oportunidades', path: '/oportunidades', section: 'Operacional' },
-  { icon: Workflow, label: 'Cadências e automações', path: '/cadencias-automacoes', section: 'Operacional' },
-  { icon: FileText, label: 'Modelos e webhooks', path: '/modelos-webhooks', section: 'Operacional' },
-  { icon: CalendarClock, label: 'Relatórios agendados', path: '/relatorios-agendados', section: 'Operacional' },
-  { icon: BellRing, label: 'Central de notificações', path: '/central-notificacoes', section: 'Operacional' },
-  { icon: Layers, label: 'Carteira em lote', path: '/carteira-lote', section: 'Operacional' },
-  { icon: DatabaseZap, label: 'Qualidade do cadastro', path: '/qualidade-cadastro', section: 'Operacional' },
-  { icon: GitMerge, label: 'Deduplicação', path: '/deduplicacao', section: 'Operacional' },
-  { icon: Truck, label: 'Avaliação de parceiros', path: '/avaliacao-parceiros', section: 'Operacional' },
-  { icon: Target, label: 'ABM', path: '/abm', section: 'Operacional' },
-  { icon: Gauge, label: 'Lead Scoring', path: '/lead-scoring', section: 'Operacional' },
-  { icon: Sparkles, label: 'Enriquecimento', path: '/enrichment', section: 'Operacional' },
-  { icon: Brain, label: 'Conversation Intel', path: '/conversation-intelligence', section: 'Operacional' },
-  { icon: Workflow, label: 'Automações', path: '/automacoes', section: 'Operacional' },
-  { icon: Trophy, label: 'Metas', path: '/metas', section: 'Operacional' },
-  { icon: BadgeDollarSign, label: 'Comissões', path: '/comissoes', section: 'Operacional' },
-  { icon: BookOpen, label: 'Documentos', path: '/documentos', section: 'Operacional' },
-
-  { icon: Bell, label: 'Notificações', path: '/notificacoes', section: 'Configuração' },
-  { icon: Shield, label: 'Segurança', path: '/seguranca', section: 'Configuração' },
-  { icon: Settings, label: 'Configurações', path: '/configuracoes', section: 'Configuração' },
-];
-
 export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSidebarDrawerProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { hasPermission, userRoles, isLoading: rbacLoading, isError: rbacError } = useRBAC();
+  const { isAdmin } = useIsAdmin();
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
@@ -146,15 +43,20 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
     onClose();
   };
 
-  // Group items by section
-  const visibleNavItems = navItems.filter((item) =>
-    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading, rbacError),
-  );
-  const sections = visibleNavItems.reduce((acc, item) => {
-    if (!acc[item.section]) acc[item.section] = [];
-    acc[item.section].push(item);
-    return acc;
-  }, {} as Record<string, typeof navItems>);
+  // Mesma lista da sidebar do desktop (src/components/layout/navegacao.ts), filtrada por papel.
+  const sections = useMemo(() => {
+    const secoes = isAdmin ? [...navSections, adminSection] : navSections;
+    const visiveis: Record<string, NavItem[]> = {};
+    for (const secao of secoes) {
+      const itens = secao.items.filter(
+        (item) =>
+          itemVisivelPorPapel(item, userRoles) &&
+          canAccessRoute(item.url, hasPermission, userRoles, rbacLoading, rbacError),
+      );
+      if (itens.length > 0) visiveis[secao.label] = itens;
+    }
+    return visiveis;
+  }, [isAdmin, hasPermission, userRoles, rbacLoading, rbacError]);
 
   return (
     <AnimatePresence>
@@ -218,12 +120,12 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
                   </div>
                   {items.map((item) => {
                     const Icon = item.icon;
-                    const active = isActive(item.path);
+                    const active = isActive(item.url);
                     return (
                       <motion.button
-                        key={item.path}
+                        key={item.url}
                         whileTap={{ scale: 0.98 }}
-                        onClick={() => handleNavigate(item.path)}
+                        onClick={() => handleNavigate(item.url)}
                         className={cn(
                           "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-1 transition-all",
                           active 
@@ -232,7 +134,7 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
                         )}
                       >
                         <Icon className="w-5 h-5" />
-                        <span className="text-sm font-medium">{item.label}</span>
+                        <span className="text-sm font-medium">{item.title}</span>
                       </motion.button>
                     );
                   })}
