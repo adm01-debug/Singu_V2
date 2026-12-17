@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0dc604546789ba49fc73adca271c3748a8276541",
+  "sha": "e34822b15aa078d729bdb6d09a93384d81c21dde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-16 22:13 UTC",
+  "generated_at": "2026-12-17 00:58 UTC",
   "files_total": 5105,
   "code_files": 4576,
-  "code_lines": 644567
+  "code_lines": 644456
  },
  "version": "1.3.2",
- "facts_hash": "1ec59929c916f887",
+ "facts_hash": "6857a527cbae2a0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -189960,7 +189960,10 @@
     "file": "src/pages/AdminAuditTrail.tsx",
     "component": "AdminAuditTrail",
     "tables_transitive": [
-     "error_logs"
+     "audit_log",
+     "contact_relatives_audit",
+     "error_logs",
+     "sync_log"
     ],
     "invokes_transitive": [
      "audit-analytics",
@@ -189970,7 +189973,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -204820,18 +204823,16 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38796,
+   "lines": 38685,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
-    "audit_log",
     "behavioral_insight_feedback",
     "behavioral_profile_regen_queue",
     "companies",
     "company_addresses",
     "connection_configs",
     "connection_test_logs",
-    "contact_cadence_audit",
     "contact_report_overrides",
     "contacts",
     "customer_health_scores",
@@ -204842,7 +204843,6 @@
     "incoming_webhooks",
     "insights",
     "interactions",
-    "interactions_audit",
     "landing_page_submissions",
     "landing_pages",
     "lead_magnets",
@@ -204853,7 +204853,6 @@
     "role_permissions",
     "slow_queries_audit",
     "social_consent_audit",
-    "sync_log",
     "system_health_snapshots",
     "user_roles"
    ],
@@ -205988,7 +205987,6 @@
      "src/components/admin/AdminQuickActions.tsx",
      "src/hooks/useContactTagsHistory.ts",
      "src/lib/admin-audit-trail.ts",
-     "src/pages/AdminAuditTrail.tsx",
      "supabase/functions/audit-analytics/index.ts"
     ],
     "insert": [
@@ -206493,11 +206491,6 @@
     ],
     "delete": [
      "src/hooks/useContactCadence.ts"
-    ]
-   },
-   "contact_cadence_audit": {
-    "select": [
-     "src/pages/AdminAuditTrail.tsx"
     ]
    },
    "contact_decision_making": {
@@ -207808,11 +207801,6 @@
      "supabase/functions/conversation-analyzer/index.ts"
     ]
    },
-   "interactions_audit": {
-    "select": [
-     "src/pages/AdminAuditTrail.tsx"
-    ]
-   },
    "ip_whitelist": {
     "select": [
      "src/hooks/useAllowedIPs.ts",
@@ -208963,8 +208951,7 @@
    },
    "sync_log": {
     "select": [
-     "src/lib/admin-audit-trail.ts",
-     "src/pages/AdminAuditTrail.tsx"
+     "src/lib/admin-audit-trail.ts"
     ],
     "insert": [
      "supabase/functions/bitrix-outbound/index.ts"
@@ -210085,15 +210072,6 @@
     "updated_at",
     "user_id"
    ],
-   "contact_cadence_audit": [
-    "contact_id",
-    "created_at",
-    "id",
-    "new_data",
-    "old_data",
-    "operation",
-    "user_id"
-   ],
    "contact_decision_making": [
     "contact_id"
    ],
@@ -211062,15 +211040,6 @@
     "title",
     "transcription",
     "type",
-    "user_id"
-   ],
-   "interactions_audit": [
-    "contact_id",
-    "created_at",
-    "id",
-    "new_data",
-    "old_data",
-    "operation",
     "user_id"
    ],
    "ip_whitelist": [
@@ -215757,6 +215726,7 @@
    "competitive_losses",
    "competitive_seasons",
    "contact_addresses",
+   "contact_cadence_audit",
    "contact_communication_style",
    "contact_emails",
    "contact_eq_scores",
@@ -215818,6 +215788,7 @@
    "inactivity_alerts",
    "integration_logs",
    "integrations",
+   "interactions_audit",
    "inventory_levels",
    "known_devices",
    "kudos",
@@ -349558,10 +349529,6 @@
     "limit": "500"
    },
    {
-    "file": "src/pages/AdminAuditTrail.tsx",
-    "limit": "400"
-   },
-   {
     "file": "src/pages/AdminConexoesLogs.tsx",
     "limit": "200"
    },
@@ -467272,73 +467239,9 @@
   },
   "src/pages/AdminAuditTrail.tsx": {
    "path": "src/pages/AdminAuditTrail.tsx",
-   "lines": 418,
+   "lines": 307,
    "exports": [
     "function AdminAuditTrail"
-   ],
-   "tables": [
-    {
-     "table": "audit_log",
-     "op": "select"
-    },
-    {
-     "table": "contact_cadence_audit",
-     "op": "select"
-    },
-    {
-     "table": "interactions_audit",
-     "op": "select"
-    },
-    {
-     "table": "sync_log",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "audit_log": [
-     "action",
-     "created_at",
-     "entity_id",
-     "entity_type",
-     "id",
-     "new_data",
-     "old_data",
-     "user_id"
-    ],
-    "contact_cadence_audit": [
-     "contact_id",
-     "created_at",
-     "id",
-     "new_data",
-     "old_data",
-     "operation",
-     "user_id"
-    ],
-    "interactions_audit": [
-     "contact_id",
-     "created_at",
-     "id",
-     "new_data",
-     "old_data",
-     "operation",
-     "user_id"
-    ],
-    "sync_log": [
-     "created_at",
-     "direction",
-     "entity_id",
-     "error_message",
-     "id",
-     "records_created",
-     "records_failed",
-     "records_processed",
-     "records_updated",
-     "status",
-     "sync_type"
-    ]
-   },
-   "pagination": [
-    "400"
    ]
   },
   "src/pages/AdminAutomacoes.tsx": {
@@ -495607,10 +495510,29 @@
   }
  },
  "git": {
-  "sha": "0dc604546789ba49fc73adca271c3748a8276541",
+  "sha": "e34822b15aa078d729bdb6d09a93384d81c21dde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e34822b",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)",
+    "files": [
+     "src/pages/AdminAuditTrail.tsx"
+    ]
+   },
+   {
+    "sha": "bf63c29",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)",
+    "files": [
+     "docs/lacunas/MATRIZ_RECONCILIADA_20261012.md",
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "0dc6045",
     "date": "2026-12-16",
@@ -495962,34 +495884,16 @@
      "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql",
      "tests/rls/telemetria_admin_le_todos.sql"
     ]
-   },
-   {
-    "sha": "f0c56dd",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)",
-    "files": [
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
-    ]
-   },
-   {
-    "sha": "eb21fa6",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore: inventario do estado real [auto] (#837)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edge-tabela.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json",
-     "inventario/estado/tabelas-uso.json"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     5
+   ],
+   [
+    "src/pages/AdminAuditTrail.tsx",
+    3
    ],
    [
     "docs/RUNBOOK.md",
@@ -496028,20 +495932,20 @@
     2
    ],
    [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    2
-   ],
-   [
-    "src/pages/AdminAuditTrail.tsx",
-    2
-   ],
-   [
     "supabase/functions/objection-handler/index.ts",
     2
    ],
    [
     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
     2
+   ],
+   [
+    "docs/lacunas/MATRIZ_RECONCILIADA_20261012.md",
+    1
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    1
    ],
    [
     "tests/rls/frontend_rpcs_authenticated.sql",
@@ -496061,10 +495965,6 @@
    ],
    [
     "supabase/tests/replay/stub.sql",
-    1
-   ],
-   [
-    "tests/rls/merge_records_atomic.sql",
     1
    ]
   ]

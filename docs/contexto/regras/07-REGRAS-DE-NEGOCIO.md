@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0dc6045467` · branch `main` · 2026-12-16 22:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e34822b15a` · branch `main` · 2026-12-17 00:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6165,7 +6165,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| … +84 linhas — lista completa em `context.json` | |
+| … +83 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 

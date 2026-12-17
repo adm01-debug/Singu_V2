@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0dc604546789ba49fc73adca271c3748a8276541",
+  "commit": "e34822b15aa078d729bdb6d09a93384d81c21dde",
   "branch": "main",
-  "data_commit": "2026-12-16T18:59:51-03:00",
+  "data_commit": "2026-12-17T00:55:55Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e34822b",
+    "data": "2026-12-17",
+    "assunto": "fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)"
+   },
+   {
+    "sha": "bf63c29",
+    "data": "2026-12-16",
+    "assunto": "docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)"
+   },
    {
     "sha": "0dc6045",
     "data": "2026-12-16",
@@ -121,19 +131,9 @@
     "sha": "ae58708",
     "data": "2026-12-15",
     "assunto": "feat(ia): tipagem no parse de json de ferramenta (#849)"
-   },
-   {
-    "sha": "5300479",
-    "data": "2026-12-15",
-    "assunto": "ci: serializa os workflows que escrevem ou varrem a producao (#862)"
-   },
-   {
-    "sha": "3e165c9",
-    "data": "2026-12-15",
-    "assunto": "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)"
    }
   ],
-  "arquivos_mudados_7d": 582,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/auth_test.ts",
+    "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
+    "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4999,
   "arquivos_codigo": 3041,
-  "linhas_codigo": 531616,
+  "linhas_codigo": 531505,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38796
+   "linhas": 38685
   },
   "src/store": {
    "arquivos": 1,

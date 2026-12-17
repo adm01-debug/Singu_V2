@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 436
+   "importado_por": 435
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -261,7 +261,6 @@
   "public/sw-push.js",
   "src/components/lead-score/LeadScoreWidget.tsx",
   "src/domain/closingScore.ts",
-  "src/lib/admin-audit-trail.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
   "supabase/functions/check-health-alerts/health_test.ts",
   "supabase/functions/check-health-alerts/notificacao_test.ts",

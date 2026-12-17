@@ -827,9 +827,8 @@
    ],
    "tabelas": [
     "audit_log",
-    "contact_cadence_audit",
+    "contact_relatives_audit",
     "error_logs",
-    "interactions_audit",
     "sync_log"
    ],
    "rpcs": [
@@ -844,7 +843,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,

@@ -12239,7 +12239,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useIsAdmin.ts",
-   "src/integrations/supabase/client.ts"
+   "src/lib/admin-audit-trail.ts"
   ],
   "src/pages/AdminAutomacoes.tsx": [
    "src/components/ui/badge.tsx",

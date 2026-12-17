@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)",
+   "docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)",
    "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)",
    "docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)",
-   "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)",
-   "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)",
-   "fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)"
+   "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)"
   ]
  },
  "pr_template": null,

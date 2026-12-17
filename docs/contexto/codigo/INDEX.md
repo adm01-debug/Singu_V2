@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0dc604546789ba49fc73adca271c3748a8276541` (2026-12-16T18:59:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e34822b15aa078d729bdb6d09a93384d81c21dde` (2026-12-17T00:55:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4999 |
 | arquivos_codigo | 3041 |
-| linhas_codigo | 531616 |
+| linhas_codigo | 531505 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 5 | 1030 | 79 | 299 |
+| app | 0 | 0 | 5 | 1030 | 79 | 298 |
 | components/abm | 0 | 0 | 9 | 20 | 3 | 6 |
 | components/admin | 0 | 0 | 59 | 56 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 33 | 1 | 13 |
@@ -132,7 +132,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 510 | 1001 | 62 | 273 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 95 | 26 | 4 | 16 |
-| pages | 97 | 149 | 147 | 1011 | 77 | 295 |
+| pages | 97 | 149 | 147 | 1011 | 77 | 294 |
 | pages/admin | 7 | 8 | 8 | 21 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 8 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36533 nós · 59076 arestas · 3769 comunidades · grafo do commit `0dc60454`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_hooks (470), ref_lib (384), functions/_shared/auth.ts (380), ref_components (367), ref_types (360), Iniciado e parado no meio (360) (360), framer-motion (351), react-router-dom (318), react (312), date-fns (282)
+- 36533 nós · 59076 arestas · 3797 comunidades · grafo do commit `e34822b1`
+- comunidades maiores: ref_hooks (919), @tanstack/react-query (770), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (442), functions/_shared/auth.ts (389), useAuth (384), ref_lib (371), Iniciado e parado no meio (360) (360), ref_components (355), framer-motion (342), date-fns (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -685,6 +685,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `e34822b` fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)
+- 2026-12-16 `bf63c29` docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)
 - 2026-12-16 `0dc6045` test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)
 - 2026-12-16 `c56ecd0` docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)
 - 2026-12-16 `8d914bd` fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)
@@ -698,8 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `82ca9f0` ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)
 - 2026-12-16 `d0cc6df` fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)
 - 2026-12-16 `655c108` docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)
-- 2026-12-16 `9ff4ba1` fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)
-- 2026-12-16 `d118f24` feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

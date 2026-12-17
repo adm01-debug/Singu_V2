@@ -18908,17 +18908,12 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 418,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"
    ],
-   "tabelas": [
-    "audit_log",
-    "contact_cadence_audit",
-    "interactions_audit",
-    "sync_log"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
