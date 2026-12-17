@@ -229,7 +229,7 @@
    "nome": "ai-assistant",
    "entrada": "supabase/functions/ai-assistant/index.ts",
    "arquivos": 1,
-   "linhas": 205,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -298,7 +298,7 @@
    "nome": "ai-suggest-mapping",
    "entrada": "supabase/functions/ai-suggest-mapping/index.ts",
    "arquivos": 1,
-   "linhas": 167,
+   "linhas": 168,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -364,7 +364,7 @@
    "nome": "ask-crm",
    "entrada": "supabase/functions/ask-crm/index.ts",
    "arquivos": 3,
-   "linhas": 353,
+   "linhas": 354,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -876,7 +876,7 @@
    "nome": "connection-anomaly-detector",
    "entrada": "supabase/functions/connection-anomaly-detector/index.ts",
    "arquivos": 1,
-   "linhas": 205,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1065,7 +1065,7 @@
    "nome": "conversational-search",
    "entrada": "supabase/functions/conversational-search/index.ts",
    "arquivos": 1,
-   "linhas": 247,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1638,7 +1638,7 @@
    "nome": "email-thread-summary",
    "entrada": "supabase/functions/email-thread-summary/index.ts",
    "arquivos": 1,
-   "linhas": 214,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2856,7 +2856,7 @@
    "nome": "meeting-summary",
    "entrada": "supabase/functions/meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 238,
+   "linhas": 239,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3802,7 +3802,7 @@
    "nome": "smart-reminders",
    "entrada": "supabase/functions/smart-reminders/index.ts",
    "arquivos": 1,
-   "linhas": 386,
+   "linhas": 387,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4297,7 +4297,7 @@
    "nome": "visual-search",
    "entrada": "supabase/functions/visual-search/index.ts",
    "arquivos": 1,
-   "linhas": 205,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4400,7 +4400,7 @@
    "nome": "voice-to-text",
    "entrada": "supabase/functions/voice-to-text/index.ts",
    "arquivos": 1,
-   "linhas": 156,
+   "linhas": 157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

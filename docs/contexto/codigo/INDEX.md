@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d7ff66263abef17565c33790cf62b96fad3a2cf` (2026-12-17T04:47:27Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4610278ca592e7c9b1626362761202a404cfc0fd` (2026-12-17T02:27:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5007 |
 | arquivos_codigo | 3047 |
-| linhas_codigo | 530043 |
+| linhas_codigo | 530072 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36453 nós · 58970 arestas · 3683 comunidades · grafo do commit `8d7ff662`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (689), vitest (540), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (383), ref_types (365), ref_lib (360), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (352), react (347), framer-motion (302), useAuth (300)
+- 36455 nós · 58987 arestas · 3745 comunidades · grafo do commit `4610278c`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), vitest (525), ref_components (494), ref_lib (484), functions/_shared/auth.ts (361), Iniciado e parado no meio (360) (360), react (352), ref_hooks (326), date-fns (320), useAuth (312), react-router-dom (303)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -555,10 +555,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tests/rls/security_definer_hardening.sql (12)
 - tests/rls/functions_authenticated_allowlist.sql (11)
 - src/app/lazyPages.tsx (10)
-- src/integrations/supabase/types.ts (10)
 - docs/RUNBOOK.md (9)
 - scripts/orphan-modules-baseline.json (9)
 - src/components/layout/AppSidebar.tsx (9)
+- src/integrations/supabase/types.ts (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
 - package.json (8)
 - src/pages/Empresas.tsx (8)
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `4610278` fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)
 - 2026-12-17 `8d7ff66` docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)
 - 2026-12-17 `a86fd13` chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)
 - 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `989441d` feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)
 - 2026-12-16 `905b076` docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)
 - 2026-12-17 `e34822b` fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)
-- 2026-12-16 `bf63c29` docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

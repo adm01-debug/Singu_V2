@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d7ff66263abef17565c33790cf62b96fad3a2cf",
+  "commit": "4610278ca592e7c9b1626362761202a404cfc0fd",
   "branch": "main",
-  "data_commit": "2026-12-17T04:47:27Z",
+  "data_commit": "2026-12-17T02:27:14-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4610278",
+    "data": "2026-12-17",
+    "assunto": "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)"
+   },
    {
     "sha": "8d7ff66",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "a9b149d",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)"
-   },
-   {
-    "sha": "df7d3fb",
-    "data": "2026-12-16",
-    "assunto": "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)"
    }
   ],
-  "arquivos_mudados_7d": 663,
+  "arquivos_mudados_7d": 674,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 153
+    "mudancas": 155
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/RUNBOOK.md",
     "mudancas": 9
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5007,
   "arquivos_codigo": 3047,
-  "linhas_codigo": 530043,
+  "linhas_codigo": 530072,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 261,
-   "linhas": 41169
+   "linhas": 41198
   },
   "tailwind.config.ts": {
    "arquivos": 1,

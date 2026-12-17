@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)",
    "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)",
    "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)",
    "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)",
-   "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)",
-   "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)"
+   "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)"
   ]
  },
  "pr_template": null,
