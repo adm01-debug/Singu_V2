@@ -233741,9 +233741,13 @@
             {
               "file": "src/hooks/useNotificacoesLista.ts",
               "hits": 1
+            },
+            {
+              "file": "src/hooks/useUnifiedNotifications.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233923,6 +233927,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useUnifiedNotifications.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
             },
@@ -233931,7 +233939,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

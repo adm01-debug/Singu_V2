@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 05:26 UTC
+
+- **functions** alterado (2): `public.mark_all_notifications_read(p_user_id uuid)`, `public.mark_notification_read(p_notification_id uuid, p_user_id uuid)`
+
 ## 2026-12-17 03:30 UTC
 
 - **functions** alterado (1): `public.snooze_reminder(p_reminder_id uuid, p_hours integer)`

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
+  "sha": "8d7ff66263abef17565c33790cf62b96fad3a2cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 05:03 UTC",
-  "files_total": 5112,
+  "generated_at": "2026-12-17 05:19 UTC",
+  "files_total": 5113,
   "code_files": 4583,
   "code_lines": 642891
  },
@@ -495385,10 +495385,19 @@
   }
  },
  "git": {
-  "sha": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
+  "sha": "8d7ff66263abef17565c33790cf62b96fad3a2cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8d7ff66",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)",
+    "files": [
+     "docs/auditoria/ORFAOS_20261217.md"
+    ]
+   },
    {
     "sha": "a86fd13",
     "date": "2026-12-17",
@@ -495815,15 +495824,6 @@
      "tests/rls/security_definer_hardening.sql",
      "tests/rls/views_negocio_tabela_viva.sql"
     ]
-   },
-   {
-    "sha": "50e59fa",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)",
-    "files": [
-     "docs/RUNBOOK.md"
-    ]
    }
   ],
   "hot_files": [
@@ -495876,6 +495876,10 @@
     2
    ],
    [
+    "docs/auditoria/ORFAOS_20261217.md",
+    1
+   ],
+   [
     "src/config/channelPersistence.config.ts",
     1
    ],
@@ -495901,10 +495905,6 @@
    ],
    [
     "src/data/cognitiveBiasesData.ts",
-    1
-   ],
-   [
-    "src/data/discAdvancedData.ts",
     1
    ]
   ]

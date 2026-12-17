@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a86fd13b1cad9533959bdb72dbdb1b79684db6d1",
+  "commit": "8d7ff66263abef17565c33790cf62b96fad3a2cf",
   "branch": "main",
-  "data_commit": "2026-12-17T04:46:04Z",
+  "data_commit": "2026-12-17T04:47:27Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d7ff66",
+    "data": "2026-12-17",
+    "assunto": "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)"
+   },
    {
     "sha": "a86fd13",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "df7d3fb",
     "data": "2026-12-16",
     "assunto": "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)"
-   },
-   {
-    "sha": "82ca9f0",
-    "data": "2026-12-16",
-    "assunto": "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)"
    }
   ],
-  "arquivos_mudados_7d": 662,
+  "arquivos_mudados_7d": 663,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 181
+    "mudancas": 180
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/admin",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5006,
+  "arquivos_total": 5007,
   "arquivos_codigo": 3047,
   "linhas_codigo": 530043,
   "rotas": 161,
@@ -327,7 +327,7 @@
   "testes": 513,
   "workflows": 14,
   "scripts": 354,
-  "docs_md": 194
+  "docs_md": 195
  },
  "por_pasta": {
   "commitlint.config.cjs": {
