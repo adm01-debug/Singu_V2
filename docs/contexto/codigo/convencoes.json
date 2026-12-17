@@ -6,7 +6,7 @@
    "src/pages (156)"
   ],
   "componentes": [
-   "src/components (1101)",
+   "src/components (1097)",
    "src/pages (184)",
    "src/app (4)"
   ],
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (261)",
+   "co-localizado (__tests__) (260)",
    "co-localizado (*.test) (174)",
    "outro (38)"
   ],
@@ -40,13 +40,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1294)"
+  ".tsx (1290)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)",
    "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)",
    "fix: modo compacto global passa a valer também para as listas (#897)",
    "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)",
-   "feat: quem usa iPhone passa a ver como instalar o app (#895)",
-   "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)"
+   "feat: quem usa iPhone passa a ver como instalar o app (#895)"
   ]
  },
  "pr_template": null,

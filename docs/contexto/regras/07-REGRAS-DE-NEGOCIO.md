@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7c2724a22` · branch `main` · 2026-12-17 03:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6715e114c` · branch `main` · 2026-12-17 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1699,7 +1699,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `cs_health_drop` | escreve | `supabase/functions/cs-health-recalc/index.ts` |
 | `type` | `custom` | compara, escreve | `src/components/neuromarketing/NeuroTooltipSystem.tsx`<br>`src/hooks/useImportantDates.ts` |
 | `type` | `date` | compara, escreve | `src/components/inline-edit/InlineEdit.tsx`<br>`src/lib/reports/reportEngine.ts` |
-| `type` | `deal` | compara, escreve, filtra | `src/components/lead-score/LeadScoreWidget.tsx`<br>`src/hooks/useEntity360.ts` |
+| `type` | `deal` | compara, escreve | `src/hooks/useEntity360.ts` |
 | `type` | `decay` | compara, escreve | `src/components/smart-reminders/smart-reminders-parts/ReminderCard.tsx`<br>`supabase/functions/smart-reminders/index.ts` |
 | `type` | `decision_made` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `delay_tactic` | escreve | `src/hooks/useAdvancedTriggers.ts` |
@@ -1835,7 +1835,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `social` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
 | `type` | `soft` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
 | `type` | `spacer` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `spring` | escreve | `src/components/bulk-actions/BulkActionsBar.tsx`<br>`src/components/celebrations/CelebrationProvider.tsx`<br>`src/components/celebrations/MiniCelebration.tsx`<br>`src/components/dashboard/YourDaySection.tsx`<br>`src/components/data-export/AdvancedDataExporter.tsx`<br>… +18 |
+| `type` | `spring` | escreve | `src/components/bulk-actions/BulkActionsBar.tsx`<br>`src/components/celebrations/CelebrationProvider.tsx`<br>`src/components/celebrations/MiniCelebration.tsx`<br>`src/components/dashboard/YourDaySection.tsx`<br>`src/components/data-export/AdvancedDataExporter.tsx`<br>… +17 |
 | `type` | `stakeholder_alert` | escreve | `src/hooks/useNotifications.ts`<br>`src/hooks/useStakeholderAlerts.ts` |
 | `type` | `stated_actual` | escreve | `src/components/nlp/IncongruenceDetector.tsx` |
 | `type` | `step_completed` | escreve | `src/data/carnegieProgressCelebration.ts` |
@@ -3602,10 +3602,6 @@ _nenhum item encontrado_
   ```
   const size = 140; const stroke = 12; const r = (size - stroke) / 2; const c = 2 * Math.PI * r; const offset = c - (score / 100) * c; const cls = levelClasses[level]; return ( <div className="relative" style={{ width: size, height: size }}> <svg width={size} height={size} className="-rotate-90"> <circle cx={size / 2} cy={size / 2} r={r} stroke="hsl(var(--border))" strokeWidth={stroke} fill="none" /> <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" strokeWidth={stroke} fill="none" s …
   ```
-- **validate(strValue: string)** — `src/components/inline-edit/InlineEdit.tsx`
-  ```
-  const num = parseFloat(strValue); if (isNaN(num)) return 'Valor inválido'; if (min !== undefined && num < min) return `Mínimo: ${min}`; if (max !== undefined && num > max) return `Máximo: ${max}`; return null;
-  ```
 - **readFeedback(key: string)** — `src/components/intelligence/WhyScoreDrawer.tsx`
   ```
   readLocalStorage<Record<string, 'up' | 'down'>>(key);
@@ -3633,10 +3629,6 @@ _nenhum item encontrado_
 - **ScoreRulesEditorInner({ rules }: Props)** — `src/components/lead-scoring/ScoreRulesEditor.tsx`
   ```
   const update = useUpdateRule(); const [drafts, setDrafts] = useState<Record<string, Partial<LeadScoreRule>>>({}); const grouped = rules.reduce<Record<string, LeadScoreRule[]>>((acc, r) => { if (!acc[r.dimension]) acc[r.dimension] = []; acc[r.dimension].push(r); return acc; }, {}); const setDraft = (id: string, patch: Partial<LeadScoreRule>) => setDrafts(prev => ({ ...prev, [id]: { ...prev[id], ...patch } })); const save = (rule: LeadScoreRule) => { const d = drafts[rule.id] ?? {}; update.mutate( …
-  ```
-- **ScoreIndicator({ score, maxScore = 100, showPercentage = true, size = 'md', className, }: ScoreIndicatorProps)** — `src/components/micro-interactions/MorphingNumber.tsx`
-  ```
-  const percentage = (score / maxScore) * 100; const getColor = (pct: number) => { if (pct >= 80) return 'text-success'; if (pct >= 60) return 'text-primary'; if (pct >= 40) return 'text-warning'; return 'text-destructive'; }; const sizeClasses = { sm: 'text-lg font-medium', md: 'text-2xl font-semibold', lg: 'text-4xl font-bold', }; return ( <motion.div className={cn('flex items-baseline gap-1', className)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} > <MorphingNumber value={sco …
   ```
 - **compute()** — `src/components/navigation/ScrollToTopButton.tsx`
   ```
@@ -3781,30 +3773,6 @@ _nenhum item encontrado_
 - **computeTrendSlope(points: ProntidaoTrendPoint[], n = 4)** — `src/domain/churnRisk.ts`
   ```
   const valid = points.filter((p) => p.hasData).slice(-n); if (valid.length < 2) return 0; const xs = valid.map((_, i) => i); const ys = valid.map((p) => p.score); const meanX = xs.reduce((a, b) => a + b, 0) / xs.length; const meanY = ys.reduce((a, b) => a + b, 0) / ys.length; let num = 0; let den = 0; for (let i = 0; i < xs.length; i++) { num += (xs[i] - meanX) * (ys[i] - meanY); den += (xs[i] - meanX) ** 2; } return den === 0 ? 0 : num / den;
-  ```
-- **calculateEngagementScore(recentInteractionCount: number, daysSinceLastContact: number)** — `src/domain/closingScore.ts`
-  ```
-  const recencyScore = daysSinceLastContact <= 3 ? 50 : daysSinceLastContact <= 7 ? 45 : daysSinceLastContact <= 14 ? 35 : daysSinceLastContact <= 21 ? 25 : daysSinceLastContact <= 30 ? 15 : 5; const frequencyScore = Math.min(50, recentInteractionCount * 10); return recencyScore + frequencyScore;
-  ```
-- **calculateObjectionScore(unresolvedCount: number)** — `src/domain/closingScore.ts`
-  ```
-  if (unresolvedCount <= 0) return 80; return Math.max(20, 80 - (unresolvedCount * 15));
-  ```
-- **calculateValuesScore(importantValuesCount: number)** — `src/domain/closingScore.ts`
-  ```
-  return Math.min(100, 40 + (importantValuesCount * 15));
-  ```
-- **calculateDISCScore(discProfile: string | null)** — `src/domain/closingScore.ts`
-  ```
-  const factor = DISC_CLOSING_FACTORS[discProfile ?? '']; if (!factor) return 50; return 60 + (factor.speed * 40);
-  ```
-- **calculateConfidence(dataPoints: boolean[])** — `src/domain/closingScore.ts`
-  ```
-  return Math.round((dataPoints.filter(Boolean).length / dataPoints.length) * 100);
-  ```
-- **calculateWeightedScore(factors: { score: number; weight: number }[])** — `src/domain/closingScore.ts`
-  ```
-  return Math.round(factors.reduce((sum, f) => sum + (f.score * f.weight), 0));
   ```
 - **scoreCadence(cadence: number | null | undefined, lastDays: number | null, weight: number)** — `src/domain/leadScoring.ts`
   ```
@@ -5636,8 +5604,6 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/components/interactions/insights/SentimentExamplesDrawer.tsx` |
 | `setTimeout(() => setCopied(false), 1800);` | `src/components/interactions/insights/SuggestedResponseModal.tsx` |
 | `? (cb: () => void) => w.requestIdleCallback!(cb, { timeout: 2000 })` | `src/components/layout/AppLayout.tsx` |
-| `? Math.floor((Date.now() - new Date(lastInteractionDate).getTime()) / (1000 * 60 * 60 * 24))` | `src/components/lead-score/LeadScoreWidget.tsx` |
-| `staleTime: 5 * 60 * 1000,` | `src/components/lead-score/LeadScoreWidget.tsx` |
 | `.then(() => { setCopiedField(field); toast.success('Copiado para área de transferência'); setTimeout(() => setCopiedField(null), 2000); })` | `src/components/lux/CompanyIntelligence.tsx` |
 | `hideTimer = setTimeout(() => setShowHint(false), 2500);` | `src/components/navigation/SwipeBackIndicator.tsx` |
 | `const handleCopy = async (text: string, id: string) => { try { await navigator.clipboard.writeText(text); setCopiedId(id); setTimeout(() => setCopiedId(null), 2 …` | `src/components/neuromarketing/NeuroObjectionHandler.tsx` |
@@ -5854,12 +5820,14 @@ _nenhum item encontrado_
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useInteractionsRpc.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScore.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useLeadScore.ts` |
-| `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadScore.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +349 linhas — lista completa em `context.json` | |
+| `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
+| `staleTime: 2 * 60 * 1000,` | `src/hooks/useModelosDeGatilho.ts` |
+| `gcTime: 10 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
+| … +346 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5906,9 +5874,6 @@ _nenhum item encontrado_
 | 500 | `src/components/interactions/insights/ObjectionExamplesModal.tsx` |
 | 500 | `src/components/interactions/insights/SentimentExamplesDrawer.tsx` |
 | 500 | `src/components/interactions/insights/ThemeExamplesDrawer.tsx` |
-| 1 | `src/components/lead-score/LeadScoreWidget.tsx` |
-| 10 | `src/components/lead-score/LeadScoreWidget.tsx` |
-| 50 | `src/components/lead-score/LeadScoreWidget.tsx` |
 | 100 | `src/components/nlp/SleightOfMouthPanel.tsx` |
 | 100 | `src/components/pipeline/DealDetailDrawer.tsx` |
 | 100 | `src/components/pipeline/DealDialog.tsx` |
@@ -6041,7 +6006,6 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useLandingPages.ts` |
 | 500 | `src/hooks/useLandingPages.ts` |
 | 200 | `src/hooks/useLeadMagnets.ts` |
-| 30 | `src/hooks/useLeadScore.ts` |
 | 100 | `src/hooks/useLeadScoring.ts` |
 | 20 | `src/hooks/useLeadScoring.ts` |
 | 5000 | `src/hooks/useLeadScoring.ts` |
@@ -6165,7 +6129,11 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| … +83 linhas — lista completa em `context.json` | |
+| 1 | `src/hooks/commercial/useSocialSync.ts` |
+| 100 | `src/hooks/commercial/useSocialSync.ts` |
+| 400 | `src/lib/admin-audit-trail.ts` |
+| 500 | `src/lib/contactBehaviorAudit.ts` |
+| … +79 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6471,7 +6439,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1096 linhas — lista completa em `context.json` | |
+| … +1093 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6515,7 +6483,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5306 testes em 465 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5248 testes em 464 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6531,7 +6499,6 @@ _nenhum item encontrado_
 | `src/test/company-form-exhaustive.test.tsx` | 61 | CompanyForm — Rendering · renders create mode with correct title · renders edit mode with correct title · renders all 7 tabs in edit mode … |
 | `src/__tests__/design-system-audit.test.ts` | 59 | Design System Audit - Semantic Token Compliance · text-white usage · bg-gray-* usage · text-black usage … |
 | `src/data/__tests__/carnegieProgressStorytellingQuestions.test.ts` | 59 | PROGRESS_CELEBRATIONS — Data Integrity · has 10 celebration types · each celebration has required fields · has unique IDs … |
-| `src/lib/__tests__/closing-score-logic.test.ts` | 58 | Closing Score: Emotional Scores · all 13 emotional states are mapped · scores are ordered positive → negative · all scores are 0-100 … |
 | `src/test/telemetry/telemetry-data-integrity.test.ts` | 56 | Schema validation · should validate a correct row · should detect missing id · should detect missing operation … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 55 | o registro tem os 40 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/hooks/__tests__/modelosWebhooks.test.ts` | 53 | validarModelo · aceita modelo válido · exige nome com 3+ letras e no máximo 120 · só aceita tipos que o banco aceita em interactions e que são manuais … |
@@ -6819,7 +6786,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
-| … +165 linhas — lista completa em `context.json` | | |
+| `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
+| … +164 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7284,7 +7252,6 @@ _nenhum item encontrado_
 | * - SSR-safe: lê do storage apenas após o mount (evita mismatch de hidratação). | `src/hooks/usePersistentBoolean.ts` |
 | - SECURITY: callers that store user-specific state MUST include the user ID in `key` | `src/hooks/usePersistentBoolean.ts` |
 | * Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */ | `src/hooks/usePipeline.ts` |
-| negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em | `src/hooks/usePipeline.ts` |
 | * Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC | `src/hooks/usePipeline.ts` |
 | não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro | `src/hooks/usePipeline.ts` |
 | ').in('id', companyIds).limit(200) | `src/hooks/usePreContactBriefing.ts` |
@@ -7364,4 +7331,5 @@ _nenhum item encontrado_
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
-| … +345 linhas — lista completa em `context.json` | |
+| * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
+| … +344 linhas — lista completa em `context.json` | |

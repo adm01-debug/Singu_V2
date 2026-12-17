@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2538,
- "arestas": 11120,
+ "nos": 2534,
+ "arestas": 11103,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 739
+   "importado_por": 738
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 718
+   "importado_por": 717
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 661
+   "importado_por": 660
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 436
+   "importado_por": 435
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 430
+   "importado_por": 428
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 221
+   "importado_por": 220
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 117
+   "importado_por": 116
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 83
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -259,8 +259,6 @@
   "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
   "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
   "public/sw-push.js",
-  "src/components/lead-score/LeadScoreWidget.tsx",
-  "src/domain/closingScore.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
   "supabase/functions/check-health-alerts/health_test.ts",
   "supabase/functions/check-health-alerts/notificacao_test.ts",

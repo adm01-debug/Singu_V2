@@ -6597,21 +6597,6 @@
    "src/hooks/useRodizioEquipe.ts",
    "src/types/rodizio.ts"
   ],
-  "src/components/lead-score/LeadScoreBadge.tsx": [
-   "src/components/intelligence/WhyScoreDrawer.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/useLeadScore.ts",
-   "src/hooks/useWhyScoreDrawerPreference.ts"
-  ],
-  "src/components/lead-score/LeadScoreCard.tsx": [
-   "src/components/lead-score/LeadScoreBadge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/useLeadScore.ts"
-  ],
   "src/components/lead-score/LeadScoreWeightsEditor.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6621,11 +6606,6 @@
    "src/hooks/useLeadScore.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts"
-  ],
-  "src/components/lead-score/LeadScoreWidget.tsx": [
-   "src/components/lead-score/LeadScoreCard.tsx",
-   "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
   ],
   "src/components/lead-scoring/AutomationCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -6905,7 +6885,6 @@
   "src/components/navigation/NavigationPatterns.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/useReducedMotion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/PageHeader.tsx": [
@@ -11099,8 +11078,7 @@
   ],
   "src/hooks/useLeadScore.ts": [
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useLeadScoring.ts": [
    "src/hooks/useAuth.tsx",
@@ -11683,7 +11661,6 @@
    "src/hooks/useAuth.tsx"
   ],
   "src/hooks/useSavedFilters.ts": [
-   "src/hooks/useAuth.tsx",
    "src/lib/logger.ts"
   ],
   "src/hooks/useSavedReports.ts": [

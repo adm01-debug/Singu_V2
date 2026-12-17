@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 509,
+ "total": 508,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 405
+  "unit": 404
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 261
+   "arquivos": 260
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3582,15 +3582,6 @@
    "casos": 3
   },
   {
-   "arquivo": "src/lib/__tests__/closing-score-logic.test.ts",
-   "tipo": "unit",
-   "linhas": 252,
-   "testa": [
-    "src/domain/closingScore.ts"
-   ],
-   "casos": 48
-  },
-  {
    "arquivo": "src/lib/__tests__/contactCanonicalFields.test.ts",
    "tipo": "unit",
    "linhas": 15,
@@ -4843,7 +4834,6 @@
   "src/data/triggersAdvancedData.ts": 3,
   "src/data/triggersExtendedData.ts": 2,
   "src/data/vakTemplates.ts": 1,
-  "src/domain/closingScore.ts": 1,
   "src/domain/leadScoring.ts": 1,
   "src/domain/relationshipStages.ts": 1,
   "src/domain/relatoriosCatalogo.ts": 2,

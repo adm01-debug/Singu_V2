@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
+  "commit": "c6715e114cb30baca02a5ed5000ef42276a19906",
   "branch": "main",
-  "data_commit": "2026-12-17T02:42:16Z",
+  "data_commit": "2026-12-17T03:52:07Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "c6715e1",
+    "data": "2026-12-17",
+    "assunto": "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)"
+   },
    {
     "sha": "e7c2724",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "d118f24",
     "data": "2026-12-16",
     "assunto": "feat(resgate): consolida 8 PRs de resgate numa unica entrega (#859)"
-   },
-   {
-    "sha": "50e59fa",
-    "data": "2026-12-15",
-    "assunto": "chore(resgate): wip-consol preservada — branch sem PR entra na main sem perder nada (#871)"
    }
   ],
-  "arquivos_mudados_7d": 596,
+  "arquivos_mudados_7d": 621,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/components/crm",
@@ -230,6 +230,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/orphan-modules-baseline.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 9
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/orphan-modules-baseline.json",
     "mudancas": 8
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5002,
-  "arquivos_codigo": 3044,
-  "linhas_codigo": 531759,
+  "arquivos_total": 4997,
+  "arquivos_codigo": 3039,
+  "linhas_codigo": 529665,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 111,
   "modulos": 176,
-  "componentes": 1294,
-  "hooks": 520,
+  "componentes": 1290,
+  "hooks": 519,
   "edge_functions": 124,
   "tabelas": 592,
   "migrations": 1319,
   "cron_jobs": 66,
-  "testes": 509,
+  "testes": 508,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 194
@@ -687,8 +687,8 @@
    "linhas": 1011
   },
   "src/components": {
-   "arquivos": 1232,
-   "linhas": 176454
+   "arquivos": 1229,
+   "linhas": 175266
   },
   "src/config": {
    "arquivos": 1,
@@ -703,20 +703,20 @@
    "linhas": 22303
   },
   "src/domain": {
-   "arquivos": 15,
-   "linhas": 1936
+   "arquivos": 14,
+   "linhas": 1877
   },
   "src/hooks": {
    "arquivos": 681,
-   "linhas": 88600
+   "linhas": 88019
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70193
   },
   "src/lib": {
-   "arquivos": 156,
-   "linhas": 13118
+   "arquivos": 155,
+   "linhas": 12852
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1069,7 +1069,6 @@
    "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
-   "src/components/lead-score/LeadScoreWidget.tsx",
    "supabase/functions/_shared/email-templates/password-migration-reset.tsx"
   ],
   "componentes_com_nome_duplicado": [
@@ -1150,8 +1149,6 @@
    "Interacoes",
    "KeyboardShortcutsDialogEnhanced",
    "KnowledgeBase",
-   "LeadScoreBadge",
-   "LeadScoreCard",
    "LeadScoringAutomationsPage",
    "LeadScoringConfigPage",
    "LeadScoringPage",

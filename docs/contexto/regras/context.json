@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
+  "sha": "c6715e114cb30baca02a5ed5000ef42276a19906",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 03:23 UTC",
-  "files_total": 5108,
-  "code_files": 4579,
-  "code_lines": 644710
+  "generated_at": "2026-12-17 04:11 UTC",
+  "files_total": 5103,
+  "code_files": 4574,
+  "code_lines": 642616
  },
  "version": "1.3.2",
- "facts_hash": "c0746c86816e1071",
+ "facts_hash": "8e857497d45edfef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,8 +275,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1538,
-   ".tsx": 1495,
-   ".ts": 1319,
+   ".tsx": 1492,
+   ".ts": 1317,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -198541,7 +198541,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1232,
+  "components_count": 1229,
   "hooks": [
    {
     "name": "useContacts",
@@ -199536,10 +199536,6 @@
     "file": "src/hooks/useCompanyProfileAnalytics.ts"
    },
    {
-    "name": "useCompanyAnalyticsMemo",
-    "file": "src/hooks/useCompanyProfileAnalytics.ts"
-   },
-   {
     "name": "useEstadoEmpresa",
     "file": "src/hooks/useCompanyQuickActions.ts"
    },
@@ -200124,10 +200120,6 @@
     "file": "src/hooks/useDebounce.ts"
    },
    {
-    "name": "useDebouncedCallback",
-    "file": "src/hooks/useDebounce.ts"
-   },
-   {
     "name": "useDedupEngine",
     "file": "src/hooks/useDedupEngine.ts"
    },
@@ -200624,10 +200616,6 @@
     "file": "src/hooks/useFuzzySearch.ts"
    },
    {
-    "name": "useSimpleSearch",
-    "file": "src/hooks/useFuzzySearch.ts"
-   },
-   {
     "name": "useUserGoals",
     "file": "src/hooks/useGamification.ts"
    },
@@ -200848,10 +200836,6 @@
     "file": "src/hooks/useInteligenciaRelacionamento.ts"
    },
    {
-    "name": "useScriptAdaptado",
-    "file": "src/hooks/useInteligenciaRelacionamento.ts"
-   },
-   {
     "name": "useIntentSignals",
     "file": "src/hooks/useIntent.ts"
    },
@@ -200916,10 +200900,6 @@
     "file": "src/hooks/useInteractionsRpc.ts"
    },
    {
-    "name": "usePendingFollowups",
-    "file": "src/hooks/useInteractionsRpc.ts"
-   },
-   {
     "name": "useCompleteFollowup",
     "file": "src/hooks/useInteractionsRpc.ts"
    },
@@ -200956,10 +200936,6 @@
     "file": "src/hooks/useKeyboardShortcutsEnhanced.ts"
    },
    {
-    "name": "useVimNavigation",
-    "file": "src/hooks/useKeyboardShortcutsEnhanced.ts"
-   },
-   {
     "name": "useKnowledgeBase",
     "file": "src/hooks/useKnowledgeBase.ts"
    },
@@ -200992,19 +200968,7 @@
     "file": "src/hooks/useLeadScore.ts"
    },
    {
-    "name": "useLeadScoreHistory",
-    "file": "src/hooks/useLeadScore.ts"
-   },
-   {
     "name": "useLeadScoreConfig",
-    "file": "src/hooks/useLeadScore.ts"
-   },
-   {
-    "name": "useCalculateLeadScore",
-    "file": "src/hooks/useLeadScore.ts"
-   },
-   {
-    "name": "useAllLeadScores",
     "file": "src/hooks/useLeadScore.ts"
    },
    {
@@ -201173,10 +201137,6 @@
    },
    {
     "name": "useModelosDeGatilho",
-    "file": "src/hooks/useModelosDeGatilho.ts"
-   },
-   {
-    "name": "useModeloDeGatilho",
     "file": "src/hooks/useModelosDeGatilho.ts"
    },
    {
@@ -201529,10 +201489,6 @@
    },
    {
     "name": "usePipelineSummary",
-    "file": "src/hooks/usePipeline.ts"
-   },
-   {
-    "name": "useWeightedForecast",
     "file": "src/hooks/usePipeline.ts"
    },
    {
@@ -202192,10 +202148,6 @@
     "file": "src/hooks/useSavedAskViews.ts"
    },
    {
-    "name": "useSavedFilters",
-    "file": "src/hooks/useSavedFilters.ts"
-   },
-   {
     "name": "useSavedReports",
     "file": "src/hooks/useSavedReports.ts"
    },
@@ -202702,10 +202654,6 @@
    {
     "name": "useVoiceState",
     "file": "src/hooks/voice/useVoiceState.ts"
-   },
-   {
-    "name": "useErrorReporter",
-    "file": "src/lib/errorReporting.ts"
    },
    {
     "name": "useScopedShortcut",
@@ -203748,8 +203696,8 @@
   },
   {
    "module": "src/components",
-   "files": 1232,
-   "lines": 176454,
+   "files": 1229,
+   "lines": 175266,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203759,7 +203707,6 @@
     "compatibility_alerts",
     "compatibility_settings",
     "contact_automation_settings",
-    "contact_cadence",
     "contact_predictive_roadmap",
     "contact_relatives",
     "contacts",
@@ -203787,7 +203734,6 @@
     "purchase_history",
     "reframing_analysis",
     "rfm_analysis",
-    "score_history",
     "social_consent_audit",
     "suggested_life_events",
     "system_alerts",
@@ -204159,12 +204105,11 @@
   },
   {
    "module": "src/domain",
-   "files": 15,
-   "lines": 1936,
+   "files": 14,
+   "lines": 1877,
    "tables": [],
    "exports": [
     "churnRisk.ts: ProntidaoFactorContribution, ProntidaoTrendPoint, computeProntidaoTrend, computeTrendSlope, TrendDirection, classifyTrend",
-    "closingScore.ts: EMOTIONAL_SCORES",
     "demoEntities.ts: DEMO_CONTACT, DEMO_TEMPERAMENT_PROFILE",
     "forecastSimulation.ts: SimulationPreset, SIMULATION_PRESETS, SimulationResult, applySimulation, hasActiveOverrides",
     "leadScoring.ts: ProntidaoStatus, ProntidaoLevel, ProntidaoFactor, ProntidaoBreakdown, ProntidaoResult, ProntidaoWeights",
@@ -204196,7 +204141,6 @@
    ],
    "file_list": [
     "src/domain/churnRisk.ts",
-    "src/domain/closingScore.ts",
     "src/domain/demoEntities.ts",
     "src/domain/forecastSimulation.ts",
     "src/domain/leadScoring.ts",
@@ -204215,7 +204159,7 @@
   {
    "module": "src/hooks",
    "files": 681,
-   "lines": 88600,
+   "lines": 88019,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204677,8 +204621,8 @@
   },
   {
    "module": "src/lib",
-   "files": 156,
-   "lines": 13118,
+   "files": 155,
+   "lines": 12852,
    "tables": [
     "activities",
     "audit_log",
@@ -204722,7 +204666,7 @@
     "erroDeRegra.ts: ErroDeRegra",
     "errorLogSink.ts: persistErrorToDatabase",
     "errorMessages.ts: parseAiError, parseApiError",
-    "errorReporting.ts: captureError, resetGlobalErrorHandlersForTests, initGlobalErrorHandlers, clearUserContext, useErrorReporter",
+    "errorReporting.ts: captureError, resetGlobalErrorHandlersForTests, initGlobalErrorHandlers, clearUserContext",
     "export-utils.ts: exportToCSV",
     "externalData.ts: queryExternalData, insertExternalData, updateExternalData, ConcurrentEditError, updateExternalDataWithVersion, deleteExternalData",
     "familyInfo.ts: FamiliaLegada, parseFamilyInfo, formatFamilyInfo, ParenteResumo, conjugeEFilhos, modeloFamiliaFicha360",
@@ -206507,7 +206451,6 @@
    },
    "contact_cadence": {
     "select": [
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/hooks/useContactCadence.ts",
      "src/hooks/useContactRelationalData.ts"
     ],
@@ -206730,7 +206673,6 @@
      "src/components/disc/DISCCompatibilityAlerts.tsx",
      "src/components/ficha-360/DadosPessoaisCard.tsx",
      "src/components/interactions/insights/ObjectionExamplesModal.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/components/nlp/NLPConversionMetrics.tsx",
      "src/components/nlp/NLPInsightsDashboard.tsx",
      "src/components/nlp/NLPRealtimeCoach.tsx",
@@ -207214,7 +207156,6 @@
      "src/components/analytics/DISCAnalyticsPanel.tsx",
      "src/components/contact-detail/ContactBehavioralTab.tsx",
      "src/components/disc/DISCEvolutionTimeline.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/hooks/useDISCAnalysis.ts",
      "src/pages/RelatorioContato.tsx",
      "supabase/functions/disc-analyzer/index.ts"
@@ -207395,8 +207336,7 @@
    },
    "eq_analysis_history": {
     "select": [
-     "src/components/contact-detail/ContactBehavioralTab.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx"
+     "src/components/contact-detail/ContactBehavioralTab.tsx"
     ]
    },
    "error_logs": {
@@ -207581,7 +207521,6 @@
    "hidden_objections": {
     "select": [
      "src/components/contact-detail/ContactIntelligenceTab.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/hooks/useNLPAnalyticsData.ts",
      "src/hooks/usePreContactBriefing.ts",
      "supabase/functions/_shared/automation-runner.ts"
@@ -207744,7 +207683,6 @@
      "src/components/interactions/insights/ObjectionExamplesModal.tsx",
      "src/components/interactions/insights/SentimentExamplesDrawer.tsx",
      "src/components/interactions/insights/ThemeExamplesDrawer.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/components/nlp/NLPConversionMetrics.tsx",
      "src/components/pipeline/ForecastConfidencePanel.tsx",
      "src/hooks/useBIAdvanced.ts",
@@ -207915,11 +207853,7 @@
    },
    "lead_score_history": {
     "select": [
-     "src/hooks/useLeadScore.ts",
      "src/hooks/useLeadScoring.ts"
-    ],
-    "insert": [
-     "src/hooks/useLeadScore.ts"
     ]
    },
    "lead_score_recompute_queue": {
@@ -207980,9 +207914,6 @@
      "src/hooks/useLeadScoring.ts",
      "supabase/functions/lead-scorer/index.ts",
      "supabase/functions/mql-evaluator/index.ts"
-    ],
-    "upsert": [
-     "src/hooks/useLeadScore.ts"
     ]
    },
    "life_events": {
@@ -208085,7 +208016,6 @@
     "select": [
      "src/components/contact-detail/ContactBehavioralTab.tsx",
      "src/components/contact-detail/behavioral-tab/MetaprogramsSubTab.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/hooks/useMetaprogramAnalysis.ts",
      "src/hooks/useNLPAutoAnalysis.ts",
      "src/hooks/usePortfolioCompatibility.ts",
@@ -208658,7 +208588,6 @@
    },
    "score_history": {
     "select": [
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/hooks/useScoreHistory.ts"
     ],
     "insert": [
@@ -209261,7 +209190,6 @@
    "vak_analysis_history": {
     "select": [
      "src/components/contact-detail/behavioral-tab/VakSubTab.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
      "src/components/nlp/NLPConversionMetrics.tsx",
      "src/components/nlp/NLPEvolutionTimeline.tsx",
      "src/hooks/useCompatibilityAlerts.ts",
@@ -210783,7 +210711,6 @@
    ],
    "eq_analysis_history": [
     "contact_id",
-    "id",
     "user_id"
    ],
    "error_logs": [
@@ -211891,7 +211818,6 @@
    ],
    "score_history": [
     "contact_id",
-    "score_value",
     "user_id"
    ],
    "sdr_closer_assignments": [
@@ -224386,10 +224312,6 @@
    },
    {
     "file": "src/hooks/useInteractionsRpc.ts",
-    "msg": "Not authenticated"
-   },
-   {
-    "file": "src/hooks/useInteractionsRpc.ts",
     "msg": "Não autenticado"
    },
    {
@@ -224418,14 +224340,6 @@
    },
    {
     "file": "src/hooks/useLeadMagnets.ts",
-    "msg": "Não autenticado"
-   },
-   {
-    "file": "src/hooks/useLeadScore.ts",
-    "msg": "Erro ao calcular Lead Score"
-   },
-   {
-    "file": "src/hooks/useLeadScore.ts",
     "msg": "Não autenticado"
    },
    {
@@ -227651,10 +227565,6 @@
    {
     "file": "src/hooks/usePipeline.ts",
     "text": "* Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */"
-   },
-   {
-    "file": "src/hooks/usePipeline.ts",
-    "text": "negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em"
    },
    {
     "file": "src/hooks/usePipeline.ts",
@@ -261103,12 +261013,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "field": "type",
-    "value": "deal",
-    "kind": "filtra"
-   },
-   {
     "file": "src/components/lux/LuxHistoryTimeline.tsx",
     "field": "status",
     "value": "processing",
@@ -261205,22 +261109,10 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/micro-interactions/AnimatedCounter.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/modelos-webhooks/NovoModeloDialog.tsx",
     "field": "tipo",
     "value": "email",
     "kind": "compara"
-   },
-   {
-    "file": "src/components/navigation/NavigationPatterns.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
    },
    {
     "file": "src/components/network/NetworkVisualization.tsx",
@@ -266260,12 +266152,6 @@
     "file": "src/hooks/useSatisfactionTrend.ts",
     "field": "type",
     "value": "eq",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useSavedFilters.ts",
-    "field": "type",
-    "value": "contacts",
     "kind": "escreve"
    },
    {
@@ -274527,12 +274413,6 @@
     "body": "const size = 140; const stroke = 12; const r = (size - stroke) / 2; const c = 2 * Math.PI * r; const offset = c - (score / 100) * c; const cls = levelClasses[level]; return ( <div className=\"relative\" style={{ width: size, height: size }}> <svg width={size} height={size} className=\"-rotate-90\"> <circle cx={size / 2} cy={size / 2} r={r} stroke=\"hsl(var(--border))\" strokeWidth={stroke} fill=\"none\" /> <circle cx={size / 2} cy={size / 2} r={r} stroke=\"currentColor\" strokeWidth={stroke} fill=\"none\" s …"
    },
    {
-    "file": "src/components/inline-edit/InlineEdit.tsx",
-    "name": "validate",
-    "params": "strValue: string",
-    "body": "const num = parseFloat(strValue); if (isNaN(num)) return 'Valor inválido'; if (min !== undefined && num < min) return `Mínimo: ${min}`; if (max !== undefined && num > max) return `Máximo: ${max}`; return null;"
-   },
-   {
     "file": "src/components/intelligence/WhyScoreDrawer.tsx",
     "name": "readFeedback",
     "params": "key: string",
@@ -274573,12 +274453,6 @@
     "name": "ScoreRulesEditorInner",
     "params": "{ rules }: Props",
     "body": "const update = useUpdateRule(); const [drafts, setDrafts] = useState<Record<string, Partial<LeadScoreRule>>>({}); const grouped = rules.reduce<Record<string, LeadScoreRule[]>>((acc, r) => { if (!acc[r.dimension]) acc[r.dimension] = []; acc[r.dimension].push(r); return acc; }, {}); const setDraft = (id: string, patch: Partial<LeadScoreRule>) => setDrafts(prev => ({ ...prev, [id]: { ...prev[id], ...patch } })); const save = (rule: LeadScoreRule) => { const d = drafts[rule.id] ?? {}; update.mutate( …"
-   },
-   {
-    "file": "src/components/micro-interactions/MorphingNumber.tsx",
-    "name": "ScoreIndicator",
-    "params": "{ score, maxScore = 100, showPercentage = true, size = 'md', className, }: ScoreIndicatorProps",
-    "body": "const percentage = (score / maxScore) * 100; const getColor = (pct: number) => { if (pct >= 80) return 'text-success'; if (pct >= 60) return 'text-primary'; if (pct >= 40) return 'text-warning'; return 'text-destructive'; }; const sizeClasses = { sm: 'text-lg font-medium', md: 'text-2xl font-semibold', lg: 'text-4xl font-bold', }; return ( <motion.div className={cn('flex items-baseline gap-1', className)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} > <MorphingNumber value={sco …"
    },
    {
     "file": "src/components/navigation/ScrollToTopButton.tsx",
@@ -274795,42 +274669,6 @@
     "name": "computeTrendSlope",
     "params": "points: ProntidaoTrendPoint[], n = 4",
     "body": "const valid = points.filter((p) => p.hasData).slice(-n); if (valid.length < 2) return 0; const xs = valid.map((_, i) => i); const ys = valid.map((p) => p.score); const meanX = xs.reduce((a, b) => a + b, 0) / xs.length; const meanY = ys.reduce((a, b) => a + b, 0) / ys.length; let num = 0; let den = 0; for (let i = 0; i < xs.length; i++) { num += (xs[i] - meanX) * (ys[i] - meanY); den += (xs[i] - meanX) ** 2; } return den === 0 ? 0 : num / den;"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateEngagementScore",
-    "params": "recentInteractionCount: number, daysSinceLastContact: number",
-    "body": "const recencyScore = daysSinceLastContact <= 3 ? 50 : daysSinceLastContact <= 7 ? 45 : daysSinceLastContact <= 14 ? 35 : daysSinceLastContact <= 21 ? 25 : daysSinceLastContact <= 30 ? 15 : 5; const frequencyScore = Math.min(50, recentInteractionCount * 10); return recencyScore + frequencyScore;"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateObjectionScore",
-    "params": "unresolvedCount: number",
-    "body": "if (unresolvedCount <= 0) return 80; return Math.max(20, 80 - (unresolvedCount * 15));"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateValuesScore",
-    "params": "importantValuesCount: number",
-    "body": "return Math.min(100, 40 + (importantValuesCount * 15));"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateDISCScore",
-    "params": "discProfile: string | null",
-    "body": "const factor = DISC_CLOSING_FACTORS[discProfile ?? '']; if (!factor) return 50; return 60 + (factor.speed * 40);"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateConfidence",
-    "params": "dataPoints: boolean[]",
-    "body": "return Math.round((dataPoints.filter(Boolean).length / dataPoints.length) * 100);"
-   },
-   {
-    "file": "src/domain/closingScore.ts",
-    "name": "calculateWeightedScore",
-    "params": "factors: { score: number; weight: number }[]",
-    "body": "return Math.round(factors.reduce((sum, f) => sum + (f.score * f.weight), 0));"
    },
    {
     "file": "src/domain/leadScoring.ts",
@@ -277003,14 +276841,6 @@
     "line": "? (cb: () => void) => w.requestIdleCallback!(cb, { timeout: 2000 })"
    },
    {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "line": "? Math.floor((Date.now() - new Date(lastInteractionDate).getTime()) / (1000 * 60 * 60 * 24))"
-   },
-   {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "line": "staleTime: 5 * 60 * 1000,"
-   },
-   {
     "file": "src/components/lux/CompanyIntelligence.tsx",
     "line": ".then(() => { setCopiedField(field); toast.success('Copiado para área de transferência'); setTimeout(() => setCopiedField(null), 2000); })"
    },
@@ -277873,10 +277703,6 @@
    {
     "file": "src/hooks/useLeadScore.ts",
     "line": "staleTime: 30 * 60 * 1000,"
-   },
-   {
-    "file": "src/hooks/useLeadScore.ts",
-    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useLeadScoring.ts",
@@ -296769,238 +296595,6 @@
    {
     "file": "src/lib/__tests__/chartExport.test.ts",
     "name": "exportSvgContainerAsPng devolve false sem container ou sem svg"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Emotional Scores"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all 13 emotional states are mapped"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "scores are ordered positive → negative"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all scores are 0-100"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "no duplicate scores except by design"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "strict ordering among positive states"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "strict ordering among negative states"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: DISC Factors"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all 4 profiles defined"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "speed is 0-1"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "D is fastest, C is slowest"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Engagement (Proportional)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "5 interactions + 3 days = 100 (50 recency + 50 frequency)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "5 interactions + 7 days = 95 (45 recency + 50 frequency)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "3 interactions + 14 days = 65 (35 recency + 30 frequency)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "1 interaction + 30 days = 25 (15 recency + 10 frequency)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "0 interactions + 999 days = 5 (5 recency + 0 frequency)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "scales proportionally: more interactions = higher score"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "recency matters: same interactions, closer contact = higher"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Sentiment"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "positive = 85"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "neutral = 50"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "negative = 20"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "null defaults to neutral"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "unknown defaults to neutral"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Objections"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "0 unresolved = 80"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "1 unresolved = 65"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "2 unresolved = 50"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "4 unresolved = 20 (clamped)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "10 unresolved = 20 (floor)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Values"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "0 important values = 40"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "1 important = 55"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "3 important = 85"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "4 important = 100 (capped)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "10 important = 100 (capped)"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: DISC Score"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "D = 96"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "I = 88"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "S = 80"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "C = 76"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "null = 50"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "unknown = 50"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Probability"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "75+ = high"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "55-74 = medium"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "35-54 = low"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "<35 = very_low"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Confidence"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all data = 100%"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "no data = 0%"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "3/5 data = 60%"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "Closing Score: Weighted Calculation"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all 100 with proper weights = 100"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "all 0 = 0"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "weights sum to 1.0 in actual hook"
-   },
-   {
-    "file": "src/lib/__tests__/closing-score-logic.test.ts",
-    "name": "mixed scores produce correct weighted average"
    },
    {
     "file": "src/lib/__tests__/contactCanonicalFields.test.ts",
@@ -348573,18 +348167,6 @@
     "limit": "500"
    },
    {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "limit": "1"
-   },
-   {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "limit": "10"
-   },
-   {
-    "file": "src/components/lead-score/LeadScoreWidget.tsx",
-    "limit": "50"
-   },
-   {
     "file": "src/components/nlp/SleightOfMouthPanel.tsx",
     "limit": "100"
    },
@@ -349111,10 +348693,6 @@
    {
     "file": "src/hooks/useLeadMagnets.ts",
     "limit": "200"
-   },
-   {
-    "file": "src/hooks/useLeadScore.ts",
-    "limit": "30"
    },
    {
     "file": "src/hooks/useLeadScoring.ts",
@@ -352284,7 +351862,6 @@
       "escreve:src/components/layout/MobileBottomNav.tsx",
       "escreve:src/components/layout/MobileSidebarDrawer.tsx",
       "escreve:src/components/micro-interactions/AnimatedCounter.tsx",
-      "escreve:src/components/navigation/NavigationPatterns.tsx",
       "escreve:src/components/neuromarketing/NeuroScore.tsx",
       "escreve:src/components/onboarding/steps/CompletionStep.tsx",
       "escreve:src/components/onboarding/steps/WelcomeStep.tsx",
@@ -352672,11 +352249,6 @@
       "escreve:src/hooks/useEntity360.ts",
       "escreve:src/hooks/useNetworkGraph.ts",
       "escreve:src/pages/EmpresaDetalhe.tsx"
-     ],
-     "deal": [
-      "compara:src/hooks/useEntity360.ts",
-      "escreve:src/hooks/useEntity360.ts",
-      "filtra:src/components/lead-score/LeadScoreWidget.tsx"
      ],
      "textarea": [
       "compara:src/components/marketing/PublicFormRenderer.tsx"
@@ -353131,6 +352703,10 @@
       "escreve:src/hooks/useContactSegmentation.ts"
      ],
      "RELATIVE": [
+      "escreve:src/hooks/useEntity360.ts"
+     ],
+     "deal": [
+      "compara:src/hooks/useEntity360.ts",
       "escreve:src/hooks/useEntity360.ts"
      ],
      "month": [
@@ -416226,10 +415802,9 @@
   },
   "src/components/celebrations/MiniCelebration.tsx": {
    "path": "src/components/celebrations/MiniCelebration.tsx",
-   "lines": 305,
+   "lines": 256,
    "exports": [
-    "const useMiniCelebration",
-    "const CelebratoryAction"
+    "const useMiniCelebration"
    ],
    "status_values": [
     {
@@ -421987,10 +421562,9 @@
   },
   "src/components/feedback/ErrorBoundary.tsx": {
    "path": "src/components/feedback/ErrorBoundary.tsx",
-   "lines": 205,
+   "lines": 190,
    "exports": [
-    "class ErrorBoundary",
-    "function WithErrorBoundary"
+    "class ErrorBoundary"
    ],
    "rule_comments": [
     "nao deve inundar error_logs nem mostrar \"algo deu errado\" ao usuario."
@@ -421998,11 +421572,10 @@
   },
   "src/components/feedback/ErrorState.tsx": {
    "path": "src/components/feedback/ErrorState.tsx",
-   "lines": 241,
+   "lines": 201,
    "exports": [
     "function ErrorState",
-    "function InlineError",
-    "function LoadingWithError"
+    "function InlineError"
    ],
    "errors": [
     "\n      aria-live=",
@@ -423153,11 +422726,10 @@
   },
   "src/components/inline-edit/InlineEdit.tsx": {
    "path": "src/components/inline-edit/InlineEdit.tsx",
-   "lines": 304,
+   "lines": 261,
    "exports": [
     "interface InlineEditProps",
     "function InlineEdit",
-    "function InlineNumberEdit",
     "function InlineDateEdit"
    ],
    "status_values": [
@@ -423165,13 +422737,6 @@
      "field": "type",
      "value": "date",
      "kind": "compara"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "validate",
-     "params": "strValue: string",
-     "body": "const num = parseFloat(strValue); if (isNaN(num)) return 'Valor inválido'; if (min !== undefined && num < min) return `Mínimo: ${min}`; if (max !== undefined && num > max) return `Máximo: ${max}`; return null;"
     }
    ]
   },
@@ -423488,10 +423053,9 @@
   },
   "src/components/intel/RecentSnapshotsPanel.tsx": {
    "path": "src/components/intel/RecentSnapshotsPanel.tsx",
-   "lines": 71,
+   "lines": 69,
    "exports": [
-    "const RecentSnapshotsPanel",
-    "const SnapshotsPanelEmptySpacer"
+    "const RecentSnapshotsPanel"
    ],
    "errors": [
     "Falha ao copiar link."
@@ -424831,10 +424395,9 @@
   },
   "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx": {
    "path": "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
-   "lines": 115,
+   "lines": 100,
    "exports": [
-    "function KeyboardShortcutsDialogEnhanced",
-    "function ShortcutHint"
+    "function KeyboardShortcutsDialogEnhanced"
    ]
   },
   "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx": {
@@ -424889,10 +424452,9 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 140,
+   "lines": 139,
    "exports": [
-    "const Header",
-    "const HeaderMemo"
+    "const Header"
    ]
   },
   "src/components/layout/MobileBottomNav.tsx": {
@@ -425141,20 +424703,6 @@
     }
    ]
   },
-  "src/components/lead-score/LeadScoreBadge.tsx": {
-   "path": "src/components/lead-score/LeadScoreBadge.tsx",
-   "lines": 117,
-   "exports": [
-    "const LeadScoreBadge"
-   ]
-  },
-  "src/components/lead-score/LeadScoreCard.tsx": {
-   "path": "src/components/lead-score/LeadScoreCard.tsx",
-   "lines": 211,
-   "exports": [
-    "const LeadScoreCard"
-   ]
-  },
   "src/components/lead-score/LeadScoreWeightsEditor.tsx": {
    "path": "src/components/lead-score/LeadScoreWeightsEditor.tsx",
    "lines": 113,
@@ -425176,134 +424724,6 @@
      "field": "key",
      "rules": "type=number, min=0, max=1, step=0.05"
     }
-   ]
-  },
-  "src/components/lead-score/LeadScoreWidget.tsx": {
-   "path": "src/components/lead-score/LeadScoreWidget.tsx",
-   "lines": 98,
-   "exports": [
-    "const LeadScoreWidget"
-   ],
-   "tables": [
-    {
-     "table": "contacts",
-     "op": "select"
-    },
-    {
-     "table": "interactions",
-     "op": "select"
-    },
-    {
-     "table": "disc_analysis_history",
-     "op": "select"
-    },
-    {
-     "table": "eq_analysis_history",
-     "op": "select"
-    },
-    {
-     "table": "vak_analysis_history",
-     "op": "select"
-    },
-    {
-     "table": "metaprogram_analysis",
-     "op": "select"
-    },
-    {
-     "table": "interactions",
-     "op": "select"
-    },
-    {
-     "table": "hidden_objections",
-     "op": "select"
-    },
-    {
-     "table": "contact_cadence",
-     "op": "select"
-    },
-    {
-     "table": "score_history",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "contacts": [
-     "birthday",
-     "company_id",
-     "email",
-     "hobbies",
-     "id",
-     "instagram",
-     "interests",
-     "linkedin",
-     "notes",
-     "phone",
-     "relationship_score",
-     "role",
-     "twitter",
-     "user_id",
-     "whatsapp"
-    ],
-    "interactions": [
-     "contact_id",
-     "created_at",
-     "id",
-     "type",
-     "user_id"
-    ],
-    "disc_analysis_history": [
-     "contact_id",
-     "id",
-     "user_id"
-    ],
-    "eq_analysis_history": [
-     "contact_id",
-     "id",
-     "user_id"
-    ],
-    "vak_analysis_history": [
-     "contact_id",
-     "id",
-     "user_id"
-    ],
-    "metaprogram_analysis": [
-     "contact_id",
-     "id",
-     "user_id"
-    ],
-    "hidden_objections": [
-     "contact_id",
-     "id",
-     "resolved",
-     "user_id"
-    ],
-    "contact_cadence": [
-     "contact_id",
-     "last_contact_at",
-     "next_contact_due",
-     "user_id"
-    ],
-    "score_history": [
-     "contact_id",
-     "score_value",
-     "user_id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "type",
-     "value": "deal",
-     "kind": "filtra"
-    }
-   ],
-   "temporal": [
-    "? Math.floor((Date.now() - new Date(lastInteractionDate).getTime()) / (1000 * 60 * 60 * 24))",
-    "staleTime: 5 * 60 * 1000,"
-   ],
-   "pagination": [
-    "1",
-    "10",
-    "50"
    ]
   },
   "src/components/lead-scoring/AutomationCard.tsx": {
@@ -425696,19 +425116,11 @@
   },
   "src/components/micro-interactions/AnimatedCounter.tsx": {
    "path": "src/components/micro-interactions/AnimatedCounter.tsx",
-   "lines": 250,
+   "lines": 56,
    "exports": [
-    "function FlipCounter",
-    "function SlotCounter",
-    "function CountUp",
     "function AnimatedBadge"
    ],
    "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    },
     {
      "field": "type",
      "value": "spring",
@@ -425718,18 +425130,9 @@
   },
   "src/components/micro-interactions/MorphingNumber.tsx": {
    "path": "src/components/micro-interactions/MorphingNumber.tsx",
-   "lines": 181,
+   "lines": 78,
    "exports": [
-    "function MorphingNumber",
-    "function CompactNumber",
-    "function ScoreIndicator"
-   ],
-   "calc_fns": [
-    {
-     "name": "ScoreIndicator",
-     "params": "{ score, maxScore = 100, showPercentage = true, size = 'md', className, }: ScoreIndicatorProps",
-     "body": "const percentage = (score / maxScore) * 100; const getColor = (pct: number) => { if (pct >= 80) return 'text-success'; if (pct >= 60) return 'text-primary'; if (pct >= 40) return 'text-warning'; return 'text-destructive'; }; const sizeClasses = { sm: 'text-lg font-medium', md: 'text-2xl font-semibold', lg: 'text-4xl font-bold', }; return ( <motion.div className={cn('flex items-baseline gap-1', className)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} > <MorphingNumber value={sco …"
-    }
+    "function MorphingNumber"
    ]
   },
   "src/components/micro-interactions/index.ts": {
@@ -425855,20 +425258,10 @@
   },
   "src/components/navigation/NavigationPatterns.tsx": {
    "path": "src/components/navigation/NavigationPatterns.tsx",
-   "lines": 367,
+   "lines": 160,
    "exports": [
     "function SmartBreadcrumbs",
-    "function AnimatedTabs",
-    "function SkipToContent",
-    "function AccessibleMotion",
-    "function LiveRegion"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
+    "function SkipToContent"
    ]
   },
   "src/components/navigation/PageHeader.tsx": {
@@ -425887,11 +425280,11 @@
   },
   "src/components/navigation/PrefetchLink.tsx": {
    "path": "src/components/navigation/PrefetchLink.tsx",
-   "lines": 84,
+   "lines": 47,
    "exports": [
-    "function PrefetchLink",
     "function usePrefetch"
    ],
+   "doc": "Maps route prefixes to their lazy chunk import",
    "hooks": [
     "usePrefetch"
    ]
@@ -426306,12 +425699,10 @@
   },
   "src/components/neuromarketing/NeuroTooltipSystem.tsx": {
    "path": "src/components/neuromarketing/NeuroTooltipSystem.tsx",
-   "lines": 223,
+   "lines": 180,
    "exports": [
-    "const BrainTooltip",
-    "const StimulusTooltip",
     "const ChemicalTooltip",
-    "const CustomNeuroTooltip"
+    "default NeuroTooltip"
    ],
    "status_values": [
     {
@@ -428306,10 +427697,9 @@
   },
   "src/components/quick-actions/FloatingQuickActions.tsx": {
    "path": "src/components/quick-actions/FloatingQuickActions.tsx",
-   "lines": 222,
+   "lines": 209,
    "exports": [
-    "function FloatingQuickActions",
-    "function MiniFloatingAction"
+    "function FloatingQuickActions"
    ],
    "navigates": [
     "/calendario",
@@ -434170,45 +433560,6 @@
      "name": "computeTrendSlope",
      "params": "points: ProntidaoTrendPoint[], n = 4",
      "body": "const valid = points.filter((p) => p.hasData).slice(-n); if (valid.length < 2) return 0; const xs = valid.map((_, i) => i); const ys = valid.map((p) => p.score); const meanX = xs.reduce((a, b) => a + b, 0) / xs.length; const meanY = ys.reduce((a, b) => a + b, 0) / ys.length; let num = 0; let den = 0; for (let i = 0; i < xs.length; i++) { num += (xs[i] - meanX) * (ys[i] - meanY); den += (xs[i] - meanX) ** 2; } return den === 0 ? 0 : num / den;"
-    }
-   ]
-  },
-  "src/domain/closingScore.ts": {
-   "path": "src/domain/closingScore.ts",
-   "lines": 59,
-   "exports": [
-    "const EMOTIONAL_SCORES"
-   ],
-   "calc_fns": [
-    {
-     "name": "calculateEngagementScore",
-     "params": "recentInteractionCount: number, daysSinceLastContact: number",
-     "body": "const recencyScore = daysSinceLastContact <= 3 ? 50 : daysSinceLastContact <= 7 ? 45 : daysSinceLastContact <= 14 ? 35 : daysSinceLastContact <= 21 ? 25 : daysSinceLastContact <= 30 ? 15 : 5; const frequencyScore = Math.min(50, recentInteractionCount * 10); return recencyScore + frequencyScore;"
-    },
-    {
-     "name": "calculateObjectionScore",
-     "params": "unresolvedCount: number",
-     "body": "if (unresolvedCount <= 0) return 80; return Math.max(20, 80 - (unresolvedCount * 15));"
-    },
-    {
-     "name": "calculateValuesScore",
-     "params": "importantValuesCount: number",
-     "body": "return Math.min(100, 40 + (importantValuesCount * 15));"
-    },
-    {
-     "name": "calculateDISCScore",
-     "params": "discProfile: string | null",
-     "body": "const factor = DISC_CLOSING_FACTORS[discProfile ?? '']; if (!factor) return 50; return 60 + (factor.speed * 40);"
-    },
-    {
-     "name": "calculateConfidence",
-     "params": "dataPoints: boolean[]",
-     "body": "return Math.round((dataPoints.filter(Boolean).length / dataPoints.length) * 100);"
-    },
-    {
-     "name": "calculateWeightedScore",
-     "params": "factors: { score: number; weight: number }[]",
-     "body": "return Math.round(factors.reduce((sum, f) => sum + (f.score * f.weight), 0));"
     }
    ]
   },
@@ -441870,7 +441221,7 @@
   },
   "src/hooks/useCompanyProfileAnalytics.ts": {
    "path": "src/hooks/useCompanyProfileAnalytics.ts",
-   "lines": 267,
+   "lines": 262,
    "exports": [
     "interface AnalyticsContact",
     "interface AnalyticsInteraction",
@@ -441880,8 +441231,7 @@
     "interface ChannelStat",
     "interface TimelinePoint",
     "interface CompanyProfileAnalyticsResult",
-    "function useCompanyProfileAnalytics",
-    "function useCompanyAnalyticsMemo"
+    "function useCompanyProfileAnalytics"
    ],
    "tables": [
     {
@@ -441937,8 +441287,7 @@
     ]
    },
    "hooks": [
-    "useCompanyProfileAnalytics",
-    "useCompanyAnalyticsMemo"
+    "useCompanyProfileAnalytics"
    ],
    "temporal": [
     "const sinceIso = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();",
@@ -445940,14 +445289,12 @@
   },
   "src/hooks/useDebounce.ts": {
    "path": "src/hooks/useDebounce.ts",
-   "lines": 45,
+   "lines": 16,
    "exports": [
-    "function useDebounce",
-    "function useDebouncedCallback"
+    "function useDebounce"
    ],
    "hooks": [
-    "useDebounce",
-    "useDebouncedCallback"
+    "useDebounce"
    ]
   },
   "src/hooks/useDedupEngine.ts": {
@@ -448852,14 +448199,12 @@
   },
   "src/hooks/useFuzzySearch.ts": {
    "path": "src/hooks/useFuzzySearch.ts",
-   "lines": 193,
+   "lines": 141,
    "exports": [
-    "function useFuzzySearch",
-    "function useSimpleSearch"
+    "function useFuzzySearch"
    ],
    "hooks": [
-    "useFuzzySearch",
-    "useSimpleSearch"
+    "useFuzzySearch"
    ]
   },
   "src/hooks/useGamification.erro.test.tsx": {
@@ -449820,13 +449165,12 @@
   },
   "src/hooks/useInteligenciaRelacionamento.ts": {
    "path": "src/hooks/useInteligenciaRelacionamento.ts",
-   "lines": 160,
+   "lines": 140,
    "exports": [
     "function useCalcularHealthScore",
     "function useSugestoesRapport",
     "function useGerarBriefing",
     "type TrechoScript",
-    "function useScriptAdaptado",
     "function mensagemDeErroRelacionamento"
    ],
    "zod": [
@@ -449855,8 +449199,7 @@
    "hooks": [
     "useCalcularHealthScore",
     "useSugestoesRapport",
-    "useGerarBriefing",
-    "useScriptAdaptado"
+    "useGerarBriefing"
    ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
@@ -450213,14 +449556,13 @@
   },
   "src/hooks/useInteractionsRpc.ts": {
    "path": "src/hooks/useInteractionsRpc.ts",
-   "lines": 273,
+   "lines": 243,
    "exports": [
     "interface InteractionHistoryItem",
     "interface PendingFollowup",
     "interface ActivityHeatmapData",
     "interface OptimalContactWindow",
     "function useInteractionHistory",
-    "function usePendingFollowups",
     "function useCompleteFollowup",
     "function useCreateQuickInteraction",
     "function useCreateContactQuickInteraction",
@@ -450254,7 +449596,6 @@
    "errors": [
     "Erro ao concluir follow-up",
     "Erro ao registrar interação",
-    "Not authenticated",
     "Não autenticado",
     "Usuário não autenticado"
    ],
@@ -450264,7 +449605,6 @@
    ],
    "hooks": [
     "useInteractionHistory",
-    "usePendingFollowups",
     "useCompleteFollowup",
     "useCreateQuickInteraction",
     "useCreateContactQuickInteraction",
@@ -450314,11 +449654,10 @@
   },
   "src/hooks/useKeyboardShortcutsEnhanced.ts": {
    "path": "src/hooks/useKeyboardShortcutsEnhanced.ts",
-   "lines": 450,
+   "lines": 393,
    "exports": [
     "function useKeyboardShortcutsEnhanced",
     "function useListNavigation",
-    "function useVimNavigation",
     "const shortcutCategoryLabels"
    ],
    "navigates": [
@@ -450334,8 +449673,7 @@
    ],
    "hooks": [
     "useKeyboardShortcutsEnhanced",
-    "useListNavigation",
-    "useVimNavigation"
+    "useListNavigation"
    ]
   },
   "src/hooks/useKnowledgeBase.ts": {
@@ -450599,7 +449937,7 @@
   },
   "src/hooks/useLeadScore.ts": {
    "path": "src/hooks/useLeadScore.ts",
-   "lines": 400,
+   "lines": 262,
    "exports": [
     "type LeadGrade",
     "interface LeadScore",
@@ -450607,10 +449945,7 @@
     "interface LeadScoreConfig",
     "function computeLeadScore",
     "function useLeadScore",
-    "function useLeadScoreHistory",
-    "function useLeadScoreConfig",
-    "function useCalculateLeadScore",
-    "function useAllLeadScores"
+    "function useLeadScoreConfig"
    ],
    "tables": [
     {
@@ -450618,31 +449953,7 @@
      "op": "select"
     },
     {
-     "table": "lead_score_history",
-     "op": "select"
-    },
-    {
      "table": "lead_score_config",
-     "op": "select"
-    },
-    {
-     "table": "lead_score_config",
-     "op": "select"
-    },
-    {
-     "table": "lead_scores",
-     "op": "select"
-    },
-    {
-     "table": "lead_scores",
-     "op": "upsert"
-    },
-    {
-     "table": "lead_score_history",
-     "op": "insert"
-    },
-    {
-     "table": "lead_scores",
      "op": "select"
     }
    ],
@@ -450662,18 +449973,6 @@
      "total_score",
      "user_id"
     ],
-    "lead_score_history": [
-     "contact_id",
-     "engagement_score",
-     "fit_score",
-     "grade",
-     "id",
-     "intent_score",
-     "recorded_at",
-     "relationship_score",
-     "total_score",
-     "user_id"
-    ],
     "lead_score_config": [
      "auto_recalculate",
      "grade_thresholds",
@@ -450686,10 +449985,6 @@
      "weight_relationship"
     ]
    },
-   "errors": [
-    "Erro ao calcular Lead Score",
-    "Não autenticado"
-   ],
    "enums": [
     {
      "name": "LeadGrade",
@@ -450698,10 +449993,7 @@
    ],
    "hooks": [
     "useLeadScore",
-    "useLeadScoreHistory",
-    "useLeadScoreConfig",
-    "useCalculateLeadScore",
-    "useAllLeadScores"
+    "useLeadScoreConfig"
    ],
    "calc_fns": [
     {
@@ -450732,11 +450024,7 @@
    ],
    "temporal": [
     "staleTime: 10 * 60 * 1000,",
-    "staleTime: 30 * 60 * 1000,",
-    "staleTime: 5 * 60 * 1000,"
-   ],
-   "pagination": [
-    "30"
+    "staleTime: 30 * 60 * 1000,"
    ]
   },
   "src/hooks/useLeadScoring.ts": {
@@ -451856,10 +451144,9 @@
   },
   "src/hooks/useModelosDeGatilho.ts": {
    "path": "src/hooks/useModelosDeGatilho.ts",
-   "lines": 160,
+   "lines": 142,
    "exports": [
     "function useModelosDeGatilho",
-    "function useModeloDeGatilho",
     "function useCriarModeloDeGatilho",
     "function useAtualizarModeloDeGatilho",
     "function useAlternarModeloDeGatilho",
@@ -451876,7 +451163,6 @@
    ],
    "hooks": [
     "useModelosDeGatilho",
-    "useModeloDeGatilho",
     "useCriarModeloDeGatilho",
     "useAtualizarModeloDeGatilho",
     "useAlternarModeloDeGatilho",
@@ -453918,7 +453204,7 @@
   },
   "src/hooks/usePipeline.ts": {
    "path": "src/hooks/usePipeline.ts",
-   "lines": 337,
+   "lines": 314,
    "exports": [
     "interface PipelineDeal",
     "interface PipelineSummary",
@@ -453928,7 +453214,6 @@
     "interface VelocityMetrics",
     "function useDealsPipeline",
     "function usePipelineSummary",
-    "function useWeightedForecast",
     "function summarizeForecast",
     "function useStageVelocity",
     "function useStalledDeals",
@@ -453956,14 +453241,12 @@
    ],
    "rule_comments": [
     "* Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */",
-    "negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em",
     "* Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC",
     "não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro"
    ],
    "hooks": [
     "useDealsPipeline",
     "usePipelineSummary",
-    "useWeightedForecast",
     "useStageVelocity",
     "useStalledDeals",
     "useVelocityMetrics",
@@ -456993,29 +456276,20 @@
   },
   "src/hooks/useSavedFilters.ts": {
    "path": "src/hooks/useSavedFilters.ts",
-   "lines": 271,
+   "lines": 62,
    "exports": [
     "interface SavedFilter",
     "const SAVED_FILTERS_KEY",
     "type SavedFilterType",
     "function listSavedFilters",
-    "function saveCurrentFilter",
-    "function useSavedFilters"
+    "function saveCurrentFilter"
    ],
    "status_values": [
     {
      "field": "type",
      "value": "contacts",
      "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "contacts",
-     "kind": "escreve"
     }
-   ],
-   "hooks": [
-    "useSavedFilters"
    ]
   },
   "src/hooks/useSavedReports.ts": {
@@ -464697,13 +463971,12 @@
   },
   "src/lib/errorReporting.ts": {
    "path": "src/lib/errorReporting.ts",
-   "lines": 262,
+   "lines": 248,
    "exports": [
     "function captureError",
     "function resetGlobalErrorHandlersForTests",
     "function initGlobalErrorHandlers",
-    "function clearUserContext",
-    "function useErrorReporter"
+    "function clearUserContext"
    ],
    "env": [
     "DEV",
@@ -464729,9 +464002,6 @@
     }
    ],
    "doc": "Sistema de Monitoramento de Erros em Produção Captura, agrega e reporta erros para análise",
-   "hooks": [
-    "useErrorReporter"
-   ],
    "calc_fns": [
     {
      "name": "generateFingerprint",
@@ -466453,75 +465723,6 @@
     "slugifyFilename remove acentos, pontuacao e espacos",
     "slugifyFilename cai no padrao quando nada sobra",
     "exportSvgContainerAsPng devolve false sem container ou sem svg"
-   ]
-  },
-  "src/lib/__tests__/closing-score-logic.test.ts": {
-   "path": "src/lib/__tests__/closing-score-logic.test.ts",
-   "lines": 252,
-   "is_test": true,
-   "rule_comments": [
-    "* Closing Score Business Logic — 60+ cenários.",
-    "mantida a mao). Agora ele valida o modulo real: se alguem mudar a regra em"
-   ],
-   "tests": [
-    "Closing Score: Emotional Scores",
-    "all 13 emotional states are mapped",
-    "scores are ordered positive → negative",
-    "all scores are 0-100",
-    "no duplicate scores except by design",
-    "strict ordering among positive states",
-    "strict ordering among negative states",
-    "Closing Score: DISC Factors",
-    "all 4 profiles defined",
-    "speed is 0-1",
-    "D is fastest, C is slowest",
-    "Closing Score: Engagement (Proportional)",
-    "5 interactions + 3 days = 100 (50 recency + 50 frequency)",
-    "5 interactions + 7 days = 95 (45 recency + 50 frequency)",
-    "3 interactions + 14 days = 65 (35 recency + 30 frequency)",
-    "1 interaction + 30 days = 25 (15 recency + 10 frequency)",
-    "0 interactions + 999 days = 5 (5 recency + 0 frequency)",
-    "scales proportionally: more interactions = higher score",
-    "recency matters: same interactions, closer contact = higher",
-    "Closing Score: Sentiment",
-    "positive = 85",
-    "neutral = 50",
-    "negative = 20",
-    "null defaults to neutral",
-    "unknown defaults to neutral",
-    "Closing Score: Objections",
-    "0 unresolved = 80",
-    "1 unresolved = 65",
-    "2 unresolved = 50",
-    "4 unresolved = 20 (clamped)",
-    "10 unresolved = 20 (floor)",
-    "Closing Score: Values",
-    "0 important values = 40",
-    "1 important = 55",
-    "3 important = 85",
-    "4 important = 100 (capped)",
-    "10 important = 100 (capped)",
-    "Closing Score: DISC Score",
-    "D = 96",
-    "I = 88",
-    "S = 80",
-    "C = 76",
-    "null = 50",
-    "unknown = 50",
-    "Closing Score: Probability",
-    "75+ = high",
-    "55-74 = medium",
-    "35-54 = low",
-    "<35 = very_low",
-    "Closing Score: Confidence",
-    "all data = 100%",
-    "no data = 0%",
-    "3/5 data = 60%",
-    "Closing Score: Weighted Calculation",
-    "all 100 with proper weights = 100",
-    "all 0 = 0",
-    "weights sum to 1.0 in actual hook",
-    "mixed scores produce correct weighted average"
    ]
   },
   "src/lib/__tests__/contactCanonicalFields.test.ts": {
@@ -495655,10 +494856,54 @@
   }
  },
  "git": {
-  "sha": "e7c2724a22ae63c0aa9840bcb4501bd37dac6845",
+  "sha": "c6715e114cb30baca02a5ed5000ef42276a19906",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c6715e1",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)",
+    "files": [
+     "scripts/docs/citacoes-baseline.json",
+     "scripts/orphan-modules-baseline.json",
+     "src/components/celebrations/MiniCelebration.tsx",
+     "src/components/contact-detail/ContactIntelligenceTab.tsx",
+     "src/components/feedback/ErrorBoundary.tsx",
+     "src/components/feedback/ErrorState.tsx",
+     "src/components/feedback/index.ts",
+     "src/components/inline-edit/InlineEdit.tsx",
+     "src/components/intel/RecentSnapshotsPanel.tsx",
+     "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/lead-score/LeadScoreBadge.tsx",
+     "src/components/lead-score/LeadScoreCard.tsx",
+     "src/components/lead-score/LeadScoreWidget.tsx",
+     "src/components/micro-interactions/AnimatedCounter.tsx",
+     "src/components/micro-interactions/MorphingNumber.tsx",
+     "src/components/micro-interactions/index.ts",
+     "src/components/navigation/NavigationPatterns.tsx",
+     "src/components/navigation/PrefetchLink.tsx",
+     "src/components/neuromarketing/NeuroTooltipSystem.tsx",
+     "src/components/neuromarketing/index.ts",
+     "src/components/quick-actions/FloatingQuickActions.tsx",
+     "src/domain/closingScore.ts",
+     "src/hooks/useCompanyProfileAnalytics.ts",
+     "src/hooks/useDebounce.ts",
+     "src/hooks/useFuzzySearch.ts",
+     "src/hooks/useInteligenciaRelacionamento.ts",
+     "src/hooks/useInteractionsRpc.ts",
+     "src/hooks/useKeyboardShortcutsEnhanced.ts",
+     "src/hooks/useLeadScore.ts",
+     "src/hooks/useModelosDeGatilho.ts",
+     "src/hooks/usePipeline.ts",
+     "src/hooks/useSavedFilters.ts",
+     "src/lib/__tests__/closing-score-logic.test.ts",
+     "src/lib/errorReporting.auth.test.ts",
+     "src/lib/errorReporting.ts"
+    ]
+   },
    {
     "sha": "e7c2724",
     "date": "2026-12-16",
@@ -496008,18 +495253,6 @@
      "supabase/functions/_shared/consent-log_test.ts",
      "supabase/functions/evolution-webhook/messages.ts"
     ]
-   },
-   {
-    "sha": "52264db",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(admin): auditoria de cadência e interações visível ao admin (#856)",
-    "files": [
-     "src/lib/admin-audit-trail.ts",
-     "src/pages/AdminAuditTrail.tsx",
-     "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
-     "tests/rls/contact_cadence_audit_interactions_audit_admin.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -496029,7 +495262,7 @@
    ],
    [
     "src/pages/AdminAuditTrail.tsx",
-    3
+    2
    ],
    [
     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
@@ -496064,43 +495297,43 @@
     2
    ],
    [
-    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+    "scripts/docs/citacoes-baseline.json",
     1
    ],
    [
-    "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    "scripts/orphan-modules-baseline.json",
     1
    ],
    [
-    "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
+    "src/components/celebrations/MiniCelebration.tsx",
     1
    ],
    [
-    "src/hooks/useGlobalDensity.ts",
+    "src/components/contact-detail/ContactIntelligenceTab.tsx",
     1
    ],
    [
-    "src/components/command/GlobalCommandBar.tsx",
+    "src/components/feedback/ErrorBoundary.tsx",
     1
    ],
    [
-    "src/components/features/WhatsNewModal.tsx",
+    "src/components/feedback/ErrorState.tsx",
     1
    ],
    [
-    "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx",
+    "src/components/feedback/index.ts",
     1
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/components/inline-edit/InlineEdit.tsx",
     1
    ],
    [
-    "src/components/pwa/NotificationAndMisc.tsx",
+    "src/components/intel/RecentSnapshotsPanel.tsx",
     1
    ],
    [
-    "src/components/meu-dia/LembretesPanel.tsx",
+    "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
     1
    ]
   ]

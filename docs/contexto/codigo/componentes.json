@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1294,
- "orfaos": 2,
+ "total": 1290,
+ "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -311,14 +311,6 @@
   "KnowledgeBase": [
    "src/app/lazyPages.tsx",
    "src/pages/KnowledgeBase.tsx"
-  ],
-  "LeadScoreBadge": [
-   "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
-   "src/components/lead-score/LeadScoreBadge.tsx"
-  ],
-  "LeadScoreCard": [
-   "src/components/lead-score/LeadScoreCard.tsx",
-   "src/components/lead-scoring/LeadScoreCard.tsx"
   ],
   "LeadScoringAutomationsPage": [
    "src/app/lazyPages.tsx",
@@ -3795,15 +3787,12 @@
   {
    "arquivo": "src/components/celebrations/MiniCelebration.tsx",
    "exports": [
-    "CelebratoryAction",
     "MiniCelebration"
    ],
    "export_default": "MiniCelebration",
-   "linhas": 305,
+   "linhas": 256,
    "dominio": "components/celebrations",
-   "hooks_locais": [
-    "useMiniCelebration"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -9572,11 +9561,10 @@
   {
    "arquivo": "src/components/feedback/ErrorBoundary.tsx",
    "exports": [
-    "ErrorBoundary",
-    "WithErrorBoundary"
+    "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 190,
    "dominio": "components/feedback",
    "hooks_locais": [],
    "tabelas": [],
@@ -9588,11 +9576,10 @@
    "arquivo": "src/components/feedback/ErrorState.tsx",
    "exports": [
     "ErrorState",
-    "InlineError",
-    "LoadingWithError"
+    "InlineError"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 201,
    "dominio": "components/feedback",
    "hooks_locais": [],
    "tabelas": [],
@@ -10835,11 +10822,10 @@
    "exports": [
     "InlineDateEdit",
     "InlineEdit",
-    "InlineEditProps",
-    "InlineNumberEdit"
+    "InlineEditProps"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 261,
    "dominio": "components/inline-edit",
    "hooks_locais": [],
    "tabelas": [],
@@ -11298,11 +11284,10 @@
   {
    "arquivo": "src/components/intel/RecentSnapshotsPanel.tsx",
    "exports": [
-    "RecentSnapshotsPanel",
-    "SnapshotsPanelEmptySpacer"
+    "RecentSnapshotsPanel"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 69,
    "dominio": "components/intel",
    "hooks_locais": [
     "useIntelSnapshots"
@@ -11462,7 +11447,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -12195,11 +12180,10 @@
   {
    "arquivo": "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
    "exports": [
-    "KeyboardShortcutsDialogEnhanced",
-    "ShortcutHint"
+    "KeyboardShortcutsDialogEnhanced"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 100,
    "dominio": "components/keyboard",
    "hooks_locais": [
     "useKeyboardShortcutsEnhanced"
@@ -12253,11 +12237,10 @@
   {
    "arquivo": "src/components/layout/Header.tsx",
    "exports": [
-    "Header",
-    "HeaderMemo"
+    "Header"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 139,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -12457,40 +12440,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/lead-score/LeadScoreBadge.tsx",
-   "exports": [
-    "LeadScoreBadge"
-   ],
-   "export_default": null,
-   "linhas": 117,
-   "dominio": "components/lead-score",
-   "hooks_locais": [
-    "useWhyScoreDrawerPreference"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/lead-score/LeadScoreCard.tsx",
-   "exports": [
-    "LeadScoreCard"
-   ],
-   "export_default": null,
-   "linhas": 211,
-   "dominio": "components/lead-score",
-   "hooks_locais": [
-    "useCalculateLeadScore",
-    "useLeadScore",
-    "useLeadScoreHistory"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/lead-score/LeadScoreWeightsEditor.tsx",
    "exports": [
     "LeadScoreWeightsEditor"
@@ -12508,32 +12457,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/lead-score/LeadScoreWidget.tsx",
-   "exports": [
-    "LeadScoreWidget"
-   ],
-   "export_default": null,
-   "linhas": 98,
-   "dominio": "components/lead-score",
-   "hooks_locais": [
-    "useAuth"
-   ],
-   "tabelas": [
-    "contact_cadence",
-    "contacts",
-    "disc_analysis_history",
-    "eq_analysis_history",
-    "hidden_objections",
-    "interactions",
-    "metaprogram_analysis",
-    "score_history",
-    "vak_analysis_history"
-   ],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/lead-scoring/AutomationCard.tsx",
@@ -12969,13 +12892,10 @@
   {
    "arquivo": "src/components/micro-interactions/AnimatedCounter.tsx",
    "exports": [
-    "AnimatedBadge",
-    "CountUp",
-    "FlipCounter",
-    "SlotCounter"
+    "AnimatedBadge"
    ],
-   "export_default": "FlipCounter",
-   "linhas": 250,
+   "export_default": null,
+   "linhas": 56,
    "dominio": "components/micro-interactions",
    "hooks_locais": [],
    "tabelas": [],
@@ -12986,12 +12906,10 @@
   {
    "arquivo": "src/components/micro-interactions/MorphingNumber.tsx",
    "exports": [
-    "CompactNumber",
-    "MorphingNumber",
-    "ScoreIndicator"
+    "MorphingNumber"
    ],
    "export_default": "MorphingNumber",
-   "linhas": 181,
+   "linhas": 78,
    "dominio": "components/micro-interactions",
    "hooks_locais": [],
    "tabelas": [],
@@ -13102,18 +13020,13 @@
   {
    "arquivo": "src/components/navigation/NavigationPatterns.tsx",
    "exports": [
-    "AccessibleMotion",
-    "AnimatedTabs",
-    "LiveRegion",
     "SkipToContent",
     "SmartBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 367,
+   "linhas": 160,
    "dominio": "components/navigation",
-   "hooks_locais": [
-    "useReducedMotion"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -13144,22 +13057,6 @@
    "hooks_locais": [
     "useNavigationStack",
     "useReducedMotion"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/navigation/PrefetchLink.tsx",
-   "exports": [
-    "PrefetchLink"
-   ],
-   "export_default": null,
-   "linhas": 84,
-   "dominio": "components/navigation",
-   "hooks_locais": [
-    "usePrefetch"
    ],
    "tabelas": [],
    "edges": [],
@@ -13507,14 +13404,11 @@
   {
    "arquivo": "src/components/neuromarketing/NeuroTooltipSystem.tsx",
    "exports": [
-    "BrainTooltip",
     "ChemicalTooltip",
-    "CustomNeuroTooltip",
-    "NeuroTooltip",
-    "StimulusTooltip"
+    "NeuroTooltip"
    ],
    "export_default": "NeuroTooltip",
-   "linhas": 223,
+   "linhas": 180,
    "dominio": "components/neuromarketing",
    "hooks_locais": [],
    "tabelas": [],
@@ -15152,11 +15046,10 @@
   {
    "arquivo": "src/components/quick-actions/FloatingQuickActions.tsx",
    "exports": [
-    "FloatingQuickActions",
-    "MiniFloatingAction"
+    "FloatingQuickActions"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 209,
    "dominio": "components/quick-actions",
    "hooks_locais": [
     "useButtonHaptic"
@@ -17302,7 +17195,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 660,
+   "usado_por": 659,
    "orfao": false
   },
   {
@@ -17317,7 +17210,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 717,
+   "usado_por": 716,
    "orfao": false
   },
   {
@@ -17352,7 +17245,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 739,
+   "usado_por": 738,
    "orfao": false
   },
   {
@@ -17794,7 +17687,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -18351,7 +18244,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 78,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -18713,7 +18606,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 426,
+   "usado_por": 424,
    "orfao": false
   },
   {

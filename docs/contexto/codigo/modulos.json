@@ -76,7 +76,6 @@
     "useAiGatewayPartitionStats",
     "useAlertasCarteira",
     "useAlertasPendentes",
-    "useAllLeadScores",
     "useAllTags",
     "useAllTasks",
     "useAllowedIPs",
@@ -157,7 +156,6 @@
     "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalcularHealthScore",
-    "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCamposEModelos",
     "useCandidatosReativacao",
@@ -461,7 +459,6 @@
     "useErpStats",
     "useErrorBudget",
     "useErrorLogs",
-    "useErrorReporter",
     "useEstadoEmpresa",
     "useEstadoRotacao",
     "useEstagiosDoNegocio",
@@ -641,7 +638,6 @@
     "useMinhasVagas",
     "useMiniCelebration",
     "useModalHistory",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useModelosEmail",
     "useModelosIa",
@@ -883,7 +879,6 @@
     "useSatisfactionTrend",
     "useSaudeGatewayIA",
     "useSavedAskViews",
-    "useSavedFilters",
     "useSavedReports",
     "useSchemaDriftAlerts",
     "useScopedShortcut",
@@ -891,7 +886,6 @@
     "useScoreHistory",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useScriptsRecomendados",
     "useSearchContactsView",
     "useSearchPresets",
@@ -1040,7 +1034,6 @@
     "useVendedorDaEmpresa",
     "useVendedores",
     "useViewTransitions",
-    "useVimNavigation",
     "useVincularBitrix",
     "useVinculoBitrix",
     "useVinculosDoContato",
@@ -1056,7 +1049,6 @@
     "useWebhooksSaida",
     "useWeeklyReport",
     "useWeeklySummary",
-    "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
     "useWhatsNew",
@@ -1752,8 +1744,6 @@
     "sdr",
     "search",
     "status",
-    "tab",
-    "tablist",
     "user"
    ],
    "diretos": {
@@ -1873,7 +1863,6 @@
     "useDeleteCampaign",
     "useDeleteCommitteeMember",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGenerateWhitespace",
     "useRescoreAccounts",
     "useUpdateABMAccount",
@@ -1963,7 +1952,6 @@
     "useEmailPipelineHealth",
     "useEntradaBarramento",
     "useErrorBudget",
-    "useErrorReporter",
     "useExecutarRotina",
     "useFilaBarramento",
     "useGerarPrevisaoPipeline",
@@ -2156,7 +2144,6 @@
     "useCriarEvento",
     "useDeviceDetection",
     "useDocumentosRecentes",
-    "useErrorReporter",
     "useEstimarCusto",
     "useEventosProximos",
     "useIsAdmin",
@@ -2270,7 +2257,6 @@
     "useEmailComposerStore",
     "useEmailRefine",
     "useEmailThreadSummary",
-    "useErrorReporter",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -2337,7 +2323,6 @@
     "useAlertasPendentes",
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useResolverAlertasEmLote"
    ],
    "hooks_definidos": [],
@@ -2445,7 +2430,6 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
-    "useErrorReporter",
     "useHiddenObjections",
     "useIndustryAnalysis",
     "useInteractions",
@@ -2636,7 +2620,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useIsAdmin",
     "useMFAGuard",
     "useRBAC"
@@ -2701,8 +2684,7 @@
    "hooks_locais": [
     "useAuth",
     "useAutomationRules",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -2759,7 +2741,6 @@
     "useAvaliadorAtual",
     "useAvaliarParceiro",
     "useDeviceDetection",
-    "useErrorReporter",
     "useHomologarParceiro",
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
@@ -2838,7 +2819,6 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useEmbeddableDashboards",
-    "useErrorReporter",
     "useGeoSalesData",
     "useIndustryAnalysis",
     "useLossReasonAnalysis",
@@ -2952,7 +2932,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useNeuromarketing",
     "usePreContactBriefing"
    ],
@@ -3015,7 +2994,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useIsAdmin"
    ],
    "hooks_definidos": [],
@@ -3081,7 +3059,6 @@
     "useCriarRegraV2",
     "useDeviceDetection",
     "useEmpresasDoUsuario",
-    "useErrorReporter",
     "useEventosWorkflow",
     "useInscreverNaCadencia",
     "useInscricoes",
@@ -3156,8 +3133,7 @@
     "useCampaignRecipients",
     "useContactSegmentation",
     "useDeviceDetection",
-    "useEmailCampaigns",
-    "useErrorReporter"
+    "useEmailCampaigns"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -3262,7 +3238,6 @@
     "useDebounce",
     "useDecisaoIc",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFilaIc",
     "useInvalidarCarteira",
     "useMinhaCarteiraLista",
@@ -3343,7 +3318,6 @@
     "useDefinirHierarquia",
     "useDeviceDetection",
     "useEnderecosEmpresa",
-    "useErrorReporter",
     "useGruposEconomicos",
     "useInvalidarCarteira",
     "useMembrosGrupo",
@@ -3422,13 +3396,12 @@
    "modulo": "components/celebrations",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 614,
+   "linhas": 565,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
-    "useMiniCelebration",
     "useReducedMotion"
    ],
    "hooks_definidos": [
@@ -3442,9 +3415,7 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [
-    "button"
-   ],
+   "papeis": [],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3514,7 +3485,6 @@
     "useChurnPredictions",
     "useChurnRisk",
     "useDeviceDetection",
-    "useErrorReporter",
     "useLocalChurnRisks"
    ],
    "hooks_definidos": [],
@@ -3573,7 +3543,6 @@
     "useComissoesGestao",
     "useCommissionDashboard",
     "useDeviceDetection",
-    "useErrorReporter",
     "useMyCommissions",
     "usePagarComissao",
     "usePodeGerirComissoes",
@@ -3634,7 +3603,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGlobalDensity",
     "useListDensity",
     "useRBAC",
@@ -3700,7 +3668,6 @@
     "useCreateDeal",
     "useDealsPipeline",
     "useDeviceDetection",
-    "useErrorReporter",
     "useExportCompaniesCsv",
     "useGroupExpansion",
     "useMergeCompanies",
@@ -3710,8 +3677,7 @@
     "useStageVelocity",
     "useStalledDeals",
     "useToast",
-    "useVelocityMetrics",
-    "useWeightedForecast"
+    "useVelocityMetrics"
    ],
    "hooks_definidos": [
     "useCompanyGroups",
@@ -3775,7 +3741,6 @@
     "useAuth",
     "useCompanyProfileAnalytics",
     "useDeviceDetection",
-    "useErrorReporter",
     "useEvidenceForLabel",
     "useInsightFeedback",
     "useRemoveInsightFeedback",
@@ -3844,7 +3809,6 @@
     "useCompanies",
     "useDeviceDetection",
     "useEmotionalStates",
-    "useErrorReporter",
     "useInteractions",
     "useIsMobile",
     "useMetaprogramAnalysis",
@@ -3990,7 +3954,6 @@
     "useDeviceDetection",
     "useEmotionalStates",
     "useEnviarProposta",
-    "useErrorReporter",
     "useEstadoEmpresa",
     "useEstruturaEmpresa",
     "useExportCompaniesCsv",
@@ -4010,7 +3973,6 @@
     "useNotasRapidas",
     "useOptimalContactWindows",
     "useOverdueTasks",
-    "usePendingFollowups",
     "usePendingTasks",
     "usePipelineSummary",
     "useProdutosAtivos",
@@ -4041,8 +4003,7 @@
     "useValidarChavePix",
     "useVelocityMetrics",
     "useVendedorDaEmpresa",
-    "useVendedores",
-    "useWeightedForecast"
+    "useVendedores"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -4183,7 +4144,6 @@
     "useAuth",
     "useConsultaConsole",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGravacoesConsole",
     "useTabelasPermitidas"
    ],
@@ -4246,7 +4206,6 @@
     "useCarteiraSelo",
     "useContacts",
     "useDeviceDetection",
-    "useErrorReporter",
     "usePrefetch",
     "usePrefetchOnHover",
     "useToast"
@@ -4318,7 +4277,6 @@
     "useAIApprovals",
     "useAIWritingAssistant",
     "useActivityLogger",
-    "useAllLeadScores",
     "useAllTasks",
     "useAlternarModeloDeGatilho",
     "useAnalyzeChurnRisk",
@@ -4337,7 +4295,6 @@
     "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalcularHealthScore",
-    "useCalculateLeadScore",
     "useCarteiraSelo",
     "useCatalogoDeGatilhos",
     "useChurnPredictions",
@@ -4419,7 +4376,6 @@
     "useEnrichSocialProfiles",
     "useEnviarProposta",
     "useEqEvolution",
-    "useErrorReporter",
     "useEstiloComunicacao",
     "useExternalInteractions",
     "useExternalRelationalMutations",
@@ -4446,7 +4402,6 @@
     "useLocalChurnRisks",
     "useMeetingSummary",
     "useMetaprogramAnalysis",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useNLPAnalysisValidation",
     "useNLPAutoAnalysis",
@@ -4491,7 +4446,6 @@
     "useScoreHistory",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useSeedTopics",
     "useSmartTemplateSuggestions",
     "useSnoozeReminder",
@@ -4749,7 +4703,6 @@
     "useContacts",
     "useDeviceDetection",
     "useDuplicateContacts",
-    "useErrorReporter",
     "useEvidenceForLabel",
     "useGenerateBehavioralProfile",
     "useInsightFeedback",
@@ -4878,7 +4831,6 @@
     "useConversationAnalysis",
     "useDeleteTopic",
     "useDeviceDetection",
-    "useErrorReporter",
     "useSeedTopics",
     "useTopicsCatalog",
     "useUpsertScorecard",
@@ -4949,7 +4901,6 @@
     "useContactSegmentation",
     "useDeviceDetection",
     "useEdgeFunctionActions",
-    "useErrorReporter",
     "useEvaluateMQL",
     "useForm",
     "useFormSubmissions",
@@ -5090,8 +5041,7 @@
    "hooks_locais": [
     "useAuth",
     "useCSATSurveys",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5145,8 +5095,7 @@
     "useAuth",
     "useCustomFieldValues",
     "useCustomFields",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5205,7 +5154,6 @@
     "useClientesPareto",
     "useConcentracaoCarteira",
     "useDeviceDetection",
-    "useErrorReporter",
     "useHealthSignals",
     "useNPS",
     "useQBRs",
@@ -5342,7 +5290,6 @@
     "useDeviceDetection",
     "useEdgeFunctionActions",
     "useEmotionalStates",
-    "useErrorReporter",
     "useGerarBriefing",
     "useGerarResumoDiario",
     "useHealthAlerts",
@@ -5386,7 +5333,6 @@
     "useResumoDeNotificacoes",
     "useResumosDiarios",
     "useRfmDashboard",
-    "useScriptAdaptado",
     "useSeasonalityAnalysis",
     "useSmartNotifications",
     "useSmartReminders",
@@ -5409,7 +5355,6 @@
     "useVelocityMetrics",
     "useWeeklyReport",
     "useWeeklySummary",
-    "useWeightedForecast",
     "useYourDay",
     "useYoyComparison"
    ],
@@ -5552,8 +5497,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5618,7 +5562,6 @@
     "useDeleteMilestone",
     "useDeleteStakeholder",
     "useDeviceDetection",
-    "useErrorReporter",
     "useMilestones",
     "usePublicDealRoom",
     "useRoomActivities",
@@ -5702,7 +5645,6 @@
     "useAuth",
     "useDISCConversionData",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFavoriteTemplates",
     "useToast"
    ],
@@ -5809,8 +5751,7 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useDocuments",
-    "useErrorReporter"
+    "useDocuments"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5917,7 +5858,6 @@
     "useEmailVerifier",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
-    "useErrorReporter",
     "useIsAdmin",
     "usePeopleIntelligenceEvents",
     "usePhoneValidations",
@@ -6001,8 +5941,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -6114,7 +6053,6 @@
     "useBuscaEntidade",
     "useConsolidarMetricasRfm",
     "useDeviceDetection",
-    "useErrorReporter",
     "useExecutarExportacao",
     "useGerarPrevisaoPipeline",
     "useHistoricoDoRegistro",
@@ -6211,7 +6149,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFavoriteEntities"
    ],
    "hooks_definidos": [],
@@ -6270,7 +6207,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useWhatsNew"
    ],
    "hooks_definidos": [
@@ -6319,7 +6255,7 @@
    "modulo": "components/feedback",
    "arquivos": 11,
    "testes": 1,
-   "linhas": 1473,
+   "linhas": 1418,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6328,7 +6264,6 @@
     "useAriaLiveRegion",
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFeatureDiscovery",
     "useIsAdmin",
     "useMotionSafe",
@@ -6424,7 +6359,6 @@
     "useDeleteTask",
     "useDeviceDetection",
     "useEffectiveProntidaoWeights",
-    "useErrorReporter",
     "useExternalInteractions",
     "useFamilyHistory",
     "useFeatureDiscovery",
@@ -6442,7 +6376,6 @@
     "useNextBestAction",
     "useOptimalContactWindows",
     "useOverdueTasks",
-    "usePendingFollowups",
     "usePendingTasks",
     "useProntidaoTargetStore",
     "useProntidaoWeightsStore",
@@ -6557,9 +6490,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
-    "useDeviceDetection",
-    "useErrorReporter",
-    "useSavedFilters"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -6622,7 +6553,6 @@
     "useCurrentPeriod",
     "useDealForecasts",
     "useDeviceDetection",
-    "useErrorReporter",
     "useForecastNarrative",
     "useForecastPeriods",
     "useForecastSnapshots",
@@ -6703,7 +6633,6 @@
     "useContacts",
     "useDeviceDetection",
     "useEmotionalStates",
-    "useErrorReporter",
     "useExternalBatchLookup",
     "useExternalLookup",
     "useFormDraft",
@@ -6794,7 +6723,6 @@
     "useAuth",
     "useCheckAndAwardBadges",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFeatureDiscovery",
     "useGoalsDashboard",
     "useLeaderboard",
@@ -6864,17 +6792,14 @@
     "useCatalogoDeGatilhos",
     "useCriarModeloDeGatilho",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGerarBriefing",
     "useHistoricoDeGatilhos",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "usePreferenciaDeGatilho",
     "useRegistrarResultadoDeGatilho",
     "useRegistrarUsoDeGatilho",
     "useRemoverModeloDeGatilho",
     "useSalvarPreferenciaDeGatilho",
-    "useScriptAdaptado",
     "useSugestoesDeGatilho",
     "useSugestoesRapport"
    ],
@@ -7019,7 +6944,6 @@
     "useBulkImport",
     "useCompanies",
     "useDeviceDetection",
-    "useErrorReporter",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -7069,7 +6993,7 @@
    "modulo": "components/inline-edit",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 304,
+   "linhas": 261,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7159,7 +7083,7 @@
    "modulo": "components/intel",
    "arquivos": 34,
    "testes": 0,
-   "linhas": 2489,
+   "linhas": 2487,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7170,7 +7094,6 @@
     "useEntity360",
     "useEntityBookmarks",
     "useEntityNotes",
-    "useErrorReporter",
     "useIntelDensity",
     "useIntelPresentation",
     "useIntelSnapshots",
@@ -7253,7 +7176,6 @@
     "useEntityBookmarks",
     "useEntityHistory",
     "useEntityNotes",
-    "useErrorReporter",
     "useGraphLayout",
     "useInstantKpis",
     "useIntelTabView",
@@ -7306,7 +7228,6 @@
    "importado_por_outros_modulos": [
     "components/contact-detail",
     "components/ficha-360",
-    "components/lead-score",
     "components/pipeline",
     "pages"
    ],
@@ -7341,7 +7262,6 @@
     "useCreatePixel",
     "useDeletePixel",
     "useDeviceDetection",
-    "useErrorReporter",
     "useIntentPixels",
     "useIntentScore",
     "useIntentSignals",
@@ -7427,7 +7347,6 @@
     "useDeviceDetection",
     "useEmailEngajamento",
     "useEmotionalStates",
-    "useErrorReporter",
     "useInteractionHistory",
     "useInteractions",
     "useInteractionsAdvancedFilter",
@@ -7441,7 +7360,6 @@
     "useObjectionContextSummary",
     "useObjectionExampleFeedback",
     "useOptimalContactWindows",
-    "usePendingFollowups",
     "usePersistentBoolean",
     "useRegistrarAberturaEmail",
     "useRegistrarCliqueEmail",
@@ -7549,15 +7467,14 @@
    "modulo": "components/keyboard",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 387,
+   "linhas": 372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useKeyboardShortcutsEnhanced",
-    "useScopedShortcut",
-    "useVimNavigation"
+    "useScopedShortcut"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -7592,7 +7509,7 @@
    "modulo": "components/layout",
    "arquivos": 10,
    "testes": 3,
-   "linhas": 1906,
+   "linhas": 1905,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7756,7 +7673,6 @@
     "useEntityBookmarks",
     "useEntityHistory",
     "useEntityNotes",
-    "useErrorReporter",
     "useEvaluateMQL",
     "useExportCompaniesCsv",
     "useExternalBatchLookup",
@@ -7831,7 +7747,6 @@
     "useMeuPerfilDisc",
     "useMiniCelebration",
     "useModalHistory",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useMonthlyReport",
     "useMotionSafe",
@@ -7859,7 +7774,6 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
-    "usePendingFollowups",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -7910,11 +7824,9 @@
     "useSalvarPreferenciaDeGatilho",
     "useSalvarRelatorio",
     "useSavedAskViews",
-    "useSavedFilters",
     "useScopedShortcut",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useSearchContactsView",
     "useSearchPresets",
     "useSeasonalityAnalysis",
@@ -7993,11 +7905,9 @@
     "useVAKAnalysis",
     "useValidationQueueStats",
     "useVelocityMetrics",
-    "useVimNavigation",
     "useVoiceAgent",
     "useVoiceState",
     "useWeeklyReport",
-    "useWeightedForecast",
     "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
@@ -8230,8 +8140,6 @@
     "region",
     "roles",
     "status",
-    "tab",
-    "tablist",
     "user"
    ],
    "diretos": {
@@ -8291,7 +8199,6 @@
     "useCarteiraSelo",
     "useDecidirStaging",
     "useDeviceDetection",
-    "useErrorReporter",
     "useInvalidarCarteira",
     "useMinhaCarteiraLista",
     "useMinhasVagas",
@@ -8366,42 +8273,27 @@
   },
   {
    "modulo": "components/lead-score",
-   "arquivos": 4,
+   "arquivos": 1,
    "testes": 0,
-   "linhas": 539,
+   "linhas": 113,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 1,
    "hooks_locais": [
-    "useAllLeadScores",
     "useAuth",
-    "useCalculateLeadScore",
     "useDeviceDetection",
-    "useErrorReporter",
     "useLeadScore",
-    "useLeadScoreConfig",
-    "useLeadScoreHistory",
-    "useWhyScoreDrawerPreference"
+    "useLeadScoreConfig"
    ],
    "hooks_definidos": [],
    "edges": [
     "validate-access"
    ],
    "tabelas": [
-    "contact_cadence",
-    "contacts",
-    "disc_analysis_history",
-    "eq_analysis_history",
     "error_logs",
-    "hidden_objections",
-    "interactions",
     "lead_score_config",
-    "lead_score_history",
-    "lead_scores",
-    "metaprogram_analysis",
-    "score_history",
-    "vak_analysis_history"
+    "lead_scores"
    ],
    "rpcs": [],
    "buckets": [],
@@ -8420,16 +8312,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
-     "contact_cadence",
-     "contacts",
-     "disc_analysis_history",
-     "eq_analysis_history",
-     "hidden_objections",
-     "interactions",
-     "lead_score_config",
-     "metaprogram_analysis",
-     "score_history",
-     "vak_analysis_history"
+     "lead_score_config"
     ],
     "rpcs": []
    },
@@ -8437,7 +8320,6 @@
     "pages"
    ],
    "depende_de_modulos": [
-    "components/intelligence",
     "components/ui",
     "hooks",
     "integrations/supabase",
@@ -8465,7 +8347,6 @@
     "useDeviceDetection",
     "useDistribuicaoGradeEmpresas",
     "useEmpresasPorScore",
-    "useErrorReporter",
     "useLeadScore",
     "useLeadScoreDistribution",
     "useLeadScoreHistory",
@@ -8547,7 +8428,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useLuxIntelligence"
    ],
    "hooks_definidos": [],
@@ -8608,7 +8488,6 @@
     "useAuth",
     "useCreateMarketingRoi",
     "useDeviceDetection",
-    "useErrorReporter",
     "useEvaluateMQL",
     "useForm",
     "useFormSubmissions",
@@ -8738,7 +8617,6 @@
     "useCreateTask",
     "useDeleteTask",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGerarPrevisaoPipeline",
     "useIsAdmin",
     "useLembretesPendentes",
@@ -8834,7 +8712,7 @@
    "modulo": "components/micro-interactions",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 434,
+   "linhas": 137,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8884,7 +8762,6 @@
     "useCriarWebhook",
     "useDeviceDetection",
     "useEmpresasDaCarteira",
-    "useErrorReporter",
     "useModelosInteracao",
     "useRegistrarInteracaoDoModelo",
     "useTextoDoModelo",
@@ -8943,11 +8820,11 @@
    "modulo": "components/navigation",
    "arquivos": 12,
    "testes": 1,
-   "linhas": 1487,
+   "linhas": 1243,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 11,
    "hooks_locais": [
     "useABMAccount",
     "useABMAccountPlans",
@@ -9107,7 +8984,6 @@
     "useEntityBookmarks",
     "useEntityHistory",
     "useEntityNotes",
-    "useErrorReporter",
     "useEvaluateMQL",
     "useExportCompaniesCsv",
     "useExternalBatchLookup",
@@ -9182,7 +9058,6 @@
     "useMeuPerfilDisc",
     "useMiniCelebration",
     "useModalHistory",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useMonthlyReport",
     "useMotionSafe",
@@ -9210,7 +9085,6 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
-    "usePendingFollowups",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -9261,11 +9135,9 @@
     "useSalvarPreferenciaDeGatilho",
     "useSalvarRelatorio",
     "useSavedAskViews",
-    "useSavedFilters",
     "useScopedShortcut",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useSearchContactsView",
     "useSearchPresets",
     "useSeasonalityAnalysis",
@@ -9344,11 +9216,9 @@
     "useVAKAnalysis",
     "useValidationQueueStats",
     "useVelocityMetrics",
-    "useVimNavigation",
     "useVoiceAgent",
     "useVoiceState",
     "useWeeklyReport",
-    "useWeightedForecast",
     "useWhatsNew",
     "useWhitespaceOpportunities",
     "useWinLossInsights",
@@ -9583,8 +9453,6 @@
     "region",
     "roles",
     "status",
-    "tab",
-    "tablist",
     "user"
    ],
    "diretos": {
@@ -9624,7 +9492,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useNetworkGraph"
    ],
    "hooks_definidos": [],
@@ -9677,7 +9544,7 @@
    "modulo": "components/neuromarketing",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 4703,
+   "linhas": 4660,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9733,7 +9600,6 @@
     "useCopywritingAdvanced",
     "useCopywritingTools",
     "useDeviceDetection",
-    "useErrorReporter",
     "useMetaprogramAnalysis",
     "useNLPAnalysisValidation",
     "useNeuromarketing",
@@ -9830,7 +9696,6 @@
     "useConfiguracoesDeNotificacao",
     "useContatosDaEmpresa",
     "useDeviceDetection",
-    "useErrorReporter",
     "useEventosAgenda",
     "useMinhasEmpresas",
     "useNotificacoesLista",
@@ -9903,7 +9768,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useMotionSafe",
     "useNotificationDelivery",
     "useNotificationPreferences",
@@ -9980,7 +9844,6 @@
     "useAuth",
     "useContacts",
     "useDeviceDetection",
-    "useErrorReporter",
     "useNpsSurveys",
     "useToast"
    ],
@@ -10040,7 +9903,6 @@
     "useAuth",
     "useChangeEnrollmentStatus",
     "useDeviceDetection",
-    "useErrorReporter",
     "useNurturingEnrollments"
    ],
    "hooks_definidos": [],
@@ -10098,7 +9960,6 @@
     "useAuth",
     "useCelebration",
     "useDeviceDetection",
-    "useErrorReporter",
     "useOnboardingTour",
     "useReducedMotion"
    ],
@@ -10172,7 +10033,6 @@
     "useCriarOportunidade",
     "useDeviceDetection",
     "useEmpresaCiclo",
-    "useErrorReporter",
     "useMinhasOportunidades",
     "useNegociosParaPerda",
     "useReativarEmpresa",
@@ -10242,7 +10102,6 @@
     "useAuth",
     "useBuscaParceiros",
     "useDeviceDetection",
-    "useErrorReporter",
     "useEstatisticasParceiro",
     "useIsAdmin",
     "useRecalcularEmLote",
@@ -10315,12 +10174,10 @@
     "useAuth",
     "useCalcularHealthScore",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGerarBriefing",
     "useHistoricoMeuPerfilDisc",
     "useMeuPerfilDisc",
     "useSalvarMeuPerfilDisc",
-    "useScriptAdaptado",
     "useSugestoesRapport",
     "useToast"
    ],
@@ -10376,7 +10233,6 @@
     "useAuth",
     "useCoachingSuggestions",
     "useDeviceDetection",
-    "useErrorReporter",
     "useIsAdmin",
     "useManagementPanel",
     "usePerformanceBenchmark"
@@ -10456,7 +10312,6 @@
     "useDeleteReason",
     "useDeleteWinLossRecord",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFormField",
     "useGenerateInsights",
     "useGeneratePlaybook",
@@ -10478,7 +10333,6 @@
     "useUpsertWinLossRecord",
     "useVazamentosFunil",
     "useVelocityMetrics",
-    "useWeightedForecast",
     "useWinLossInsights",
     "useWinLossMetrics",
     "useWinLossReasons",
@@ -10580,7 +10434,6 @@
     "useDeleteBattleCard",
     "useDeletePlaybook",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGeneratePlaybook",
     "useLogPlaybookUsage",
     "usePlaybook",
@@ -10736,7 +10589,6 @@
     "useContactsSemApelido",
     "useDesativarRedeSocial",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGerarBriefing",
     "useImportarApelidosBitrix",
     "useMetasUsuario",
@@ -10814,7 +10666,7 @@
    "modulo": "components/quick-actions",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 222,
+   "linhas": 209,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10874,7 +10726,6 @@
     "useContacts",
     "useDeviceDetection",
     "useEmotionalStates",
-    "useErrorReporter",
     "useExternalBatchLookup",
     "useExternalLookup",
     "useFormDraft",
@@ -11009,7 +10860,6 @@
     "useContatosInativos",
     "useDefinirEtapaRelacionamento",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGerarAlertasDeSaude",
     "useGerarPrevisaoPipeline",
     "useIsAdmin",
@@ -11088,7 +10938,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useRecentlyViewed"
    ],
    "hooks_definidos": [],
@@ -11147,7 +10996,6 @@
     "useBuscaEntidade",
     "useCalcularHealthScore",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFiltrosDosRelatorios",
     "useGerarBriefing",
     "useIsAdmin",
@@ -11157,7 +11005,6 @@
     "useRpcCatalog",
     "useRunRpc",
     "useSalvarRelatorio",
-    "useScriptAdaptado",
     "useSugestoesRapport",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
@@ -11237,7 +11084,6 @@
     "useCriarTrabalhoImportacao",
     "useDebounce",
     "useDeviceDetection",
-    "useErrorReporter",
     "useModelosEmail",
     "useRelatoriosAgendadosLista",
     "useSalvarRelatorioPersonalizado",
@@ -11311,7 +11157,6 @@
     "useDailyKpis",
     "useDailyStats",
     "useDeviceDetection",
-    "useErrorReporter",
     "useInteractionsWeek",
     "useIsAdmin",
     "usePipelineWidget",
@@ -11387,7 +11232,6 @@
     "useDeleteBenchmark",
     "useDeviceDetection",
     "useDismissAlert",
-    "useErrorReporter",
     "useMotionSafe",
     "useReducedMotion",
     "useRevOpsAlerts",
@@ -11461,7 +11305,6 @@
     "useDefinirTetoRodizio",
     "useDeviceDetection",
     "useDiagnosticoFunctions",
-    "useErrorReporter",
     "useEstadoRotacao",
     "useHistoricoTetos",
     "useIsAdmin",
@@ -11541,7 +11384,6 @@
     "useConversationalSearch",
     "useDebounce",
     "useDeviceDetection",
-    "useErrorReporter",
     "useInteractionsAdvancedFilter",
     "useModalHistory",
     "usePhaseColors",
@@ -11642,7 +11484,6 @@
     "useAuth",
     "useCityWhitelist",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGeoBlocking",
     "useIPMaskingPreference",
     "useIPValidation",
@@ -11717,8 +11558,7 @@
    "hooks_locais": [
     "useAuth",
     "useContactSegmentation",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -11803,7 +11643,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useSequenceEvents",
     "useSequenceManualSteps",
     "useSequenceMetrics",
@@ -11872,8 +11711,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -12024,7 +11862,6 @@
     "useAuth",
     "useCelebration",
     "useDeviceDetection",
-    "useErrorReporter",
     "useReducedMotion",
     "useSmartReminders",
     "useToast"
@@ -12085,7 +11922,6 @@
     "useAuth",
     "useCoalitionDetection",
     "useDeviceDetection",
-    "useErrorReporter",
     "useStakeholderAlerts",
     "useStakeholderAnalysis",
     "useStakeholderSimulator"
@@ -12149,7 +11985,6 @@
     "useAuth",
     "useCannedResponses",
     "useDeviceDetection",
-    "useErrorReporter",
     "useSupportTickets",
     "useTicketComments"
    ],
@@ -12208,7 +12043,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useTeamDashboard"
    ],
    "hooks_definidos": [],
@@ -12268,7 +12102,6 @@
     "useCreateTerritory",
     "useDeleteTerritory",
     "useDeviceDetection",
-    "useErrorReporter",
     "useTeamUsers",
     "useTerritories",
     "useTerritoriesPerformance",
@@ -12418,7 +12251,6 @@
     "useAuth",
     "useClientTriggers",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFuzzySearch",
     "usePortfolioCompatibility",
     "useSmartTemplateSuggestions",
@@ -12514,7 +12346,6 @@
     "useAuth",
     "useButtonHaptic",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFormField",
     "useGlobalDensity",
     "useHapticFeedback",
@@ -12768,7 +12599,6 @@
     "useDesempenhoActions",
     "useDesfechos",
     "useDeviceDetection",
-    "useErrorReporter",
     "useEstagiosDoNegocio",
     "useExtratoXp",
     "usePainelDesempenho",
@@ -12836,8 +12666,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -12890,7 +12719,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useVisitCheckins"
    ],
    "hooks_definidos": [],
@@ -12944,7 +12772,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -13002,7 +12829,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useWhatsAppData"
    ],
    "hooks_definidos": [],
@@ -13069,7 +12895,6 @@
     "useDeleteReason",
     "useDeleteWinLossRecord",
     "useDeviceDetection",
-    "useErrorReporter",
     "useGenerateInsights",
     "useSeedReasons",
     "useUpsertCompetitor",
@@ -13175,7 +13000,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useListDensity",
     "useNavigationStack"
    ],
@@ -13234,7 +13058,6 @@
     "useActivityOverview",
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useNLPAnalyticsData",
     "useTopRelationships"
    ],
@@ -13321,9 +13144,9 @@
   },
   {
    "modulo": "domain",
-   "arquivos": 10,
+   "arquivos": 9,
    "testes": 1,
-   "linhas": 1554,
+   "linhas": 1495,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13409,7 +13232,7 @@
    "modulo": "hooks",
    "arquivos": 510,
    "testes": 30,
-   "linhas": 70610,
+   "linhas": 70029,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13450,7 +13273,6 @@
     "useAiGatewayPartitionStats",
     "useAlertasCarteira",
     "useAlertasPendentes",
-    "useAllLeadScores",
     "useAllTags",
     "useAllTasks",
     "useAllowedIPs",
@@ -13529,7 +13351,6 @@
     "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalcularHealthScore",
-    "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCamposEModelos",
     "useCandidatosReativacao",
@@ -13827,7 +13648,6 @@
     "useErpStats",
     "useErrorBudget",
     "useErrorLogs",
-    "useErrorReporter",
     "useEstadoEmpresa",
     "useEstadoRotacao",
     "useEstagiosDoNegocio",
@@ -14001,7 +13821,6 @@
     "useMinhasOportunidades",
     "useMinhasVagas",
     "useModalHistory",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useModelosEmail",
     "useModelosIa",
@@ -14237,7 +14056,6 @@
     "useSatisfactionTrend",
     "useSaudeGatewayIA",
     "useSavedAskViews",
-    "useSavedFilters",
     "useSavedReports",
     "useSchemaDriftAlerts",
     "useScopedShortcut",
@@ -14245,7 +14063,6 @@
     "useScoreHistory",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useScriptsRecomendados",
     "useSearchContactsView",
     "useSearchPresets",
@@ -14386,7 +14203,6 @@
     "useVendedorDaEmpresa",
     "useVendedores",
     "useViewTransitions",
-    "useVimNavigation",
     "useVincularBitrix",
     "useVinculoBitrix",
     "useVinculosDoContato",
@@ -14402,7 +14218,6 @@
     "useWebhooksSaida",
     "useWeeklyReport",
     "useWeeklySummary",
-    "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
     "useWhatsappMessages",
@@ -14646,7 +14461,6 @@
     "useNotasNpsAcoes",
     "useNotasRapidas",
     "useRespostasNps",
-    "useCompanyAnalyticsMemo",
     "useCompanyProfileAnalytics",
     "useAcoesEmpresa",
     "useEstadoEmpresa",
@@ -14791,7 +14605,6 @@
     "useDealVelocity",
     "useDealVelocityBenchmark",
     "useDebounce",
-    "useDebouncedCallback",
     "useDedupEngine",
     "useDesempenhoActions",
     "useDesfechos",
@@ -14921,7 +14734,6 @@
     "useForms",
     "useFunilVendas",
     "useFuzzySearch",
-    "useSimpleSearch",
     "useCheckAndAwardBadges",
     "useGoalsDashboard",
     "useLeaderboard",
@@ -14969,7 +14781,6 @@
     "useRankingRamos",
     "useCalcularHealthScore",
     "useGerarBriefing",
-    "useScriptAdaptado",
     "useSugestoesRapport",
     "useIntelPresentation",
     "useIntelSnapshots",
@@ -14996,7 +14807,6 @@
     "useCreateQuickInteraction",
     "useInteractionHistory",
     "useOptimalContactWindows",
-    "usePendingFollowups",
     "useUnifiedCommunicationHistory",
     "useInteractionSummaries",
     "useInteractionSummaryActions",
@@ -15005,7 +14815,6 @@
     "useIsAdmin",
     "useKeyboardShortcutsEnhanced",
     "useListNavigation",
-    "useVimNavigation",
     "useKnowledgeBase",
     "useKnownDevices",
     "useLandingPageSubmissions",
@@ -15013,11 +14822,8 @@
     "useLazySection",
     "useLeadMagnets",
     "useMagnetDownloads",
-    "useAllLeadScores",
-    "useCalculateLeadScore",
     "useLeadScore",
     "useLeadScoreConfig",
-    "useLeadScoreHistory",
     "useLeadScore",
     "useLeadScoreDistribution",
     "useLeadScoreHistory",
@@ -15061,7 +14867,6 @@
     "useAlternarModeloDeGatilho",
     "useAtualizarModeloDeGatilho",
     "useCriarModeloDeGatilho",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useRemoverModeloDeGatilho",
     "useContatosDaEmpresa",
@@ -15158,7 +14963,6 @@
     "useStageVelocity",
     "useStalledDeals",
     "useVelocityMetrics",
-    "useWeightedForecast",
     "useDeletePlaybook",
     "useGeneratePlaybook",
     "useLogPlaybookUsage",
@@ -15317,7 +15121,6 @@
     "useSalespeople",
     "useSatisfactionTrend",
     "useSavedAskViews",
-    "useSavedFilters",
     "useSavedReports",
     "useSavedViews",
     "useResolveDriftAlert",
@@ -16842,7 +16645,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useSocialSync"
    ],
    "hooks_definidos": [
@@ -17095,7 +16897,7 @@
    "modulo": "lib",
    "arquivos": 95,
    "testes": 27,
-   "linhas": 8641,
+   "linhas": 8627,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17109,7 +16911,6 @@
     "useDebounce",
     "useDeviceDetection",
     "useEmotionalStates",
-    "useErrorReporter",
     "useExternalInteractions",
     "useInteractions",
     "useInteractionsAdvancedFilter",
@@ -17125,11 +16926,9 @@
     "useStalledDeals",
     "useToast",
     "useVAKAnalysis",
-    "useVelocityMetrics",
-    "useWeightedForecast"
+    "useVelocityMetrics"
    ],
    "hooks_definidos": [
-    "useErrorReporter",
     "useScopedShortcut"
    ],
    "edges": [
@@ -17327,7 +17126,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 25,
+   "testes": 24,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -17744,7 +17543,6 @@
     "useAiGatewayCriticalToast",
     "useAlertasCarteira",
     "useAlertasPendentes",
-    "useAllLeadScores",
     "useAllTags",
     "useAllTasks",
     "useAllowedIPs",
@@ -17825,7 +17623,6 @@
     "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalcularHealthScore",
-    "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCamposEModelos",
     "useCandidatosReativacao",
@@ -18125,7 +17922,6 @@
     "useErpProducts",
     "useErpProposals",
     "useErpStats",
-    "useErrorReporter",
     "useEstadoEmpresa",
     "useEstadoRotacao",
     "useEstagiosDoNegocio",
@@ -18304,7 +18100,6 @@
     "useMinhasVagas",
     "useMiniCelebration",
     "useModalHistory",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useModelosEmail",
     "useModelosIa",
@@ -18537,7 +18332,6 @@
     "useSatisfactionTrend",
     "useSaudeGatewayIA",
     "useSavedAskViews",
-    "useSavedFilters",
     "useSavedReports",
     "useSchemaDriftAlerts",
     "useScopedShortcut",
@@ -18545,7 +18339,6 @@
     "useScoreHistory",
     "useScoreRules",
     "useScoreThresholds",
-    "useScriptAdaptado",
     "useScriptsRecomendados",
     "useSearchContactsView",
     "useSearchPresets",
@@ -18692,7 +18485,6 @@
     "useVelocityMetrics",
     "useVendedorDaEmpresa",
     "useVendedores",
-    "useVimNavigation",
     "useVincularBitrix",
     "useVinculoBitrix",
     "useVinculosDoContato",
@@ -18707,7 +18499,6 @@
     "useWebhooksSaida",
     "useWeeklyReport",
     "useWeeklySummary",
-    "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
     "useWhatsNew",
@@ -19387,8 +19178,6 @@
     "sdr",
     "search",
     "status",
-    "tab",
-    "tablist",
     "user"
    ],
    "diretos": {
@@ -19655,7 +19444,6 @@
     "useDeviceDetection",
     "useErrorBudget",
     "useErrorLogs",
-    "useErrorReporter",
     "useFeatureFlag",
     "useFeatureFlags",
     "useIsAdmin",
@@ -19770,7 +19558,6 @@
     "useAnalyticsPeriodo",
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useTopRelationships"
    ],
    "hooks_definidos": [
@@ -19868,8 +19655,7 @@
    "hooks_locais": [
     "useAuth",
     "useAutomationRules",
-    "useDeviceDetection",
-    "useErrorReporter"
+    "useDeviceDetection"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -19935,8 +19721,7 @@
     "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEmpresasSemCnpj",
-    "useEntityRelationships",
-    "useErrorReporter"
+    "useEntityRelationships"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -20038,7 +19823,6 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
     "useKnownDevices",
     "useTemplateNotifications"
    ],
@@ -20110,7 +19894,6 @@
     "useDebounce",
     "useDeviceDetection",
     "useDuplicateContacts",
-    "useErrorReporter",
     "useGlobalDensity",
     "useHapticFeedback",
     "useInteractionsAdvancedFilter",
@@ -20121,7 +19904,6 @@
     "usePrefetch",
     "usePrefetchOnHover",
     "useRecentlyViewed",
-    "useSavedFilters",
     "useSearchPresets",
     "useSmartNotifications",
     "useToast",
@@ -20301,7 +20083,6 @@
     "useDebounce",
     "useDeviceDetection",
     "useEmotionalStates",
-    "useErrorReporter",
     "useExportCompaniesCsv",
     "useGroupExpansion",
     "useInteractions",
@@ -20314,7 +20095,6 @@
     "usePrefetch",
     "usePrefetchOnHover",
     "useRecentlyViewed",
-    "useSavedFilters",
     "useSearchPresets",
     "useToast",
     "useVAKAnalysis"
@@ -20445,7 +20225,6 @@
     "useDeviceDetection",
     "useEmailEngajamento",
     "useEmotionalStates",
-    "useErrorReporter",
     "useInteractionHistory",
     "useInteractions",
     "useInteractionsAdvancedFilter",
@@ -20453,10 +20232,8 @@
     "useMetaprogramAnalysis",
     "useNLPAutoAnalysis",
     "useOptimalContactWindows",
-    "usePendingFollowups",
     "useRegistrarAberturaEmail",
     "useRegistrarCliqueEmail",
-    "useSavedFilters",
     "useScopedShortcut",
     "useSearchPresets",
     "useToast",
@@ -20546,7 +20323,6 @@
     "useAuth",
     "useCompanies",
     "useDeviceDetection",
-    "useErrorReporter",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -20684,7 +20460,6 @@
     "useCreateTask",
     "useDeleteTask",
     "useDeviceDetection",
-    "useErrorReporter",
     "useFormField",
     "useOverdueTasks",
     "usePendingTasks",

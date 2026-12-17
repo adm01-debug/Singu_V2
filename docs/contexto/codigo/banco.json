@@ -23567,7 +23567,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "on_contact_cadence_change",
@@ -28600,7 +28600,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 75,
+   "usada_no_front": 74,
    "usada_em_edges": [
     "_shared",
     "ai-assistant",
@@ -37332,7 +37332,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "disc-analyzer"
    ],
@@ -42273,7 +42273,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -45793,7 +45793,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "_shared"
    ],
@@ -48463,7 +48463,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 57,
+   "usada_no_front": 56,
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
@@ -51693,7 +51693,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -55717,7 +55717,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "nlp-analyzer"
    ],
@@ -70843,7 +70843,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -86068,7 +86068,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 12,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "nlp-analyzer"
    ],

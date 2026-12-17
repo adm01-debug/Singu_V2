@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 520,
+ "total": 519,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -64,7 +64,7 @@
    "hooks_exportados": [
     "useMiniCelebration"
    ],
-   "linhas": 305,
+   "linhas": 256,
    "dominio": "components/celebrations",
    "tabelas": [],
    "rpcs": [],
@@ -186,15 +186,12 @@
    "hooks_exportados": [
     "usePrefetch"
    ],
-   "linhas": 84,
+   "linhas": 47,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useNavigate"
-   ],
+   "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -1310,7 +1307,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 426,
+   "usado_por": 424,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -3290,10 +3287,9 @@
   {
    "arquivo": "src/hooks/useCompanyProfileAnalytics.ts",
    "hooks_exportados": [
-    "useCompanyAnalyticsMemo",
     "useCompanyProfileAnalytics"
    ],
-   "linhas": 267,
+   "linhas": 262,
    "dominio": "hooks",
    "tabelas": [
     "communication_preferences",
@@ -3304,8 +3300,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useAuth",
-    "useMemo"
+    "useAuth"
    ],
    "canais_realtime": [],
    "usado_por": 5,
@@ -5263,18 +5258,15 @@
   {
    "arquivo": "src/hooks/useDebounce.ts",
    "hooks_exportados": [
-    "useDebounce",
-    "useDebouncedCallback"
+    "useDebounce"
    ],
-   "linhas": 45,
+   "linhas": 16,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useRef"
+    "useEffect"
    ],
    "canais_realtime": [],
    "usado_por": 9,
@@ -7211,10 +7203,9 @@
   {
    "arquivo": "src/hooks/useFuzzySearch.ts",
    "hooks_exportados": [
-    "useFuzzySearch",
-    "useSimpleSearch"
+    "useFuzzySearch"
    ],
-   "linhas": 193,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7793,10 +7784,9 @@
    "hooks_exportados": [
     "useCalcularHealthScore",
     "useGerarBriefing",
-    "useScriptAdaptado",
     "useSugestoesRapport"
    ],
-   "linhas": 160,
+   "linhas": 140,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8133,10 +8123,9 @@
     "useCreateQuickInteraction",
     "useInteractionHistory",
     "useOptimalContactWindows",
-    "usePendingFollowups",
     "useUnifiedCommunicationHistory"
    ],
-   "linhas": 273,
+   "linhas": 243,
    "dominio": "hooks",
    "tabelas": [
     "interactions"
@@ -8285,10 +8274,9 @@
    "arquivo": "src/hooks/useKeyboardShortcutsEnhanced.ts",
    "hooks_exportados": [
     "useKeyboardShortcutsEnhanced",
-    "useListNavigation",
-    "useVimNavigation"
+    "useListNavigation"
    ],
-   "linhas": 450,
+   "linhas": 393,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8441,33 +8429,25 @@
   {
    "arquivo": "src/hooks/useLeadScore.ts",
    "hooks_exportados": [
-    "useAllLeadScores",
-    "useCalculateLeadScore",
     "useLeadScore",
-    "useLeadScoreConfig",
-    "useLeadScoreHistory"
+    "useLeadScoreConfig"
    ],
-   "linhas": 400,
+   "linhas": 262,
    "dominio": "hooks",
    "tabelas": [
     "lead_score_config",
-    "lead_score_history",
     "lead_scores"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
+    "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/contact-detail/ConsolidatedHealthPanel.tsx",
-    "src/components/lead-score/LeadScoreBadge.tsx",
-    "src/components/lead-score/LeadScoreCard.tsx",
     "src/components/lead-score/LeadScoreWeightsEditor.tsx"
    ],
    "coberto_por_testes": 0
@@ -8989,11 +8969,10 @@
     "useAlternarModeloDeGatilho",
     "useAtualizarModeloDeGatilho",
     "useCriarModeloDeGatilho",
-    "useModeloDeGatilho",
     "useModelosDeGatilho",
     "useRemoverModeloDeGatilho"
    ],
-   "linhas": 160,
+   "linhas": 142,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10112,10 +10091,9 @@
     "usePipelineSummary",
     "useStageVelocity",
     "useStalledDeals",
-    "useVelocityMetrics",
-    "useWeightedForecast"
+    "useVelocityMetrics"
    ],
-   "linhas": 337,
+   "linhas": 314,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10963,11 +10941,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/feedback/FeatureSpotlight.tsx",
     "src/components/help/ContextualHelpTooltip.tsx",
-    "src/components/navigation/NavigationPatterns.tsx",
     "src/components/navigation/PageTransition.tsx",
     "src/components/notifications/NotificationCenter.tsx",
     "src/components/ui/stat-card.tsx",
@@ -11790,19 +11767,13 @@
   },
   {
    "arquivo": "src/hooks/useSavedFilters.ts",
-   "hooks_exportados": [
-    "useSavedFilters"
-   ],
-   "linhas": 271,
+   "hooks_exportados": [],
+   "linhas": 62,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [
-    "useAuth",
-    "useCallback",
-    "useEffect"
-   ],
+   "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -13615,10 +13586,9 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/ficha-360/ScoreProntidaoCard.tsx",
-    "src/components/lead-score/LeadScoreBadge.tsx"
+    "src/components/ficha-360/ScoreProntidaoCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -13788,28 +13758,6 @@
     "src/hooks/useVoiceAgent.ts"
    ],
    "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/lib/errorReporting.ts",
-   "hooks_exportados": [
-    "useErrorReporter"
-   ],
-   "linhas": 262,
-   "dominio": "lib",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 5,
-   "usado_por_arquivos": [
-    "src/components/feedback/ErrorBoundary.tsx",
-    "src/hooks/useAuth.tsx",
-    "src/hooks/useWebVitals.ts",
-    "src/lib/queryErrorReporter.ts",
-    "src/main.tsx"
-   ],
-   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/lib/keyboardShortcutRegistry.ts",
