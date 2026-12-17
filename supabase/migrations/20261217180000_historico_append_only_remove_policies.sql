@@ -18,10 +18,11 @@
 --      (que tambem autoriza UPDATE/DELETE) e substituida por um par SELECT + INSERT
 --      com as MESMAS expressoes e os MESMOS papeis, e depois sao removidas as policies
 --      de UPDATE e DELETE.
---   2. `vak_analysis_history`: so as policies explicitas de UPDATE saem. A de DELETE
---      fica — a tela usa (`clearContactAnalysis`). Se o DELETE vier de uma policy ALL,
---      ela fica intacta: nao existe "ALL sem UPDATE" no Postgres, e quebrar a tela
---      seria pior que manter o privilegio morto dessa tabela.
+--   2. `vak_analysis_history` fica INTOCADA. A tela valida a analise por UPDATE
+--      (src/hooks/useNLPAnalysisValidation.ts:14-18) e apaga antes de recalcular
+--      (`clearContactAnalysis`, src/hooks/useVAKAnalysis.ts:135) — as duas policies
+--      estao vivas em producao. Remover o UPDATE quebraria o botao "Validar analise
+--      VAK" com "Erro ao validar analise VAK".
 --
 -- As policies sao achadas por pg_policies, nao por nome: o contrato e "tabela
 -- append-only nao tem policy de UPDATE/DELETE", nao um nome especifico.
@@ -64,13 +65,15 @@ BEGIN
       alvo.tablename, alvo.policyname, alvo.qual, alvo.with_check;
   END LOOP;
 
-  -- 2. Sai toda policy de UPDATE (as quatro tabelas) e de DELETE (as append-only)
+  -- 2. Sai toda policy de UPDATE e de DELETE das tres tabelas append-only.
+  --    vak_analysis_history NAO entra aqui: a tela valida a analise por UPDATE
+  --    (src/hooks/useNLPAnalysisValidation.ts:14-18) e essa policy existe em producao.
   FOR alvo IN
     SELECT tablename, policyname, cmd
     FROM pg_policies
     WHERE schemaname = 'public'
       AND (
-        (tablename = ANY (tabelas || ARRAY['vak_analysis_history']) AND cmd = 'UPDATE')
+        (tablename = ANY (tabelas) AND cmd = 'UPDATE')
         OR (tablename = ANY (tabelas) AND cmd = 'DELETE')
       )
     ORDER BY tablename, policyname
