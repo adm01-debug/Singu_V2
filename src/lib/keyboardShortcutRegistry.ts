@@ -7,7 +7,7 @@ import { useEffect } from 'react';
  * Uso:
  *   useScopedShortcut({ scope: 'pipeline', keys: 'j', description: 'Próximo card', handler: () => ... });
  *
- * Cheatsheet pode listar via getRegisteredShortcuts(scope?).
+ * O guia de atalhos (tecla ?) lista via getRegisteredShortcuts() + atalhosDaPagina().
  */
 
 export interface ScopedShortcut {
@@ -45,6 +45,21 @@ export function getRegisteredShortcuts(scope?: string): ScopedShortcut[] {
 export function subscribeShortcuts(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener) as unknown as void;
+}
+
+/** Atalhos registrados pela página aberta, sem repetição, com as teclas prontas para exibir. */
+export function atalhosDaPagina(registrados: ScopedShortcut[]): { keys: string[]; description: string }[] {
+  const vistos = new Set<string>();
+  const lista: { keys: string[]; description: string }[] = [];
+  for (const s of registrados) {
+    const keys = [s.ctrl ? 'Ctrl' : null, s.alt ? 'Alt' : null, s.shift ? 'Shift' : null, s.keys.toUpperCase()]
+      .filter((k): k is string => k !== null);
+    const chave = `${keys.join('+')}|${s.description}`;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    lista.push({ keys, description: s.description });
+  }
+  return lista;
 }
 
 /** Hook utilitário para registrar atalho escopado dentro de uma página. */
