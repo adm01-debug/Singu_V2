@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `048f4ca315` · branch `main` · 2026-12-17 09:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f14038b78f` · branch `main` · 2026-12-17 13:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5069,8 +5069,6 @@ _nenhum item encontrado_
 | `transition={{ duration: 0.2, delay: index * 0.05 }}` | `src/components/feedback/NotificationGroup.tsx` |
 | `: `hsl(var(--intel-accent) / ${0.18 + intensity * 0.7})`;` | `src/components/intel/TemporalHeatmap.tsx` |
 | `ao score normalizado (0..1), com mínimo de 8% para visibilidade. */}` | `src/components/interactions/TimelineGroupCard.tsx` |
-| `transition={{ duration: 0.15, delay: index * 0.02 }}` | `src/components/keyboard/KeyboardShortcutsCheatsheet.tsx` |
-| `transition={{ duration: 0.2, delay: categoryIndex * 0.05 }}` | `src/components/keyboard/KeyboardShortcutsCheatsheet.tsx` |
 | `transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}` | `src/components/lux/LuxButton.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/lux/LuxHistoryTimeline.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/lux/LuxSharedComponents.tsx` |
@@ -6483,7 +6481,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5321 testes em 473 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5322 testes em 473 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

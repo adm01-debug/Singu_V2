@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1293,
+ "total": 1292,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -12185,27 +12185,12 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-   "exports": [
-    "KeyboardShortcutsButton",
-    "KeyboardShortcutsCheatsheet"
-   ],
-   "export_default": "KeyboardShortcutsCheatsheet",
-   "linhas": 272,
-   "dominio": "components/keyboard",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
    "exports": [
     "KeyboardShortcutsDialogEnhanced"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 135,
    "dominio": "components/keyboard",
    "hooks_locais": [
     "useKeyboardShortcutsEnhanced"
@@ -12221,7 +12206,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 361,
+   "linhas": 359,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAiGatewayCriticalToast",
@@ -17232,7 +17217,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 661,
+   "usado_por": 660,
    "orfao": false
   },
   {
@@ -17247,7 +17232,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 719,
+   "usado_por": 718,
    "orfao": false
   },
   {
@@ -17398,7 +17383,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -17547,7 +17532,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 316,
+   "usado_por": 315,
    "orfao": false
   },
   {
@@ -17849,7 +17834,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -19799,7 +19784,7 @@
     "Contatos"
    ],
    "export_default": "Contatos",
-   "linhas": 422,
+   "linhas": 419,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",

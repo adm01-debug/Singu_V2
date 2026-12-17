@@ -6,7 +6,7 @@
    "src/pages (157)"
   ],
   "componentes": [
-   "src/components (1099)",
+   "src/components (1098)",
    "src/pages (185)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1293)"
+  ".tsx (1292)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)",
    "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)",
    "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)",
    "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)",
-   "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)",
-   "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)"
+   "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)"
   ]
  },
  "pr_template": null,

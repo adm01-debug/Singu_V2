@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "048f4ca31503cbb370addec65d7205bb772d6c1d",
+  "commit": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
   "branch": "main",
-  "data_commit": "2026-12-17T06:17:07-03:00",
+  "data_commit": "2026-12-17T10:29:27-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f14038b",
+    "data": "2026-12-17",
+    "assunto": "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)"
+   },
    {
     "sha": "048f4ca",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "0b9c721",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)"
-   },
-   {
-    "sha": "600e227",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)"
    }
   ],
-  "arquivos_mudados_7d": 688,
+  "arquivos_mudados_7d": 687,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 43
+    "mudancas": 44
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5017,
-  "arquivos_codigo": 3055,
-  "linhas_codigo": 530704,
+  "arquivos_total": 5016,
+  "arquivos_codigo": 3054,
+  "linhas_codigo": 530484,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 178,
-  "componentes": 1293,
+  "componentes": 1292,
   "hooks": 521,
   "edge_functions": 124,
   "tabelas": 592,
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1238,
-   "linhas": 175979
+   "arquivos": 1237,
+   "linhas": 175748
   },
   "src/config": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/lib": {
    "arquivos": 155,
-   "linhas": 12429
+   "linhas": 12444
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38972
+   "linhas": 38968
   },
   "src/store": {
    "arquivos": 1,

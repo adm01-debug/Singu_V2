@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "048f4ca31503cbb370addec65d7205bb772d6c1d",
+  "sha": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 09:27 UTC",
-  "files_total": 5123,
-  "code_files": 4593,
-  "code_lines": 643705
+  "generated_at": "2026-12-17 13:30 UTC",
+  "files_total": 5122,
+  "code_files": 4592,
+  "code_lines": 643485
  },
  "version": "1.3.2",
- "facts_hash": "86dd368c0b6b3dad",
+ "facts_hash": "79852acd68494342",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1541,
-   ".tsx": 1503,
+   ".tsx": 1502,
    ".ts": 1322,
    ".mjs": 130,
    ".py": 81,
@@ -191239,7 +191239,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 202
+    "deps_count": 200
    },
    {
     "path": "",
@@ -193868,7 +193868,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 226
+    "deps_count": 224
    },
    {
     "path": "/contatos/:id",
@@ -198696,7 +198696,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1238,
+  "components_count": 1237,
   "hooks": [
    {
     "name": "useContacts",
@@ -203871,8 +203871,8 @@
   },
   {
    "module": "src/components",
-   "files": 1238,
-   "lines": 175979,
+   "files": 1237,
+   "lines": 175748,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204799,7 +204799,7 @@
   {
    "module": "src/lib",
    "files": 155,
-   "lines": 12429,
+   "lines": 12444,
    "tables": [
     "activities",
     "audit_log",
@@ -204973,7 +204973,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 38972,
+   "lines": 38968,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -279619,14 +279619,6 @@
     "line": "ao score normalizado (0..1), com mínimo de 8% para visibilidade. */}"
    },
    {
-    "file": "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-    "line": "transition={{ duration: 0.15, delay: index * 0.02 }}"
-   },
-   {
-    "file": "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-    "line": "transition={{ duration: 0.2, delay: categoryIndex * 0.05 }}"
-   },
-   {
     "file": "src/components/lux/LuxButton.tsx",
     "line": "transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}"
    },
@@ -285605,16 +285597,20 @@
     "name": "retorna estrutura vazia para data null/undefined"
    },
    {
-    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
-    "name": "cheatsheet — atalhos registrados pela página"
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+    "name": "guia de atalhos (tecla ?)"
    },
    {
-    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
-    "name": "converte e remove duplicados do mesmo atalho"
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+    "name": "mostra a seção "
    },
    {
-    "file": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
-    "name": "mostra o atalho enquanto a página o mantém registrado e some quando ela sai"
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+    "name": "sem atalho registrado, não mostra a seção"
+   },
+   {
+    "file": "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+    "name": "atalhosDaPagina monta as teclas e tira repetidos"
    },
    {
     "file": "src/components/layout/Header.search.test.tsx",
@@ -425075,39 +425071,27 @@
     "retorna estrutura vazia para data null/undefined"
    ]
   },
-  "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx": {
-   "path": "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-   "lines": 272,
-   "exports": [
-    "function atalhosDaPagina",
-    "const KeyboardShortcutsCheatsheet",
-    "function KeyboardShortcutsButton"
-   ],
-   "percents": [
-    "transition={{ duration: 0.15, delay: index * 0.02 }}",
-    "transition={{ duration: 0.2, delay: categoryIndex * 0.05 }}"
-   ]
-  },
   "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx": {
    "path": "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
-   "lines": 100,
+   "lines": 135,
    "exports": [
     "function KeyboardShortcutsDialogEnhanced"
    ]
   },
-  "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx": {
-   "path": "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
-   "lines": 30,
+  "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx": {
+   "path": "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+   "lines": 38,
    "is_test": true,
    "tests": [
-    "cheatsheet — atalhos registrados pela página",
-    "converte e remove duplicados do mesmo atalho",
-    "mostra o atalho enquanto a página o mantém registrado e some quando ela sai"
+    "guia de atalhos (tecla ?)",
+    "mostra a seção ",
+    "sem atalho registrado, não mostra a seção",
+    "atalhosDaPagina monta as teclas e tira repetidos"
    ]
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 361,
+   "lines": 359,
    "exports": [
     "function AppLayout"
    ],
@@ -465506,12 +465490,13 @@
   },
   "src/lib/keyboardShortcutRegistry.ts": {
    "path": "src/lib/keyboardShortcutRegistry.ts",
-   "lines": 79,
+   "lines": 94,
    "exports": [
     "interface ScopedShortcut",
     "function registerShortcut",
     "function getRegisteredShortcuts",
     "function subscribeShortcuts",
+    "function atalhosDaPagina",
     "function useScopedShortcut"
    ],
    "hooks": [
@@ -468506,7 +468491,7 @@
   },
   "src/pages/Contatos.search.test.tsx": {
    "path": "src/pages/Contatos.search.test.tsx",
-   "lines": 119,
+   "lines": 118,
    "is_test": true,
    "routes": [
     {
@@ -468533,7 +468518,7 @@
   },
   "src/pages/Contatos.tsx": {
    "path": "src/pages/Contatos.tsx",
-   "lines": 422,
+   "lines": 419,
    "exports": [
     "default Contatos"
    ],
@@ -495795,10 +495780,27 @@
   }
  },
  "git": {
-  "sha": "048f4ca31503cbb370addec65d7205bb772d6c1d",
+  "sha": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f14038b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)",
+    "files": [
+     "docs/auditoria/ORFAOS_20261217.md",
+     "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+     "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
+     "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+     "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/lib/keyboardShortcutRegistry.ts",
+     "src/pages/Contatos.search.test.tsx",
+     "src/pages/Contatos.tsx"
+    ]
+   },
    {
     "sha": "048f4ca",
     "date": "2026-12-17",
@@ -496201,19 +496203,25 @@
      "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql",
      "tests/rls/run.sh"
     ]
-   },
-   {
-    "sha": "d0cc6df",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)",
-    "files": [
-     "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
-     "tests/rls/lote2_auditoria_alertas_acesso.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/ORFAOS_20261217.md",
+    2
+   ],
+   [
+    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+    2
+   ],
+   [
+    "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
+    2
+   ],
+   [
+    "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
+    2
+   ],
    [
     "src/pages/AdminAuditTrail.tsx",
     2
@@ -496233,6 +496241,26 @@
    [
     "src/app/lazyPages.tsx",
     2
+   ],
+   [
+    "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/AppLayout.tsx",
+    1
+   ],
+   [
+    "src/lib/keyboardShortcutRegistry.ts",
+    1
+   ],
+   [
+    "src/pages/Contatos.search.test.tsx",
+    1
+   ],
+   [
+    "src/pages/Contatos.tsx",
+    1
    ],
    [
     "src/components/atividades/TrilhaAtividadesCard.tsx",
@@ -496256,42 +496284,6 @@
    ],
    [
     "src/pages/ContatoDetalhe.playbooks.test.tsx",
-    1
-   ],
-   [
-    "src/pages/ContatoDetalhe.tsx",
-    1
-   ],
-   [
-    "src/pages/EmpresaDetalhe.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
-    1
-   ],
-   [
-    "tests/rls/activities_admin_le_trilha.sql",
-    1
-   ],
-   [
-    "tests/rls/activities_audit_events_contract.sql",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
-    1
-   ],
-   [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    1
-   ],
-   [
-    "inventario/estado/rotas.json",
-    1
-   ],
-   [
-    "scripts/inventario/gerar-rotas.mjs",
     1
    ]
   ]

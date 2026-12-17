@@ -13824,7 +13824,7 @@
    "hooks_exportados": [
     "useScopedShortcut"
    ],
-   "linhas": 79,
+   "linhas": 94,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -13836,7 +13836,7 @@
    "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/interactions/insights/SentimentDistributionChart.tsx",
-    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
+    "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
     "src/hooks/useFicha360FilterShortcuts.ts",
     "src/pages/interacoes/InteracoesContent.tsx"
    ],

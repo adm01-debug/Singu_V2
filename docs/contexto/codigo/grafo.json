@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2541,
- "arestas": 11135,
+ "nos": 2540,
+ "arestas": 11127,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 720
+   "importado_por": 719
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 662
+   "importado_por": 661
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -26,11 +26,11 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 425
+   "importado_por": 424
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 316
+   "importado_por": 315
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 119
+   "importado_por": 118
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 92
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -291,7 +291,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 134,
+   "depende_de": 133,
    "importado_por": 3
   },
   {
@@ -321,7 +321,7 @@
   },
   {
    "modulo": "components/layout",
-   "depende_de": 19,
+   "depende_de": 18,
    "importado_por": 3
   },
   {

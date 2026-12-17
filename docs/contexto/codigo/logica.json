@@ -5494,13 +5494,14 @@
    "camada": "lib",
    "exports": [
     "ScopedShortcut",
+    "atalhosDaPagina",
     "getRegisteredShortcuts",
     "registerShortcut",
     "subscribeShortcuts",
     "useScopedShortcut"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 94,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6686,7 +6687,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 425,
+   "usado_por": 424,
    "usado_por_modulos": [
     "components/abm",
     "components/admin",
@@ -6729,7 +6730,6 @@
     "components/intelligence",
     "components/intent",
     "components/interactions",
-    "components/keyboard",
     "components/layout",
     "components/lux",
     "components/meeting-summary",

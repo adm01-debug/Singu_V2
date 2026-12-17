@@ -6424,20 +6424,12 @@
   "src/components/interactions/insights/annotationCategories.ts": [
    "src/hooks/useSentimentAnnotations.ts"
   ],
-  "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/lib/keyboardShortcutRegistry.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx": [
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/hooks/useKeyboardShortcutsEnhanced.ts"
+   "src/hooks/useKeyboardShortcutsEnhanced.ts",
+   "src/lib/keyboardShortcutRegistry.ts"
   ],
   "src/components/layout/AppLayout.tsx": [
    "src/components/ai/AIEmailComposer.tsx",
@@ -6446,7 +6438,6 @@
    "src/components/command/GlobalCommandBar.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
    "src/components/feedback/SlowQueryIndicator.tsx",
-   "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
    "src/components/layout/AppSidebar.tsx",
    "src/components/layout/MobileBottomNav.tsx",
    "src/components/layout/MobileHeader.tsx",
@@ -12829,7 +12820,6 @@
    "src/components/celebrations/MiniCelebration.tsx",
    "src/components/feedback/index.ts",
    "src/components/forms/ContactForm.tsx",
-   "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/quick-actions/FloatingQuickActions.tsx",
