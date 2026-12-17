@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e34822b15aa078d729bdb6d09a93384d81c21dde` (2026-12-17T00:55:55Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `989441d7f32b8ad0240194371352c5632c0372a3` (2026-12-17T01:58:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4999 |
 | arquivos_codigo | 3041 |
-| linhas_codigo | 531505 |
+| linhas_codigo | 531587 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36533 nós · 59076 arestas · 3797 comunidades · grafo do commit `e34822b1`
-- comunidades maiores: ref_hooks (919), @tanstack/react-query (770), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (442), functions/_shared/auth.ts (389), useAuth (384), ref_lib (371), Iniciado e parado no meio (360) (360), ref_components (355), framer-motion (342), date-fns (291)
+- 36537 nós · 59082 arestas · 3808 comunidades · grafo do commit `989441d7`
+- comunidades maiores: ref_hooks (904), @tanstack/react-query (751), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), vitest (510), ref_lib (370), ref_components (364), Iniciado e parado no meio (360) (360), useAuth (353), framer-motion (350), ref_types (327), date-fns (321)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,13 +554,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (11)
 - tests/rls/functions_authenticated_allowlist.sql (11)
 - docs/RUNBOOK.md (9)
-- src/components/layout/AppSidebar.tsx (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
 - package.json (8)
 - scripts/orphan-modules-baseline.json (8)
+- src/app/lazyPages.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -685,6 +685,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `989441d` feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)
+- 2026-12-16 `905b076` docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)
 - 2026-12-17 `e34822b` fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)
 - 2026-12-16 `bf63c29` docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)
 - 2026-12-16 `0dc6045` test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)
@@ -698,8 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `a9b149d` fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)
 - 2026-12-16 `df7d3fb` feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)
 - 2026-12-16 `82ca9f0` ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)
-- 2026-12-16 `d0cc6df` fix(banco): alertas dos crons, cadastro pendente do Zapp, histórico de lead e KPIs (#875)
-- 2026-12-16 `655c108` docs(auditoria): prova byte a byte de que nenhuma branch ou PR carrega trabalho perdido (#874)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

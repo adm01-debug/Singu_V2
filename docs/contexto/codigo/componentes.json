@@ -15440,9 +15440,10 @@
     "RelatoriosSalvosCard"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 311,
    "dominio": "components/relatorios",
    "hooks_locais": [
+    "useAtualizarRelatorio",
     "useFiltrosDosRelatorios",
     "useRelatoriosDisponiveis",
     "useRemoverRelatorio",

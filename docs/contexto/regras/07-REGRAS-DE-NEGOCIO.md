@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e34822b15a` · branch `main` · 2026-12-17 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `989441d7f3` · branch `main` · 2026-12-17 02:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6471,7 +6471,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1094 linhas — lista completa em `context.json` | |
+| … +1095 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6515,7 +6515,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5293 testes em 462 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5295 testes em 462 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6590,6 +6590,7 @@ _nenhum item encontrado_
 | `src/components/interactions/__tests__/SortChips.test.tsx` | 18 | SortChips · renderiza os 4 chips · chip ativo recebe aria-pressed=true · click em chip inativo chama onChange … |
 | `src/hooks/__tests__/canonical-communication-contracts.test.tsx` | 18 | Contratos canônicos da comunicação WhatsApp · consulta mensagens e transcrições reais e normaliza os aliases virtuais · rejeita metadados de duração incompatíveis · não converte erro da consulta de transcrições em lista vazia … |
 | `src/types/__tests__/gatilhos.test.ts` | 18 | efetividadeMedida · devolve null sem nenhum uso — ausência de dado não é zero · conversão vale 100 · resposta sem conversão vale 60 … |
+| `src/types/__tests__/relatoriosEHistorico.test.ts` | 18 | query_config dos relatórios · não manda chave vazia: o corpo da função testa IS NULL, e  · manda só as duas chaves que o corpo lê · descreve o filtro salvo em português … |
 | `src/hooks/__tests__/contact-cache-revalidation.test.tsx` | 17 | Carga inicial e paginação reais do hook durante gravações · recarrega a primeira página completa quando a criação cancela a leitura inicial · mantém a leitura inicial enquanto o INSERT está pendente e quando ele falha · não duplica um contato já incluído na primeira leitura que terminou durante o INSERT … |
 | `src/hooks/__tests__/useWinLoss.contract.test.tsx` | 17 | useWinLossRecords · aplica os filtros de outcome, concorrente e data sobre a consulta do usuário · propaga o erro do banco em vez de devolver lista vazia · useWinLossRecordByDeal … |
 | `scripts/check-bundle-size.test.mjs` | 16 | aprova build dentro do budget e marca o entry do index.html · falha quando o entry passa de 350 KB gzip · falha quando um chunk comum passa de 500 KB gzip · entry com nome fora do padrão (app-*.js) recebe o limite de entry … |
@@ -6603,7 +6604,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/perfilRelacionamento.test.tsx` | 16 | Avaliação DISC gravada em disc_assessments · deriva primário, secundário e combinado do placar e manda confiança em 0–1 · vira a avaliação anterior para is_current false ANTES de inserir a nova · Estilo de comunicação gravado em contact_communication_style … |
 | `src/hooks/__tests__/useTasks.test.tsx` | 16 | montarArgsCriarTarefa · converte os nomes do Task para os parametros p_ da RPC · usa hoje quando a tarefa nao tem vencimento e recusa entrada invalida · consultas de tarefas … |
 | `src/types/__tests__/rapportEDisc.test.ts` | 16 | score de rapport · é a média das quatro partes, para o total não contradizer o detalhe · arredonda · quatro em zero é formulário em branco, não medição … |
-| `src/types/__tests__/relatoriosEHistorico.test.ts` | 16 | query_config dos relatórios · não manda chave vazia: o corpo da função testa IS NULL, e  · manda só as duas chaves que o corpo lê · descreve o filtro salvo em português … |
 | `tests/integration/offer-catalog.test.ts` | 16 | normalizeText e keywordsFrom · remove acento e caixa para o casamento entre nome de produto e conversa · descarta palavras curtas que nao discriminam produto · buildCatalog … |
 | `tests/integration/social-interests.test.ts` | 16 | tokenize · tira acento e caixa para a mesma palavra nao virar duas evidencias · descarta palavra curta, numero solto e ruido de conversa · rankTokens … |
 | `scripts/gen-supabase-types.test.mjs` | 15 | jsonSchemaToTs: mapeia os tipos do PostgREST para TypeScript válido · chaveTs: identificador fica cru, o resto vai entre aspas · gerarTypes: tabelas x views, nulabilidade, ordem estável e sem carimbo de data · gerarTypes: OpenAPI vazio ou torto é recusado (não grava types vazio) … |

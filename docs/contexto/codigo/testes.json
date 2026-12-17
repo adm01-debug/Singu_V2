@@ -4309,13 +4309,13 @@
   {
    "arquivo": "src/types/__tests__/relatoriosEHistorico.test.ts",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 169,
    "testa": [
     "src/types/gatilhos.ts",
     "src/types/historicoEntidade.ts",
     "src/types/relatoriosSalvos.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/types/__tests__/rfm.test.ts",
