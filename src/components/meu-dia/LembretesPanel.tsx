@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { BellPlus, Check } from 'lucide-react';
+import { AlarmClock, BellPlus, Check } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,13 +13,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { SeletorEmpresasExport } from '@/components/exportacoes/SeletorEmpresasExport';
 import type { OpcaoBusca } from '@/hooks/useRecalculos';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { PRIORIDADES_LEMBRETE, lembreteVencido, useLembretesPendentes, useMeuDiaAcoes, validarLembrete } from '@/hooks/useMeuDia';
+import { PRIORIDADES_LEMBRETE, horasParaAdiar, lembreteVencido, useLembretesPendentes, useMeuDiaAcoes, validarLembrete } from '@/hooks/useMeuDia';
+import { useSnoozeReminder } from '@/hooks/useTasks';
 
 const vazio = { titulo: '', quando: '', descricao: '', prioridade: 'medium' };
+const ADIAMENTOS = [{ horas: 1, rotulo: '+1 h' }, { horas: 24, rotulo: '+1 dia' }] as const;
 
 export function LembretesPanel() {
   const { data: lembretes = [], isLoading, isError, refetch } = useLembretesPendentes();
   const { concluirLembrete, criarLembrete } = useMeuDiaAcoes();
+  const adiar = useSnoozeReminder();
   const [form, setForm] = useState(vazio);
   const [tocado, setTocado] = useState(false);
   const [registrar, setRegistrar] = useState(true);
@@ -74,6 +77,12 @@ export function LembretesPanel() {
                 </div>
                 <div className="flex items-center gap-2">
                   {lembreteVencido(l.reminder_date, new Date()) && <Badge variant="destructive">Vencido</Badge>}
+                  {ADIAMENTOS.map((a) => (
+                    <Button key={a.horas} size="sm" variant="ghost" disabled={adiar.isPending} aria-label={`Adiar ${a.rotulo}: ${l.title}`}
+                      onClick={() => adiar.mutate({ reminderId: l.id, hours: horasParaAdiar(l.reminder_date, new Date(), a.horas) })}>
+                      <AlarmClock className="mr-1 h-4 w-4" /> {a.rotulo}
+                    </Button>
+                  ))}
                   <Button size="sm" variant="outline" disabled={concluirLembrete.isPending}
                     onClick={() => concluirLembrete.mutate({ id: l.id, registrarInteracao: registrar && !!l.company_id, notas: l.title })}>
                     <Check className="mr-1 h-4 w-4" /> Concluir
