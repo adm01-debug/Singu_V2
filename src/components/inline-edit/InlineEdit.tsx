@@ -233,49 +233,6 @@ export function InlineEdit({
   );
 }
 
-interface InlineNumberEditProps extends Omit<InlineEditProps, 'value' | 'onSave' | 'validate'> {
-  value: number;
-  onSave: (value: number) => Promise<boolean>;
-  min?: number;
-  max?: number;
-  suffix?: string;
-  prefix?: string;
-}
-
-export function InlineNumberEdit({
-  value,
-  onSave,
-  min,
-  max,
-  suffix,
-  prefix,
-  ...props
-}: InlineNumberEditProps) {
-  const validate = (strValue: string): string | null => {
-    const num = parseFloat(strValue);
-    if (isNaN(num)) return 'Valor inválido';
-    if (min !== undefined && num < min) return `Mínimo: ${min}`;
-    if (max !== undefined && num > max) return `Máximo: ${max}`;
-    return null;
-  };
-
-  const handleSave = async (strValue: string): Promise<boolean> => {
-    const num = parseFloat(strValue);
-    if (isNaN(num)) return false;
-    return onSave(num);
-  };
-
-  return (
-    <InlineEdit
-      {...props}
-      value={String(value)}
-      onSave={handleSave}
-      validate={validate}
-      emptyText={`${prefix || ''}0${suffix || ''}`}
-    />
-  );
-}
-
 interface InlineDateEditProps extends Omit<InlineEditProps, 'value' | 'onSave' | 'type'> {
   value: string | null | undefined;
   onSave: (value: string | null) => Promise<boolean>;

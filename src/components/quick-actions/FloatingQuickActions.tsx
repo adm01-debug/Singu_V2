@@ -206,16 +206,3 @@ export function FloatingQuickActions({
     </div>
   );
 }
-
-// Mini version for mobile
-export function MiniFloatingAction({ onClick }: { onClick: () => void }) {
-  return (
-    <motion.button
-      whileTap={{ scale: 0.9 }}
-      onClick={onClick}
-      className="fixed bottom-20 right-4 z-40 h-12 w-12 rounded-full bg-primary text-primary-foreground shadow-sm flex items-center justify-center md:hidden"
-    >
-      <Plus className="w-6 h-6" />
-    </motion.button>
-  );
-}

@@ -108,26 +108,6 @@ const trechoScriptSchema = z.object({
 export type TrechoScript = z.infer<typeof trechoScriptSchema>;
 
 /**
- * Script de vendas adaptado ao contato: a função escolhe, seção por seção, a versão do perfil
- * DISC; se o contato não tem DISC, cai para a versão VAK; sem nenhum dos dois, usa o texto
- * padrão. Sem avaliação DISC registrada, portanto, o script sai genérico — é o que faz o
- * formulário de DISC desta mesma entrega valer a pena.
- */
-export function useScriptAdaptado(scriptId: string | undefined, contatoId: string | undefined) {
-  return useQuery({
-    queryKey: ['script-adaptado', scriptId, contatoId],
-    enabled: Boolean(scriptId && contatoId),
-    queryFn: async (): Promise<TrechoScript[]> =>
-      z.array(trechoScriptSchema).parse(
-        await chamarRpcRelacionamento('get_adapted_script', {
-          p_script_id: scriptId,
-          p_contact_id: contatoId,
-        }),
-      ),
-  });
-}
-
-/**
  * As funções do motor recusam com mensagem própria em português (`assert_contact_access` e
  * `assert_self_user_id` usam `insufficient_privilege`). Mostra o motivo do banco quando ele é
  * da regra; qualquer outro erro passa pelo sanitizador.

@@ -18,5 +18,5 @@ export { default as NeuroABTracker } from './NeuroABTracker';
 export { default as NeuroHeatmapCalendar } from './NeuroHeatmapCalendar';
 export { default as NeuroObjectionHandler } from './NeuroObjectionHandler';
 export { default as NeuroTrainingMode } from './NeuroTrainingMode';
-export { default as NeuroTooltipSystem, BrainTooltip, StimulusTooltip, ChemicalTooltip, CustomNeuroTooltip } from './NeuroTooltipSystem';
+export { default as NeuroTooltipSystem, ChemicalTooltip } from './NeuroTooltipSystem';
 export { default as NeurochemicalInfluenceMap } from './NeurochemicalInfluenceMap';

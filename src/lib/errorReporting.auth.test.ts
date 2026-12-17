@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { captureError, clearUserContext, useErrorReporter } from './errorReporting';
+import { captureError, clearUserContext } from './errorReporting';
 
 const mocks = vi.hoisted(() => ({ getSession: vi.fn(), fetch: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSession: mocks.getSession } } }));
@@ -54,7 +54,7 @@ describe('Relatórios de erros autenticados', () => {
 
   it('descarta erros identificados como pertencentes a outra conta', async () => {
     mocks.getSession.mockResolvedValue({ data: { session: { access_token: 'jwt-do-dono', user: { id: 'dono' } } } });
-    useErrorReporter().setUserContext('outro-usuario');
+    localStorage.setItem('userId', 'outro-usuario');
     fillBuffer();
     await vi.waitFor(() => expect(mocks.getSession).toHaveBeenCalledTimes(1));
     expect(mocks.fetch).not.toHaveBeenCalled();
