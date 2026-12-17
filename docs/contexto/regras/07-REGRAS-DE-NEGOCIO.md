@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4610278ca5` · branch `main` · 2026-12-17 05:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc56ccd1cd` · branch `main` · 2026-12-17 09:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6483,7 +6483,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5295 testes em 469 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5307 testes em 471 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6739,6 +6739,8 @@ _nenhum item encontrado_
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/feedback/ErrorBoundary.chunk.test.tsx` | 6 | ErrorBoundary — chunk desatualizado apos deploy · reconhece as mensagens reais registradas em error_logs · recarrega a pagina na primeira ocorrencia · nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco) … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
+| `src/components/layout/__tests__/MobileSidebarDrawer.test.tsx` | 6 | gaveta de menu no celular · mostra as telas que antes só abriam pelo Ctrl+K · mostra as 4 seções do menu do desktop · esconde o item com papel exigido de quem não tem o papel … |
+| `src/components/layout/__tests__/navegacao.cobertura.test.ts` | 6 | cobertura de navegação · lê as rotas protegidas de AppRoutes.tsx · toda rota protegida tem entrada de navegação ou motivo declarado · não aponta para rota que não existe … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
 | `src/domain/__tests__/carteiraAdminSchema.test.ts` | 6 | carteira-admin: contrato das ações administrativas · transferir_carteira exige vendedores diferentes · transferir_carteira inteira só com confirmação · rejeita ação desconhecida e nome curto … |
@@ -6785,9 +6787,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/optimized-image-srcset.test.ts` | 5 | imagens responsivas · monta variantes render/image para objetos publicos do Storage · preserva querystring original ao transformar · nao inventa variante para URL externa ou vazia … |
 | `src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx` | 5 | Contrato dos atalhos de criação rápida · Ctrl+B não abre  · Ctrl+Shift+B abre  · Ctrl+N e Ctrl+J seguem sem shift … |
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
-| `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
-| `src/hooks/__tests__/cityWhitelist.test.ts` | 5 | lista de cidades permitidas · país precisa de 2 letras · cidade entre 2 e 120 caracteres · duplicidade ignora acento e caixa … |
-| … +169 linhas — lista completa em `context.json` | | |
+| … +171 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

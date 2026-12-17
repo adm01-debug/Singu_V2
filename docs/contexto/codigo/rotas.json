@@ -5,7 +5,7 @@
   "urls": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 112,
+  "itens_menu": 126,
   "lazy": 263
  },
  "urls": [
@@ -772,7 +772,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -3729,11 +3729,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -5443,11 +5442,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -6914,11 +6912,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -7982,11 +7979,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -9408,11 +9404,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 1205
+   "arquivos_puxados": 1206
   },
   {
    "protegida": true,
@@ -10553,11 +10548,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 952
+   "arquivos_puxados": 953
   },
   {
    "protegida": true,
@@ -12270,11 +12264,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 877
   },
   {
    "protegida": true,
@@ -13549,11 +13542,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -14632,11 +14624,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 883
+   "arquivos_puxados": 884
   },
   {
    "protegida": true,
@@ -15890,11 +15881,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 980
+   "arquivos_puxados": 981
   },
   {
    "protegida": true,
@@ -16963,11 +16953,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -18640,11 +18629,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 877
+   "arquivos_puxados": 878
   },
   {
    "protegida": true,
@@ -19936,11 +19924,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -21008,11 +20995,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -22453,11 +22439,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -24689,11 +24674,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -25758,11 +25742,10 @@
     "radio",
     "radiogroup",
     "region",
-    "roles",
     "status",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -29066,7 +29049,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/ABM.tsx"
   },
   {
@@ -29075,7 +29058,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/RodizioAcoes.tsx"
   },
   {
@@ -29084,7 +29067,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AgendaDocumentos.tsx"
   },
   {
@@ -29093,7 +29076,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/NLPAnalytics.tsx"
   },
   {
@@ -29102,7 +29085,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Analytics.tsx"
   },
   {
@@ -29111,7 +29094,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AprovacoesFollowUp.tsx"
   },
   {
@@ -29120,7 +29103,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Assistente.tsx"
   },
   {
@@ -29147,7 +29130,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/CRMRelationshipAuditPage.tsx"
   },
   {
@@ -29156,7 +29139,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/RecommendationAudit.tsx"
   },
   {
@@ -29165,7 +29148,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Automacoes.tsx"
   },
   {
@@ -29174,7 +29157,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AvaliacaoParceiros.tsx"
   },
   {
@@ -29187,12 +29170,21 @@
    "resolve_para": "src/pages/AdminBarramento.tsx"
   },
   {
+   "rotulo": "Base de conhecimento",
+   "destino": "/knowledge-base",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/KnowledgeBase.tsx"
+  },
+  {
    "rotulo": "BI Avançado",
    "destino": "/bi",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/BIAvancado.tsx"
   },
   {
@@ -29201,7 +29193,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/BibliotecaRelatorios.tsx"
   },
   {
@@ -29210,7 +29202,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Cadastro.tsx"
   },
   {
@@ -29219,7 +29211,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/CadenciasAutomacoes.tsx"
   },
   {
@@ -29228,7 +29220,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Calendario.tsx"
   },
   {
@@ -29237,7 +29229,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Campanhas.tsx"
   },
   {
@@ -29246,7 +29238,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Carteira.tsx"
   },
   {
@@ -29255,7 +29247,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AdminCarteira.tsx"
   },
   {
@@ -29264,7 +29256,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/CarteiraLote.tsx"
   },
   {
@@ -29277,12 +29269,21 @@
    "resolve_para": "src/pages/PermissionsPage.tsx"
   },
   {
+   "rotulo": "Catálogo ERP",
+   "destino": "/erp",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/ErpViewer.tsx"
+  },
+  {
    "rotulo": "Central de notificações",
    "destino": "/central-notificacoes",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/CentralNotificacoes.tsx"
   },
   {
@@ -29291,7 +29292,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Clientes.tsx"
   },
   {
@@ -29300,7 +29301,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Comissoes.tsx"
   },
   {
@@ -29318,7 +29319,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Configuracoes.tsx"
   },
   {
@@ -29327,8 +29328,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AdminConsoleDados.tsx"
+  },
+  {
+   "rotulo": "Construtor de relatórios",
+   "destino": "/report-builder",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/ReportBuilder.tsx"
   },
   {
    "rotulo": "Contas do Workspace",
@@ -29336,7 +29346,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Workspaces.tsx"
   },
   {
@@ -29345,7 +29355,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Contatos.tsx"
   },
   {
@@ -29354,7 +29364,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Interacoes.tsx"
   },
   {
@@ -29363,7 +29373,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/ConversationIntelligence.tsx"
   },
   {
@@ -29372,8 +29382,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/crm/CopywritingEnterprise.tsx"
+  },
+  {
+   "rotulo": "Customer Success",
+   "destino": "/customer-success",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/CustomerSuccess.tsx"
   },
   {
    "rotulo": "Dashboard",
@@ -29390,7 +29409,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Index.tsx"
   },
   {
@@ -29399,7 +29418,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Deduplicacao.tsx"
   },
   {
@@ -29417,7 +29436,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Documentos.tsx"
   },
   {
@@ -29435,7 +29454,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Empresas.tsx"
   },
   {
@@ -29444,7 +29463,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Enrichment.tsx"
   },
   {
@@ -29462,7 +29481,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/EventosCliente.tsx"
   },
   {
@@ -29471,7 +29490,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Exportacoes.tsx"
   },
   {
@@ -29520,7 +29539,7 @@
     "manager"
    ],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/FilaInteligenciaComercial.tsx"
   },
   {
@@ -29529,7 +29548,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Parceiros.tsx"
   },
   {
@@ -29547,8 +29566,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/FunilVendas.tsx"
+  },
+  {
+   "rotulo": "Ganhos e perdas",
+   "destino": "/win-loss",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/WinLoss.tsx"
   },
   {
    "rotulo": "Governança de IA",
@@ -29556,7 +29584,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/GovernancaIA.tsx"
   },
   {
@@ -29565,7 +29593,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/GruposEconomicos.tsx"
   },
   {
@@ -29574,8 +29602,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Historico.tsx"
+  },
+  {
+   "rotulo": "Importar WhatsApp",
+   "destino": "/whatsapp/importar",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/WhatsAppImport.tsx"
   },
   {
    "rotulo": "Inbox",
@@ -29583,7 +29620,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Inbox.tsx"
   },
   {
@@ -29601,7 +29638,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Insights.tsx"
   },
   {
@@ -29610,7 +29647,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/InteligenciaRamos.tsx"
   },
   {
@@ -29619,8 +29656,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Intelligence.tsx"
+  },
+  {
+   "rotulo": "Intent Data",
+   "destino": "/intent",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/Intent.tsx"
   },
   {
    "rotulo": "Knowledge Export",
@@ -29637,7 +29683,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/LandingPages.tsx"
   },
   {
@@ -29646,7 +29692,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/LeadScoring.tsx"
   },
   {
@@ -29655,7 +29701,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Leads.tsx"
   },
   {
@@ -29664,7 +29710,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/admin/ErrorLogs.tsx"
   },
   {
@@ -29682,7 +29728,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/MapaEmpresas.tsx"
   },
   {
@@ -29691,7 +29737,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/MarketingHub.tsx"
   },
   {
@@ -29700,7 +29746,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Metas.tsx"
   },
   {
@@ -29709,7 +29755,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/MeuDia.tsx"
   },
   {
@@ -29718,7 +29764,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/MinhaCarteira.tsx"
   },
   {
@@ -29727,7 +29773,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/ModelosWebhooks.tsx"
   },
   {
@@ -29745,7 +29791,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Network.tsx"
   },
   {
@@ -29754,7 +29800,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Notificacoes.tsx"
   },
   {
@@ -29763,7 +29809,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/NovidadesProdutos.tsx"
   },
   {
@@ -29781,8 +29827,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/NPS.tsx"
+  },
+  {
+   "rotulo": "Nutrição",
+   "destino": "/nurturing",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/Nurturing.tsx"
   },
   {
    "rotulo": "Observabilidade",
@@ -29790,7 +29845,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/admin/Observability.tsx"
   },
   {
@@ -29799,7 +29854,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Oportunidades.tsx"
   },
   {
@@ -29808,8 +29863,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/TerritoryOptimization.tsx"
+  },
+  {
+   "rotulo": "Painel administrativo",
+   "destino": "/admin",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/AdminDashboard.tsx"
   },
   {
    "rotulo": "Papéis",
@@ -29817,7 +29881,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/RolesPage.tsx"
   },
   {
@@ -29826,7 +29890,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/PerfisComportamentais.tsx"
   },
   {
@@ -29835,7 +29899,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Performance.tsx"
   },
   {
@@ -29844,7 +29908,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/RolePermissionsPage.tsx"
   },
   {
@@ -29853,8 +29917,26 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Pipeline.tsx"
+  },
+  {
+   "rotulo": "Playbooks",
+   "destino": "/playbooks",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/Playbooks.tsx"
+  },
+  {
+   "rotulo": "Previsão de vendas",
+   "destino": "/forecasting",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/Forecasting.tsx"
   },
   {
    "rotulo": "Proposta",
@@ -29871,7 +29953,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/QualidadeCadastral.tsx"
   },
   {
@@ -29880,7 +29962,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/QualidadeCadastro.tsx"
   },
   {
@@ -29898,7 +29980,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AdminReadiness.tsx"
   },
   {
@@ -29907,7 +29989,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Recalculos.tsx"
   },
   {
@@ -29916,8 +29998,26 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/RelatoriosAgendados.tsx"
+  },
+  {
+   "rotulo": "Relatórios customizáveis",
+   "destino": "/relatorios-customizaveis",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/CustomReports.tsx"
+  },
+  {
+   "rotulo": "RevOps",
+   "destino": "/revops",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/RevOps.tsx"
   },
   {
    "rotulo": "Rodízio",
@@ -29925,7 +30025,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Rodizio.tsx"
   },
   {
@@ -29934,7 +30034,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/ParceirosRotinas.tsx"
   },
   {
@@ -29943,8 +30043,17 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AdminSistema.tsx"
+  },
+  {
+   "rotulo": "Salas de negociação",
+   "destino": "/deal-rooms",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/navegacao.ts",
+   "resolve_para": "src/pages/DealRooms.tsx"
   },
   {
    "rotulo": "Saúde das automações",
@@ -29952,7 +30061,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/AdminAutomacoes.tsx"
   },
   {
@@ -29979,7 +30088,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Security.tsx"
   },
   {
@@ -29988,7 +30097,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/admin/AdminSegurancaPage.tsx"
   },
   {
@@ -29997,7 +30106,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Sequencias.tsx"
   },
   {
@@ -30006,7 +30115,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/SmsMarketing.tsx"
   },
   {
@@ -30015,7 +30124,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Suporte.tsx"
   },
   {
@@ -30024,7 +30133,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Tarefas.tsx"
   },
   {
@@ -30033,7 +30142,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/TarefasVendas.tsx"
   },
   {
@@ -30051,7 +30160,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "definido_em": "src/components/layout/navegacao.ts",
    "resolve_para": "src/pages/Territorios.tsx"
   },
   {

@@ -8237,7 +8237,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/SchemaDriftBanner.tsx",
@@ -8247,6 +8247,7 @@
     "src/components/feedback/SlowQueryIndicator.tsx",
     "src/components/interactions/insights/AnnotationList.tsx",
     "src/components/layout/AppSidebar.tsx",
+    "src/components/layout/MobileSidebarDrawer.tsx",
     "src/hooks/useAiGatewayCriticalToast.ts",
     "src/hooks/useBarramento.ts",
     "src/hooks/useDailyKpis.ts",

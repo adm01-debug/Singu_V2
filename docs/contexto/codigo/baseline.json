@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4610278ca592e7c9b1626362761202a404cfc0fd",
+  "commit": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
   "branch": "main",
-  "data_commit": "2026-12-17T02:27:14-03:00",
+  "data_commit": "2026-12-17T06:16:37-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc56ccd",
+    "data": "2026-12-17",
+    "assunto": "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)"
+   },
    {
     "sha": "4610278",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "e2c58cc",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha o corpo de 13 funções com a produção (#879)"
-   },
-   {
-    "sha": "a9b149d",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha DEFINER e search_path de 128 funções com a produção (#878)"
    }
   ],
-  "arquivos_mudados_7d": 674,
+  "arquivos_mudados_7d": 681,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -156,12 +156,12 @@
     "mudancas": 82
    },
    {
-    "pasta": "src/components/interactions",
+    "pasta": "src/components/admin",
     "mudancas": 71
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 70
+    "pasta": "src/components/interactions",
+    "mudancas": 71
    },
    {
     "pasta": "src/components/dashboard",
@@ -192,8 +192,8 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/triggers",
-    "mudancas": 40
+    "pasta": "src/components/layout",
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -230,15 +230,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/RUNBOOK.md",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -254,15 +254,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -310,13 +310,13 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5007,
-  "arquivos_codigo": 3047,
-  "linhas_codigo": 530072,
+  "arquivos_total": 5011,
+  "arquivos_codigo": 3051,
+  "linhas_codigo": 530192,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 112,
+  "itens_menu": 126,
   "modulos": 177,
   "componentes": 1292,
   "hooks": 520,
@@ -324,7 +324,7 @@
   "tabelas": 592,
   "migrations": 1320,
   "cron_jobs": 66,
-  "testes": 513,
+  "testes": 515,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 195
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1232,
-   "linhas": 175606
+   "arquivos": 1236,
+   "linhas": 175744
   },
   "src/config": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38979
+   "linhas": 38961
   },
   "src/store": {
    "arquivos": 1,

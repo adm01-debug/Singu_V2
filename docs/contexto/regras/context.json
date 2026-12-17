@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4610278ca592e7c9b1626362761202a404cfc0fd",
+  "sha": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 05:40 UTC",
-  "files_total": 5113,
-  "code_files": 4583,
-  "code_lines": 642920
+  "generated_at": "2026-12-17 09:24 UTC",
+  "files_total": 5117,
+  "code_files": 4587,
+  "code_lines": 643040
  },
  "version": "1.3.2",
- "facts_hash": "fa2a8240f8eb815c",
+ "facts_hash": "4d162614691eebc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,8 +275,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1539,
-   ".tsx": 1499,
-   ".ts": 1318,
+   ".tsx": 1500,
+   ".ts": 1321,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -190157,7 +190157,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -190409,7 +190409,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 305
+    "deps_count": 306
    },
    {
     "path": "",
@@ -190685,7 +190685,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -190871,7 +190871,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 133
+    "deps_count": 134
    },
    {
     "path": "",
@@ -190928,7 +190928,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 195
+    "deps_count": 196
    },
    {
     "path": "",
@@ -191044,7 +191044,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 369
+    "deps_count": 370
    },
    {
     "path": "",
@@ -191160,7 +191160,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 369
+    "deps_count": 370
    },
    {
     "path": "",
@@ -191202,7 +191202,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 201
+    "deps_count": 202
    },
    {
     "path": "",
@@ -191431,7 +191431,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -191576,7 +191576,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 279
+    "deps_count": 280
    },
    {
     "path": "",
@@ -191619,7 +191619,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 197
+    "deps_count": 198
    },
    {
     "path": "",
@@ -191662,7 +191662,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 197
+    "deps_count": 198
    },
    {
     "path": "",
@@ -191712,7 +191712,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -191755,7 +191755,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -191903,7 +191903,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 242
+    "deps_count": 243
    },
    {
     "path": "",
@@ -192008,7 +192008,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -192127,7 +192127,7 @@
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 150
+    "deps_count": 151
    },
    {
     "path": "",
@@ -192175,7 +192175,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 190
+    "deps_count": 191
    },
    {
     "path": "",
@@ -192216,7 +192216,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -192320,7 +192320,7 @@
      "track_email_click",
      "track_email_open"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -192702,7 +192702,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 196
+    "deps_count": 197
    },
    {
     "path": "",
@@ -192783,7 +192783,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 143
+    "deps_count": 144
    },
    {
     "path": "",
@@ -193831,7 +193831,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "/contatos/:id",
@@ -193992,7 +193992,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 537
+    "deps_count": 538
    },
    {
     "path": "/survey/:token",
@@ -198659,7 +198659,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1232,
+  "components_count": 1236,
   "hooks": [
    {
     "name": "useContacts",
@@ -203329,6 +203329,10 @@
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
+    "guard": "Protected",
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts"
+   },
+   {
     "guard": "RequireAuth",
     "file": "src/hooks/__tests__/useAuth.test.tsx"
    },
@@ -203826,8 +203830,8 @@
   },
   {
    "module": "src/components",
-   "files": 1232,
-   "lines": 175606,
+   "files": 1236,
+   "lines": 175744,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204011,6 +204015,7 @@
     "src/components/admin/UptimeSparkline.tsx",
     "src/components/admin/VerificacaoParceirosCard.tsx",
     "src/components/admin/VoiceAITestPanel.tsx",
+    "src/components/admin/adminTools.ts",
     "src/components/admin/barramento/EntradaBarramento.tsx",
     "src/components/admin/barramento/FilaBarramento.tsx",
     "src/components/admin/barramento/RotasBarramento.tsx",
@@ -204042,8 +204047,7 @@
     "src/components/agenda-documentos/CustoIaPanel.tsx",
     "src/components/agenda-documentos/DocumentosPanel.tsx",
     "src/components/agenda-documentos/ModelosPropostasPanel.tsx",
-    "src/components/agenda-documentos/NpsPanel.tsx",
-    "src/components/ai/AIEmailComposer.tsx"
+    "src/components/agenda-documentos/NpsPanel.tsx"
    ]
   },
   {
@@ -204928,7 +204932,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 38979,
+   "lines": 38961,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -285518,6 +285522,30 @@
     "name": "mantem visiveis as rotas fora do mapa de permissoes"
    },
    {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "gaveta de menu no celular"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "mostra as telas que antes só abriam pelo Ctrl+K"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "mostra as 4 seções do menu do desktop"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "esconde o item com papel exigido de quem não tem o papel"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "não mostra Administração para quem não é administrador"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    "name": "administrador vê a seção Administração e o painel"
+   },
+   {
     "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
     "name": "Badge de pendência do menu lateral"
    },
@@ -285544,6 +285572,30 @@
    {
     "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
     "name": "as 3 rotas do mapa existem no menu — renomear a URL não some com o badge"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "cobertura de navegação"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "lê as rotas protegidas de AppRoutes.tsx"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "toda rota protegida tem entrada de navegação ou motivo declarado"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "não aponta para rota que não existe"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "não repete a mesma URL em duas entradas de menu"
+   },
+   {
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    "name": "o menu do celular sai da mesma lista do desktop"
    },
    {
     "file": "src/components/navigation/__tests__/ScrollToTopButton.test.tsx",
@@ -397054,6 +397106,10 @@
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
+    "guard": "Protected",
+    "file": "src/components/layout/__tests__/navegacao.cobertura.test.ts"
+   },
+   {
     "guard": "RequireAuth",
     "file": "src/hooks/__tests__/useAuth.test.tsx"
    },
@@ -408935,7 +408991,7 @@
     "Protected"
    ],
    "rule_comments": [
-    "* Monta um repo minimo com AppRoutes/lazyPages/AppSidebar/MobileBottomNav e duas paginas. */"
+    "* Monta um repo minimo com AppRoutes/lazyPages/navegacao/MobileBottomNav e duas paginas. */"
    ],
    "doc": "Testes de scripts/inventario/gerar-rotas.mjs sobre um repo sintetico em diretorio temporario. Rodar: node --test scripts/inventario/gerar-rotas.test.mjs",
    "hooks": [
@@ -414022,6 +414078,14 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/admin/adminTools.ts": {
+   "path": "src/components/admin/adminTools.ts",
+   "lines": 33,
+   "exports": [
+    "type AdminTool",
+    "const ADMIN_TOOLS"
    ]
   },
   "src/components/admin/barramento/EntradaBarramento.tsx": {
@@ -424854,7 +424918,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 392,
+   "lines": 261,
    "exports": [
     "const AppSidebar"
    ],
@@ -424918,7 +424982,7 @@
   },
   "src/components/layout/MobileSidebarDrawer.tsx": {
    "path": "src/components/layout/MobileSidebarDrawer.tsx",
-   "lines": 275,
+   "lines": 177,
    "exports": [
     "function MobileSidebarDrawer"
    ],
@@ -424970,6 +425034,18 @@
     }
    ]
   },
+  "src/components/layout/navegacao.ts": {
+   "path": "src/components/layout/navegacao.ts",
+   "lines": 189,
+   "exports": [
+    "type NavItem",
+    "type NavSection",
+    "const navSections",
+    "const adminSection",
+    "const ROTAS_SEM_MENU",
+    "function itemVisivelPorPapel"
+   ]
+  },
   "src/components/layout/pageTitles.ts": {
    "path": "src/components/layout/pageTitles.ts",
    "lines": 157,
@@ -425001,6 +425077,19 @@
     "mantem visiveis as rotas fora do mapa de permissoes"
    ]
   },
+  "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx": {
+   "path": "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "gaveta de menu no celular",
+    "mostra as telas que antes só abriam pelo Ctrl+K",
+    "mostra as 4 seções do menu do desktop",
+    "esconde o item com papel exigido de quem não tem o papel",
+    "não mostra Administração para quem não é administrador",
+    "administrador vê a seção Administração e o painel"
+   ]
+  },
   "src/components/layout/__tests__/SidebarPendingBadge.test.tsx": {
    "path": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
    "lines": 78,
@@ -425013,6 +425102,22 @@
     "não mostra nada enquanto carrega",
     "o mapa cobre exatamente as 3 rotas que têm contador",
     "as 3 rotas do mapa existem no menu — renomear a URL não some com o badge"
+   ]
+  },
+  "src/components/layout/__tests__/navegacao.cobertura.test.ts": {
+   "path": "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "guards": [
+    "Protected"
+   ],
+   "tests": [
+    "cobertura de navegação",
+    "lê as rotas protegidas de AppRoutes.tsx",
+    "toda rota protegida tem entrada de navegação ou motivo declarado",
+    "não aponta para rota que não existe",
+    "não repete a mesma URL em duas entradas de menu",
+    "o menu do celular sai da mesma lista do desktop"
    ]
   },
   "src/components/lead-routing/LeadRoutingModule.tsx": {
@@ -467224,7 +467329,7 @@
   },
   "src/pages/AdminDashboard.tsx": {
    "path": "src/pages/AdminDashboard.tsx",
-   "lines": 313,
+   "lines": 295,
    "exports": [
     "function AdminDashboard"
    ],
@@ -495387,10 +495492,31 @@
   }
  },
  "git": {
-  "sha": "4610278ca592e7c9b1626362761202a404cfc0fd",
+  "sha": "bc56ccd1cdddda7942a0f0e57d52b3e5393b700d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "bc56ccd",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+     "inventario/estado/rotas.json",
+     "scripts/inventario/gerar-rotas.mjs",
+     "scripts/inventario/gerar-rotas.test.mjs",
+     "src/components/admin/adminTools.ts",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/MobileSidebarDrawer.tsx",
+     "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+     "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+     "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+     "src/components/layout/navegacao.ts",
+     "src/pages/AdminDashboard.tsx"
+    ]
+   },
    {
     "sha": "4610278",
     "date": "2026-12-17",
@@ -495771,22 +495897,17 @@
     "files": [
      "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md"
     ]
-   },
-   {
-    "sha": "9ff4ba1",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gates de banco rodam em toda PR sem reverter o retry da DD-137 (#873)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/automation.config.json",
-     "scripts/migration/verify/psql-com-retry.sh",
-     "scripts/migration/verify/psql-com-retry_test.sh",
-     "tests/rls/run-parada-antecipada_test.sh"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/layout/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/layout/MobileSidebarDrawer.tsx",
+    2
+   ],
    [
     "scripts/docs/citacoes-baseline.json",
     2
@@ -495800,16 +495921,48 @@
     2
    ],
    [
-    "tests/rls/run-parada-antecipada_test.sh",
-    2
+    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+    1
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    1
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-rotas.mjs",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-rotas.test.mjs",
+    1
+   ],
+   [
+    "src/components/admin/adminTools.ts",
+    1
+   ],
+   [
+    "src/components/layout/__tests__/MobileSidebarDrawer.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/__tests__/navegacao.cobertura.test.ts",
+    1
+   ],
+   [
+    "src/components/layout/navegacao.ts",
+    1
+   ],
+   [
+    "src/pages/AdminDashboard.tsx",
+    1
    ],
    [
     "supabase/functions/_shared/fetch-utils.ts",
@@ -495825,46 +495978,6 @@
    ],
    [
     "supabase/functions/ai-suggest-mapping/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ask-crm/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/connection-anomaly-detector/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/conversational-search/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/email-thread-summary/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-behavioral-profile/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/meeting-summary/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-reminders/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/visual-search/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/voice-to-text/index.ts",
-    1
-   ],
-   [
-    "docs/auditoria/ORFAOS_20261217.md",
     1
    ]
   ]

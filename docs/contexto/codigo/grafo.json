@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2537,
- "arestas": 11121,
+ "nos": 2539,
+ "arestas": 11125,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -158,7 +158,7 @@
   },
   {
    "arquivo": "src/hooks/useIsAdmin.ts",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "supabase/functions/_shared/best-effort-write.ts",

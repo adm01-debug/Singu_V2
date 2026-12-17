@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (264)",
+   "co-localizado (__tests__) (266)",
    "co-localizado (*.test) (175)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)",
    "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)",
    "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)",
    "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)",
-   "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)",
-   "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)"
+   "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)"
   ]
  },
  "pr_template": null,

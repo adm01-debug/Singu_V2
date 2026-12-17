@@ -12225,7 +12225,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 392,
+   "linhas": 261,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12290,10 +12290,11 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 177,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
+    "useIsAdmin",
     "useRBAC"
    ],
    "tabelas": [],
@@ -18961,7 +18962,7 @@
     "AdminDashboard"
    ],
    "export_default": "AdminDashboard",
-   "linhas": 313,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin",
