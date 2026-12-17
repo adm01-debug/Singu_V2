@@ -1,6 +1,6 @@
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 
@@ -84,7 +84,7 @@ Produza o mapeamento JSON conforme instruído.`;
       method: "POST",
       headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model,
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: userPrompt },
@@ -119,7 +119,7 @@ Produza o mapeamento JSON conforme instruído.`;
         confidence_per_field: result.confidence_per_field ?? {},
         overall_confidence: typeof result.overall_confidence === "number" ? result.overall_confidence : 0.5,
         notes: result.notes ?? null,
-        model: "google/gemini-2.5-flash",
+        model,
         fallback: false,
       }, req);
     } catch {
