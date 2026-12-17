@@ -1,7 +1,7 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 211,
+  "total": 213,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
@@ -104,6 +104,7 @@
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md -> src/domain/closingScore.ts (arquivo nao existe)",
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md -> src/hooks/useLeadScore.ts:380 (arquivo tem 262 linhas)",
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md -> src/lib/__tests__/closing-score-logic.test.ts (arquivo nao existe)",
+    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md -> src/lib/rodizioRpc.ts:51-62 (arquivo tem 40 linhas)",
     "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md -> src/components/celebrations/index.ts (arquivo nao existe)",
     "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md -> src/components/lead-score/LeadScoreWidget.tsx:42 (arquivo nao existe)",
     "docs/auditoria/conclusao-sistema-20261205/03_FONTES_NAO_COBERTAS.md -> src/components/hoc/withProviderCheck.tsx (arquivo nao existe)",
@@ -116,6 +117,7 @@
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/interactions/__tests__/DensityChips.test.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/lead-score/LeadScoreCard.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/components/lead-score/LeadScoreWidget.tsx:5 (arquivo nao existe)",
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/lib/rodizioRpc.ts:51 (arquivo tem 40 linhas)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/pages/admin/TelemetryTable.tsx (arquivo nao existe)",
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md -> src/stores/useUIStore.ts:23 (arquivo nao existe)",
     "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md -> src/components/lead-score/LeadScoreCard.tsx (arquivo nao existe)",

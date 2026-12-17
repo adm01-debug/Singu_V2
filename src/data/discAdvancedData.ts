@@ -682,67 +682,6 @@ export const DISC_COMPATIBILITY_MATRIX: Record<string, Record<string, Compatibil
 };
 
 // ==============================================
-// STRESS PROFILES - How DISC changes under pressure
-// ==============================================
-
-export const DISC_STRESS_SHIFTS: Record<Exclude<DISCProfile, null>, {
-  becomesMore: string[];
-  becomesLess: string[];
-  typicalShift: DISCProfile | null;
-  copingMechanism: string;
-  deEscalationTips: string[];
-}> = {
-  D: {
-    becomesMore: ['Agressivo', 'Impaciente', 'Controlador', 'Crítico'],
-    becomesLess: ['Ouvinte', 'Paciente', 'Empático'],
-    typicalShift: null, // D intensifica
-    copingMechanism: 'Tenta controlar mais e eliminar obstáculos',
-    deEscalationTips: [
-      'Deixe-o sentir que está no controle',
-      'Dê opções ao invés de ordens',
-      'Mostre progresso rápido',
-      'Seja direto sobre o problema e solução'
-    ]
-  },
-  I: {
-    becomesMore: ['Desorganizado', 'Emocional', 'Falador', 'Disperso'],
-    becomesLess: ['Focado', 'Produtivo', 'Objetivo'],
-    typicalShift: null,
-    copingMechanism: 'Busca apoio social e validação',
-    deEscalationTips: [
-      'Ofereça suporte emocional',
-      'Ouça antes de propor soluções',
-      'Ajude a organizar pensamentos',
-      'Celebre pequenas vitórias'
-    ]
-  },
-  S: {
-    becomesMore: ['Passivo', 'Indeciso', 'Concordante', 'Travado'],
-    becomesLess: ['Expressivo', 'Assertivo', 'Iniciativo'],
-    typicalShift: null,
-    copingMechanism: 'Evita o conflito e busca estabilidade',
-    deEscalationTips: [
-      'Não pressione por decisões',
-      'Dê tempo e espaço',
-      'Mostre que você está do lado dele',
-      'Ofereça segurança e suporte'
-    ]
-  },
-  C: {
-    becomesMore: ['Crítico', 'Defensivo', 'Detalhista', 'Analítico ao extremo'],
-    becomesLess: ['Flexível', 'Rápido', 'Tolerante a erros'],
-    typicalShift: null,
-    copingMechanism: 'Mergulha em análise e busca mais dados',
-    deEscalationTips: [
-      'Traga fatos e dados',
-      'Valide sua análise',
-      'Dê tempo para processar',
-      'Não force decisões rápidas'
-    ]
-  }
-};
-
-// ==============================================
 // DETECTION PATTERNS FOR AI ANALYSIS
 // ==============================================
 

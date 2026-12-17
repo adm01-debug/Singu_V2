@@ -2,7 +2,7 @@
  * Type-safe utilities for working with Contact behavior data
  */
 
-import { Contact, ContactBehavior, VAKProfile, DISCProfile, DecisionRole, CareerStage, DecisionSpeed } from '@/types';
+import { Contact, ContactBehavior, VAKProfile, DISCProfile } from '@/types';
 import { Json } from '@/integrations/supabase/types';
 
 // Type for raw Supabase contact (from Tables<'contacts'>)
@@ -100,58 +100,4 @@ export function getMetaprogramProfile(contact: ContactInput): MetaprogramProfile
 export function getDISCConfidence(contact: ContactInput): number {
   const behavior = getContactBehavior(contact);
   return behavior?.discConfidence || 0;
-}
-
-/**
- * Gets decision role with null fallback
- */
-export function getDecisionRole(contact: ContactInput): DecisionRole | null {
-  const behavior = getContactBehavior(contact);
-  return behavior?.decisionRole || null;
-}
-
-/**
- * Gets career stage with null fallback
- */
-export function getCareerStage(contact: ContactInput): CareerStage | null {
-  const behavior = getContactBehavior(contact);
-  return behavior?.careerStage || null;
-}
-
-/**
- * Gets decision speed with null fallback
- */
-export function getDecisionSpeed(contact: ContactInput): DecisionSpeed | null {
-  const behavior = getContactBehavior(contact);
-  return behavior?.decisionSpeed || null;
-}
-
-/**
- * Gets decision power (1-10 scale)
- */
-export function getDecisionPower(contact: ContactInput): number {
-  const behavior = getContactBehavior(contact);
-  return behavior?.decisionPower || 5;
-}
-
-/**
- * Gets support level (1-10 scale)
- */
-export function getSupportLevel(contact: ContactInput): number {
-  const behavior = getContactBehavior(contact);
-  return behavior?.supportLevel || 5;
-}
-
-/**
- * Checks if contact has complete behavioral profile
- */
-export function hasCompleteBehaviorProfile(contact: ContactInput): boolean {
-  const behavior = getContactBehavior(contact);
-  if (!behavior) return false;
-  
-  return !!(
-    behavior.discProfile && 
-    behavior.vakProfile && 
-    behavior.decisionRole
-  );
 }

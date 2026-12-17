@@ -2,110 +2,6 @@
 // UX MESSAGES - Mensagens Variadas e Empáticas
 // ============================================
 
-// Loading Messages por contexto
-export const loadingMessages = {
-  dashboard: [
-    "Carregando seu dashboard...",
-    "Preparando seus insights...",
-    "Buscando suas métricas...",
-    "Montando seu panorama...",
-    "Organizando seus dados...",
-  ],
-  contacts: [
-    "Carregando seus contatos...",
-    "Buscando relacionamentos...",
-    "Preparando a lista...",
-    "Atualizando informações...",
-    "Sincronizando dados...",
-  ],
-  companies: [
-    "Carregando empresas...",
-    "Buscando organizações...",
-    "Preparando dados corporativos...",
-    "Atualizando portfólio...",
-  ],
-  interactions: [
-    "Carregando interações...",
-    "Buscando histórico...",
-    "Preparando timeline...",
-    "Sincronizando conversas...",
-  ],
-  analytics: [
-    "Processando análises...",
-    "Calculando métricas...",
-    "Gerando insights...",
-    "Analisando tendências...",
-    "Preparando relatórios...",
-  ],
-  calendar: [
-    "Carregando agenda...",
-    "Buscando eventos...",
-    "Preparando calendário...",
-    "Sincronizando datas...",
-  ],
-  network: [
-    "Carregando rede...",
-    "Mapeando conexões...",
-    "Visualizando relacionamentos...",
-  ],
-  general: [
-    "Carregando...",
-    "Um momento...",
-    "Preparando...",
-    "Processando...",
-    "Quase lá...",
-  ],
-};
-
-// Success Messages variadas
-export const successMessages = {
-  save: [
-    "Salvo com sucesso! ✓",
-    "Dados salvos! ✓",
-    "Alterações salvas! ✓",
-    "Tudo salvo! ✓",
-    "Pronto! Dados salvos ✓",
-  ],
-  create: [
-    "Criado com sucesso! 🎉",
-    "Novo registro adicionado! ✓",
-    "Adicionado com sucesso! ✓",
-    "Criação concluída! 🎉",
-  ],
-  update: [
-    "Atualizado com sucesso! ✓",
-    "Alterações aplicadas! ✓",
-    "Dados atualizados! ✓",
-    "Modificações salvas! ✓",
-  ],
-  delete: [
-    "Removido com sucesso",
-    "Exclusão concluída",
-    "Registro removido",
-    "Operação concluída",
-  ],
-  send: [
-    "Enviado com sucesso! ✓",
-    "Mensagem enviada! ✓",
-    "Envio concluído! ✓",
-  ],
-  copy: [
-    "Copiado para a área de transferência! 📋",
-    "Texto copiado! 📋",
-    "Copiado! ✓",
-  ],
-  favorite: [
-    "Adicionado aos favoritos! ⭐",
-    "Favoritado! ⭐",
-    "Marcado como favorito! ⭐",
-  ],
-  unfavorite: [
-    "Removido dos favoritos",
-    "Favorito removido",
-    "Desmarcado",
-  ],
-};
-
 // Error Messages empáticas
 export const errorMessages = {
   network: [
@@ -147,42 +43,6 @@ export const errorMessages = {
   ],
 };
 
-// Empty State Messages
-export const emptyStateMessages = {
-  contacts: {
-    title: "Nenhum contato encontrado",
-    descriptions: [
-      "Comece adicionando seu primeiro contato!",
-      "Sua lista de contatos está vazia. Vamos começar?",
-      "Adicione contatos para começar a construir relacionamentos.",
-    ],
-  },
-  companies: {
-    title: "Nenhuma empresa encontrada",
-    descriptions: [
-      "Adicione sua primeira empresa para começar!",
-      "Sua lista de empresas está vazia.",
-      "Comece cadastrando uma empresa.",
-    ],
-  },
-  interactions: {
-    title: "Nenhuma interação registrada",
-    descriptions: [
-      "Registre sua primeira interação!",
-      "Comece a documentar suas conversas.",
-      "Adicione interações para acompanhar seus relacionamentos.",
-    ],
-  },
-  search: {
-    title: "Nenhum resultado encontrado",
-    descriptions: [
-      "Tente termos diferentes ou menos específicos.",
-      "Ajuste sua busca para encontrar mais resultados.",
-      "Nenhum item corresponde à sua pesquisa.",
-    ],
-  },
-};
-
 // Greeting Messages
 export const greetingMessages = {
   morning: [
@@ -206,16 +66,6 @@ export function getRandomMessage<T>(messages: T[]): T {
   return messages[Math.floor(Math.random() * messages.length)];
 }
 
-export function getLoadingMessage(context: keyof typeof loadingMessages = 'general'): string {
-  const messages = loadingMessages[context] || loadingMessages.general;
-  return getRandomMessage(messages);
-}
-
-export function getSuccessMessage(type: keyof typeof successMessages = 'save'): string {
-  const messages = successMessages[type] || successMessages.save;
-  return getRandomMessage(messages);
-}
-
 export function getErrorMessage(type: keyof typeof errorMessages = 'generic'): string {
   const messages = errorMessages[type] || errorMessages.generic;
   return getRandomMessage(messages);
@@ -235,12 +85,4 @@ export function getGreeting(name?: string): string {
   
   const greeting = getRandomMessage(greetingMessages[period]);
   return name ? `${greeting}, ${name}!` : `${greeting}!`;
-}
-
-export function getEmptyStateMessage(type: keyof typeof emptyStateMessages) {
-  const state = emptyStateMessages[type];
-  return {
-    title: state.title,
-    description: getRandomMessage(state.descriptions),
-  };
 }

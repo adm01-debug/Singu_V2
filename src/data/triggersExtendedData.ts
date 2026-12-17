@@ -526,12 +526,3 @@ export const EXTENDED_TRIGGER_FALLBACKS: TriggerFallback[] = [
     ],
   },
 ];
-
-// ============================================
-// COMBINED EXPORT FOR ALL TRIGGERS
-// ============================================
-export const ALL_EXTENDED_TRIGGER_IDS: ExtendedTriggerType[] = [
-  'priming', 'anchoring', 'decoy_effect', 'framing', 'curiosity_gap',
-  'peak_end_rule', 'endowment_effect', 'sunk_cost', 'bandwagon',
-  'halo_effect', 'contrast_principle', 'unity',
-];
