@@ -37,6 +37,7 @@ import { Badge } from '@/components/ui/badge';
 import { CarteiraSeloBadges } from '@/components/carteira/CarteiraSeloBadges';
 import { Star, Zap } from 'lucide-react';
 import { buildHelloChamadaUrl } from '@/lib/helloWeb';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 
 interface ContactCardWithContextProps {
   contact: Contact;
@@ -124,6 +125,9 @@ function ContactCardWithContextImpl({
   // Ligar abre a central (Hello V3), nao o discador do aparelho de quem clicou:
   // `null` quando o telefone cadastrado esta incompleto, e ai o botao nem aparece.
   const helloUrl = buildHelloChamadaUrl(contact.phone, { ref: contact.id, nome: displayName });
+  // A conversa abre no Zapp, no numero da empresa, nao no WhatsApp pessoal de
+  // quem clicou.
+  const zappUrl = buildZappConversaUrl(contact.whatsapp, { ref: contact.id });
    const vakProfile = (contact.behavior as { vakProfile?: { primary?: VAKType } } | null)?.vakProfile;
    const dominantVAK = vakProfile?.primary as VAKType | undefined;
    const vakConfig = dominantVAK ? VAK_LABELS[dominantVAK] : null;
@@ -294,8 +298,8 @@ function ContactCardWithContextImpl({
                         <Phone className="w-4 h-4 md:w-3.5 md:h-3.5" />
                       </a>
                     )}
-                    {contact.whatsapp && (
-                      <a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="p-3 md:p-1.5 rounded-md hover:bg-success/10 text-muted-foreground hover:text-success transition-colors flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0" title={contact.whatsapp} aria-label={`WhatsApp para ${displayName}`}>
+                    {zappUrl && (
+                      <a href={zappUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="p-3 md:p-1.5 rounded-md hover:bg-success/10 text-muted-foreground hover:text-success transition-colors flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0" title={contact.whatsapp ?? undefined} aria-label={`WhatsApp para ${displayName}`}>
                         <MessageCircle className="w-4 h-4 md:w-3.5 md:h-3.5" />
                       </a>
                     )}

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { buildHelloChamadaUrl } from '@/lib/helloWeb';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 
 interface QuickActionsMenuProps {
   children: ReactNode;
@@ -98,10 +99,14 @@ export function QuickActionsMenu({
   };
 
   const handleWhatsApp = () => {
-    if (whatsapp) {
-      const cleanNumber = whatsapp.replace(/\D/g, '');
-      window.open(`https://wa.me/55${cleanNumber}`, '_blank', 'noopener,noreferrer');
+    // A conversa abre no Zapp, no numero da empresa, e nao no WhatsApp pessoal
+    // de quem clicou: assim fica na caixa de entrada compartilhada.
+    const url = buildZappConversaUrl(whatsapp, { ref: entityId });
+    if (!url) {
+      toast.error('WhatsApp incompleto — corrija o cadastro para abrir no Zapp');
+      return;
     }
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleLinkedIn = () => {

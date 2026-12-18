@@ -19,6 +19,7 @@ import { SentimentIndicator } from '@/components/ui/sentiment-indicator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn, safehref } from '@/lib/utils';
 import { buildHelloChamadaUrl } from '@/lib/helloWeb';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 import { format, parseISO } from 'date-fns';
 import { formatContactName, pluralize } from '@/lib/formatters';
 import { useContactRelationalData } from '@/hooks/useContactRelationalData';
@@ -114,7 +115,9 @@ export function ContactDetailHeader({ contact, company, interactionCount, onEdit
     // Telefone abre a central (Hello V3), nao o discador do aparelho de quem
     // clicou; sem link quando o numero cadastrado esta incompleto.
     { icon: Phone, value: contact.phone, label: 'Telefone', href: buildHelloChamadaUrl(contact.phone, { ref: contact.id, nome: fullName }) ?? undefined },
-    { icon: MessageSquare, value: contact.whatsapp, label: 'WhatsApp', href: `https://wa.me/${contact.whatsapp?.replace(/\D/g, '')}` },
+    // WhatsApp abre o Zapp, no numero da empresa, e nao o WhatsApp pessoal de
+    // quem clicou; sem link quando o numero cadastrado esta incompleto.
+    { icon: MessageSquare, value: contact.whatsapp, label: 'WhatsApp', href: buildZappConversaUrl(contact.whatsapp, { ref: contact.id }) ?? undefined },
     { icon: Linkedin, value: contact.linkedin, label: 'LinkedIn', href: safehref(contact.linkedin) },
     { icon: Instagram, value: contact.instagram, label: 'Instagram', href: `https://instagram.com/${contact.instagram?.replace('@', '')}` },
     { icon: Twitter, value: contact.twitter, label: 'Twitter', href: `https://twitter.com/${contact.twitter?.replace('@', '')}` },
