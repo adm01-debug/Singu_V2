@@ -2605,6 +2605,7 @@
    "src/lib/formatters.ts",
    "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
+   "src/lib/zappWeb.ts",
    "src/types/index.ts",
    "src/types/vak.ts"
   ],
@@ -2830,6 +2831,7 @@
    "src/lib/formatters.ts",
    "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
+   "src/lib/zappWeb.ts",
    "src/types/index.ts"
   ],
   "src/components/contact-detail/ContactEmailThreadsSection.tsx": [
@@ -3669,7 +3671,8 @@
    "src/hooks/useContactValidationStatus.ts",
    "src/hooks/useEnrichmentSuite.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/helloWeb.ts"
+   "src/lib/helloWeb.ts",
+   "src/lib/zappWeb.ts"
   ],
   "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx": [
    "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx",
@@ -4004,7 +4007,8 @@
   ],
   "src/components/context-menu/QuickActionsMenu.tsx": [
    "src/components/ui/context-menu.tsx",
-   "src/lib/helloWeb.ts"
+   "src/lib/helloWeb.ts",
+   "src/lib/zappWeb.ts"
   ],
   "src/components/conversation-intel/AnalyzeButton.tsx": [
    "src/components/ui/button.tsx",

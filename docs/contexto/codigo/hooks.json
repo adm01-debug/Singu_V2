@@ -4198,7 +4198,7 @@
     "src/pages/Interacoes.tsx",
     "src/pages/contatos/ContatosContent.tsx"
    ],
-   "coberto_por_testes": 15
+   "coberto_por_testes": 16
   },
   {
    "arquivo": "src/hooks/useContactsCompletoView.ts",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2540,
- "arestas": 11127,
+ "nos": 2541,
+ "arestas": 11131,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 81
+   "importado_por": 82
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/hooks/useContacts.ts",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f14038b78f` · branch `main` · 2026-12-17 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4890d45662` · branch `main` · 2026-12-18 11:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5500,6 +5500,7 @@ _nenhum item encontrado_
 | `PRESET_VERSION` | `1` | `src/lib/searchPresetTransport.ts` |
 | `MS_DAY` | `86` | `src/lib/suggestPresetName.ts` |
 | `UX_SIGNAL_LEVEL` | `"ux_signal"` | `src/lib/uxSignals.ts` |
+| `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
 | `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
 | `DEFAULT_EXCERPT_PRESET` | `"medium"` | `src/lib/insights/excerptWindow.ts` |
 | `MAX_TOTAL_CAP` | `5` | `src/lib/insights/pickTopPassages.ts` |
@@ -5518,8 +5519,7 @@ _nenhum item encontrado_
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
-| `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| … +114 linhas — lista completa em `context.json` | | |
+| … +115 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6437,7 +6437,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1097 linhas — lista completa em `context.json` | |
+| … +1098 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6481,7 +6481,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5322 testes em 473 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5340 testes em 475 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6578,6 +6578,7 @@ _nenhum item encontrado_
 | `src/hooks/useSocialInsights.test.tsx` | 15 | Histórico social sem dados fabricados · retorna vazio somente quando a consulta confirma ausência: %j · propaga uma rejeição de transporte sem gerar registros · não repete automaticamente consultas rejeitadas, mesmo com retry global … |
 | `src/hooks/__tests__/useBarramento.contract.test.tsx` | 15 | useBarramento — leituras · o resumo vem de eventos_painel_resumo, sem tocar nenhuma tabela · as rotas vêm de eventos_painel_destinos · cada status válido é repassado como p_status … |
 | `src/lib/__tests__/routePermissions.test.ts` | 15 | canAccessRoute · libera rota fora do mapa de permissoes · bloqueia quem nao tem papel nenhum (SEG-010: era fail-open) · libera enquanto o RBAC carrega … |
+| `src/lib/__tests__/zappWeb.test.ts` | 15 | normalizarTelefoneZapp · aceita celular com 11 digitos e devolve com o 55 na frente · nao duplica o 55 de quem ja veio em E.164 · aceita fixo com 10 digitos … |
 | `scripts/apply-cli.test.mjs` | 14 | ${script}: importar não executa nada e expõe main/definicao · ${script}: cabeçalho documenta que o padrão é simulação e que aplicar exige --apply · ${script}: --help sai 0, explica as flags e não chama a API (mesmo sem token) · ${script}: sem flags (e com --dry-run) só simula — nenhuma requisição, mesmo com token no ambiente … |
 | `scripts/audit-ausentes.test.mjs` | 14 | chamadasFrom: aspas, crase,  · chamadasFrom: o exemplo é a linha de CADA ocorrência, inclusive a última linha sem \\n · tabelasDoTypes e funcoesDoTypes leem o formato do supabase gen types · chamadasRpc pega rpc com e sem argumentos … |
 | `scripts/ci/actions-kpi.test.mjs` | 14 | E79: agregar conta runs, cancelados, falhas e minutos por workflow · E79: a janela corta run velho — o KPI e dos ultimos N dias, nao de sempre · E79: duracao vem dos carimbos e nunca e negativa · E79: os 5 jobs mais lentos saem ordenados e limitados … |
@@ -6784,8 +6785,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/pipeline/DealDetailDrawer.contract.test.tsx` | 5 | Fechamento de negócios e atualização dos relatórios · grava o status canônico e uma data válida ao fechar um negócio aberto · preserva o fechamento anterior de um negócio %s · não inventa data para um negócio histórico fechado sem timestamp … |
 | `src/components/sequences/SequenceManualSteps.test.tsx` | 5 | Confirmação manual da sequência · só confirma após declaração explícita da execução e preserva a observação · mantém confirmação e observação disponíveis quando a gravação falha · diferencia falha da consulta de ausência de tarefas e permite nova tentativa … |
-| `src/components/ui/__tests__/optimized-image-srcset.test.ts` | 5 | imagens responsivas · monta variantes render/image para objetos publicos do Storage · preserva querystring original ao transformar · nao inventa variante para URL externa ou vazia … |
-| … +173 linhas — lista completa em `context.json` | | |
+| … +175 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

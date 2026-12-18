@@ -4835,7 +4835,7 @@
     "ContactCardWithContext"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 409,
    "dominio": "components/contact-card",
    "hooks_locais": [
     "usePrefetch",
@@ -5770,7 +5770,7 @@
     "ContactDetailHeader"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 373,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactRelationalData",
@@ -6171,7 +6171,7 @@
     "PhonesCard"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 199,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactValidationStatus",
@@ -7228,7 +7228,7 @@
     "QuickActionsMenu"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 303,
    "dominio": "components/context-menu",
    "hooks_locais": [],
    "tabelas": [],

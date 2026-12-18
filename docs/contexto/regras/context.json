@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
+  "sha": "4890d4566257615757b8c3107527a82abeb15489",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-17 13:30 UTC",
-  "files_total": 5122,
-  "code_files": 4592,
-  "code_lines": 643485
+  "generated_at": "2026-12-18 11:55 UTC",
+  "files_total": 5125,
+  "code_files": 4595,
+  "code_lines": 643704
  },
  "version": "1.3.2",
- "facts_hash": "79852acd68494342",
+ "facts_hash": "20dae8d045d4706f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,8 +275,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1541,
-   ".tsx": 1502,
-   ".ts": 1322,
+   ".tsx": 1503,
+   ".ts": 1324,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -191081,7 +191081,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 372
+    "deps_count": 373
    },
    {
     "path": "",
@@ -191197,7 +191197,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 372
+    "deps_count": 373
    },
    {
     "path": "",
@@ -191239,7 +191239,7 @@
      "restore_company",
      "restore_contact"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -191749,7 +191749,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "",
@@ -193868,7 +193868,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "/contatos/:id",
@@ -194029,7 +194029,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 540
+    "deps_count": 541
    },
    {
     "path": "/survey/:token",
@@ -198696,7 +198696,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1237,
+  "components_count": 1238,
   "hooks": [
    {
     "name": "useContacts",
@@ -203871,8 +203871,8 @@
   },
   {
    "module": "src/components",
-   "files": 1237,
-   "lines": 175748,
+   "files": 1238,
+   "lines": 175832,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204798,8 +204798,8 @@
   },
   {
    "module": "src/lib",
-   "files": 155,
-   "lines": 12444,
+   "files": 157,
+   "lines": 12579,
    "tables": [
     "activities",
     "audit_log",
@@ -222348,6 +222348,10 @@
    {
     "file": "src/components/context-menu/QuickActionsMenu.tsx",
     "msg": "Telefone incompleto — corrija o cadastro para ligar pela central"
+   },
+   {
+    "file": "src/components/context-menu/QuickActionsMenu.tsx",
+    "msg": "WhatsApp incompleto — corrija o cadastro para abrir no Zapp"
    },
    {
     "file": "src/components/crm/CRMAutomationAuditLog.tsx",
@@ -258047,6 +258051,11 @@
     "value": "\"ux_signal\""
    },
    {
+    "file": "src/lib/zappWeb.ts",
+    "name": "TEXTO_MAX",
+    "value": "2000"
+   },
+   {
     "file": "src/lib/insights/excerptWindow.ts",
     "name": "FALLBACK_WINDOW_RATIO",
     "value": "1.6"
@@ -284225,6 +284234,18 @@
     "name": "libera o controle e mostra erro se a atualização lançar uma exceção"
    },
    {
+    "file": "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+    "name": "WhatsApp da ficha abre o Zapp, nao o WhatsApp pessoal de quem clicou"
+   },
+   {
+    "file": "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+    "name": "aponta para a caixa de entrada do Zapp com a origem e o contato"
+   },
+   {
+    "file": "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+    "name": "nao oferece link quando o WhatsApp cadastrado esta incompleto"
+   },
+   {
     "file": "src/components/contact-detail/SalesActivitiesWidget.test.tsx",
     "name": "informa que não existe vínculo com o contato sem consultar atividades por nome"
    },
@@ -297955,6 +297976,66 @@
    {
     "file": "src/lib/__tests__/validation-schemas.test.ts",
     "name": "should require first and last name"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "normalizarTelefoneZapp"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "aceita celular com 11 digitos e devolve com o 55 na frente"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "nao duplica o 55 de quem ja veio em E.164"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "aceita fixo com 10 digitos"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "recusa numero incompleto, vazio ou ausente"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "recusa numero com digitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "zappBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "aponta para o endereco vivo do Zapp, sem barra no fim"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "buildZappConversaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "abre a caixa de entrada do Zapp com telefone e origem singu"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "carrega a referencia do registro de origem"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "deixa a mensagem no input quando recebe texto"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "corta o texto em 2000 caracteres, o teto do Zapp"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "ignora texto que e so espaco"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "devolve null quando o telefone nao serve"
    },
    {
     "file": "src/lib/insights/__tests__/extractExcerpts.test.ts",
@@ -417316,7 +417397,7 @@
   },
   "src/components/contact-card/ContactCardWithContext.tsx": {
    "path": "src/components/contact-card/ContactCardWithContext.tsx",
-   "lines": 405,
+   "lines": 409,
    "exports": [
     "const ContactCardWithContext"
    ],
@@ -417604,7 +417685,7 @@
   },
   "src/components/contact-detail/ContactDetailHeader.tsx": {
    "path": "src/components/contact-detail/ContactDetailHeader.tsx",
-   "lines": 370,
+   "lines": 373,
    "exports": [
     "function ContactDetailHeader"
    ],
@@ -417613,6 +417694,16 @@
    ],
    "temporal": [
     ".then(() => { setCopiedField(field); setTimeout(() => setCopiedField(null), 2000); })"
+   ]
+  },
+  "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx": {
+   "path": "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "WhatsApp da ficha abre o Zapp, nao o WhatsApp pessoal de quem clicou",
+    "aponta para a caixa de entrada do Zapp com a origem e o contato",
+    "nao oferece link quando o WhatsApp cadastrado esta incompleto"
    ]
   },
   "src/components/contact-detail/ContactEmailThreadsSection.tsx": {
@@ -418977,7 +419068,7 @@
   },
   "src/components/contact-detail/data-tab/PhonesCard.tsx": {
    "path": "src/components/contact-detail/data-tab/PhonesCard.tsx",
-   "lines": 188,
+   "lines": 199,
    "exports": [
     "const PhonesCard"
    ],
@@ -419464,13 +419555,14 @@
   },
   "src/components/context-menu/QuickActionsMenu.tsx": {
    "path": "src/components/context-menu/QuickActionsMenu.tsx",
-   "lines": 298,
+   "lines": 303,
    "exports": [
     "function QuickActionsMenu"
    ],
    "errors": [
     "Não foi possível copiar",
-    "Telefone incompleto — corrija o cadastro para ligar pela central"
+    "Telefone incompleto — corrija o cadastro para ligar pela central",
+    "WhatsApp incompleto — corrija o cadastro para abrir no Zapp"
    ]
   },
   "src/components/conversation-intel/AnalyzeButton.tsx": {
@@ -466516,6 +466608,21 @@
     }
    ]
   },
+  "src/lib/zappWeb.ts": {
+   "path": "src/lib/zappWeb.ts",
+   "lines": 65,
+   "exports": [
+    "const zappBaseUrl",
+    "const normalizarTelefoneZapp",
+    "const buildZappConversaUrl"
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX",
+     "value": "2000"
+    }
+   ]
+  },
   "src/lib/__tests__/behavioralAlertStats.test.ts": {
    "path": "src/lib/__tests__/behavioralAlertStats.test.ts",
    "lines": 88,
@@ -466933,6 +467040,28 @@
     "contactFormSchema",
     "should validate a complete valid contact",
     "should require first and last name"
+   ]
+  },
+  "src/lib/__tests__/zappWeb.test.ts": {
+   "path": "src/lib/__tests__/zappWeb.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneZapp",
+    "aceita celular com 11 digitos e devolve com o 55 na frente",
+    "nao duplica o 55 de quem ja veio em E.164",
+    "aceita fixo com 10 digitos",
+    "recusa numero incompleto, vazio ou ausente",
+    "recusa numero com digitos demais",
+    "zappBaseUrl",
+    "aponta para o endereco vivo do Zapp, sem barra no fim",
+    "buildZappConversaUrl",
+    "abre a caixa de entrada do Zapp com telefone e origem singu",
+    "carrega a referencia do registro de origem",
+    "deixa a mensagem no input quando recebe texto",
+    "corta o texto em 2000 caracteres, o teto do Zapp",
+    "ignora texto que e so espaco",
+    "devolve null quando o telefone nao serve"
    ]
   },
   "src/lib/insights/excerptWindow.ts": {
@@ -495780,10 +495909,26 @@
   }
  },
  "git": {
-  "sha": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
+  "sha": "4890d4566257615757b8c3107527a82abeb15489",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "4890d45",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)",
+    "files": [
+     ".env.example",
+     "src/components/contact-card/ContactCardWithContext.tsx",
+     "src/components/contact-detail/ContactDetailHeader.tsx",
+     "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+     "src/components/contact-detail/data-tab/PhonesCard.tsx",
+     "src/components/context-menu/QuickActionsMenu.tsx",
+     "src/lib/__tests__/zappWeb.test.ts",
+     "src/lib/zappWeb.ts"
+    ]
+   },
    {
     "sha": "f14038b",
     "date": "2026-12-17",
@@ -496188,21 +496333,6 @@
      "tests/rls/functions_authenticated_allowlist.sql",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "82ca9f0",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "ci(banco): matriz RLS na produção só em PR de banco e matriz informativa descartável (#876)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/agentes/banco-edge-ci.md",
-     "scripts/automation.config.json",
-     "scripts/ci/banco-descartavel.sh",
-     "scripts/ci/psql-descartavel/psql",
-     "supabase/migrations/20261216210000_funcoes_que_existiam_so_na_producao.sql",
-     "tests/rls/run.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -496243,6 +496373,38 @@
     2
    ],
    [
+    ".env.example",
+    1
+   ],
+   [
+    "src/components/contact-card/ContactCardWithContext.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/ContactDetailHeader.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/ContactDetailHeader.zapp.test.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/data-tab/PhonesCard.tsx",
+    1
+   ],
+   [
+    "src/components/context-menu/QuickActionsMenu.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/zappWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/zappWeb.ts",
+    1
+   ],
+   [
     "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
     1
    ],
@@ -496252,38 +496414,6 @@
    ],
    [
     "src/lib/keyboardShortcutRegistry.ts",
-    1
-   ],
-   [
-    "src/pages/Contatos.search.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Contatos.tsx",
-    1
-   ],
-   [
-    "src/components/atividades/TrilhaAtividadesCard.tsx",
-    1
-   ],
-   [
-    "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/trilhaAtividades.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useTrilhaAtividades.ts",
-    1
-   ],
-   [
-    "src/pages/ContatoDetalhe.errors.test.tsx",
-    1
-   ],
-   [
-    "src/pages/ContatoDetalhe.playbooks.test.tsx",
     1
    ]
   ]

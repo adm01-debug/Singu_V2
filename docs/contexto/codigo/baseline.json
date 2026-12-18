@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f14038b78f9a3f27533185a25f6f4a3e0cbf958a",
+  "commit": "4890d4566257615757b8c3107527a82abeb15489",
   "branch": "main",
-  "data_commit": "2026-12-17T10:29:27-03:00",
+  "data_commit": "2026-12-18T08:54:10-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4890d45",
+    "data": "2026-12-18",
+    "assunto": "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)"
+   },
    {
     "sha": "f14038b",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "7df7ea5",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)"
-   },
-   {
-    "sha": "0b9c721",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha permissões de 152 funções e 398 tabelas com a produção (#881)"
    }
   ],
-  "arquivos_mudados_7d": 687,
+  "arquivos_mudados_7d": 679,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 180
+    "mudancas": 183
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "e2e/support/auth.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5016,
-  "arquivos_codigo": 3054,
-  "linhas_codigo": 530484,
+  "arquivos_total": 5019,
+  "arquivos_codigo": 3057,
+  "linhas_codigo": 530703,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 592,
   "migrations": 1321,
   "cron_jobs": 66,
-  "testes": 517,
+  "testes": 519,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 195
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1237,
-   "linhas": 175748
+   "arquivos": 1238,
+   "linhas": 175832
   },
   "src/config": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 70322
   },
   "src/lib": {
-   "arquivos": 155,
-   "linhas": 12444
+   "arquivos": 157,
+   "linhas": 12579
   },
   "src/main.tsx": {
    "arquivos": 1,
