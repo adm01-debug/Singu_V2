@@ -10,38 +10,13 @@ export interface WebhookTemplate {
   id: string;
   name: string;
   description: string;
-  source_system: 'bitrix24' | 'n8n' | 'stripe' | 'github' | 'lovable_form' | 'custom';
+  source_system: 'n8n' | 'stripe' | 'github' | 'lovable_form' | 'custom';
   target_entity: WebhookTargetEntity;
   field_mapping: Record<string, string>;
   example_payload: Record<string, unknown>;
 }
 
 export const WEBHOOK_TEMPLATES: WebhookTemplate[] = [
-  {
-    id: 'bitrix24-lead',
-    name: 'Bitrix24 — Novo Lead',
-    description: 'Recebe leads do Bitrix24 via outbound webhook (handler ONCRMLEADADD).',
-    source_system: 'bitrix24',
-    target_entity: 'contact',
-    field_mapping: {
-      first_name: 'data.FIELDS.NAME',
-      last_name: 'data.FIELDS.LAST_NAME',
-      email: 'data.FIELDS.EMAIL.0.VALUE',
-      phone: 'data.FIELDS.PHONE.0.VALUE',
-    },
-    example_payload: {
-      event: 'ONCRMLEADADD',
-      data: {
-        FIELDS: {
-          ID: '12345',
-          NAME: 'João',
-          LAST_NAME: 'Silva',
-          EMAIL: [{ VALUE: 'joao@example.com', VALUE_TYPE: 'WORK' }],
-          PHONE: [{ VALUE: '+5511999999999', VALUE_TYPE: 'WORK' }],
-        },
-      },
-    },
-  },
   {
     id: 'n8n-generic',
     name: 'n8n — HTTP Request genérico',

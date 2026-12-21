@@ -17,7 +17,6 @@ import { AnomaliesWidget } from '@/components/admin/conexoes/AnomaliesWidget';
 
 const TYPE_META: Record<ConnectionType, { label: string; icon: typeof Database; description: string }> = {
   supabase_external: { label: 'Supabase Externo', icon: Database, description: 'Bancos Supabase externos com chaves de serviço' },
-  bitrix24:          { label: 'Bitrix24',         icon: Plug,     description: 'Webhooks REST do Bitrix24 (CRM/VOIP)' },
   n8n:               { label: 'n8n',              icon: Workflow, description: 'Workflows n8n via webhook URL' },
   mcp_claude:        { label: 'MCP Claude',       icon: Bot,      description: 'Servidor MCP exposto para o Claude Desktop' },
   custom:            { label: 'Custom',           icon: Plug,     description: 'Endpoints HTTP genéricos' },
@@ -40,7 +39,7 @@ export default function AdminConexoes() {
           <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
             <p className="text-muted-foreground">
-              Central de integrações: bancos externos, Bitrix24, n8n, MCP do Claude e webhooks entrantes.
+              Central de integrações: bancos externos, n8n, MCP do Claude e webhooks entrantes.
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
@@ -73,14 +72,13 @@ export default function AdminConexoes() {
         <Tabs defaultValue="supabase_external" className="space-y-4">
           <TabsList className="flex-wrap h-auto">
             <TabsTrigger value="supabase_external"><Database className="w-4 h-4 mr-2" />Supabase</TabsTrigger>
-            <TabsTrigger value="bitrix24"><Plug className="w-4 h-4 mr-2" />Bitrix24</TabsTrigger>
             <TabsTrigger value="n8n"><Workflow className="w-4 h-4 mr-2" />n8n</TabsTrigger>
             <TabsTrigger value="mcp_claude"><Bot className="w-4 h-4 mr-2" />MCP Claude</TabsTrigger>
             <TabsTrigger value="webhooks"><Webhook className="w-4 h-4 mr-2" />Webhooks Entrantes</TabsTrigger>
             <TabsTrigger value="observabilidade"><Activity className="w-4 h-4 mr-2" />Observabilidade</TabsTrigger>
           </TabsList>
 
-          {(['supabase_external', 'bitrix24', 'n8n', 'mcp_claude'] as ConnectionType[]).map(t => {
+          {(['supabase_external', 'n8n', 'mcp_claude'] as ConnectionType[]).map(t => {
             const meta = TYPE_META[t];
             return (
               <TabsContent key={t} value={t} className="space-y-4">

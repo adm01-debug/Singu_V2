@@ -278,7 +278,7 @@ function VinculoBitrixTab() {
         <CardContent className="flex items-start gap-3 py-6">
           <AlertTriangle className="mt-0.5 h-5 w-5 text-destructive" />
           <p className="text-sm text-muted-foreground">
-            Nao foi possivel carregar o vinculo com o Bitrix: {error instanceof Error ? error.message : 'erro desconhecido'}
+            Nao foi possivel carregar o vinculo legado: {error instanceof Error ? error.message : 'erro desconhecido'}
           </p>
         </CardContent>
       </Card>
@@ -290,10 +290,10 @@ function VinculoBitrixTab() {
       <CardHeader className="gap-1">
         <CardTitle className="flex items-center gap-2 text-base">
           <RefreshCw className="h-4 w-4 text-muted-foreground" />
-          Vinculo com o Bitrix
+          Vinculo legado (Bitrix24)
         </CardTitle>
         <CardDescription>
-          Contatos com e sem bitrix_contact_id. Contato sem vinculo nao recebe atualizacao do CRM.
+          Dado historico da migracao: contatos com e sem bitrix_contact_id. O Bitrix24 nao e mais usado pelo sistema.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -494,7 +494,7 @@ export default function QualidadeCadastral() {
             <TabsTrigger value="cnpj-invalido">CNPJ inválido</TabsTrigger>
             <TabsTrigger value="cnpj-duplicado">CNPJ repetido</TabsTrigger>
             <TabsTrigger value="incompletas">Cadastro incompleto</TabsTrigger>
-            <TabsTrigger value="vinculo-bitrix">Vinculo Bitrix</TabsTrigger>
+            <TabsTrigger value="vinculo-bitrix">Vinculo legado</TabsTrigger>
           </TabsList>
 
           <TabsContent value="cnpj-invalido" className="mt-4">

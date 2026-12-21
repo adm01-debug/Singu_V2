@@ -10,7 +10,6 @@ import {
   validarApelido,
   validarDesativacaoRede,
   validarGoogleMaps,
-  validarImportacaoBitrix,
   validarRemocaoTag,
   validarVisita,
   type EntradaGoogleMaps,
@@ -141,36 +140,6 @@ export function useSalvarApelidosLote() {
       void qc.invalidateQueries({ queryKey: ['contacts-sem-apelido'] });
     },
     onError: falhar('Erro ao salvar apelidos em lote', 'Não foi possível salvar os apelidos em lote.'),
-  });
-}
-
-export interface ResultadoImportacaoBitrix {
-  recebidos: number;
-  atualizados: number;
-  jaPreenchidos: number;
-  naoEncontrados: number;
-}
-
-export function useImportarApelidosBitrix() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (texto: string): Promise<ResultadoImportacaoBitrix> => {
-      const itens = validarImportacaoBitrix(texto);
-      const { data, error } = await supabase.rpc('importar_apelidos_bitrix', { p_dados: itens });
-      if (error) throw error;
-      const r = lerObjeto(data);
-      return {
-        recebidos: numero(r.total_recebidos),
-        atualizados: numero(r.atualizados),
-        jaPreenchidos: numero(r.ja_preenchidos),
-        naoEncontrados: numero(r.nao_encontrados),
-      };
-    },
-    onSuccess: (r) => {
-      toast.success(`Importação concluída: ${r.atualizados} atualizados de ${r.recebidos} recebidos.`);
-      void qc.invalidateQueries({ queryKey: ['contacts-sem-apelido'] });
-    },
-    onError: falhar('Erro ao importar apelidos do Bitrix', 'Não foi possível importar os apelidos.'),
   });
 }
 

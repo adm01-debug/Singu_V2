@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import type { Json, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { parseApiError } from '@/lib/errorMessages';
 
-export type ConnectionType = 'supabase_external' | 'bitrix24' | 'n8n' | 'mcp_claude' | 'custom';
+export type ConnectionType = 'supabase_external' | 'n8n' | 'mcp_claude' | 'custom';
 
 export interface ConnectionConfig {
   id: string;

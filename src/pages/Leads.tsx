@@ -61,7 +61,7 @@ export default function Leads() {
         </Button>
       </div>
       <p className="text-sm text-muted-foreground -mt-2">
-        Leads captados pelas origens e pela importação do Bitrix24, antes de virarem contato ou negócio.
+        Leads captados pelas origens do sistema, antes de virarem contato ou negócio.
       </p>
 
       <div className="flex items-center gap-2 flex-wrap">

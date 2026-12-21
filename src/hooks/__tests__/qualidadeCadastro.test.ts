@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   APELIDO_MAX,
   LOTE_MAX,
-  lerApelidosBitrix,
+  lerApelidosParaImportacao,
   mesParaPrimeiroDia,
   montarLoteApelidos,
   validarApelido,
@@ -10,7 +10,7 @@ import {
   validarBriefing,
   validarDesativacaoRede,
   validarGoogleMaps,
-  validarImportacaoBitrix,
+  validarImportacaoApelidos,
   validarRemocaoTag,
   validarResolucaoSla,
   validarUsuarioMetas,
@@ -71,44 +71,41 @@ describe('montarLoteApelidos', () => {
   });
 });
 
-describe('lerApelidosBitrix / validarImportacaoBitrix', () => {
+describe('lerApelidosParaImportacao / validarImportacaoApelidos', () => {
   it('lê ; , e tab, ignora linhas em branco e cabeçalho', () => {
-    const r = lerApelidosBitrix('id;apelido\n10;Zé\n\n20,Maria\n30\tJoão\r\n');
+    const r = lerApelidosParaImportacao(`id;apelido\n${ID};Zé\n\n${ID2},Maria\n${ID}\tJoão\r\n`);
     expect(r.erros).toEqual([]);
     expect(r.itens).toEqual([
-      { bitrix_id: 10, apelido: 'Zé' },
-      { bitrix_id: 20, apelido: 'Maria' },
-      { bitrix_id: 30, apelido: 'João' },
+      { id: ID, apelido: 'João' },
+      { id: ID2, apelido: 'Maria' },
     ]);
   });
   it('mantém o separador dentro do apelido', () => {
-    expect(lerApelidosBitrix('5;Silva, Jr').itens[0].apelido).toBe('Silva, Jr');
+    expect(lerApelidosParaImportacao(`${ID};Silva, Jr`).itens[0].apelido).toBe('Silva, Jr');
   });
-  it('deduplica por id mantendo o último', () => {
-    expect(lerApelidosBitrix('1;A\n1;B').itens).toEqual([{ bitrix_id: 1, apelido: 'B' }]);
-  });
-  it('aceita o limite do integer e recusa acima', () => {
-    expect(lerApelidosBitrix('2147483647;A').erros).toEqual([]);
-    expect(lerApelidosBitrix('2147483648;A').erros[0]).toMatch(/intervalo/);
-    expect(lerApelidosBitrix('0;A').erros[0]).toMatch(/intervalo/);
+  it('deduplica por id mantendo o último e aceita UUID em maiúsculas', () => {
+    expect(lerApelidosParaImportacao(`${ID};A\n${ID.toUpperCase()};B`).itens).toEqual([{ id: ID, apelido: 'B' }]);
   });
   it('aponta linhas inválidas com o número da linha', () => {
-    const r = lerApelidosBitrix('abc;A\n12\n13;\n14;' + 'x'.repeat(101));
+    const r = lerApelidosParaImportacao(`abc;A\n${ID}\n${ID2};\n${ID};` + 'x'.repeat(101));
     expect(r.itens).toEqual([]);
     expect(r.erros).toHaveLength(4);
-    expect(r.erros[0]).toMatch(/^Linha 1/);
+    expect(r.erros[0]).toMatch(/^Linha 1.*UUID/);
     expect(r.erros[1]).toMatch(/^Linha 2.*formato/);
     expect(r.erros[2]).toMatch(/^Linha 3.*vazio/);
     expect(r.erros[3]).toMatch(/^Linha 4.*100/);
   });
-  it('recusa id decimal ou negativo', () => {
-    expect(lerApelidosBitrix('1.5;A').erros).toHaveLength(1);
-    expect(lerApelidosBitrix('-3;A').erros).toHaveLength(1);
+  it('recusa lote acima do teto', () => {
+    const grande = Array.from(
+      { length: LOTE_MAX + 1 },
+      (_, i) => `123e4567-e89b-42d3-a456-${String(i).padStart(12, '0')};A`,
+    ).join('\n');
+    expect(lerApelidosParaImportacao(grande).erros[0]).toMatch(/máximo/);
   });
-  it('validarImportacaoBitrix lança no primeiro erro e em texto vazio', () => {
-    expect(() => validarImportacaoBitrix('abc;A')).toThrow(/Linha 1/);
-    expect(() => validarImportacaoBitrix('  \n ')).toThrow(/ao menos uma linha/);
-    expect(validarImportacaoBitrix('7;Zé')).toEqual([{ bitrix_id: 7, apelido: 'Zé' }]);
+  it('validarImportacaoApelidos lança no primeiro erro e em texto vazio', () => {
+    expect(() => validarImportacaoApelidos('abc;A')).toThrow(/Linha 1/);
+    expect(() => validarImportacaoApelidos('  \n ')).toThrow(/ao menos uma linha/);
+    expect(validarImportacaoApelidos(`${ID};Zé`)).toEqual([{ id: ID, apelido: 'Zé' }]);
   });
 });
 
