@@ -39,7 +39,7 @@ export interface RodizioSdrCarga {
 
 /* ─── Ondas (rodizio_distribuicao_staging / vw_rodizio_execucoes) ─── */
 
-export type StagingOrigem = 'MANUAL' | 'SUGESTAO_MOTOR' | 'IMPORT_CSV';
+export type StagingOrigem = 'MANUAL' | 'SUGESTAO_MOTOR' | 'IMPORT_CSV' | 'SUGESTAO_SEM_DONO';
 export type StagingStatus = 'RASCUNHO' | 'APROVADO' | 'APLICADO' | 'REJEITADO';
 
 export interface RodizioStagingRow {
@@ -104,6 +104,28 @@ export interface RodizioSugerirDistribuicaoResult {
   message?: string;
   onda?: number;
   clientes_sugeridos?: number;
+}
+
+/** A4-002: clientes existentes em `customers` sem vendedor (nunca entram no rodízio normal). */
+export interface RodizioSugerirSemDonoResult extends RodizioSugerirDistribuicaoResult {
+  teto_por_closer?: number;
+  por_closer?: Record<string, number>;
+  adiados_teto?: number;
+}
+
+/** A4-002: contagens de `carteira_sem_dono_resumo()`. */
+export interface SemDonoResumo {
+  empresas_sem_cadastro: number;
+  clientes_sem_dono: number;
+  clientes_sem_dono_elegiveis: number;
+}
+
+export interface MaterializarEmpresasResult {
+  success: boolean;
+  clientes_criados: number;
+  falhas: number;
+  pendentes: number;
+  message?: string;
 }
 
 export interface RodizioCloserExecutarResult {
@@ -186,6 +208,13 @@ export const STAGING_STATUS_LABELS: Record<StagingStatus, string> = {
   APROVADO: 'Aprovado',
   APLICADO: 'Aplicado',
   REJEITADO: 'Rejeitado',
+};
+
+export const STAGING_ORIGEM_LABELS: Record<StagingOrigem, string> = {
+  MANUAL: 'Manual',
+  SUGESTAO_MOTOR: 'Sugestão do rodízio',
+  IMPORT_CSV: 'Importação CSV',
+  SUGESTAO_SEM_DONO: 'Cliente sem dono',
 };
 
 export const EXECUCAO_TIPO_LABELS: Record<ExecucaoTipo, string> = {
