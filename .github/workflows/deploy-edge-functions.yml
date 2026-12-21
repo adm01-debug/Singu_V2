@@ -85,7 +85,7 @@ jobs:
 
       - name: Instalar Supabase CLI
         if: inputs.dry_run == false
-        uses: supabase/setup-cli@v3
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3: as v2+ puxam oven-sh/setup-bun, fora da lista de actions permitidas
         with:
           version: latest
 
