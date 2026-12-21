@@ -2,12 +2,17 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 205 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 materializacao e +1 resumo em 2026-12-21)
+## Baseline atual — 206 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +2 A4-002 e +1 A4-016 em 2026-12-21)
 
 O +1 de 2026-12-21 (A4-002) é `carteira_materializar_empresas(p_limite)` (`20261221132000_sync_company_type_flags_guarda`):
 `REVOKE` de `public`, `anon` e `authenticated`, `EXECUTE` só para `service_role`; chamada pela edge `carteira-admin`.
 O outro +1 é `carteira_sem_dono_resumo()` (`20261221140000_carteira_sem_dono_resumo`): somente leitura,
 `search_path = public, pg_catalog`, `EXECUTE` para `authenticated`/`service_role`, exige `has_role(admin)` no corpo.
+O +1 da A4-016, também em 2026-12-21 (`20261221183000_a4_016_orfãos_user_id`), é `user_id_existente()`: a trava
+de `user_id` das tabelas de relacionamento passou a ser chamada também a partir de RPC de `authenticated`
+(que não tem `SELECT` em `auth.users`), então a função virou `SECURITY DEFINER` com `search_path = public,
+pg_catalog`, `REVOKE ALL` de `PUBLIC`/`anon`/`authenticated` e `EXECUTE` só para `service_role`. Ela só
+devolve booleano (existe/não existe) e não expõe nenhuma linha de `auth.users`.
 
 O +1 de 2026-12-16 é `fn_carteira_minhas_empresas()` (`20261216220000_carteira_visibilidade_do_vendedor`): helper
 de RLS que devolve só os ids das empresas da carteira do próprio chamador (`customers.vendedor_id =
