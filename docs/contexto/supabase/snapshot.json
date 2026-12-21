@@ -198069,9 +198069,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -198112,9 +198116,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -214755,9 +214763,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -219269,9 +219281,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229610,9 +229626,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -230123,9 +230143,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232317,7 +232341,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 131,
+          "code_total_files": 132,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -232742,8 +232766,13 @@
       {
         "args": "p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232859,9 +232888,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232941,9 +232974,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237515,9 +237552,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241821,9 +241862,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 50
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 50
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [],
           "triggers": [
@@ -242161,9 +242206,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -242957,9 +243006,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -243147,8 +243200,13 @@
       {
         "args": "p_company_id uuid, p_bitrix_id integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -243230,9 +243288,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -243986,9 +244048,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -246375,9 +246441,13 @@
             {
               "file": "supabase/migrations/20261216240000_alinha_estrutura_com_a_producao.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -246535,7 +246605,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 106,
+          "code_total_files": 107,
           "cron": [],
           "db": [],
           "triggers": [
@@ -253377,7 +253447,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 106,
+          "code_total_files": 107,
           "cron": [],
           "db": [],
           "triggers": [

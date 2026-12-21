@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 16:17 UTC
+
+- **functions** alterado (20): `public.buyer_add_comment(_token text, _body text, _label text)`, `public.buyer_toggle_milestone(_token text, _milestone_id uuid, _done boolean, _label text)`, `public.get_buyer_document_path(_token text, _document_id uuid)`, `public.get_deal_room_by_token(_token text)`, `public.get_top_customers(p_limit integer, p_vendedor_id integer)`, `public.get_upsell_opportunities(p_limit integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.importar_apelidos_bitrix(p_dados jsonb)`, `public.increment_form_view(_slug text)`, `public.increment_magnet_view(_slug text)`, `public.record_buyer_view(_token text, _label text)`, `public.set_updated_at()`, `public.singu_companies_compat_sync()`, `public.submit_public_form(_slug text, _data jsonb, _utms jsonb, _page_url text, _user_agent text)`, `public.sync_bitrix_company(p_company_id uuid, p_bitrix_id integer)`, `public.sync_contact_fields_dynamic()`, `public.track_magnet_download(_slug text, _email text, _name text, _utms jsonb)`, `public.update_updated_at()`, `public.update_updated_at_column()`, `zapp_history.update_updated_at_column()`
+
 ## 2026-12-21 12:20 UTC
 
 - **functions** alterado (9): `public.fn_carteira_minhas_empresas()`, `public.fn_evento_inbox_aplicar(p_evento evento_inbox)`, `public.fn_evento_inbox_aplicar_fornecedor(p_evento evento_inbox)`, `public.fn_evento_inbox_reprocessar(p_limite integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.importar_apelidos_bitrix(p_dados jsonb)`, `public.registrar_pedido_erp(p jsonb)`, `public.sync_bitrix_company(p_company_id uuid, p_bitrix_id integer)`, `public.trg_evento_inbox_processar()`
