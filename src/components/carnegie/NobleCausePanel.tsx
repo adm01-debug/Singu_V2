@@ -6,12 +6,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
-  Target, 
-  Heart, 
-  Users, 
-  Home, 
-  Compass, 
+import {
+  Target,
+  Heart,
+  Users,
+  Home,
+  Compass,
   TrendingUp,
   Scale,
   Lightbulb,
@@ -25,10 +25,10 @@ import { cn } from '@/lib/utils';
 import { Contact } from '@/types';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { 
+import {
   Collapsible,
   CollapsibleContent,
-  CollapsibleTrigger 
+  CollapsibleTrigger
 } from '@/components/ui/collapsible';
 
 interface NobleCausePanelProps {
@@ -81,8 +81,8 @@ export function NobleCausePanel({ contact = null, className }: NobleCausePanelPr
 
   const getIntensityStars = (intensity: number) => {
     return Array(5).fill(0).map((_, i) => (
-      <span 
-        key={i} 
+      <span
+        key={i}
         className={cn(
           "text-xs",
           i < intensity ? "text-warning" : "text-muted"
@@ -109,7 +109,7 @@ export function NobleCausePanel({ contact = null, className }: NobleCausePanelPr
           "Apele para motivos mais nobres" - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-3">
         {nobleCauses.map((cause) => {
           const Icon = CATEGORY_ICONS[cause.category];
@@ -117,7 +117,7 @@ export function NobleCausePanel({ contact = null, className }: NobleCausePanelPr
           const isExpanded = expandedCause === cause.id;
 
           return (
-            <Collapsible 
+            <Collapsible
               key={cause.id}
               open={isExpanded}
               onOpenChange={() => setExpandedCause(isExpanded ? null : cause.id)}
@@ -173,7 +173,7 @@ export function NobleCausePanel({ contact = null, className }: NobleCausePanelPr
                       <div className="space-y-2">
                         <span className="text-xs font-medium">Scripts Prontos</span>
                         {cause.templates.slice(0, 2).map((template) => (
-                          <div 
+                          <div
                             key={template.id}
                             className="p-2 rounded bg-background border space-y-2"
                           >
@@ -213,9 +213,9 @@ export function NobleCausePanel({ contact = null, className }: NobleCausePanelPr
                       <span className="text-xs font-medium">Palavras-Chave</span>
                       <div className="flex flex-wrap gap-1 mt-1">
                         {cause.keywords.slice(0, 6).map((keyword, idx) => (
-                          <Badge 
-                            key={idx} 
-                            variant="secondary" 
+                          <Badge
+                            key={idx}
+                            variant="secondary"
                             className="text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground"
                             onClick={() => copyToClipboard(keyword, 'Palavra-chave')}
                           >
