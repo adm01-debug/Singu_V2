@@ -99,7 +99,8 @@ BEGIN
     JOIN public.contacts c ON c.id = x.contact_id AND c.tags @> ARRAY['cadastro_pendente']
    WHERE x.source_system = 'hello' AND x.external_id IN (l5::text, l6::text);
   IF n <> 1 OR (SELECT count(*) FROM public.interactions WHERE source_system = 'hello' AND external_id IN (l5::text, l6::text)) <> 2 THEN
-    RAISE EXCEPTION 'número desconhecido não virou um único cadastro pendente';
+    RAISE EXCEPTION 'número desconhecido não virou um único cadastro pendente (%)',
+      (SELECT string_agg(DISTINCT error_message, '; ') FROM public.integration_logs WHERE action = 'evento_inbox:ligacao.registrada');
   END IF;
   SELECT count(*) INTO n FROM public.tasks t JOIN public.interactions x ON x.contact_id = t.contact_id
    WHERE x.external_id = l6::text AND t.title LIKE 'Retornar ligação%';

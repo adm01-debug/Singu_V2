@@ -125,8 +125,9 @@ BEGIN
     IF v_responsavel IS NULL THEN
       RETURN 'SEM_RESPONSAVEL_ATIVO';  -- fica pendente e é reprocessável
     END IF;
-    INSERT INTO public.contacts (user_id, first_name, last_name, source, tags, notes, relationship_score)
-    VALUES (v_responsavel, 'Contato Hello', '', 'TELEFONE', ARRAY['cadastro_pendente'],
+    -- sem `source`: o enum data_source não tem valor de telefone; a origem fica em contact_phones.fonte
+    INSERT INTO public.contacts (user_id, first_name, last_name, tags, notes, relationship_score)
+    VALUES (v_responsavel, 'Contato Hello', '', ARRAY['cadastro_pendente'],
       'Cadastro pendente criado por ligação do Hello. Telefone: +55' || v_tel
         || CASE WHEN v_ambiguo THEN '. O número já aparece em mais de um cadastro: decidir com qual juntar' ELSE '' END
         || '. Triagem: juntar com o cliente existente ou completar o cadastro.', 0)
