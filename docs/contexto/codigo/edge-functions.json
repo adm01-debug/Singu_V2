@@ -2,13 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 124,
+ "total": 121,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
   "automation-runner",
-  "bitrix-outbound",
-  "bitrix24-webhook",
   "check-health-alerts",
   "check-notifications",
   "client-notifications",
@@ -19,7 +17,6 @@
   "dual-write-proxy",
   "eventos-despachante",
   "eventos-inbox",
-  "evolution-bitrix-connector",
   "evolution-webhook",
   "forecast-snapshot-cron",
   "form-submit-handler",
@@ -571,66 +568,6 @@
    "testes": 0
   },
   {
-   "nome": "bitrix-outbound",
-   "entrada": "supabase/functions/bitrix-outbound/index.ts",
-   "arquivos": 1,
-   "linhas": 201,
-   "verify_jwt": false,
-   "metodos": [],
-   "tabelas": [
-    "sync_log"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX_WEBHOOK_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "auth.ts",
-    "fetch-utils.ts",
-    "validate.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
-   "nome": "bitrix24-webhook",
-   "entrada": "supabase/functions/bitrix24-webhook/index.ts",
-   "arquivos": 1,
-   "linhas": 188,
-   "verify_jwt": false,
-   "metodos": [],
-   "tabelas": [
-    "contacts",
-    "interactions"
-   ],
-   "rpcs": [],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "auth.ts",
-    "rate-limit.ts",
-    "tracing.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
    "nome": "bulk-revalidate",
    "entrada": "supabase/functions/bulk-revalidate/index.ts",
    "arquivos": 1,
@@ -953,7 +890,7 @@
    "nome": "connection-tester",
    "entrada": "supabase/functions/connection-tester/index.ts",
    "arquivos": 2,
-   "linhas": 360,
+   "linhas": 349,
    "verify_jwt": true,
    "metodos": [
     "GET"
@@ -1888,49 +1825,6 @@
    "chamada_por_edges": [
     "send-survey"
    ],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
-   "nome": "evolution-bitrix-connector",
-   "entrada": "supabase/functions/evolution-bitrix-connector/index.ts",
-   "arquivos": 1,
-   "linhas": 487,
-   "verify_jwt": false,
-   "metodos": [
-    "GET",
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [
-    "connector_log",
-    "oauth_tokens"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX_APPLICATION_TOKEN",
-    "BITRIX_CLIENT_ID",
-    "BITRIX_CLIENT_SECRET",
-    "BITRIX_PORTAL_URL",
-    "BITRIX_WEBHOOK_URL",
-    "EVOLUTION_API_KEY",
-    "EVOLUTION_API_URL",
-    "EVOLUTION_BITRIX_CONNECTOR_URL",
-    "EVOLUTION_INSTANCE_NAME",
-    "EVOLUTION_WEBHOOK_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [
-    "api.bitrix24.com",
-    "oauth.bitrix.info"
-   ],
-   "usa_shared": [],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0

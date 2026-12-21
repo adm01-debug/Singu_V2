@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a275467be3829a0a7ea2438c6a2eaa9022ac18f",
+  "sha": "dbe2676134724b06e19cb3a3c0584efb77413b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 11:15 UTC",
-  "files_total": 5134,
-  "code_files": 4604,
-  "code_lines": 644992
+  "generated_at": "2026-12-21 11:50 UTC",
+  "files_total": 5129,
+  "code_files": 4599,
+  "code_lines": 643770
  },
  "version": "1.3.2",
- "facts_hash": "e243d8ed94d0183e",
+ "facts_hash": "f93b160106badc3f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,8 +275,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1544,
-   ".tsx": 1505,
-   ".ts": 1328,
+   ".tsx": 1503,
+   ".ts": 1325,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -288,8 +288,6 @@
     "auto-rebatch-behavioral",
     "auto-regen-behavioral-profiles",
     "automation-runner",
-    "bitrix-outbound",
-    "bitrix24-webhook",
     "check-health-alerts",
     "check-notifications",
     "client-notifications",
@@ -297,7 +295,6 @@
     "coop004-pacs-report",
     "cs-health-recalc",
     "deal-room-buyer-view",
-    "evolution-bitrix-connector",
     "eventos-inbox",
     "eventos-despachante",
     "evolution-webhook",
@@ -191704,7 +191701,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 374
+    "deps_count": 373
    },
    {
     "path": "",
@@ -191820,7 +191817,7 @@
      "snooze_reminder",
      "toggle_favorite"
     ],
-    "deps_count": 374
+    "deps_count": 373
    },
    {
     "path": "",
@@ -192239,7 +192236,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 286
+    "deps_count": 285
    },
    {
     "path": "",
@@ -193928,7 +193925,6 @@
      "deactivate_social_media",
      "generate_pre_contact_briefing",
      "generate_rapport_suggestions",
-     "importar_apelidos_bitrix",
      "remove_tag",
      "resolve_sla_violation",
      "schedule_company_visit",
@@ -194121,10 +194117,9 @@
      "rodizio_definir_liberado",
      "rodizio_sdr_rotacionar_cliente",
      "rodizio_teto_definir",
-     "sync_bitrix_company",
      "validar_functions_implementacao"
     ],
-    "deps_count": 37
+    "deps_count": 36
    },
    {
     "path": "",
@@ -194657,7 +194652,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 543
+    "deps_count": 542
    },
    {
     "path": "/survey/:token",
@@ -194961,55 +194956,6 @@
      "sequence_enrollments",
      "sequences",
      "tasks"
-    ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "bitrix-outbound",
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "sync_log"
-    ],
-    "env": [
-     "BITRIX_WEBHOOK_URL",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "MKT-045: saida do Singu para o Bitrix24. A sincronizacao Bitrix -> Singu ja existia e populou quase tudo: em 01/12/2026 havia 4.446 de 4.729 contatos com `bitrix_contact_id` e 49.436 de 57.475 empresas com `bitrix_company_id`. O que nunca existiu foi a volta — contato ou empresa criado dentro do Sin …",
-    "errors": [
-     "Bitrix ${metodo} ${res.status}: ${corpo?.error_description ?? corpo?.error ?? ",
-     "Bitrix crm.${entity}.add não devolveu um id utilizável"
-    ],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": true
-   },
-   {
-    "name": "bitrix24-webhook",
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "contacts",
-     "interactions"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -195926,47 +195872,6 @@
      "sendWhatsAppAudio"
     ],
     "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "evolution-bitrix-connector",
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "methods": [
-     "GET",
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "connector_log",
-     "oauth_tokens"
-    ],
-    "env": [
-     "BITRIX_APPLICATION_TOKEN",
-     "BITRIX_CLIENT_ID",
-     "BITRIX_CLIENT_SECRET",
-     "BITRIX_PORTAL_URL",
-     "BITRIX_WEBHOOK_URL",
-     "EVOLUTION_API_KEY",
-     "EVOLUTION_API_URL",
-     "EVOLUTION_BITRIX_CONNECTOR_URL",
-     "EVOLUTION_INSTANCE_NAME",
-     "EVOLUTION_WEBHOOK_SECRET",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [
-     "https://oauth.bitrix.info/oauth/token/…"
-    ],
-    "invokes": [],
-    "doc": "eslint-disable max-lines -- roteador de webhook da Evolution com um handler por rota; a edge e publicada como arquivo unico.",
-    "errors": [
-     "No refresh token in DB",
-     "OAuth: ${result.error_description}"
-    ],
-    "side_effects": [],
-    "webhook_events": [
-     "messages.upsert"
-    ],
     "idempotency": false
    },
    {
@@ -199324,7 +199229,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1240,
+  "components_count": 1238,
   "hooks": [
    {
     "name": "useContacts",
@@ -202439,10 +202344,6 @@
     "file": "src/hooks/useQualidadeCadastro.ts"
    },
    {
-    "name": "useImportarApelidosBitrix",
-    "file": "src/hooks/useQualidadeCadastro.ts"
-   },
-   {
     "name": "useRedesSociais",
     "file": "src/hooks/useQualidadeCadastro.ts"
    },
@@ -202824,10 +202725,6 @@
    },
    {
     "name": "useRotacionarCliente",
-    "file": "src/hooks/useRodizioAcoes.ts"
-   },
-   {
-    "name": "useVincularBitrix",
     "file": "src/hooks/useRodizioAcoes.ts"
    },
    {
@@ -204507,8 +204404,8 @@
   },
   {
    "module": "src/components",
-   "files": 1240,
-   "lines": 176050,
+   "files": 1238,
+   "lines": 175853,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204970,7 +204867,7 @@
   {
    "module": "src/hooks",
    "files": 690,
-   "lines": 89246,
+   "lines": 89121,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205612,7 +205509,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 38971,
+   "lines": 38958,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -205992,8 +205889,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 261,
-   "lines": 41198,
+   "files": 258,
+   "lines": 40311,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206018,7 +205915,6 @@
     "connection_anomalies",
     "connection_configs",
     "connection_test_logs",
-    "connector_log",
     "contact_analytical_profiles",
     "contact_automation_settings",
     "contact_behavior",
@@ -206099,7 +205995,6 @@
     "notifications",
     "nurturing_executions",
     "nurturing_workflows",
-    "oauth_tokens",
     "offer_suggestions",
     "phone_validations",
     "products",
@@ -206131,7 +206026,6 @@
     "social_sync_queue",
     "suggested_life_events",
     "suggested_rapport_intel",
-    "sync_log",
     "system_alerts",
     "system_health_snapshots",
     "tasks",
@@ -206203,7 +206097,6 @@
    "deps": [
     "https:",
     "jsr:@std",
-    "jsr:@supabase",
     "npm:@react-email",
     "npm:@supabase",
     "npm:ipaddr.js@2.5.0",
@@ -207210,11 +207103,6 @@
      "supabase/functions/connection-tester/index.ts"
     ]
    },
-   "connector_log": {
-    "insert": [
-     "supabase/functions/evolution-bitrix-connector/index.ts"
-    ]
-   },
    "constructor": {
     "ref": [
      "scripts/inventario/gerar-banco.test.mjs"
@@ -207558,7 +207446,6 @@
      "supabase/functions/_shared/validation-owner.ts",
      "supabase/functions/ai-assistant/index.ts",
      "supabase/functions/automation-runner/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
      "supabase/functions/bulk-revalidate/index.ts",
      "supabase/functions/check-health-alerts/index.ts",
      "supabase/functions/check-notifications/index.ts",
@@ -208495,7 +208382,6 @@
      "src/hooks/useContactDetail.ts",
      "src/hooks/useInteractionsRpc.ts",
      "src/hooks/useNextBestAction.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
      "supabase/functions/evolution-webhook/events.ts",
      "supabase/functions/evolution-webhook/messages.ts",
      "supabase/functions/mcp-server/index.ts",
@@ -208558,7 +208444,6 @@
      "src/pages/RelatorioContato.tsx",
      "supabase/functions/_shared/automation-runner.ts",
      "supabase/functions/abm-account-scorer/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
      "supabase/functions/check-health-alerts/index.ts",
      "supabase/functions/check-notifications/index.ts",
      "supabase/functions/client-notifications/index.ts",
@@ -209025,14 +208910,6 @@
     ],
     "delete": [
      "src/hooks/useNurturingWorkflows.ts"
-    ]
-   },
-   "oauth_tokens": {
-    "select": [
-     "supabase/functions/evolution-bitrix-connector/index.ts"
-    ],
-    "upsert": [
-     "supabase/functions/evolution-bitrix-connector/index.ts"
     ]
    },
    "objection_example_feedback": {
@@ -209751,9 +209628,6 @@
    "sync_log": {
     "select": [
      "src/lib/admin-audit-trail.ts"
-    ],
-    "insert": [
-     "supabase/functions/bitrix-outbound/index.ts"
     ]
    },
    "system_alerts": {
@@ -210674,7 +210548,6 @@
    ],
    "companies": [
     "annual_revenue",
-    "bitrix_company_id",
     "challenges",
     "cnpj",
     "cnpj_base",
@@ -212292,12 +212165,6 @@
     "trigger_type",
     "user_id"
    ],
-   "oauth_tokens": [
-    "access_token",
-    "expires_at",
-    "refresh_token",
-    "service"
-   ],
    "objection_example_feedback": [
     "category",
     "id",
@@ -213435,15 +213302,6 @@
    "BACKUP_FILE": [
     "scripts/migration/dr/create-drill-backup.mjs"
    ],
-   "BITRIX_APPLICATION_TOKEN": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
-   ],
-   "BITRIX_CLIENT_ID": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
-   ],
-   "BITRIX_CLIENT_SECRET": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
-   ],
    "BITRIX_MCP_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_cadastro_bitrix.py",
@@ -213453,9 +213311,6 @@
     "scripts/conversas/extrair_conversas.py",
     "scripts/whaticket/importar_contatos_whaticket.py"
    ],
-   "BITRIX_PORTAL_URL": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
-   ],
    "BITRIX_WEBHOOK_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_cadastro_bitrix.py",
@@ -213463,9 +213318,7 @@
     "scripts/bitrix/importar_leads_bitrix.py",
     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
     "scripts/conversas/extrair_conversas.py",
-    "scripts/whaticket/importar_contatos_whaticket.py",
-    "supabase/functions/bitrix-outbound/index.ts",
-    "supabase/functions/evolution-bitrix-connector/index.ts"
+    "scripts/whaticket/importar_contatos_whaticket.py"
    ],
    "BUNDLE_DIST_DIR": [
     "scripts/check-bundle-size.mjs"
@@ -213641,27 +213494,18 @@
    ],
    "EVOLUTION_API_KEY": [
     "supabase/functions/evolution-api/index.ts",
-    "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/health-aggregate/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
     "supabase/functions/system-health/index.ts"
    ],
    "EVOLUTION_API_URL": [
     "supabase/functions/evolution-api/index.ts",
-    "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/health-aggregate/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
     "supabase/functions/system-health/index.ts"
    ],
-   "EVOLUTION_BITRIX_CONNECTOR_URL": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
-   ],
    "EVOLUTION_INSTANCE_NAME": [
-    "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/nurturing-runner/index.ts"
-   ],
-   "EVOLUTION_WEBHOOK_SECRET": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
    "EXTERNAL_SUPABASE_ANON_KEY": [
     "supabase/functions/email-pipeline-health/index.ts"
@@ -214102,8 +213946,6 @@
     "supabase/functions/auto-rebatch-behavioral/index.ts",
     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
     "supabase/functions/automation-runner/index.ts",
-    "supabase/functions/bitrix-outbound/index.ts",
-    "supabase/functions/bitrix24-webhook/index.ts",
     "supabase/functions/bulk-revalidate/index.ts",
     "supabase/functions/carteira-admin/index.ts",
     "supabase/functions/check-health-alerts/index.ts",
@@ -214134,7 +213976,6 @@
     "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/evolution-api/index.ts",
-    "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/evolution-webhook/index.ts",
     "supabase/functions/external-data/audit.ts",
     "supabase/functions/external-data/database.ts",
@@ -214248,8 +214089,6 @@
     "supabase/functions/auto-rebatch-behavioral/index.ts",
     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
     "supabase/functions/automation-runner/index.ts",
-    "supabase/functions/bitrix-outbound/index.ts",
-    "supabase/functions/bitrix24-webhook/index.ts",
     "supabase/functions/bulk-revalidate/index.ts",
     "supabase/functions/carteira-admin/index.ts",
     "supabase/functions/check-health-alerts/index.ts",
@@ -214284,7 +214123,6 @@
     "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/evolution-api/index.ts",
-    "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/evolution-webhook/index.ts",
     "supabase/functions/external-data/audit.ts",
     "supabase/functions/external-data/database.ts",
@@ -215010,9 +214848,6 @@
     "supabase/functions/incoming-webhook/index.ts",
     "supabase/functions/retry-behavioral-profile/index.ts"
    ],
-   "importar_apelidos_bitrix": [
-    "src/hooks/useQualidadeCadastro.ts"
-   ],
    "increment_form_view": [
     "src/pages/PublicForm.tsx"
    ],
@@ -215271,9 +215106,6 @@
    ],
    "submit_public_form": [
     "supabase/functions/form-submit-handler/index.ts"
-   ],
-   "sync_bitrix_company": [
-    "src/hooks/useRodizioAcoes.ts"
    ],
    "sync_conversation_status": [
     "src/hooks/useConversaStatus.ts"
@@ -215721,15 +215553,15 @@
    "https://api-inference.huggingface.co": [
     "docs/arquivo/functions-prod-only/guardrails-ml/index.ts"
    ],
-   "https://api.bitrix24.com": [
-    "src/lib/circuitBreaker.ts"
-   ],
    "https://api.e2b.dev": [
     "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts"
    ],
    "https://api.elevenlabs.io": [
     "supabase/functions/health-aggregate/index.ts",
     "supabase/functions/system-health/index.ts"
+   ],
+   "https://api.externa.com.br": [
+    "src/lib/circuitBreaker.ts"
    ],
    "https://api.pwnedpasswords.com": [
     "src/hooks/usePasswordBreachCheck.tsx"
@@ -215749,9 +215581,6 @@
    ],
    "https://nominatim.openstreetmap.org": [
     "src/pages/mapa/geocoding.ts"
-   ],
-   "https://oauth.bitrix.info": [
-    "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
    "https://oauth2.googleapis.com": [
     "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
@@ -215831,10 +215660,6 @@
    },
    {
     "file": "supabase/functions/_shared/queue-claim.ts",
-    "count": 2
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
     "count": 2
    },
    {
@@ -216573,6 +216398,7 @@
    "competitive_chat_messages",
    "competitive_losses",
    "competitive_seasons",
+   "connector_log",
    "contact_addresses",
    "contact_cadence_audit",
    "contact_communication_style",
@@ -216660,6 +216486,7 @@
    "mfa_verification_attempts",
    "nlp_extractions",
    "notification_settings",
+   "oauth_tokens",
    "objections",
    "objections_library",
    "outbox_entregas",
@@ -220560,7 +220387,7 @@
    {
     "file": "src/hooks/useConnections.ts",
     "name": "ConnectionType",
-    "values": "supabase_external | bitrix24 | n8n | mcp_claude | custom"
+    "values": "supabase_external | n8n | mcp_claude | custom"
    },
    {
     "file": "src/hooks/useContactNotes.ts",
@@ -222774,10 +222601,6 @@
    {
     "file": "src/components/bi/EmbeddableDashboards.tsx",
     "msg": "Falha ao copiar"
-   },
-   {
-    "file": "src/components/bitrix/BitrixSyncButton.tsx",
-    "msg": "O Bitrix não confirmou a gravação"
    },
    {
     "file": "src/components/carnegie/AppreciationPanel.tsx",
@@ -226832,14 +226655,6 @@
     "msg": "[${response.status}] ${detail}"
    },
    {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "msg": "Bitrix ${metodo} ${res.status}: ${corpo?.error_description ?? corpo?.error ?? "
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "msg": "Bitrix crm.${entity}.add não devolveu um id utilizável"
-   },
-   {
     "file": "supabase/functions/check-health-alerts/index.ts",
     "msg": ", contactId: t.contactId, url: t.contactId ? "
    },
@@ -226954,14 +226769,6 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "msg": "instanceName, remoteJid and message required"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "msg": "No refresh token in DB"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "msg": "OAuth: ${result.error_description}"
    },
    {
     "file": "supabase/functions/evolution-webhook/helpers.ts",
@@ -227642,10 +227449,6 @@
    {
     "file": "src/components/admin/barramento/barramentoUi.ts",
     "text": "* As RPCs sobem 42501 ('barramento: somente admin') e 22023 (regra de negócio)."
-   },
-   {
-    "file": "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
-    "text": "O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente."
    },
    {
     "file": "src/components/analytics/churn/planoPorRisco.ts",
@@ -228537,10 +228340,6 @@
    },
    {
     "file": "src/hooks/useRodizioAcoes.ts",
-    "text": "por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar."
-   },
-   {
-    "file": "src/hooks/useRodizioAcoes.ts",
     "text": "─── Diagnóstico das funções do banco (somente leitura) ─── */"
    },
    {
@@ -229306,10 +229105,6 @@
    {
     "file": "supabase/functions/automation-runner/index.ts",
     "text": "externo). Sweep percorre os contatos do usuário e avalia cada regra ativa."
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "text": "guardBody always calls req.json() so it must not be used for form-urlencoded:"
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -258040,11 +257835,6 @@
    },
    {
     "file": "src/hooks/qualidadeCadastro.regras.ts",
-    "name": "INT4_MAX",
-    "value": "2147483647"
-   },
-   {
-    "file": "src/hooks/qualidadeCadastro.regras.ts",
     "name": "APELIDO_MAX",
     "value": "100"
    },
@@ -258699,11 +258489,6 @@
     "value": "'RODIZIO_MANUAL'"
    },
    {
-    "file": "src/hooks/useRodizioAcoes.ts",
-    "name": "MAX_INT4",
-    "value": "2"
-   },
-   {
     "file": "src/hooks/useSavedAskViews.ts",
     "name": "MAX",
     "value": "20"
@@ -259282,11 +259067,6 @@
     "file": "supabase/functions/automation-runner/index.ts",
     "name": "SWEEP_TICK_MS",
     "value": "30"
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "name": "MAX_BYTES",
-    "value": "512"
    },
    {
     "file": "supabase/functions/bulk-revalidate/index.ts",
@@ -259904,12 +259684,6 @@
     "field": "status",
     "value": "error",
     "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/conexoes/ConnectionFormDialog.tsx",
-    "field": "type",
-    "value": "password",
-    "kind": "escreve"
    },
    {
     "file": "src/components/admin/conexoes/ConnectionFormDialog.tsx",
@@ -270862,60 +270636,6 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "field": "type",
-    "value": "string",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "field": "type",
-    "value": "string",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "field": "status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "field": "status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix-outbound/index.ts",
-    "field": "status",
-    "value": "success",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "field": "status",
-    "value": "ignored",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "field": "status",
-    "value": "skipped",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "field": "type",
-    "value": "call",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "field": "status",
-    "value": "success",
-    "kind": "escreve"
-   },
-   {
     "file": "supabase/functions/bulk-revalidate/index.ts",
     "field": "status",
     "value": "pending",
@@ -272174,12 +271894,6 @@
     "field": "status",
     "value": "degraded",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "field": "type",
-    "value": "PHONE",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/evolution-webhook/events.ts",
@@ -276301,9 +276015,9 @@
    },
    {
     "file": "src/hooks/qualidadeCadastro.regras.ts",
-    "name": "validarImportacaoBitrix",
+    "name": "validarImportacaoApelidos",
     "params": "texto: string",
-    "body": "const { itens, erros } = lerApelidosBitrix(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha \"id;apelido\".'); return itens;"
+    "body": "const { itens, erros } = lerApelidosParaImportacao(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha \"id;apelido\".'); return itens;"
    },
    {
     "file": "src/hooks/qualidadeCadastro.regras.ts",
@@ -276946,18 +276660,6 @@
     "name": "validarBusca",
     "params": "termo: string",
     "body": "return normalizarBusca(termo).length < 3 ? 'Digite ao menos 3 letras do nome ou do CNPJ.' : null;"
-   },
-   {
-    "file": "src/hooks/useRodizioAcoes.ts",
-    "name": "validarBitrixId",
-    "params": "texto: string",
-    "body": "const t = texto.trim(); if (!t) return 'Informe o ID da empresa no Bitrix.'; if (!/^\\d+$/.test(t)) return 'O ID do Bitrix deve conter apenas números.'; const n = Number(t); if (n < 1) return 'O ID do Bitrix deve ser maior que zero.'; if (n > MAX_INT4) return 'ID do Bitrix grande demais.'; return null;"
-   },
-   {
-    "file": "src/hooks/useRodizioAcoes.ts",
-    "name": "validarVinculoBitrix",
-    "params": "empresaId: string, texto: string, atual: number | null, confirmouTroca: boolean",
-    "body": "if (!UUID.test(empresaId.trim())) return 'Escolha a empresa.'; const erro = validarBitrixId(texto); if (erro) return erro; if (atual !== null && atual === Number(texto.trim())) return 'A empresa já está vinculada a esse ID do Bitrix.'; if (atual !== null && !confirmouTroca) return 'A empresa já tem outro ID do Bitrix. Marque a confirmação para trocar.'; return null;"
    },
    {
     "file": "src/hooks/useSalesTasks.ts",
@@ -279480,14 +279182,6 @@
    {
     "file": "supabase/functions/error-budget/index.ts",
     "line": "const cutoff = new Date(Date.now() - WINDOW_HOURS * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "line": "if (new Date(tokenData.expires_at).getTime() - Date.now() > 5 * 60 * 1000) return tokenData.access_token;"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "line": "setTimeout(() => { btn.disabled = false; }, 2000);"
    },
    {
     "file": "supabase/functions/generate-insights/index.ts",
@@ -285231,11 +284925,11 @@
    },
    {
     "file": "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
-    "name": "cartao de integracao CRM"
+    "name": "cartao de vinculo legado (Bitrix24)"
    },
    {
     "file": "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
-    "name": "mostra o id do Bitrix quando o contato ja foi enviado"
+    "name": "mostra o id legado do Bitrix quando o contato tem vinculo historico"
    },
    {
     "file": "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
@@ -294755,7 +294449,7 @@
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-    "name": "lerApelidosBitrix / validarImportacaoBitrix"
+    "name": "lerApelidosParaImportacao / validarImportacaoApelidos"
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
@@ -294767,11 +294461,7 @@
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-    "name": "deduplica por id mantendo o último"
-   },
-   {
-    "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-    "name": "aceita o limite do integer e recusa acima"
+    "name": "deduplica por id mantendo o último e aceita UUID em maiúsculas"
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
@@ -294779,11 +294469,11 @@
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-    "name": "recusa id decimal ou negativo"
+    "name": "recusa lote acima do teto"
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-    "name": "validarImportacaoBitrix lança no primeiro erro e em texto vazio"
+    "name": "validarImportacaoApelidos lança no primeiro erro e em texto vazio"
    },
    {
     "file": "src/hooks/__tests__/qualidadeCadastro.test.ts",
@@ -295248,22 +294938,6 @@
    {
     "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
     "name": "interpreta a resposta da RPC (status vem no JSON)"
-   },
-   {
-    "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
-    "name": "vínculo com o Bitrix"
-   },
-   {
-    "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
-    "name": "ID do Bitrix: inteiro positivo de até 31 bits"
-   },
-   {
-    "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
-    "name": "troca de ID exige confirmação e repetir o mesmo ID é barrado"
-   },
-   {
-    "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
-    "name": "traduz erros do Postgres"
    },
    {
     "file": "src/hooks/__tests__/rodizioAcoes.test.ts",
@@ -302558,10 +302232,6 @@
    {
     "file": "src/lib/queryErrorReporter.ts",
     "event": "updated"
-   },
-   {
-    "file": "supabase/functions/evolution-bitrix-connector/index.ts",
-    "event": "messages.upsert"
    },
    {
     "file": "supabase/functions/evolution-webhook/index.ts",
@@ -351133,10 +350803,6 @@
     "limit": "2"
    },
    {
-    "file": "supabase/functions/bitrix24-webhook/index.ts",
-    "limit": "1"
-   },
-   {
     "file": "supabase/functions/client-notifications/index.ts",
     "limit": "100"
    },
@@ -353698,7 +353364,6 @@
       "compara:src/hooks/useDashboardStats.ts",
       "compara:src/hooks/useUnifiedTimeline.ts",
       "escreve:supabase/functions/_shared/conversation-analyzer-contract_test.ts",
-      "escreve:supabase/functions/bitrix24-webhook/index.ts",
       "escreve:supabase/functions/evolution-webhook/events.ts",
       "filtra:src/hooks/usePreContactBriefing.ts"
      ],
@@ -354635,7 +354300,6 @@
       "escreve:supabase/functions/ai-writing-assistant/index.ts",
       "escreve:supabase/functions/attribution-calculator/index.ts",
       "escreve:supabase/functions/automation-runner/index.ts",
-      "escreve:supabase/functions/bitrix-outbound/index.ts",
       "escreve:supabase/functions/connection-tester/index.ts",
       "escreve:supabase/functions/conversation-analyzer/index.ts",
       "escreve:supabase/functions/conversational-search/index.ts",
@@ -354850,9 +354514,6 @@
      "error_budget_100": [
       "escreve:supabase/functions/error-budget/index.ts"
      ],
-     "PHONE": [
-      "escreve:supabase/functions/evolution-bitrix-connector/index.ts"
-     ],
      "nba_escalation": [
       "escreve:supabase/functions/smart-reminders/index.ts"
      ],
@@ -355049,8 +354710,6 @@
       "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
       "escreve:supabase/functions/_shared/fetch-utils.ts",
       "escreve:supabase/functions/_shared/sdk-runtime-contract_test.ts",
-      "escreve:supabase/functions/bitrix-outbound/index.ts",
-      "escreve:supabase/functions/bitrix24-webhook/index.ts",
       "escreve:supabase/functions/connection-tester/index.ts",
       "escreve:supabase/functions/crm-automation-monitor/index.ts",
       "escreve:supabase/functions/enrich-contacts/index.ts",
@@ -355073,7 +354732,6 @@
       "escreve:src/hooks/carteiraLoteRegras.ts",
       "escreve:src/pages/AdminDashboard.tsx",
       "escreve:supabase/functions/_shared/sdk-runtime-contract_test.ts",
-      "escreve:supabase/functions/bitrix-outbound/index.ts",
       "escreve:supabase/functions/enrich-contacts/index.ts",
       "escreve:supabase/functions/evolution-webhook/events.ts",
       "escreve:supabase/functions/incoming-webhook/index.ts",
@@ -355589,7 +355247,6 @@
      ],
      "ignored": [
       "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
-      "escreve:supabase/functions/bitrix24-webhook/index.ts",
       "escreve:supabase/functions/evolution-webhook/events.ts",
       "escreve:supabase/functions/evolution-webhook/index.ts",
       "escreve:supabase/functions/evolution-webhook/messages.ts"
@@ -355631,12 +355288,11 @@
      "identified": [
       "escreve:supabase/functions/abm-whitespace-analyzer/index.ts"
      ],
-     "skipped": [
-      "escreve:supabase/functions/bitrix24-webhook/index.ts",
-      "escreve:supabase/functions/enrich-contacts/index.ts"
-     ],
      "never": [
       "compara:supabase/functions/bulk-revalidate/index.ts"
+     ],
+     "skipped": [
+      "escreve:supabase/functions/enrich-contacts/index.ts"
      ],
      "not_found": [
       "escreve:supabase/functions/enrich-contacts/index.ts"
@@ -365046,11 +364702,6 @@
     ]
    },
    {
-    "table": "oauth_tokens",
-    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
-    "files": []
-   },
-   {
     "table": "outbox",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
@@ -365226,8 +364877,6 @@
    "supabase/functions/auto-rebatch-behavioral/index.ts",
    "supabase/functions/auto-regen-behavioral-profiles/index.ts",
    "supabase/functions/automation-runner/index.ts",
-   "supabase/functions/bitrix-outbound/index.ts",
-   "supabase/functions/bitrix24-webhook/index.ts",
    "supabase/functions/bulk-revalidate/index.ts",
    "supabase/functions/carteira-admin/index.ts",
    "supabase/functions/check-health-alerts/health_test.ts",
@@ -365261,7 +364910,6 @@
    "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/evolution-api/index.ts",
-   "supabase/functions/evolution-bitrix-connector/index.ts",
    "supabase/functions/evolution-webhook/helpers.ts",
    "supabase/functions/evolution-webhook/index.ts",
    "supabase/functions/external-data/actor-writes_test.ts",
@@ -366044,8 +365692,6 @@
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
    "automation-runner",
-   "bitrix-outbound",
-   "bitrix24-webhook",
    "check-health-alerts",
    "check-notifications",
    "client-notifications",
@@ -366053,7 +365699,6 @@
    "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
-   "evolution-bitrix-connector",
    "eventos-inbox",
    "eventos-despachante",
    "evolution-webhook",
@@ -404539,11 +404184,6 @@
    },
    {
     "kind": "rls",
-    "msg": "`oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa",
-    "where": []
-   },
-   {
-    "kind": "rls",
     "msg": "`outbox`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": [
      "src/hooks/useBarramento.ts"
@@ -404903,13 +404543,6 @@
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/_shared/queue-claim.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "supabase/functions/bitrix-outbound/index.ts"
     ]
    },
    {
@@ -405281,13 +404914,6 @@
     "msg": "função `detect_relationship_status` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/migrations/20260409230916_zapp_history_audit_fix_3_indicacao_recorrencia.sql"
-    ]
-   },
-   {
-    "kind": "webhook",
-    "msg": "edge function `evolution-bitrix-connector` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado)",
-    "where": [
-     "supabase/functions/evolution-bitrix-connector/index.ts"
     ]
    },
    {
@@ -415743,7 +415369,7 @@
   },
   "src/components/admin/conexoes/ConnectionFormDialog.tsx": {
    "path": "src/components/admin/conexoes/ConnectionFormDialog.tsx",
-   "lines": 155,
+   "lines": 149,
    "exports": [
     "function ConnectionFormDialog"
    ],
@@ -415751,11 +415377,6 @@
     ";\nimport { useConnections, type ConnectionType, type ConnectionConfig } from "
    ],
    "status_values": [
-    {
-     "field": "type",
-     "value": "password",
-     "kind": "escreve"
-    },
     {
      "field": "type",
      "value": "password",
@@ -415938,12 +415559,9 @@
   },
   "src/components/admin/conexoes/WebhookSnippetsSheet.tsx": {
    "path": "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
-   "lines": 119,
+   "lines": 112,
    "exports": [
     "function WebhookSnippetsSheet"
-   ],
-   "rule_comments": [
-    "O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente."
    ]
   },
   "src/components/admin/conexoes/webhookSnippetBuilders.test.ts": {
@@ -415964,7 +415582,7 @@
   },
   "src/components/admin/conexoes/webhookTemplates.ts": {
    "path": "src/components/admin/conexoes/webhookTemplates.ts",
-   "lines": 113,
+   "lines": 88,
    "exports": [
     "interface WebhookTemplate",
     "const WEBHOOK_TEMPLATES",
@@ -417181,16 +416799,6 @@
     "BiLayoutEditor",
     "arrastar a primeira aba para a ultima posicao reordena a lista",
     "setas continuam funcionando como alternativa ao arrastar"
-   ]
-  },
-  "src/components/bitrix/BitrixSyncButton.tsx": {
-   "path": "src/components/bitrix/BitrixSyncButton.tsx",
-   "lines": 66,
-   "exports": [
-    "function BitrixSyncButton"
-   ],
-   "errors": [
-    "O Bitrix não confirmou a gravação"
    ]
   },
   "src/components/briefing/PreContactBriefing.tsx": {
@@ -420344,8 +419952,8 @@
    "lines": 22,
    "is_test": true,
    "tests": [
-    "cartao de integracao CRM",
-    "mostra o id do Bitrix quando o contato ja foi enviado",
+    "cartao de vinculo legado (Bitrix24)",
+    "mostra o id legado do Bitrix quando o contato tem vinculo historico",
     "nao renderiza quando o contato nunca teve vinculo com o Bitrix"
    ]
   },
@@ -429817,11 +429425,11 @@
     "function GoogleMapsForm"
    ]
   },
-  "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx": {
-   "path": "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
-   "lines": 94,
+  "src/components/qualidade-cadastro/ImportarApelidosCard.tsx": {
+   "path": "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
+   "lines": 99,
    "exports": [
-    "function ImportarApelidosBitrixCard"
+    "function ImportarApelidosCard"
    ]
   },
   "src/components/qualidade-cadastro/PrevisaoMetasCard.tsx": {
@@ -430368,13 +429976,6 @@
    ],
    "errors": [
     ";\nimport { Badge } from "
-   ]
-  },
-  "src/components/rodizio-acoes/VincularBitrixCard.tsx": {
-   "path": "src/components/rodizio-acoes/VincularBitrixCard.tsx",
-   "lines": 98,
-   "exports": [
-    "function VincularBitrixCard"
    ]
   },
   "src/components/search/GlobalSearch.tsx": {
@@ -437554,7 +437155,7 @@
   },
   "src/hooks/qualidadeCadastro.regras.ts": {
    "path": "src/hooks/qualidadeCadastro.regras.ts",
-   "lines": 316,
+   "lines": 307,
    "exports": [
     "const APELIDO_MAX",
     "const LOTE_MAX",
@@ -437572,10 +437173,9 @@
     "function validarApelido",
     "type ItemApelido",
     "function montarLoteApelidos",
-    "type ItemBitrix",
-    "interface ResultadoLeituraBitrix",
-    "function lerApelidosBitrix",
-    "function validarImportacaoBitrix",
+    "interface ResultadoLeituraApelidos",
+    "function lerApelidosParaImportacao",
+    "function validarImportacaoApelidos",
     "function validarDesativacaoRede",
     "interface EntradaGoogleMaps",
     "interface PayloadGoogleMaps",
@@ -437613,10 +437213,6 @@
     }
    ],
    "params": [
-    {
-     "name": "INT4_MAX",
-     "value": "2147483647"
-    },
     {
      "name": "APELIDO_MAX",
      "value": "100"
@@ -437661,9 +437257,9 @@
      "body": "const limpo = (apelido ?? '').trim(); if (!limpo) throw new ErroDeRegra('O apelido não pode ficar vazio.'); if (limpo.length > APELIDO_MAX) { throw new ErroDeRegra(`O apelido pode ter no máximo ${APELIDO_MAX} caracteres.`); } return limpo;"
     },
     {
-     "name": "validarImportacaoBitrix",
+     "name": "validarImportacaoApelidos",
      "params": "texto: string",
-     "body": "const { itens, erros } = lerApelidosBitrix(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha \"id;apelido\".'); return itens;"
+     "body": "const { itens, erros } = lerApelidosParaImportacao(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha \"id;apelido\".'); return itens;"
     },
     {
      "name": "validarDesativacaoRede",
@@ -444345,7 +443941,7 @@
    "enums": [
     {
      "name": "ConnectionType",
-     "values": "supabase_external | bitrix24 | n8n | mcp_claude | custom"
+     "values": "supabase_external | n8n | mcp_claude | custom"
     }
    ],
    "hooks": [
@@ -456371,7 +455967,7 @@
   },
   "src/hooks/useQualidadeCadastro.ts": {
    "path": "src/hooks/useQualidadeCadastro.ts",
-   "lines": 288,
+   "lines": 257,
    "exports": [
     "function mensagemDeErro",
     "function termoSeguro",
@@ -456381,8 +455977,6 @@
     "function useBuscaContatos",
     "function useSalvarApelido",
     "function useSalvarApelidosLote",
-    "interface ResultadoImportacaoBitrix",
-    "function useImportarApelidosBitrix",
     "interface RedeSocial",
     "function useRedesSociais",
     "function useDesativarRedeSocial",
@@ -456433,7 +456027,6 @@
     "atualizar_apelido",
     "atualizar_apelidos_batch",
     "deactivate_social_media",
-    "importar_apelidos_bitrix",
     "remove_tag",
     "schedule_company_visit",
     "upsert_company_google_maps"
@@ -456458,7 +456051,6 @@
     "useBuscaContatos",
     "useSalvarApelido",
     "useSalvarApelidosLote",
-    "useImportarApelidosBitrix",
     "useRedesSociais",
     "useDesativarRedeSocial",
     "useSalvarGoogleMaps",
@@ -457938,7 +457530,7 @@
   },
   "src/hooks/useRodizioAcoes.ts": {
    "path": "src/hooks/useRodizioAcoes.ts",
-   "lines": 302,
+   "lines": 243,
    "exports": [
     "type PapelRodizio",
     "const PAPEIS_RODIZIO",
@@ -457946,9 +457538,6 @@
     "function validarRotacao",
     "function normalizarBusca",
     "function validarBusca",
-    "function validarBitrixId",
-    "function validarVinculoBitrix",
-    "function mensagemBitrix",
     "interface EstadoRotacao",
     "function avaliarAvisosRotacao",
     "const AVISO_PROTECAO",
@@ -457960,7 +457549,6 @@
     "function useBuscarClientesRodizio",
     "function useEstadoRotacao",
     "function useRotacionarCliente",
-    "function useVincularBitrix",
     "interface ItemDiagnostico",
     "type SituacaoItem",
     "function classificarStatus",
@@ -457979,17 +457567,11 @@
     {
      "table": "customer_rotation_state",
      "op": "select"
-    },
-    {
-     "table": "companies",
-     "op": "select"
     }
    ],
    "table_cols": {
     "companies": [
-     "bitrix_company_id",
-     "deleted_at",
-     "id"
+     "deleted_at"
     ],
     "customers": [
      "company_id",
@@ -458016,7 +457598,6 @@
    "rpc": [
     "rodizio_closer_rotacionar_cliente",
     "rodizio_sdr_rotacionar_cliente",
-    "sync_bitrix_company",
     "validar_functions_implementacao"
    ],
    "zod": [
@@ -458042,10 +457623,6 @@
     {
      "name": "MOTIVO_PADRAO",
      "value": "'RODIZIO_MANUAL'"
-    },
-    {
-     "name": "MAX_INT4",
-     "value": "2"
     }
    ],
    "status_values": [
@@ -458092,7 +457669,6 @@
    ],
    "rule_comments": [
     "* Texto digitado vira filtro seguro para `or(...ilike...)`: tira vírgula, parênteses, curingas; mínimo 3 caracteres. */",
-    "por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar.",
     "─── Diagnóstico das funções do banco (somente leitura) ─── */"
    ],
    "hooks": [
@@ -458100,7 +457676,6 @@
     "useBuscarClientesRodizio",
     "useEstadoRotacao",
     "useRotacionarCliente",
-    "useVincularBitrix",
     "useDiagnosticoFunctions"
    ],
    "calc_fns": [
@@ -458113,16 +457688,6 @@
      "name": "validarBusca",
      "params": "termo: string",
      "body": "return normalizarBusca(termo).length < 3 ? 'Digite ao menos 3 letras do nome ou do CNPJ.' : null;"
-    },
-    {
-     "name": "validarBitrixId",
-     "params": "texto: string",
-     "body": "const t = texto.trim(); if (!t) return 'Informe o ID da empresa no Bitrix.'; if (!/^\\d+$/.test(t)) return 'O ID do Bitrix deve conter apenas números.'; const n = Number(t); if (n < 1) return 'O ID do Bitrix deve ser maior que zero.'; if (n > MAX_INT4) return 'ID do Bitrix grande demais.'; return null;"
-    },
-    {
-     "name": "validarVinculoBitrix",
-     "params": "empresaId: string, texto: string, atual: number | null, confirmouTroca: boolean",
-     "body": "if (!UUID.test(empresaId.trim())) return 'Escolha a empresa.'; const erro = validarBitrixId(texto); if (erro) return erro; if (atual !== null && atual === Number(texto.trim())) return 'A empresa já está vinculada a esse ID do Bitrix.'; if (atual !== null && !confirmouTroca) return 'A empresa já tem outro ID do Bitrix. Marque a confirmação para trocar.'; return null;"
     }
    ],
    "pagination": [
@@ -464251,7 +463816,7 @@
   },
   "src/hooks/__tests__/qualidadeCadastro.test.ts": {
    "path": "src/hooks/__tests__/qualidadeCadastro.test.ts",
-   "lines": 265,
+   "lines": 262,
    "is_test": true,
    "params": [
     {
@@ -464272,14 +463837,13 @@
     "recusa id que não é UUID (o banco derrubaria o lote todo)",
     "recusa apelido acima do limite",
     "recusa lote acima do teto",
-    "lerApelidosBitrix / validarImportacaoBitrix",
+    "lerApelidosParaImportacao / validarImportacaoApelidos",
     "lê ; , e tab, ignora linhas em branco e cabeçalho",
     "mantém o separador dentro do apelido",
-    "deduplica por id mantendo o último",
-    "aceita o limite do integer e recusa acima",
+    "deduplica por id mantendo o último e aceita UUID em maiúsculas",
     "aponta linhas inválidas com o número da linha",
-    "recusa id decimal ou negativo",
-    "validarImportacaoBitrix lança no primeiro erro e em texto vazio",
+    "recusa lote acima do teto",
+    "validarImportacaoApelidos lança no primeiro erro e em texto vazio",
     "validarDesativacaoRede",
     "aceita empresa/contato e plataformas do enum",
     "recusa tipo, id e plataforma inválidos",
@@ -464437,7 +464001,7 @@
   },
   "src/hooks/__tests__/rodizioAcoes.test.ts": {
    "path": "src/hooks/__tests__/rodizioAcoes.test.ts",
-   "lines": 85,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "rodízio avulso",
@@ -464445,10 +464009,6 @@
     "busca: limpa caracteres de filtro e exige 3 letras",
     "avisos espelham o motor",
     "interpreta a resposta da RPC (status vem no JSON)",
-    "vínculo com o Bitrix",
-    "ID do Bitrix: inteiro positivo de até 31 bits",
-    "troca de ID exige confirmação e repetir o mesmo ID é barrado",
-    "traduz erros do Postgres",
     "diagnóstico de funções",
     "classifica o veredito em texto do banco",
     "resume por situação"
@@ -466014,7 +465574,7 @@
     "function getCircuitBreaker"
    ],
    "external_urls": [
-    "https://api.bitrix24.com/..."
+    "https://api.externa.com.br/..."
    ],
    "enums": [
     {
@@ -469111,7 +468671,7 @@
   },
   "src/pages/AdminConexoes.tsx": {
    "path": "src/pages/AdminConexoes.tsx",
-   "lines": 174,
+   "lines": 172,
    "exports": [
     "function AdminConexoes"
    ]
@@ -470077,7 +469637,7 @@
   },
   "src/pages/ContatoDetalhe.tsx": {
    "path": "src/pages/ContatoDetalhe.tsx",
-   "lines": 494,
+   "lines": 491,
    "exports": [
     "default ContatoDetalhe"
    ],
@@ -470301,7 +469861,7 @@
   },
   "src/pages/EmpresaDetalhe.tsx": {
    "path": "src/pages/EmpresaDetalhe.tsx",
-   "lines": 411,
+   "lines": 406,
    "exports": [
     "default EmpresaDetalhe"
    ],
@@ -471897,7 +471457,7 @@
   },
   "src/pages/RodizioAcoes.tsx": {
    "path": "src/pages/RodizioAcoes.tsx",
-   "lines": 35,
+   "lines": 32,
    "exports": [
     "function RodizioAcoes"
    ]
@@ -479595,129 +479155,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/bitrix-outbound/index.ts": {
-   "path": "supabase/functions/bitrix-outbound/index.ts",
-   "lines": 201,
-   "exports": [
-    "function camposDoContato",
-    "function camposDaEmpresa"
-   ],
-   "tables": [
-    {
-     "table": "sync_log",
-     "op": "insert"
-    },
-    {
-     "table": "sync_log",
-     "op": "insert"
-    },
-    {
-     "table": "sync_log",
-     "op": "insert"
-    }
-   ],
-   "dyn_from": 2,
-   "env": [
-    "BITRIX_WEBHOOK_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "Bitrix ${metodo} ${res.status}: ${corpo?.error_description ?? corpo?.error ?? ",
-    "Bitrix crm.${entity}.add não devolveu um id utilizável"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "string",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "string",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "MKT-045: saida do Singu para o Bitrix24. A sincronizacao Bitrix -> Singu ja existia e populou quase tudo: em 01/12/2026 havia 4.446 de 4.729 contatos com `bitrix_contact_id` e 49.436 de 57.475 empresas com `bitrix_company_id`. O que nunca existiu foi a volta — contato ou empresa criado dentro do Sin …",
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix24-webhook/index.ts": {
-   "path": "supabase/functions/bitrix24-webhook/index.ts",
-   "lines": 188,
-   "tables": [
-    {
-     "table": "contacts",
-     "op": "select"
-    },
-    {
-     "table": "interactions",
-     "op": "insert,select"
-    }
-   ],
-   "table_cols": {
-    "contacts": [
-     "company_id",
-     "first_name",
-     "id",
-     "last_name",
-     "user_id"
-    ]
-   },
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "MAX_BYTES",
-     "value": "512"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "ignored",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "skipped",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "call",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "escreve"
-    }
-   ],
-   "rule_comments": [
-    "guardBody always calls req.json() so it must not be used for form-urlencoded:"
-   ],
-   "pagination": [
-    "1"
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/bulk-revalidate/index.ts": {
    "path": "supabase/functions/bulk-revalidate/index.ts",
    "lines": 206,
@@ -480502,7 +479939,7 @@
   },
   "supabase/functions/connection-tester/index.ts": {
    "path": "supabase/functions/connection-tester/index.ts",
-   "lines": 216,
+   "lines": 205,
    "tables": [
     {
      "table": "connection_test_logs",
@@ -482405,69 +481842,6 @@
    ],
    "side_effects": [
     "sendWhatsAppAudio"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/functions/evolution-bitrix-connector/index.ts": {
-   "path": "supabase/functions/evolution-bitrix-connector/index.ts",
-   "lines": 487,
-   "tables": [
-    {
-     "table": "connector_log",
-     "op": "insert"
-    },
-    {
-     "table": "oauth_tokens",
-     "op": "select"
-    },
-    {
-     "table": "oauth_tokens",
-     "op": "upsert"
-    }
-   ],
-   "table_cols": {
-    "oauth_tokens": [
-     "access_token",
-     "expires_at",
-     "refresh_token",
-     "service"
-    ]
-   },
-   "external_urls": [
-    "https://oauth.bitrix.info/oauth/token/…"
-   ],
-   "env": [
-    "BITRIX_APPLICATION_TOKEN",
-    "BITRIX_CLIENT_ID",
-    "BITRIX_CLIENT_SECRET",
-    "BITRIX_PORTAL_URL",
-    "BITRIX_WEBHOOK_URL",
-    "EVOLUTION_API_KEY",
-    "EVOLUTION_API_URL",
-    "EVOLUTION_BITRIX_CONNECTOR_URL",
-    "EVOLUTION_INSTANCE_NAME",
-    "EVOLUTION_WEBHOOK_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "No refresh token in DB",
-    "OAuth: ${result.error_description}"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "PHONE",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "eslint-disable max-lines -- roteador de webhook da Evolution com um handler por rota; a edge e publicada como arquivo unico.",
-   "temporal": [
-    "if (new Date(tokenData.expires_at).getTime() - Date.now() > 5 * 60 * 1000) return tokenData.access_token;",
-    "setTimeout(() => { btn.disabled = false; }, 2000);"
-   ],
-   "webhook_events": [
-    "messages.upsert"
    ],
    "uses_service_role": true
   },
@@ -497419,10 +496793,49 @@
   }
  },
  "git": {
-  "sha": "1a275467be3829a0a7ea2438c6a2eaa9022ac18f",
+  "sha": "dbe2676134724b06e19cb3a3c0584efb77413b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "dbe2676",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
+    "files": [
+     "scripts/docs/citacoes-baseline.json",
+     "scripts/migration/functions/deploy-all.sh",
+     "src/components/admin/adminTools.ts",
+     "src/components/admin/conexoes/ConnectionFormDialog.tsx",
+     "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
+     "src/components/admin/conexoes/webhookTemplates.ts",
+     "src/components/bitrix/BitrixSyncButton.tsx",
+     "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
+     "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
+     "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
+     "src/components/rodizio-acoes/VincularBitrixCard.tsx",
+     "src/hooks/__tests__/qualidadeCadastro.test.ts",
+     "src/hooks/__tests__/rodizioAcoes.test.ts",
+     "src/hooks/qualidadeCadastro.regras.ts",
+     "src/hooks/useConnections.ts",
+     "src/hooks/useQualidadeCadastro.ts",
+     "src/hooks/useRodizioAcoes.ts",
+     "src/lib/circuitBreaker.ts",
+     "src/pages/AdminConexoes.tsx",
+     "src/pages/AdminKnowledgeExport.tsx",
+     "src/pages/ContatoDetalhe.tsx",
+     "src/pages/EmpresaDetalhe.tsx",
+     "src/pages/Leads.tsx",
+     "src/pages/QualidadeCadastral.tsx",
+     "src/pages/QualidadeCadastro.tsx",
+     "src/pages/RodizioAcoes.tsx",
+     "supabase/config.toml",
+     "supabase/functions/bitrix-outbound/index.ts",
+     "supabase/functions/bitrix24-webhook/index.ts",
+     "supabase/functions/connection-tester/index.ts",
+     "supabase/functions/evolution-bitrix-connector/index.ts"
+    ]
+   },
    {
     "sha": "1a27546",
     "date": "2026-12-21",
@@ -497844,20 +497257,27 @@
     "files": [
      "supabase/migrations/20261216234000_alinha_policies_com_a_producao.sql"
     ]
-   },
-   {
-    "sha": "e2c58cc",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(banco): alinha o corpo de 13 funções com a produção (#879)",
-    "files": [
-     "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
+    "scripts/docs/citacoes-baseline.json",
+    3
+   ],
+   [
     "src/pages/EmpresaDetalhe.tsx",
+    3
+   ],
+   [
+    "src/components/admin/adminTools.ts",
+    2
+   ],
+   [
+    "src/pages/ContatoDetalhe.tsx",
+    2
+   ],
+   [
+    "src/pages/Leads.tsx",
     2
    ],
    [
@@ -497893,47 +497313,31 @@
     2
    ],
    [
-    "scripts/docs/citacoes-baseline.json",
-    2
-   ],
-   [
     "src/app/lazyPages.tsx",
     2
    ],
    [
-    "src/components/commercial-history/ComprasOrcamentosCard.tsx",
+    "scripts/migration/functions/deploy-all.sh",
     1
    ],
    [
-    "src/components/company-detail/CompanyCommercialTab.tsx",
+    "src/components/admin/conexoes/ConnectionFormDialog.tsx",
     1
    ],
    [
-    "src/components/company-detail/ComprasFornecedorCard.tsx",
+    "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
     1
    ],
    [
-    "src/components/contact-detail/ContactCommercialTab.tsx",
+    "src/components/admin/conexoes/webhookTemplates.ts",
     1
    ],
    [
-    "src/hooks/useComprasFornecedor.test.ts",
+    "src/components/bitrix/BitrixSyncButton.tsx",
     1
    ],
    [
-    "src/hooks/useComprasFornecedor.ts",
-    1
-   ],
-   [
-    "src/hooks/useComprasOrcamentos.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useComprasOrcamentos.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+    "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
     1
    ]
   ]

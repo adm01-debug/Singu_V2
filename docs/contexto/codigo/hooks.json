@@ -10534,14 +10534,13 @@
     "useBuscaContatos",
     "useBuscaEmpresas",
     "useDesativarRedeSocial",
-    "useImportarApelidosBitrix",
     "useRedesSociais",
     "useRemoverTagEmpresa",
     "useSalvarApelido",
     "useSalvarApelidosLote",
     "useSalvarGoogleMaps"
    ],
-   "linhas": 288,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "companies",
@@ -10553,7 +10552,6 @@
     "atualizar_apelido",
     "atualizar_apelidos_batch",
     "deactivate_social_media",
-    "importar_apelidos_bitrix",
     "remove_tag",
     "schedule_company_visit",
     "upsert_company_google_maps"
@@ -10572,7 +10570,7 @@
     "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
     "src/components/qualidade-cadastro/EmpresaCard.tsx",
     "src/components/qualidade-cadastro/GoogleMapsForm.tsx",
-    "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
+    "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
     "src/components/qualidade-cadastro/RedesSociaisCard.tsx",
     "src/components/qualidade-cadastro/SeletorEntidade.tsx",
     "src/hooks/useQualidadeOperacao.ts"
@@ -11433,10 +11431,9 @@
     "useBuscarEmpresas",
     "useDiagnosticoFunctions",
     "useEstadoRotacao",
-    "useRotacionarCliente",
-    "useVincularBitrix"
+    "useRotacionarCliente"
    ],
-   "linhas": 302,
+   "linhas": 243,
    "dominio": "hooks",
    "tabelas": [
     "companies",
@@ -11446,7 +11443,6 @@
    "rpcs": [
     "rodizio_closer_rotacionar_cliente",
     "rodizio_sdr_rotacionar_cliente",
-    "sync_bitrix_company",
     "validar_functions_implementacao"
    ],
    "edges": [],
@@ -11457,11 +11453,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/rodizio-acoes/DiagnosticoFuncoesCard.tsx",
-    "src/components/rodizio-acoes/RotacionarClienteCard.tsx",
-    "src/components/rodizio-acoes/VincularBitrixCard.tsx"
+    "src/components/rodizio-acoes/RotacionarClienteCard.tsx"
    ],
    "coberto_por_testes": 1
   },

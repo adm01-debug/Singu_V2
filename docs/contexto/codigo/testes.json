@@ -2804,11 +2804,11 @@
   {
    "arquivo": "src/hooks/__tests__/qualidadeCadastro.test.ts",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 262,
    "testa": [
     "src/hooks/qualidadeCadastro.regras.ts"
    ],
-   "casos": 39
+   "casos": 38
   },
   {
    "arquivo": "src/hooks/__tests__/recalculos.test.ts",
@@ -2875,11 +2875,11 @@
   {
    "arquivo": "src/hooks/__tests__/rodizioAcoes.test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 62,
    "testa": [
     "src/hooks/useRodizioAcoes.ts"
    ],
-   "casos": 9
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/rodizioERfm.test.ts",
@@ -5769,8 +5769,6 @@
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
    "automation-runner",
-   "bitrix-outbound",
-   "bitrix24-webhook",
    "bulk-revalidate",
    "carteira-admin",
    "check-health-alerts",
@@ -5808,7 +5806,6 @@
    "eventos-despachante",
    "eventos-inbox",
    "evolution-api",
-   "evolution-bitrix-connector",
    "evolution-webhook",
    "ficha360-conversation-summary",
    "firecrawl-scrape",

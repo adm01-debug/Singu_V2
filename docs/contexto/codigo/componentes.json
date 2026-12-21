@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1294,
+ "total": 1292,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -1294,7 +1294,7 @@
     "ConnectionFormDialog"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 149,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnections"
@@ -1470,7 +1470,7 @@
     "WebhookSnippetsSheet"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 112,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -3088,20 +3088,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixSyncButton.tsx",
-   "exports": [
-    "BitrixSyncButton"
-   ],
-   "export_default": null,
-   "linhas": 66,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
    "orfao": false
   },
   {
@@ -15011,15 +14997,15 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
+   "arquivo": "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
    "exports": [
-    "ImportarApelidosBitrixCard"
+    "ImportarApelidosCard"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 99,
    "dominio": "components/qualidade-cadastro",
    "hooks_locais": [
-    "useImportarApelidosBitrix"
+    "useSalvarApelidosLote"
    ],
    "tabelas": [],
    "edges": [],
@@ -15655,23 +15641,6 @@
     "useDefinirTetoRodizio",
     "useHistoricoTetos",
     "useRodizioTetos"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/rodizio-acoes/VincularBitrixCard.tsx",
-   "exports": [
-    "VincularBitrixCard"
-   ],
-   "export_default": null,
-   "linhas": 98,
-   "dominio": "components/rodizio-acoes",
-   "hooks_locais": [
-    "useBuscarEmpresas",
-    "useVincularBitrix"
    ],
    "tabelas": [],
    "edges": [],
@@ -17249,7 +17218,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 662,
+   "usado_por": 661,
    "orfao": false
   },
   {
@@ -17264,7 +17233,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 718,
+   "usado_por": 716,
    "orfao": false
   },
   {
@@ -17299,7 +17268,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 743,
+   "usado_por": 742,
    "orfao": false
   },
   {
@@ -17564,7 +17533,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 314,
    "orfao": false
   },
   {
@@ -17606,7 +17575,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 251,
    "orfao": false
   },
   {
@@ -18942,7 +18911,7 @@
     "AdminConexoes"
    ],
    "export_default": "AdminConexoes",
-   "linhas": 174,
+   "linhas": 172,
    "dominio": "pages",
    "hooks_locais": [
     "useConnections",
@@ -19796,7 +19765,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 494,
+   "linhas": 491,
    "dominio": "pages",
    "hooks_locais": [
     "useCompanies",
@@ -20108,7 +20077,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 411,
+   "linhas": 406,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -21517,7 +21486,7 @@
     "RodizioAcoes"
    ],
    "export_default": "RodizioAcoes",
-   "linhas": 35,
+   "linhas": 32,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

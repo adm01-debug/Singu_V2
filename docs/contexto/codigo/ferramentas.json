@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2833)",
+   "TypeScript (2828)",
    "SQL (1544)",
    "Markdown (195)",
    "Shell (155)",
@@ -986,11 +986,6 @@
   ],
   "usadas_nas_edges": [
    "APP_PUBLIC_URL",
-   "BITRIX_APPLICATION_TOKEN",
-   "BITRIX_CLIENT_ID",
-   "BITRIX_CLIENT_SECRET",
-   "BITRIX_PORTAL_URL",
-   "BITRIX_WEBHOOK_URL",
    "CRON_SECRET",
    "DEEPSEEK_API_KEY",
    "DUAL_WRITE_TABLES",
@@ -1000,9 +995,7 @@
    "ERP_SUPABASE_URL",
    "EVOLUTION_API_KEY",
    "EVOLUTION_API_URL",
-   "EVOLUTION_BITRIX_CONNECTOR_URL",
    "EVOLUTION_INSTANCE_NAME",
-   "EVOLUTION_WEBHOOK_SECRET",
    "EXTERNAL_SUPABASE_ANON_KEY",
    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
    "EXTERNAL_SUPABASE_URL",
@@ -1319,10 +1312,6 @@
     "arquivos": 1
    },
    {
-    "host": "api.bitrix24.com",
-    "arquivos": 1
-   },
-   {
     "host": "api.deepseek.com",
     "arquivos": 1
    },
@@ -1471,10 +1460,6 @@
     "arquivos": 1
    },
    {
-    "host": "oauth.bitrix.info",
-    "arquivos": 1
-   },
-   {
     "host": "outro-projeto-promo-brindes-2027.vercel.app",
     "arquivos": 1
    },
@@ -1555,10 +1540,6 @@
     "arquivos": 1
    },
    {
-    "host": "suaempresa.bitrix24.com.br",
-    "arquivos": 1
-   },
-   {
     "host": "tnnnlkbymytvtqngbbqh.supabase.co",
     "arquivos": 1
    },
@@ -1616,19 +1597,13 @@
    }
   ],
   "env_de_integracao": [
-   "BITRIX_APPLICATION_TOKEN",
-   "BITRIX_CLIENT_ID",
-   "BITRIX_CLIENT_SECRET",
-   "BITRIX_WEBHOOK_URL",
    "CRON_SECRET",
    "DEEPSEEK_API_KEY",
    "ELEVENLABS_API_KEY",
    "ENRICHLAYER_API_KEY",
    "EVOLUTION_API_KEY",
    "EVOLUTION_API_URL",
-   "EVOLUTION_BITRIX_CONNECTOR_URL",
    "EVOLUTION_INSTANCE_NAME",
-   "EVOLUTION_WEBHOOK_SECRET",
    "FIRECRAWL_API_KEY",
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
@@ -1643,8 +1618,6 @@
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
    "automation-runner",
-   "bitrix-outbound",
-   "bitrix24-webhook",
    "check-health-alerts",
    "check-notifications",
    "client-notifications",
@@ -1655,7 +1628,6 @@
    "dual-write-proxy",
    "eventos-despachante",
    "eventos-inbox",
-   "evolution-bitrix-connector",
    "evolution-webhook",
    "forecast-snapshot-cron",
    "form-submit-handler",

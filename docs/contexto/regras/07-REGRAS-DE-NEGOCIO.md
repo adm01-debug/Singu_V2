@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a275467be` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbe2676134` · branch `main` · 2026-12-21 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1628,7 +1628,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `ISTJ` | escreve | `src/types/mbti.ts` |
 | `type` | `ISTP` | escreve | `src/types/mbti.ts` |
 | `type` | `NUMERIC` | escreve | `src/pages/AdminFieldMapping.tsx` |
-| `type` | `PHONE` | escreve | `supabase/functions/evolution-bitrix-connector/index.ts` |
 | `type` | `PUSH_SUBSCRIPTION_CHANGED` | compara, escreve | `public/sw-push.js`<br>`src/hooks/useNotifications.ts` |
 | `type` | `RELATIVE` | escreve | `src/hooks/useEntity360.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1664,7 +1663,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `brain_shift` | escreve | `src/components/neuromarketing/NeuroAlerts.tsx` |
 | `type` | `breakthrough` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `button` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>… +7 |
+| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>… +6 |
 | `type` | `caring` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `celebration` | compara | `public/sw-push.js` |
 | `type` | `challenge_overcome` | escreve | `src/data/carnegieProgressCelebration.ts` |
@@ -1841,7 +1840,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `step_completed` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `stimulus` | compara, escreve | `src/components/neuromarketing/NeuroABTracker.tsx`<br>`src/components/neuromarketing/NeuroTooltipSystem.tsx` |
 | `type` | `strategic` | compara | `src/components/neuromarketing/PainClaimGainBuilder.tsx` |
-| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/automation.ts`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>… +50 |
+| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/automation.ts`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>… +49 |
 | `type` | `subtle` | compara | `src/hooks/useSuccessCelebration.ts` |
 | `type` | `support` | compara, escreve | `src/data/carnegieEmpathyTemplates.ts`<br>`src/hooks/useCoalitionDetection.ts` |
 | `type` | `supporter` | compara | `src/components/analytics/churn/ChurnHelpers.tsx` |
@@ -1906,7 +1905,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +261 linhas — lista completa em `context.json` | | | |
+| `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Forecasting.tsx`<br>… +1 |
+| … +260 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2068,7 +2068,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SituacaoOrcamento | convertido \| aberto \| vencido | `src/hooks/useComprasOrcamentos.ts` |
 | AnomalyType | error_spike \| latency_degradation \| suspicious_window \| volume_drop \| volume_spike \| schema_drift | `src/hooks/useConnectionAnomalies.ts` |
 | AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useConnectionAnomalies.ts` |
-| ConnectionType | supabase_external \| bitrix24 \| n8n \| mcp_claude \| custom | `src/hooks/useConnections.ts` |
+| ConnectionType | supabase_external \| n8n \| mcp_claude \| custom | `src/hooks/useConnections.ts` |
 | NOTE_TYPES | { value: 'quick', label: 'Rápida' }, { value: 'meeting', label: 'Reunião' }, { value: 'call', label: 'Ligação' }, { value: 'insight', label: 'Insight' }, | `src/hooks/useContactNotes.ts` |
 | StatusProposta | rascunho \| enviada \| visualizada \| aceita \| rejeitada \| expirada | `src/hooks/useContactProposals.ts` |
 | TrendDirection | up \| stable \| down | `src/hooks/useContactSentimentTrend.ts` |
@@ -4062,9 +4062,9 @@ _nenhum item encontrado_
   ```
   const limpo = (apelido ?? '').trim(); if (!limpo) throw new ErroDeRegra('O apelido não pode ficar vazio.'); if (limpo.length > APELIDO_MAX) { throw new ErroDeRegra(`O apelido pode ter no máximo ${APELIDO_MAX} caracteres.`); } return limpo;
   ```
-- **validarImportacaoBitrix(texto: string)** — `src/hooks/qualidadeCadastro.regras.ts`
+- **validarImportacaoApelidos(texto: string)** — `src/hooks/qualidadeCadastro.regras.ts`
   ```
-  const { itens, erros } = lerApelidosBitrix(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha "id;apelido".'); return itens;
+  const { itens, erros } = lerApelidosParaImportacao(texto); if (erros.length > 0) throw new ErroDeRegra(erros[0]); if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha "id;apelido".'); return itens;
   ```
 - **validarDesativacaoRede(entrada: { tipo: string; entidadeId: string; plataforma: string; })** — `src/hooks/qualidadeCadastro.regras.ts`
   ```
@@ -4493,14 +4493,6 @@ _nenhum item encontrado_
 - **validarBusca(termo: string)** — `src/hooks/useRodizioAcoes.ts`
   ```
   return normalizarBusca(termo).length < 3 ? 'Digite ao menos 3 letras do nome ou do CNPJ.' : null;
-  ```
-- **validarBitrixId(texto: string)** — `src/hooks/useRodizioAcoes.ts`
-  ```
-  const t = texto.trim(); if (!t) return 'Informe o ID da empresa no Bitrix.'; if (!/^\d+$/.test(t)) return 'O ID do Bitrix deve conter apenas números.'; const n = Number(t); if (n < 1) return 'O ID do Bitrix deve ser maior que zero.'; if (n > MAX_INT4) return 'ID do Bitrix grande demais.'; return null;
-  ```
-- **validarVinculoBitrix(empresaId: string, texto: string, atual: number | null, confirmouTroca: boolean)** — `src/hooks/useRodizioAcoes.ts`
-  ```
-  if (!UUID.test(empresaId.trim())) return 'Escolha a empresa.'; const erro = validarBitrixId(texto); if (erro) return erro; if (atual !== null && atual === Number(texto.trim())) return 'A empresa já está vinculada a esse ID do Bitrix.'; if (atual !== null && !confirmouTroca) return 'A empresa já tem outro ID do Bitrix. Marque a confirmação para trocar.'; return null;
   ```
 - **validarTarefa(t: TarefaInput, hoje: string)** — `src/hooks/useSalesTasks.ts`
   ```
@@ -5326,7 +5318,6 @@ _nenhum item encontrado_
 | `BUSCA_TAMANHO_PAGINA` | `25` | `src/hooks/parceirosRotinasRegras.ts` |
 | `BUSCA_LIMITE_MAXIMO` | `100` | `src/hooks/parceirosRotinasRegras.ts` |
 | `BUSCA_TERMO_MAX` | `100` | `src/hooks/parceirosRotinasRegras.ts` |
-| `INT4_MAX` | `2147483647` | `src/hooks/qualidadeCadastro.regras.ts` |
 | `APELIDO_MAX` | `100` | `src/hooks/qualidadeCadastro.regras.ts` |
 | `LOTE_MAX` | `500` | `src/hooks/qualidadeCadastro.regras.ts` |
 | `DURACAO_VISITA_MIN` | `5` | `src/hooks/qualidadeCadastro.regras.ts` |
@@ -5458,7 +5449,6 @@ _nenhum item encontrado_
 | `CINCO_MIN` | `5` | `src/hooks/useReportWidgets.ts` |
 | `CHAVE` | `'resumo-operacional'` | `src/hooks/useResumoOperacional.ts` |
 | `MOTIVO_PADRAO` | `'RODIZIO_MANUAL'` | `src/hooks/useRodizioAcoes.ts` |
-| `MAX_INT4` | `2` | `src/hooks/useRodizioAcoes.ts` |
 | `MAX` | `20` | `src/hooks/useSavedAskViews.ts` |
 | `STALE` | `60` | `src/hooks/useScoreAutomations.ts` |
 | `STATUS_COM_DADOS` | `'OK'` | `src/hooks/useSinguReadiness.ts` |
@@ -5519,7 +5509,9 @@ _nenhum item encontrado_
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
-| … +115 linhas — lista completa em `context.json` | | |
+| `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
+| `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
+| … +112 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5825,7 +5817,7 @@ _nenhum item encontrado_
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
-| … +348 linhas — lista completa em `context.json` | |
+| … +346 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6131,7 +6123,7 @@ _nenhum item encontrado_
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6371,7 +6363,6 @@ _nenhum item encontrado_
 | ; import { Button } from  | `src/components/avaliacao-parceiros/SuspenderDialog.tsx` |
 | Mantenha ao menos uma aba vis\u00edvel | `src/components/bi/BiLayoutEditor.tsx` |
 | Falha ao copiar | `src/components/bi/EmbeddableDashboards.tsx` |
-| O Bitrix não confirmou a gravação | `src/components/bitrix/BitrixSyncButton.tsx` |
 | Não foi possível copiar | `src/components/carnegie/AppreciationPanel.tsx` |
 | Nao foi possivel copiar | `src/components/carnegie/CarnegieExtendedLibrary.tsx` |
 | Não foi possível copiar | `src/components/carnegie/FaceSavingPanel.tsx` |
@@ -6437,7 +6428,8 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1098 linhas — lista completa em `context.json` | |
+| Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
+| … +1093 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6481,7 +6473,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5356 testes em 477 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5351 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6503,7 +6495,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/carteiraLote.test.ts` | 52 | seleção em lote · remove duplicados, vazios e ids inválidos · exige ao menos uma empresa · aceita exatamente o limite e recusa acima dele … |
 | `src/data/__tests__/carnegieDataIntegrity.test.ts` | 51 | Face Saving Techniques · has at least 8 techniques · covers multiple scenarios · every technique has DISC variations … |
 | `src/__tests__/e2e-regression-suite.test.ts` | 49 | Route & Page Integrity · AppRoutes.tsx exists and is valid · AppRoutes.tsx imports React Router · AppRoutes.tsx has route definitions … |
-| `src/hooks/__tests__/qualidadeCadastro.test.ts` | 49 | validarApelido · apara espaços · aceita exatamente 100 caracteres · recusa vazio, só espaços e nulo … |
+| `src/hooks/__tests__/qualidadeCadastro.test.ts` | 48 | validarApelido · apara espaços · aceita exatamente 100 caracteres · recusa vazio, só espaços e nulo … |
 | `src/__tests__/integration/data-validation.test.ts` | 46 | Data Validation Integration · CNPJ Validation · accepts valid formatted CNPJ · 11.222.333/0001-81 … |
 | `src/data/__tests__/carnegieEagerWantNobleCauses.test.ts` | 43 | Eager Wants: Data Integrity · has exactly 8 desire categories · covers all 8 categories · unique IDs … |
 | `src/data/__tests__/carnegieModules.test.ts` | 40 | Carnegie Criticism Detector · has at least 3 criticism types · all types have required fields · all types have valid severity … |
@@ -6611,7 +6603,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/gatilhosMedidos.test.tsx` | 12 | useRegistrarUsoDeGatilho · nasce pendente com os dois booleanos em false, não null · quando o desfecho já é conhecido, grava o resultado derivado · texto em branco não vira string vazia no banco … |
 | `src/hooks/__tests__/historicoModelosRelatorios.test.tsx` | 12 | useHistoricoDaEntidade · usa o retorno da função quando ela traz linhas e não toca no log · cai para o log vivo quando a função volta vazia, e marca que caiu · sem linha em nenhum dos dois caminhos, não marca desvio … |
 | `src/hooks/__tests__/proposal-actions-contract.test.ts` | 12 | montarArgsCriarProposta · usa apenas nomes de argumento que a RPC aceita · nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige · aplica os padrões da RPC quando o formulário vem vazio … |
-| `src/hooks/__tests__/rodizioAcoes.test.ts` | 12 | rodízio avulso · valida cliente e motivo · busca: limpa caracteres de filtro e exige 3 letras · avisos espelham o motor … |
 | `src/hooks/__tests__/sistemaAdmin.test.ts` | 12 | rotinas do sistema (admin) · inteiro dentro da faixa · limpeza só com a palavra de confirmação · estoque: produto, variação diferente de zero e motivo … |
 | `src/lib/externalData.contract.test.ts` | 12 | escrita versionada distingue conflito de versão de transação abortada · permite nova tentativa com a mesma versão após %s · preserva metadados do CONCURRENT_EDIT estruturado · preserva o marcador legado sem JSON … |
 | `src/lib/__tests__/validation-schemas.test.ts` | 12 | Validation Schemas Excellence · emailSchema · should validate a valid email · should normalize email to lowercase and trimmed … |
@@ -6688,6 +6679,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/companyQuickActionsHooks.test.tsx` | 8 | ações rápidas da empresa (comportamento) · lê tags e status da empresa · empresa sem tags e sem status cai no padrão · registra ligação, e-mail, visita e agendamento nas RPCs certas … |
 | `src/hooks/__tests__/dashboardInteractionTotals.test.ts` | 8 | agregarTopCompanies · soma as interações reais da view por empresa e ordena pela soma · calcula a média de score só sobre quem tem score · devolve score 0 quando nenhum contato da empresa tem score … |
 | `src/hooks/__tests__/perfilVendedorERapport.test.tsx` | 8 | useSalvarMeuPerfilDisc · desliga a vigente ANTES de inserir a nova · deriva primário e secundário dos scores e grava o método da tabela do vendedor · espelha a letra no nlp_profile preservando vakProfile e metaprograms … |
+| `src/hooks/__tests__/rodizioAcoes.test.ts` | 8 | rodízio avulso · valida cliente e motivo · busca: limpa caracteres de filtro e exige 3 letras · avisos espelham o motor … |
 | `src/hooks/__tests__/rodizioERfm.test.ts` | 8 | chave geral do rodízio · só o texto  · interpreta sucesso com e sem trava · traduz os erros de regra do banco … |
 | `src/hooks/__tests__/teamDashboardDeals.test.ts` | 8 | negócios do painel do time · pipeline soma todo negócio em jogo: aberto, negociando e proposta · ganho soma só status ganho · perdido e arquivado ficam fora das duas somas … |
 | `src/hooks/__tests__/trilhaAtividades.test.tsx` | 8 | useTrilhaAtividades · filtra pela entidade do cadastro aberto · traduz a linha do banco para a tela, com autor e contagem · cai no e-mail quando o perfil não tem nome e aceita metadata sem contagem … |
@@ -6800,7 +6792,6 @@ _nenhum item encontrado_
 | `snooze` | `public/sw-push.js` |
 | `updated` | `src/hooks/useSlowQueryDetector.ts` |
 | `updated` | `src/lib/queryErrorReporter.ts` |
-| `messages.upsert` | `supabase/functions/evolution-bitrix-connector/index.ts` |
 | `connection.update` | `supabase/functions/evolution-webhook/index.ts` |
 | `contacts.upsert` | `supabase/functions/evolution-webhook/index.ts` |
 | `messages.update` | `supabase/functions/evolution-webhook/index.ts` |
@@ -7045,7 +7036,6 @@ _nenhum item encontrado_
 | Visível apenas para admins. Atualização propaga em ≤5 min (staleTime do hook). | `src/components/admin/MttaSlaThresholdEditor.tsx` |
 | * Limite de latência aceitável (ms) — alinhado ao alerta RpcPerfDegradation. */ | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
 | * As RPCs sobem 42501 ('barramento: somente admin') e 22023 (regra de negócio). | `src/components/admin/barramento/barramentoUi.ts` |
-| O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente. | `src/components/admin/conexoes/WebhookSnippetsSheet.tsx` |
 | * O prazo acompanha a urgencia que a propria frase de | `src/components/analytics/churn/planoPorRisco.ts` |
 | * Guarda de rota por papel (`user_roles`): entra quem tem pelo menos um dos papéis. A permissão de | `src/components/auth/RequireAnyRole.tsx` |
 | * Guard de permissão por rota, sobre a matriz `permissions` x `role_permissions`. | `src/components/auth/RequirePermission.tsx` |
@@ -7268,7 +7258,6 @@ _nenhum item encontrado_
 | permissão (nunca linha vazia nesse caso). Aí a RPC SECURITY DEFINER resolve. | `src/hooks/useRestoreEntity.ts` |
 | Nada é calculado aqui — a regra é do banco. | `src/hooks/useResumoOperacional.ts` |
 | * Texto digitado vira filtro seguro para `or(...ilike...)`: tira vírgula, parênteses, curingas; mínimo 3 caracteres. */ | `src/hooks/useRodizioAcoes.ts` |
-| por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar. | `src/hooks/useRodizioAcoes.ts` |
 | ─── Diagnóstico das funções do banco (somente leitura) ─── */ | `src/hooks/useRodizioAcoes.ts` |
 | * Histórico dos bloqueios do modelo antigo (somente leitura). Desde 06/12/2026 o bloqueio | `src/hooks/useRodizioBloqueios.ts` |
 | ').order('closer_nome', { ascending: true }).limit(500), | `src/hooks/useRodizioEquipe.ts` |
@@ -7330,4 +7319,6 @@ _nenhum item encontrado_
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
-| … +344 linhas — lista completa em `context.json` | |
+| * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
+| * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
+| … +341 linhas — lista completa em `context.json` | |

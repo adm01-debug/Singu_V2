@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a275467be3829a0a7ea2438c6a2eaa9022ac18f",
+  "commit": "dbe2676134724b06e19cb3a3c0584efb77413b37",
   "branch": "main",
-  "data_commit": "2026-12-21T08:09:47-03:00",
+  "data_commit": "2026-12-21T08:49:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "dbe2676",
+    "data": "2026-12-21",
+    "assunto": "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)"
+   },
    {
     "sha": "1a27546",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "c56ecd0",
     "data": "2026-12-16",
     "assunto": "docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)"
-   },
-   {
-    "sha": "8d914bd",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)"
    }
   ],
-  "arquivos_mudados_7d": 353,
+  "arquivos_mudados_7d": 372,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 184
+    "mudancas": 186
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 143
+    "mudancas": 145
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 71
+    "mudancas": 75
    },
    {
     "pasta": "src/components/interactions",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/components/crm",
@@ -246,6 +246,14 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 8
    },
@@ -258,19 +266,19 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 8
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/layout/pageTitles.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 6
    }
   ],
@@ -310,17 +310,17 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5028,
-  "arquivos_codigo": 3063,
-  "linhas_codigo": 531204,
+  "arquivos_total": 5023,
+  "arquivos_codigo": 3058,
+  "linhas_codigo": 529982,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
-  "modulos": 179,
-  "componentes": 1294,
+  "modulos": 178,
+  "componentes": 1292,
   "hooks": 523,
-  "edge_functions": 124,
+  "edge_functions": 121,
   "tabelas": 595,
   "migrations": 1322,
   "cron_jobs": 66,
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1240,
-   "linhas": 176050
+   "arquivos": 1238,
+   "linhas": 175853
   },
   "src/config": {
    "arquivos": 1,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 690,
-   "linhas": 89246
+   "linhas": 89121
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38971
+   "linhas": 38958
   },
   "src/store": {
    "arquivos": 1,
@@ -743,8 +743,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 261,
-   "linhas": 41198
+   "arquivos": 258,
+   "linhas": 40311
   },
   "tailwind.config.ts": {
    "arquivos": 1,

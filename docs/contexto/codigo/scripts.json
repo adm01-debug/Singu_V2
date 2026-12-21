@@ -1878,7 +1878,7 @@
   {
    "arquivo": "scripts/migration/functions/deploy-all.sh",
    "descricao": "============================================================================= deploy-all.sh — deploya todas as Edge Functions no NOVO Supabase.",
-   "linhas": 175,
+   "linhas": 174,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

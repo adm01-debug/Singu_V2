@@ -6,7 +6,7 @@
    "src/pages (157)"
   ],
   "componentes": [
-   "src/components (1100)",
+   "src/components (1098)",
    "src/pages (185)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1294)"
+  ".tsx (1292)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
    "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)",
    "chore: inventario do estado real [auto] (#912)",
    "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)",
-   "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)",
-   "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)"
+   "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)"
   ]
  },
  "pr_template": null,

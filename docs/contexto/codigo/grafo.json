@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2545,
- "arestas": 11144,
+ "nos": 2540,
+ "arestas": 11126,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 743
+   "importado_por": 742
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 719
+   "importado_por": 717
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 663
+   "importado_por": 662
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 439
+   "importado_por": 438
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 315
+   "importado_por": 314
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 252
+   "importado_por": 251
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 152
+   "importado_por": 151
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 127
+   "importado_por": 125
   },
   {
    "arquivo": "src/types/index.ts",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
-   "importado_por": 94
+   "importado_por": 93
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
-   "importado_por": 57
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",
-   "importado_por": 41
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -287,22 +287,22 @@
   {
    "modulo": "components/ui",
    "depende_de": 6,
-   "importado_por": 144
+   "importado_por": 143
   },
   {
    "modulo": "pages",
-   "depende_de": 133,
+   "depende_de": 132,
    "importado_por": 3
   },
   {
    "modulo": "lib",
    "depende_de": 7,
-   "importado_por": 110
+   "importado_por": 109
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 44
+   "importado_por": 43
   },
   {
    "modulo": "types",

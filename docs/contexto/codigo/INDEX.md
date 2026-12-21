@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a275467be3829a0a7ea2438c6a2eaa9022ac18f` (2026-12-21T08:09:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbe2676134724b06e19cb3a3c0584efb77413b37` (2026-12-21T08:49:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2833), SQL (1544), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2828), SQL (1544), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,17 +34,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5028 |
-| arquivos_codigo | 3063 |
-| linhas_codigo | 531204 |
+| arquivos_total | 5023 |
+| arquivos_codigo | 3058 |
+| linhas_codigo | 529982 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 126 |
-| modulos | 179 |
-| componentes | 1294 |
+| modulos | 178 |
+| componentes | 1292 |
 | hooks | 523 |
-| edge_functions | 124 |
+| edge_functions | 121 |
 | tabelas | 595 |
 | migrations | 1322 |
 | cron_jobs | 66 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (157)
-- componentes: src/components (1100), src/pages (185), src/app (4)
+- componentes: src/components (1098), src/pages (185), src/app (4)
 - hooks: src/hooks (495), src/components (17), src/stores (4)
 - servicos_logica: src/lib (101), src/data (47), scripts/bitrix (17)
 - testes: co-localizado (__tests__) (269), co-localizado (*.test) (178), outro (38)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 5 | 1028 | 79 | 303 |
+| app | 0 | 0 | 5 | 1026 | 79 | 303 |
 | components/abm | 0 | 0 | 9 | 19 | 3 | 6 |
 | components/admin | 0 | 0 | 60 | 55 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 32 | 1 | 13 |
@@ -113,12 +113,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/oportunidades | 0 | 0 | 8 | 13 | 1 | 6 |
 | components/pipeline | 0 | 0 | 11 | 43 | 6 | 14 |
 | components/playbooks | 0 | 0 | 6 | 14 | 3 | 4 |
-| components/qualidade-cadastro | 0 | 0 | 10 | 21 | 2 | 9 |
+| components/qualidade-cadastro | 0 | 0 | 10 | 20 | 2 | 9 |
 | components/recalculos | 0 | 0 | 5 | 17 | 1 | 5 |
 | components/relatorios-agendados | 0 | 0 | 6 | 13 | 1 | 5 |
 | components/reports | 0 | 0 | 5 | 16 | 2 | 9 |
 | components/revops | 0 | 0 | 6 | 12 | 2 | 4 |
-| components/rodizio-acoes | 0 | 0 | 5 | 16 | 1 | 6 |
 | components/search | 0 | 0 | 12 | 13 | 6 | 7 |
 | components/security | 0 | 0 | 13 | 10 | 1 | 7 |
 | components/sequences | 0 | 0 | 7 | 8 | 2 | 8 |
@@ -129,10 +128,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 17 | 3 | 5 |
 | data | 0 | 0 | 47 | 5 | 1 | 6 |
 | domain | 0 | 0 | 9 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 514 | 999 | 62 | 278 |
+| hooks | 0 | 0 | 514 | 997 | 62 | 278 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 96 | 24 | 4 | 16 |
-| pages | 112 | 150 | 148 | 1009 | 77 | 299 |
+| pages | 112 | 150 | 148 | 1007 | 77 | 299 |
 | pages/admin | 7 | 8 | 8 | 20 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 7 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -330,8 +329,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `auto-rebatch-behavioral` (verify_jwt=false) — tabelas: behavioral_insight_feedback, contact_analytical_profiles; chamada por 0 arquivo(s) do front
 - `auto-regen-behavioral-profiles` (verify_jwt=false) — tabelas: behavioral_profile_regen_queue, system_alerts; chamada por 0 arquivo(s) do front
 - `automation-runner` (verify_jwt=false) — tabelas: automation_rules, contacts, tasks; chamada por 1 arquivo(s) do front, por SQL/cron
-- `bitrix-outbound` (verify_jwt=false) — tabelas: sync_log; chamada por 0 arquivo(s) do front
-- `bitrix24-webhook` (verify_jwt=false) — tabelas: contacts, interactions; chamada por 0 arquivo(s) do front
 - `bulk-revalidate` — tabelas: contacts, validation_queue; chamada por 1 arquivo(s) do front
 - `carteira-admin` — tabelas: -; chamada por 1 arquivo(s) do front
 - `check-health-alerts` (verify_jwt=false) — tabelas: contacts, health_alert_settings, health_alerts, interactions, notifications; chamada por 1 arquivo(s) do front, por SQL/cron
@@ -369,7 +366,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
 - `evolution-api` — tabelas: -; chamada por 0 arquivo(s) do front
-- `evolution-bitrix-connector` (verify_jwt=false) — tabelas: connector_log, oauth_tokens; chamada por 0 arquivo(s) do front
 - `evolution-webhook` (verify_jwt=false) — tabelas: contacts, interactions, whatsapp_ingestion_logs, whatsapp_instances, whatsapp_messages; chamada por 0 arquivo(s) do front
 - `external-data` — tabelas: external_data_audit_log, query_telemetry; chamada por 3 arquivo(s) do front
 - `ficha360-conversation-summary` — tabelas: ficha360_conversation_summaries; chamada por 1 arquivo(s) do front
@@ -514,8 +510,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
 - hosts mais citados: ai.gateway.lovable.dev, x.supabase.co, singu-v2.vercel.app, x.com, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, example.invalid, exemplo.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
-- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
-- env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
+- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
+- env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
 - papéis no código: alert (66), user (43), system (36), status (34), group (19), button (12), img (7), contact (6), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), main (3), manager (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), closer (2), combobox (2), inteligencia_comercial (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), sdr (2), service_role (2), a (1), anon (1), b (1), banner (1), branch (1), buyer (1), champion (1), figure (1), legado (1), link (1), list (1), menu (1), presentation (1), progressbar (1), salesperson (1), search (1)
@@ -541,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36563 nós · 59158 arestas · 3816 comunidades · grafo do commit `1a275467`
-- comunidades maiores: @tanstack/react-query (838), Implementado OK (729) (730), ref_hooks (623), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (369), ref_lib (365), Iniciado e parado no meio (360) (360), react (336), framer-motion (312), date-fns (311), ref_components (299), @testing-library/react (291)
+- 36516 nós · 59047 arestas · 3749 comunidades · grafo do commit `dbe26761`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (392), ref_types (371), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (353), ref_lib (345), useAuth (308), lucide-react (283), framer-motion (281), react (277), ref_hooks (265)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -559,9 +555,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/RUNBOOK.md (9)
 - scripts/orphan-modules-baseline.json (9)
 - src/integrations/supabase/types.ts (9)
+- src/pages/ContatoDetalhe.tsx (9)
+- src/pages/EmpresaDetalhe.tsx (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
-- package.json (8)
-- src/components/layout/MobileSidebarDrawer.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -686,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `dbe2676` chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)
 - 2026-12-21 `1a27546` feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)
 - 2026-12-21 `2aecfa9` chore: inventario do estado real [auto] (#912)
 - 2026-12-18 `4890d45` feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)
@@ -700,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `95a4c4a` feat: sino do topo lê a tabela notifications e grava "já lida" (#905)
 - 2026-12-17 `c6715e1` chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)
 - 2026-12-17 `e7c2724` fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)
-- 2026-12-17 `8ff1b4b` fix: modo compacto global passa a valer também para as listas (#897)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

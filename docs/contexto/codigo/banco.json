@@ -22327,9 +22327,7 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [
-    "evolution-bitrix-connector"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "trg_dedup_connector_log",
     "trg_parse_connector_log",
@@ -22337,7 +22335,7 @@
     "trg_validate_secret_connector_log"
    ],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "contact_addresses": {
    "colunas": {
@@ -28637,7 +28635,6 @@
     "_shared",
     "ai-assistant",
     "automation-runner",
-    "bitrix24-webhook",
     "bulk-revalidate",
     "check-health-alerts",
     "check-notifications",
@@ -48680,7 +48677,6 @@
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
-    "bitrix24-webhook",
     "check-health-alerts",
     "check-notifications",
     "client-notifications",
@@ -58560,12 +58556,10 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [
-    "evolution-bitrix-connector"
-   ],
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "objection_example_feedback": {
    "colunas": {
@@ -81338,9 +81332,7 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [
-    "bitrix-outbound"
-   ],
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -95013,11 +95005,6 @@
    "usada_em": 10
   },
   {
-   "nome": "importar_apelidos_bitrix",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "increment_form_view",
    "definida": true,
    "usada_em": 1
@@ -95394,11 +95381,6 @@
   },
   {
    "nome": "submit_public_form",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "sync_bitrix_company",
    "definida": true,
    "usada_em": 1
   },

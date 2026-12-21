@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a275467be` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbe2676134` · branch `main` · 2026-12-21 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 586 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 583 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -435,8 +435,6 @@
 - `supabase/functions/auto-rebatch-behavioral/index.ts`
 - `supabase/functions/auto-regen-behavioral-profiles/index.ts`
 - `supabase/functions/automation-runner/index.ts`
-- `supabase/functions/bitrix-outbound/index.ts`
-- `supabase/functions/bitrix24-webhook/index.ts`
 - `supabase/functions/bulk-revalidate/index.ts`
 - `supabase/functions/carteira-admin/index.ts`
 - `supabase/functions/check-health-alerts/health_test.ts`
@@ -470,9 +468,11 @@
 - `supabase/functions/eventos-despachante/index.ts`
 - `supabase/functions/eventos-inbox/index.ts`
 - `supabase/functions/evolution-api/index.ts`
-- `supabase/functions/evolution-bitrix-connector/index.ts`
 - `supabase/functions/evolution-webhook/helpers.ts`
-- … +436 (lista completa em `context.json`)
+- `supabase/functions/evolution-webhook/index.ts`
+- `supabase/functions/external-data/actor-writes_test.ts`
+- `supabase/functions/external-data/audit.ts`
+- … +433 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -820,8 +820,6 @@
 - `auto-rebatch-behavioral`
 - `auto-regen-behavioral-profiles`
 - `automation-runner`
-- `bitrix-outbound`
-- `bitrix24-webhook`
 - `check-health-alerts`
 - `check-notifications`
 - `client-notifications`
@@ -829,7 +827,6 @@
 - `coop004-pacs-report`
 - `cs-health-recalc`
 - `deal-room-buyer-view`
-- `evolution-bitrix-connector`
 - `eventos-inbox`
 - `eventos-despachante`
 - `evolution-webhook`
@@ -1082,7 +1079,6 @@ Middleware matcher (Next.js): nenhum
 | `error_logs` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useErrorLogs.ts` |
 | `message_templates` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useModelosNpsCusto.ts` |
 | `neuro_behavioral_history` | front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
-| `oauth_tokens` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `outbox` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | `rodizio_distribuicao_staging` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
 | `sales_forecasts` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |

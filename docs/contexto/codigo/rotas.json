@@ -9417,7 +9417,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 1210
+   "arquivos_puxados": 1209
   },
   {
    "protegida": true,
@@ -15903,7 +15903,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 987
+   "arquivos_puxados": 986
   },
   {
    "protegida": true,
@@ -27216,7 +27216,6 @@
     "useDeviceDetection",
     "useEffect",
     "useGerarBriefing",
-    "useImportarApelidosBitrix",
     "useLocation",
     "useMemo",
     "useMetasUsuario",
@@ -27247,7 +27246,6 @@
     "useDesativarRedeSocial",
     "useDeviceDetection",
     "useGerarBriefing",
-    "useImportarApelidosBitrix",
     "useMetasUsuario",
     "usePrevisoesVendas",
     "useRecalcularMetas",
@@ -27278,7 +27276,6 @@
     "deactivate_social_media",
     "generate_pre_contact_briefing",
     "generate_rapport_suggestions",
-    "importar_apelidos_bitrix",
     "remove_tag",
     "resolve_sla_violation",
     "schedule_company_visit",
@@ -27928,8 +27925,7 @@
     "useRotacionarCliente",
     "useRpcCatalog",
     "useRunRpc",
-    "useState",
-    "useVincularBitrix"
+    "useState"
    ],
    "hooks_locais": [
     "useAuth",
@@ -27946,8 +27942,7 @@
     "useRodizioTetos",
     "useRotacionarCliente",
     "useRpcCatalog",
-    "useRunRpc",
-    "useVincularBitrix"
+    "useRunRpc"
    ],
    "tabelas": [
     "companies",
@@ -27963,7 +27958,6 @@
     "rodizio_definir_liberado",
     "rodizio_sdr_rotacionar_cliente",
     "rodizio_teto_definir",
-    "sync_bitrix_company",
     "validar_functions_implementacao"
    ],
    "edges": [
@@ -27977,7 +27971,7 @@
     "sdr",
     "status"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,

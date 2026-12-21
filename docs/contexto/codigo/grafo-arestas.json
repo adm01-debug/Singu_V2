@@ -1642,11 +1642,6 @@
    "src/hooks/useBIAdvanced.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/bitrix/BitrixSyncButton.tsx": [
-   "src/components/ui/button.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts"
-  ],
   "src/components/briefing/PreContactBriefing.tsx": [
    "src/components/briefing/pre-contact/BriefingSections.tsx",
    "src/components/neuromarketing/index.ts",
@@ -8006,7 +8001,7 @@
    "src/components/ui/label.tsx",
    "src/hooks/useQualidadeCadastro.ts"
   ],
-  "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx": [
+  "src/components/qualidade-cadastro/ImportarApelidosCard.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8322,14 +8317,6 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/rodizioTetos.regras.ts",
    "src/hooks/useRodizioTetos.ts"
-  ],
-  "src/components/rodizio-acoes/VincularBitrixCard.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/useRodizioAcoes.ts"
   ],
   "src/components/search/GlobalSearch.tsx": [
    "src/components/dashboard/DashboardErrorBoundary.tsx",
@@ -12791,7 +12778,6 @@
   "src/pages/ContatoDetalhe.tsx": [
    "src/components/ai/AIEmailComposerTrigger.tsx",
    "src/components/atividades/TrilhaAtividadesCard.tsx",
-   "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/carnegie/CarnegieQuickAccess.tsx",
    "src/components/contact-detail/ContactEmailThreadsSection.tsx",
    "src/components/contact-detail/ContactTimelineWidget.tsx",
@@ -13006,7 +12992,6 @@
   ],
   "src/pages/EmpresaDetalhe.tsx": [
    "src/components/atividades/TrilhaAtividadesCard.tsx",
-   "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/carteira/PainelCarteiraEmpresa.tsx",
    "src/components/company-detail/CompanyCommercialTab.tsx",
    "src/components/company-detail/CompanyDataTab.tsx",
@@ -13860,7 +13845,7 @@
    "src/components/qualidade-cadastro/ApelidosCard.tsx",
    "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
    "src/components/qualidade-cadastro/EmpresaCard.tsx",
-   "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
+   "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
    "src/components/qualidade-cadastro/PrevisaoMetasCard.tsx",
    "src/components/qualidade-cadastro/RedesSociaisCard.tsx",
    "src/components/qualidade-cadastro/SlaViolacoesCard.tsx",
@@ -13945,7 +13930,6 @@
    "src/components/rodizio-acoes/DiagnosticoFuncoesCard.tsx",
    "src/components/rodizio-acoes/RotacionarClienteCard.tsx",
    "src/components/rodizio-acoes/TetosRodizioCard.tsx",
-   "src/components/rodizio-acoes/VincularBitrixCard.tsx",
    "src/components/ui/tabs.tsx"
   ],
   "src/pages/RolePermissionsPage.tsx": [
@@ -14812,16 +14796,6 @@
    "supabase/functions/_shared/automation-runner.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validate.ts"
-  ],
-  "supabase/functions/bitrix-outbound/index.ts": [
-   "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/fetch-utils.ts",
-   "supabase/functions/_shared/validate.ts"
-  ],
-  "supabase/functions/bitrix24-webhook/index.ts": [
-   "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/rate-limit.ts",
-   "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/bulk-revalidate/index.ts": [
    "supabase/functions/_shared/auth.ts",
