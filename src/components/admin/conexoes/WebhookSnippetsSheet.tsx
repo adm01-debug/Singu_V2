@@ -13,7 +13,7 @@ interface Props {
 
 /**
  * Painel lateral com snippets prontos para integração:
- * cURL, fetch JS, Python requests, n8n HTTP node, Bitrix24 outbound webhook.
+ * cURL, fetch JS, Python requests e n8n HTTP node.
  */
 export function WebhookSnippetsSheet({ open, onOpenChange, webhook, url }: Props) {
   const examplePayload = JSON.stringify(
