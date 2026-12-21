@@ -149,6 +149,10 @@ export function useUnifiedHistory(filters: UnifiedHistoryFilters) {
         const intChannels = channels
           ? channels.filter(c => ['email', 'meeting', 'note', 'social'].includes(c))
           : ['email', 'meeting', 'note', 'social'];
+        // As chamadas do WhatsApp (e o histórico de ligações importado do Bitrix24)
+        // são gravadas em `interactions` type='call'; sem elas o canal de ligações
+        // só mostraria o que já tem registro em call_logs.
+        if (wantCall) intChannels.push('call');
         let q = supabase
           .from('interactions')
           .select('id, contact_id, company_id, type, title, content, transcription, audio_url, duracao_segundos, direction, data_interacao')

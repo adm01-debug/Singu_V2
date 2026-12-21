@@ -1,5 +1,6 @@
 import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, connectionUpdateData, contactsUpsertData, presenceUpdateData, callData } from "./payload.ts";
+import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 
 // ========================
 // CONNECTION.UPDATE - Mudança de estado da conexão da instância
@@ -78,6 +79,24 @@ export async function handlePresenceUpdate(supabase: SupabaseAdminClient, payloa
 // ========================
 // CALL - Chamada de voz/vídeo recebida
 // ========================
+
+// O canal 'call' do Histórico unificado lê `call_logs` (src/hooks/useUnifiedHistory.ts).
+// Até aqui só `interactions` era gravada, então a tabela não tinha escritor.
+const CALL_NO_ANSWER = ['unanswered', 'not-answered', 'no-answer', 'missed', 'rejected', 'declined', 'offer', 'ringing'];
+
+function callStatus(raw: unknown): string {
+  const status = String(raw ?? '').trim().toLowerCase();
+  if (!status) return 'completed';
+  if (status === 'busy') return 'busy';
+  if (status === 'failed' || status === 'error') return 'failed';
+  return CALL_NO_ANSWER.includes(status) ? 'no-answer' : 'completed';
+}
+
+function callDuration(raw: unknown): number {
+  const seconds = Math.floor(Number(raw));
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
+}
+
 export async function handleCall(supabase: SupabaseAdminClient, payload: unknown, instance: string, userId: string) {
   const data = readEventData(payload, callData);
   const phoneNumber = data?.from?.replace('@s.whatsapp.net', '');
@@ -108,6 +127,25 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         console.error('evolution-webhook: falha ao registrar a chamada', interactionError.message);
         return jsonResponse({ status: 'error', from: phoneNumber, error: interactionError.message }, 500);
       }
+
+      // Escrita secundária: o Histórico só abre a chamada quando ela existe em
+      // call_logs. external_id determinístico + upsert mantém a ligação repetida
+      // (retry do webhook) idempotente.
+      const callId = data?.id || data?.callId;
+      const status = callStatus(data?.status);
+      await bestEffortWrite(
+        supabase.from('call_logs').upsert({
+          user_id: userId,
+          contact_id: contactId,
+          company_id: companyId,
+          direction: 'inbound',
+          status,
+          duration_seconds: callDuration(data?.duration),
+          audio_url: data?.audioUrl || null,
+          external_id: `evolution:${callId || [instance, phoneNumber, status, data?.isVideo ? 'video' : 'voice'].join(':')}`,
+        }, { onConflict: 'external_id', ignoreDuplicates: true }),
+        'evolution-webhook:call_logs',
+      );
 
       const content = `Chamada ${data?.isVideo ? 'de vídeo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`;
       if (interaction?.id && content.length >= 100) {
