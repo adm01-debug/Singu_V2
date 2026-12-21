@@ -30,6 +30,7 @@ Deno.test("Evolution normaliza timestamps numéricos finitos sem coagir valores 
 Deno.test("Evolution grava mensagem e interação com timestamp textual e preserva a época zero", async () => {
   const messages: Array<Record<string, unknown>> = [];
   const interactions: Array<Record<string, unknown>> = [];
+  const callLogs: Array<Record<string, unknown>> = [];
   await withEvolutionHandler(async req => {
     const infra = infraPost(new URL(req.url).pathname.split("/").pop());
     if (infra) return infra;
@@ -50,6 +51,10 @@ Deno.test("Evolution grava mensagem e interação com timestamp textual e preser
     if (table === "interactions") {
       interactions.push(body);
       return Response.json({ id: "interacao-banco" });
+    }
+    if (table === "call_logs") {
+      callLogs.push(body);
+      return new Response(null, { status: 201 });
     }
     assertEquals(table, "whatsapp_ingestion_logs");
     return new Response(null, { status: 201 });
@@ -191,6 +196,7 @@ Deno.test("dispatcher Evolution mantém presença e eventos desconhecidos sem gr
 
 Deno.test("dispatcher Evolution mantém chamada, contato e interação de vídeo", async () => {
   const interactions: Array<Record<string, unknown>> = [];
+  const calls: Array<Record<string, unknown>> = [];
   await withEvolutionHandler(async req => {
     const infra = infraPost(new URL(req.url).pathname.split("/").pop());
     if (infra) return infra;
@@ -198,6 +204,10 @@ Deno.test("dispatcher Evolution mantém chamada, contato e interação de vídeo
     if (req.method === "GET") {
       assertEquals(url.pathname, "/rest/v1/contacts");
       return Response.json([{ id: contact, user_id: owner, company_id: "empresa-1" }]);
+    }
+    if (url.pathname === "/rest/v1/call_logs") {
+      calls.push(await req.json());
+      return new Response(null, { status: 201 });
     }
     assertEquals(url.pathname, "/rest/v1/interactions");
     interactions.push(await req.json());
@@ -212,6 +222,79 @@ Deno.test("dispatcher Evolution mantém chamada, contato e interação de vídeo
     assertEquals(interactions[0].contact_id, contact);
     assertEquals(interactions[0].type, "call");
     assertEquals(interactions[0].tags, ["evolution-api", "auto-imported", "video-call"]);
+    // O canal de ligações do Histórico lê call_logs: a chamada precisa existir lá.
+    assertEquals(calls.length, 1);
+    assertEquals(calls[0].user_id, owner);
+    assertEquals(calls[0].contact_id, contact);
+    assertEquals(calls[0].company_id, "empresa-1");
+    assertEquals(calls[0].direction, "inbound");
+    assertEquals(calls[0].status, "completed");
+    assertEquals(calls[0].duration_seconds, 0);
+    assertEquals(calls[0].external_id, "evolution:teste:5511999999999:completed:video");
+  });
+});
+
+Deno.test("dispatcher Evolution registra a ligação em call_logs com status e duração idempotentes", async () => {
+  const interactions: Array<Record<string, unknown>> = [];
+  const calls: Array<{ body: Record<string, unknown>; conflict: string | null }> = [];
+  await withEvolutionHandler(async req => {
+    const infra = infraPost(new URL(req.url).pathname.split("/").pop());
+    if (infra) return infra;
+    const url = new URL(req.url);
+    if (req.method === "GET") {
+      assertEquals(url.pathname, "/rest/v1/contacts");
+      return Response.json([{ id: contact, user_id: owner, company_id: null }]);
+    }
+    if (url.pathname === "/rest/v1/call_logs") {
+      calls.push({ body: await req.json(), conflict: url.searchParams.get("on_conflict") });
+      return new Response(null, { status: 201 });
+    }
+    assertEquals(url.pathname, "/rest/v1/interactions");
+    interactions.push(await req.json());
+    return new Response(null, { status: 201 });
+  }, async submit => {
+    const fixtures = [
+      [{ from: "5511999999998@s.whatsapp.net", status: "missed" }, "no-answer", 0],
+      [{ from: "5511999999998@s.whatsapp.net", status: "busy", duration: "12" }, "busy", 12],
+      [{ from: "5511999999998@s.whatsapp.net", status: "accepted", duration: 95 }, "completed", 95],
+    ] as const;
+    for (const [data, status, duration] of fixtures) {
+      const response = await submit({ event: "call", instance: "teste", data }, auth);
+      assertEquals(await response.json(), { status: "success", from: "5511999999998" });
+      const last = calls[calls.length - 1];
+      assertEquals(last.conflict, "external_id");
+      assertEquals(last.body.status, status);
+      assertEquals(last.body.duration_seconds, duration);
+      assertEquals(last.body.external_id, `evolution:teste:5511999999998:${status}:voice`);
+    }
+    assertEquals(calls.length, fixtures.length);
+    assertEquals(interactions.length, fixtures.length);
+  });
+});
+
+Deno.test("dispatcher Evolution não perde a chamada quando call_logs falha", async () => {
+  const interactions: Array<Record<string, unknown>> = [];
+  await withEvolutionHandler(async req => {
+    const infra = infraPost(new URL(req.url).pathname.split("/").pop());
+    if (infra) return infra;
+    const url = new URL(req.url);
+    if (req.method === "GET") {
+      assertEquals(url.pathname, "/rest/v1/contacts");
+      return Response.json([{ id: contact, user_id: owner, company_id: null }]);
+    }
+    if (url.pathname === "/rest/v1/call_logs") {
+      return Response.json({ message: "indisponível" }, { status: 503 });
+    }
+    assertEquals(url.pathname, "/rest/v1/interactions");
+    interactions.push(await req.json());
+    return new Response(null, { status: 201 });
+  }, async submit => {
+    const response = await submit({ event: "call", instance: "teste", data: {
+      from: "5511999999999@s.whatsapp.net", status: "accepted",
+    } }, auth);
+    assertEquals(response.status, 200);
+    assertEquals(await response.json(), { status: "success", from: "5511999999999" });
+    assertEquals(interactions.length, 1);
   });
 });
 

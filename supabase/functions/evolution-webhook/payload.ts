@@ -54,6 +54,10 @@ export const callData = z.object({
   from: text,
   isVideo: z.boolean().nullish(),
   status: text,
+  id: text,
+  callId: text,
+  duration: z.union([z.number(), z.string()]).nullish(),
+  audioUrl: text,
 }).passthrough();
 export const sendMessageData = z.object({ key: messageKey.nullish() }).passthrough();
 

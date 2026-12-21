@@ -182,4 +182,25 @@ describe('Histórico unificado usa campos canônicos e discriminantes validados'
     await waitFor(() => expect(result.current.error).toBe(failure));
     expect(result.current.isSuccess).toBe(false);
   });
+
+  it('inclui as chamadas gravadas em interactions no canal de ligações', async () => {
+    const interactions = queryResult([{
+      id: 'chamada-evolution', type: 'call', contact_id: 'contato-1', company_id: null,
+      title: 'Chamada de Voz (WhatsApp)', content: 'Chamada de voz recebida via WhatsApp. Status: accepted',
+      transcription: null, audio_url: null, duracao_segundos: 95, direction: 'inbound',
+      data_interacao: '2026-01-01T00:00:00Z',
+    }]);
+    mocks.from.mockImplementation((table: string) => table === 'interactions' ? interactions : queryResult([]));
+    const { result } = renderHook(() => useUnifiedHistory({ channels: ['call', 'note'] }), { wrapper });
+    await waitFor(() => expect(result.current.data?.[0]).toMatchObject({ id: 'int:chamada-evolution', channel: 'call', duration_seconds: 95 }));
+    expect(interactions.in).toHaveBeenCalledWith('type', expect.arrayContaining(['call']));
+  });
+
+  it('não consulta as interações de ligação quando o canal de ligações não foi pedido', async () => {
+    const calls: string[] = [];
+    mocks.from.mockImplementation((table: string) => { calls.push(table); return queryResult([]); });
+    const { result } = renderHook(() => useUnifiedHistory({ channels: ['note'] }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(calls).toEqual(['interactions']);
+  });
 });
