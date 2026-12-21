@@ -62,7 +62,8 @@ DECLARE
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('rodizio_sugerir_distribuicao_sem_dono'));
 
-  IF auth.uid() IS NULL AND NOT has_role(auth.uid(), 'admin'::app_role) THEN
+  -- Mesma guarda do transfer_portfolio: chamada pela edge (service role) ou por um administrador.
+  IF auth.uid() IS NOT NULL AND NOT has_role(auth.uid(), 'admin'::app_role) THEN
     RAISE EXCEPTION 'Apenas administradores distribuem clientes sem dono'
       USING ERRCODE = 'insufficient_privilege';
   END IF;
