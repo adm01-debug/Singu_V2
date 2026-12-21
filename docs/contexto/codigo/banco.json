@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1324,
+ "migrations": 1325,
  "seeds": [],
  "avisos": [
   "4897 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1557,7 +1557,6 @@
   "immutable_unaccent",
   "import_companies_batch",
   "import_company_data",
-  "importar_apelidos_bitrix",
   "inativar_cliente",
   "increment_contact_version",
   "increment_form_view",
@@ -1831,7 +1830,6 @@
   "suggest_next_contact_channel",
   "suggest_tags",
   "suggest_triggers_for_contact",
-  "sync_bitrix_company",
   "sync_company_type_flags",
   "sync_contact_fields_dynamic",
   "sync_contact_last_interaction",

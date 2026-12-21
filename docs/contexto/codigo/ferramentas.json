@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2828)",
-   "SQL (1546)",
+   "SQL (1547)",
    "Markdown (195)",
    "Shell (155)",
    "JavaScript (150)",
@@ -89,20 +89,20 @@
   "dependencias": 75,
   "dev_dependencias": 29,
   "principais": {
-   "@supabase/supabase-js": "^2.120.0",
-   "@tanstack/react-query": "^5.108.7",
+   "@supabase/supabase-js": "^2.120.1",
+   "@tanstack/react-query": "^5.108.8",
    "date-fns": "^3.6.0",
    "framer-motion": "^12.43.0",
    "next-themes": "^0.4.6",
    "react": "^18.3.1",
    "react-day-picker": "^8.10.2",
    "react-dom": "^18.3.1",
-   "react-force-graph-2d": "^1.29.3",
+   "react-force-graph-2d": "^1.29.4",
    "react-helmet-async": "^3.2.0",
    "react-hook-form": "^7.93.0",
    "react-leaflet": "4.2.1",
    "react-router-dom": "^7.18.6",
-   "react-window": "^2.5.5",
+   "react-window": "^2.5.6",
    "recharts": "^2.15.4",
    "zod": "^4.6.7",
    "zustand": "^5.1.0"
@@ -1109,17 +1109,17 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.26.1"
+    "versao": "^1.26.6"
    },
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.7"
+    "versao": "^5.108.8"
    },
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.120.0"
+    "versao": "^2.120.1"
    },
    {
     "pacote": "zod",

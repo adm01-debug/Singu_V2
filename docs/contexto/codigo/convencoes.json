@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)",
-   "docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)",
-   "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)",
-   "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
-   "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)"
+   "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)",
+   "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)",
+   "chore(deps): bump the minor-and-patch group with 32 updates (#915)",
+   "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)",
+   "feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)"
   ]
  },
  "pr_template": null,

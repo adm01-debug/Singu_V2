@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cff1a38320895a2c19556ad7c2b7b691d2908622` (2026-12-21T12:43:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5d8fca46768e98df1f93ce212cdd455f00c9c5a` (2026-12-21T12:54:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2828), SQL (1546), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2828), SQL (1547), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5025 |
+| arquivos_total | 5026 |
 | arquivos_codigo | 3058 |
 | linhas_codigo | 530135 |
 | rotas | 161 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 523 |
 | edge_functions | 121 |
 | tabelas | 595 |
-| migrations | 1324 |
+| migrations | 1325 |
 | cron_jobs | 66 |
 | testes | 521 |
 | workflows | 14 |
@@ -537,14 +537,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36525 nós · 59059 arestas · 3819 comunidades · grafo do commit `cff1a383`
+- 36526 nós · 59059 arestas · 3820 comunidades · grafo do commit `b5d8fca4`
 - comunidades maiores: @tanstack/react-query (772), Implementado OK (729) (730), ref_hooks (725), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (365), functions/_shared/auth.ts (360), Iniciado e parado no meio (360) (360), framer-motion (337), ref_types (321), react-router-dom (290), date-fns (289), ref_components (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/ci.yml (27)
-- scripts/automation.config.json (19)
+- scripts/automation.config.json (18)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - docs/qa/security-definer-audit.md (12)
 - src/app/AppRoutes.tsx (12)
@@ -553,11 +553,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/RUNBOOK.md (10)
 - src/app/lazyPages.tsx (10)
 - src/components/layout/AppSidebar.tsx (10)
+- package.json (9)
 - scripts/orphan-modules-baseline.json (9)
 - src/integrations/supabase/types.ts (9)
-- src/pages/ContatoDetalhe.tsx (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
-- package.json (8)
+- src/components/layout/MobileSidebarDrawer.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -682,6 +682,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `b5d8fca` chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)
+- 2026-12-21 `a3c3341` chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)
+- 2026-12-21 `7c49c0a` chore(deps): bump the minor-and-patch group with 32 updates (#915)
+- 2026-12-21 `593b648` chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)
 - 2026-12-21 `cff1a38` feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)
 - 2026-12-21 `8a61fbc` docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)
 - 2026-12-21 `59f0812` feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)
@@ -693,10 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `f14038b` fix: tecla ? abre um só guia de atalhos, com a seção "Nesta página" (#909)
 - 2026-12-17 `048f4ca` feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)
 - 2026-12-17 `bc56ccd` feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)
-- 2026-12-17 `4610278` fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)
-- 2026-12-17 `8d7ff66` docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)
-- 2026-12-17 `a86fd13` chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)
-- 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

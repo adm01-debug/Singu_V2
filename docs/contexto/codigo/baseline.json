@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cff1a38320895a2c19556ad7c2b7b691d2908622",
+  "commit": "b5d8fca46768e98df1f93ce212cdd455f00c9c5a",
   "branch": "main",
-  "data_commit": "2026-12-21T12:43:38-03:00",
+  "data_commit": "2026-12-21T12:54:42-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5d8fca",
+    "data": "2026-12-21",
+    "assunto": "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)"
+   },
+   {
+    "sha": "a3c3341",
+    "data": "2026-12-21",
+    "assunto": "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)"
+   },
+   {
+    "sha": "7c49c0a",
+    "data": "2026-12-21",
+    "assunto": "chore(deps): bump the minor-and-patch group with 32 updates (#915)"
+   },
+   {
+    "sha": "593b648",
+    "data": "2026-12-21",
+    "assunto": "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)"
+   },
    {
     "sha": "cff1a38",
     "data": "2026-12-21",
@@ -111,29 +131,9 @@
     "sha": "894bac7",
     "data": "2026-12-17",
     "assunto": "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)"
-   },
-   {
-    "sha": "1303583",
-    "data": "2026-12-17",
-    "assunto": "feat: quem usa iPhone passa a ver como instalar o app (#895)"
-   },
-   {
-    "sha": "79b3715",
-    "data": "2026-12-17",
-    "assunto": "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)"
-   },
-   {
-    "sha": "989441d",
-    "data": "2026-12-17",
-    "assunto": "feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)"
-   },
-   {
-    "sha": "905b076",
-    "data": "2026-12-16",
-    "assunto": "docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 365,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 185
+    "mudancas": 181
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": ".lovable/memory/features",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 46
+    "mudancas": 44
    },
    {
     "pasta": "src/components/layout",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -238,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "scripts/orphan-modules-baseline.json",
     "mudancas": 9
    },
@@ -246,15 +250,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -262,8 +258,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
@@ -286,10 +290,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 6
    },
@@ -301,16 +301,16 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 296
+    "commits": 294
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 6
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5025,
+  "arquivos_total": 5026,
   "arquivos_codigo": 3058,
   "linhas_codigo": 530135,
   "rotas": 161,
@@ -322,7 +322,7 @@
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
-  "migrations": 1324,
+  "migrations": 1325,
   "cron_jobs": 66,
   "testes": 521,
   "workflows": 14,
