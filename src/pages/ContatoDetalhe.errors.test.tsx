@@ -46,6 +46,7 @@ vi.mock('@/components/contact-detail/MeetingMode', () => ({ MeetingMode: () => n
 vi.mock('@/components/enrichment/PeopleIntelTimeline', () => ({ PeopleIntelTimeline: () => null }));
 vi.mock('@/components/custom-fields/CustomFieldsDisplay', () => ({ CustomFieldsDisplay: () => null }));
 vi.mock('@/components/documents/DocumentsPanel', () => ({ DocumentsPanel: () => null }));
+vi.mock('@/components/atividades/TrilhaAtividadesCard', () => ({ TrilhaAtividadesCard: () => null }));
 
 function Page() {
   return <MemoryRouter initialEntries={['/contatos/contato-1']}>

@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -260,8 +259,4 @@ export function useCompanyProfileAnalytics(
       };
     },
   });
-}
-
-export function useCompanyAnalyticsMemo<T>(fn: () => T, deps: unknown[]): T {
-  return useMemo(fn, deps); // eslint-disable-line react-hooks/exhaustive-deps
 }

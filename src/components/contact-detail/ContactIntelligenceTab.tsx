@@ -26,7 +26,7 @@ const CRMAlertsWidget = lazy(() => import('./CRMAlertsWidget').then(m => ({ defa
 const LocalChurnRiskPanel = lazy(() => import('@/components/churn-risk/ChurnRiskPanel'));
 
 // MEM-F16: a ficha usa o score oficial do servidor (mesmo de /lead-scoring e das automacoes).
-// O calculo client-side continua em @/components/lead-score/LeadScoreWidget como historico.
+// O antigo calculo client-side (components/lead-score) foi removido por estar sem uso.
 import { LeadScoreCard } from '@/components/lead-scoring/LeadScoreCard';
 import { ScoreExplicabilityPanel } from './ScoreExplicabilityPanel';
 import { MetricOverrideFlow } from './MetricOverrideFlow';

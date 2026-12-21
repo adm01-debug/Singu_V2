@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, X, ArrowRight, Zap, Brain, Rocket, Shield } from 'lucide-react';
@@ -179,12 +179,14 @@ export function WhatsNewModal({
   );
 }
 
-function useWhatsNew() {
+// eslint-disable-next-line react-refresh/only-export-components -- hook pequeno acoplado ao evento deste modal
+export function useWhatsNew() {
   const { user } = useAuth();
-  const show = () => {
-    try { localStorage.removeItem(`${WHATS_NEW_KEY_PREFIX}-${user?.id ?? 'anon'}`); } catch { /* quota/private */ }
+  const userId = user?.id;
+  const show = useCallback(() => {
+    try { localStorage.removeItem(`${WHATS_NEW_KEY_PREFIX}-${userId ?? 'anon'}`); } catch { /* quota/private */ }
     window.dispatchEvent(new CustomEvent('show-whats-new'));
-  };
+  }, [userId]);
   return { show };
 }
 

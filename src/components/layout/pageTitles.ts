@@ -10,6 +10,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/': 'Dashboard',
   '/empresas': 'Empresas',
   '/contatos': 'Contatos',
+  '/leads': 'Leads',
   '/interacoes': 'Conversas',
   '/calendario': 'Calendário',
   '/network': 'Network',

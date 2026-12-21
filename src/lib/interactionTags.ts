@@ -67,23 +67,6 @@ const NORMALIZED_KEYWORDS: Record<InteractionTag, string[]> = ALL_TAGS.reduce(
   {} as Record<InteractionTag, string[]>,
 );
 
-/** Retorna o array de tags detectadas em um texto livre. */
-export function extractTags(text: string): InteractionTag[] {
-  if (!text) return [];
-  const haystack = normalize(text);
-  const out: InteractionTag[] = [];
-  for (const tag of ALL_TAGS) {
-    const kws = NORMALIZED_KEYWORDS[tag];
-    for (let i = 0; i < kws.length; i++) {
-      if (haystack.includes(kws[i])) {
-        out.push(tag);
-        break;
-      }
-    }
-  }
-  return out;
-}
-
 interface TaggableInteraction {
   assunto?: string | null;
   resumo?: string | null;

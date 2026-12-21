@@ -34,7 +34,7 @@
 
 | tipo | arquivo | detalhe |
 | --- | --- | --- |
-| pagina_sem_rota | `src/pages/admin/Observability.tsx` | arquivo em `src/pages/` que nenhuma rota usa (candidato a código morto) |
+| ~~pagina_sem_rota~~ | ~~`src/pages/admin/Observability.tsx`~~ | **RESOLVIDO (17/12/2026)** — rota `/admin/observabilidade` ativa em `src/app/AppRoutes.tsx:269` |
 
 ## Edge functions
 
@@ -75,18 +75,24 @@
 | --- | --- | --- |
 | `win-loss-record-deal` | CONFIRMADO sem chamador, mas `win_loss_records` tem escritor alternativo (upsert `useWinLoss`) | não remover sem decisão de negócio |
 
-**CONFIRMADAS mortas (candidatas a remoção — decisão de negócio):**
+**REVISÃO 17/12/2026 — as três "mortas" estão VIVAS e ligadas a tela:**
 
-| Edge | Veredito | Evidência |
+| Edge | Veredito anterior | Evidência que o refuta (estado atual da `main`) |
 | --- | --- | --- |
-| `enrich-contacts` | CONFIRMADO morta | 10/10 testes da auditoria; sem produtor exclusivo |
-| `conversation-coaching-digest` | CONFIRMADO morta | usa `withAuth`, não escreve nada; sem chamador |
-| `detect-new-device` | CONFIRMADO sem chamador | escreve tabelas sem leitor; endpoint público (verificar antes de remover) |
+| `enrich-contacts` | CONFIRMADO morta | `src/components/enrichment/ExternalSyncCard.tsx:24` invoca a edge; o card é renderizado em `src/pages/Enrichment.tsx:70`, e `/enrichment` é rota protegida em `src/app/AppRoutes.tsx:164` |
+| `conversation-coaching-digest` | CONFIRMADO morta | `src/hooks/useConversationIntel.ts:346` invoca a edge em `useCoachingDigest`, consumido por `src/pages/ConversationIntelligence.tsx:18` |
+| `detect-new-device` | CONFIRMADO sem chamador | `src/hooks/useAuth.tsx:309` invoca no fluxo de login (há teste de contrato em `src/hooks/__tests__/useAuth.test.tsx:216`) |
+
+Nenhuma delas pode ser removida. O veredito anterior deu falso positivo porque a
+auditoria buscou o nome da edge, e o consumo real acontece por
+`supabase.functions.invoke(...)` dentro de hooks e componentes — caminho que não
+aparece como string do nome da pasta da função em todos os casos, e cujo
+componente hospedeiro pode ter sido montado depois da auditoria.
 
 **Regra de remoção:** nada é apagado sem certeza absoluta (byte a byte) do destino
-do chamador. `enrich-contacts` e `conversation-coaching-digest` são as únicas com
-morte provada de ponta a ponta; remoção fica **como decisão de negócio** (risco:
-existir cron externo que as chame).
+do chamador. Antes de declarar uma edge morta, é obrigatório rastrear o
+`functions.invoke(<nome>)` até a rota ou o hook que o executa, e conferir `pg_cron`
+em produção (`select command from cron.job`) — não basta procurar o nome solto.
 
 ## Regras de negócio — fonte
 
@@ -97,14 +103,37 @@ existir cron externo que as chame).
 
 1. **Persistência de insights de IA** — GAP FECHADO na #288 (edge
    `generate-insights` passou a gravar na tabela `insights`; antes só retornava
-   o JSON ao front e perdia no refresh). Validar em produção.
+   o JSON ao front e perdia no refresh). Validar em produção. **Revisão
+   17/12/2026 — validado, sem bug:** `public.insights` tem 0 linhas, mas isso é
+   o comportamento correto, porque a edge só roda no clique do botão e não por
+   cron (`src/pages/Insights.tsx:125`; há teste de contrato garantindo que a tela
+   não dispara no pageview em `Insights.contract.test.tsx:62`). O insert está
+   implementado em `supabase/functions/generate-insights/index.ts:205` com
+   `service_role`, e as políticas de `public.insights` são as de dono (as 147
+   policies `dormant_deny_all_*` ficam no schema `_dormant`, não em `public`).
 2. **Baseline idempotente do preview** — #287 aberta (DDL, regra 8) para
-   destravar o Supabase Preview pós-restauração das 607 migrations.
+   destravar o Supabase Preview pós-restauração das 607 migrations. **Revisão
+   17/12/2026:** há migrations de baseline idempotente na `main`
+   (`20260110000002_baseline_compat_idempotente.sql`), mas o PR #287 continua
+   pendente de decisão.
 3. **15 edges órfãs** — auditar chamadores externos (webhooks/crons) antes de
-   remover ou documentar como mortas.
+   remover ou documentar como mortas. **Revisão 17/12/2026:** ver a seção de
+   revisão acima — as três classificadas como mortas têm chamador real e não
+   podem ser removidas.
 4. **Alerts dependabot (2 moderados, dev-deps)** — minimatch (via
    glob/eslint-plugin-sonarjs) e postcss-selector-parser (via
    @tailwindcss/typography). Fix exige major-bump de build-time; sem impacto
-   em runtime.
+   em runtime. **Revisão 17/12/2026 — confirmado que não há fix seguro:**
+   `npm audit --omit=dev` retorna **0 vulnerabilidades de produção** (todas as
+   afetadas são `dev: true`). O advisory do `glob` pede `>= 14.0.6`, e a linha
+   11.x não tem versão corrigida (vai de 11.1.0 direto para 12/15); quem puxa
+   `glob@11` é o `workbox-build`, dev-dep do PWA. Subir `minimatch` por override
+   resolveu só uma das ocorrências e manteve as demais apontando para 11.0.9.
+   Conclusão: o risco real é **zero em runtime**; a correção exige aceitar o
+   major do `workbox-build`/`dependency-cruiser`, o que é decisão de negócio,
+   não de conveniência.
 5. **`src/pages/admin/Observability.tsx`** — página sem rota (código morto ou
-   rota faltante).
+   rota faltante). **Revisão 17/12/2026 — RESOLVIDO:** a página está registrada
+   em `src/app/lazyPages.tsx:3` (`AdminObservability`) e tem rota ativa em
+   `src/app/AppRoutes.tsx:269` (`/admin/observabilidade`). O problema de rota
+   conhecido da tabela do topo está desatualizado.

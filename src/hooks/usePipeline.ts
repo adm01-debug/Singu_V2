@@ -141,29 +141,6 @@ export function usePipelineSummary() {
 /** Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */
 const ESTAGIO_SEM_NOME = 'lead';
 
-/**
- * Forecast ponderado dos negócios ABERTOS do usuário.
- *
- * Vem da lista de deals (mesma fonte do Kanban) em vez da RPC `get_weighted_forecast`:
- * a versão publicada da RPC filtrava `status NOT IN ('won','lost')`, ou seja, status
- * legado em inglês — com `deals_status_check` em português ('ganho'/'perdido') nenhum
- * negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em
- * 20261212120000_forecast_exclui_status_pt.sql; aqui a conta é a mesma do SQL
- * (ponderado = Σ valor × probabilidade / 100) e não depende do deploy da migration.
- */
-export function useWeightedForecast() {
-  const { user } = useAuth();
-  const { data: deals } = useDealsPipeline();
-  return useQuery({
-    // A chave só muda quando os deals mudam: chavear pelo resultado agregado
-    // recriaria a query a cada render.
-    queryKey: ['weighted-forecast', user?.id, deals?.length ?? 0, deals?.[0]?.id ?? ''],
-    enabled: !!user && !!deals,
-    queryFn: () => summarizeForecast(deals ?? []),
-    staleTime: 10 * 60 * 1000,
-  });
-}
-
 /** Agrupa por estágio só os negócios abertos (fechados ficam fora do forecast). */
 export function summarizeForecast(deals: PipelineDeal[]): WeightedForecast[] {
   const porEstagio = new Map<string, WeightedForecast>();

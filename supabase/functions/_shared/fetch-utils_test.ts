@@ -4,7 +4,7 @@
  * Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { fetchWithTimeout, OPENROUTER_CHAT_URL, applyOpenRouterAuth, routeToOpenRouter } from "./fetch-utils.ts";
+import { fetchWithTimeout, OPENROUTER_CHAT_URL, DEFAULT_OPENROUTER_MODEL, openRouterModel, applyOpenRouterAuth, routeToOpenRouter } from "./fetch-utils.ts";
 
 Deno.test("fetchWithTimeout: aborts with TimeoutError when deadline elapses", async () => {
   const ac = new AbortController();
@@ -39,7 +39,13 @@ Deno.test("roteamento de IA: o endereco antigo do gateway vai para o OpenRouter"
   const body = JSON.stringify({ model: "google/gemini-3-flash-preview", messages: [] });
   const [url, init] = routeToOpenRouter("https://ai.gateway.lovable.dev/v1/chat/completions", { body });
   assertEquals(url, OPENROUTER_CHAT_URL);
-  assertEquals(JSON.parse(init.body as string).model, "google/gemini-2.5-flash");
+  assertEquals(JSON.parse(init.body as string).model, DEFAULT_OPENROUTER_MODEL);
+});
+
+Deno.test("modelo padrao nao usa modelo retirado do catalogo do OpenRouter", () => {
+  // `google/gemini-2.5-flash` saiu do ar em nov/2026 e derrubou toda a IA do sistema.
+  assert(!DEFAULT_OPENROUTER_MODEL.includes("2.5-flash"));
+  assertEquals(openRouterModel(), DEFAULT_OPENROUTER_MODEL);
 });
 
 Deno.test("roteamento de IA: host divergente e demais campos do corpo sao preservados", () => {

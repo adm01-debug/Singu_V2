@@ -9,6 +9,11 @@ $owners$;
 SELECT set_config('rls.audit.owner', (SELECT id::text FROM auth.users ORDER BY created_at LIMIT 1), true);
 SELECT set_config('rls.audit.other', (SELECT id::text FROM auth.users ORDER BY created_at OFFSET 1 LIMIT 1), true);
 SELECT set_config('rls.audit.entity', gen_random_uuid()::text, true);
+-- Admin lê a trilha inteira de propósito (policy activities_select_admin, tela de auditoria):
+-- quando o segundo usuário for admin, a parte de isolamento não se aplica. Calculado aqui,
+-- antes de trocar de papel, porque has_role é SECURITY INVOKER.
+SELECT set_config('rls.audit.other_admin',
+  has_role(current_setting('rls.audit.other')::uuid, 'admin'::app_role)::text, true);
 SELECT set_config('request.jwt.claim.sub', current_setting('rls.audit.owner'), true);
 SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting('rls.audit.owner'), 'role', 'authenticated')::text, true);
 SET LOCAL ROLE authenticated;
@@ -42,7 +47,9 @@ SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting
 SET LOCAL ROLE authenticated;
 DO $isolation$
 BEGIN
-  IF EXISTS (SELECT 1 FROM public.activities WHERE entity_id = current_setting('rls.audit.entity')::uuid
+  IF current_setting('rls.audit.other_admin', true) = 'true' THEN
+    RAISE NOTICE 'SKIP: segundo usuário é admin — activities_select_admin libera a trilha de propósito';
+  ELSIF EXISTS (SELECT 1 FROM public.activities WHERE entity_id = current_setting('rls.audit.entity')::uuid
     OR (user_id = current_setting('rls.audit.owner')::uuid AND reason = 'QA lista')) THEN
     RAISE EXCEPTION 'Outro usuário lê a auditoria do proprietário';
   END IF;

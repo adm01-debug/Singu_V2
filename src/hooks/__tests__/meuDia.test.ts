@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lembreteVencido, paraIsoLocal, validarLembrete, validarReuniao } from '../useMeuDia';
+import { horasParaAdiar, lembreteVencido, paraIsoLocal, validarLembrete, validarReuniao } from '../useMeuDia';
 import { inicioDoPeriodo, percentual, validarMeta, validarMetaVendas } from '../useMetasPessoais';
 
 const agora = new Date(2026, 11, 9, 10, 0);
@@ -61,5 +61,20 @@ describe('Meu dia — metas', () => {
     expect(percentual(300, 200)).toBe(100);
     expect(percentual(null, 200)).toBe(0);
     expect(percentual(5, 0)).toBe(0);
+  });
+});
+
+describe('Meu dia — adiar lembrete', () => {
+  it('lembrete futuro anda as horas pedidas a partir da própria data', () => {
+    const daqui2h = new Date(2026, 11, 9, 12, 0).toISOString();
+    expect(horasParaAdiar(daqui2h, agora, 1)).toBe(1);
+    expect(horasParaAdiar(daqui2h, agora, 24)).toBe(24);
+  });
+
+  it('lembrete vencido vai para daqui a X horas, não para X horas depois da data antiga', () => {
+    const ontem = new Date(2026, 11, 8, 10, 0).toISOString();
+    expect(horasParaAdiar(ontem, agora, 1)).toBe(25);
+    const meiaHoraAtras = new Date(2026, 11, 9, 9, 30).toISOString();
+    expect(horasParaAdiar(meiaHoraAtras, agora, 1)).toBe(2);
   });
 });

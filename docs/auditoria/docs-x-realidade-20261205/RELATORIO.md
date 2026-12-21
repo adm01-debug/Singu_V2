@@ -7196,7 +7196,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-300 · [baixo] Prefetch estratégico (hover em links e scroll perto do fim)
 - Fontes: docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md:363
 - Status declarado nos docs: planejado (crítica)
-- Evidência: Hover: src/components/layout/AppSidebar.tsx:275 `onMouseEnter={() => prefetch(item.url)}`, mais o prefetch de contato/interações em ContactCardWithContext. Scroll: IntersectionObserver com rootMargin em ContatosContent/EmpresasContent e useInfiniteList.
+- Evidência: Hover: src/components/layout/AppSidebar.tsx:194 `onMouseEnter={() => prefetch(item.url)}`, mais o prefetch de contato/interações em ContactCardWithContext. Scroll: IntersectionObserver com rootMargin em ContatosContent/EmpresasContent e useInfiniteList.
 
 ### FRON-301 · [baixo] Admin: painéis de DLQ de webhooks, anomalias, templates e descoberta inalcançáveis
 - Fontes: docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:82

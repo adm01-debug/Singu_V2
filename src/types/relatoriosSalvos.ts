@@ -75,6 +75,21 @@ export function montarQueryConfig(entrada: EntradaDeRelatorio): Record<string, s
   return config;
 }
 
+/** Caminho inverso de `montarQueryConfig`: preenche o formulário para editar um relatório salvo. */
+export function entradaDoRelatorio(relatorio: RelatorioDisponivel, config: unknown): EntradaDeRelatorio {
+  const obj = (config ?? {}) as Record<string, unknown>;
+  const status = STATUS_EMPRESA.find((s) => s === obj.status) ?? 'todos';
+  const tipo = TIPOS_RELATORIO.find((t) => t === relatorio.report_type) ?? 'summary';
+  return {
+    name: relatorio.name,
+    description: relatorio.description ?? '',
+    report_type: tipo,
+    status,
+    segment: typeof obj.segment === 'string' ? obj.segment : '',
+    is_public: relatorio.is_public ?? false,
+  };
+}
+
 /** As colunas que o resultado traz — fixas no corpo da função, não escolhidas pelo usuário. */
 export const COLUNAS_DO_RESULTADO = [
   'companies.total',

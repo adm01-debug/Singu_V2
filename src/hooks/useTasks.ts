@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callExternalRpc, queryExternalData } from '@/lib/externalData';
+import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -330,22 +331,24 @@ export function useSnoozeReminder() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ reminderId, hours }: { reminderId: string; hours: number }) => {
-      // A RPC e snooze_reminder(p_reminder_id uuid, p_hours integer): o nome
-      // p_snooze_hours nao existe e derrubava a chamada.
-      const { data, error } = await callExternalRpc('snooze_reminder', {
+      // `reminders` (a lista do Meu Dia) vive no banco do app, e a RPC
+      // snooze_reminder(p_reminder_id uuid, p_hours integer) também: pelo proxy externo
+      // a chamada iria para outro banco, onde esse lembrete não existe.
+      const { data, error } = await supabase.rpc('snooze_reminder', {
         p_reminder_id: reminderId,
         p_hours: hours,
       });
       if (error) throw error;
+      if (!data) throw new Error('Lembrete não encontrado.');
       return data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['tasks'] });
-      toast.success('⏰ Lembrete adiado');
+      void qc.invalidateQueries({ queryKey: ['meu-dia-lembretes'] });
+      toast.success('Lembrete adiado');
     },
-    onError: (err) => {
-      logger.error('[Tasks] Snooze failed:', err);
-      toast.error('Erro ao adiar lembrete');
+    onError: (e: unknown) => {
+      logger.error('[lembretes] falha ao adiar', e);
+      toast.error('Não foi possível adiar o lembrete.');
     },
   });
 }

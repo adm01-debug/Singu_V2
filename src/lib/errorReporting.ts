@@ -243,19 +243,5 @@ export function clearUserContext() {
   try { localStorage.removeItem('userId'); } catch { /* quota/private */ }
 }
 
-// Hook para componentes React
-export function useErrorReporter() {
-  return {
-    captureError,
-    captureMessage: (message: string, severity: ErrorReport['severity'] = 'low') => {
-      captureError(new Error(message), undefined, { customMessage: true, severity });
-    },
-    setUserContext: (userId: string) => {
-      try { localStorage.setItem('userId', userId); } catch { /* quota/private */ }
-    },
-    clearUserContext,
-  };
-}
-
 
 export type { ErrorReport, ErrorBatch };

@@ -102,7 +102,7 @@ export function useAtualizarRelatorio() {
     mutationFn: async (args: { id: string; entrada: EntradaDeRelatorio }): Promise<void> => {
       const problemas = problemasDoRelatorio(args.entrada);
       if (problemas.length > 0) throw new Error(problemas[0]);
-      await atualizarRelacionamento('custom_reports', args.id, {
+      const atualizado = await atualizarRelacionamento('custom_reports', args.id, {
         name: args.entrada.name.trim(),
         description: args.entrada.description.trim() || null,
         report_type: args.entrada.report_type,
@@ -110,6 +110,9 @@ export function useAtualizarRelatorio() {
         is_public: args.entrada.is_public,
         updated_at: new Date().toISOString(),
       });
+      // A policy de UPDATE só casa com o dono (ou admin): fora dela o banco não altera nada
+      // e não devolve erro, então a linha vazia é o sinal de que a edição não valeu.
+      if (!atualizado) throw new Error('Só quem criou o relatório pode alterá-lo.');
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: [CHAVE] });

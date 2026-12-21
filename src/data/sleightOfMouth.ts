@@ -593,19 +593,3 @@ export const SLEIGHT_TEMPLATES: SleightTemplate[] = [
     variables: ['nome', 'solucao'],
   },
 ];
-
-// Função para obter templates por padrão
-export function getTemplatesByPattern(pattern: SleightOfMouthPattern): SleightTemplate[] {
-  return SLEIGHT_TEMPLATES.filter(t => t.pattern === pattern);
-}
-
-// Função para obter templates por categoria de objeção
-export function getTemplatesByObjection(category: SleightTemplate['objectionCategory']): SleightTemplate[] {
-  return SLEIGHT_TEMPLATES.filter(t => t.objectionCategory === category);
-}
-
-// Função para obter padrões recomendados para uma objeção
-export function getRecommendedPatterns(objectionCategory: SleightTemplate['objectionCategory']): SleightOfMouthPattern[] {
-  const templates = getTemplatesByObjection(objectionCategory);
-  return [...new Set(templates.map(t => t.pattern))];
-}

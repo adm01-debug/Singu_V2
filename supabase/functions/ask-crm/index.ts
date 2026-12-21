@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { checkAiGatewayBudget } from "../_shared/aiGatewayBudget.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
@@ -82,6 +82,7 @@ Deno.serve(async (req) => {
     }
     const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
 
+    const model = openRouterModel();
     // Step 1: Generate SQL from question
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -90,7 +91,7 @@ Deno.serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model,
         messages: [
           { role: "system", content: prompt },
           { role: "user", content: question },

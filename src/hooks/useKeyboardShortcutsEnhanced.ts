@@ -380,63 +380,6 @@ export function useListNavigation<T>(items: T[], options?: {
   };
 }
 
-// Hook for vim-style navigation
-export function useVimNavigation() {
-  const [mode, setMode] = useState<'normal' | 'insert' | 'visual'>('normal');
-  const [count, setCount] = useState(1);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      const isInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
-
-      if (isInput) {
-        setMode('insert');
-        return;
-      }
-
-      // Number prefix for repeat count
-      if (/^[1-9]$/.test(e.key) && mode === 'normal') {
-        setCount(prev => prev * 10 + parseInt(e.key));
-        return;
-      }
-
-      // Mode switching
-      if (e.key === 'i' && mode === 'normal') {
-        setMode('insert');
-        return;
-      }
-      if (e.key === 'Escape') {
-        setMode('normal');
-        setCount(1);
-        return;
-      }
-      if (e.key === 'v' && mode === 'normal') {
-        setMode('visual');
-        return;
-      }
-
-      // Execute command with count
-      if (mode === 'normal') {
-        // Repeat action 'count' times
-        for (let i = 0; i < count; i++) {
-          if (e.key === 'j') {
-            window.dispatchEvent(new CustomEvent('navigate-list', { detail: 'next' }));
-          } else if (e.key === 'k') {
-            window.dispatchEvent(new CustomEvent('navigate-list', { detail: 'prev' }));
-          }
-        }
-        setCount(1);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mode, count]);
-
-  return { mode, count };
-}
-
 // Category labels for display
 export const shortcutCategoryLabels: Record<ShortcutCategory, string> = {
   navigation: 'Navegação',

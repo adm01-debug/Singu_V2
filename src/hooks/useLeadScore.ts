@@ -1,8 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
-import { toast } from 'sonner';
-import { logger } from '@/lib/logger';
 
 export type LeadGrade = 'cold' | 'warm' | 'hot' | 'on_fire';
 
@@ -39,15 +37,6 @@ export interface LeadScoreConfig {
   auto_recalculate: boolean;
   recalculate_interval_hours: number;
 }
-
-const GRADE_CONFIG: Record<LeadGrade, { label: string; color: string; emoji: string }> = {
-  cold: { label: 'Frio', color: 'text-blue-500', emoji: '🧊' },
-  warm: { label: 'Morno', color: 'text-yellow-500', emoji: '☀️' },
-  hot: { label: 'Quente', color: 'text-orange-500', emoji: '🔥' },
-  on_fire: { label: 'Em Chamas', color: 'text-red-500', emoji: '🚀' },
-};
-
-export { GRADE_CONFIG };
 
 // ====== Cálculo client-side do score ======
 
@@ -242,29 +231,6 @@ export function useLeadScore(contactId: string | undefined) {
   });
 }
 
-export function useLeadScoreHistory(contactId: string | undefined) {
-  const { user } = useAuth();
-
-  return useQuery({
-    queryKey: ['lead-score-history', user?.id, contactId],
-    queryFn: async () => {
-      if (!contactId || !user?.id) return [];
-      const { data, error } = await supabase
-        .from('lead_score_history')
-        .select('id, contact_id, total_score, grade, engagement_score, fit_score, intent_score, relationship_score, recorded_at')
-        .eq('contact_id', contactId)
-        .eq('user_id', user.id)
-        .order('recorded_at', { ascending: true })
-        .limit(30);
-      if (error) throw error;
-      return data ?? [];
-    },
-    enabled: !!contactId && !!user?.id,
-    staleTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
-}
-
 export function useLeadScoreConfig() {
   const { user } = useAuth();
 
@@ -290,110 +256,6 @@ export function useLeadScoreConfig() {
     },
     enabled: !!user?.id,
     staleTime: 30 * 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
-}
-
-export function useCalculateLeadScore() {
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ contactId, contactData }: { contactId: string; contactData: ContactData }) => {
-      if (!user?.id) throw new Error('Não autenticado');
-
-      // Config and previous score are independent — fetch in parallel
-      const [{ data: config }, { data: existing }] = await Promise.all([
-        supabase.from('lead_score_config').select('weight_engagement, weight_fit, weight_intent, weight_relationship, grade_thresholds').eq('user_id', user.id).maybeSingle(),
-        supabase.from('lead_scores').select('total_score').eq('contact_id', contactId).eq('user_id', user.id).maybeSingle(),
-      ]);
-
-      const weights = config
-        ? { engagement: Number(config.weight_engagement), fit: Number(config.weight_fit), intent: Number(config.weight_intent), relationship: Number(config.weight_relationship) }
-        : undefined;
-
-      const thresholds = config?.grade_thresholds
-        ? config.grade_thresholds as LeadScoreConfig['grade_thresholds']
-        : undefined;
-
-      const result = computeLeadScore(contactData, weights, thresholds);
-      const previousScore = existing?.total_score ? Number(existing.total_score) : 0;
-
-      // Upsert score
-      const upsertPayload = {
-        contact_id: contactId,
-        user_id: user.id,
-        total_score: result.total_score,
-        grade: result.grade,
-        engagement_score: result.engagement_score,
-        fit_score: result.fit_score,
-        intent_score: result.intent_score,
-        relationship_score: result.relationship_score,
-        score_factors: JSON.parse(JSON.stringify(result.score_factors)),
-        weight_engagement: weights?.engagement ?? 0.30,
-        weight_fit: weights?.fit ?? 0.20,
-        weight_intent: weights?.intent ?? 0.25,
-        weight_relationship: weights?.relationship ?? 0.25,
-        last_calculated_at: new Date().toISOString(),
-        score_change: result.total_score - previousScore,
-        previous_score: previousScore,
-      };
-      const { error } = await supabase
-        .from('lead_scores')
-        .upsert([upsertPayload], { onConflict: 'contact_id,user_id' });
-
-      if (error) throw error;
-
-      // Record history (fire-and-forget — response uses in-memory result)
-      void (async () => {
-        try {
-          const { error: hErr } = await supabase.from('lead_score_history').insert({
-            contact_id: contactId,
-            user_id: user.id,
-            total_score: result.total_score,
-            grade: result.grade,
-            engagement_score: result.engagement_score,
-            fit_score: result.fit_score,
-            intent_score: result.intent_score,
-            relationship_score: result.relationship_score,
-          } as never);
-          if (hErr) logger.error('lead_score_history insert error:', hErr);
-        } catch (e) {
-          logger.error('lead_score_history insert error:', e);
-        }
-      })();
-
-      return { ...result, score_change: result.total_score - previousScore, previous_score: previousScore };
-    },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['lead-score', variables.contactId] });
-      queryClient.invalidateQueries({ queryKey: ['lead-score-history', variables.contactId] });
-      toast.success('Lead Score calculado com sucesso');
-    },
-    onError: (err) => {
-      logger.error('Error calculating lead score', err);
-      toast.error('Erro ao calcular Lead Score');
-    },
-  });
-}
-
-export function useAllLeadScores() {
-  const { user } = useAuth();
-
-  return useQuery({
-    queryKey: ['lead-scores-all', user?.id],
-    queryFn: async () => {
-      if (!user?.id) return [];
-      const { data, error } = await supabase
-        .from('lead_scores')
-        .select('id, contact_id, total_score, grade, engagement_score, fit_score, intent_score, relationship_score, score_factors, score_change, previous_score, last_calculated_at, contacts:contact_id(first_name, last_name, company_id)')
-        .eq('user_id', user.id)
-        .order('total_score', { ascending: false });
-      if (error) throw error;
-      return data ?? [];
-    },
-    enabled: !!user?.id,
-    staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
 }

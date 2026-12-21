@@ -204,23 +204,3 @@ export function getAdaptedMessage(
 
   return { motivation, reference, working };
 }
-
-// Helper to combine template parts into a cohesive message
-export function combineTemplateMessage(
-  motivationPart: string,
-  referencePart: string,
-  workingPart: string,
-  primaryFocus: 'motivation' | 'reference' | 'working' = 'motivation'
-): string {
-  // Return the primary focus part as the main message
-  switch (primaryFocus) {
-    case 'motivation':
-      return motivationPart;
-    case 'reference':
-      return referencePart;
-    case 'working':
-      return workingPart;
-    default:
-      return motivationPart;
-  }
-}

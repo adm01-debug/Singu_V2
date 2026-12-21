@@ -7,16 +7,13 @@ import { useSecretRotation, KNOWN_SECRETS } from '@/hooks/useSecretRotation';
 import { daysSince, getSecretHealth } from '@/lib/secretRotation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { AdminQuickActions } from '@/components/admin/AdminQuickActions';
+import { ADMIN_TOOLS } from '@/components/admin/adminTools';
 import { EmailPipelineStatus } from '@/components/admin/EmailPipelineStatus';
 import { PasswordResetApproval } from '@/components/admin/PasswordResetApproval';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import {
-  HeartPulse, Database, Plug, Shield, ArrowRight,
-  Activity, AlertTriangle, Mail, Mic, Sparkles,
-  BookOpen, Map, Key, Settings, FileText, ShieldCheck,
-} from 'lucide-react';
+import { HeartPulse, Database, Plug, Shield, ArrowRight, AlertTriangle, Key, Settings } from 'lucide-react';
 
 // ── Status Cards Row ──
 function StatusCard({ title, icon: Icon, status, detail }: {
@@ -88,21 +85,6 @@ function ToolCard({ title, description, icon: Icon, to }: {
     </Link>
   );
 }
-
-const ADMIN_TOOLS = [
-  { title: 'Conexões', description: 'Supabase externos, Bitrix24, n8n, MCP Claude e webhooks', icon: Plug, to: '/admin/conexoes' },
-  { title: 'Telemetria de Queries', description: 'Monitor de performance do banco externo', icon: Activity, to: '/admin/telemetria' },
-  { title: 'Schema Drift Monitor', description: 'Detectar inconsistências de schema', icon: AlertTriangle, to: '/admin/schema-drift' },
-  { title: 'Field Mapping Docs', description: 'Documentação de mapeamento campo-a-campo', icon: Map, to: '/admin/field-mapping' },
-  { title: 'Email Pipeline', description: 'Saúde da pipeline de email', icon: Mail, to: '/admin/email-diagnostics' },
-  { title: 'Voice AI Diagnostics', description: 'Diagnóstico do agente de voz', icon: Mic, to: '/admin/voice-diagnostics' },
-  { title: 'Lux Intelligence', description: 'Configuração de webhooks n8n', icon: Sparkles, to: '/admin/lux-config' },
-  { title: 'Secrets Management', description: 'Rotação e gestão de secrets', icon: Key, to: '/admin/secrets-management' },
-  { title: 'Audit Trail', description: 'Visualizador de trilha de auditoria', icon: FileText, to: '/admin/audit-trail' },
-  { title: 'Papéis e Permissões', description: 'Atribuir e revogar papéis de acesso', icon: Shield, to: '/admin/roles' },
-  { title: 'Catálogo de Permissões', description: 'Permissões do sistema por módulo, como a matriz RBAC as enxerga', icon: ShieldCheck, to: '/admin/permissions' },
-  { title: 'Knowledge Export', description: 'Exportar conhecimento para handoff', icon: BookOpen, to: '/admin/knowledge-export' },
-];
 
 export default function AdminDashboard() {
   const { isAdmin, isLoading: adminLoading } = useIsAdmin();

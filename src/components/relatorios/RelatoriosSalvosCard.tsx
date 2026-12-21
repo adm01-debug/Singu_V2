@@ -23,12 +23,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { FileBarChart, Info, Plus, Trash2 } from 'lucide-react';
+import { FileBarChart, Info, Pencil, Plus, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { mensagemDeErroRelacionamento } from '@/hooks/useInteligenciaRelacionamento';
 import {
+  useAtualizarRelatorio,
   useFiltrosDosRelatorios,
   useRelatoriosDisponiveis,
   useRemoverRelatorio,
@@ -40,6 +41,7 @@ import {
   STATUS_EMPRESA,
   TIPOS_RELATORIO,
   descricaoDoFiltro,
+  entradaDoRelatorio,
   problemasDoRelatorio,
   type EntradaDeRelatorio,
   type StatusEmpresa,
@@ -49,24 +51,36 @@ import {
 export function RelatoriosSalvosCard() {
   const [criando, setCriando] = useState(false);
   const [entrada, setEntrada] = useState<EntradaDeRelatorio>(ENTRADA_VAZIA);
+  const [editandoId, setEditandoId] = useState<string | null>(null);
 
   const relatorios = useRelatoriosDisponiveis();
   const filtros = useFiltrosDosRelatorios();
   const salvar = useSalvarRelatorio();
+  const atualizar = useAtualizarRelatorio();
   const remover = useRemoverRelatorio();
 
   const problemas = problemasDoRelatorio(entrada);
   const lista = relatorios.data ?? [];
 
+  const formularioAberto = criando || editandoId !== null;
+  const gravando = salvar.isPending || atualizar.isPending;
+
+  const fecharFormulario = (): void => {
+    setCriando(false);
+    setEditandoId(null);
+    setEntrada(ENTRADA_VAZIA);
+  };
+
   const aoSalvar = (): void => {
-    salvar.mutate(entrada, {
+    const callbacks = {
       onSuccess: () => {
-        toast.success('Relatório salvo.');
-        setEntrada(ENTRADA_VAZIA);
-        setCriando(false);
+        toast.success(editandoId ? 'Relatório atualizado.' : 'Relatório salvo.');
+        fecharFormulario();
       },
-      onError: (erro) => toast.error(mensagemDeErroRelacionamento(erro)),
-    });
+      onError: (erro: unknown) => toast.error(mensagemDeErroRelacionamento(erro)),
+    };
+    if (editandoId) atualizar.mutate({ id: editandoId, entrada }, callbacks);
+    else salvar.mutate(entrada, callbacks);
   };
 
   if (relatorios.isLoading) return <Skeleton className="h-56 w-full" />;
@@ -100,7 +114,7 @@ export function RelatoriosSalvosCard() {
           </p>
         ) : null}
 
-        {criando ? (
+        {formularioAberto ? (
           <div className="space-y-3 rounded-lg border border-border p-3">
             <div className="space-y-1.5">
               <Label htmlFor="rel-nome" className="text-xs">Nome</Label>
@@ -194,19 +208,16 @@ export function RelatoriosSalvosCard() {
               <Button
                 type="button"
                 size="sm"
-                disabled={salvar.isPending || problemas.length > 0}
+                disabled={gravando || problemas.length > 0}
                 onClick={aoSalvar}
               >
-                {salvar.isPending ? 'Salvando…' : 'Salvar relatório'}
+                {gravando ? 'Salvando…' : editandoId ? 'Salvar alterações' : 'Salvar relatório'}
               </Button>
               <Button
                 type="button"
                 size="sm"
                 variant="ghost"
-                onClick={() => {
-                  setCriando(false);
-                  setEntrada(ENTRADA_VAZIA);
-                }}
+                onClick={fecharFormulario}
               >
                 Cancelar
               </Button>
@@ -256,22 +267,39 @@ export function RelatoriosSalvosCard() {
                     {r.owner_name ? ` · de ${r.owner_name}` : ''}
                   </p>
                 </div>
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  className="h-7 w-7 shrink-0"
-                  aria-label={`Apagar relatório ${r.name}`}
-                  disabled={remover.isPending}
-                  onClick={() =>
-                    remover.mutate(r.id, {
-                      onSuccess: () => toast.success('Relatório apagado.'),
-                      onError: (e) => toast.error(mensagemDeErroRelacionamento(e)),
-                    })
-                  }
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </Button>
+                <div className="flex shrink-0 gap-1">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    className="h-7 w-7"
+                    aria-label={`Editar relatório ${r.name}`}
+                    disabled={gravando || filtros.isLoading}
+                    onClick={() => {
+                      setCriando(false);
+                      setEditandoId(r.id);
+                      setEntrada(entradaDoRelatorio(r, filtros.data?.[r.id]));
+                    }}
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    className="h-7 w-7"
+                    aria-label={`Apagar relatório ${r.name}`}
+                    disabled={remover.isPending}
+                    onClick={() =>
+                      remover.mutate(r.id, {
+                        onSuccess: () => toast.success('Relatório apagado.'),
+                        onError: (e) => toast.error(mensagemDeErroRelacionamento(e)),
+                      })
+                    }
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
               </div>
             ))
           )}

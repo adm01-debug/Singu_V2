@@ -46,6 +46,12 @@ BEGIN
   INSERT INTO public.contacts(user_id, company_id, first_name, last_name)
   VALUES (gestor, emp_a, 'Comprador', 'Eventos') RETURNING id INTO cont_a;
 
+  -- A edge `eventos-inbox` grava com a chave de serviço: é essa sessão que os eventos abaixo simulam
+  -- (ativar_cliente, disparada pela compra, só aceita service_role ou admin com MFA).
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claim.role', 'service_role', true);
+  PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
+
   -- 1. orçamento enviado
   INSERT INTO public.evento_inbox(evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES
     (ev_orc, 'orcamento.enviado', 'Promo_Gifts_V4', now() - interval '3 days',
@@ -118,6 +124,7 @@ BEGIN
   END IF;
 
   -- 5. visibilidade
+  PERFORM set_config('request.jwt.claim.role', '', true);
   PERFORM set_config('request.jwt.claim.sub', vend_a::text, true);
   PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', vend_a, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   EXECUTE 'SET LOCAL ROLE authenticated';

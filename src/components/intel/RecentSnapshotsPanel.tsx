@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Camera, X, ExternalLink, Copy } from 'lucide-react';
+import { Camera, ExternalLink, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { SectionFrame } from './SectionFrame';
 import { IntelEmptyState } from './IntelEmptyState';
@@ -66,5 +66,3 @@ export const RecentSnapshotsPanel = ({ onApply }: RecentSnapshotsPanelProps) => 
     </SectionFrame>
   );
 };
-
-export const SnapshotsPanelEmptySpacer = () => <X className="h-0 w-0" aria-hidden />;

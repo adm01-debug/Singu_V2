@@ -97,8 +97,21 @@ export async function fetchAI(
 
 /** Provedor de IA: o gateway do Lovable (só existe no Lovable Cloud) foi trocado pelo OpenRouter.
  *  Chamadas ao endereço antigo seguem para o OpenRouter (compatível com OpenAI) com o modelo
- *  OPENROUTER_MODEL (padrão google/gemini-2.5-flash); a chave segue em DEEPSEEK_API_KEY
+ *  openRouterModel(); a chave segue em DEEPSEEK_API_KEY
  *  (nome legado, lido por cada função antes de chamar fetchAI). */
+
+/** Modelo padrão do OpenRouter. `google/gemini-2.5-flash` foi retirado do catálogo pelo Google
+ *  em nov/2026 ("no provider serves this model anymore") e derrubou toda chamada de IA do
+ *  sistema; o 3.8-flash mantém contexto de 1M e custo menor que o alias `gemini-flash-latest`.
+ *  Trocar aqui muda o padrão de todas as funções que não fixam modelo próprio. */
+export const DEFAULT_OPENROUTER_MODEL = 'google/gemini-3.8-flash';
+
+/** Modelo efetivo da chamada. `OPENROUTER_MODEL` (secret da Edge) tem precedência: corrigir um
+ *  próximo descontinuação passa a ser trocar o secret, sem deploy de código. */
+export function openRouterModel(): string {
+  const configured = envValue('OPENROUTER_MODEL')?.trim();
+  return configured || DEFAULT_OPENROUTER_MODEL;
+}
 export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const LOVABLE_AI_URLS = new Set([
   'https://ai.gateway.lovable.dev/v1/chat/completions',
@@ -136,7 +149,7 @@ export function applyOpenRouterAuth(opts: RequestInit, key: string | undefined):
 
 export function routeToOpenRouter(url: FetchTarget, opts: RequestInit): [FetchTarget, RequestInit] {
   if (typeof url !== 'string' || !LOVABLE_AI_URLS.has(url)) return [url, opts];
-  const model = envValue('OPENROUTER_MODEL') ?? 'google/gemini-2.5-flash';
+  const model = openRouterModel();
   let body = opts.body;
   if (typeof body === 'string') {
     try {

@@ -1,5 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { CustomFieldsDisplay } from '@/components/custom-fields/CustomFieldsDisplay';
+import { TrilhaAtividadesCard } from '@/components/atividades/TrilhaAtividadesCard';
 import { DocumentsPanel } from '@/components/documents/DocumentsPanel';
 import { CSATPanel } from '@/components/csat/CSATPanel';
 import { VisitCheckinPanel } from '@/components/visits/VisitCheckinPanel';
@@ -358,6 +359,9 @@ const ContatoDetalhe = () => {
                 <PeopleIntelTimeline contactId={contact.id} />
                 <CustomFieldsDisplay entityType="contact" entityId={contact.id} />
                 <DocumentsPanel entityType="contact" entityId={contact.id} />
+                <DashboardErrorBoundary sectionName="Trilha do cadastro">
+                  <TrilhaAtividadesCard escopo={{ tipo: 'cadastro', entidade: 'contact', entidadeId: contact.id }} />
+                </DashboardErrorBoundary>
               </div>
             </DashboardErrorBoundary>
           </TabsContent>

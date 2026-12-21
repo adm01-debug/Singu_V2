@@ -587,22 +587,3 @@ export const COGNITIVE_BIAS_INFO: Record<CognitiveBiasType, CognitiveBiasInfo> =
     ]
   }
 };
-
-// ============================================
-// HELPER FUNCTIONS
-// ============================================
-export function getBiasesByCategory(category: BiasCategory): CognitiveBiasType[] {
-  return (Object.entries(COGNITIVE_BIAS_INFO) as [CognitiveBiasType, CognitiveBiasInfo][])
-    .filter(([_, info]) => info.category === category)
-    .map(([type, _]) => type);
-}
-
-export function getAllBiasIndicators(): Record<CognitiveBiasType, string[]> {
-  const result = {} as Record<CognitiveBiasType, string[]>;
-  (Object.entries(COGNITIVE_BIAS_INFO) as [CognitiveBiasType, CognitiveBiasInfo][]).forEach(
-    ([type, info]) => {
-      result[type] = info.indicators;
-    }
-  );
-  return result;
-}

@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, withAuthOrServiceRole, isServiceRoleCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 
@@ -337,6 +337,7 @@ Deno.serve(async (req) => {
       const LOVABLE_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
       if (LOVABLE_API_KEY && decayReminders.length > 0) {
         try {
+          const model = openRouterModel();
           const lines = decayReminders.slice(0, 5).map(r =>
             `- ${r.contactName}: ${r.description}\n  - Score: ${r.metadata.relationshipScore}\n  - Dias sem contato: ${r.metadata.daysSinceLastInteraction}`
           ).join('\n');
@@ -344,7 +345,7 @@ Deno.serve(async (req) => {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${LOVABLE_API_KEY}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
+              model,
               messages: [
                 { role: 'system', content: 'Você é um especialista em gestão de relacionamentos profissionais. Forneça insights práticos e acionáveis.' },
                 { role: 'user', content: `Analise estes relacionamentos que estão esfriando e sugira ações específicas:\n\n${lines}` },

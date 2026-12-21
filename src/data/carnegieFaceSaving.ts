@@ -518,7 +518,3 @@ export function getTechniqueForDISC(
     adaptedScript: technique.discVariations[discProfile]
   };
 }
-
-export function getAllTechniquesForScenario(scenario: FaceSavingScenario): FaceSavingTechnique[] {
-  return FACE_SAVING_TECHNIQUES.filter(t => t.scenario === scenario);
-}

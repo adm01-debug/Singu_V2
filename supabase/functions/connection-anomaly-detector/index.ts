@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, jsonError, jsonOk, withAuth } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
@@ -109,12 +109,13 @@ Deno.serve(async (req) => {
 
       const series = aggregateDaily(logs);
       const aiInput = `Webhook: ${wh.name}\nSérie diária (últimos 7d):\n${JSON.stringify(series, null, 2)}`;
+      const model = openRouterModel();
 
       const aiRes = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model,
           messages: [
             { role: "system", content: SYSTEM },
             { role: "user", content: aiInput },
@@ -150,7 +151,7 @@ Deno.serve(async (req) => {
           metrics: { series },
           window_start: since,
           window_end: windowEnd,
-          model_used: aiRes.ok ? "google/gemini-2.5-flash" : "deterministic",
+          model_used: aiRes.ok ? model : "deterministic",
           confidence: typeof a.confidence === "number" ? Math.min(1, Math.max(0, a.confidence)) : 0.5,
         });
       }

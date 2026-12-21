@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
-import { fetchAI } from "../_shared/fetch-utils.ts";
+import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
 
@@ -89,6 +89,7 @@ Deno.serve(async (req) => {
     }
 
     const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    const model = openRouterModel();
     if (!LOVABLE_API_KEY) {
       return new Response(
         JSON.stringify({ error: "API key não configurada" }),
@@ -133,7 +134,7 @@ Responda APENAS com JSON válido no formato:
           Authorization: `Bearer ${LOVABLE_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model,
           messages: [{ role: "user", content: prompt }],
           temperature: 0.3,
         }),
@@ -203,7 +204,7 @@ Responda APENAS com JSON válido no formato:
           duration_minutes: interaction.duration
             ? Math.floor(interaction.duration / 60)
             : null,
-          generated_by_model: "gemini-2.5-flash",
+          generated_by_model: model,
         },
         { onConflict: "interaction_id" }
       )

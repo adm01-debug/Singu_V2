@@ -14,7 +14,6 @@ import { generateRequestId, setRequestId } from '@/lib/logger';
 const AskCrmChat = lazy(() => import('@/components/ask-crm/AskCrmChat').then(m => ({ default: m.AskCrmChat })));
 const AIEmailComposer = lazy(() => import('@/components/ai/AIEmailComposer').then(m => ({ default: m.AIEmailComposer })));
 const OnboardingTourWrapper = lazy(() => import('@/components/onboarding/OnboardingTourWrapper').then(m => ({ default: m.OnboardingTourWrapper })));
-const KeyboardShortcutsCheatsheet = lazy(() => import('@/components/keyboard/KeyboardShortcutsCheatsheet').then(m => ({ default: m.KeyboardShortcutsCheatsheet })));
 const GlobalCommandBar = lazy(() => import('@/components/command/GlobalCommandBar').then(m => ({ default: m.GlobalCommandBar })));
 const GlobalSearch = lazy(() => import('@/components/search/GlobalSearch').then(m => ({ default: m.GlobalSearch })));
 
@@ -317,7 +316,6 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
         <DashboardErrorBoundary sectionName="Global Overlays">
           <Suspense fallback={null}>
             <OnboardingTourWrapper />
-            <KeyboardShortcutsCheatsheet />
             <AskCrmChat />
             <AIEmailComposer />
           </Suspense>

@@ -1,4 +1,4 @@
-import { forwardRef, memo } from 'react';
+import { forwardRef } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -136,4 +136,3 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(function Header({
 });
 
 Header.displayName = 'Header';
-export const HeaderMemo = memo(Header);

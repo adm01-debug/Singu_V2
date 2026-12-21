@@ -150,6 +150,7 @@ export const SchemaDriftBannerLazy = lazy(() =>
 
 export const IntentPage = lazy(() => import("@/pages/Intent"));
 export const IntentSetupPage = lazy(() => import("@/pages/IntentSetup"));
+export const Leads = lazy(() => import("@/pages/Leads"));
 export const LeadScoringPage = lazy(() => import("@/pages/LeadScoring"));
 export const LeadScoringConfigPage = lazy(() => import("@/pages/LeadScoringConfig"));
 export const LeadScoringAutomationsPage = lazy(() => import("@/pages/LeadScoringAutomations"));
@@ -178,12 +179,14 @@ export const RecommendationAudit = lazy(() => import("@/pages/RecommendationAudi
 
 // Non-critical shell components
 export const PWAShell = lazy(() =>
-  import("@/components/pwa/PWAComponents").then(({ OfflineIndicator, InstallPrompt, NetworkStatusBadge }) => ({
+  import("@/components/pwa/PWAComponents").then(({ OfflineIndicator, InstallPrompt, IOSInstallInstructions, NetworkStatusBadge }) => ({
     default: function PWAShellInner() {
       return (
         <>
           <OfflineIndicator />
           <InstallPrompt />
+          {/* O Safari do iOS não dispara beforeinstallprompt: sem isto, quem usa iPhone nunca vê como instalar. */}
+          <IOSInstallInstructions />
           <NetworkStatusBadge />
         </>
       );

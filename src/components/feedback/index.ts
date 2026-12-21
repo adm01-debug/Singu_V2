@@ -1,5 +1,5 @@
 // Error states with retry
-export { ErrorState, InlineError, LoadingWithError } from './ErrorState';
+export { ErrorState, InlineError } from './ErrorState';
 
 // Other feedback components
 export { ErrorBoundary } from './ErrorBoundary';

@@ -24,5 +24,3 @@ export const CHANNEL_PERSISTENCE_VALID_VALUES = [
   'video_call',
   'note',
 ] as const;
-
-export type PersistedChannel = (typeof CHANNEL_PERSISTENCE_VALID_VALUES)[number];

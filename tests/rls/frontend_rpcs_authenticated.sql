@@ -5,6 +5,17 @@
 --   3) anon não executa nenhuma.
 -- Fixtures pertencem a um profile real (deals.user_id tem FK para profiles) e
 -- são revertidas no ROLLBACK do runner.
+-- public.deals tem titulo NOT NULL na produção e nulo no repositório, e o deal de prova
+-- abaixo é criado sem título. Quando o banco alvo tem a coluna NOT NULL o fixture se
+-- declara pulado: o corpo inteiro fica dentro do \if, porque o runner roda cada fixture
+-- num SAVEPOINT e um RETURN dentro de um bloco DO não cancelaria o resto do arquivo.
+SELECT (to_regclass('public.deals') IS NOT NULL
+        AND (SELECT is_nullable FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'deals'
+                AND column_name = 'titulo') = 'NO') AS fixture_deal_skip \gset
+\if :fixture_deal_skip
+\echo 'SKIP: public.deals.titulo é NOT NULL no banco alvo — fixture só se aplica ao schema do repositório'
+\else
 BEGIN;
 
 SELECT set_config('rls.user_b', :'user_b', true);
@@ -196,5 +207,7 @@ BEGIN
   RAISE NOTICE '✅ anon sem EXECUTE nas 15 RPCs';
 END $$;
 RESET ROLE;
+
+\endif
 
 ROLLBACK;

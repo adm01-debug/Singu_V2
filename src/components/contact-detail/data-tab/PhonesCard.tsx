@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import type { ExternalPhone } from '@/hooks/useContactRelationalData';
 import { PHONE_TYPE_LABELS, formatPhoneDisplay } from './helpers';
 import { buildHelloChamadaUrl } from '@/lib/helloWeb';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 import { ConfidenceBadge, PrimaryBadge, VerifiedBadge, SourceBadge } from './shared-badges';
 import { EnrichmentBadge } from '@/components/enrichment/EnrichmentBadge';
 import { useContactValidationStatus } from '@/hooks/useContactValidationStatus';
@@ -126,13 +127,23 @@ export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy
                 })()}
                 <PrimaryBadge isPrimary={p.is_primary} />
                 <VerifiedBadge isVerified={p.is_verified} />
-                {p.is_whatsapp && (
-                  <a href={`https://wa.me/${(p.numero_e164 || p.numero).replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">
-                    <Badge variant="outline" className="text-[10px] border-success/30 text-success cursor-pointer">
+                {p.is_whatsapp && (() => {
+                  // A conversa abre no Zapp, no numero da empresa, nao no
+                  // WhatsApp pessoal de quem clicou.
+                  const zappUrl = buildZappConversaUrl(p.numero_e164 || p.numero, { ref: contactId });
+                  const badge = (
+                    <Badge variant="outline" className={`text-[10px] border-success/30 text-success${zappUrl ? ' cursor-pointer' : ''}`}>
                       <MessageSquare className="h-2.5 w-2.5 mr-0.5" />WhatsApp
                     </Badge>
-                  </a>
-                )}
+                  );
+                  return zappUrl ? (
+                    <a href={zappUrl} target="_blank" rel="noopener noreferrer" title="Abrir a conversa no Zapp">
+                      {badge}
+                    </a>
+                  ) : (
+                    <span title="Telefone incompleto: nao da para abrir a conversa no Zapp">{badge}</span>
+                  );
+                })()}
                 {(() => {
                   const v = getPhone(p.numero_e164 || p.numero);
                   return <EnrichmentBadge status={v?.status} detail={v?.line_type ?? undefined} loading={validationLoading && !v} compact />;

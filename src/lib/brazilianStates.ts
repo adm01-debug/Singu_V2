@@ -28,8 +28,6 @@ export const BRAZILIAN_STATES = [
   { uf: 'TO', name: 'Tocantins' },
 ] as const;
 
-export type BrazilianUF = typeof BRAZILIAN_STATES[number]['uf'];
-
 /** Map UF → region for grouping */
 export function getRegion(uf: string): string {
   const regionMap: Record<string, string> = {

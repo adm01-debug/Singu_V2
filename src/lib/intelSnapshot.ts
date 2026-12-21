@@ -87,5 +87,3 @@ export function buildShareUrl(hash: string): string {
   url.searchParams.set('snap', hash);
   return url.toString();
 }
-
-export const SNAPSHOT_LIMIT = MAX_RECENT;

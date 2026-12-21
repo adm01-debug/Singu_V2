@@ -54,6 +54,17 @@ export function lembreteVencido(reminderDate: string, agora: Date): boolean {
   return new Date(reminderDate).getTime() < agora.getTime();
 }
 
+/**
+ * `snooze_reminder` soma horas à data atual do lembrete. Para um lembrete vencido, somar
+ * 1 h à data antiga o deixaria vencido; por isso a conta parte do que for mais tarde
+ * (agora ou a data do lembrete) e devolve quantas horas somar para chegar lá.
+ */
+export function horasParaAdiar(reminderDate: string, agora: Date, horasAFrente: number): number {
+  const data = new Date(reminderDate).getTime();
+  const alvo = Math.max(data, agora.getTime()) + horasAFrente * 3_600_000;
+  return Math.max(1, Math.ceil((alvo - data) / 3_600_000));
+}
+
 function checar(ok: unknown, error: { message: string } | null, padrao: string): void {
   if (error) throw new Error(error.message);
   if (ok === false || ok === null) throw new ErroDeRegra(padrao);

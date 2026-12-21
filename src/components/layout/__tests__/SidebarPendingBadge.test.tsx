@@ -69,9 +69,9 @@ describe('Badge de pendência do menu lateral', () => {
   });
 
   it('as 3 rotas do mapa existem no menu — renomear a URL não some com o badge', () => {
-    const sidebar = readFileSync(join(process.cwd(), 'src/components/layout/AppSidebar.tsx'), 'utf-8');
+    const sidebar = readFileSync(join(process.cwd(), 'src/components/layout/navegacao.ts'), 'utf-8');
     for (const rota of Object.keys(SIDEBAR_PENDING_BADGES)) {
-      expect(sidebar, `rota ${rota} saiu do AppSidebar`).toContain(`url: "${rota}"`);
+      expect(sidebar, `rota ${rota} saiu do menu (navegacao.ts)`).toContain(`url: "${rota}"`);
     }
   });
 });

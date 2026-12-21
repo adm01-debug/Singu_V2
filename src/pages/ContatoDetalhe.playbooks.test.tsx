@@ -52,6 +52,7 @@ vi.mock('@/components/contact-detail/MeetingMode', () => ({ MeetingMode: () => n
 vi.mock('@/components/enrichment/PeopleIntelTimeline', () => ({ PeopleIntelTimeline: () => null }));
 vi.mock('@/components/custom-fields/CustomFieldsDisplay', () => ({ CustomFieldsDisplay: () => null }));
 vi.mock('@/components/documents/DocumentsPanel', () => ({ DocumentsPanel: () => null }));
+vi.mock('@/components/atividades/TrilhaAtividadesCard', () => ({ TrilhaAtividadesCard: () => null }));
 
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

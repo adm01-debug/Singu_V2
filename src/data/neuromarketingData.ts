@@ -554,21 +554,3 @@ export const PAIN_KEYWORDS = {
     'não ideal', 'dá trabalho', 'chateia', 'incômodo'
   ]
 };
-
-// ============================================
-// GAIN DETECTION KEYWORDS
-// ============================================
-export const GAIN_KEYWORDS = {
-  financial: [
-    'lucro', 'receita', 'faturamento', 'economia', 'redução de custos',
-    'ROI', 'retorno', 'margem', 'rentabilidade', 'dinheiro'
-  ],
-  strategic: [
-    'vantagem competitiva', 'liderança', 'mercado', 'crescimento',
-    'expansão', 'escala', 'inovação', 'diferencial', 'posicionamento'
-  ],
-  personal: [
-    'tempo livre', 'paz', 'tranquilidade', 'reconhecimento', 'promoção',
-    'férias', 'família', 'saúde', 'equilíbrio', 'realização'
-  ]
-};

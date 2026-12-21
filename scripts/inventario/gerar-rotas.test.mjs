@@ -11,7 +11,7 @@ import {
   lerPaginas, listarPaginas, gerarRotas, serializar,
 } from './gerar-rotas.mjs';
 
-/** Monta um repo minimo com AppRoutes/lazyPages/AppSidebar/MobileBottomNav e duas paginas. */
+/** Monta um repo minimo com AppRoutes/lazyPages/navegacao/MobileBottomNav e duas paginas. */
 function repoFalso() {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'inv-rotas-'));
   const escrever = (rel, texto) => {
@@ -41,7 +41,7 @@ export const AppRoutes = () => (
 );
 `);
 
-  escrever('src/components/layout/AppSidebar.tsx', `const navSections = [
+  escrever('src/components/layout/navegacao.ts', `const navSections = [
   {
     label: "Principal",
     key: "principal",

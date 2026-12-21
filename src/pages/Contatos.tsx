@@ -13,7 +13,6 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { KeyboardShortcutsCheatsheet } from '@/components/keyboard/KeyboardShortcutsCheatsheet';
 import { useAccessibleToast } from '@/hooks/useAccessibleToast';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useContacts, type Contact } from '@/hooks/useContacts';
@@ -152,7 +151,6 @@ const Contatos = () => {
   const [editingContact, setEditingContact] = useState<Contact | null>(null);
   const [deletingContact, setDeletingContact] = useState<Contact | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showShortcuts, setShowShortcuts] = useState(false);
   const accessibleToast = useAccessibleToast();
   const selecao = useBulkSelection<Contact['id']>();
   const { selectionMode, selectedIds } = selecao;
@@ -389,7 +387,6 @@ const Contatos = () => {
         </AlertDialog>
 
         <FloatingQuickActions />
-        <KeyboardShortcutsCheatsheet open={showShortcuts} onOpenChange={setShowShortcuts} />
       </AppLayout>
       {celebration.MiniCelebrationComponent}
     </>
