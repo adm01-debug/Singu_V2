@@ -102,17 +102,11 @@ export function pausarExecucoes(
   supabase: SupabaseClient,
   rows: ReadonlyArray<{ id: string; status: string; error_message: string }>,
 ): PromiseLike<{ error: unknown }> {
-  const [primeira, ...restantes] = rows;
-  if (!primeira) return Promise.resolve({ error: null });
-  let write: PromiseLike<{ error: unknown }> = supabase
-    .from("nurturing_executions")
-    .update({ status: primeira.status, error_message: primeira.error_message })
-    .eq("id", primeira.id);
-  for (const row of restantes) {
+  let write: PromiseLike<{ error: unknown }> = Promise.resolve({ error: null });
+  for (const row of rows) {
     write = write.then(async anterior => {
       if (anterior.error) return anterior;
-      return await supabase
-        .from("nurturing_executions")
+      return await supabase.from("nurturing_executions")
         .update({ status: row.status, error_message: row.error_message })
         .eq("id", row.id);
     });
