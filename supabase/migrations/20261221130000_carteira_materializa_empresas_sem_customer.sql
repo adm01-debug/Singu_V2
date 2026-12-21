@@ -72,7 +72,18 @@ BEGIN
          SELECT 1 FROM public.rodizio_distribuicao_staging st
           WHERE st.onda = p_onda AND st.customer_id = cu.id
        )
-       AND NOT public.fn_rodizio_cliente_retido(cu.id)
+       -- Mesmas tres regras de `fn_rodizio_cliente_retido`, aplicadas so ate agora em
+       -- `customers` sem dono. Evita a chamada por linha (160 us): 826 ms -> 195 ms para 300.
+       AND NOT (
+         EXISTS (
+           SELECT 1 FROM public.carteira_protecoes p
+            WHERE p.customer_id = cu.id AND p.encerrada_em IS NULL)
+         OR c.ic_reprovada_em IS NOT NULL
+         OR (cu.origem_cadastro = 'CADASTRO_VENDEDOR'
+             AND NOT EXISTS (SELECT 1 FROM public.customer_purchases cp WHERE cp.customer_id = cu.id)
+             AND NOT EXISTS (SELECT 1 FROM public.validacoes_ic v
+                              WHERE v.customer_id = cu.id AND v.status = 'APROVADA'))
+       )
      ORDER BY cu.created_at
      LIMIT COALESCE(p_limit, 5000)
   LOOP
