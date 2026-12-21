@@ -223,7 +223,7 @@ Deno.test("dispatcher Evolution mantém chamada, contato e interação de vídeo
     assertEquals(interactions[0].type, "call");
     assertEquals(interactions[0].tags, ["evolution-api", "auto-imported", "video-call"]);
     // O canal de ligações do Histórico lê call_logs: a chamada precisa existir lá.
-    assertEquals(callLogs.length, 1);
+    assertEquals(calls.length, 1);
     assertEquals(calls[0].user_id, owner);
     assertEquals(calls[0].contact_id, contact);
     assertEquals(calls[0].company_id, "empresa-1");

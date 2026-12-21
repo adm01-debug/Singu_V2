@@ -127,6 +127,9 @@ export function useUnifiedHistory(filters: UnifiedHistoryFilters) {
         }));
       }
 
+      // Ligações: call_logs é o registro canônico (gravado pelo evolution-webhook) e
+      // interactions type='call' guarda as chamadas de WhatsApp e o histórico importado
+      // do Bitrix24. Ler só call_logs esconderia os 22 mil registros já existentes.
       if (wantCall) {
         let q = supabase
           .from('call_logs')
@@ -149,9 +152,6 @@ export function useUnifiedHistory(filters: UnifiedHistoryFilters) {
         const intChannels = channels
           ? channels.filter(c => ['email', 'meeting', 'note', 'social'].includes(c))
           : ['email', 'meeting', 'note', 'social'];
-        // As chamadas do WhatsApp (e o histórico de ligações importado do Bitrix24)
-        // são gravadas em `interactions` type='call'; sem elas o canal de ligações
-        // só mostraria o que já tem registro em call_logs.
         if (wantCall) intChannels.push('call');
         let q = supabase
           .from('interactions')

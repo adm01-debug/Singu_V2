@@ -194,7 +194,7 @@ describe('Histórico unificado usa campos canônicos e discriminantes validados'
     const { result } = renderHook(() => useUnifiedHistory({ channels: ['call'] }), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(interactions.in).toHaveBeenCalledWith('type', ['call']);
-    expect(result.current data?.[0]).toMatchObject({ id: 'int:chamada-evolution', channel: 'call', duration_seconds: 95 });
+    expect(result.current.data?.[0]).toMatchObject({ id: 'int:chamada-evolution', channel: 'call', duration_seconds: 95 });
   });
 
   it('não consulta as interações de ligação quando o canal de ligações não foi pedido', async () => {
