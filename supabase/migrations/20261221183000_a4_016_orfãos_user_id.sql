@@ -10,6 +10,11 @@
 --                           cujo dono atual em customers é o vendedor bitrix 15)
 --
 --
+-- A trava é SECURITY DEFINER porque `authenticated` não tem (e não deve ter) SELECT em
+-- auth.users: sem isso, qualquer insert de empresa feito por RPC DEFINER (persist_company_composite)
+-- passava o INSERT sob o papel do chamador e morria em "permission denied for table users".
+-- O corpo só devolve booleano, tem search_path fixo e EXECUTE revogado de anon/authenticated.
+--
 -- Depois da entrega, uma conta apagada entre a migration e o uso deixa linhas órfãs que
 -- continuam visíveis como órfãs (nada é apagado nem escondido). A conta e1beebbf-… tinha
 -- configuração própria em compatibility_settings e health_alert_settings criada pelo seed
@@ -141,6 +146,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.user_id_existente()
 RETURNS trigger
 LANGUAGE plpgsql
+SECURITY DEFINER
 SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
