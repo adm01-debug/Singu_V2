@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "59f08124140c5c7c24064f80b3f17bd2cbf7d3c9",
+  "sha": "8a61fbc075b6efcabd226598dfa154a1c8d57db9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 13:32 UTC",
+  "generated_at": "2026-12-21 15:16 UTC",
   "files_total": 5129,
   "code_files": 4599,
   "code_lines": 643923
@@ -496920,10 +496920,25 @@
   }
  },
  "git": {
-  "sha": "59f08124140c5c7c24064f80b3f17bd2cbf7d3c9",
+  "sha": "8a61fbc075b6efcabd226598dfa154a1c8d57db9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8a61fbc",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)",
+    "files": [
+     "docs/EDGE_FUNCTIONS_API.md",
+     "docs/RUNBOOK.md",
+     "docs/agentes/edges-externas.md",
+     "docs/arquivo/functions-prod-only/README.md",
+     "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "scripts/inventario/edges-externas.txt"
+    ]
+   },
    {
     "sha": "59f0812",
     "date": "2026-12-21",
@@ -497385,15 +497400,6 @@
     "files": [
      "tests/rls/run-parada-antecipada_test.sh"
     ]
-   },
-   {
-    "sha": "7df7ea5",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)",
-    "files": [
-     "supabase/migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -497458,23 +497464,23 @@
     2
    ],
    [
-    "docs/estado/01_CORE_CRM.md",
+    "docs/EDGE_FUNCTIONS_API.md",
     1
    ],
    [
-    "docs/estado/07_DADOS_BACKEND.md",
+    "docs/RUNBOOK.md",
     1
    ],
    [
-    "docs/lacunas/E_contratos_front_backend.md",
+    "docs/agentes/edges-externas.md",
     1
    ],
    [
-    "docs/lacunas/G_banco_de_dados.md",
+    "docs/arquivo/functions-prod-only/README.md",
     1
    ],
    [
-    "src/hooks/__tests__/canonical-side-effect-contracts.test.tsx",
+    "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Graph Report - Singu_V2  (2026-12-21)
 
 ## Corpus Check
-- 5082 files · ~4,340,433 words
+- 5082 files · ~4,340,497 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59f08124`
+- Built from commit: `8a61fbc0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1923,7 +1923,7 @@
 - modelo_chaves_mestras.sql
 - rbac/run.sh
 - check-backend-linter-baseline.mjs
-- As 43 edge functions sem código neste repositório
+- As 41 edge functions sem código neste repositório
 - bitrix-extract-companies/index.ts
 - sentence-similarity/index.ts
 - smolagent-runtime-v2/index.ts
@@ -8579,9 +8579,9 @@ Nodes (5): aplicar(), montar(), recriar(), rodar_passos(), run.sh script
 Cohesion: 0.33
 Nodes (5): ADR-0022, args, contagens, current, strict
 
-### Community 2262 - "As 43 edge functions sem código neste repositório"
+### Community 2262 - "As 41 edge functions sem código neste repositório"
 Cohesion: 0.33
-Nodes (6): 1. Vinte e três aceitam chamada sem autenticação, 2. Vinte exigem JWT — e três delas são dependência viva deste banco, As 43 edge functions sem código neste repositório, O que foi medido e o que não foi, O que importa antes de mexer, Regras para agentes
+Nodes (6): 1. Vinte e uma aceitam chamada sem autenticação, 2. Vinte exigem JWT — e três delas são dependência viva deste banco, As 41 edge functions sem código neste repositório, O que foi medido e o que não foi, O que importa antes de mexer, Regras para agentes
 
 ### Community 2263 - "bitrix-extract-companies/index.ts"
 Cohesion: 0.40

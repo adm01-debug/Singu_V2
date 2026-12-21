@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59f08124140c5c7c24064f80b3f17bd2cbf7d3c9` (2026-12-21T10:17:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a61fbc075b6efcabd226598dfa154a1c8d57db9` (2026-12-21T11:41:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -537,7 +537,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36519 nós · 59055 arestas · 3794 comunidades · grafo do commit `59f08124`
+- 36519 nós · 59055 arestas · 3794 comunidades · grafo do commit `8a61fbc0`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), lucide-react (466), sonner (400), Iniciado e parado no meio (360) (360), react (344), ref_lib (336), functions/_shared/auth.ts (332), ref_hooks (312), framer-motion (296), date-fns (268), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -550,9 +550,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (12)
 - tests/rls/security_definer_hardening.sql (12)
 - tests/rls/functions_authenticated_allowlist.sql (11)
+- docs/RUNBOOK.md (10)
 - src/app/lazyPages.tsx (10)
 - src/components/layout/AppSidebar.tsx (10)
-- docs/RUNBOOK.md (9)
 - scripts/orphan-modules-baseline.json (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/ContatoDetalhe.tsx (9)
@@ -643,7 +643,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DATABASE_ANALYSIS.md` — 📊 Análise Exaustiva do Banco de Dados - RelateIQ (1291 linhas)
 - `docs/DATA_DICTIONARY.md` — SINGU CRM — Dicionário de Dados (112 linhas)
 - `docs/DISASTER_RECOVERY.md` — SINGU CRM — Disaster Recovery Plan (114 linhas)
-- `docs/EDGE_FUNCTIONS_API.md` — SINGU CRM — Edge Functions API Reference (389 linhas)
+- `docs/EDGE_FUNCTIONS_API.md` — SINGU CRM — Edge Functions API Reference (388 linhas)
 - `docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md` — Fonte única de dados: Produtos (Promo Gifts V4), Empresas/Contatos (Singu V2) e Colaboradores (Depar (182 linhas)
 - `docs/GET_CONTACT_SIDEBAR_BY_PHONE.md` — RPC `get_contact_sidebar_by_phone(p_phone text)` (94 linhas)
 - `docs/GRAPHIFY.md` — Graphify (37 linhas)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `8a61fbc` docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)
 - 2026-12-21 `59f0812` feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)
 - 2026-12-21 `23c9cc6` ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)
 - 2026-12-21 `dbe2676` chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `a86fd13` chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)
 - 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
 - 2026-12-17 `85a75de` fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)
-- 2026-12-17 `95a4c4a` feat: sino do topo lê a tabela notifications e grava "já lida" (#905)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
