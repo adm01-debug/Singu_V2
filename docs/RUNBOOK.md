@@ -198,7 +198,7 @@ Disparados via cron interno; exigem header `x-cron-secret`.
 `smart-reminders`, `send-push-notification`, `send-sms-campaign`, `smart-notify`.
 
 ### E — Webhooks (segredo de integração)
-`evolution-webhook`, `bitrix24-webhook`, `lux-webhook`, `lux-trigger`, `incoming-webhook`, `evolution-api`.
+`evolution-webhook`, `lux-webhook`, `lux-trigger`, `incoming-webhook`, `evolution-api`.
 
 ### F — Especiais
 `mcp-server` (Model Context Protocol), `win-loss-record-deal`.

@@ -6,6 +6,9 @@ Fonte: projeto `pgxfvjmuubtbowutlide`. Baixado em 2026-12-08 com `supabase funct
 codigo no repositorio (`supabase/functions/`). O codigo existia so na nuvem: recriar o projeto
 apagaria tudo. Aqui ele fica preservado no git.
 
+**Atualizacao 2026-12-21:** `bitrix-extract-companies` e `bitrix24-proxy` foram apagadas de
+producao na substituicao do Bitrix24 (restam 39 ativas). O codigo delas continua arquivado aqui.
+
 **Nao e codigo executavel.** Nada deste diretorio e deployado nem buildado. Para reativar uma
 funcao, mova a pasta para `supabase/functions/<slug>` e ajuste os imports de `_shared`
 (alguns arquivos apontam para `../_shared/` do caminho antigo).
@@ -23,8 +26,8 @@ validar o segredo do fornecedor.
 | `autotrain-config-generator` | sim | 2026-04-11 | `index.ts` |
 | `bigquery-cnpj-proxy` | nao | 2026-04-11 | `index.ts` |
 | `bigquery-proxy` | nao | 2026-04-11 | `index.ts` |
-| `bitrix-extract-companies` | nao | 2026-04-11 | `index.ts` |
-| `bitrix24-proxy` | nao | 2026-04-11 | `_shared/auth.ts`, `index.ts` |
+| ~~`bitrix-extract-companies`~~ | nao | 2026-04-11 | `index.ts` (removida de producao em 2026-12-21) |
+| ~~`bitrix24-proxy`~~ | nao | 2026-04-11 | `_shared/auth.ts`, `index.ts` (removida de producao em 2026-12-21) |
 | `bling-proxy` | nao | 2026-04-11 | `index.ts` |
 | `cloudflare-proxy` | nao | 2026-04-11 | `index.ts` |
 | `comtele-proxy` | nao | 2026-04-11 | `index.ts` |

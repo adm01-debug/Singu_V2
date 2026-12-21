@@ -1,7 +1,12 @@
-# As 43 edge functions sem código neste repositório
+# As 41 edge functions sem código neste repositório
 
 **Decisão do dono (2026-11-08): manter.** Elas ficam no ar. Este documento existe para que nenhum
 agente as trate como código morto e as apague.
+
+**Atualização 2026-12-21:** `bitrix-extract-companies` e `bitrix24-proxy` foram removidas de
+produção na substituição do Bitrix24 (dependiam de `staging_bitrix_companies`, tabela que não
+existe mais em produção, e de sessão `uapi_sessions` parada desde 16/03/2026). O código segue
+arquivado em `docs/arquivo/functions-prod-only/`. Restam **41** externas: 21 proxies e 20 de IA/ML.
 
 O projeto Supabase **`pgxfvjmuubtbowutlide`** é compartilhado. Em 2026-11-08 ele tinha **151 edge
 functions deployadas**, todas `ACTIVE`: **108** com código em `supabase/functions/` deste
@@ -14,7 +19,7 @@ janela de ~2 h. A única fora do padrão é `mcp-query` (09/09/2026).
 
 ## O que importa antes de mexer
 
-### 1. Vinte e três aceitam chamada sem autenticação
+### 1. Vinte e uma aceitam chamada sem autenticação
 
 `verify_jwt = false` significa que qualquer pessoa que descubra a URL
 `https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/<slug>` chama a função **sem token**. Como
@@ -25,8 +30,6 @@ seja, quem chama usa as chaves do dono sem precisar de credencial nenhuma.
 |---|---|---|---|
 | `bigquery-cnpj-proxy` | v11 | 2026-03-16 | 2026-04-11 15:27 |
 | `bigquery-proxy` | v12 | 2026-03-08 | 2026-04-11 15:01 |
-| `bitrix-extract-companies` | v11 | 2026-03-13 | 2026-04-11 15:54 |
-| `bitrix24-proxy` | v11 | 2026-03-15 | 2026-04-11 13:48 |
 | `bling-proxy` | v11 | 2026-03-16 | 2026-04-11 15:51 |
 | `cloudflare-proxy` | v11 | 2026-03-15 | 2026-04-11 15:28 |
 | `comtele-proxy` | v11 | 2026-03-15 | 2026-04-11 15:25 |
@@ -73,13 +76,13 @@ pipeline de NLP/transcrição/embedding que roda neste banco.**
 
 Medido em 2026-11-08, somente leitura:
 
-- 151 deployadas / 108 versionadas / 43 sem código / 0 no repo sem deploy
+- 151 deployadas / 108 versionadas / 43 sem código / 0 no repo sem deploy (em 2026-11-08; hoje são 41 após a remoção das duas proxies Bitrix em 21/12/2026)
 - `verify_jwt` de cada uma das 43 (23 `false`, 20 `true`); todas `ACTIVE`
 - nenhuma das 43 é agendada por `cron.job`; só as 3 acima aparecem em corpo de função SQL
 - nenhuma das 43 aparece em `src/` nem nas edges do repositório
 - nenhuma das 43 está no repositório do Zapp Web V2
 
-**NÃO VERIFICADO:** quem chama as outras 40. A janela de log consultável é de **24 h**, e nela
+**NÃO VERIFICADO:** quem chama as outras 38. A janela de log consultável é de **24 h**, e nela
 só três funções do projeto foram invocadas (`external-data`, `territory-optimization`,
 `bulk-revalidate`) — nenhuma das 43. Vinte e quatro horas não provam que uma função mensal, ou
 chamada por sistema externo, esteja morta. Também não há como ler o código delas daqui: ele não
@@ -91,8 +94,8 @@ está em nenhum dos dois repositórios.
 - A lista legível por máquina é [`scripts/inventario/edges-externas.txt`](../../scripts/inventario/edges-externas.txt).
   O inventário semanal usa esse arquivo como allowlist: o alerta `edge_publicada_sem_codigo` passa
   a apontar **só função deployada que não está no repositório nem nesta lista** — isto é, uma
-  44ª desconhecida aparecendo. Isso é alerta de verdade; investigue.
+  42ª desconhecida aparecendo. Isso é alerta de verdade; investigue.
 - O campo `edge_functions.externas` do `inventario/estado/banco.json` traz, a cada coleta,
   quantas estão catalogadas, quais estão no ar e **quais aceitam chamada sem JWT**. O fato fica
   visível toda semana sem virar alarme repetido.
-- Se uma das 43 ganhar código neste repositório, tire o slug do `edges-externas.txt` no mesmo PR.
+- Se uma das 41 ganhar código neste repositório, tire o slug do `edges-externas.txt` no mesmo PR.
