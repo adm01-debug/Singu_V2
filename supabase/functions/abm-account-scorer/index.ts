@@ -4,6 +4,7 @@ import { handleCorsAndMethod, withAuth, requireCronCaller, jsonError, jsonOk, gu
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { validate } from "../_shared/validate.ts";
+import { planejarPatches } from "../_shared/upsert-parcial.ts";
 
 interface ScoreBreakdown {
   fit: number;
@@ -135,11 +136,10 @@ async function pontuarUsuario(supabase: Supa, userId: string, accountId?: string
     upsertRows.push({ id: acc.id, user_id: acc.user_id, account_score: total, score_breakdown: breakdown, last_scored_at: now });
   }
 
-  // Bulk-update all accounts in a single upsert
-  if (upsertRows.length > 0) {
-    const { error: upsertErr } = await supabase
-      .from("abm_accounts")
-      .upsert(upsertRows, { onConflict: "id" });
+  // EDGE-033: update por id. O upsert da linha parcial vira INSERT e o banco
+  // recusa com 23502 (user_id/external_company_id/company_name NOT NULL).
+  for (const p of planejarPatches(upsertRows)) {
+    const { error: upsertErr } = await supabase.from("abm_accounts").update(p.valor).in("id", p.ids);
     if (upsertErr) throw new Error(`bulk_update_accounts_failed: ${upsertErr.message}`);
   }
 
