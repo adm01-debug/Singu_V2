@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
+  "commit": "ac0823995b5028169bfbd30d8a77c447a907a715",
   "branch": "main",
-  "data_commit": "2026-12-21T17:04:51-03:00",
+  "data_commit": "2026-12-21T17:18:29-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac08239",
+    "data": "2026-12-21",
+    "assunto": "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)"
+   },
    {
     "sha": "446c3df",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "c6715e1",
     "data": "2026-12-17",
     "assunto": "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)"
-   },
-   {
-    "sha": "e7c2724",
-    "data": "2026-12-17",
-    "assunto": "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)"
    }
   ],
   "arquivos_mudados_7d": 340,
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 44
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -214,12 +214,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 12
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 12
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",

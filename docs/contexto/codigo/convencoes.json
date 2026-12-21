@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)",
    "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)",
    "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)",
    "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)",
-   "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)",
-   "chore(deps): bump the minor-and-patch group with 32 updates (#915)"
+   "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)"
   ]
  },
  "pr_template": null,

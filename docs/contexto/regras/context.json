@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
+  "sha": "ac0823995b5028169bfbd30d8a77c447a907a715",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 20:31 UTC",
+  "generated_at": "2026-12-21 21:15 UTC",
   "files_total": 5132,
   "code_files": 4601,
   "code_lines": 644022
@@ -496914,10 +496914,19 @@
   }
  },
  "git": {
-  "sha": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
+  "sha": "ac0823995b5028169bfbd30d8a77c447a907a715",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ac08239",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "446c3df",
     "date": "2026-12-21",
@@ -497396,18 +497405,6 @@
      "src/hooks/useMeuDia.ts",
      "src/hooks/useTasks.ts"
     ]
-   },
-   {
-    "sha": "989441d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): relatório salvo pode ser editado pelo próprio cartão (#893)",
-    "files": [
-     "src/components/relatorios/RelatoriosSalvosCard.tsx",
-     "src/hooks/useRelatoriosSalvos.ts",
-     "src/types/__tests__/relatoriosEHistorico.test.ts",
-     "src/types/relatoriosSalvos.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -497418,6 +497415,10 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    2
    ],
    [
     "supabase/functions/_shared/fetch-utils.ts",
@@ -497485,10 +497486,6 @@
    ],
    [
     "src/pages/Leads.tsx",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
     2
    ]
   ]
