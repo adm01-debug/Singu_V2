@@ -54,7 +54,8 @@ describe('IncrementalLoadStickyBar', () => {
     render(
       <IncrementalLoadStickyBar hasMore totalLoaded={10} total={100} topOffset="3.5rem" />,
     );
-    expect(screen.getByRole('status')).toHaveStyle({ top: '3.5rem' });
+    // `toHaveStyle` normaliza rem para px no jsdom 31; o valor inline deve seguir como veio.
+    expect(screen.getByRole('status').style.top).toBe('3.5rem');
   });
 
   it('barra de progresso reflete percentual carregado quando hasMore', () => {
