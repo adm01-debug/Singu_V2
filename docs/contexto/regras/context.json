@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac0823995b5028169bfbd30d8a77c447a907a715",
+  "sha": "4a5bcebddf980b80ce49d4f449b350e9a752c69d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 21:15 UTC",
-  "files_total": 5132,
-  "code_files": 4601,
-  "code_lines": 644022
+  "generated_at": "2026-12-21 21:30 UTC",
+  "files_total": 5134,
+  "code_files": 4603,
+  "code_lines": 644486
  },
  "version": "1.3.2",
- "facts_hash": "cc3bfac62a79ef70",
+ "facts_hash": "7e43c6d25713f48e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1547,
+   ".sql": 1549,
    ".tsx": 1503,
    ".ts": 1325,
    ".mjs": 130,
@@ -101298,10 +101298,10 @@
     "args": "p_evento public.evento_inbox",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_empresa uuid; v_contato uuid; v_ref text; v_orc text; v_quando timestamptz; v_res jsonb; c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; BEGIN IF p_evento.tipo IN ('compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') THEN RETURN public.fn_evento_inbox_aplicar_fornecedor(p_evento); END IF; IF p_evento.tipo NOT IN ('pedido.formalizado', 'orcamento.enviado') THEN RETURN 'IGNORADO'; END IF; IF coalesce(p_evento.ids->>'singu_empresa_id', '') !~ c_uuid THEN RETURN 'SEM_EMPRESA_DO_SINGU'; END IF; SELECT id INTO v_empresa FROM public.companies WHERE id = (p_evento.ids->>'singu_empresa_id')::uuid; IF v_empresa IS NULL THEN RET …",
+    "body": "DECLARE v_empresa uuid; v_contato uuid; v_ref text; v_orc text; v_quando timestamptz; v_res jsonb; c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; BEGIN IF p_evento.tipo IN ('compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') THEN RETURN public.fn_evento_inbox_aplicar_fornecedor(p_evento); END IF; IF p_evento.tipo = 'ligacao.registrada' THEN RETURN public.fn_evento_inbox_aplicar_ligacao(p_evento); END IF; IF p_evento.tipo NOT IN ('pedido.formalizado', 'orcamento.enviado') THEN RETURN 'IGNORADO'; END IF; IF coalesce(p_evento.ids->>'singu_empresa_id', '') !~ c_uuid THEN RETURN 'SEM_EMPRESA_DO_SINGU'; END IF; SELECT id INTO v_emp …",
     "raises": [],
     "tables": [
      "SET",
@@ -101330,15 +101330,40 @@
     "args": "p_limite integer DEFAULT 200",
     "returns": "TABLE (evento_id uuid, tipo text, resultado text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE r public.evento_inbox; v_resultado text; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Operação reservada ao servidor' USING ERRCODE = 'insufficient_privilege'; END IF; FOR r IN SELECT * FROM public.evento_inbox e WHERE e.processado_em IS NULL AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') ORDER BY e.recebido_em LIMIT greatest(p_limite, 1) LOOP BEGIN v_resultado := public.fn_evento_inbox_aplicar(r); EXCEPTION WHEN OTHERS THEN v_resultado := 'ERRO: ' || SQLERRM; END; IF v_resultado = 'OK' THEN UPDATE public.evento_inbox e SET processado_em = now() WHERE e.evento_id = r.evento_id; END IF; evento_id := r.eve …",
+    "body": "DECLARE r public.evento_inbox; v_resultado text; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Operação reservada ao servidor' USING ERRCODE = 'insufficient_privilege'; END IF; FOR r IN SELECT * FROM public.evento_inbox e WHERE e.processado_em IS NULL AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta', 'ligacao.registrada') ORDER BY e.recebido_em LIMIT greatest(p_limite, 1) LOOP BEGIN v_resultado := public.fn_evento_inbox_aplicar(r); EXCEPTION WHEN OTHERS THEN v_resultado := 'ERRO: ' || SQLERRM; END; IF v_resultado = 'OK' THEN UPDATE public.evento_inbox e SET processado_em = now() WHERE e.evento_id = r.evento_id; END …",
     "raises": [
      "Operação reservada ao servidor"
     ],
     "tables": [
      "evento_inbox"
+    ]
+   },
+   "fn_evento_inbox_aplicar_ligacao": {
+    "args": "p_evento public.evento_inbox",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; v_ligacao text := nullif(btrim(p_evento.ids->>'hello_call_session_id'), ''); v_tel text := regexp_replace(coalesce(p_evento.dados->>'telefone', ''), '\\D', '', 'g'); v_status text := p_evento.dados->>'status'; v_recebida boolean := p_evento.dados->>'direcao' = 'inbound'; v_atendida boolean := p_evento.dados->>'status' = 'completed'; v_quando timestamptz := coalesce(nullif(p_evento.dados->>'iniciada_em', '')::timestamptz, p_evento.ocorrido_em, now()); v_duracao integer := greatest(coalesce(nullif(p_evento.dados->>'duracao_segundos', '')::integer, 0), 0); v_agente text := nullif(btri …",
+    "raises": [],
+    "tables": [
+     "company_phones",
+     "contact_phones",
+     "contacts",
+     "interactions",
+     "profiles",
+     "tasks",
+     "user_roles",
+     "v_contato",
+     "v_contatos",
+     "v_empresa",
+     "v_empresas",
+     "v_interacao",
+     "v_responsavel"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -117744,6 +117769,14 @@
     "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
    },
    {
+    "name": "uq_interactions_hello_ligacao",
+    "table": "interactions",
+    "columns": "external_id",
+    "unique": true,
+    "where": "WHERE source_system = 'hello'",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -120269,6 +120302,7 @@
    "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
+   "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -152408,6 +152442,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_evento_inbox_aplicar_ligacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_evento_inbox_aplicar_ligacao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -154850,7 +154900,7 @@
    {
     "function": "fn_evento_inbox_reprocessar",
     "msg": "Operação reservada ao servidor",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
    },
    {
     "function": "eventos_publicar",
@@ -206172,8 +206222,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1320,
-   "lines": 155582,
+   "files": 1321,
+   "lines": 155899,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -206298,8 +206348,8 @@
   },
   {
    "module": "tests",
-   "files": 115,
-   "lines": 10858,
+   "files": 116,
+   "lines": 11005,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -206406,12 +206456,12 @@
     "tests/rls/lead_score_persistence_contract.sql",
     "tests/rls/legacy_sales_owner_scope.sql",
     "tests/rls/leitura_aberta_tabelas_de_negocio.sql",
+    "tests/rls/ligacao_hello_historico.sql",
     "tests/rls/live_rpc_relations_contract.sql",
     "tests/rls/lote2_auditoria_alertas_acesso.sql",
     "tests/rls/merge_company_name_override.sql",
     "tests/rls/merge_records_atomic.sql",
-    "tests/rls/mtta_sla_breach.sql",
-    "tests/rls/nota_fornecedor_dd137.sql"
+    "tests/rls/mtta_sla_breach.sql"
    ]
   }
  ],
@@ -345923,10 +345973,10 @@
     "args": "p_evento public.evento_inbox",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_empresa uuid; v_contato uuid; v_ref text; v_orc text; v_quando timestamptz; v_res jsonb; c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; BEGIN IF p_evento.tipo IN ('compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') THEN RETURN public.fn_evento_inbox_aplicar_fornecedor(p_evento); END IF; IF p_evento.tipo NOT IN ('pedido.formalizado', 'orcamento.enviado') THEN RETURN 'IGNORADO'; END IF; IF coalesce(p_evento.ids->>'singu_empresa_id', '') !~ c_uuid THEN RETURN 'SEM_EMPRESA_DO_SINGU'; END IF; SELECT id INTO v_empresa FROM public.companies WHERE id = (p_evento.ids->>'singu_empresa_id')::uuid; IF v_empresa IS NULL THEN RET …",
+    "body": "DECLARE v_empresa uuid; v_contato uuid; v_ref text; v_orc text; v_quando timestamptz; v_res jsonb; c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; BEGIN IF p_evento.tipo IN ('compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') THEN RETURN public.fn_evento_inbox_aplicar_fornecedor(p_evento); END IF; IF p_evento.tipo = 'ligacao.registrada' THEN RETURN public.fn_evento_inbox_aplicar_ligacao(p_evento); END IF; IF p_evento.tipo NOT IN ('pedido.formalizado', 'orcamento.enviado') THEN RETURN 'IGNORADO'; END IF; IF coalesce(p_evento.ids->>'singu_empresa_id', '') !~ c_uuid THEN RETURN 'SEM_EMPRESA_DO_SINGU'; END IF; SELECT id INTO v_emp …",
     "raises": [],
     "tables": [
      "SET",
@@ -345955,15 +346005,40 @@
     "args": "p_limite integer DEFAULT 200",
     "returns": "TABLE (evento_id uuid, tipo text, resultado text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE r public.evento_inbox; v_resultado text; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Operação reservada ao servidor' USING ERRCODE = 'insufficient_privilege'; END IF; FOR r IN SELECT * FROM public.evento_inbox e WHERE e.processado_em IS NULL AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') ORDER BY e.recebido_em LIMIT greatest(p_limite, 1) LOOP BEGIN v_resultado := public.fn_evento_inbox_aplicar(r); EXCEPTION WHEN OTHERS THEN v_resultado := 'ERRO: ' || SQLERRM; END; IF v_resultado = 'OK' THEN UPDATE public.evento_inbox e SET processado_em = now() WHERE e.evento_id = r.evento_id; END IF; evento_id := r.eve …",
+    "body": "DECLARE r public.evento_inbox; v_resultado text; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Operação reservada ao servidor' USING ERRCODE = 'insufficient_privilege'; END IF; FOR r IN SELECT * FROM public.evento_inbox e WHERE e.processado_em IS NULL AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta', 'ligacao.registrada') ORDER BY e.recebido_em LIMIT greatest(p_limite, 1) LOOP BEGIN v_resultado := public.fn_evento_inbox_aplicar(r); EXCEPTION WHEN OTHERS THEN v_resultado := 'ERRO: ' || SQLERRM; END; IF v_resultado = 'OK' THEN UPDATE public.evento_inbox e SET processado_em = now() WHERE e.evento_id = r.evento_id; END …",
     "raises": [
      "Operação reservada ao servidor"
     ],
     "tables": [
      "evento_inbox"
+    ]
+   },
+   "fn_evento_inbox_aplicar_ligacao": {
+    "args": "p_evento public.evento_inbox",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; v_ligacao text := nullif(btrim(p_evento.ids->>'hello_call_session_id'), ''); v_tel text := regexp_replace(coalesce(p_evento.dados->>'telefone', ''), '\\D', '', 'g'); v_status text := p_evento.dados->>'status'; v_recebida boolean := p_evento.dados->>'direcao' = 'inbound'; v_atendida boolean := p_evento.dados->>'status' = 'completed'; v_quando timestamptz := coalesce(nullif(p_evento.dados->>'iniciada_em', '')::timestamptz, p_evento.ocorrido_em, now()); v_duracao integer := greatest(coalesce(nullif(p_evento.dados->>'duracao_segundos', '')::integer, 0), 0); v_agente text := nullif(btri …",
+    "raises": [],
+    "tables": [
+     "company_phones",
+     "contact_phones",
+     "contacts",
+     "interactions",
+     "profiles",
+     "tasks",
+     "user_roles",
+     "v_contato",
+     "v_contatos",
+     "v_empresa",
+     "v_empresas",
+     "v_interacao",
+     "v_responsavel"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -348571,7 +348646,7 @@
    {
     "function": "fn_evento_inbox_reprocessar",
     "msg": "Operação reservada ao servidor",
-    "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
    },
    {
     "function": "eventos_publicar",
@@ -365363,6 +365438,7 @@
    "supabase/migrations/20261216235000_alinha_permissoes_com_a_producao.sql",
    "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
    "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
+   "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -365383,6 +365459,7 @@
    "tests/rls/functions_authenticated_allowlist.sql",
    "tests/rls/lead_score_persistence_contract.sql",
    "tests/rls/legacy_sales_owner_scope.sql",
+   "tests/rls/ligacao_hello_historico.sql",
    "tests/rls/merge_records_atomic.sql",
    "tests/rls/rate_limit_windows_interna.sql",
    "tests/rls/rfm_atomicity.sql",
@@ -397334,6 +397411,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_evento_inbox_aplicar_ligacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_evento_inbox_aplicar_ligacao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
    },
    {
     "kind": "revoke",
@@ -495899,6 +495992,11 @@
    "path": "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
    "lines": 19
   },
+  "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql": {
+   "path": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+   "lines": 317,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -496586,6 +496684,12 @@
    "lines": 35,
    "is_test": true
   },
+  "tests/rls/ligacao_hello_historico.sql": {
+   "path": "tests/rls/ligacao_hello_historico.sql",
+   "lines": 147,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "tests/rls/live_rpc_relations_contract.sql": {
    "path": "tests/rls/live_rpc_relations_contract.sql",
    "lines": 127,
@@ -496914,10 +497018,29 @@
   }
  },
  "git": {
-  "sha": "ac0823995b5028169bfbd30d8a77c447a907a715",
+  "sha": "4a5bcebddf980b80ce49d4f449b350e9a752c69d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "4a5bceb",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): ligação do Hello entra no histórico do cliente (#928)",
+    "files": [
+     "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+     "tests/rls/ligacao_hello_historico.sql"
+    ]
+   },
+   {
+    "sha": "d2969fa",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "ac08239",
     "date": "2026-12-21",
@@ -497383,31 +497506,13 @@
      "src/components/features/WhatsNewModal.tsx",
      "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx"
     ]
-   },
-   {
-    "sha": "1303583",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat: quem usa iPhone passa a ver como instalar o app (#895)",
-    "files": [
-     "src/app/lazyPages.tsx",
-     "src/components/pwa/NotificationAndMisc.tsx"
-    ]
-   },
-   {
-    "sha": "79b3715",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(meu-dia): lembrete pode ser adiado (+1 h / +1 dia) (#894)",
-    "files": [
-     "src/components/meu-dia/LembretesPanel.tsx",
-     "src/hooks/__tests__/meuDia.test.ts",
-     "src/hooks/useMeuDia.ts",
-     "src/hooks/useTasks.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    3
+   ],
    [
     "scripts/docs/citacoes-baseline.json",
     3
@@ -497415,10 +497520,6 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    2
    ],
    [
     "supabase/functions/_shared/fetch-utils.ts",

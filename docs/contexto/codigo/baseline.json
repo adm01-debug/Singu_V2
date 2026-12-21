@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac0823995b5028169bfbd30d8a77c447a907a715",
+  "commit": "4a5bcebddf980b80ce49d4f449b350e9a752c69d",
   "branch": "main",
-  "data_commit": "2026-12-21T17:18:29-03:00",
+  "data_commit": "2026-12-21T21:23:04Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a5bceb",
+    "data": "2026-12-21",
+    "assunto": "feat(eventos): ligação do Hello entra no histórico do cliente (#928)"
+   },
+   {
+    "sha": "d2969fa",
+    "data": "2026-12-21",
+    "assunto": "docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)"
+   },
    {
     "sha": "ac08239",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "85a75de",
     "data": "2026-12-17",
     "assunto": "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)"
-   },
-   {
-    "sha": "95a4c4a",
-    "data": "2026-12-17",
-    "assunto": "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)"
-   },
-   {
-    "sha": "c6715e1",
-    "data": "2026-12-17",
-    "assunto": "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)"
    }
   ],
-  "arquivos_mudados_7d": 340,
+  "arquivos_mudados_7d": 342,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 43
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5026,
+  "arquivos_total": 5028,
   "arquivos_codigo": 3058,
   "linhas_codigo": 530129,
   "rotas": 161,
@@ -322,7 +322,7 @@
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
-  "migrations": 1325,
+  "migrations": 1326,
   "cron_jobs": 66,
   "testes": 521,
   "workflows": 14,
