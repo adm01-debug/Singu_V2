@@ -1,6 +1,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { sendTrackedNotification } from "../_shared/notification-delivery.ts";
-import { scopedCorsHeaders, jsonError, jsonOk, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import {
+  scopedCorsHeaders, jsonError, jsonOk, guardBody, requireCronSecretOrAuth, withAuth,
+} from "../_shared/auth.ts";
+import { isAdmin } from "../_shared/admin-guard.ts";
 import { whatsappProviderFromEnv } from "../_shared/whatsapp-channel.ts";
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
