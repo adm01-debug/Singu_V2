@@ -6,6 +6,13 @@
 -- `carteira_materializar_empresas` (materializacao em lotes) esta em
 -- `20261221132000_sync_company_type_flags_guarda.sql`, junto com a correcao do trigger que
 -- tornava a operacao lenta demais para rodar em producao.
+-- A `rodizio_distribuicao_staging.origem` so aceitava MANUAL, SUGESTAO_MOTOR e IMPORT_CSV.
+-- A origem nova separa na tela o que veio de cliente sem dono do rodizio normal.
+ALTER TABLE public.rodizio_distribuicao_staging
+  DROP CONSTRAINT IF EXISTS rodizio_distribuicao_staging_origem_check;
+ALTER TABLE public.rodizio_distribuicao_staging
+  ADD CONSTRAINT rodizio_distribuicao_staging_origem_check
+  CHECK (origem = ANY (ARRAY['MANUAL'::text, 'SUGESTAO_MOTOR'::text, 'IMPORT_CSV'::text, 'SUGESTAO_SEM_DONO'::text]));
 CREATE OR REPLACE FUNCTION public.rodizio_sugerir_distribuicao_sem_dono(
   p_onda integer,
   p_limit integer DEFAULT 5000,
@@ -18,15 +25,16 @@ AS $function$
 DECLARE
   v_customer RECORD;
   v_count int := 0;
-  v_adiados int := 0;
   v_sugerido_id integer;
   v_max_por_closer int;
+  v_recebeu integer;
   v_por_closer jsonb;
   v_lotados integer[];
+  v_adiados int := 0;
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('rodizio_sugerir_distribuicao_sem_dono'));
 
-  -- Mesma guarda do transfer_portfolio: chamada pela edge (service role) ou por um administrador.
+  -- Chamada pela edge (service role) ou por administrador.
   IF auth.uid() IS NOT NULL AND NOT has_role(auth.uid(), 'admin'::app_role) THEN
     RAISE EXCEPTION 'Apenas administradores distribuem clientes sem dono'
       USING ERRCODE = 'insufficient_privilege';
@@ -45,9 +53,15 @@ BEGIN
      WHERE st.onda = p_onda AND st.closer_destino_id IS NOT NULL AND st.status <> 'REJEITADO'
      GROUP BY st.closer_destino_id
   ) t;
+  IF v_max_por_closer <= 0 THEN
+    SELECT COALESCE(array_agg(u.id), '{}') INTO v_lotados
+      FROM public.users u WHERE u.participa_rodizio_closer;
+  END IF;
 
+  -- Diferenca para `rodizio_sugerir_distribuicao`: aqui o alvo e o cliente SEM DONO.
+  -- A funcao original filtra por vendedor/segmento e por isso nunca os encontra.
   FOR v_customer IN
-    SELECT cu.id
+    SELECT cu.id, cu.vendedor_id
       FROM public.customers cu
       JOIN public.companies c ON c.id = cu.company_id
      WHERE cu.deleted_at IS NULL
@@ -63,34 +77,34 @@ BEGIN
      LIMIT COALESCE(p_limit, 5000)
   LOOP
     v_sugerido_id := public.fn_proximo_closer(v_customer.id, v_lotados);
-    IF v_sugerido_id IS NULL AND public.fn_rodizio_sem_vaga_teto(NULL, v_lotados) THEN
+    IF v_sugerido_id IS NULL AND public.fn_rodizio_sem_vaga_teto(v_customer.vendedor_id, v_lotados) THEN
       v_adiados := v_adiados + 1;
       CONTINUE;
     END IF;
 
     INSERT INTO public.rodizio_distribuicao_staging
-      (onda, customer_id, closer_origem_id, closer_destino_id, status, criado_por_id)
+      (onda, customer_id, closer_destino_id, origem, status, criado_por_id)
     VALUES
-      (p_onda, v_customer.id, NULL, v_sugerido_id, 'RASCUNHO', p_criado_por_id)
-    ON CONFLICT DO NOTHING;
+      (p_onda, v_customer.id, v_sugerido_id, 'SUGESTAO_SEM_DONO', 'RASCUNHO', p_criado_por_id)
+    ON CONFLICT (onda, customer_id) DO NOTHING;
 
-    v_lotados := v_lotados || CASE
-      WHEN v_sugerido_id IS NOT NULL
-       AND COALESCE((v_por_closer ->> v_sugerido_id::text)::int, 0) + 1 >= v_max_por_closer
-      THEN ARRAY[v_sugerido_id]
-      ELSE '{}'::integer[]
-    END;
-    v_por_closer := jsonb_set(v_por_closer, ARRAY[v_sugerido_id::text],
-      to_jsonb(COALESCE((v_por_closer ->> v_sugerido_id::text)::int, 0) + 1));
     v_count := v_count + 1;
+    IF v_sugerido_id IS NOT NULL THEN
+      v_recebeu := COALESCE((v_por_closer ->> v_sugerido_id::text)::integer, 0) + 1;
+      v_por_closer := jsonb_set(v_por_closer, ARRAY[v_sugerido_id::text], to_jsonb(v_recebeu));
+      IF v_recebeu >= v_max_por_closer AND NOT (v_sugerido_id = ANY (v_lotados)) THEN
+        v_lotados := array_append(v_lotados, v_sugerido_id);
+      END IF;
+    END IF;
   END LOOP;
 
-  RETURN jsonb_build_object('status', 'success', 'onda', p_onda, 'sugeridos', v_count,
-    'adiados_sem_vaga', v_adiados, 'sem_closer_disponivel', v_count - v_adiados);
+  RETURN jsonb_build_object('status', 'success', 'onda', p_onda, 'clientes_sugeridos', v_count,
+    'teto_por_closer', v_max_por_closer, 'por_closer', v_por_closer, 'adiados_teto', v_adiados);
 END;
 $function$;
 
 REVOKE ALL ON FUNCTION public.rodizio_sugerir_distribuicao_sem_dono(integer, integer, integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.rodizio_sugerir_distribuicao_sem_dono(integer, integer, integer) TO authenticated, service_role;
 
 COMMENT ON FUNCTION public.rodizio_sugerir_distribuicao_sem_dono(integer, integer, integer) IS
   'Coloca no rascunho da onda os clientes sem dono. O rodizio_sugerir_distribuicao nao os enxerga porque ele filtra por vendedor/segmento (A4-002).';
