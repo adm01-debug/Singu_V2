@@ -348,11 +348,8 @@ Deno.serve(async (req) => {
         ) {
           // FRON-052: com { unaccent: true } o filtro normaliza a coluna no banco e
           // "Joao" encontra "João". Sem a flag o proxy mantem o ilike antigo.
-          query = query.or((searchUnaccent ? buildUnaccentSearchFilter : buildSearchFilter)(
-            searchConfig.term,
-            searchColumns,
-            searchConfig.matchAllTerms === true,
-          ));
+          const buildFilter = searchUnaccent ? buildUnaccentSearchFilter : buildSearchFilter;
+          query = query.or(buildFilter(searchConfig.term, searchColumns, searchConfig.matchAllTerms === true));
         }
 
         // Allowlist of safe PostgREST filter methods — prevents method injection
