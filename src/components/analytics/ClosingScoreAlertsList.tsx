@@ -4,11 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Target, 
-  TrendingUp, 
-  TrendingDown, 
-  X, 
+import {
+  Target,
+  TrendingUp,
+  TrendingDown,
+  X,
   ExternalLink,
   RefreshCw,
   Bell,
@@ -26,8 +26,8 @@ interface ClosingScoreAlertsListProps {
   compact?: boolean;
 }
 
-export function ClosingScoreAlertsList({ 
-  className, 
+export function ClosingScoreAlertsList({
+  className,
   maxItems = 5,
   showHeader = true,
   compact = false
@@ -162,12 +162,12 @@ export function ClosingScoreAlertsList({
                       <span className="font-medium truncate">
                         {alert.contact_name}
                       </span>
-                      <Badge 
-                        variant="outline" 
+                      <Badge
+                        variant="outline"
                         className={cn("text-xs", styles.badgeBg)}
                       >
-                        {alert.change_type === 'improved_to_high' 
-                          ? '↑ Probabilidade Alta' 
+                        {alert.change_type === 'improved_to_high'
+                          ? '↑ Probabilidade Alta'
                           : '↓ Probabilidade Muito Baixa'}
                       </Badge>
                     </div>
@@ -185,9 +185,9 @@ export function ClosingScoreAlertsList({
                     </div>
 
                     <p className="text-xs text-muted-foreground mt-1">
-                      {formatDistanceToNow(new Date(alert.created_at ?? 0), { 
-                        addSuffix: true, 
-                        locale: ptBR 
+                      {formatDistanceToNow(new Date(alert.created_at ?? 0), {
+                        addSuffix: true,
+                        locale: ptBR
                       })}
                     </p>
                   </div>
