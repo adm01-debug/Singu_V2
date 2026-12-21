@@ -5,7 +5,7 @@
   "resumo": {
     "funcoes": 124,
     "funcoes_sem_tabela": 9,
-    "tabelas_distintas": 152,
+    "tabelas_distintas": 153,
     "rpcs_distintas": 37
   },
   "funcoes": {
@@ -623,6 +623,7 @@
     "demand-forecast": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/ai-tool-json.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/rate-limit.ts"
@@ -923,10 +924,12 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/best-effort-write.ts",
+        "supabase/functions/_shared/consent-log.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
         "contacts",
+        "crm_consent_audit_logs",
         "interactions",
         "whatsapp_ingestion_logs",
         "whatsapp_instances",
@@ -945,9 +948,10 @@
       ]
     },
     "external-data": {
-      "arquivos": 5,
+      "arquivos": 6,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/best-effort-write.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/query-telemetry.ts",
         "supabase/functions/_shared/rate-limit.ts",
@@ -1235,7 +1239,7 @@
       "invoca_edges": []
     },
     "intent-pixel-snippet": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts"
@@ -1518,6 +1522,7 @@
     "objection-handler": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/ai-tool-json.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/best-effort-write.ts",
         "supabase/functions/_shared/fetch-utils.ts",
@@ -1558,6 +1563,7 @@
     "playbook-generator": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/ai-tool-json.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/rate-limit.ts"
@@ -2135,6 +2141,7 @@
     "visual-search": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/ai-tool-json.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/rate-limit.ts",
@@ -2535,6 +2542,9 @@
     ],
     "crm_automation_logs": [
       "crm-automation-monitor"
+    ],
+    "crm_consent_audit_logs": [
+      "evolution-webhook"
     ],
     "crm_objection_intelligence": [
       "objection-handler"

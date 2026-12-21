@@ -9,7 +9,7 @@
     "admin": 39,
     "itens_menu_sidebar": 82,
     "itens_menu_mobile": 12,
-    "hooks_distintos": 915,
+    "hooks_distintos": 916,
     "problemas": 2
   },
   "rotas": [
@@ -707,7 +707,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuditAnalytics",
@@ -724,6 +724,10 @@
         {
           "nome": "useIsAdmin",
           "arquivo": "src/hooks/useIsAdmin.ts"
+        },
+        {
+          "nome": "useTrilhaAtividades",
+          "arquivo": "src/hooks/useTrilhaAtividades.ts"
         }
       ],
       "buckets": [],
@@ -736,9 +740,11 @@
         "has_role"
       ],
       "tabelas": [
+        "activities",
         "audit_log",
         "contact_relatives_audit",
         "error_logs",
+        "profiles",
         "sync_log"
       ],
       "imports_quebrados": []
@@ -2316,7 +2322,7 @@
           "rotulo": "Analytics"
         }
       ],
-      "arquivos_lidos": 250,
+      "arquivos_lidos": 248,
       "hooks": [
         {
           "nome": "useAccountChurnPrediction",
@@ -3363,7 +3369,7 @@
           "rotulo": "Calendário"
         }
       ],
-      "arquivos_lidos": 95,
+      "arquivos_lidos": 93,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -4042,7 +4048,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 138,
+      "arquivos_lidos": 136,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4379,7 +4385,7 @@
           "rotulo": "Contatos"
         }
       ],
-      "arquivos_lidos": 154,
+      "arquivos_lidos": 153,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -4694,7 +4700,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 206,
+      "arquivos_lidos": 207,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -5069,6 +5075,10 @@
           "arquivo": "src/hooks/useAttribution.ts"
         },
         {
+          "nome": "useTrilhaAtividades",
+          "arquivo": "src/hooks/useTrilhaAtividades.ts"
+        },
+        {
           "nome": "useUnifiedCommunicationHistory",
           "arquivo": "src/hooks/useInteractionsRpc.ts"
         },
@@ -5224,7 +5234,7 @@
         "id"
       ],
       "menu": [],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -6201,7 +6211,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 80,
+      "arquivos_lidos": 78,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -6565,7 +6575,7 @@
           "rotulo": "Empresas"
         }
       ],
-      "arquivos_lidos": 161,
+      "arquivos_lidos": 160,
       "hooks": [
         {
           "nome": "useActionToast",
@@ -6906,7 +6916,7 @@
         "companyId"
       ],
       "menu": [],
-      "arquivos_lidos": 90,
+      "arquivos_lidos": 88,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -7584,6 +7594,10 @@
           "arquivo": "src/hooks/useCompanyIntelligence.ts"
         },
         {
+          "nome": "useTrilhaAtividades",
+          "arquivo": "src/hooks/useTrilhaAtividades.ts"
+        },
+        {
           "nome": "useUnifiedCommunicationHistory",
           "arquivo": "src/hooks/useInteractionsRpc.ts"
         },
@@ -7702,6 +7716,7 @@
         "metaprogram_analysis",
         "notification_preferences",
         "products",
+        "profiles",
         "push_subscriptions",
         "quick_notes",
         "role_permissions",
@@ -7724,7 +7739,7 @@
       "redireciona": null,
       "parametros": [],
       "menu": [],
-      "arquivos_lidos": 81,
+      "arquivos_lidos": 79,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -8479,7 +8494,7 @@
           "rotulo": "Funil de vendas"
         }
       ],
-      "arquivos_lidos": 83,
+      "arquivos_lidos": 81,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -8925,7 +8940,7 @@
           "rotulo": "Insights"
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 135,
       "hooks": [
         {
           "nome": "useAccessibleToast",
@@ -9194,7 +9209,7 @@
           "rotulo": "Inteligência por ramo"
         }
       ],
-      "arquivos_lidos": 81,
+      "arquivos_lidos": 79,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -9770,7 +9785,7 @@
           "rotulo": "Conversas"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useActivityHeatmap",
@@ -11151,7 +11166,7 @@
           "rotulo": "Network"
         }
       ],
-      "arquivos_lidos": 99,
+      "arquivos_lidos": 97,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -11386,7 +11401,7 @@
           "rotulo": "Análise PNL"
         }
       ],
-      "arquivos_lidos": 130,
+      "arquivos_lidos": 128,
       "hooks": [
         {
           "nome": "useActivityLogger",
@@ -21275,6 +21290,14 @@
       "arquivo": "src/hooks/useRevOps.ts",
       "rotas": [
         "/revops"
+      ]
+    },
+    "useTrilhaAtividades": {
+      "arquivo": "src/hooks/useTrilhaAtividades.ts",
+      "rotas": [
+        "/admin/audit-trail",
+        "/contatos/:id",
+        "/empresas/:id"
       ]
     },
     "useUiPreferencesSync": {
