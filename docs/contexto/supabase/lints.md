@@ -259,7 +259,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.csat_surveys.csat_surveys_interaction_id_fkey | FK sem índice nas colunas ['interaction_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.csat_surveys.csat_surveys_ticket_id_fkey | FK sem índice nas colunas ['ticket_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.customer_ownership_history.customer_ownership_history_execucao_id_fkey | FK sem índice nas colunas ['execucao_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.customer_purchases.customer_purchases_company_id_fkey | FK sem índice nas colunas ['company_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.customer_purchases.customer_purchases_sdr_credito_id_fkey | FK sem índice nas colunas ['sdr_credito_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.customer_purchases.customer_purchases_vendedor_credito_id_fkey | FK sem índice nas colunas ['vendedor_credito_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.customer_purchases.customer_purchases_vendedor_id_fkey | FK sem índice nas colunas ['vendedor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -335,6 +334,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.stakeholder_alerts.stakeholder_alerts_company_id_fkey | FK sem índice nas colunas ['company_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.stakeholder_alerts.stakeholder_alerts_contact_id_fkey | FK sem índice nas colunas ['contact_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.suggested_life_events.suggested_life_events_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.supplier_purchases.supplier_purchases_supplier_id_fkey | FK sem índice nas colunas ['supplier_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.support_tickets.support_tickets_assigned_to_fkey | FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.support_tickets.support_tickets_company_id_fkey | FK sem índice nas colunas ['company_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.support_tickets.support_tickets_contact_id_fkey | FK sem índice nas colunas ['contact_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

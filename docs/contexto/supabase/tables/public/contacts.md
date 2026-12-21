@@ -227,6 +227,8 @@
 | public.cs_accounts | cs_accounts_contact_id_fkey | contact_id | SET NULL |
 | public.cs_nps_responses | cs_nps_responses_contact_id_fkey | contact_id | SET NULL |
 | public.csat_surveys | csat_surveys_contact_id_fkey | contact_id | CASCADE |
+| public.customer_purchases | customer_purchases_contact_id_fkey | contact_id | SET NULL |
+| public.customer_quotes | customer_quotes_contact_id_fkey | contact_id | SET NULL |
 | public.customer_surveys | customer_surveys_contact_id_fkey | contact_id | SET NULL |
 | public.deal_velocity_analysis | deal_velocity_analysis_contact_id_fkey | contact_id | CASCADE |
 | public.deals | deals_contact_id_fkey | contact_id | SET NULL |

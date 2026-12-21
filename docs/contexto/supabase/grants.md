@@ -874,6 +874,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.customer_ownership_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.customer_purchases | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.customer_purchases | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.customer_quotes | authenticated | SELECT |
+| public.customer_quotes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.customer_rotation_state | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.customer_rotation_state | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.customer_sdr_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1383,6 +1385,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.supplier_evaluations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.supplier_homologations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.supplier_homologations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.supplier_purchase_events | authenticated | SELECT |
+| public.supplier_purchase_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.supplier_purchases | authenticated | SELECT |
+| public.supplier_purchases | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.supplier_qualification_config | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.supplier_qualification_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.supplier_score_history | authenticated | DELETE, INSERT, SELECT, UPDATE |

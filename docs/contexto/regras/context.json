@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4890d4566257615757b8c3107527a82abeb15489",
+  "sha": "2aecfa9aeb2d94a9625f7c5320a4c0089a336448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-18 11:55 UTC",
+  "generated_at": "2026-12-21 11:10 UTC",
   "files_total": 5125,
   "code_files": 4595,
   "code_lines": 643704
@@ -495909,10 +495909,23 @@
   }
  },
  "git": {
-  "sha": "4890d4566257615757b8c3107527a82abeb15489",
+  "sha": "2aecfa9aeb2d94a9625f7c5320a4c0089a336448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2aecfa9",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: inventario do estado real [auto] (#912)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edge-tabela.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json",
+     "inventario/estado/tabelas-uso.json"
+    ]
+   },
    {
     "sha": "4890d45",
     "date": "2026-12-18",
@@ -496319,23 +496332,13 @@
     "files": [
      "supabase/migrations/20261216230000_alinha_atributos_de_funcoes_com_a_producao.sql"
     ]
-   },
-   {
-    "sha": "df7d3fb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(banco): vendedor vê e edita as empresas e os contatos da própria carteira (#877)",
-    "files": [
-     "docs/qa/functions-authenticated-allowlist.md",
-     "docs/qa/security-definer-audit.md",
-     "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
-     "tests/rls/carteira_visibilidade_vendedor.sql",
-     "tests/rls/functions_authenticated_allowlist.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "inventario/estado/rotas.json",
+    2
+   ],
    [
     "docs/auditoria/ORFAOS_20261217.md",
     2
@@ -496373,6 +496376,22 @@
     2
    ],
    [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edge-tabela.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/tabelas-uso.json",
+    1
+   ],
+   [
     ".env.example",
     1
    ],
@@ -496394,26 +496413,6 @@
    ],
    [
     "src/components/context-menu/QuickActionsMenu.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/zappWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/zappWeb.ts",
-    1
-   ],
-   [
-    "src/components/keyboard/__tests__/KeyboardShortcutsDialogEnhanced.pagina.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
-    1
-   ],
-   [
-    "src/lib/keyboardShortcutRegistry.ts",
     1
    ]
   ]

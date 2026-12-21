@@ -430,10 +430,13 @@
 | public.customer_ownership_history | registrado_por_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_ownership_history | vendedor_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_purchases | company_id | public.companies | id | NO ACTION | NO ACTION |
+| public.customer_purchases | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.customer_purchases | customer_id | public.customers | id | NO ACTION | NO ACTION |
 | public.customer_purchases | sdr_credito_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_purchases | vendedor_credito_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_purchases | vendedor_id | public.users | id | NO ACTION | NO ACTION |
+| public.customer_quotes | company_id | public.companies | id | NO ACTION | NO ACTION |
+| public.customer_quotes | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.customer_rotation_state | bloqueado_por_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_rotation_state | bloqueio_aprovado_por_id | public.users | id | NO ACTION | NO ACTION |
 | public.customer_rotation_state | customer_id | public.customers | id | NO ACTION | NO ACTION |
@@ -660,6 +663,9 @@
 | public.supplier_evaluations | supplier_id | public.suppliers | id | CASCADE | NO ACTION |
 | public.supplier_homologations | avaliador_id | public.users | id | NO ACTION | NO ACTION |
 | public.supplier_homologations | supplier_id | public.suppliers | id | CASCADE | NO ACTION |
+| public.supplier_purchase_events | purchase_id | public.supplier_purchases | id | NO ACTION | NO ACTION |
+| public.supplier_purchases | company_id | public.companies | id | NO ACTION | NO ACTION |
+| public.supplier_purchases | supplier_id | public.suppliers | id | SET NULL | NO ACTION |
 | public.supplier_score_history | supplier_id | public.suppliers | id | CASCADE | NO ACTION |
 | public.supplier_scores | segment_code | public.supplier_qualification_config | segment_code | NO ACTION | NO ACTION |
 | public.supplier_scores | supplier_id | public.suppliers | id | CASCADE | NO ACTION |

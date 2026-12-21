@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4890d4566257615757b8c3107527a82abeb15489",
+  "commit": "2aecfa9aeb2d94a9625f7c5320a4c0089a336448",
   "branch": "main",
-  "data_commit": "2026-12-18T08:54:10-03:00",
+  "data_commit": "2026-12-21T10:38:56Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2aecfa9",
+    "data": "2026-12-21",
+    "assunto": "chore: inventario do estado real [auto] (#912)"
+   },
    {
     "sha": "4890d45",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "3ea6062",
     "data": "2026-12-16",
     "assunto": "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)"
-   },
-   {
-    "sha": "7df7ea5",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): alinha obrigatoriedade, padrão e tipo de colunas e CHECKs com a produção (#882)"
    }
   ],
-  "arquivos_mudados_7d": 679,
+  "arquivos_mudados_7d": 342,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",

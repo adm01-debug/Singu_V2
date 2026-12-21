@@ -56517,6 +56517,214 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Contato do Singu que fez o pedido (ids.singu_contato_id do evento pedido.formalizado).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "customer_purchases",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'GIFTS'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_orcamento_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enviado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "validade",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_total",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "canais",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "convertido_em",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "raw",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -103223,6 +103431,344 @@
         "position": 12,
         "schema": "public",
         "table": "supplier_homologations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "purchase_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_ref",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parcela_numero",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "raw",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "supplier_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'SUPPLY'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_compra_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "emitida_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previsao_chegada",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_total",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "moeda",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "qtd_itens",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedidos_champions",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "raw",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "supplier_purchases",
         "type": "timestamp with time zone"
       },
       {
@@ -173430,6 +173976,25 @@
       },
       {
         "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL",
+        "name": "customer_purchases_contact_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "customer_purchases",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "customer_id"
         ],
         "deferrable": false,
@@ -173554,6 +174119,96 @@
         "schema": "public",
         "table": "customer_purchases",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)",
+        "name": "customer_quotes_company_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL",
+        "name": "customer_quotes_contact_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = ANY (ARRAY['GIFTS'::text, 'MANUAL'::text]))",
+        "name": "customer_quotes_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "origem_orcamento_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem, origem_orcamento_id)",
+        "name": "customer_quotes_origem_origem_orcamento_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_quotes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "customer_quotes",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -187937,6 +188592,167 @@
         "ref_table": "suppliers",
         "schema": "public",
         "table": "supplier_homologations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "supplier_purchase_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "purchase_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (purchase_id) REFERENCES supplier_purchases(id)",
+        "name": "supplier_purchase_events_purchase_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "supplier_purchases",
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo = ANY (ARRAY['PAGAMENTO'::text, 'OCORRENCIA'::text]))",
+        "name": "supplier_purchase_events_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo",
+          "origem_ref"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (tipo, origem_ref)",
+        "name": "supplier_purchase_events_tipo_origem_ref_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)",
+        "name": "supplier_purchases_company_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = ANY (ARRAY['SUPPLY'::text, 'MANUAL'::text]))",
+        "name": "supplier_purchases_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "origem_compra_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem, origem_compra_id)",
+        "name": "supplier_purchases_origem_origem_compra_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "supplier_purchases_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "supplier_purchases",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "supplier_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL",
+        "name": "supplier_purchases_supplier_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "suppliers",
+        "schema": "public",
+        "table": "supplier_purchases",
         "type": "FOREIGN KEY",
         "validated": true
       },
@@ -208625,6 +209441,101 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_evento evento_inbox",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_reprocessar",
+            "public.trg_evento_inbox_processar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "a2adad0ca03a28c0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_evento_inbox_aplicar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento evento_inbox",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "72d3364b484ef9da",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_evento_inbox_aplicar_fornecedor",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "59da48f0e3477478",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_evento_inbox_reprocessar",
+        "owner": "postgres",
+        "returns": "TABLE(evento_id uuid, tipo text, resultado text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_product_id uuid",
@@ -237364,7 +238275,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -243290,6 +244203,38 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.trg_evento_inbox_processar"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "2f201c706a767533",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_evento_inbox_processar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -258266,6 +259211,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "customer_quotes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "customer_quotes"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "customer_rotation_state"
@@ -261317,6 +262274,30 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "supplier_homologations"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "supplier_purchase_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "supplier_purchase_events"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "supplier_purchases"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "supplier_purchases"
         },
         {
           "grantee": "authenticated",
@@ -275609,6 +276590,35 @@
       },
       {
         "columns": [
+          "company_id",
+          "data_pedido"
+        ],
+        "definition": "CREATE INDEX idx_customer_purchases_company_data ON public.customer_purchases USING btree (company_id, data_pedido DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_customer_purchases_company_data",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_purchases"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_customer_purchases_contact ON public.customer_purchases USING btree (contact_id) WHERE (contact_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_customer_purchases_contact",
+        "predicate": "(contact_id IS NOT NULL)",
+        "schema": "public",
+        "table": "customer_purchases"
+      },
+      {
+        "columns": [
           "customer_id",
           "data_pedido"
         ],
@@ -275621,6 +276631,64 @@
         "predicate": null,
         "schema": "public",
         "table": "customer_purchases"
+      },
+      {
+        "columns": [
+          "origem",
+          "origem_orcamento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_quotes_origem_origem_orcamento_id_key ON public.customer_quotes USING btree (origem, origem_orcamento_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_quotes_origem_origem_orcamento_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_quotes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_quotes_pkey ON public.customer_quotes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_quotes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_quotes"
+      },
+      {
+        "columns": [
+          "company_id",
+          "enviado_em"
+        ],
+        "definition": "CREATE INDEX idx_customer_quotes_company ON public.customer_quotes USING btree (company_id, enviado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_customer_quotes_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_quotes"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_customer_quotes_contact ON public.customer_quotes USING btree (contact_id) WHERE (contact_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_customer_quotes_contact",
+        "predicate": "(contact_id IS NOT NULL)",
+        "schema": "public",
+        "table": "customer_quotes"
       },
       {
         "columns": [
@@ -285801,6 +286869,94 @@
       },
       {
         "columns": [
+          "purchase_id",
+          "ocorrido_em"
+        ],
+        "definition": "CREATE INDEX idx_supplier_purchase_events_purchase ON public.supplier_purchase_events USING btree (purchase_id, ocorrido_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_supplier_purchase_events_purchase",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchase_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX supplier_purchase_events_pkey ON public.supplier_purchase_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "supplier_purchase_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchase_events"
+      },
+      {
+        "columns": [
+          "tipo",
+          "origem_ref"
+        ],
+        "definition": "CREATE UNIQUE INDEX supplier_purchase_events_tipo_origem_ref_key ON public.supplier_purchase_events USING btree (tipo, origem_ref)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "supplier_purchase_events_tipo_origem_ref_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchase_events"
+      },
+      {
+        "columns": [
+          "company_id",
+          "emitida_em"
+        ],
+        "definition": "CREATE INDEX idx_supplier_purchases_company ON public.supplier_purchases USING btree (company_id, emitida_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_supplier_purchases_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchases"
+      },
+      {
+        "columns": [
+          "origem",
+          "origem_compra_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX supplier_purchases_origem_origem_compra_id_key ON public.supplier_purchases USING btree (origem, origem_compra_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "supplier_purchases_origem_origem_compra_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchases"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX supplier_purchases_pkey ON public.supplier_purchases USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "supplier_purchases_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "supplier_purchases"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX supplier_qualification_config_pkey ON public.supplier_qualification_config USING btree (id)",
@@ -291361,12 +292517,6 @@
       },
       {
         "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['company_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.customer_purchases.customer_purchases_company_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['sdr_credito_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.customer_purchases.customer_purchases_sdr_credito_id_fkey",
         "severity": "BAIXA"
@@ -291813,6 +292963,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.suggested_life_events.suggested_life_events_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['supplier_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.supplier_purchases.supplier_purchases_supplier_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -301100,6 +302256,11 @@
         "name": "alinha_estrutura_com_a_producao",
         "statements": null,
         "version": "20261216240000"
+      },
+      {
+        "name": "compras_e_orcamentos_por_evento",
+        "statements": null,
+        "version": "20261217090000"
       }
     ],
     "policies": [
@@ -311101,6 +312262,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "customer_purchases_carteira_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "customer_purchases",
+        "using": "(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "customer_purchases_gestor_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -311110,6 +312283,42 @@
         "table": "customer_purchases",
         "using": "( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "customer_quotes_carteira_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "customer_quotes",
+        "using": "(company_id IN ( SELECT fn_carteira_minhas_empresas() AS fn_carteira_minhas_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "customer_quotes_gestor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "customer_quotes",
+        "using": "(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "customer_quotes_service",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "customer_quotes",
+        "using": "true",
+        "with_check": "true"
       },
       {
         "cmd": "DELETE",
@@ -322063,6 +323272,54 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "supplier_purchase_events_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "using": "(EXISTS ( SELECT 1\n   FROM supplier_purchases p\n  WHERE (p.id = supplier_purchase_events.purchase_id)))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "supplier_purchase_events_service",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "supplier_purchase_events",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "supplier_purchases_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "supplier_purchases",
+        "using": "(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'compras'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) AS has_role) OR (EXISTS ( SELECT 1\n   FROM companies c\n  WHERE ((c.id = supplier_purchases.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "supplier_purchases_service",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "supplier_purchases",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
         "cmd": "ALL",
         "name": "supplier_qualification_config_admin_write",
         "permissive": "PERMISSIVE",
@@ -331115,6 +332372,21 @@
         "schema": "public"
       },
       {
+        "comment": "Resumo de orçamento enviado ao cliente. O documento (itens, PDF) é do Promo Gifts; aqui fica só o vínculo com empresa/contato e o marco, para o histórico de relacionamento.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_quotes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -334855,6 +336127,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "supplier_homologations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Pagamentos feitos e divergências de recebimento de cada compra com fornecedor (resumo; o comprovante fica no Promo Finance e a ocorrência no Estoki).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "supplier_purchase_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Resumo de ordem de compra emitida a um fornecedor. O documento (itens, preços, negociação) é do Promo Supply; aqui fica o vínculo com o cadastro do fornecedor, para o histórico e a nota dele.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "supplier_purchases",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -339209,6 +340511,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "entity_relationships",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_evento_inbox_processar BEFORE INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION trg_evento_inbox_processar()",
+        "events": "INSERT",
+        "function": "public.trg_evento_inbox_processar",
+        "level": "ROW",
+        "name": "trg_evento_inbox_processar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
         "timing": "BEFORE"
       },
       {

@@ -1326,3 +1326,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216235000 | [alinha_permissoes_com_a_producao](migrations/20261216235000_alinha_permissoes_com_a_producao.sql) | 0 |
 | 20261216235500 | [alinha_colunas_e_checks_com_a_producao](migrations/20261216235500_alinha_colunas_e_checks_com_a_producao.sql) | 0 |
 | 20261216240000 | [alinha_estrutura_com_a_producao](migrations/20261216240000_alinha_estrutura_com_a_producao.sql) | 0 |
+| 20261217090000 | [compras_e_orcamentos_por_evento](migrations/20261217090000_compras_e_orcamentos_por_evento.sql) | 0 |

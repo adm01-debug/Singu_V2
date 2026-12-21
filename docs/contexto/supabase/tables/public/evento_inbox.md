@@ -56,7 +56,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_evento_inbox_processar | BEFORE | INSERT | ROW | enabled | public.trg_evento_inbox_processar |
 
 
 ## Grants

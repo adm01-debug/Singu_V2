@@ -778,7 +778,13 @@ Uso e tamanho em `stats.md`.
 | public.customer_ownership_history | idx_customer_ownership_history_vendedor_id | btree | vendedor_id | não | sim |  |
 | public.customer_purchases | customer_purchases_origem_origem_pedido_id_key | btree | origem, origem_pedido_id | sim | sim |  |
 | public.customer_purchases | customer_purchases_pkey | btree | id | sim | sim |  |
+| public.customer_purchases | idx_customer_purchases_company_data | btree | company_id, data_pedido | não | sim |  |
+| public.customer_purchases | idx_customer_purchases_contact | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.customer_purchases | idx_customer_purchases_customer_data | btree | customer_id, data_pedido | não | sim |  |
+| public.customer_quotes | customer_quotes_origem_origem_orcamento_id_key | btree | origem, origem_orcamento_id | sim | sim |  |
+| public.customer_quotes | customer_quotes_pkey | btree | id | sim | sim |  |
+| public.customer_quotes | idx_customer_quotes_company | btree | company_id, enviado_em | não | sim |  |
+| public.customer_quotes | idx_customer_quotes_contact | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.customer_rotation_state | customer_rotation_state_pkey | btree | customer_id | sim | sim |  |
 | public.customer_rotation_state | idx_rotation_state_segmento_closer | btree | segmento, proxima_rotacao_closer | não | sim |  |
 | public.customer_rotation_state | idx_rotation_state_segmento_sdr | btree | segmento, proxima_rotacao_sdr | não | sim |  |
@@ -1494,6 +1500,12 @@ Uso e tamanho em `stats.md`.
 | public.supplier_homologations | idx_supplier_homologations_supplier | btree | supplier_id | não | sim |  |
 | public.supplier_homologations | idx_supplier_homologations_supplier_created | btree | supplier_id, created_at | não | sim |  |
 | public.supplier_homologations | supplier_homologations_pkey | btree | id | sim | sim |  |
+| public.supplier_purchase_events | idx_supplier_purchase_events_purchase | btree | purchase_id, ocorrido_em | não | sim |  |
+| public.supplier_purchase_events | supplier_purchase_events_pkey | btree | id | sim | sim |  |
+| public.supplier_purchase_events | supplier_purchase_events_tipo_origem_ref_key | btree | tipo, origem_ref | sim | sim |  |
+| public.supplier_purchases | idx_supplier_purchases_company | btree | company_id, emitida_em | não | sim |  |
+| public.supplier_purchases | supplier_purchases_origem_origem_compra_id_key | btree | origem, origem_compra_id | sim | sim |  |
+| public.supplier_purchases | supplier_purchases_pkey | btree | id | sim | sim |  |
 | public.supplier_qualification_config | supplier_qualification_config_pkey | btree | id | sim | sim |  |
 | public.supplier_qualification_config | supplier_qualification_config_segment_code_key | btree | segment_code | sim | sim |  |
 | public.supplier_score_history | idx_supplier_score_history_supplier | btree | supplier_id, measured_at | não | sim |  |

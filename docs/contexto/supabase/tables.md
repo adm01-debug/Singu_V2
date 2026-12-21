@@ -349,7 +349,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.customer_events](tables/public/customer_events.md) | table | sim | 5 | 13 | não | Todos os eventos do ciclo de vida do cliente |
 | [public.customer_health_scores](tables/public/customer_health_scores.md) | table | sim | 2 | 14 | não |  |
 | [public.customer_ownership_history](tables/public/customer_ownership_history.md) | table | sim | 8 | 17 | não | Histórico de qual vendedor foi dono de cada cliente |
-| [public.customer_purchases](tables/public/customer_purchases.md) | table | sim | 2 | 12 | não |  |
+| [public.customer_purchases](tables/public/customer_purchases.md) | table | sim | 3 | 13 | não |  |
+| [public.customer_quotes](tables/public/customer_quotes.md) | table | sim | 3 | 15 | não | Resumo de orçamento enviado ao cliente. O documento (itens, PDF) é do Promo Gifts; aqui fica só o vínculo com empresa/contato e o marco, para o histórico de relacionamento. |
 | [public.customer_rotation_state](tables/public/customer_rotation_state.md) | table | sim | 5 | 15 | não |  |
 | [public.customer_sdr_history](tables/public/customer_sdr_history.md) | table | sim | 7 | 21 | não | Histórico de prospecção SDR ↔ Cliente |
 | [public.customer_surveys](tables/public/customer_surveys.md) | table | sim | 1 | 13 | não |  |
@@ -600,6 +601,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.suggested_rapport_intel](tables/public/suggested_rapport_intel.md) | table | sim | 4 | 9 | não |  |
 | [public.supplier_evaluations](tables/public/supplier_evaluations.md) | table | sim | 2 | 14 | não | Avaliações de fornecedores por entrega ou período. Notas de 1-5 em 4 critérios. Trigger recalcula score automaticamente. |
 | [public.supplier_homologations](tables/public/supplier_homologations.md) | table | sim | 2 | 12 | não | Homologação de fornecedores pelo Depto de Compras. Cada registro = uma solicitação/decisão. Histórico completo mantido. |
+| [public.supplier_purchase_events](tables/public/supplier_purchase_events.md) | table | sim | 2 | 11 | não | Pagamentos feitos e divergências de recebimento de cada compra com fornecedor (resumo; o comprovante fica no Promo Finance e a ocorrência no Estoki). |
+| [public.supplier_purchases](tables/public/supplier_purchases.md) | table | sim | 2 | 15 | não | Resumo de ordem de compra emitida a um fornecedor. O documento (itens, preços, negociação) é do Promo Supply; aqui fica o vínculo com o cadastro do fornecedor, para o histórico e a nota dele. |
 | [public.supplier_qualification_config](tables/public/supplier_qualification_config.md) | table | sim | 2 | 13 | não | Configuração dos segmentos de classificação (Excelente/Bom/Regular/Insuficiente/Crítico) com faixas de score e cores. |
 | [public.supplier_score_history](tables/public/supplier_score_history.md) | table | sim | 3 | 16 | não | Histórico de evolução do score. Cada recálculo gera 1 registro. Permite rastrear tendências ao longo do tempo. |
 | [public.supplier_scores](tables/public/supplier_scores.md) | table | sim | 2 | 16 | não | Score consolidado do fornecedor (0-100). Atualizado automaticamente a cada avaliação. 1 registro por fornecedor. |

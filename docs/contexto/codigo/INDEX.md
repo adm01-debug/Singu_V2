@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4890d4566257615757b8c3107527a82abeb15489` (2026-12-18T08:54:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2aecfa9aeb2d94a9625f7c5320a4c0089a336448` (2026-12-21T10:38:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -541,7 +541,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36502 nós · 59060 arestas · 3758 comunidades · grafo do commit `4890d456`
+- 36502 nós · 59060 arestas · 3758 comunidades · grafo do commit `2aecfa9a`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), @tanstack/react-query (506), ref_lib (431), ref_components (421), lucide-react (371), Iniciado e parado no meio (360) (360), ref_types (352), react (342), ref_hooks (328), useAuth (321), framer-motion (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `2aecfa9` chore: inventario do estado real [auto] (#912)
 - 2026-12-18 `4890d45` feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)
 - 2026-12-17 `f14038b` fix: tecla ? abre um só guia de atalhos, com a seção "Nesta página" (#909)
 - 2026-12-17 `048f4ca` feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `e7c2724` fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)
 - 2026-12-17 `8ff1b4b` fix: modo compacto global passa a valer também para as listas (#897)
 - 2026-12-17 `894bac7` fix: "Novidades do sistema" volta a poder ser reaberto pela barra de comandos (#896)
-- 2026-12-17 `1303583` feat: quem usa iPhone passa a ver como instalar o app (#895)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

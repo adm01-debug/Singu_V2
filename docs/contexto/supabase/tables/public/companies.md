@@ -169,6 +169,7 @@
 | public.customer_health_scores | customer_health_scores_company_id_fkey | company_id | CASCADE |
 | public.customer_ownership_history | customer_ownership_history_company_id_fkey | company_id | NO ACTION |
 | public.customer_purchases | customer_purchases_company_id_fkey | company_id | NO ACTION |
+| public.customer_quotes | customer_quotes_company_id_fkey | company_id | NO ACTION |
 | public.customer_sdr_history | customer_sdr_history_company_id_fkey | company_id | NO ACTION |
 | public.customer_surveys | customer_surveys_company_id_fkey | company_id | CASCADE |
 | public.customers | customers_company_id_fkey | company_id | RESTRICT |
@@ -193,6 +194,7 @@
 | public.scheduled_visits | scheduled_visits_company_id_fkey | company_id | NO ACTION |
 | public.smart_reminders | smart_reminders_company_id_fkey | company_id | SET NULL |
 | public.stakeholder_alerts | stakeholder_alerts_company_id_fkey | company_id | CASCADE |
+| public.supplier_purchases | supplier_purchases_company_id_fkey | company_id | NO ACTION |
 | public.suppliers | suppliers_company_id_fkey | company_id | RESTRICT |
 | public.support_tickets | support_tickets_company_id_fkey | company_id | SET NULL |
 | public.tasks | tasks_company_id_fkey | company_id | CASCADE |

@@ -66,6 +66,7 @@
 | public.product_novelties | product_novelties_supplier_id_fkey | supplier_id | SET NULL |
 | public.supplier_evaluations | supplier_evaluations_supplier_id_fkey | supplier_id | CASCADE |
 | public.supplier_homologations | supplier_homologations_supplier_id_fkey | supplier_id | CASCADE |
+| public.supplier_purchases | supplier_purchases_supplier_id_fkey | supplier_id | SET NULL |
 | public.supplier_score_history | supplier_score_history_supplier_id_fkey | supplier_id | CASCADE |
 | public.supplier_scores | supplier_scores_supplier_id_fkey | supplier_id | CASCADE |
 
