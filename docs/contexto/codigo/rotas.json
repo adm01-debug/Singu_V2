@@ -8114,6 +8114,7 @@
     "useCompetitors",
     "useCompleteFollowup",
     "useCompleteTask",
+    "useComprasOrcamentos",
     "useContactBehavior",
     "useContactDaysWithout",
     "useContactDeals",
@@ -8686,6 +8687,7 @@
     "useCompetitors",
     "useCompleteFollowup",
     "useCompleteTask",
+    "useComprasOrcamentos",
     "useContactBehavior",
     "useContactDaysWithout",
     "useContactDeals",
@@ -9183,6 +9185,8 @@
     "custom_field_values",
     "custom_fields",
     "customer_health_scores",
+    "customer_purchases",
+    "customer_quotes",
     "disc_analysis_history",
     "disc_communication_logs",
     "document_signatures",
@@ -9413,7 +9417,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 1208
+   "arquivos_puxados": 1210
   },
   {
    "protegida": true,
@@ -14760,6 +14764,8 @@
     "useCompetitors",
     "useCompleteFollowup",
     "useCompleteTask",
+    "useComprasFornecedor",
+    "useComprasOrcamentos",
     "useContactDeals",
     "useContactMeetings",
     "useContactProposals",
@@ -15264,6 +15270,8 @@
     "useCompetitors",
     "useCompleteFollowup",
     "useCompleteTask",
+    "useComprasFornecedor",
+    "useComprasOrcamentos",
     "useContactDeals",
     "useContactMeetings",
     "useContactProposals",
@@ -15671,6 +15679,8 @@
     "custom_field_values",
     "custom_fields",
     "customer_health_scores",
+    "customer_purchases",
+    "customer_quotes",
     "customer_surveys",
     "customers",
     "deals",
@@ -15739,6 +15749,7 @@
     "sequences",
     "smart_notifications",
     "stakeholder_alerts",
+    "supplier_purchases",
     "support_tickets",
     "system_alerts",
     "territories",
@@ -15892,7 +15903,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 983
+   "arquivos_puxados": 987
   },
   {
    "protegida": true,

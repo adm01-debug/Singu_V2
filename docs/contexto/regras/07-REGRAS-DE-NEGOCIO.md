@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2aecfa9aeb` · branch `main` · 2026-12-21 11:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a275467be` · branch `main` · 2026-12-21 11:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `user_roles` | Admins can view all roles | SELECT | authenticated | permissive | `public.has_role_interno((SELECT auth.uid()), 'admin'::public.app_role)` |  |
 | `user_roles` | Admins can insert roles | INSERT | authenticated | permissive |  | `has_role((select auth.uid()), 'admin'::app_role)` |
 | `user_roles` | Admins can update roles | UPDATE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
-| … +1239 linhas — lista completa em `context.json` | | | | | | |
+| … +1247 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5136 linhas — lista completa em `context.json` | | |
+| … +5168 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +62 linhas — lista completa em `context.json` | | | | |
+| … +63 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1388,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `process_scheduled_actions` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `redistribute_admin_portfolio` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `register_webhook` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +105 linhas — lista completa em `context.json` | | |
+| … +106 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1906,7 +1906,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +259 linhas — lista completa em `context.json` | | | |
+| … +261 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2064,6 +2064,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TipoAtividade | call \| email \| visit \| schedule_visit | `src/hooks/useCompanyQuickActions.ts` |
 | StatusEmpresa | ativo \| inativo \| suspenso | `src/hooks/useCompanyQuickActions.ts` |
 | PERMISSOES_COMPARTILHAMENTO | 'view', 'edit', 'admin' | `src/hooks/useCompartilharContato.ts` |
+| SituacaoPagamento | pago \| parcial \| a_pagar \| sem_valor | `src/hooks/useComprasFornecedor.ts` |
+| SituacaoOrcamento | convertido \| aberto \| vencido | `src/hooks/useComprasOrcamentos.ts` |
 | AnomalyType | error_spike \| latency_degradation \| suspicious_window \| volume_drop \| volume_spike \| schema_drift | `src/hooks/useConnectionAnomalies.ts` |
 | AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useConnectionAnomalies.ts` |
 | ConnectionType | supabase_external \| bitrix24 \| n8n \| mcp_claude \| custom | `src/hooks/useConnections.ts` |
@@ -2210,9 +2212,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
 | MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
 | EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
-| FieldType | text \| number \| date \| enum \| boolean | `src/lib/reports/reportEngine.ts` |
-| FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| contains \| starts_with \| is_null \| is_not_null | `src/lib/reports/reportEngine.ts` |
-| … +110 linhas — lista completa em `context.json` | | |
+| … +112 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5704,6 +5704,8 @@ _nenhum item encontrado_
 | `idleId = window.requestIdleCallback(scheduleCheck, { timeout: 5000 });` | `src/hooks/useCompatibilityAlerts.ts` |
 | `gcTime: 15 * 60 * 1000,` | `src/hooks/useCompleteDashboard.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCompleteDashboard.ts` |
+| `staleTime: 2 * 60 * 1000,` | `src/hooks/useComprasFornecedor.ts` |
+| `staleTime: 2 * 60 * 1000,` | `src/hooks/useComprasOrcamentos.ts` |
 | `const MS_POR_DIA = 24 * 60 * 60 * 1000;` | `src/hooks/useContactDaysWithout.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/useContactDaysWithout.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useContactDaysWithout.ts` |
@@ -5823,9 +5825,7 @@ _nenhum item encontrado_
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
-| `staleTime: 2 * 60 * 1000,` | `src/hooks/useModelosDeGatilho.ts` |
-| `gcTime: 10 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
-| … +346 linhas — lista completa em `context.json` | |
+| … +348 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5935,6 +5935,8 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useCompanyStructure.ts` |
 | 2000 | `src/hooks/useCompatibilityAlerts.ts` |
 | 5000 | `src/hooks/useCompatibilityAlerts.ts` |
+| 100 | `src/hooks/useComprasFornecedor.ts` |
+| 100 | `src/hooks/useComprasOrcamentos.ts` |
 | 50 | `src/hooks/useConnectionAnomalies.ts` |
 | 30 | `src/hooks/useConnectionMetrics.ts` |
 | 100 | `src/hooks/useConnections.ts` |
@@ -6129,9 +6131,7 @@ _nenhum item encontrado_
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
-| 100 | `src/hooks/commercial/useSocialSync.ts` |
-| 400 | `src/lib/admin-audit-trail.ts` |
-| … +80 linhas — lista completa em `context.json` | |
+| … +82 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6481,7 +6481,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5340 testes em 475 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5356 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6654,6 +6654,7 @@ _nenhum item encontrado_
 | `src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts` | 9 | getRealSentimentData · não inventa série quando não há interação no período · conta positivo, neutro e negativo na janela atual e na anterior · getRealEvolutionData … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
 | `src/data/__tests__/exporterConfigs.test.ts` | 9 | exporterConfigs — empresas · não pede nenhuma coluna escalar que não existe em companies · tira email, telefone, cidade e estado das tabelas relacionais · não repete a mesma relação na expressão de select … |
+| `src/hooks/useComprasFornecedor.test.ts` | 9 | situacaoDoPagamento · sem pagamento avisado, a compra está a pagar · parcelas que não fecham o total deixam a compra parcial · parcelas que somam o total (com folga de centavo) quitam a compra … |
 | `src/hooks/__tests__/consoleDados.test.ts` | 9 | console de dados — regras · só aceita tabela da lista liberada · valida identificadores, linhas e início · valida uuid … |
 | `src/hooks/__tests__/dedup-relations.contract.test.ts` | 9 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
 | `src/hooks/__tests__/useCarteiraParada.contract.test.tsx` | 9 | useCarteiraParada · chama get_inactive_companies com dias e limite · aceita empresa inativa sem receita, sem data e sem prioridade · chama get_stale_companies com dias e limite … |
@@ -6709,6 +6710,7 @@ _nenhum item encontrado_
 | `src/components/performance/__tests__/ManagementPanel.render.test.tsx` | 7 | ManagementPanel · admin vê os blocos com os valores · não-admin não vê nada · enquanto confere o papel, não renderiza … |
 | `src/components/security/ConfigSecurityActions.test.tsx` | 7 | Configurações › Segurança: alterar senha · recusa senha fora da política sem chamar o Supabase · recusa quando a confirmação não coincide · troca a senha no Supabase quando a política é atendida … |
 | `src/data/__tests__/cognitiveBiasesData.test.ts` | 7 | Cognitive Biases Data Integrity · has at least 4 bias categories · all categories have required fields · all category colors are valid tailwind classes … |
+| `src/hooks/useComprasOrcamentos.test.ts` | 7 | situacaoDoOrcamento · virou pedido vence qualquer validade · vale até o fim do dia da validade · sem validade fica em aberto … |
 | `src/hooks/__tests__/carteiraAdmin.test.ts` | 7 | carteira e estrutura (admin) · transferência: origem/destino diferentes e confirmação da carteira inteira · vínculo SDR↔closer: pessoas diferentes · grupo: nome de 2 a 120 caracteres … |
 | `src/hooks/__tests__/clientesAvulsos.test.ts` | 7 | clientes avulsos · nome entre 2 e 120 caracteres · e-mail opcional mas válido quando informado · telefone de 8 a 15 dígitos … |
 | `src/hooks/__tests__/companyCommercialHooks.test.tsx` | 7 | ações comerciais da empresa (comportamento) · lê a situação comercial do vendedor · atribui vendedor e ativa/desativa cliente · registra compra normalizando vírgula e número do pedido … |
@@ -6783,9 +6785,7 @@ _nenhum item encontrado_
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
-| `src/components/pipeline/DealDetailDrawer.contract.test.tsx` | 5 | Fechamento de negócios e atualização dos relatórios · grava o status canônico e uma data válida ao fechar um negócio aberto · preserva o fechamento anterior de um negócio %s · não inventa data para um negócio histórico fechado sem timestamp … |
-| `src/components/sequences/SequenceManualSteps.test.tsx` | 5 | Confirmação manual da sequência · só confirma após declaração explícita da execução e preserva a observação · mantém confirmação e observação disponíveis quando a gravação falha · diferencia falha da consulta de ausência de tarefas e permite nova tentativa … |
-| … +175 linhas — lista completa em `context.json` | | |
+| … +177 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

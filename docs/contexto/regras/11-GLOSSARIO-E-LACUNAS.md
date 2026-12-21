@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2aecfa9aeb` · branch `main` · 2026-12-21 11:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a275467be` · branch `main` · 2026-12-21 11:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -189,7 +189,8 @@
 | `customer_events` | Todos os eventos do ciclo de vida do cliente | 13 colunas | migration |
 | `customer_health_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `customer_ownership_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `customer_purchases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `customer_purchases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `customer_quotes` | Resumo de orçamento enviado ao cliente. O documento (itens, PDF) é do Promo Gifts; aqui fica só o vínculo com empresa/contato e o marco, para o histórico de relacionamento. | 15 colunas | migration |
 | `customer_rotation_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `customer_sdr_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `customer_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -306,8 +307,7 @@
 | `lalamove_route_cache` | LALAMOVE PLUS: Cache de rotas esperadas para detecção fora da rota | 10 colunas | migration |
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
-| `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +698 linhas — lista completa em `context.json` | | | |
+| … +703 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -1019,7 +1019,7 @@
 - `lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 476/588 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 476/591 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

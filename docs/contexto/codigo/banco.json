@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1321,
+ "migrations": 1322,
  "seeds": [],
  "avisos": [
   "3488 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -867,6 +867,9 @@
   "fn_evento_cadastro_em_carga",
   "fn_evento_contato_dados",
   "fn_evento_empresa_dados",
+  "fn_evento_inbox_aplicar",
+  "fn_evento_inbox_aplicar_fornecedor",
+  "fn_evento_inbox_reprocessar",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
@@ -1857,6 +1860,7 @@
   "trg_after_purchase",
   "trg_companies_eventos_cadastro",
   "trg_contacts_eventos_cadastro",
+  "trg_evento_inbox_processar",
   "trg_fn_carrier_recalc_score_after_evaluation",
   "trg_fn_carrier_update_homologado_flag",
   "trg_fn_carteira_protecao_compra",
@@ -3173,6 +3177,13 @@
    "evento": "insert or update",
    "tabela": "entity_relationships",
    "funcao": "validate_entity_relationship"
+  },
+  {
+   "nome": "trg_evento_inbox_processar",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "evento_inbox",
+   "funcao": "trg_evento_inbox_processar"
   },
   {
    "nome": "feature_flags_updated_at",
@@ -32545,6 +32556,13 @@
      "default": null,
      "ref": "companies"
     },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -32624,8 +32642,25 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "customer_purchases_carteira_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
+    {
+     "nome": "idx_customer_purchases_company_data",
+     "colunas": "company_id, data_pedido DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_customer_purchases_contact",
+     "colunas": "contact_id",
+     "unico": false
+    },
     {
      "nome": "idx_customer_purchases_customer_data",
      "colunas": "customer_id, data_pedido DESC",
@@ -32634,6 +32669,7 @@
    ],
    "fks": [
     "company_id->companies",
+    "contact_id->contacts",
     "customer_id->customers",
     "sdr_credito_id->users",
     "vendedor_credito_id->users",
@@ -32655,10 +32691,12 @@
     "vendedor_id": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "contact_id"
+    ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_customer_purchases_after_insert",
@@ -32666,7 +32704,159 @@
     "trg_customer_purchases_encerra_protecao"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
+  },
+  "customer_quotes": {
+   "colunas": {
+    "canais": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "convertido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "enviado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'GIFTS'",
+     "ref": null
+    },
+    "origem_orcamento_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "validade": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_total": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "customer_quotes_carteira_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "customer_quotes_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "customer_quotes_service",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_customer_quotes_company",
+     "colunas": "company_id, enviado_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_customer_quotes_contact",
+     "colunas": "contact_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261217090000_compras_e_orcamentos_por_evento.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "customer_rotation_state": {
    "colunas": {
@@ -42770,7 +42960,9 @@
    "criada_em": "20261207015200_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_evento_inbox_processar"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -79647,6 +79839,259 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "supplier_purchase_events": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_ref": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "parcela_numero": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "purchase_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "supplier_purchases"
+    },
+    "quantidade": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_purchase_events_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_purchase_events_service",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_supplier_purchase_events_purchase",
+     "colunas": "purchase_id, ocorrido_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "purchase_id->supplier_purchases"
+   ],
+   "criada_em": "20261217090000_compras_e_orcamentos_por_evento.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "supplier_purchases": {
+   "colunas": {
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "emitida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "moeda": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'SUPPLY'",
+     "ref": null
+    },
+    "origem_compra_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedidos_champions": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "previsao_chegada": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "qtd_itens": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "raw": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "supplier_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "suppliers"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "valor_total": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_purchases_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_purchases_service",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_supplier_purchases_company",
+     "colunas": "company_id, emitida_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "supplier_id->suppliers"
+   ],
+   "criada_em": "20261217090000_compras_e_orcamentos_por_evento.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "supplier_qualification_config": {
    "colunas": {

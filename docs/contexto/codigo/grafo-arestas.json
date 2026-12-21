@@ -2120,6 +2120,12 @@
    "src/lib/routePermissions.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/commercial-history/ComprasOrcamentosCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/external-data-card.tsx",
+   "src/hooks/useComprasOrcamentos.ts"
+  ],
   "src/components/companies/CompaniesExportButton.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useCompanyActions.ts"
@@ -2253,6 +2259,7 @@
    "src/hooks/useCompanyCommercialActions.ts"
   ],
   "src/components/company-detail/CompanyCommercialTab.tsx": [
+   "src/components/commercial-history/ComprasOrcamentosCard.tsx",
    "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
    "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
    "src/components/ui/badge.tsx",
@@ -2410,6 +2417,12 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCompanyViews.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/company-detail/ComprasFornecedorCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/external-data-card.tsx",
+   "src/hooks/useComprasFornecedor.ts"
   ],
   "src/components/company-detail/InteracoesPessoaCargoBar.tsx": [
    "src/components/ui/badge.tsx",
@@ -2750,6 +2763,7 @@
    "src/types/index.ts"
   ],
   "src/components/contact-detail/ContactCommercialTab.tsx": [
+   "src/components/commercial-history/ComprasOrcamentosCard.tsx",
    "src/components/contact-detail/commercial-tab/BestClosingMomentsCard.tsx",
    "src/components/contact-detail/commercial-tab/CadenceEnrollmentsCard.tsx",
    "src/components/contact-detail/commercial-tab/ChurnRiskCard.tsx",
@@ -10267,6 +10281,12 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useComprasFornecedor.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useComprasOrcamentos.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useConcentracaoCarteira.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12997,6 +13017,7 @@
    "src/components/company-detail/CompanyInteractionsTab.tsx",
    "src/components/company-detail/CompanyProfileCard.tsx",
    "src/components/company-detail/CompanyQuickActionsPanel.tsx",
+   "src/components/company-detail/ComprasFornecedorCard.tsx",
    "src/components/company-detail/QuickFollowUpGenerator.tsx",
    "src/components/company-detail/contacts/RelatedContactsSection.tsx",
    "src/components/company-detail/cooperativa/CooperativaIndicadoresCard.tsx",

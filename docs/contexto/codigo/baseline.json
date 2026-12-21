@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2aecfa9aeb2d94a9625f7c5320a4c0089a336448",
+  "commit": "1a275467be3829a0a7ea2438c6a2eaa9022ac18f",
   "branch": "main",
-  "data_commit": "2026-12-21T10:38:56Z",
+  "data_commit": "2026-12-21T08:09:47-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a27546",
+    "data": "2026-12-21",
+    "assunto": "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)"
+   },
    {
     "sha": "2aecfa9",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "8d914bd",
     "data": "2026-12-16",
     "assunto": "fix(banco): alinha estrutura do repositório com a produção (lote D3) (#885)"
-   },
-   {
-    "sha": "3ea6062",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): tira a espera do lock da conta do teste de parada antecipada (#884)"
    }
   ],
-  "arquivos_mudados_7d": 342,
+  "arquivos_mudados_7d": 353,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 183
+    "mudancas": 184
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -172,15 +172,15 @@
     "mudancas": 58
    },
    {
+    "pasta": "src/components/company-detail",
+    "mudancas": 56
+   },
+   {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 54
-   },
-   {
-    "pasta": "src/components/company-detail",
     "mudancas": 54
    },
    {
@@ -262,15 +262,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5019,
-  "arquivos_codigo": 3057,
-  "linhas_codigo": 530703,
+  "arquivos_total": 5028,
+  "arquivos_codigo": 3063,
+  "linhas_codigo": 531204,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
-  "modulos": 178,
-  "componentes": 1292,
-  "hooks": 521,
+  "modulos": 179,
+  "componentes": 1294,
+  "hooks": 523,
   "edge_functions": 124,
-  "tabelas": 592,
-  "migrations": 1321,
+  "tabelas": 595,
+  "migrations": 1322,
   "cron_jobs": 66,
-  "testes": 519,
+  "testes": 521,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 195
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1238,
-   "linhas": 175832
+   "arquivos": 1240,
+   "linhas": 176050
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 686,
-   "linhas": 88966
+   "arquivos": 690,
+   "linhas": 89246
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38968
+   "linhas": 38971
   },
   "src/store": {
    "arquivos": 1,
@@ -1022,6 +1022,7 @@
    "contact_relatives",
    "contacts",
    "customer_health_scores",
+   "customer_purchases",
    "customers",
    "deal_room_milestones",
    "deal_room_stakeholders",

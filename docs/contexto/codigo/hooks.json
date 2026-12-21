@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 521,
+ "total": 523,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3541,6 +3541,51 @@
     "src/pages/EmbedDashboard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useComprasFornecedor.ts",
+   "hooks_exportados": [
+    "useComprasFornecedor"
+   ],
+   "linhas": 86,
+   "dominio": "hooks",
+   "tabelas": [
+    "supplier_purchases"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/company-detail/ComprasFornecedorCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useComprasOrcamentos.ts",
+   "hooks_exportados": [
+    "useComprasOrcamentos"
+   ],
+   "linhas": 102,
+   "dominio": "hooks",
+   "tabelas": [
+    "customer_purchases",
+    "customer_quotes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/commercial-history/ComprasOrcamentosCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useConcentracaoCarteira.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1292,
+ "total": 1294,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -3891,6 +3891,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/commercial-history/ComprasOrcamentosCard.tsx",
+   "exports": [
+    "ComprasOrcamentosCard"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "dominio": "components/commercial-history",
+   "hooks_locais": [
+    "useComprasOrcamentos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/companies/CompaniesExportButton.tsx",
    "exports": [
     "CompaniesExportButton"
@@ -4192,7 +4208,7 @@
     "CompanyCommercialTab"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 262,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompanyDeals",
@@ -4450,6 +4466,22 @@
     "useCompanyContatoView",
     "useCompanyCoresView",
     "useCompanyStatsView"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/ComprasFornecedorCard.tsx",
+   "exports": [
+    "ComprasFornecedorCard"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useComprasFornecedor"
    ],
    "tabelas": [],
    "edges": [],
@@ -5713,7 +5745,7 @@
     "ContactCommercialTab"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 256,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth"
@@ -17217,7 +17249,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 660,
+   "usado_por": 662,
    "orfao": false
   },
   {
@@ -17267,7 +17299,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 741,
+   "usado_por": 743,
    "orfao": false
   },
   {
@@ -17480,7 +17512,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -20076,7 +20108,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 408,
+   "linhas": 411,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
