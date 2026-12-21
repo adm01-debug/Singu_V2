@@ -33,7 +33,7 @@ export type CarteiraRpc = 'carteira_sem_dono_resumo';
  * `pg_get_function_identity_arguments`). Até a regeneração de tipos, esta é a única barreira
  * contra um argumento errado chegar ao banco e falhar só em uso.
  */
-const ARGUMENTOS: Record<RodizioRpc, z.ZodType<Record<string, unknown>>> = {
+const ARGUMENTOS: Record<RodizioRpc | CarteiraRpc, z.ZodType<Record<string, unknown>>> = {
   rodizio_sugerir_distribuicao: z.object({
     p_onda: z.number().int().min(0),
     p_filtros: z.record(z.string(), z.unknown()).optional(),
@@ -68,6 +68,14 @@ const ARGUMENTOS: Record<RodizioRpc, z.ZodType<Record<string, unknown>>> = {
     p_customer_id: z.string().uuid(),
     p_aprovado_por_id: z.number().int().nullable().optional(),
   }),
+  // A4-002 (20261221130000): mesma forma da sugerir_distribuicao, com teto por chamada em p_limit.
+  rodizio_sugerir_distribuicao_sem_dono: z.object({
+    p_onda: z.number().int().min(0),
+    p_limit: z.number().int().positive().optional(),
+    p_criado_por_id: z.number().int().nullable().optional(),
+  }),
+  // A4-002 (20261221140000): nao recebe parametro nenhum; objeto vazio estrito recusa args inuteis.
+  carteira_sem_dono_resumo: z.strictObject({}),
 };
 
 /** `supabase.rpc(...)` para as RPCs do rodízio ainda fora dos tipos gerados. */
