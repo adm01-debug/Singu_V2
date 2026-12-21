@@ -91,19 +91,28 @@ BEGIN
   WHERE co.user_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
 
+  -- Uma única passagem: dono de carteira da empresa, quando existir e ainda estiver ativo.
+  WITH dores AS MATERIALIZED (
+    SELECT DISTINCT ON (cu.company_id)
+           cu.company_id AS company_id, p.id AS dono_id
+      FROM public.customers cu
+      JOIN public.profiles p ON p.bitrix_user_id IN (cu.vendedor_id, cu.sdr_id)
+      JOIN auth.users u ON u.id = p.id
+     WHERE cu.deleted_at IS NULL
+     ORDER BY cu.company_id, (p.bitrix_user_id = cu.vendedor_id) DESC
+  )
   UPDATE public.companies co
-  SET user_id = COALESCE(
-        (SELECT p.id
-           FROM public.customers cu
-           JOIN public.profiles p ON p.bitrix_user_id = COALESCE(cu.vendedor_id, cu.sdr_id)
-          WHERE cu.company_id = co.id
-            AND EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
-          LIMIT 1),
-        v_novo_dono)
-  WHERE co.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
+  SET user_id = COALESCE(d.dono_id, v_novo_dono)
+  FROM (
+    SELECT c.id, c.user_id
+      FROM public.companies c
+     WHERE c.user_id IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id)
+  ) alvo
+  LEFT JOIN dores d ON d.company_id = alvo.id
+  WHERE co.id = alvo.id;
 
-  RAISE NOTICE 'A4-016: reatribuídos % contatos, % interações e soltas % empresas legadas',
+  RAISE NOTICE 'A4-016: % contatos e % interacoes reatribuidos; % empresas legadas herdaram o dono de carteira',
     v_contatos, v_interacoes, v_empresas;
 END $$;
 
