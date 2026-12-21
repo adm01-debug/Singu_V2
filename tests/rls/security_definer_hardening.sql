@@ -95,13 +95,17 @@ BEGIN
   -- com EXECUTE para anon usa auth.uid() no corpo.
   -- +1 em 2026-12-16: fn_carteira_minhas_empresas() (20261216220000_carteira_visibilidade_do_vendedor),
   --   helper de RLS da carteira, search_path travado, EXECUTE so para authenticated/service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 203).', total;
+  -- +2 em 2026-12-21 (A4-002): carteira_materializar_empresas(p_limite) e carteira_sem_dono_resumo().
+  --   A primeira e service_role only (REVOKE de public/anon/authenticated) e cria a linha em customers
+  --   das empresas ativas que estao fora da carteira; a segunda e somente leitura, com search_path
+  --   travado e EXECUTE so para authenticated/service_role (checa has_role(admin) no corpo).
+  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
 
-  IF total <> 203 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 203; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 205 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 203/203 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
