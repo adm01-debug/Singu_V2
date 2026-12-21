@@ -23,7 +23,7 @@ Método padrão: **POST** (todas as funções rejeitam outros métodos).
 | Grupo | Autenticação | Funções |
 |-------|-------------|---------|
 | **Frontend (JWT)** | `withAuth` | ai-writing-assistant, disc-analyzer, elevenlabs-tts, elevenlabs-scribe-token, enrich-contacts, enrichlayer-linkedin, evolution-api, external-data, firecrawl-scrape, generate-insights, generate-offer-suggestions, lux-trigger, rfm-analyzer, social-behavior-analyzer, social-events-detector, social-profile-scraper, suggest-next-action, voice-agent, voice-to-text |
-| **Cron** | `x-cron-secret` | check-health-alerts, check-notifications, client-notifications, smart-reminders, template-success-notifications, weekly-digest |
+| **Cron** | `x-cron-secret` | check-health-alerts, check-notifications, client-notifications, template-success-notifications, weekly-digest |
 | **Webhook** | Secret específico | evolution-webhook, lux-webhook |
 | **Health** | Público (anon key) | health |
 | **Push** | `withAuthOrServiceRole` | send-push-notification |
@@ -348,7 +348,7 @@ Todas exigem header `x-cron-secret`:
 | `check-health-alerts` | Verifica alertas de saúde de relacionamentos |
 | `check-notifications` | Processa fila de notificações |
 | `client-notifications` | Envia notificações programadas |
-| `smart-reminders` | Gera lembretes inteligentes baseados em cadência |
+| `smart-reminders` | Gera lembretes inteligentes baseados em cadência (JWT ou service role, não cron) |
 | `template-success-notifications` | Notifica sucesso de templates |
 | `weekly-digest` | Gera e envia resumo semanal |
 | `sync-product-catalog` | Espelha o catálogo de produtos do ERP (`ERP_SUPABASE_URL`) em `public.products`; aceita `{ "dryRun": true }`. Alimenta o `generate-offer-suggestions` |
@@ -359,7 +359,7 @@ Todas exigem header `x-cron-secret`:
 
 | Função | Secret Header | Descrição |
 |--------|--------------|-----------|
-| `evolution-webhook` | `x-evolution-secret` | Recebe mensagens WhatsApp (e chamadas — `call_logs`) |
+| `evolution-webhook` | `apikey` (`EVOLUTION_API_SECRET`) | Recebe mensagens WhatsApp (e chamadas — `call_logs`) |
 | `lux-webhook` | `x-lux-secret` | Callback de enriquecimento LUX |
 
 ---
