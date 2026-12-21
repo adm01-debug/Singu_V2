@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `23c9cc60850ef265d313c000b27df34dcc625eb3` (2026-12-21T10:14:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59f08124140c5c7c24064f80b3f17bd2cbf7d3c9` (2026-12-21T10:17:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5023 |
 | arquivos_codigo | 3058 |
-| linhas_codigo | 529982 |
+| linhas_codigo | 530135 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -366,7 +366,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
 - `evolution-api` — tabelas: -; chamada por 0 arquivo(s) do front
-- `evolution-webhook` (verify_jwt=false) — tabelas: contacts, interactions, whatsapp_ingestion_logs, whatsapp_instances, whatsapp_messages; chamada por 0 arquivo(s) do front
+- `evolution-webhook` (verify_jwt=false) — tabelas: call_logs, contacts, interactions, whatsapp_ingestion_logs, whatsapp_instances, whatsapp_messages; chamada por 0 arquivo(s) do front
 - `external-data` — tabelas: external_data_audit_log, query_telemetry; chamada por 3 arquivo(s) do front
 - `ficha360-conversation-summary` — tabelas: ficha360_conversation_summaries; chamada por 1 arquivo(s) do front
 - `firecrawl-scrape` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36516 nós · 59047 arestas · 3749 comunidades · grafo do commit `23c9cc60`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (392), ref_types (371), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (353), ref_lib (345), useAuth (308), lucide-react (283), framer-motion (281), react (277), ref_hooks (265)
+- 36519 nós · 59055 arestas · 3794 comunidades · grafo do commit `59f08124`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), lucide-react (466), sonner (400), Iniciado e parado no meio (360) (360), react (344), ref_lib (336), functions/_shared/auth.ts (332), ref_hooks (312), framer-motion (296), date-fns (268), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `59f0812` feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)
 - 2026-12-21 `23c9cc6` ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)
 - 2026-12-21 `dbe2676` chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)
 - 2026-12-21 `1a27546` feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
 - 2026-12-17 `85a75de` fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)
 - 2026-12-17 `95a4c4a` feat: sino do topo lê a tabela notifications e grava "já lida" (#905)
-- 2026-12-17 `c6715e1` chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "23c9cc60850ef265d313c000b27df34dcc625eb3",
+  "commit": "59f08124140c5c7c24064f80b3f17bd2cbf7d3c9",
   "branch": "main",
-  "data_commit": "2026-12-21T10:14:41-03:00",
+  "data_commit": "2026-12-21T10:17:25-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "59f0812",
+    "data": "2026-12-21",
+    "assunto": "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)"
+   },
    {
     "sha": "23c9cc6",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "bf63c29",
     "data": "2026-12-16",
     "assunto": "docs(auditoria): corrige a linha de base e verifica os 8 itens da matriz (#890)"
-   },
-   {
-    "sha": "0dc6045",
-    "data": "2026-12-16",
-    "assunto": "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)"
    }
   ],
-  "arquivos_mudados_7d": 355,
+  "arquivos_mudados_7d": 363,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 154
+    "mudancas": 156
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 145
+    "mudancas": 146
    },
    {
     "pasta": "src/components/ui",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5023,
   "arquivos_codigo": 3058,
-  "linhas_codigo": 529982,
+  "linhas_codigo": 530135,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 690,
-   "linhas": 89121
+   "linhas": 89146
   },
   "src/integrations": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 258,
-   "linhas": 40311
+   "linhas": 40439
   },
   "tailwind.config.ts": {
    "arquivos": 1,

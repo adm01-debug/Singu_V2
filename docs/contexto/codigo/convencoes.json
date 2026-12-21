@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)",
    "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
    "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
    "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)",
-   "chore: inventario do estado real [auto] (#912)",
-   "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)"
+   "chore: inventario do estado real [auto] (#912)"
   ]
  },
  "pr_template": null,

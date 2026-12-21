@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23c9cc6085` · branch `main` · 2026-12-21 13:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59f0812414` · branch `main` · 2026-12-21 13:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1886,7 +1886,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `RASCUNHO` | compara, filtra | `src/components/lead-routing/tabs/RoutingRulesTab.tsx`<br>`src/hooks/useRodizioOndas.ts` |
 | `status` | `READ` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/_shared/evolution-ownership-contract_test.ts`<br>`supabase/functions/evolution-webhook/messages.ts` |
 | `status` | `abandoned` | escreve | `supabase/functions/_shared/edge-types-contract_test.ts`<br>`supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`supabase/functions/process-webhook-dlq/index.ts` |
-| `status` | `accepted` | compara, escreve | `src/components/contact-detail/LifeEventsTab.tsx`<br>`src/components/crm/commercial/OfferSuggestionsElite.tsx` |
+| `status` | `accepted` | compara, escreve | `src/components/contact-detail/LifeEventsTab.tsx`<br>`src/components/crm/commercial/OfferSuggestionsElite.tsx`<br>`supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/cadencias-automacoes/CadenciasTab.tsx`<br>`src/components/nurturing/NurturingEnrollmentsPanel.tsx`<br>`src/components/sequences/SequenceCard.tsx`<br>`src/components/sequences/SequenceDetailDrawer.tsx`<br>`src/hooks/useNurturingEnrollments.ts`<br>… +13 |
 | `status` | `added` | compara, escreve | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx` |
 | `status` | `agendado` | filtra | `src/hooks/useCadenciasAutomacoes.ts` |
@@ -1901,12 +1901,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
+| `status` | `busy` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/evolution-webhook/events.ts` |
 | `status` | `cadastrada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Forecasting.tsx`<br>… +1 |
-| … +260 linhas — lista completa em `context.json` | | | |
+| … +262 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2972,7 +2972,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **callData** (`supabase/functions/evolution-webhook/payload.ts`, z.object):
   ```ts
-  { from: text, isVideo: z.boolean().nullish(), status: text, }
+  { from: text, isVideo: z.boolean().nullish(), status: text, id: text, callId: text, duration: z.union([z.number(), z.string()]).nullish(), audioUrl: text, }
   ```
 - **sendMessageData** (`supabase/functions/evolution-webhook/payload.ts`, z.object):
   ```ts
@@ -6473,7 +6473,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5351 testes em 477 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5353 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6546,6 +6546,7 @@ _nenhum item encontrado_
 | `scripts/inventario/mudou-conteudo.test.mjs` | 18 | PADRAO cobre os cinco arquivos do inventário · carimbos de data e telemetria rolante não contam como mudança · texto dos alertas: porcentagem e horas rolam sem contar; entrar/sair da lista conta · mudança de verdade conta … |
 | `src/components/interactions/__tests__/SortChips.test.tsx` | 18 | SortChips · renderiza os 4 chips · chip ativo recebe aria-pressed=true · click em chip inativo chama onChange … |
 | `src/hooks/__tests__/canonical-communication-contracts.test.tsx` | 18 | Contratos canônicos da comunicação WhatsApp · consulta mensagens e transcrições reais e normaliza os aliases virtuais · rejeita metadados de duração incompatíveis · não converte erro da consulta de transcrições em lista vazia … |
+| `src/hooks/__tests__/canonical-side-effect-contracts.test.tsx` | 18 | Operações secundárias não geram sucesso quando falham · a leitura de destinatários existentes não é tratada como lista vazia · expõe erro da consulta de campanhas · a inscrição não anuncia sucesso se a contagem falhar … |
 | `src/types/__tests__/gatilhos.test.ts` | 18 | efetividadeMedida · devolve null sem nenhum uso — ausência de dado não é zero · conversão vale 100 · resposta sem conversão vale 60 … |
 | `src/types/__tests__/relatoriosEHistorico.test.ts` | 18 | query_config dos relatórios · não manda chave vazia: o corpo da função testa IS NULL, e  · manda só as duas chaves que o corpo lê · descreve o filtro salvo em português … |
 | `src/hooks/__tests__/contact-cache-revalidation.test.tsx` | 17 | Carga inicial e paginação reais do hook durante gravações · recarrega a primeira página completa quando a criação cancela a leitura inicial · mantém a leitura inicial enquanto o INSERT está pendente e quando ele falha · não duplica um contato já incluído na primeira leitura que terminou durante o INSERT … |
@@ -6556,7 +6557,6 @@ _nenhum item encontrado_
 | `src/__tests__/integration/auth-flow.test.ts` | 16 | should handle parallel refresh session requests (race condition simulation) · Auth Flow Integration · Session Management · should retrieve existing session on init … |
 | `src/domain/__tests__/supplierScore.test.ts` | 16 | calculateSupplierScore · pesos 30/25/20/15/10 somam 100 · todos 100 → 100 e todos 0 → 0 · pondera cada componente pelo seu peso … |
 | `src/hooks/__tests__/canonical-conversation-contracts.test.tsx` | 16 | Análises de conversa usam JSON validado, sem cast de compatibilidade · normaliza os campos JSON e preserva nulabilidade e sugestões reais · preserva a ausência legítima de análise · propaga JSON incompatível: %j … |
-| `src/hooks/__tests__/canonical-side-effect-contracts.test.tsx` | 16 | Operações secundárias não geram sucesso quando falham · a leitura de destinatários existentes não é tratada como lista vazia · expõe erro da consulta de campanhas · a inscrição não anuncia sucesso se a contagem falhar … |
 | `src/hooks/__tests__/emailEngajamento.test.ts` | 16 | lerEngajamento · lê abertura, clique e link do metadata · metadata %j vira tudo nulo · ignora datas inválidas e textos em branco … |
 | `src/hooks/__tests__/perfilRelacionamento.test.tsx` | 16 | Avaliação DISC gravada em disc_assessments · deriva primário, secundário e combinado do placar e manda confiança em 0–1 · vira a avaliação anterior para is_current false ANTES de inserir a nova · Estilo de comunicação gravado em contact_communication_style … |
 | `src/hooks/__tests__/useTasks.test.tsx` | 16 | montarArgsCriarTarefa · converte os nomes do Task para os parametros p_ da RPC · usa hoje quando a tarefa nao tem vencimento e recusa entrada invalida · consultas de tarefas … |

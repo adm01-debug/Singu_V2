@@ -1833,12 +1833,13 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 5,
-   "linhas": 753,
+   "linhas": 795,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "call_logs",
     "contacts",
     "interactions",
     "whatsapp_ingestion_logs",

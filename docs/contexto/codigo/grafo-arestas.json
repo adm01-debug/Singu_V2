@@ -14989,6 +14989,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/evolution-webhook/events.ts": [
+   "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/evolution-webhook/helpers.ts",
    "supabase/functions/evolution-webhook/payload.ts"
   ],
