@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 

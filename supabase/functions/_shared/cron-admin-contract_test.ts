@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- contrato de guarda: cada caso prova um ramo (cron, admin, comum, enqueue). */
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const USUARIO = "77777777-7777-4777-8777-777777777777";
@@ -71,7 +70,7 @@ Deno.test("fila de validacao recusa JWT comum e aceita cron e admin", async () =
 
 Deno.test("smart-notify recusa JWT comum no lote e aceita cron", async () => {
   const caminhos: string[] = [];
-  let administrador = false;
+  const administrador = false;
   const close = await startHandler("smart-notify", (req) => {
     const url = new URL(req.url);
     caminhos.push(url.pathname);
@@ -96,13 +95,13 @@ Deno.test("smart-notify recusa JWT comum no lote e aceita cron", async () => {
 });
 
 Deno.test("smart-notify enfileira a notificacao do proprio usuario sem rodar o lote global", async () => {
-  const caminhos: string[] = [];
   const inserts: Array<Record<string, unknown>> = [];
   let existente: { id: string; urgency: string; bundle_count: number } | null = null;
   let insercaoRecusada = false;
+  let loteGlobal = false;
   const close = await startHandler("smart-notify", async (req) => {
     const url = new URL(req.url);
-    caminhos.push(url.pathname);
+    if (url.pathname === "/rest/v1/profiles" || url.pathname === "/rest/v1/notification_logs") loteGlobal = true;
     if (url.pathname === "/auth/v1/user") return Response.json({ id: USUARIO });
     if (url.pathname === "/rest/v1/smart_notifications") {
       if (req.method === "GET") {
@@ -150,6 +149,8 @@ Deno.test("smart-notify enfileira a notificacao do proprio usuario sem rodar o l
     insercaoRecusada = true;
     const falha = await enviar({ action: "enqueue", notification: { event_type: "manual", title: "Sem banco" } });
     assertEquals(falha.status, 500);
+
+    assertEquals(loteGlobal, false);
   } finally {
     await close();
   }
