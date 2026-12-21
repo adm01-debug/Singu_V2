@@ -79,6 +79,7 @@ Deno.test("Evolution grava mensagem e interação com timestamp textual e preser
       assertEquals(messages.at(-1)?.timestamp, iso);
       assertEquals(messages.at(-1)?.user_id, owner);
       assertEquals(interactions.at(-1)?.contact_id, contact);
+      assertEquals(callLogs.length, 0);
     }
   });
 });
