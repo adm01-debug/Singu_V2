@@ -122,6 +122,7 @@
   "supabase/functions/_shared/safe-http.ts",
   "supabase/functions/_shared/safe-http_test.ts",
   "supabase/functions/_shared/sdk-runtime-contract_test.ts",
+  "supabase/functions/_shared/search-filter-unaccent_test.ts",
   "supabase/functions/_shared/search-filter.ts",
   "supabase/functions/_shared/select-projection.ts",
   "supabase/functions/_shared/select-projection_test.ts",
@@ -132,6 +133,8 @@
   "supabase/functions/_shared/tenant-guard.ts",
   "supabase/functions/_shared/tenant-guard_test.ts",
   "supabase/functions/_shared/tracing.ts",
+  "supabase/functions/_shared/upsert-parcial.ts",
+  "supabase/functions/_shared/upsert-parcial_test.ts",
   "supabase/functions/_shared/validate.ts",
   "supabase/functions/_shared/validate_test.ts",
   "supabase/functions/_shared/validation-contract_test.ts",
@@ -174,6 +177,7 @@
     "auth.ts",
     "rate-limit.ts",
     "tracing.ts",
+    "upsert-parcial.ts",
     "validate.ts"
    ],
    "chamada_pelo_front": [
@@ -1132,7 +1136,7 @@
    "nome": "cs-health-recalc",
    "entrada": "supabase/functions/cs-health-recalc/index.ts",
    "arquivos": 1,
-   "linhas": 127,
+   "linhas": 123,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1152,7 +1156,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "admin-guard.ts",
-    "auth.ts"
+    "auth.ts",
+    "upsert-parcial.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1878,7 +1883,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 10,
-   "linhas": 1614,
+   "linhas": 1621,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -3445,7 +3450,7 @@
    "nome": "send-sms-campaign",
    "entrada": "supabase/functions/send-sms-campaign/index.ts",
    "arquivos": 3,
-   "linhas": 402,
+   "linhas": 406,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3471,6 +3476,7 @@
    "usa_shared": [
     "auth.ts",
     "fetch-utils.ts",
+    "upsert-parcial.ts",
     "validate.ts"
    ],
    "chamada_pelo_front": [

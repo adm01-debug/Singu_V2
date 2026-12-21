@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2828)",
-   "SQL (1549)",
-   "Markdown (195)",
+   "TypeScript (2831)",
+   "SQL (1552)",
+   "Markdown (196)",
    "Shell (155)",
    "JavaScript (150)",
    "Python (81)",
@@ -966,6 +966,10 @@
   },
   {
    "pasta": "docs/perf",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
    "arquivos_md": 1
   }
  ],

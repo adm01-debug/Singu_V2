@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a5bcebddf` · branch `main` · 2026-12-21 21:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5fe5ce4b2c` · branch `main` · 2026-12-21 21:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5511,7 +5511,7 @@ _nenhum item encontrado_
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
 | `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
-| … +113 linhas — lista completa em `context.json` | | |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

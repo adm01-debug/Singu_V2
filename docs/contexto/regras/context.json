@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a5bcebddf980b80ce49d4f449b350e9a752c69d",
+  "sha": "5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 21:30 UTC",
-  "files_total": 5134,
-  "code_files": 4603,
-  "code_lines": 644486
+  "generated_at": "2026-12-21 21:49 UTC",
+  "files_total": 5141,
+  "code_files": 4609,
+  "code_lines": 644697
  },
  "version": "1.3.2",
- "facts_hash": "7e43c6d25713f48e",
+ "facts_hash": "9440f23645880f93",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1549,
+   ".sql": 1552,
    ".tsx": 1503,
-   ".ts": 1325,
+   ".ts": 1328,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -203997,8 +203997,8 @@
   },
   {
    "module": "docs",
-   "files": 43,
-   "lines": 10452,
+   "files": 46,
+   "lines": 10509,
    "tables": [
     "agent_sessions",
     "agents",
@@ -204065,7 +204065,10 @@
     "docs/arquivo/functions-prod-only/spot-unified/index.ts",
     "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
     "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
-    "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
+    "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
+    "docs/resgate-bd-docker/0247eef7d29d.sql",
+    "docs/resgate-bd-docker/4799210e9442.sql",
+    "docs/resgate-bd-docker/4a66246a9186.sql"
    ]
   },
   {
@@ -204894,7 +204897,7 @@
   {
    "module": "src/hooks",
    "files": 690,
-   "lines": 89146,
+   "lines": 89151,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205362,7 +205365,7 @@
   {
    "module": "src/lib",
    "files": 157,
-   "lines": 12579,
+   "lines": 12581,
    "tables": [
     "activities",
     "audit_log",
@@ -205916,8 +205919,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 258,
-   "lines": 40433,
+   "files": 261,
+   "lines": 40580,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206096,11 +206099,12 @@
     "rate-limit.ts: rateLimit",
     "resend.ts: ResendEmail, sendResendEmail",
     "safe-http.ts: HttpTransport, isPublicAddress, resolveDestination, safeFetch",
-    "search-filter.ts: SearchFilterInputError, buildSearchFilter",
+    "search-filter.ts: SearchFilterInputError, buildSearchFilter, buildUnaccentSearchFilter",
     "select-projection.ts: isAllowedSelectProjection",
     "sistema-admin-schema.ts: AcaoSistemaSchema, AcaoSistema",
     "tenant-guard.ts: RelationScope, MAX_QUERY_FILTERS, enforceTenantIdentity, stripTenantIdentity, getRelationScope, extractRelationId",
     "tracing.ts: extractTraceId, tracedLogger, withTraceResponseHeader",
+    "upsert-parcial.ts: LinhaParcial, camposAlterados, Patch, planejarPatches",
     "validate.ts: FieldRule, Schema, ValidateResult, validate",
     "validation-owner.ts: resolveValidationOwner",
     "version-guard.ts: VersionGuardOptions, assertVersionMatch",
@@ -206110,8 +206114,7 @@
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
     "api.ts: criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
-    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro"
+    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -206191,6 +206194,7 @@
     "supabase/functions/_shared/safe-http.ts",
     "supabase/functions/_shared/safe-http_test.ts",
     "supabase/functions/_shared/sdk-runtime-contract_test.ts",
+    "supabase/functions/_shared/search-filter-unaccent_test.ts",
     "supabase/functions/_shared/search-filter.ts",
     "supabase/functions/_shared/select-projection.ts",
     "supabase/functions/_shared/select-projection_test.ts",
@@ -206201,6 +206205,8 @@
     "supabase/functions/_shared/tenant-guard.ts",
     "supabase/functions/_shared/tenant-guard_test.ts",
     "supabase/functions/_shared/tracing.ts",
+    "supabase/functions/_shared/upsert-parcial.ts",
+    "supabase/functions/_shared/upsert-parcial_test.ts",
     "supabase/functions/_shared/validate.ts",
     "supabase/functions/_shared/validate_test.ts",
     "supabase/functions/_shared/validation-contract_test.ts",
@@ -206214,10 +206220,7 @@
     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
     "supabase/functions/_shared/whatsapp-channel.ts",
     "supabase/functions/_shared/whatsapp-channel_test.ts",
-    "supabase/functions/_shared/write-error.ts",
-    "supabase/functions/_shared/write-error_test.ts",
-    "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
-    "supabase/functions/_shared/nlp/perfil-nlp.ts"
+    "supabase/functions/_shared/write-error.ts"
    ]
   },
   {
@@ -206498,13 +206501,11 @@
      "src/hooks/useABM.ts"
     ],
     "update": [
-     "src/hooks/useABM.ts"
+     "src/hooks/useABM.ts",
+     "supabase/functions/abm-account-scorer/index.ts"
     ],
     "delete": [
      "src/hooks/useABM.ts"
-    ],
-    "upsert": [
-     "supabase/functions/abm-account-scorer/index.ts"
     ]
    },
    "abm_buying_committee": {
@@ -207662,13 +207663,11 @@
      "supabase/functions/cs-health-recalc/index.ts"
     ],
     "update": [
-     "src/hooks/useCustomerSuccess.ts"
+     "src/hooks/useCustomerSuccess.ts",
+     "supabase/functions/cs-health-recalc/index.ts"
     ],
     "insert": [
      "src/hooks/useCustomerSuccess.ts"
-    ],
-    "upsert": [
-     "supabase/functions/cs-health-recalc/index.ts"
     ]
    },
    "cs_health_signals": {
@@ -258979,6 +258978,11 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/_shared/search-filter.ts",
+    "name": "SUFIXO_UNACCENT",
+    "value": "'_unaccent'"
+   },
+   {
     "file": "supabase/functions/_shared/tracing.ts",
     "name": "TRACE_HEADER",
     "value": "\"x-trace-id\""
@@ -270176,6 +270180,42 @@
     "file": "supabase/functions/_shared/tenant-guard_test.ts",
     "field": "type",
     "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/upsert-parcial_test.ts",
+    "field": "lifecycle_stage",
+    "value": "at_risk",
     "kind": "escreve"
    },
    {
@@ -354865,6 +354905,7 @@
       "compara:supabase/functions/_shared/sequence-contract_test.ts",
       "compara:supabase/functions/evolution-webhook/events.ts",
       "escreve:src/hooks/commercial/useSocialSync.ts",
+      "escreve:supabase/functions/_shared/upsert-parcial_test.ts",
       "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
       "escreve:supabase/functions/crm-automation-monitor/index.ts",
       "escreve:supabase/functions/process-webhook-dlq/index.ts",
@@ -354915,6 +354956,7 @@
       "compara:src/pages/SmsMarketing.tsx",
       "compara:supabase/functions/_shared/sequence-contract_test.ts",
       "escreve:supabase/functions/_shared/sequence-contract_test.ts",
+      "escreve:supabase/functions/_shared/upsert-parcial_test.ts",
       "escreve:supabase/functions/clear-must-reset-flag/index.ts",
       "escreve:supabase/functions/evolution-webhook/messages.ts",
       "escreve:supabase/functions/send-sms-campaign/index.ts",
@@ -356094,7 +356136,8 @@
     },
     "lifecycle_stage": {
      "at_risk": [
-      "compara:src/pages/CustomerSuccess.tsx"
+      "compara:src/pages/CustomerSuccess.tsx",
+      "escreve:supabase/functions/_shared/upsert-parcial_test.ts"
      ],
      "churned": [
       "filtra:supabase/functions/cs-health-recalc/index.ts"
@@ -406234,6 +406277,18 @@
    ],
    "uses_service_role": true
   },
+  "docs/resgate-bd-docker/0247eef7d29d.sql": {
+   "path": "docs/resgate-bd-docker/0247eef7d29d.sql",
+   "lines": 39
+  },
+  "docs/resgate-bd-docker/4799210e9442.sql": {
+   "path": "docs/resgate-bd-docker/4799210e9442.sql",
+   "lines": 10
+  },
+  "docs/resgate-bd-docker/4a66246a9186.sql": {
+   "path": "docs/resgate-bd-docker/4a66246a9186.sql",
+   "lines": 8
+  },
   "e2e/contacts-rapport.spec.ts": {
    "path": "e2e/contacts-rapport.spec.ts",
    "lines": 76,
@@ -445387,7 +445442,7 @@
   },
   "src/hooks/useContacts.ts": {
    "path": "src/hooks/useContacts.ts",
-   "lines": 388,
+   "lines": 393,
    "exports": [
     "type Contact",
     "type ContactInsert",
@@ -466344,7 +466399,7 @@
   },
   "src/lib/externalData.ts": {
    "path": "src/lib/externalData.ts",
-   "lines": 338,
+   "lines": 340,
    "exports": [
     "function queryExternalData",
     "function insertExternalData",
@@ -477268,12 +477323,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/search-filter-unaccent_test.ts": {
+   "path": "supabase/functions/_shared/search-filter-unaccent_test.ts",
+   "lines": 38
+  },
   "supabase/functions/_shared/search-filter.ts": {
    "path": "supabase/functions/_shared/search-filter.ts",
-   "lines": 20,
+   "lines": 54,
    "exports": [
     "class SearchFilterInputError",
-    "function buildSearchFilter"
+    "function buildSearchFilter",
+    "function buildUnaccentSearchFilter"
    ],
    "errors": [
     "A busca composta aceita até 10 palavras."
@@ -477282,6 +477342,10 @@
     {
      "name": "MAX_SEARCH_TERMS",
      "value": "10"
+    },
+    {
+     "name": "SUFIXO_UNACCENT",
+     "value": "'_unaccent'"
     }
    ]
   },
@@ -477490,6 +477554,53 @@
     }
    ],
    "doc": "Tracing helper para edge functions. Lê X-Trace-Id do request ou gera um novo, propaga em logs estruturados."
+  },
+  "supabase/functions/_shared/upsert-parcial.ts": {
+   "path": "supabase/functions/_shared/upsert-parcial.ts",
+   "lines": 32,
+   "exports": [
+    "type LinhaParcial",
+    "function camposAlterados",
+    "type Patch",
+    "function planejarPatches"
+   ],
+   "doc": "Linha minima aceita por um upsert parcial (so id + as colunas alteradas)."
+  },
+  "supabase/functions/_shared/upsert-parcial_test.ts": {
+   "path": "supabase/functions/_shared/upsert-parcial_test.ts",
+   "lines": 36,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "lifecycle_stage",
+     "value": "at_risk",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/_shared/validate.ts": {
    "path": "supabase/functions/_shared/validate.ts",
@@ -478482,7 +478593,7 @@
     },
     {
      "table": "abm_accounts",
-     "op": "upsert"
+     "op": "update"
     },
     {
      "table": "abm_accounts",
@@ -478491,6 +478602,7 @@
    ],
    "table_cols": {
     "abm_accounts": [
+     "id",
      "user_id"
     ],
     "abm_buying_committee": [
@@ -481007,7 +481119,7 @@
   },
   "supabase/functions/cs-health-recalc/index.ts": {
    "path": "supabase/functions/cs-health-recalc/index.ts",
-   "lines": 127,
+   "lines": 123,
    "tables": [
     {
      "table": "cs_accounts",
@@ -481019,11 +481131,7 @@
     },
     {
      "table": "cs_accounts",
-     "op": "upsert"
-    },
-    {
-     "table": "cs_accounts",
-     "op": "upsert"
+     "op": "update"
     },
     {
      "table": "alerts",
@@ -482611,7 +482719,7 @@
   },
   "supabase/functions/external-data/index.ts": {
    "path": "supabase/functions/external-data/index.ts",
-   "lines": 465,
+   "lines": 472,
    "dyn_from": 3,
    "env": [
     "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
@@ -486513,7 +486621,7 @@
   },
   "supabase/functions/send-sms-campaign/index.ts": {
    "path": "supabase/functions/send-sms-campaign/index.ts",
-   "lines": 269,
+   "lines": 273,
    "tables": [
     {
      "table": "contacts",
@@ -486561,11 +486669,7 @@
     },
     {
      "table": "sms_campaign_recipients",
-     "op": "upsert"
-    },
-    {
-     "table": "sms_campaign_recipients",
-     "op": "upsert"
+     "op": "update"
     },
     {
      "table": "sms_campaigns",
@@ -497018,10 +497122,41 @@
   }
  },
  "git": {
-  "sha": "4a5bcebddf980b80ce49d4f449b350e9a752c69d",
+  "sha": "5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5fe5ce4",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "src/hooks/useContacts.ts",
+     "src/lib/externalData.ts",
+     "supabase/functions/_shared/search-filter-unaccent_test.ts",
+     "supabase/functions/_shared/search-filter.ts",
+     "supabase/functions/_shared/upsert-parcial.ts",
+     "supabase/functions/_shared/upsert-parcial_test.ts",
+     "supabase/functions/abm-account-scorer/index.ts",
+     "supabase/functions/cs-health-recalc/index.ts",
+     "supabase/functions/external-data/index.ts",
+     "supabase/functions/send-sms-campaign/index.ts"
+    ]
+   },
+   {
+    "sha": "f1d39d4",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)",
+    "files": [
+     "docs/resgate-bd-docker/0247eef7d29d.sql",
+     "docs/resgate-bd-docker/4799210e9442.sql",
+     "docs/resgate-bd-docker/4a66246a9186.sql",
+     "docs/resgate-bd-docker/README.md"
+    ]
+   },
    {
     "sha": "4a5bceb",
     "date": "2026-12-21",
@@ -497485,27 +497620,6 @@
      "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
      "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx"
     ]
-   },
-   {
-    "sha": "8ff1b4b",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix: modo compacto global passa a valer também para as listas (#897)",
-    "files": [
-     "src/hooks/__tests__/useGlobalDensity.listas.test.tsx",
-     "src/hooks/useGlobalDensity.ts"
-    ]
-   },
-   {
-    "sha": "894bac7",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)",
-    "files": [
-     "src/components/command/GlobalCommandBar.tsx",
-     "src/components/features/WhatsNewModal.tsx",
-     "src/components/features/__tests__/WhatsNewModal.reabrir.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -497520,6 +497634,10 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "supabase/functions/_shared/fetch-utils.ts",
@@ -497583,10 +497701,6 @@
    ],
    [
     "src/pages/ContatoDetalhe.tsx",
-    2
-   ],
-   [
-    "src/pages/Leads.tsx",
     2
    ]
   ]

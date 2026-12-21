@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a5bcebddf980b80ce49d4f449b350e9a752c69d` (2026-12-21T21:23:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f` (2026-12-21T18:36:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2828), SQL (1549), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2831), SQL (1552), Markdown (196), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5028 |
-| arquivos_codigo | 3058 |
-| linhas_codigo | 530129 |
+| arquivos_total | 5035 |
+| arquivos_codigo | 3061 |
+| linhas_codigo | 530283 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 521 |
 | workflows | 14 |
 | scripts | 354 |
-| docs_md | 195 |
+| docs_md | 196 |
 
 ## Onde ficam as coisas
 - telas: src/pages (157)
@@ -537,13 +537,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36540 nós · 59068 arestas · 3814 comunidades · grafo do commit `4a5bcebd`
-- comunidades maiores: @tanstack/react-query (833), Implementado OK (729) (730), ref_hooks (637), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (368), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (358), framer-motion (351), react (339), ref_lib (336), date-fns (297), ref_components (267)
+- 36563 nós · 59108 arestas · 3817 comunidades · grafo do commit `5fe5ce4b`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), sonner (397), ref_lib (368), Iniciado e parado no meio (360) (360), ref_components (358), framer-motion (344), react (318), react-router-dom (303), lucide-react (302), ref_hooks (300), date-fns (287)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (27)
+- .github/workflows/ci.yml (28)
 - scripts/automation.config.json (18)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - docs/qa/security-definer-audit.md (12)
@@ -678,10 +678,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/auditoria (33), docs/adr (26), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/auditoria (33), docs/adr (26), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `5fe5ce4` fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)
+- 2026-12-21 `f1d39d4` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)
 - 2026-12-21 `4a5bceb` feat(eventos): ligação do Hello entra no histórico do cliente (#928)
 - 2026-12-21 `d2969fa` docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)
 - 2026-12-21 `ac08239` docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)
@@ -695,8 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `8a61fbc` docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)
 - 2026-12-21 `59f0812` feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)
 - 2026-12-21 `23c9cc6` ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)
-- 2026-12-21 `dbe2676` chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)
-- 2026-12-21 `1a27546` feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

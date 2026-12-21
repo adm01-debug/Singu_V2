@@ -14674,6 +14674,9 @@
    "supabase/functions/_shared/aiGatewayLogger.ts",
    "supabase/functions/_shared/edge-test-harness.ts"
   ],
+  "supabase/functions/_shared/search-filter-unaccent_test.ts": [
+   "supabase/functions/_shared/search-filter.ts"
+  ],
   "supabase/functions/_shared/search-filter.ts": [
    "supabase/functions/_shared/tenant-guard.ts"
   ],
@@ -14688,6 +14691,9 @@
   ],
   "supabase/functions/_shared/tenant-guard_test.ts": [
    "supabase/functions/_shared/tenant-guard.ts"
+  ],
+  "supabase/functions/_shared/upsert-parcial_test.ts": [
+   "supabase/functions/_shared/upsert-parcial.ts"
   ],
   "supabase/functions/_shared/validate_test.ts": [
    "supabase/functions/_shared/validate.ts"
@@ -14726,6 +14732,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/tracing.ts",
+   "supabase/functions/_shared/upsert-parcial.ts",
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/abm-whitespace-analyzer/index.ts": [
@@ -14884,7 +14891,8 @@
   ],
   "supabase/functions/cs-health-recalc/index.ts": [
    "supabase/functions/_shared/admin-guard.ts",
-   "supabase/functions/_shared/auth.ts"
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/upsert-parcial.ts"
   ],
   "supabase/functions/deal-room-buyer-view/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -15270,6 +15278,7 @@
   "supabase/functions/send-sms-campaign/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/upsert-parcial.ts",
    "supabase/functions/_shared/validate.ts",
    "supabase/functions/send-sms-campaign/recipients.ts"
   ],
