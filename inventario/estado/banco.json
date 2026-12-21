@@ -8,65 +8,12 @@
     },
     {
       "detalhe": [
-        "ai-gateway-alerts-eval (13.9% em 7d)",
-        "ai-gateway-metrics-ensure-partition (14.3% em 7d)",
-        "apply-data-retention-daily (14.3% em 7d)",
-        "auto_resolve_ai_gateway_alerts (11.7% em 7d)",
-        "capture-degraded-rpc-plans (15% em 7d)",
-        "check-contact-health-daily (28.6% em 7d)",
-        "mtta-auto-ack-heartbeat-watchdog (15.2% em 7d)",
-        "mtta-sla-breach-auto-ack-hourly (16.1% em 7d)",
-        "rate-limit-windows-gc (15% em 7d)",
-        "revalidate-stale-emails (14.3% em 7d)",
-        "revalidate-stale-phones (20% em 7d)",
-        "singu-carteira-alertas (100% em 7d)",
-        "singu-carteira-protecoes (14.3% em 7d)",
-        "singu-carteira-validacao-ic (14.3% em 7d)",
-        "singu-edge-automation-runner (12.8% em 7d)",
-        "singu-edge-check-health-alerts (13.1% em 7d)",
-        "singu-edge-check-notifications (14.9% em 7d)",
-        "singu-edge-client-notifications (14.3% em 7d)",
-        "singu-edge-forecast-snapshot-cron (14.3% em 7d)",
-        "singu-edge-mql-evaluator (14.3% em 7d)",
-        "singu-edge-nurturing-runner (10.7% em 7d)",
-        "singu-edge-process-behavioral-regen-queue (13.6% em 7d)",
-        "singu-edge-process-webhook-dlq (11.7% em 7d)",
-        "singu-edge-sequence-processor (11.5% em 7d)",
-        "singu-edge-smart-notify (14.3% em 7d)",
-        "singu-edge-validation-queue-worker (13.8% em 7d)",
-        "singu-edge-weekly-digest (9.5% em 7d)",
-        "singu-edge-zapp-messages-sync (12.5% em 7d)",
-        "singu-social-dispatch (13.6% em 7d)",
-        "singu-social-enqueue-daily (14.3% em 7d)",
-        "singu-social-requeue-stuck (19.6% em 7d)"
+        "revalidate-stale-phones (14.3% em 7d)",
+        "singu-carteira-alertas (28.6% em 7d)",
+        "singu-generate-auto-alerts-daily (16.7% em 7d)",
+        "singu-generate-daily-alerts-crm (16.7% em 7d)"
       ],
       "tipo": "cron_falhando"
-    },
-    {
-      "detalhe": [
-        "2026-12-08T21:00Z",
-        "2026-12-08T22:00Z",
-        "2026-12-08T23:00Z",
-        "2026-12-09T00:00Z",
-        "2026-12-09T15:00Z",
-        "2026-12-09T16:00Z",
-        "2026-12-09T17:00Z",
-        "2026-12-09T18:00Z",
-        "2026-12-09T19:00Z",
-        "2026-12-09T20:00Z",
-        "2026-12-11T15:00Z",
-        "2026-12-11T16:00Z",
-        "2026-12-12T06:00Z",
-        "2026-12-12T07:00Z",
-        "2026-12-12T08:00Z",
-        "2026-12-12T09:00Z",
-        "2026-12-12T10:00Z",
-        "2026-12-12T11:00Z",
-        "2026-12-12T12:00Z",
-        "2026-12-12T13:00Z",
-        "2026-12-12T14:00Z"
-      ],
-      "tipo": "cron_parado"
     },
     {
       "detalhe": [
@@ -82,134 +29,28 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 13721600,
-      "linhas": 21743,
-      "mais_antigo": "2026-12-08T04:39:00Z",
-      "mais_de_7_dias": 405
+      "bytes": 19783680,
+      "linhas": 28395,
+      "mais_antigo": "2026-12-14T04:37:00Z",
+      "mais_de_7_dias": 745
     },
-    "horas_paradas_7d": [
-      {
-        "execucoes": 126,
-        "falhas": 97,
-        "hora": "2026-12-08T21:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 95,
-        "hora": "2026-12-08T22:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 95,
-        "hora": "2026-12-08T23:00Z"
-      },
-      {
-        "execucoes": 124,
-        "falhas": 90,
-        "hora": "2026-12-09T00:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 97,
-        "hora": "2026-12-09T15:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 82,
-        "hora": "2026-12-09T16:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 66,
-        "hora": "2026-12-09T17:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 82,
-        "hora": "2026-12-09T18:00Z"
-      },
-      {
-        "execucoes": 123,
-        "falhas": 98,
-        "hora": "2026-12-09T19:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 118,
-        "hora": "2026-12-09T20:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 68,
-        "hora": "2026-12-11T15:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 92,
-        "hora": "2026-12-11T16:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 70,
-        "hora": "2026-12-12T06:00Z"
-      },
-      {
-        "execucoes": 130,
-        "falhas": 95,
-        "hora": "2026-12-12T07:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 94,
-        "hora": "2026-12-12T08:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 98,
-        "hora": "2026-12-12T09:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 81,
-        "hora": "2026-12-12T10:00Z"
-      },
-      {
-        "execucoes": 127,
-        "falhas": 66,
-        "hora": "2026-12-12T11:00Z"
-      },
-      {
-        "execucoes": 128,
-        "falhas": 68,
-        "hora": "2026-12-12T12:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 73,
-        "hora": "2026-12-12T13:00Z"
-      },
-      {
-        "execucoes": 126,
-        "falhas": 73,
-        "hora": "2026-12-12T14:00Z"
-      }
-    ],
+    "horas_paradas_7d": [],
     "jobs": [
       {
-        "agenda": "*/5 * * * *",
+        "agenda": "1-59/5 * * * *",
         "ativo": true,
         "chama": [
           "public.evaluate_ai_gateway_alerts"
         ],
-        "duracao_max_s_7d": 48,
+        "duracao_max_s_7d": 5,
         "execucoes_24h": 288,
-        "execucoes_7d": 2015,
-        "falhas_24h": 9,
-        "falhas_7d": 281,
+        "execucoes_7d": 1895,
+        "falhas_24h": 0,
+        "falhas_7d": 23,
         "nome": "ai-gateway-alerts-eval",
-        "startup_timeout_7d": 281,
-        "taxa_falha_7d_pct": 13.9,
-        "ultima_falha": "2026-12-15T03:55:00Z"
+        "startup_timeout_7d": 23,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-17T13:41:00Z"
       },
       {
         "agenda": "0 4 * * 0",
@@ -233,15 +74,15 @@
         "chama": [
           "public.ensure_ai_gateway_metrics_partition"
         ],
-        "duracao_max_s_7d": 3,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "ai-gateway-metrics-ensure-partition",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T03:15:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "15 3 * * *",
@@ -249,47 +90,47 @@
         "chama": [
           "public.apply_retention_policies"
         ],
-        "duracao_max_s_7d": 103,
+        "duracao_max_s_7d": 6,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "apply-data-retention-daily",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T03:15:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
-        "agenda": "2-59/5 * * * *",
+        "agenda": "19-59/5 * * * *",
         "ativo": true,
         "chama": [
           "public.auto_resolve_ai_gateway_alerts"
         ],
-        "duracao_max_s_7d": 74,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2015,
-        "falhas_24h": 4,
-        "falhas_7d": 236,
+        "duracao_max_s_7d": 5,
+        "execucoes_24h": 216,
+        "execucoes_7d": 1513,
+        "falhas_24h": 0,
+        "falhas_7d": 13,
         "nome": "auto_resolve_ai_gateway_alerts",
-        "startup_timeout_7d": 235,
-        "taxa_falha_7d_pct": 11.7,
-        "ultima_falha": "2026-12-14T19:27:00Z"
+        "startup_timeout_7d": 13,
+        "taxa_falha_7d_pct": 0.9,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
-        "agenda": "*/15 * * * *",
+        "agenda": "6-59/15 * * * *",
         "ativo": true,
         "chama": [
           "public.capture_degraded_rpc_plans"
         ],
-        "duracao_max_s_7d": 63,
+        "duracao_max_s_7d": 3,
         "execucoes_24h": 96,
-        "execucoes_7d": 672,
-        "falhas_24h": 3,
-        "falhas_7d": 101,
+        "execucoes_7d": 673,
+        "falhas_24h": 0,
+        "falhas_7d": 8,
         "nome": "capture-degraded-rpc-plans",
-        "startup_timeout_7d": 101,
-        "taxa_falha_7d_pct": 15,
-        "ultima_falha": "2026-12-14T15:30:00Z"
+        "startup_timeout_7d": 8,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-16T19:06:00Z"
       },
       {
         "agenda": "0 0 * * *",
@@ -297,15 +138,15 @@
         "chama": [
           "public.check_contact_health_alerts"
         ],
-        "duracao_max_s_7d": 5,
+        "duracao_max_s_7d": 4,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 2,
+        "falhas_7d": 0,
         "nome": "check-contact-health-daily",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 28.6,
-        "ultima_falha": "2026-12-14T00:00:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "37 4 * * *",
@@ -361,15 +202,15 @@
         "chama": [
           "public.check_mtta_auto_ack_heartbeat"
         ],
-        "duracao_max_s_7d": 40,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 48,
         "execucoes_7d": 336,
-        "falhas_24h": 2,
-        "falhas_7d": 51,
+        "falhas_24h": 0,
+        "falhas_7d": 5,
         "nome": "mtta-auto-ack-heartbeat-watchdog",
-        "startup_timeout_7d": 50,
-        "taxa_falha_7d_pct": 15.2,
-        "ultima_falha": "2026-12-14T15:30:00Z"
+        "startup_timeout_7d": 5,
+        "taxa_falha_7d_pct": 1.5,
+        "ultima_falha": "2026-12-17T04:30:00Z"
       },
       {
         "agenda": "7 * * * *",
@@ -377,29 +218,29 @@
         "chama": [
           "public.auto_ack_stale_mtta_sla_breaches"
         ],
-        "duracao_max_s_7d": 75,
+        "duracao_max_s_7d": 17,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
-        "falhas_24h": 1,
-        "falhas_7d": 27,
+        "falhas_24h": 0,
+        "falhas_7d": 1,
         "nome": "mtta-sla-breach-auto-ack-hourly",
-        "startup_timeout_7d": 25,
-        "taxa_falha_7d_pct": 16.1,
+        "startup_timeout_7d": 1,
+        "taxa_falha_7d_pct": 0.6,
         "ultima_falha": "2026-12-14T14:07:00Z"
       },
       {
-        "agenda": "*/15 * * * *",
+        "agenda": "11-59/15 * * * *",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": 32,
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 96,
-        "execucoes_7d": 672,
-        "falhas_24h": 3,
-        "falhas_7d": 101,
+        "execucoes_7d": 673,
+        "falhas_24h": 0,
+        "falhas_7d": 9,
         "nome": "rate-limit-windows-gc",
-        "startup_timeout_7d": 101,
-        "taxa_falha_7d_pct": 15,
-        "ultima_falha": "2026-12-14T15:30:00Z"
+        "startup_timeout_7d": 9,
+        "taxa_falha_7d_pct": 1.3,
+        "ultima_falha": "2026-12-17T13:41:00Z"
       },
       {
         "agenda": "0 4 * * *",
@@ -407,15 +248,15 @@
         "chama": [
           "public.validation_queue"
         ],
-        "duracao_max_s_7d": 40,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "revalidate-stale-emails",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-10T04:00:00Z"
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "30 4 * * *",
@@ -425,13 +266,29 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 5,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 1,
         "nome": "revalidate-stale-phones",
         "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 20,
-        "ultima_falha": "2026-12-12T04:30:00Z"
+        "taxa_falha_7d_pct": 14.3,
+        "ultima_falha": "2026-12-17T04:30:00Z"
+      },
+      {
+        "agenda": "45 4 * * *",
+        "ativo": true,
+        "chama": [
+          "public.fn_carrier_cron_endpoint"
+        ],
+        "duracao_max_s_7d": 7,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-carrier-daily-check",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "40 7 * * *",
@@ -439,15 +296,15 @@
         "chama": [
           "public.carteira_gerar_alertas"
         ],
-        "duracao_max_s_7d": null,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
-        "falhas_24h": 1,
-        "falhas_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 2,
         "nome": "singu-carteira-alertas",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 100,
-        "ultima_falha": "2026-12-15T07:40:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 28.6,
+        "ultima_falha": "2026-12-16T07:40:00Z"
       },
       {
         "agenda": "20 7 * * *",
@@ -459,11 +316,11 @@
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "singu-carteira-protecoes",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T07:20:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "30 7 * * *",
@@ -475,11 +332,27 @@
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "singu-carteira-validacao-ic",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T07:30:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "42 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 24,
+        "execucoes_7d": 126,
+        "falhas_24h": 0,
+        "falhas_7d": 2,
+        "nome": "singu-edge-abm-account-scorer",
+        "startup_timeout_7d": 2,
+        "taxa_falha_7d_pct": 1.6,
+        "ultima_falha": "2026-12-17T13:42:00Z"
       },
       {
         "agenda": "7-59/30 * * * *",
@@ -487,15 +360,15 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 7,
+        "duracao_max_s_7d": 17,
         "execucoes_24h": 48,
         "execucoes_7d": 336,
-        "falhas_24h": 1,
-        "falhas_7d": 43,
+        "falhas_24h": 0,
+        "falhas_7d": 2,
         "nome": "singu-edge-automation-runner",
-        "startup_timeout_7d": 43,
-        "taxa_falha_7d_pct": 12.8,
-        "ultima_falha": "2026-12-14T14:07:00Z"
+        "startup_timeout_7d": 2,
+        "taxa_falha_7d_pct": 0.6,
+        "ultima_falha": "2026-12-15T10:37:00Z"
       },
       {
         "agenda": "17 * * * *",
@@ -503,15 +376,15 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 17,
+        "duracao_max_s_7d": 6,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
-        "falhas_24h": 1,
-        "falhas_7d": 22,
+        "falhas_24h": 0,
+        "falhas_7d": 2,
         "nome": "singu-edge-check-health-alerts",
-        "startup_timeout_7d": 22,
-        "taxa_falha_7d_pct": 13.1,
-        "ultima_falha": "2026-12-14T14:17:00Z"
+        "startup_timeout_7d": 2,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-15T15:17:00Z"
       },
       {
         "agenda": "7 * * * *",
@@ -519,14 +392,14 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 24,
+        "duracao_max_s_7d": 14,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
-        "falhas_24h": 1,
-        "falhas_7d": 25,
+        "falhas_24h": 0,
+        "falhas_7d": 1,
         "nome": "singu-edge-check-notifications",
-        "startup_timeout_7d": 25,
-        "taxa_falha_7d_pct": 14.9,
+        "startup_timeout_7d": 1,
+        "taxa_falha_7d_pct": 0.6,
         "ultima_falha": "2026-12-14T14:07:00Z"
       },
       {
@@ -539,11 +412,27 @@
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "singu-edge-client-notifications",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T11:03:28Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "27 */6 * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 4,
+        "execucoes_7d": 21,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-edge-connection-anomaly-detector",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "40 5 * * *",
@@ -571,11 +460,27 @@
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "singu-edge-forecast-snapshot-cron",
-        "startup_timeout_7d": 1,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T06:10:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "12 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 24,
+        "execucoes_7d": 126,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-edge-intent-aggregator",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "20 5 * * *",
@@ -599,63 +504,63 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 69,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
-        "falhas_24h": 1,
-        "falhas_7d": 24,
+        "falhas_24h": 0,
+        "falhas_7d": 2,
         "nome": "singu-edge-mql-evaluator",
-        "startup_timeout_7d": 24,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-14T19:27:00Z"
+        "startup_timeout_7d": 2,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-15T10:27:00Z"
       },
       {
-        "agenda": "4-59/15 * * * *",
+        "agenda": "16-59/15 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 35,
-        "execucoes_24h": 96,
-        "execucoes_7d": 671,
-        "falhas_24h": 1,
-        "falhas_7d": 72,
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 72,
+        "execucoes_7d": 545,
+        "falhas_24h": 0,
+        "falhas_7d": 3,
         "nome": "singu-edge-nurturing-runner",
-        "startup_timeout_7d": 71,
-        "taxa_falha_7d_pct": 10.7,
-        "ultima_falha": "2026-12-14T14:19:00Z"
+        "startup_timeout_7d": 3,
+        "taxa_falha_7d_pct": 0.6,
+        "ultima_falha": "2026-12-17T04:31:00Z"
       },
       {
-        "agenda": "*/5 * * * *",
+        "agenda": "14-59/5 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 39,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2015,
-        "falhas_24h": 9,
-        "falhas_7d": 275,
+        "duracao_max_s_7d": 3,
+        "execucoes_24h": 240,
+        "execucoes_7d": 1639,
+        "falhas_24h": 0,
+        "falhas_7d": 22,
         "nome": "singu-edge-process-behavioral-regen-queue",
-        "startup_timeout_7d": 275,
-        "taxa_falha_7d_pct": 13.6,
-        "ultima_falha": "2026-12-15T03:55:00Z"
+        "startup_timeout_7d": 22,
+        "taxa_falha_7d_pct": 1.3,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
-        "agenda": "1-59/5 * * * *",
+        "agenda": "29-59/5 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 90,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2016,
-        "falhas_24h": 4,
-        "falhas_7d": 235,
+        "duracao_max_s_7d": 17,
+        "execucoes_24h": 168,
+        "execucoes_7d": 1380,
+        "falhas_24h": 0,
+        "falhas_7d": 13,
         "nome": "singu-edge-process-webhook-dlq",
-        "startup_timeout_7d": 235,
-        "taxa_falha_7d_pct": 11.7,
-        "ultima_falha": "2026-12-14T19:26:00Z"
+        "startup_timeout_7d": 13,
+        "taxa_falha_7d_pct": 0.9,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
         "agenda": "0 4 * * *",
@@ -663,7 +568,7 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 33,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
@@ -674,20 +579,20 @@
         "ultima_falha": null
       },
       {
-        "agenda": "2-59/5 * * * *",
+        "agenda": "24-59/5 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 64,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2015,
-        "falhas_24h": 4,
-        "falhas_7d": 232,
+        "duracao_max_s_7d": 4,
+        "execucoes_24h": 192,
+        "execucoes_7d": 1508,
+        "falhas_24h": 0,
+        "falhas_7d": 16,
         "nome": "singu-edge-sequence-processor",
-        "startup_timeout_7d": 232,
-        "taxa_falha_7d_pct": 11.5,
-        "ultima_falha": "2026-12-14T19:27:00Z"
+        "startup_timeout_7d": 16,
+        "taxa_falha_7d_pct": 1.1,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
         "agenda": "0 */4 * * *",
@@ -695,15 +600,15 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 40,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 6,
         "execucoes_7d": 42,
         "falhas_24h": 0,
-        "falhas_7d": 6,
+        "falhas_7d": 0,
         "nome": "singu-edge-smart-notify",
-        "startup_timeout_7d": 6,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-12T20:00:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "13 12 * * *",
@@ -711,7 +616,7 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 3,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
@@ -722,20 +627,20 @@
         "ultima_falha": null
       },
       {
-        "agenda": "*/5 * * * *",
+        "agenda": "4-59/5 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 45,
+        "duracao_max_s_7d": 4,
         "execucoes_24h": 288,
         "execucoes_7d": 2016,
-        "falhas_24h": 9,
-        "falhas_7d": 279,
+        "falhas_24h": 0,
+        "falhas_7d": 24,
         "nome": "singu-edge-validation-queue-worker",
-        "startup_timeout_7d": 279,
-        "taxa_falha_7d_pct": 13.8,
-        "ultima_falha": "2026-12-15T03:55:00Z"
+        "startup_timeout_7d": 24,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
         "agenda": "23 * * * *",
@@ -743,31 +648,128 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 10,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
-        "falhas_7d": 16,
+        "falhas_7d": 0,
         "nome": "singu-edge-weekly-digest",
-        "startup_timeout_7d": 16,
-        "taxa_falha_7d_pct": 9.5,
-        "ultima_falha": "2026-12-12T15:23:00Z"
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
-        "agenda": "*/3 * * * *",
+        "agenda": "0-59/3 * * * *",
         "ativo": true,
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 92,
+        "duracao_max_s_7d": 11,
         "execucoes_24h": 480,
-        "execucoes_7d": 3359,
-        "falhas_24h": 11,
-        "falhas_7d": 420,
+        "execucoes_7d": 3360,
+        "falhas_24h": 0,
+        "falhas_7d": 31,
         "nome": "singu-edge-zapp-messages-sync",
-        "startup_timeout_7d": 420,
-        "taxa_falha_7d_pct": 12.5,
-        "ultima_falha": "2026-12-14T19:27:00Z"
+        "startup_timeout_7d": 31,
+        "taxa_falha_7d_pct": 0.9,
+        "ultima_falha": "2026-12-17T13:42:00Z"
+      },
+      {
+        "agenda": "* * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 88,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 7546,
+        "falhas_24h": 0,
+        "falhas_7d": 36,
+        "nome": "singu-eventos-despachante-1min",
+        "startup_timeout_7d": 35,
+        "taxa_falha_7d_pct": 0.5,
+        "ultima_falha": "2026-12-18T12:05:00Z"
+      },
+      {
+        "agenda": "20 7 * * *",
+        "ativo": true,
+        "chama": [
+          "public.generate_auto_alerts"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 1,
+        "nome": "singu-generate-auto-alerts-daily",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 16.7,
+        "ultima_falha": "2026-12-16T07:20:00Z"
+      },
+      {
+        "agenda": "30 7 * * *",
+        "ativo": true,
+        "chama": [
+          "public.generate_daily_alerts"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 1,
+        "nome": "singu-generate-daily-alerts-crm",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 16.7,
+        "ultima_falha": "2026-12-16T07:30:00Z"
+      },
+      {
+        "agenda": "10 7 * * *",
+        "ativo": true,
+        "chama": [
+          "public.generate_smart_alerts"
+        ],
+        "duracao_max_s_7d": 7,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-generate-smart-alerts-daily",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "17 6 * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-relatorios-agendados-diario",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "50 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.refresh_daily_kpis",
+          "public.refresh_daily_stats"
+        ],
+        "duracao_max_s_7d": 6,
+        "execucoes_24h": 1,
+        "execucoes_7d": 5,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-reporting-kpis-diario",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "10 7 * * *",
@@ -792,7 +794,7 @@
           "public.cron_rodizio_closer_tick"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -808,7 +810,7 @@
           "public.cron_rodizio_sdr_tick"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -823,7 +825,7 @@
         "chama": [
           "public.rodizio_segmentar_carteira"
         ],
-        "duracao_max_s_7d": 39,
+        "duracao_max_s_7d": 24,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
@@ -834,20 +836,20 @@
         "ultima_falha": null
       },
       {
-        "agenda": "*/5 * * * *",
+        "agenda": "9-59/5 * * * *",
         "ativo": true,
         "chama": [
           "public.dispatch_social_sync"
         ],
-        "duracao_max_s_7d": 35,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2015,
-        "falhas_24h": 9,
-        "falhas_7d": 275,
+        "duracao_max_s_7d": 17,
+        "execucoes_24h": 264,
+        "execucoes_7d": 1766,
+        "falhas_24h": 0,
+        "falhas_7d": 21,
         "nome": "singu-social-dispatch",
-        "startup_timeout_7d": 275,
-        "taxa_falha_7d_pct": 13.6,
-        "ultima_falha": "2026-12-15T03:55:00Z"
+        "startup_timeout_7d": 21,
+        "taxa_falha_7d_pct": 1.2,
+        "ultima_falha": "2026-12-17T05:44:00Z"
       },
       {
         "agenda": "0 5 * * *",
@@ -855,15 +857,15 @@
         "chama": [
           "public.enqueue_social_sync"
         ],
-        "duracao_max_s_7d": 18,
+        "duracao_max_s_7d": 22,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "singu-social-enqueue-daily",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 14.3,
-        "ultima_falha": "2026-12-10T05:00:00Z"
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "25 * * * *",
@@ -871,15 +873,47 @@
         "chama": [
           "public.requeue_social_sync_stuck"
         ],
-        "duracao_max_s_7d": 11,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
-        "falhas_24h": 3,
-        "falhas_7d": 33,
+        "falhas_24h": 0,
+        "falhas_7d": 4,
         "nome": "singu-social-requeue-stuck",
-        "startup_timeout_7d": 33,
-        "taxa_falha_7d_pct": 19.6,
-        "ultima_falha": "2026-12-14T19:25:00Z"
+        "startup_timeout_7d": 4,
+        "taxa_falha_7d_pct": 2.4,
+        "ultima_falha": "2026-12-15T10:25:00Z"
+      },
+      {
+        "agenda": "50 4 * * *",
+        "ativo": true,
+        "chama": [
+          "public.fn_supplier_cron_endpoint"
+        ],
+        "duracao_max_s_7d": 29,
+        "execucoes_24h": 1,
+        "execucoes_7d": 6,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-supplier-daily-check",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "22 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.fn_vendas_metricas_categoria_recalcular"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 5,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "vendas-metricas-categoria-diario",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "0 5 * * *",
@@ -967,21 +1001,21 @@
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-15T07:47:51Z",
+  "medido_em": "2026-12-21T10:26:44Z",
   "resumo": {
-    "cron_ativos": 43,
-    "cron_jobs": 48,
-    "funcoes_public": 1477,
-    "ledger_registros": 1266,
-    "ledger_versao_max": "20261210213000",
+    "cron_ativos": 55,
+    "cron_jobs": 60,
+    "funcoes_public": 1520,
+    "ledger_registros": 1322,
+    "ledger_versao_max": "20261216240000",
     "max_connections": 60,
-    "policies": 1651,
+    "policies": 1668,
     "postgres": "17.6",
-    "tabelas_public": 454,
+    "tabelas_public": 465,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 4836592787,
-    "triggers_public": 476,
-    "views_public": 141
+    "tamanho_bytes": 4169026707,
+    "triggers_public": 483,
+    "views_public": 142
   },
   "tabelas": [
     {
@@ -1028,7 +1062,7 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 3,
+        "edges": 4,
         "src": 5
       }
     },
@@ -1122,7 +1156,7 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -1131,27 +1165,43 @@
     {
       "bytes": 10117120,
       "citada_no_banco": true,
-      "linhas": 8459,
+      "linhas": 8483,
       "linhas_exatas": true,
       "nome": "activities",
       "particao_de": null,
-      "policies": 9,
+      "policies": 6,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 3
+        "src": 4
       }
     },
     {
-      "bytes": 2539520,
+      "bytes": 2842624,
       "citada_no_banco": true,
       "linhas": 12034,
       "linhas_exatas": true,
       "nome": "activity_feed",
       "particao_de": null,
       "policies": 6,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 73728,
+      "citada_no_banco": true,
+      "linhas": 12,
+      "linhas_exatas": true,
+      "nome": "activity_goals",
+      "particao_de": null,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -1211,7 +1261,7 @@
     {
       "bytes": 0,
       "citada_no_banco": true,
-      "linhas": 11555,
+      "linhas": 19359,
       "linhas_exatas": true,
       "nome": "ai_gateway_metrics",
       "particao_de": null,
@@ -1273,9 +1323,9 @@
       }
     },
     {
-      "bytes": 4980736,
+      "bytes": 8396800,
       "citada_no_banco": false,
-      "linhas": 11547,
+      "linhas": 19351,
       "linhas_exatas": true,
       "nome": "ai_gateway_metrics_2026_12",
       "particao_de": "ai_gateway_metrics",
@@ -1385,9 +1435,9 @@
       }
     },
     {
-      "bytes": 163840,
+      "bytes": 188416,
       "citada_no_banco": true,
-      "linhas": 7,
+      "linhas": 105,
       "linhas_exatas": true,
       "nome": "alerts",
       "particao_de": null,
@@ -1465,7 +1515,7 @@
       }
     },
     {
-      "bytes": 2704138240,
+      "bytes": 2754732032,
       "citada_no_banco": true,
       "linhas": 601989,
       "linhas_exatas": false,
@@ -1497,9 +1547,9 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 196608,
       "citada_no_banco": true,
-      "linhas": 15,
+      "linhas": 352,
       "linhas_exatas": true,
       "nome": "automation_logs",
       "particao_de": null,
@@ -1513,7 +1563,7 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 147456,
       "citada_no_banco": true,
       "linhas": 62,
       "linhas_exatas": true,
@@ -1593,9 +1643,9 @@
       }
     },
     {
-      "bytes": 4087808,
+      "bytes": 4685824,
       "citada_no_banco": true,
-      "linhas": 3615,
+      "linhas": 3692,
       "linhas_exatas": true,
       "nome": "behavioral_profile_regen_queue",
       "particao_de": null,
@@ -1897,6 +1947,22 @@
       }
     },
     {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "category_metrics",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
       "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 6,
@@ -2111,7 +2177,7 @@
       "linhas_exatas": true,
       "nome": "commission_rules",
       "particao_de": null,
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2153,23 +2219,23 @@
       }
     },
     {
-      "bytes": 938885120,
+      "bytes": 168927232,
       "citada_no_banco": true,
       "linhas": 59842,
       "linhas_exatas": true,
       "nome": "companies",
       "particao_de": null,
-      "policies": 13,
+      "policies": 15,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 14,
+      "triggers": 15,
       "uso_no_codigo": {
         "edges": 9,
         "src": 45
       }
     },
     {
-      "bytes": 58818560,
+      "bytes": 58826752,
       "citada_no_banco": true,
       "linhas": 93362,
       "linhas_exatas": true,
@@ -2217,7 +2283,7 @@
       }
     },
     {
-      "bytes": 33939456,
+      "bytes": 33980416,
       "citada_no_banco": true,
       "linhas": 57140,
       "linhas_exatas": true,
@@ -2239,7 +2305,7 @@
       "linhas_exatas": true,
       "nome": "company_phones",
       "particao_de": null,
-      "policies": 6,
+      "policies": 7,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -2395,7 +2461,7 @@
     {
       "bytes": 90112,
       "citada_no_banco": true,
-      "linhas": 40,
+      "linhas": 44,
       "linhas_exatas": true,
       "nome": "config_regras_negocio",
       "particao_de": null,
@@ -2405,7 +2471,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 3
       }
     },
     {
@@ -2489,7 +2555,7 @@
       }
     },
     {
-      "bytes": 122880,
+      "bytes": 114688,
       "citada_no_banco": false,
       "linhas": 17,
       "linhas_exatas": true,
@@ -2597,17 +2663,17 @@
       "triggers": 5,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 7
+        "src": 6
       }
     },
     {
-      "bytes": 10985472,
+      "bytes": 10084352,
       "citada_no_banco": true,
       "linhas": 9828,
       "linhas_exatas": true,
       "nome": "contact_cadence_audit",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2665,7 +2731,7 @@
       }
     },
     {
-      "bytes": 2367488,
+      "bytes": 2408448,
       "citada_no_banco": true,
       "linhas": 5628,
       "linhas_exatas": true,
@@ -2809,13 +2875,13 @@
       }
     },
     {
-      "bytes": 8159232,
+      "bytes": 8912896,
       "citada_no_banco": true,
-      "linhas": 21422,
+      "linhas": 21453,
       "linhas_exatas": true,
       "nome": "contact_phones",
       "particao_de": null,
-      "policies": 7,
+      "policies": 8,
       "rls": true,
       "rls_forcado": false,
       "triggers": 4,
@@ -2927,7 +2993,7 @@
       "linhas_exatas": true,
       "nome": "contact_relatives_audit",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -3049,19 +3115,19 @@
       }
     },
     {
-      "bytes": 97345536,
+      "bytes": 97460224,
       "citada_no_banco": true,
-      "linhas": 25132,
+      "linhas": 25163,
       "linhas_exatas": true,
       "nome": "contacts",
       "particao_de": null,
-      "policies": 12,
+      "policies": 16,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 21,
+      "triggers": 22,
       "uso_no_codigo": {
-        "edges": 71,
-        "src": 94
+        "edges": 72,
+        "src": 93
       }
     },
     {
@@ -3119,7 +3185,7 @@
       "linhas_exatas": true,
       "nome": "coop_sistemas",
       "particao_de": null,
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -3145,9 +3211,9 @@
       }
     },
     {
-      "bytes": 843776,
+      "bytes": 1097728,
       "citada_no_banco": true,
-      "linhas": 2917,
+      "linhas": 3955,
       "linhas_exatas": true,
       "nome": "crm_alerts",
       "particao_de": null,
@@ -3220,7 +3286,7 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 2
       }
     },
@@ -3257,9 +3323,9 @@
       }
     },
     {
-      "bytes": 9428992,
+      "bytes": 10739712,
       "citada_no_banco": true,
-      "linhas": 37912,
+      "linhas": 38474,
       "linhas_exatas": true,
       "nome": "crm_relationship_audit_logs",
       "particao_de": null,
@@ -3625,6 +3691,22 @@
       }
     },
     {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "deal_chat_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
       "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
@@ -3670,6 +3752,22 @@
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "deal_outcomes",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
       }
     },
     {
@@ -3769,6 +3867,22 @@
       }
     },
     {
+      "bytes": 57344,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "deal_stage_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
       "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 1,
@@ -3855,17 +3969,17 @@
       "linhas_exatas": true,
       "nome": "disc_analysis_history",
       "particao_de": null,
-      "policies": 8,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 10
+        "src": 9
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4153,9 +4267,9 @@
       }
     },
     {
-      "bytes": 1359872,
+      "bytes": 1712128,
       "citada_no_banco": true,
-      "linhas": 2126,
+      "linhas": 2541,
       "linhas_exatas": true,
       "nome": "email_verifications",
       "particao_de": null,
@@ -4175,7 +4289,7 @@
       "linhas_exatas": true,
       "nome": "embedding_configs",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -4277,7 +4391,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 1
       }
     },
     {
@@ -4297,9 +4411,9 @@
       }
     },
     {
-      "bytes": 20348928,
+      "bytes": 20594688,
       "citada_no_banco": false,
-      "linhas": 23423,
+      "linhas": 23711,
       "linhas_exatas": true,
       "nome": "error_logs",
       "particao_de": null,
@@ -4329,9 +4443,9 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "evento_destinos",
       "particao_de": null,
@@ -4345,11 +4459,27 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "evento_inbox",
+      "particao_de": null,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 90112,
+      "citada_no_banco": true,
+      "linhas": 31,
+      "linhas_exatas": true,
+      "nome": "evento_publicacao_falha",
       "particao_de": null,
       "policies": 1,
       "rls": true,
@@ -4591,7 +4721,7 @@
       "linhas_exatas": true,
       "nome": "grupos_economicos",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -4644,14 +4774,14 @@
       "rls_forcado": false,
       "triggers": 3,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 3,
         "src": 2
       }
     },
     {
       "bytes": 172457984,
       "citada_no_banco": true,
-      "linhas": 180151,
+      "linhas": 180189,
       "linhas_exatas": true,
       "nome": "health_alerts",
       "particao_de": null,
@@ -4660,14 +4790,14 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 6,
+        "edges": 7,
         "src": 4
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 139264,
       "citada_no_banco": true,
-      "linhas": 15,
+      "linhas": 150,
       "linhas_exatas": true,
       "nome": "hidden_objections",
       "particao_de": null,
@@ -4677,7 +4807,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 4
+        "src": 3
       }
     },
     {
@@ -4793,7 +4923,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4852,7 +4982,7 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 5,
         "src": 2
       }
     },
@@ -4905,9 +5035,9 @@
       }
     },
     {
-      "bytes": 138133504,
+      "bytes": 138502144,
       "citada_no_banco": true,
-      "linhas": 66771,
+      "linhas": 66868,
       "linhas_exatas": true,
       "nome": "interactions",
       "particao_de": null,
@@ -4916,18 +5046,18 @@
       "rls_forcado": false,
       "triggers": 17,
       "uso_no_codigo": {
-        "edges": 41,
-        "src": 71
+        "edges": 42,
+        "src": 69
       }
     },
     {
-      "bytes": 68894720,
+      "bytes": 70991872,
       "citada_no_banco": true,
-      "linhas": 27178,
+      "linhas": 27275,
       "linhas_exatas": true,
       "nome": "interactions_audit",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -5017,6 +5147,22 @@
       }
     },
     {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lead_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
@@ -5077,7 +5223,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 3
+        "src": 2
       }
     },
     {
@@ -5093,13 +5239,13 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 3
+        "src": 1
       }
     },
     {
       "bytes": 180224,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 16,
       "linhas_exatas": true,
       "nome": "lead_score_recompute_queue",
       "particao_de": null,
@@ -5189,7 +5335,7 @@
       "triggers": 3,
       "uso_no_codigo": {
         "edges": 3,
-        "src": 7
+        "src": 4
       }
     },
     {
@@ -5221,7 +5367,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -5429,7 +5575,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 10
+        "src": 9
       }
     },
     {
@@ -5609,9 +5755,9 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 98304,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 5,
       "linhas_exatas": true,
       "nome": "notifications",
       "particao_de": null,
@@ -5620,8 +5766,8 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 5,
-        "src": 1
+        "edges": 6,
+        "src": 2
       }
     },
     {
@@ -5753,7 +5899,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 73728,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5801,7 +5947,7 @@
       }
     },
     {
-      "bytes": 1245184,
+      "bytes": 1294336,
       "citada_no_banco": true,
       "linhas": 3162,
       "linhas_exatas": true,
@@ -5833,9 +5979,9 @@
       }
     },
     {
-      "bytes": 5799936,
+      "bytes": 9560064,
       "citada_no_banco": true,
-      "linhas": 10724,
+      "linhas": 18089,
       "linhas_exatas": true,
       "nome": "phone_validations",
       "particao_de": null,
@@ -5865,7 +6011,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 8,
       "linhas_exatas": true,
@@ -5999,7 +6145,7 @@
       "linhas_exatas": true,
       "nome": "products",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -6009,7 +6155,7 @@
       }
     },
     {
-      "bytes": 147456,
+      "bytes": 204800,
       "citada_no_banco": true,
       "linhas": 23,
       "linhas_exatas": true,
@@ -6021,7 +6167,7 @@
       "triggers": 5,
       "uso_no_codigo": {
         "edges": 8,
-        "src": 27
+        "src": 28
       }
     },
     {
@@ -6057,9 +6203,9 @@
       }
     },
     {
-      "bytes": 1777664,
+      "bytes": 3358720,
       "citada_no_banco": false,
-      "linhas": 4722,
+      "linhas": 7822,
       "linhas_exatas": true,
       "nome": "psychographic_audit_log",
       "particao_de": null,
@@ -6105,18 +6251,18 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "particao_de": null,
-      "policies": 7,
+      "policies": 8,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 2
       }
     },
@@ -6171,7 +6317,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 0,
       "linhas_exatas": true,
       "nome": "rate_limit_windows",
       "particao_de": null,
@@ -6411,7 +6557,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": true,
-      "linhas": 14,
+      "linhas": 16,
       "linhas_exatas": true,
       "nome": "rodizio_execucoes",
       "particao_de": null,
@@ -6422,6 +6568,22 @@
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "rodizio_teto_historico",
+      "particao_de": null,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
       }
     },
     {
@@ -6443,7 +6605,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 6,
+      "linhas": 14,
       "linhas_exatas": true,
       "nome": "rpc_perf_samples",
       "particao_de": null,
@@ -6457,7 +6619,7 @@
       }
     },
     {
-      "bytes": 204800,
+      "bytes": 237568,
       "citada_no_banco": true,
       "linhas": 8,
       "linhas_exatas": true,
@@ -6482,7 +6644,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -6490,7 +6652,7 @@
     },
     {
       "bytes": 114688,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 5,
       "linhas_exatas": true,
       "nome": "sales_activities",
@@ -6498,7 +6660,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -6511,7 +6673,7 @@
       "linhas_exatas": true,
       "nome": "sales_cadences",
       "particao_de": null,
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -6569,7 +6731,7 @@
       }
     },
     {
-      "bytes": 368640,
+      "bytes": 270336,
       "citada_no_banco": true,
       "linhas": 92,
       "linhas_exatas": true,
@@ -6649,6 +6811,38 @@
       }
     },
     {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 12,
+      "linhas_exatas": true,
+      "nome": "salesperson_preferences",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 73728,
+      "citada_no_banco": true,
+      "linhas": 12,
+      "linhas_exatas": true,
+      "nome": "salesperson_xp",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 16384,
       "citada_no_banco": true,
       "linhas": 0,
@@ -6725,7 +6919,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 3
+        "src": 2
       }
     },
     {
@@ -6873,7 +7067,7 @@
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6889,7 +7083,7 @@
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6937,7 +7131,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6975,7 +7169,7 @@
       "linhas_exatas": true,
       "nome": "sla_rules",
       "particao_de": null,
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -7087,7 +7281,7 @@
       "linhas_exatas": true,
       "nome": "smart_segments",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -7161,9 +7355,9 @@
       }
     },
     {
-      "bytes": 1851392,
+      "bytes": 3883008,
       "citada_no_banco": true,
-      "linhas": 4719,
+      "linhas": 7819,
       "linhas_exatas": true,
       "nome": "social_behavior_analysis",
       "particao_de": null,
@@ -7193,9 +7387,9 @@
       }
     },
     {
-      "bytes": 2686976,
+      "bytes": 5570560,
       "citada_no_banco": true,
-      "linhas": 3123,
+      "linhas": 6223,
       "linhas_exatas": true,
       "nome": "social_insights",
       "particao_de": null,
@@ -7257,9 +7451,9 @@
       }
     },
     {
-      "bytes": 1097728,
+      "bytes": 1679360,
       "citada_no_banco": true,
-      "linhas": 4821,
+      "linhas": 7821,
       "linhas_exatas": true,
       "nome": "social_sync_queue",
       "particao_de": null,
@@ -7337,7 +7531,7 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 106496,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7385,7 +7579,7 @@
       }
     },
     {
-      "bytes": 73728,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7401,7 +7595,7 @@
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7465,9 +7659,9 @@
       }
     },
     {
-      "bytes": 155648,
+      "bytes": 172032,
       "citada_no_banco": true,
-      "linhas": 66,
+      "linhas": 106,
       "linhas_exatas": true,
       "nome": "system_alerts",
       "particao_de": null,
@@ -7497,9 +7691,9 @@
       }
     },
     {
-      "bytes": 335872,
+      "bytes": 393216,
       "citada_no_banco": true,
-      "linhas": 795,
+      "linhas": 994,
       "linhas_exatas": true,
       "nome": "system_health_snapshots",
       "particao_de": null,
@@ -7529,9 +7723,9 @@
       }
     },
     {
-      "bytes": 147456,
+      "bytes": 188416,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 31,
       "linhas_exatas": true,
       "nome": "tasks",
       "particao_de": null,
@@ -7545,7 +7739,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7679,7 +7873,7 @@
       "linhas_exatas": true,
       "nome": "trigger_types",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -7759,7 +7953,7 @@
       "linhas_exatas": true,
       "nome": "user_contacts_link",
       "particao_de": null,
-      "policies": 3,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -7835,7 +8029,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 2,
+      "linhas": 3,
       "linhas_exatas": true,
       "nome": "user_ui_preferences",
       "particao_de": null,
@@ -7849,7 +8043,7 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 26,
       "linhas_exatas": true,
@@ -7877,7 +8071,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 14
+        "src": 13
       }
     },
     {
@@ -7929,9 +8123,9 @@
       }
     },
     {
-      "bytes": 5783552,
+      "bytes": 6045696,
       "citada_no_banco": true,
-      "linhas": 20671,
+      "linhas": 20703,
       "linhas_exatas": true,
       "nome": "validation_queue",
       "particao_de": null,
@@ -8047,7 +8241,7 @@
       "linhas_exatas": true,
       "nome": "weekly_reports",
       "particao_de": null,
-      "policies": 8,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -8105,9 +8299,9 @@
       }
     },
     {
-      "bytes": 56532992,
+      "bytes": 59342848,
       "citada_no_banco": true,
-      "linhas": 75443,
+      "linhas": 79575,
       "linhas_exatas": true,
       "nome": "whatsapp_messages",
       "particao_de": null,
@@ -8247,6 +8441,22 @@
         "edges": 0,
         "src": 0
       }
+    },
+    {
+      "bytes": 98304,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "xp_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
     }
   ],
   "tabelas_orfas": {
@@ -8276,6 +8486,6 @@
         "ultima_conexao": null
       }
     ],
-    "mensagens_7d": 75443
+    "mensagens_7d": 5748
   }
 }
