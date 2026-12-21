@@ -20,14 +20,14 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
-  Sparkles, Check, X, PlayCircle, History, RotateCcw, AlertTriangle, Layers, Loader2,
+  Sparkles, Check, X, PlayCircle, History, RotateCcw, AlertTriangle, Layers, Loader2, UserX,
 } from 'lucide-react';
 import {
-  useRodizioStaging, useDecidirStaging, useSugerirDistribuicao, useAplicarOnda,
-  useRodizioExecucoes, useReverterExecucao,
+  useRodizioStaging, useDecidirStaging, useSugerirDistribuicao, useSugerirDistribuicaoSemDono,
+  useSemDonoResumo, useAplicarOnda, useRodizioExecucoes, useReverterExecucao,
 } from '@/hooks/useRodizioOndas';
 import {
-  STAGING_STATUS_LABELS, EXECUCAO_TIPO_LABELS, EXECUCAO_MODO_LABELS,
+  STAGING_STATUS_LABELS, STAGING_ORIGEM_LABELS, EXECUCAO_TIPO_LABELS, EXECUCAO_MODO_LABELS,
 } from '@/types/rodizio';
 import type { RodizioFiltrosSugestao, RodizioStagingRow } from '@/types/rodizio';
 import { formatDistanceToNow, format } from 'date-fns';
@@ -76,6 +76,40 @@ function SugerirDistribuicaoForm({ onda, onDone }: { onda: number; onDone: () =>
   );
 }
 
+/** A4-002: clientes sem vendedor ficam fora do `rodizio_sugerir_distribuicao`; a sugestão deles tem RPC própria. */
+function SugerirSemDonoForm({ onda, onDone }: { onda: number; onDone: () => void }) {
+  const sugerir = useSugerirDistribuicaoSemDono();
+  const [limit, setLimit] = useState(5000);
+  const limitValido = Number.isInteger(limit) && limit >= 1 && limit <= 20000;
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Coloca no rascunho da onda {onda} os clientes ativos que estão sem vendedor. Depois aprove e aplique a onda.
+      </p>
+      {sugerir.data && (
+        <div className="rounded-lg border p-3 text-xs space-y-1 bg-muted/30">
+          <p>Sugeridos: {sugerir.data.clientes_sugeridos ?? 0}</p>
+          {sugerir.data.teto_por_closer !== undefined && <p>Teto por closer: {sugerir.data.teto_por_closer}</p>}
+          {(sugerir.data.adiados_teto ?? 0) > 0 && <p>Adiados pelo teto: {sugerir.data.adiados_teto}</p>}
+        </div>
+      )}
+      <div className="space-y-1.5">
+        <Label>Limite de clientes</Label>
+        <Input type="number" min={1} max={20000} value={limit} onChange={(e) => setLimit(Number(e.target.value))} />
+      </div>
+      <Button
+        onClick={() => sugerir.mutate({ onda, limit }, { onSuccess: onDone })}
+        disabled={!limitValido || sugerir.isPending}
+        className="w-full"
+      >
+        {sugerir.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <UserX className="h-4 w-4 mr-2" />}
+        Sugerir Clientes Sem Dono
+      </Button>
+    </div>
+  );
+}
+
 function StagingRow({ row }: { row: RodizioStagingRow }) {
   const decidir = useDecidirStaging();
   return (
@@ -86,7 +120,7 @@ function StagingRow({ row }: { row: RodizioStagingRow }) {
             <p className="text-xs font-mono text-muted-foreground truncate">Cliente: {row.customer_id}</p>
             <div className="flex items-center gap-2 flex-wrap mt-1 text-xs">
               <Badge variant="outline">{STAGING_STATUS_LABELS[row.status]}</Badge>
-              <span className="text-muted-foreground">Origem: {row.origem}</span>
+              <span className="text-muted-foreground">Origem: {STAGING_ORIGEM_LABELS[row.origem]}</span>
               {row.closer_destino_id && <span className="text-muted-foreground">Closer #{row.closer_destino_id}</span>}
               {row.sdr_destino_id && <span className="text-muted-foreground">SDR #{row.sdr_destino_id}</span>}
             </div>
@@ -229,6 +263,9 @@ export default function RoutingRulesTab() {
   const [onda, setOnda] = useState(1);
   const { data: staging = [], isLoading } = useRodizioStaging(onda);
   const [showSugerir, setShowSugerir] = useState(false);
+  const [showSemDono, setShowSemDono] = useState(false);
+  const { data: semDono } = useSemDonoResumo();
+  const elegiveisSemDono = semDono?.clientes_sem_dono_elegiveis ?? 0;
 
   const rascunhos = staging.filter((r) => r.status === 'RASCUNHO');
   const aprovados = staging.filter((r) => r.status === 'APROVADO');
@@ -259,6 +296,23 @@ export default function RoutingRulesTab() {
               <SugerirDistribuicaoForm onda={onda} onDone={() => setShowSugerir(false)} />
             </DialogContent>
           </Dialog>
+          <Dialog open={showSemDono} onOpenChange={setShowSemDono}>
+            <DialogTrigger asChild>
+              <Button size="sm" variant="outline">
+                <UserX className="h-4 w-4 mr-1" /> Sem Dono{elegiveisSemDono > 0 ? ` (${elegiveisSemDono})` : ''}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader><DialogTitle>Clientes Sem Dono — Onda {onda}</DialogTitle></DialogHeader>
+              {elegiveisSemDono === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  Nenhum cliente sem vendedor disponível para distribuição agora.
+                </p>
+              ) : (
+                <SugerirSemDonoForm onda={onda} onDone={() => setShowSemDono(false)} />
+              )}
+            </DialogContent>
+          </Dialog>
           <AplicarOndaDialog onda={onda} />
         </div>
       </div>
@@ -280,7 +334,7 @@ export default function RoutingRulesTab() {
               <CardContent className="p-8 text-center text-muted-foreground">
                 <Layers className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p className="font-medium">Nenhuma linha de staging nesta onda</p>
-                <p className="text-xs mt-1">Use "Sugerir Distribuição" para gerar propostas automaticamente.</p>
+                <p className="text-xs mt-1">Use "Sugerir Distribuição" ou "Sem Dono" para gerar propostas automaticamente.</p>
               </CardContent>
             </Card>
           )}

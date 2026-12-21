@@ -7,7 +7,8 @@ export const TIPOS_GRUPO = ["HOLDING", "COOPERATIVA_CREDITO", "COOPERATIVA_AGRO"
 /**
  * Ações administrativas de carteira/estrutura. As RPCs por trás (transfer_portfolio,
  * vincular_sdr_closer, encerrar_vinculo_sdr_closer, criar_grupo_economico, create_custom_field,
- * create_message_template) são reservadas ao service role no banco;
+ * create_message_template, carteira_materializar_empresas) são
+ * reservadas ao service role no banco;
  * a edge só as chama depois de confirmar o papel admin.
  */
 const Base = z.discriminatedUnion("acao", [
@@ -51,6 +52,8 @@ const Base = z.discriminatedUnion("acao", [
     conteudo: z.string().trim().min(5).max(4000),
     tipo: z.enum(["whatsapp", "email", "call", "meeting", "note"]),
   }),
+  // A4-002: RPC reservada ao service role que cria a linha de carteira das empresas sem `customers`.
+  z.object({ acao: z.literal("materializar_empresas_sem_cadastro") }),
 ]);
 
 // zod 3: discriminatedUnion só aceita ZodObject; as regras entre campos ficam aqui.
