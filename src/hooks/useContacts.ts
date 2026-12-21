@@ -116,6 +116,9 @@ const CONTACT_LISTING_SELECT = [
   'notes'
 ].join(',');
 
+/** Colunas da busca: o sufixo `_unaccent` e a marca de busca normalizada do proxy. */
+const COLUNAS_BUSCA = ['full_name_unaccent', 'first_name_unaccent', 'last_name_unaccent', 'email_unaccent', 'role_title_unaccent'];
+
 async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
   const filters: NonNullable<Parameters<typeof queryExternalData>[0]['filters']> = [
     { type: 'is', column: 'deleted_at', value: null },
@@ -127,7 +130,9 @@ async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
   const { data, count, error } = await queryExternalData<unknown>({
     table: 'contacts',
     select: CONTACT_LISTING_SELECT,
-    ...(busca && !companyId ? { search: { term: busca, columns: ['full_name', 'first_name', 'last_name', 'email', 'role_title'], matchAllTerms: true } } : {}),
+    // FRON-052: a busca roda no servidor sem acento (Joao encontra Joao e João) e
+    // vale tambem dentro de uma empresa.
+    ...(busca ? { search: { term: busca, columns: COLUNAS_BUSCA, matchAllTerms: true, unaccent: true } } : {}),
     order: { column: 'updated_at', ascending: false },
     range: { from: page * PAGE_SIZE, to: (page + 1) * PAGE_SIZE - 1 },
     filters,

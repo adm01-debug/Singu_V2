@@ -15,6 +15,8 @@ interface ExternalQueryOptions {
     term: string;
     columns: string[];
     matchAllTerms?: boolean;
+    /** Busca sem acento: cada coluna precisa chegar como `<coluna>_unaccent`. */
+    unaccent?: boolean;
   };
   order?: {
     column: string;
