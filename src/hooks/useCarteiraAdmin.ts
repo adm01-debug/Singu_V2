@@ -10,7 +10,8 @@ export type AcaoCarteira =
   | { acao: 'encerrar_vinculo_sdr_closer'; sdr_id: number; closer_id: number }
   | { acao: 'criar_grupo_economico'; nome: string; tipo: TipoGrupo; descricao?: string }
   | { acao: 'criar_campo_personalizado'; entidade: EntidadeCampo; nome_campo: string; rotulo: string; tipo: TipoCampo; opcoes?: string[]; obrigatorio?: boolean }
-  | { acao: 'criar_modelo_mensagem'; nome: string; conteudo: string; tipo: TipoModelo };
+  | { acao: 'criar_modelo_mensagem'; nome: string; conteudo: string; tipo: TipoModelo }
+  | { acao: 'materializar_empresas_sem_cadastro' };
 
 export const TIPOS_GRUPO = {
   HOLDING: 'Holding', COOPERATIVA_CREDITO: 'Cooperativa de crédito', COOPERATIVA_AGRO: 'Cooperativa agro', REDE_FRANQUIAS: 'Rede de franquias',
