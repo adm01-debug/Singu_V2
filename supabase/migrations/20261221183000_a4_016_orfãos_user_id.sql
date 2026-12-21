@@ -75,16 +75,31 @@ BEGIN
       AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
   END IF;
 
-  -- 3. Empresas: user_id é coluna legada sem caminho de escrita. Os 3.606 valores apontam para
-  --    contas apagadas e, por isso, o que não existir em auth.users é solto (NULL). A empresa
-  --    não perde nada: continua visível na carteira do SDR pelo customers.vendedor_id.
+  -- 2b. Oportunidades: 1 deal ("Projeto Brindes 2026") aponta para a mesma conta apagada.
+  UPDATE public.deals d
+  SET user_id = v_novo_dono
+  WHERE d.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = d.user_id);
+
+  -- 3. Empresas: user_id é coluna legada (nenhum INSERT do app a grava) mas ainda define escopo
+  --    em algumas consultas do front (busca conversacional, deduplicação de contatos). Os 3.606
+  --    valores apontam para 8 contas apagadas, então cada empresa órfã passa para o dono de fato
+  --    da carteira — o vendedor em customers.vendedor_id, ou o SDR em customers.sdr_id — e só
+  --    quando não há carteira fica com o admin. Nenhuma empresa em branco.
   SELECT count(*) INTO v_empresas
   FROM public.companies co
   WHERE co.user_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
 
   UPDATE public.companies co
-  SET user_id = NULL
+  SET user_id = COALESCE(
+        (SELECT p.id
+           FROM public.customers cu
+           JOIN public.profiles p ON p.bitrix_user_id = COALESCE(cu.vendedor_id, cu.sdr_id)
+          WHERE cu.company_id = co.id
+            AND EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
+          LIMIT 1),
+        v_novo_dono)
   WHERE co.user_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
 
