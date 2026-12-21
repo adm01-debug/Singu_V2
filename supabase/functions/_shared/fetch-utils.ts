@@ -44,7 +44,7 @@ export async function fetchAI(
   opts: RequestInit = {},
   meta: { functionName?: string } = {},
 ): Promise<Response> {
-  [url, opts] = routeToOpenRouter(url, opts);
+  [url, opts] = routeToAi(url, opts);
   const started = performance.now();
   const functionName = meta.functionName ?? detectFunctionName();
   const model = extractModelFromInit(opts);
@@ -95,24 +95,18 @@ export async function fetchAI(
 
 // ---------- internal helpers ----------
 
-/** Provedor de IA: o gateway do Lovable (só existe no Lovable Cloud) foi trocado pelo OpenRouter.
- *  Chamadas ao endereço antigo seguem para o OpenRouter (compatível com OpenAI) com o modelo
- *  openRouterModel(); a chave segue em DEEPSEEK_API_KEY
- *  (nome legado, lido por cada função antes de chamar fetchAI). */
+/** Provedor de IA: DeepSeek (decisão do dono, 21/12/2026). As funções ainda chamam o endereço do
+ *  antigo gateway do Lovable; `fetchAI` redireciona aqui, com modelo e chave definidos num lugar só. */
 
-/** Modelo padrão do OpenRouter. `google/gemini-2.5-flash` foi retirado do catálogo pelo Google
- *  em nov/2026 ("no provider serves this model anymore") e derrubou toda chamada de IA do
- *  sistema; o 3.8-flash mantém contexto de 1M e custo menor que o alias `gemini-flash-latest`.
- *  Trocar aqui muda o padrão de todas as funções que não fixam modelo próprio. */
-export const DEFAULT_OPENROUTER_MODEL = 'google/gemini-3.8-flash';
+/** Modelo padrão. Só o Flash: o Pro é proibido pelo dono, por custo. */
+export const DEFAULT_AI_MODEL = 'deepseek-flash';
 
-/** Modelo efetivo da chamada. `OPENROUTER_MODEL` (secret da Edge) tem precedência: corrigir um
- *  próximo descontinuação passa a ser trocar o secret, sem deploy de código. */
-export function openRouterModel(): string {
-  const configured = envValue('OPENROUTER_MODEL')?.trim();
-  return configured || DEFAULT_OPENROUTER_MODEL;
+/** Modelo efetivo da chamada. `DEEPSEEK_MODEL` (secret da Edge) tem precedência: corrigir uma
+ *  próxima descontinuação passa a ser trocar o secret, sem deploy de código. */
+export function aiModel(): string {
+  return envValue('DEEPSEEK_MODEL')?.trim() || DEFAULT_AI_MODEL;
 }
-export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
+export const AI_CHAT_URL = 'https://api.deepseek.com/chat/completions';
 const LOVABLE_AI_URLS = new Set([
   'https://ai.gateway.lovable.dev/v1/chat/completions',
   'https://api.lovable.dev/v1/chat/completions',
@@ -128,18 +122,15 @@ export function envValue(name: string): string | undefined {
   }
 }
 
-/** Chave usada nas chamadas ao OpenRouter. As funções legadas montam
- *  `Authorization: Bearer <DEEPSEEK_API_KEY>` antes de chamar `fetchAI`; ao reescrever a URL é
- *  preciso trocar a chave junto, senão o OpenRouter responde 401. O fallback mantém o
- *  comportamento anterior enquanto `OPENROUTER_API_KEY` não estiver configurada. */
-export function openRouterKey(): string | undefined {
-  return envValue('OPENROUTER_API_KEY') ?? envValue('DEEPSEEK_API_KEY');
+/** Chave usada nas chamadas de IA. */
+export function aiKey(): string | undefined {
+  return envValue('DEEPSEEK_API_KEY');
 }
 
-/** Reescreve o `Authorization` das chamadas de IA para a chave do OpenRouter.
+/** Reescreve o `Authorization` das chamadas de IA para a chave do provedor.
  *  Sem header `Authorization` o init segue intacto — quem não autentica não ganha chave.
  *  A chave entra por parâmetro para o contrato ficar testável sem `--allow-env`. */
-export function applyOpenRouterAuth(opts: RequestInit, key: string | undefined): RequestInit {
+export function applyAiAuth(opts: RequestInit, key: string | undefined): RequestInit {
   if (!key) return opts;
   const headers = new Headers(opts.headers as HeadersInit | undefined);
   if (!headers.has('authorization')) return opts;
@@ -147,21 +138,23 @@ export function applyOpenRouterAuth(opts: RequestInit, key: string | undefined):
   return { ...opts, headers };
 }
 
-export function routeToOpenRouter(url: FetchTarget, opts: RequestInit): [FetchTarget, RequestInit] {
+export function routeToAi(url: FetchTarget, opts: RequestInit): [FetchTarget, RequestInit] {
   if (typeof url !== 'string' || !LOVABLE_AI_URLS.has(url)) return [url, opts];
-  const model = openRouterModel();
+  const model = aiModel();
   let body = opts.body;
   if (typeof body === 'string') {
     try {
       const parsed = JSON.parse(body);
       parsed.model = model;
+      // O raciocínio vem ligado por padrão no DeepSeek e é cobrado como saída.
+      parsed.thinking ??= { type: 'disabled' };
       body = JSON.stringify(parsed);
     } catch {
       // corpo não-JSON: envia como veio
     }
   }
-  const routed = applyOpenRouterAuth(opts, openRouterKey());
-  return [OPENROUTER_CHAT_URL, { ...routed, body }];
+  const routed = applyAiAuth(opts, aiKey());
+  return [AI_CHAT_URL, { ...routed, body }];
 }
 
 function detectFunctionName(): string {

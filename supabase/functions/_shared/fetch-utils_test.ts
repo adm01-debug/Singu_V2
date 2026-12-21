@@ -4,7 +4,7 @@
  * Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { fetchWithTimeout, OPENROUTER_CHAT_URL, DEFAULT_OPENROUTER_MODEL, openRouterModel, applyOpenRouterAuth, routeToOpenRouter } from "./fetch-utils.ts";
+import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi } from "./fetch-utils.ts";
 
 Deno.test("fetchWithTimeout: aborts with TimeoutError when deadline elapses", async () => {
   const ac = new AbortController();
@@ -35,23 +35,24 @@ Deno.test("fetchWithTimeout: succeeds when server responds under deadline", asyn
   await server.finished.catch(() => {});
 });
 
-Deno.test("roteamento de IA: o endereco antigo do gateway vai para o OpenRouter", () => {
+Deno.test("roteamento de IA: o endereco antigo do gateway vai para o DeepSeek", () => {
   const body = JSON.stringify({ model: "google/gemini-3-flash-preview", messages: [] });
-  const [url, init] = routeToOpenRouter("https://ai.gateway.lovable.dev/v1/chat/completions", { body });
-  assertEquals(url, OPENROUTER_CHAT_URL);
-  assertEquals(JSON.parse(init.body as string).model, DEFAULT_OPENROUTER_MODEL);
+  const [url, init] = routeToAi("https://ai.gateway.lovable.dev/v1/chat/completions", { body });
+  assertEquals(url, AI_CHAT_URL);
+  assertEquals(JSON.parse(init.body as string).model, DEFAULT_AI_MODEL);
+  assertEquals(JSON.parse(init.body as string).thinking, { type: "disabled" });
 });
 
-Deno.test("modelo padrao nao usa modelo retirado do catalogo do OpenRouter", () => {
+Deno.test("modelo padrao nao usa modelo retirado do catalogo", () => {
   // `google/gemini-2.5-flash` saiu do ar em nov/2026 e derrubou toda a IA do sistema.
-  assert(!DEFAULT_OPENROUTER_MODEL.includes("2.5-flash"));
-  assertEquals(openRouterModel(), DEFAULT_OPENROUTER_MODEL);
+  assert(!DEFAULT_AI_MODEL.includes("2.5-flash"));
+  assertEquals(aiModel(), DEFAULT_AI_MODEL);
 });
 
 Deno.test("roteamento de IA: host divergente e demais campos do corpo sao preservados", () => {
   const body = JSON.stringify({ model: "x", messages: [{ role: "user", content: "oi" }], tool_choice: "auto" });
-  const [url, init] = routeToOpenRouter("https://api.lovable.dev/v1/chat/completions", { body, method: "POST" });
-  assertEquals(url, OPENROUTER_CHAT_URL);
+  const [url, init] = routeToAi("https://api.lovable.dev/v1/chat/completions", { body, method: "POST" });
+  assertEquals(url, AI_CHAT_URL);
   assertEquals(init.method, "POST");
   const parsed = JSON.parse(init.body as string);
   assertEquals(parsed.messages.length, 1);
@@ -60,35 +61,35 @@ Deno.test("roteamento de IA: host divergente e demais campos do corpo sao preser
 
 Deno.test("roteamento de IA: URL que nao e do gateway passa intacta", () => {
   const opts = { method: "POST", body: "{}" };
-  const [url, init] = routeToOpenRouter("https://api.elevenlabs.io/v1/text-to-speech/x", opts);
+  const [url, init] = routeToAi("https://api.elevenlabs.io/v1/text-to-speech/x", opts);
   assertEquals(url, "https://api.elevenlabs.io/v1/text-to-speech/x");
   assertEquals(init, opts);
 });
 
-Deno.test("chave de IA: o Bearer legado e trocado pela chave do OpenRouter", () => {
+Deno.test("chave de IA: o Bearer legado e trocado pela chave do provedor", () => {
   const opts = {
     method: "POST",
     headers: { Authorization: "Bearer chave-legada", "Content-Type": "application/json" },
     body: "{}",
   };
-  const out = applyOpenRouterAuth(opts, "sk-or-nova");
+  const out = applyAiAuth(opts, "chave-nova");
   const headers = new Headers(out.headers as HeadersInit);
-  assertEquals(headers.get("authorization"), "Bearer sk-or-nova");
+  assertEquals(headers.get("authorization"), "Bearer chave-nova");
   assertEquals(headers.get("content-type"), "application/json");
 });
 
 Deno.test("chave de IA: Headers instanciado tambem e reescrito", () => {
   const headers = new Headers([["authorization", "Bearer legado"]]);
-  const out = applyOpenRouterAuth({ headers }, "sk-or-nova");
-  assertEquals(new Headers(out.headers as HeadersInit).get("authorization"), "Bearer sk-or-nova");
+  const out = applyAiAuth({ headers }, "chave-nova");
+  assertEquals(new Headers(out.headers as HeadersInit).get("authorization"), "Bearer chave-nova");
 });
 
 Deno.test("chave de IA: sem chave configurada nada e alterado", () => {
   const opts = { headers: { Authorization: "Bearer legado" } };
-  assertEquals(applyOpenRouterAuth(opts, undefined), opts);
+  assertEquals(applyAiAuth(opts, undefined), opts);
 });
 
 Deno.test("chave de IA: chamada sem Authorization nao ganha chave", () => {
   const opts = { headers: { "Content-Type": "application/json" } };
-  assertEquals(applyOpenRouterAuth(opts, "sk-or-nova"), opts);
+  assertEquals(applyAiAuth(opts, "chave-nova"), opts);
 });

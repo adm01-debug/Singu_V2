@@ -2,7 +2,7 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit excedido para conversational-search." });
@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
       return jsonOk({ ...cached.response, cached: true }, req);
     }
 
-    const model = openRouterModel();
+    const model = aiModel();
     // 2) Call Lovable AI gateway with tool calling
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
