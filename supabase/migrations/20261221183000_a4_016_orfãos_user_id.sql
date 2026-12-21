@@ -1,0 +1,109 @@
+-- A4-016 — Reatribui órfãos de user_id e restabelece a ligação segura com auth.users.
+--
+-- Medido em produção em 2026-12-21:
+--   companies.user_id     : 3.606 órfãos (a coluna é legado: nenhum caminho de escrita a
+--                           grava hoje, e `customers.vendedor_id` é o dono de fato da empresa)
+--   contacts.user_id      :   100 órfãos (uuid e1beebbf-…, conta apagada; 95 conversas de
+--                           WhatsApp sem empresa + 5 fichas de exemplo)
+--   interactions.user_id  :     2 órfãos (uuid d7fb1bd7-…, conta apagada; chamada e reunião
+--                           de 12/04/2026 na empresa AGUAS MINERAIS FONTES D MIRANDA LTDA,
+--                           cujo dono atual em customers é o vendedor bitrix 15)
+--
+-- As três FKs foram derrubadas pelo alinhamento de estrutura (20261216240000) justamente
+-- porque não havia ligação segura. Aqui os órfãos são reatribuídos e as FKs voltam com
+-- ON DELETE SET NULL, para que apagar uma conta no futuro apenas solte o vínculo em vez de
+-- apagar o registro de negócio (empresa, contato ou interação).
+
+DO $$
+DECLARE
+  v_contatos    integer;
+  v_interacoes  integer;
+  v_empresas    integer;
+  v_novo_dono   uuid;
+BEGIN
+  -- 1. Contatos: 95 conversas de WhatsApp apontavam para uma conta já apagada. O dono correto
+  --    é o vendedor que atende a carteira do SDR de WhatsApp (dono único do dado). Os 5 que
+  --    sobrarem sem dono (as fichas de exemplo Carlos Mendes etc.) ficam com o primeiro admin.
+  SELECT p.id INTO v_novo_dono
+  FROM public.profiles p
+  JOIN auth.users u ON u.id = p.id
+  WHERE p.id IN (SELECT ur.user_id FROM public.user_roles ur WHERE ur.role = 'admin')
+  ORDER BY p.created_at
+  LIMIT 1;
+
+  SELECT count(*) INTO v_contatos
+  FROM public.contacts c
+  WHERE c.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id);
+
+  IF v_contatos > 0 AND v_novo_dono IS NULL THEN
+    RAISE EXCEPTION 'A4-016: há % contatos órfãos e nenhum admin ativo para assumi-los', v_contatos;
+  END IF;
+
+  UPDATE public.contacts c
+  SET user_id = v_novo_dono
+  WHERE c.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id);
+
+  -- 2. Interações: 2 registros de uma conta apagada que pertencem a empresas com dono atual.
+  UPDATE public.interactions i
+  SET user_id = s.dono
+  FROM (
+    SELECT co.id AS company_id,
+           (SELECT p.id
+              FROM public.profiles p
+             WHERE p.bitrix_user_id = cu.vendedor_id
+               AND EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
+             LIMIT 1) AS dono
+      FROM public.companies co
+      JOIN public.customers cu ON cu.company_id = co.id
+  ) s
+  WHERE i.company_id = s.company_id
+    AND s.dono IS NOT NULL
+    AND i.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
+
+  SELECT count(*) INTO v_interacoes
+  FROM public.interactions i
+  WHERE i.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
+
+  IF v_interacoes > 0 AND v_novo_dono IS NOT NULL THEN
+    UPDATE public.interactions i
+    SET user_id = v_novo_dono
+    WHERE i.user_id IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
+  END IF;
+
+  -- 3. Empresas: user_id é coluna legada sem caminho de escrita. Os 3.606 valores apontam para
+  --    contas apagadas e, por isso, o que não existir em auth.users é solto (NULL). A empresa
+  --    não perde nada: continua visível na carteira do SDR pelo customers.vendedor_id.
+  SELECT count(*) INTO v_empresas
+  FROM public.companies co
+  WHERE co.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
+
+  UPDATE public.companies co
+  SET user_id = NULL
+  WHERE co.user_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
+
+  RAISE NOTICE 'A4-016: reatribuídos % contatos, % interações e soltas % empresas legadas',
+    v_contatos, v_interacoes, v_empresas;
+END $$;
+
+-- 4. Ligação segura de volta, agora sem risco de apagar negócio ao apagar a conta.
+ALTER TABLE public.contacts
+  DROP CONSTRAINT IF EXISTS contacts_user_id_fkey,
+  ADD CONSTRAINT contacts_user_id_fkey
+    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+
+ALTER TABLE public.interactions
+  DROP CONSTRAINT IF EXISTS interactions_user_id_fkey,
+  ADD CONSTRAINT interactions_user_id_fkey
+    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+
+ALTER TABLE public.companies
+  DROP CONSTRAINT IF EXISTS companies_user_id_fkey,
+  ADD CONSTRAINT companies_user_id_fkey
+    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
