@@ -28,12 +28,6 @@ const FIELDS: Record<ConnectionType, Array<{ key: string; label: string; type?: 
     { key: 'database_url', label: 'Database URL (opcional)', type: 'password', secret: true,
       placeholder: 'postgres://…' },
   ],
-  bitrix24: [
-    { key: 'portal_url', label: 'Portal URL', placeholder: 'https://suaempresa.bitrix24.com.br' },
-    { key: 'webhook_url', label: 'Webhook URL', placeholder: 'https://…/rest/1/abc123/' },
-    { key: 'client_id', label: 'Client ID (OAuth, opcional)' },
-    { key: 'client_secret', label: 'Client Secret (OAuth, opcional)', type: 'password', secret: true },
-  ],
   n8n: [
     { key: 'instance_url', label: 'URL da Instância', placeholder: 'https://meu.n8n.cloud' },
     { key: 'webhook_url', label: 'Webhook URL', placeholder: 'https://…/webhook/abc' },

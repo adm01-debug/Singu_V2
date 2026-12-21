@@ -5,7 +5,6 @@ import { useParams, Link } from 'react-router-dom';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { PageHeader } from '@/components/navigation/PageHeader';
-import { BitrixSyncButton } from '@/components/bitrix/BitrixSyncButton';
 import { queryExternalData, insertExternalData } from '@/lib/externalData';
 import { supabase } from '@/integrations/supabase/client';
 import { toTitleCase } from '@/lib/formatters';
@@ -215,10 +214,6 @@ const EmpresaDetalhe = () => {
           <PageHeader
             backFallback="/empresas"
             title={toTitleCase(company.name)}
-            actions={
-              /* MKT-045: saida para o Bitrix. Um registro por clique. */
-              <BitrixSyncButton entity="company" id={company.id} bitrixId={company.bitrix_company_id} />
-            }
           />
         </div>
         <div className="px-4 md:px-6 mt-2"><PainelCarteiraEmpresa companyId={company.id} /></div>

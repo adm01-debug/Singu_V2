@@ -10,7 +10,6 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { CarnegieQuickAccess } from '@/components/carnegie/CarnegieQuickAccess';
 import type { Contact as ContatoDominio } from '@/types';
-import { BitrixSyncButton } from '@/components/bitrix/BitrixSyncButton';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { formatContactName } from '@/lib/formatters';
 import { PageHeader } from '@/components/navigation/PageHeader';
@@ -233,8 +232,6 @@ const ContatoDetalhe = () => {
                 processing={isProcessing}
                 variant="header"
               />
-              {/* MKT-045: saida para o Bitrix. Um registro por clique. */}
-              <BitrixSyncButton entity="contact" id={contact.id} bitrixId={contact.bitrix_contact_id} />
             </div>
           }
         />

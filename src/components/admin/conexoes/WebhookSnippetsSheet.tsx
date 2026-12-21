@@ -88,12 +88,6 @@ return [{ json: { body, timestamp, idempotencyKey, signature } }];
 // X-Webhook-Idempotency-Key={{ $json.idempotencyKey }}
 // X-Lovable-Signature={{ $json.signature }}`;
 
-  const bitrix = `// Bitrix24 — Outbound Webhook
-// O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente.
-// Encaminhe o evento por uma automação/middleware que preserve o corpo bruto e adicione:
-// X-Lovable-Timestamp, X-Webhook-Idempotency-Key e X-Lovable-Signature.
-// Destino final: ${url}`;
-
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full sm:max-w-2xl overflow-hidden flex flex-col">
@@ -109,7 +103,6 @@ return [{ json: { body, timestamp, idempotencyKey, signature } }];
             <CodeExample title="JavaScript / fetch" language="typescript" code={fetchJs} />
             <CodeExample title="Python (requests)" language="python" code={python} />
             <CodeExample title="n8n — HTTP Request node" language="json" code={n8n} />
-            <CodeExample title="Bitrix24 — Outbound Webhook" language="text" code={bitrix} />
           </div>
         </ScrollArea>
       </SheetContent>
