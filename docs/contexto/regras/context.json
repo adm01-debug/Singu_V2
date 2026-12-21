@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f",
+  "sha": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 21:49 UTC",
+  "generated_at": "2026-12-21 22:32 UTC",
   "files_total": 5141,
   "code_files": 4609,
   "code_lines": 644697
@@ -497122,10 +497122,20 @@
   }
  },
  "git": {
-  "sha": "5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f",
+  "sha": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6804d38",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "5fe5ce4",
     "date": "2026-12-21",
@@ -497610,16 +497620,6 @@
      "src/lib/errorReporting.auth.test.ts",
      "src/lib/errorReporting.ts"
     ]
-   },
-   {
-    "sha": "e7c2724",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)",
-    "files": [
-     "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-     "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -497634,6 +497634,14 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -497693,14 +497701,6 @@
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
-    2
-   ],
-   [
-    "src/components/admin/adminTools.ts",
-    2
-   ],
-   [
-    "src/pages/ContatoDetalhe.tsx",
     2
    ]
   ]

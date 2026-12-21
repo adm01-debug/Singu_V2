@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5fe5ce4b2ce92cb12be7fcca2f02458b94ffd80f",
+  "commit": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
   "branch": "main",
-  "data_commit": "2026-12-21T18:36:49-03:00",
+  "data_commit": "2026-12-21T19:31:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6804d38",
+    "data": "2026-12-21",
+    "assunto": "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)"
+   },
    {
     "sha": "5fe5ce4",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "8d7ff66",
     "data": "2026-12-17",
     "assunto": "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)"
-   },
-   {
-    "sha": "a86fd13",
-    "data": "2026-12-17",
-    "assunto": "chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)"
    }
   ],
   "arquivos_mudados_7d": 353,
@@ -230,12 +230,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 8
    },
@@ -264,10 +268,6 @@
    {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
