@@ -1,9 +1,9 @@
 # docs:
 #   gatilho: so manual (workflow_dispatch) — Actions, Fix JWT proxies externas, Run workflow
-#   prova: as 23 proxies externas deployadas sem codigo no repositorio ficam com verify_jwt = false fechado, e a conferencia final sai vazia
+#   prova: as 21 proxies externas deployadas sem codigo no repositorio ficam com verify_jwt = false fechado, e a conferencia final sai vazia
 #   falha: alguma proxy nao aceitou a mudanca; o job fica vermelho e o estado final lista quem sobrou
 #   avisa: ninguem — quem disparou le o resumo do run
-# Fecha verify_jwt = false nas 23 proxies externas deployadas em
+# Fecha verify_jwt = false nas 21 proxies externas deployadas em
 # pgxfvjmuubtbowutlide mas sem código neste repositório.
 # Pré-requisito: SUPABASE_ACCESS_TOKEN cadastrado nos secrets do repo.
 # Disparo: Actions → Fix JWT proxies externas → Run workflow.
@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 
-# Escreve na API de administracao do projeto (verify_jwt das 23 proxies). Duas execucoes
+# Escreve na API de administracao do projeto (verify_jwt das 21 proxies). Duas execucoes
 # simultaneas disputariam a mesma configuracao: a segunda espera, nunca cancela a primeira
 # no meio de uma escrita.
 concurrency:
@@ -37,7 +37,7 @@ jobs:
           fi
           echo "Token presente — prosseguindo."
 
-      - name: Fechar verify_jwt nas 23 proxies
+      - name: Fechar verify_jwt nas 21 proxies
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
@@ -48,8 +48,6 @@ jobs:
           slugs=(
             bigquery-cnpj-proxy
             bigquery-proxy
-            bitrix-extract-companies
-            bitrix24-proxy
             bling-proxy
             cloudflare-proxy
             comtele-proxy
@@ -106,7 +104,7 @@ jobs:
             jq -r '[.[] | select(.verify_jwt == false) | .slug] | @tsv'
           )
           if [ -z "$still_open" ]; then
-            echo "Nenhuma — todas as 23 fechadas com sucesso."
+            echo "Nenhuma — todas as 21 fechadas com sucesso."
           else
             echo "$still_open"
             echo "::warning::Algumas funções ainda estão abertas."
