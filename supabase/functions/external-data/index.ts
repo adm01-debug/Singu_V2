@@ -15,7 +15,7 @@ import {
 } from "../_shared/tenant-guard.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { isAllowedSelectProjection } from "../_shared/select-projection.ts";
-import { buildSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
+import { buildSearchFilter, buildUnaccentSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
 import { recordQueryTelemetry } from "../_shared/query-telemetry.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 100, message: "Rate limit exceeded for external data. Please wait." });
@@ -310,7 +310,11 @@ Deno.serve(async (req) => {
       const searchColumns = Array.isArray(searchConfig?.columns)
         ? searchConfig.columns.slice(0, 10)
         : [];
-      if (!searchColumns.every(isSafeIdentifier)) {
+      // FRON-052: `<coluna>_unaccent` pede a busca normalizada no banco; o nome real
+      // sai do sufixo, entao a coluna continua validada como identificador simples.
+      const searchUnaccent = searchConfig?.unaccent === true;
+      if (!searchColumns.every(c => isSafeIdentifier(c) &&
+        (!searchUnaccent || (c.endsWith('_unaccent') && isSafeIdentifier(c.slice(0, -9)) && c.length > 9)))) {
         return jsonError('Invalid search column', 400, req);
       }
       const orderConfigs = parseQueryOrder(order);
@@ -342,7 +346,10 @@ Deno.serve(async (req) => {
           searchConfig.term.trim() &&
           searchColumns.length > 0
         ) {
-          query = query.or(buildSearchFilter(searchConfig.term, searchColumns, searchConfig.matchAllTerms === true));
+          // FRON-052: com { unaccent: true } o filtro normaliza a coluna no banco e
+          // "Joao" encontra "João". Sem a flag o proxy mantem o ilike antigo.
+          const buildFilter = searchUnaccent ? buildUnaccentSearchFilter : buildSearchFilter;
+          query = query.or(buildFilter(searchConfig.term, searchColumns, searchConfig.matchAllTerms === true));
         }
 
         // Allowlist of safe PostgREST filter methods — prevents method injection
