@@ -13,6 +13,9 @@ import type {
   RodizioFiltrosSugestao,
   RodizioAplicarOndaResult,
   RodizioSugerirDistribuicaoResult,
+  RodizioSugerirSemDonoResult,
+  SemDonoResumo,
+  MaterializarEmpresasResult,
   RodizioReverterResult,
   ExecucaoModo,
   StagingStatus,
@@ -27,6 +30,7 @@ import type {
 
 const STAGING_KEY_BASE = ['rodizio-staging'];
 const EXECUCOES_KEY = ['rodizio-execucoes'];
+const SEM_DONO_RESUMO_KEY = ['carteira-sem-dono-resumo'];
 
 /* ─── Staging por onda ─── */
 
@@ -47,7 +51,7 @@ export function useRodizioStaging(onda: number) {
       }
       return (data ?? []).map(row => ({
         ...row,
-        origem: z.enum(['MANUAL', 'SUGESTAO_MOTOR', 'IMPORT_CSV']).parse(row.origem),
+        origem: z.enum(['MANUAL', 'SUGESTAO_MOTOR', 'IMPORT_CSV', 'SUGESTAO_SEM_DONO']).parse(row.origem),
         status: z.enum(['RASCUNHO', 'APROVADO', 'APLICADO', 'REJEITADO']).parse(row.status),
       }));
     },
@@ -102,6 +106,75 @@ export function useSugerirDistribuicao() {
     onError: (err) => {
       logger.error('[SugerirDistribuicao]', err);
       toast.error(parseApiError(err, 'Erro ao sugerir distribuição'));
+    },
+  });
+}
+
+/** A4-002: clientes sem vendedor nunca entram no `rodizio_sugerir_distribuicao`; esta RPC e dedicada a eles. */
+export function useSugerirDistribuicaoSemDono() {
+  const qc = useQueryClient();
+  const { data: appUserId } = useAppUserId();
+
+  return useMutation({
+    mutationFn: async ({ onda, limit }: { onda: number; limit?: number }) =>
+      callRodizioRpc<RodizioSugerirSemDonoResult>('rodizio_sugerir_distribuicao_sem_dono', {
+        p_onda: onda,
+        p_limit: limit ?? 5000,
+        p_criado_por_id: appUserId ?? null,
+      }),
+    onSuccess: (result, vars) => {
+      qc.invalidateQueries({ queryKey: [...STAGING_KEY_BASE, vars.onda] });
+      qc.invalidateQueries({ queryKey: SEM_DONO_RESUMO_KEY });
+      if (result.status !== 'success') {
+        toast.error(result.message ?? 'Erro ao sugerir distribuição dos clientes sem dono');
+        return;
+      }
+      toast.success(`Sugestão gerada para ${result.clientes_sugeridos ?? 0} cliente(s) sem dono`);
+      if ((result.adiados_teto ?? 0) > 0) {
+        toast.info(`${result.adiados_teto} cliente(s) ficaram para depois: os closers da onda atingiram o teto por closer`);
+      }
+    },
+    onError: (err) => {
+      logger.error('[SugerirDistribuicaoSemDono]', err);
+      toast.error(parseApiError(err, 'Erro ao sugerir distribuição dos clientes sem dono'));
+    },
+  });
+}
+
+export function useSemDonoResumo() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: [...SEM_DONO_RESUMO_KEY, user?.id],
+    queryFn: () => callRodizioRpc<SemDonoResumo>('carteira_sem_dono_resumo'),
+    enabled: !!user,
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+}
+
+/** A4-002: cria a linha em `customers` das empresas ativas que ainda nao tem carteira (via edge admin). */
+export function useMaterializarEmpresasSemCadastro() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (): Promise<MaterializarEmpresasResult> => {
+      const { data, error } = await supabase.functions.invoke('carteira-admin', {
+        body: { acao: 'materializar_empresas_sem_cadastro' },
+      });
+      if (error) throw error;
+      const resultado = (data as { resultado?: MaterializarEmpresasResult } | null)?.resultado;
+      if (!resultado || resultado.success === false) throw new Error(resultado?.message ?? 'Operação recusada');
+      return resultado;
+    },
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: SEM_DONO_RESUMO_KEY });
+      qc.invalidateQueries({ queryKey: ['companies'] });
+      toast.success(`${r.clientes_criados ?? 0} empresa(s) agora têm carteira`);
+      if ((r.falhas ?? 0) > 0) toast.error(`${r.falhas} empresa(s) não foram criadas — pode tentar de novo`);
+      if ((r.pendentes ?? 0) > 0) toast.info(`Ainda faltam ${r.pendentes} empresa(s): clique de novo para continuar`);
+    },
+    onError: (err) => {
+      logger.error('[MaterializarEmpresas]', err);
+      toast.error(parseApiError(err, 'Erro ao criar a carteira das empresas'));
     },
   });
 }

@@ -21,11 +21,15 @@ export type RodizioRpc =
   | 'rodizio_aprovar_bloqueio'
   | 'rodizio_reverter_execucao'
   | 'rodizio_closer_executar'
-  | 'rodizio_sdr_executar';
+  | 'rodizio_sdr_executar'
+  | 'rodizio_sugerir_distribuicao_sem_dono';
+
+/** RPCs de carteira (A4-002) fora dos tipos gerados; a de resumo e chamavel pelo admin no front. */
+export type CarteiraRpc = 'carteira_sem_dono_resumo';
 
 /** `supabase.rpc(...)` para as RPCs do rodízio ainda fora dos tipos gerados. */
 export async function callRodizioRpc<T = unknown>(
-  fn: RodizioRpc,
+  fn: RodizioRpc | CarteiraRpc,
   args?: Record<string, unknown>,
 ): Promise<T> {
   const { data, error } = await (
