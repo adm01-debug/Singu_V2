@@ -70,9 +70,9 @@ BEGIN
   -- 2. pedido formalizado
   INSERT INTO public.evento_inbox(evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES
     (ev_ped, 'pedido.formalizado', 'Promo_Champions_V2.1', now(),
-     jsonb_build_object('champions_pedido_id', 'PED-PROVA-1', 'gifts_orcamento_id', 'ORC-PROVA-1',
-       'singu_empresa_id', emp_a, 'singu_contato_id', cont_a),
-     jsonb_build_object('formalizado_em', now()::text, 'valor_total', 1400));
+     jsonb_build_object('champions_pedido_id', 'PED-PROVA-1', 'singu_empresa_id', emp_a, 'singu_contato_id', cont_a),
+     jsonb_build_object('numero', 'PED-0001', 'meio', 'email_link', 'formalizado_em', now()::text, 'valor_total', 1400,
+       'gifts_orcamento_id', 'ORC-PROVA-1'));
   SELECT * INTO v FROM public.customer_purchases WHERE origem = 'ERP' AND origem_pedido_id = 'PED-PROVA-1';
   IF NOT FOUND OR v.company_id <> emp_a OR v.contact_id IS DISTINCT FROM cont_a OR v.valor <> 1400 THEN
     RAISE EXCEPTION 'pedido.formalizado não virou compra ligada à empresa e ao contato';
