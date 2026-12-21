@@ -39,7 +39,7 @@ export function lerRespostaTriagem(conteudo: unknown): RespostaTriagem | null {
   if (typeof conteudo !== 'string') return null;
   let bruto: unknown;
   try {
-    bruto = JSON.parse(conteudo.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
+    bruto = JSON.parse(conteudo.trim().replace(/^```(?:json)?/, '').replace(/```$/, ''));
   } catch {
     return null;
   }
