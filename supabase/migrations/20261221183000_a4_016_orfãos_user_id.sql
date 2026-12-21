@@ -116,18 +116,49 @@ BEGIN
     v_contatos, v_interacoes, v_empresas;
 END $$;
 
--- 4. Ligação segura de volta, agora sem risco de apagar negócio ao apagar a conta.
-ALTER TABLE public.contacts
-  DROP CONSTRAINT IF EXISTS contacts_user_id_fkey,
-  ADD CONSTRAINT contacts_user_id_fkey
-    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+-- 4. Trava: a partir daqui o banco não aceita mais um vínculo com conta inexistente. Em vez de
+--    uma FK física (validar a FK contra auth.users travou o banco por mais de 5 min na medição
+--    de 2026-12-21), a checagem é feita no momento da escrita, barata para as linhas novas.
+CREATE OR REPLACE FUNCTION public.user_id_existente()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_catalog'
+AS $function$
+DECLARE
+  v_id uuid := NEW.user_id;
+BEGIN
+  IF v_id IS NULL THEN
+    RETURN NEW;
+  END IF;
+  IF TG_OP = 'UPDATE' AND v_id IS NOT DISTINCT FROM OLD.user_id THEN
+    RETURN NEW;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = v_id) THEN
+    RAISE EXCEPTION 'user_id % nao corresponde a uma conta existente', v_id
+      USING ERRCODE = '23503';
+  END IF;
+  RETURN NEW;
+END $function$;
 
-ALTER TABLE public.interactions
-  DROP CONSTRAINT IF EXISTS interactions_user_id_fkey,
-  ADD CONSTRAINT interactions_user_id_fkey
-    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+DROP TRIGGER IF EXISTS tr_user_id_existente ON public.contacts;
+CREATE TRIGGER tr_user_id_existente
+  BEFORE INSERT OR UPDATE OF user_id ON public.contacts
+  FOR EACH ROW EXECUTE FUNCTION public.user_id_existente();
 
-ALTER TABLE public.companies
-  DROP CONSTRAINT IF EXISTS companies_user_id_fkey,
-  ADD CONSTRAINT companies_user_id_fkey
-    FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+DROP TRIGGER IF EXISTS tr_user_id_existente ON public.interactions;
+CREATE TRIGGER tr_user_id_existente
+  BEFORE INSERT OR UPDATE OF user_id ON public.interactions
+  FOR EACH ROW EXECUTE FUNCTION public.user_id_existente();
+
+DROP TRIGGER IF EXISTS tr_user_id_existente ON public.companies;
+CREATE TRIGGER tr_user_id_existente
+  BEFORE INSERT OR UPDATE OF user_id ON public.companies
+  FOR EACH ROW EXECUTE FUNCTION public.user_id_existente();
+
+DROP TRIGGER IF EXISTS tr_user_id_existente ON public.deals;
+CREATE TRIGGER tr_user_id_existente
+  BEFORE INSERT OR UPDATE OF user_id ON public.deals
+  FOR EACH ROW EXECUTE FUNCTION public.user_id_existente();
+
+COMMENT ON FUNCTION public.user_id_existente() IS
+  'A4-016: impede gravar user_id de conta inexistente em contacts, interactions, companies e deals (no lugar das FKs derrubadas em 20261216240000).';
