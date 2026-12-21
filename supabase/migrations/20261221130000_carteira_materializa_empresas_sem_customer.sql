@@ -2,46 +2,10 @@
 -- nao entra no rodizio (que so le `customers`), nao aparece na carga do vendedor e nunca recebe dono.
 -- `fn_carteira_minhas_empresas()` ja resolve o escopo do vendedor por `customers.vendedor_id`,
 -- entao materializar a linha basta para a empresa passar a ser distribuivel e visivel.
-
-CREATE OR REPLACE FUNCTION public.carteira_materializar_empresas(p_limite integer DEFAULT NULL)
-RETURNS jsonb
-LANGUAGE plpgsql
-SET search_path TO 'public', 'pg_catalog'
-AS $function$
-DECLARE
-  v_criados integer;
-BEGIN
-  IF auth.uid() IS NOT NULL THEN
-    RAISE EXCEPTION 'Esta funcao e reservada ao service role'
-      USING ERRCODE = 'insufficient_privilege';
-  END IF;
-
-  WITH criadas AS (
-    -- `origem_cadastro` so aceita NULL ou 'CADASTRO_VENDEDOR' (customers_origem_cadastro_check);
-    -- o cliente nasce sem vendedor e a origem fica nula ate a distribuicao.
-    INSERT INTO public.customers (company_id)
-    SELECT c.id
-      FROM public.companies c
-     WHERE c.status = 'ativo'
-       AND c.deleted_at IS NULL
-       AND NOT EXISTS (SELECT 1 FROM public.customers cu WHERE cu.company_id = c.id)
-     ORDER BY c.created_at
-     LIMIT p_limite
-    ON CONFLICT DO NOTHING
-    RETURNING 1
-  )
-  SELECT count(*) INTO v_criados FROM criadas;
-
-  RETURN jsonb_build_object('success', true, 'clientes_criados', v_criados);
-END;
-$function$;
-
-REVOKE ALL ON FUNCTION public.carteira_materializar_empresas(integer) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.carteira_materializar_empresas(integer) FROM anon, authenticated;
-
-COMMENT ON FUNCTION public.carteira_materializar_empresas(integer) IS
-  'Cria o registro de carteira (customers) para empresas ativas que ainda nao tem um. Sem isso a empresa fica fora do rodizio e sem dono (A4-002).';
-
+--
+-- `carteira_materializar_empresas` (materializacao em lotes) esta em
+-- `20261221132000_sync_company_type_flags_guarda.sql`, junto com a correcao do trigger que
+-- tornava a operacao lenta demais para rodar em producao.
 CREATE OR REPLACE FUNCTION public.rodizio_sugerir_distribuicao_sem_dono(
   p_onda integer,
   p_limit integer DEFAULT 5000,
