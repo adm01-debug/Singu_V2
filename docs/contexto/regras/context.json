@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "dbe2676134724b06e19cb3a3c0584efb77413b37",
+  "sha": "23c9cc60850ef265d313c000b27df34dcc625eb3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 11:50 UTC",
+  "generated_at": "2026-12-21 13:26 UTC",
   "files_total": 5129,
   "code_files": 4599,
   "code_lines": 643770
@@ -496793,10 +496793,19 @@
   }
  },
  "git": {
-  "sha": "dbe2676134724b06e19cb3a3c0584efb77413b37",
+  "sha": "23c9cc60850ef265d313c000b27df34dcc625eb3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "23c9cc6",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
    {
     "sha": "dbe2676",
     "date": "2026-12-21",
@@ -497248,15 +497257,6 @@
     "files": [
      "supabase/migrations/20261216235000_alinha_permissoes_com_a_producao.sql"
     ]
-   },
-   {
-    "sha": "600e227",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(banco): alinha as policies de RLS de 469 tabelas com a produção (#880)",
-    "files": [
-     "supabase/migrations/20261216234000_alinha_policies_com_a_producao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -497317,6 +497317,10 @@
     2
    ],
    [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
+   ],
+   [
     "scripts/migration/functions/deploy-all.sh",
     1
    ],
@@ -497334,10 +497338,6 @@
    ],
    [
     "src/components/bitrix/BitrixSyncButton.tsx",
-    1
-   ],
-   [
-    "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
     1
    ]
   ]

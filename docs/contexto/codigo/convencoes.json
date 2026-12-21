@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
    "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
    "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)",
    "chore: inventario do estado real [auto] (#912)",
-   "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)",
-   "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)"
+   "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)"
   ]
  },
  "pr_template": null,

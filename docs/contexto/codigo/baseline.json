@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbe2676134724b06e19cb3a3c0584efb77413b37",
+  "commit": "23c9cc60850ef265d313c000b27df34dcc625eb3",
   "branch": "main",
-  "data_commit": "2026-12-21T08:49:20-03:00",
+  "data_commit": "2026-12-21T10:14:41-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "23c9cc6",
+    "data": "2026-12-21",
+    "assunto": "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)"
+   },
    {
     "sha": "dbe2676",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "0dc6045",
     "data": "2026-12-16",
     "assunto": "test(rls): fixture de RPCs se declara pulada quando deals.titulo e NOT NULL (#888)"
-   },
-   {
-    "sha": "c56ecd0",
-    "data": "2026-12-16",
-    "assunto": "docs(auditoria): corrige pendencias falsas da auditoria de branches (#886)"
    }
   ],
-  "arquivos_mudados_7d": 372,
+  "arquivos_mudados_7d": 355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 186
+    "mudancas": 185
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 8
    },
@@ -266,15 +262,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/pageTitles.ts",
     "mudancas": 6
    }
   ],
