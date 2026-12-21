@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a61fbc075b6efcabd226598dfa154a1c8d57db9` (2026-12-21T11:41:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cff1a38320895a2c19556ad7c2b7b691d2908622` (2026-12-21T12:43:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2828), SQL (1544), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2828), SQL (1546), Markdown (195), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5023 |
+| arquivos_total | 5025 |
 | arquivos_codigo | 3058 |
 | linhas_codigo | 530135 |
 | rotas | 161 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 523 |
 | edge_functions | 121 |
 | tabelas | 595 |
-| migrations | 1322 |
+| migrations | 1324 |
 | cron_jobs | 66 |
 | testes | 521 |
 | workflows | 14 |
@@ -537,13 +537,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36519 nós · 59055 arestas · 3794 comunidades · grafo do commit `8a61fbc0`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), lucide-react (466), sonner (400), Iniciado e parado no meio (360) (360), react (344), ref_lib (336), functions/_shared/auth.ts (332), ref_hooks (312), framer-motion (296), date-fns (268), Planejado, nunca iniciado (263) (264)
+- 36525 nós · 59059 arestas · 3819 comunidades · grafo do commit `cff1a383`
+- comunidades maiores: @tanstack/react-query (772), Implementado OK (729) (730), ref_hooks (725), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (365), functions/_shared/auth.ts (360), Iniciado e parado no meio (360) (360), framer-motion (337), ref_types (321), react-router-dom (290), date-fns (289), ref_components (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (26)
+- .github/workflows/ci.yml (27)
 - scripts/automation.config.json (19)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - docs/qa/security-definer-audit.md (12)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `cff1a38` feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)
 - 2026-12-21 `8a61fbc` docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)
 - 2026-12-21 `59f0812` feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)
 - 2026-12-21 `23c9cc6` ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `8d7ff66` docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)
 - 2026-12-17 `a86fd13` chore: remove 84 exports mortos de src/data, src/lib, src/domain e src/config (#903)
 - 2026-12-17 `4f6894b` feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)
-- 2026-12-17 `85a75de` fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

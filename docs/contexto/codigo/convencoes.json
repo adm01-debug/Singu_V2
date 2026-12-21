@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)",
    "docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)",
    "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)",
    "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
-   "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
-   "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)"
+   "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)"
   ]
  },
  "pr_template": null,

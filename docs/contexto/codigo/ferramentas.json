@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2828)",
-   "SQL (1544)",
+   "SQL (1546)",
    "Markdown (195)",
    "Shell (155)",
    "JavaScript (150)",
@@ -188,6 +188,7 @@
     "scripts/check-promo-tarefas.mjs",
     "scripts/ci/banco-descartavel.sh",
     "scripts/migration/functions/secrets-leak-scan.sh",
+    "scripts/migration/verify/psql-com-retry.sh",
     "scripts/migration/verify/psql-com-retry_test.sh"
    ],
    "npm_scripts": [
