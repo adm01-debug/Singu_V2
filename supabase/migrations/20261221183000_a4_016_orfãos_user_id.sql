@@ -9,6 +9,13 @@
 --                           de 12/04/2026 na empresa AGUAS MINERAIS FONTES D MIRANDA LTDA,
 --                           cujo dono atual em customers é o vendedor bitrix 15)
 --
+--
+-- Depois da entrega, uma conta apagada entre a migration e o uso deixa linhas órfãs que
+-- continuam visíveis como órfãs (nada é apagado nem escondido). A conta e1beebbf-… tinha
+-- configuração própria em compatibility_settings e health_alert_settings criada pelo seed
+-- 20261207430000; as linhas ficam preservadas como histórico e voltam a funcionar se a conta
+-- retornar com o mesmo id.
+--
 -- As FKs foram derrubadas pelo alinhamento de estrutura (20261216240000) justamente porque não
 -- havia ligação segura. Aqui os órfãos são reatribuídos e a trava volta por trigger de escrita:
 -- uma FK física faria o banco varrer auth.users em cada carga em massa (medido em 21/12/2026:
