@@ -27,6 +27,9 @@ function chamada(a: Acao): { fn: string; args: Record<string, unknown> } {
       } };
     case "criar_modelo_mensagem":
       return { fn: "create_message_template", args: { p_name: a.nome, p_content: a.conteudo, p_type: a.tipo } };
+    case "materializar_empresas_sem_cadastro":
+      // Lote default de 500: 10.861 linhas de uma vez estouram o statement_timeout de 2 min.
+      return { fn: "carteira_materializar_empresas", args: { p_limite: 500 } };
   }
 }
 
