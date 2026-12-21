@@ -120,6 +120,14 @@ BEGIN
   ASSERT (SELECT company_id = v_forn AND NOT ('cadastro_pendente' = ANY (tags)) FROM public.contacts WHERE id = v_c2),
          'confirmacao nao ligou a empresa';
 
+  -- Contato pendente criado pela tela tambem abre a triagem, com a permissao do proprio usuario.
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.contacts (user_id, first_name, source, tags)
+  VALUES (v_dono, 'Prova Tela', 'MANUAL', ARRAY['cadastro_pendente']) RETURNING id INTO v_sec;
+  RESET ROLE;
+  ASSERT EXISTS (SELECT 1 FROM public.cadastro_triagem WHERE contact_id = v_sec AND origem = 'outro'),
+         'contato pendente criado pela tela nao abriu a triagem';
+
   -- Papel da IA contra o da empresa: nunca aplica sozinho.
   UPDATE public.cadastro_triagem SET status = 'aguardando' WHERE contact_id = v_c2;
   ASSERT public.triagem_registrar(v_c2, '{"papeis":["cliente"],"confianca":"alta"}', v_agora) = 'sugerido',

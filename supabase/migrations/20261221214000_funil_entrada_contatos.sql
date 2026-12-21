@@ -53,13 +53,17 @@ CREATE INDEX IF NOT EXISTS cadastro_triagem_company_idx ON public.cadastro_triag
 
 ALTER TABLE public.cadastro_triagem ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.cadastro_triagem FROM PUBLIC, anon, authenticated;
-GRANT SELECT, UPDATE ON TABLE public.cadastro_triagem TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.cadastro_triagem TO authenticated;
 GRANT ALL ON TABLE public.cadastro_triagem TO service_role;
 
 -- Quem enxerga o contato enxerga a triagem dele: a RLS de contacts decide.
 DROP POLICY IF EXISTS cadastro_triagem_select ON public.cadastro_triagem;
 CREATE POLICY cadastro_triagem_select ON public.cadastro_triagem FOR SELECT TO authenticated
   USING (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id));
+DROP POLICY IF EXISTS cadastro_triagem_insert ON public.cadastro_triagem;
+CREATE POLICY cadastro_triagem_insert ON public.cadastro_triagem FOR INSERT TO authenticated
+  WITH CHECK (EXISTS (SELECT 1 FROM public.contacts c
+                  WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid())));
 DROP POLICY IF EXISTS cadastro_triagem_update ON public.cadastro_triagem;
 CREATE POLICY cadastro_triagem_update ON public.cadastro_triagem FOR UPDATE TO authenticated
   USING (EXISTS (SELECT 1 FROM public.contacts c
@@ -71,7 +75,6 @@ CREATE POLICY cadastro_triagem_update ON public.cadastro_triagem FOR UPDATE TO a
 CREATE OR REPLACE FUNCTION public.trg_contacts_abre_triagem()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $fn$
 BEGIN
