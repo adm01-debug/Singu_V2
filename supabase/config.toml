@@ -20,13 +20,6 @@ verify_jwt = false
 # da UI) e service-role (crons); a própria função separa os dois casos.
 verify_jwt = false
 
-[functions.bitrix-outbound]
-# MKT-045: a propria function valida o JWT com withAuth(), como as demais daqui.
-verify_jwt = false
-
-[functions.bitrix24-webhook]
-verify_jwt = false
-
 [functions.check-health-alerts]
 verify_jwt = false
 
@@ -46,9 +39,6 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.deal-room-buyer-view]
-verify_jwt = false
-
-[functions.evolution-bitrix-connector]
 verify_jwt = false
 
 # RB-004: recebedor generico do barramento de eventos (copia vendor do kit

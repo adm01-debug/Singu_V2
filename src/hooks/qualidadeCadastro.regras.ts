@@ -6,7 +6,6 @@ import { ErroDeRegra } from '@/lib/erroDeRegra';
  */
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const INT4_MAX = 2147483647;
 
 /** contacts.apelido é varchar(100): acima disso o banco estoura com 22001. */
 export const APELIDO_MAX = 100;
@@ -78,22 +77,18 @@ export function montarLoteApelidos(linhas: ReadonlyArray<ItemApelido>): ItemApel
   return [...porId.values()];
 }
 
-export type ItemBitrix = {
-  bitrix_id: number;
-  apelido: string;
-};
-
-export interface ResultadoLeituraBitrix {
-  itens: ItemBitrix[];
+export interface ResultadoLeituraApelidos {
+  itens: ItemApelido[];
   erros: string[];
 }
 
 /**
- * Lê o texto colado ("bitrix_id;apelido" por linha; aceita ; , ou tab). O banco faz cast para
- * integer e derruba o lote inteiro com id inválido, por isso cada linha é validada aqui.
+ * Lê o texto colado ("id;apelido" por linha; aceita ; , ou tab). O id é o código (UUID) interno
+ * do contato em contacts.id; o banco derruba o lote inteiro com id inválido, por isso cada linha
+ * é validada aqui.
  */
-export function lerApelidosBitrix(texto: string): ResultadoLeituraBitrix {
-  const itens = new Map<number, ItemBitrix>();
+export function lerApelidosParaImportacao(texto: string): ResultadoLeituraApelidos {
+  const itens = new Map<string, ItemApelido>();
   const erros: string[] = [];
   const linhas = texto.split(/\r?\n/);
   linhas.forEach((bruta, indice) => {
@@ -108,13 +103,8 @@ export function lerApelidosBitrix(texto: string): ResultadoLeituraBitrix {
     const idTexto = linha.slice(0, corte).trim();
     const apelido = linha.slice(corte + 1).trim();
     if (/^id$/i.test(idTexto)) return; // cabeçalho
-    if (!/^\d+$/.test(idTexto)) {
-      erros.push(`Linha ${n}: o id do Bitrix deve ser um número inteiro.`);
-      return;
-    }
-    const id = Number(idTexto);
-    if (id < 1 || id > INT4_MAX) {
-      erros.push(`Linha ${n}: id do Bitrix fora do intervalo permitido.`);
+    if (!UUID_RE.test(idTexto)) {
+      erros.push(`Linha ${n}: o id do contato deve ser o código UUID do cadastro.`);
       return;
     }
     if (!apelido) {
@@ -125,7 +115,8 @@ export function lerApelidosBitrix(texto: string): ResultadoLeituraBitrix {
       erros.push(`Linha ${n}: apelido acima de ${APELIDO_MAX} caracteres.`);
       return;
     }
-    itens.set(id, { bitrix_id: id, apelido });
+    const id = idTexto.toLowerCase();
+    itens.set(id, { id, apelido });
   });
   const lista = [...itens.values()];
   if (lista.length > LOTE_MAX) {
@@ -134,8 +125,8 @@ export function lerApelidosBitrix(texto: string): ResultadoLeituraBitrix {
   return { itens: lista, erros };
 }
 
-export function validarImportacaoBitrix(texto: string): ItemBitrix[] {
-  const { itens, erros } = lerApelidosBitrix(texto);
+export function validarImportacaoApelidos(texto: string): ItemApelido[] {
+  const { itens, erros } = lerApelidosParaImportacao(texto);
   if (erros.length > 0) throw new ErroDeRegra(erros[0]);
   if (itens.length === 0) throw new ErroDeRegra('Cole ao menos uma linha "id;apelido".');
   return itens;

@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ApelidosCard } from '@/components/qualidade-cadastro/ApelidosCard';
-import { ImportarApelidosBitrixCard } from '@/components/qualidade-cadastro/ImportarApelidosBitrixCard';
+import { ImportarApelidosCard } from '@/components/qualidade-cadastro/ImportarApelidosCard';
 import { RedesSociaisCard } from '@/components/qualidade-cadastro/RedesSociaisCard';
 import { EmpresaCard } from '@/components/qualidade-cadastro/EmpresaCard';
 import { ContatoInteligenciaCard } from '@/components/qualidade-cadastro/ContatoInteligenciaCard';
@@ -30,7 +30,7 @@ export default function QualidadeCadastro() {
         </TabsList>
         <TabsContent value="apelidos" className="space-y-4">
           <ApelidosCard />
-          <ImportarApelidosBitrixCard />
+          <ImportarApelidosCard />
         </TabsContent>
         <TabsContent value="redes">
           <RedesSociaisCard />
