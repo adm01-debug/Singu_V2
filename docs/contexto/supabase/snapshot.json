@@ -208526,9 +208526,13 @@
             {
               "file": "supabase/migrations/20261216220000_carteira_visibilidade_do_vendedor.sql",
               "hits": 21
+            },
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -209445,8 +209449,13 @@
       {
         "args": "p_evento evento_inbox",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_reprocessar",
@@ -209478,8 +209487,13 @@
       {
         "args": "p_evento evento_inbox",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar"
@@ -209510,8 +209524,13 @@
       {
         "args": "p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232298,7 +232317,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 130,
+          "code_total_files": 131,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -232723,13 +232742,8 @@
       {
         "args": "p_dados jsonb",
         "callers": {
-          "code": [
-            {
-              "file": "src/hooks/useQualidadeCadastro.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238271,9 +238285,13 @@
             {
               "file": "supabase/migrations/20260926013000_t221_fecha_write_customers_contact_company_phones_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar"
@@ -243129,13 +243147,8 @@
       {
         "args": "p_company_id uuid, p_bitrix_id integer",
         "callers": {
-          "code": [
-            {
-              "file": "src/hooks/useRodizioAcoes.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -244209,8 +244222,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
