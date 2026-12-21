@@ -173,7 +173,7 @@ const KNOWLEDGE_SECTIONS: KnowledgeSection[] = [
     id: 'feature-exclusions',
     category: 'constraints',
     title: 'Feature Scope Exclusions',
-    content: `Proibido implementar: módulos de "Produtos" e "Propostas".\nEstas funcionalidades são gerenciadas por sistemas externos (ERP/Bitrix).`,
+    content: `Proibido implementar: módulos de "Produtos" e "Propostas".\nEstas funcionalidades são gerenciadas pelo ERP externo.`,
   },
   {
     id: 'performance-strategy',

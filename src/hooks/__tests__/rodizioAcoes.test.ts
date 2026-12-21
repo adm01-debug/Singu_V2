@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  avaliarAvisosRotacao, classificarStatus, interpretarRotacao, mensagemBitrix, normalizarBusca, resumirDiagnostico, validarBitrixId, validarBusca, validarRotacao, validarVinculoBitrix,
+  avaliarAvisosRotacao, classificarStatus, interpretarRotacao, normalizarBusca, resumirDiagnostico, validarBusca, validarRotacao,
   type EstadoRotacao,
 } from '../useRodizioAcoes';
 
@@ -44,29 +44,6 @@ describe('rodízio avulso', () => {
     expect(interpretarRotacao({ status: 'error', message: 'Cliente não encontrado' }, 'sdr').tipo).toBe('erro');
     expect(() => interpretarRotacao({ status: 'outro' }, 'sdr')).toThrow();
     expect(() => interpretarRotacao(null, 'sdr')).toThrow();
-  });
-});
-
-describe('vínculo com o Bitrix', () => {
-  it('ID do Bitrix: inteiro positivo de até 31 bits', () => {
-    expect(validarBitrixId('')).toMatch(/Informe/);
-    expect(validarBitrixId('12a')).toMatch(/números/);
-    expect(validarBitrixId('-5')).toMatch(/números/);
-    expect(validarBitrixId('0')).toMatch(/maior que zero/);
-    expect(validarBitrixId('1')).toBeNull();
-    expect(validarBitrixId(' 2147483647 ')).toBeNull();
-    expect(validarBitrixId('2147483648')).toMatch(/grande/);
-  });
-  it('troca de ID exige confirmação e repetir o mesmo ID é barrado', () => {
-    expect(validarVinculoBitrix('', '10', null, false)).toMatch(/empresa/);
-    expect(validarVinculoBitrix(ID, '10', null, false)).toBeNull();
-    expect(validarVinculoBitrix(ID, '10', 10, true)).toMatch(/já está vinculada/);
-    expect(validarVinculoBitrix(ID, '11', 10, false)).toMatch(/confirmação/);
-    expect(validarVinculoBitrix(ID, '11', 10, true)).toBeNull();
-  });
-  it('traduz erros do Postgres', () => {
-    expect(mensagemBitrix({ code: '23505', message: 'duplicate key' })).toMatch(/outra empresa/);
-    expect(mensagemBitrix({ code: '42501', message: 'Unauthorized' })).toMatch(/sua própria carteira/);
   });
 });
 

@@ -7,8 +7,8 @@
  * - HALF_OPEN: After cooldown, allows one probe request to test recovery
  *
  * Usage:
- *   const breaker = new CircuitBreaker('bitrix24', { failureThreshold: 3, resetTimeoutMs: 30000 });
- *   const result = await breaker.call(() => fetch('https://api.bitrix24.com/...'));
+ *   const breaker = new CircuitBreaker('api-externa', { failureThreshold: 3, resetTimeoutMs: 30000 });
+ *   const result = await breaker.call(() => fetch('https://api.externa.com.br/...'));
  */
 
 import { logger } from "@/lib/logger";

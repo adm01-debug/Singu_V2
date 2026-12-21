@@ -39,16 +39,6 @@ async function testSupabase(config: Record<string, unknown>): Promise<TestResult
   return { latency_ms: ms, message: "Supabase respondeu OK" };
 }
 
-async function testBitrix(config: Record<string, unknown>): Promise<TestResult> {
-  const webhook = trimTrailingSlashes(String(config.webhook_url ?? ""));
-  if (!webhook) throw new Error("webhook_url obrigatório");
-  const t0 = Date.now();
-  const res = await safeFetch(`${webhook}/profile.json`);
-  const ms = Date.now() - t0;
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return { latency_ms: ms, message: "Bitrix24 respondeu OK" };
-}
-
 async function testN8n(config: Record<string, unknown>): Promise<TestResult> {
   const webhook = String(config.webhook_url ?? "");
   if (!webhook) throw new Error("webhook_url obrigatório");
@@ -105,7 +95,7 @@ async function testCustom(config: Record<string, unknown>): Promise<TestResult> 
 
 interface TestPayload extends Record<string, unknown> {
   connection_id?: string;
-  connection_type: "supabase_external" | "bitrix24" | "n8n" | "mcp_claude" | "custom";
+  connection_type: "supabase_external" | "n8n" | "mcp_claude" | "custom";
   config: Record<string, unknown>;
 }
 
@@ -191,7 +181,6 @@ Deno.serve(async (req) => {
 
     switch (payload.connection_type) {
       case "supabase_external": result = await testSupabase(payload.config);  break;
-      case "bitrix24":          result = await testBitrix(payload.config);    break;
       case "n8n":               result = await testN8n(payload.config);       break;
       case "mcp_claude":        result = await testMcpClaude(payload.config); break;
       case "custom":            result = await testCustom(payload.config);    break;

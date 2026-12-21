@@ -13,7 +13,6 @@ export const PAPEIS_RODIZIO: Record<PapelRodizio, string> = { sdr: 'SDR', closer
 /** Motivo gravado no histórico de carteira; o padrão distingue a rotação manual da automática ("RODIZIO"). */
 export const MOTIVO_PADRAO = 'RODIZIO_MANUAL';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const MAX_INT4 = 2_147_483_647;
 
 /* ─── Validações puras (espelham o banco e cobrem o que ele não valida) ─── */
 
@@ -35,35 +34,6 @@ export function normalizarBusca(termo: string): string {
 
 export function validarBusca(termo: string): string | null {
   return normalizarBusca(termo).length < 3 ? 'Digite ao menos 3 letras do nome ou do CNPJ.' : null;
-}
-
-/** ID do Bitrix: inteiro positivo que caiba em `integer` do Postgres. */
-export function validarBitrixId(texto: string): string | null {
-  const t = texto.trim();
-  if (!t) return 'Informe o ID da empresa no Bitrix.';
-  if (!/^\d+$/.test(t)) return 'O ID do Bitrix deve conter apenas números.';
-  const n = Number(t);
-  if (n < 1) return 'O ID do Bitrix deve ser maior que zero.';
-  if (n > MAX_INT4) return 'ID do Bitrix grande demais.';
-  return null;
-}
-
-/** Troca de vínculo existente exige confirmação explícita; repetir o mesmo ID não faz nada. */
-export function validarVinculoBitrix(empresaId: string, texto: string, atual: number | null, confirmouTroca: boolean): string | null {
-  if (!UUID.test(empresaId.trim())) return 'Escolha a empresa.';
-  const erro = validarBitrixId(texto);
-  if (erro) return erro;
-  if (atual !== null && atual === Number(texto.trim())) return 'A empresa já está vinculada a esse ID do Bitrix.';
-  if (atual !== null && !confirmouTroca) return 'A empresa já tem outro ID do Bitrix. Marque a confirmação para trocar.';
-  return null;
-}
-
-/** Postgres → mensagem clara (a RPC falha com 42501 se a empresa não é do usuário e 23505 se o ID já existe). */
-export function mensagemBitrix(e: unknown): string {
-  const code = typeof e === 'object' && e !== null && 'code' in e ? String((e as { code: unknown }).code) : '';
-  if (code === '23505') return 'Esse ID do Bitrix já está vinculado a outra empresa.';
-  if (code === '42501') return 'Você só pode vincular empresas da sua própria carteira.';
-  return parseApiError(e, 'Não foi possível vincular a empresa ao Bitrix.');
 }
 
 /* ─── Estado de rotação e avisos (regras do motor, conferidas no cliente) ─── */
@@ -233,35 +203,6 @@ export function useRotacionarCliente() {
     onError: (e) => {
       logger.error('[rodizio-acoes] falha ao rotacionar cliente', e);
       toast.error(e instanceof ErroDeRegra ? e.message : parseApiError(e, 'Não foi possível rotacionar o cliente.'));
-    },
-  });
-}
-
-/**
- * Grava o ID do Bitrix na empresa. A RPC devolve o ID informado mesmo se a gravação for barrada
- * por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar.
- */
-export function useVincularBitrix() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ empresaId, bitrixId, atual, confirmouTroca }: { empresaId: string; bitrixId: string; atual: number | null; confirmouTroca: boolean }) => {
-      const erro = validarVinculoBitrix(empresaId, bitrixId, atual, confirmouTroca);
-      if (erro) throw new ErroDeRegra(erro);
-      const id = Number(bitrixId.trim());
-      const r = await supabase.rpc('sync_bitrix_company', { p_company_id: empresaId, p_bitrix_id: id });
-      if (r.error) throw r.error;
-      const conf = await supabase.from('companies').select('bitrix_company_id').eq('id', empresaId).maybeSingle();
-      if (conf.error) throw conf.error;
-      if (conf.data?.bitrix_company_id !== id) throw new ErroDeRegra('O vínculo não foi gravado (sem permissão para alterar esta empresa).');
-      return id;
-    },
-    onSuccess: (id) => {
-      toast.success(`Empresa vinculada ao ID ${id} do Bitrix.`);
-      qc.invalidateQueries({ queryKey: ['rodizio-acoes-empresas'] });
-    },
-    onError: (e) => {
-      logger.error('[rodizio-acoes] falha ao vincular ao Bitrix', e);
-      toast.error(e instanceof ErroDeRegra ? e.message : mensagemBitrix(e));
     },
   });
 }
