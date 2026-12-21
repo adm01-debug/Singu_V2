@@ -134,6 +134,8 @@ Deno.test("Evolution limita atualizações a proprietário e instância corretos
     }
     assertEquals(f.messages[0].status, undefined);
     assertEquals(f.requests.find(row => row.table === "interactions")?.body?.user_id, ownerA);
+    assertEquals(f.requests.find(row => row.table === "call_logs")?.body?.user_id, ownerA);
+    assertEquals(f.requests.find(row => row.table === "call_logs")?.body?.contact_id, contactA);
   });
 });
 
