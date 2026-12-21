@@ -26,11 +26,7 @@ async function startHandler(
   }).spawn();
   const close = async () => {
     child.kill("SIGTERM");
-    const saida = await child.output();
-    if (Deno.env.get("MOSTRAR_LOGS")) {
-      console.log("STDOUT:", new TextDecoder().decode(saida.stdout));
-      console.log("STDERR:", new TextDecoder().decode(saida.stderr));
-    }
+    await child.output();
     await api.shutdown();
   };
   for (let attempt = 0; attempt < 100; attempt++) {

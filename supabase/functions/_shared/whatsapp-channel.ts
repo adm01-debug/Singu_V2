@@ -38,7 +38,8 @@ export interface WhatsAppProvider {
 
 /**
  * Url https utilizavel como porta: sem credencial embutida, query ou hash.
- * Http em claro expoe o segredo e o texto no caminho, entao e recusado.
+ * Http em claro expoe o segredo e o texto no caminho, entao so e aceito no
+ * loopback (handler de teste em 127.0.0.1), nunca num host de rede.
  */
 export function parseProviderBase(raw: string | undefined): string | null {
   if (!raw) return null;
