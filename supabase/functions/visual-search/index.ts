@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
@@ -22,7 +22,7 @@ async function analyzeImageWithAI(imageDataUrl: string): Promise<{
 }> {
   const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
   if (!apiKey) throw new Error("DEEPSEEK_API_KEY not configured");
-  const model = openRouterModel();
+  const model = aiModel();
 
   const resp = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",

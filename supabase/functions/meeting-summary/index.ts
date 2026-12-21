@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
 
@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     }
 
     const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    const model = openRouterModel();
+    const model = aiModel();
     if (!LOVABLE_API_KEY) {
       return new Response(
         JSON.stringify({ error: "API key não configurada" }),

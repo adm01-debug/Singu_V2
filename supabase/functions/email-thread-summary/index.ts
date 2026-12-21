@@ -8,7 +8,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20 });
 
@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
   }
 
   const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-  const model = openRouterModel();
+  const model = aiModel();
   if (!LOVABLE_API_KEY) return jsonError("API key não configurada", 500, req);
 
   const prompt = `Você é um assistente CRM. Analise esta thread de emails (${interactions.length} mensagens) e gere resumo estruturado em JSON.
