@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)",
    "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)",
    "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)",
    "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)",
-   "chore(deps): bump the minor-and-patch group with 32 updates (#915)",
-   "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)"
+   "chore(deps): bump the minor-and-patch group with 32 updates (#915)"
   ]
  },
  "pr_template": null,

@@ -4,7 +4,7 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "46237fd1addb21b0f59940f20e4619790b7cb958",
+ "commit_do_grafo": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
  "grafo_atual": true,
  "nos": 36526,
  "arestas": 59055,
@@ -34,7 +34,7 @@
  },
  "comunidades": [
   {
-   "id": 11,
+   "id": 15,
    "nome": "@tanstack/react-query",
    "nos": 777,
    "callables": 482,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 66,
    "nome": "Implementado OK (729)",
    "nos": 730,
    "callables": 0,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "id": 18,
+   "id": 4,
    "nome": "ref_hooks",
    "nos": 623,
    "callables": 309,
@@ -78,7 +78,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 0,
    "nome": "20261207261000_recupera_funcoes_somente_producao.sql",
    "nos": 531,
    "callables": 0,
@@ -90,7 +90,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 11,
    "nome": "functions/_shared/auth.ts",
    "nos": 369,
    "callables": 130,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": 3,
+   "id": 2,
    "nome": "ref_lib",
    "nos": 360,
    "callables": 173,
@@ -124,7 +124,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 211,
    "nome": "Iniciado e parado no meio (360)",
    "nos": 360,
    "callables": 0,
@@ -134,7 +134,7 @@
    ]
   },
   {
-   "id": 5,
+   "id": 8,
    "nome": "react",
    "nos": 335,
    "callables": 168,
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 7,
    "nome": "framer-motion",
    "nos": 330,
    "callables": 181,
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "id": 1,
+   "id": 3,
    "nome": "ref_types",
    "nos": 297,
    "callables": 165,
@@ -185,7 +185,7 @@
    ]
   },
   {
-   "id": 4,
+   "id": 6,
    "nome": "date-fns",
    "nos": 284,
    "callables": 135,
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "id": 0,
+   "id": 1,
    "nome": "ref_components",
    "nos": 276,
    "callables": 81,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": 84,
+   "id": 327,
    "nome": "Planejado, nunca iniciado (263)",
    "nos": 264,
    "callables": 0,
@@ -229,7 +229,7 @@
    ]
   },
   {
-   "id": 27,
+   "id": 12,
    "nome": "02_tables.sql",
    "nos": 259,
    "callables": 0,
@@ -239,7 +239,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 17,
    "nome": "contacts",
    "nos": 220,
    "callables": 0,
@@ -255,7 +255,7 @@
    ]
   },
   {
-   "id": 2,
+   "id": 13,
    "nome": "📖 Dicionário de Dados — SINGU CRM",
    "nos": 209,
    "callables": 0,
@@ -265,7 +265,7 @@
    ]
   },
   {
-   "id": 879,
+   "id": 23,
    "nome": "pathlib",
    "nos": 198,
    "callables": 67,
@@ -282,7 +282,7 @@
    ]
   },
   {
-   "id": 247,
+   "id": 33,
    "nome": "@testing-library/react",
    "nos": 184,
    "callables": 65,
@@ -299,7 +299,7 @@
    ]
   },
   {
-   "id": 108,
+   "id": 43,
    "nome": "extrair_conversas.py",
    "nos": 177,
    "callables": 117,
@@ -316,7 +316,7 @@
    ]
   },
   {
-   "id": 122,
+   "id": 342,
    "nome": "Pendências (167)",
    "nos": 168,
    "callables": 0,
@@ -326,7 +326,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 53,
    "nome": "Tabela (só 🟨, ❌ e ❔)",
    "nos": 167,
    "callables": 81,
@@ -343,7 +343,7 @@
    ]
   },
   {
-   "id": 13,
+   "id": 18,
    "nome": "recharts",
    "nos": 165,
    "callables": 95,
@@ -360,7 +360,7 @@
    ]
   },
   {
-   "id": 1089,
+   "id": 19,
    "nome": "companies",
    "nos": 164,
    "callables": 0,
@@ -377,7 +377,7 @@
    ]
   },
   {
-   "id": 508,
+   "id": 20,
    "nome": "interactions",
    "nos": 163,
    "callables": 0,
@@ -394,7 +394,7 @@
    ]
   },
   {
-   "id": 138,
+   "id": 227,
    "nome": "supplier_scores",
    "nos": 162,
    "callables": 0,
@@ -411,7 +411,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 26,
    "nome": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
    "nos": 161,
    "callables": 30,
@@ -428,17 +428,7 @@
    ]
   },
   {
-   "id": 144,
-   "nome": "Implementado errado (161)",
-   "nos": 158,
-   "callables": 0,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
-   ]
-  },
-  {
-   "id": 166,
+   "id": 40,
    "nome": "zod",
    "nos": 158,
    "callables": 86,
@@ -455,7 +445,17 @@
    ]
   },
   {
-   "id": 17,
+   "id": 373,
+   "nome": "Implementado errado (161)",
+   "nos": 158,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
+   ]
+  },
+  {
+   "id": 21,
    "nome": "ref_pages",
    "nos": 154,
    "callables": 0,
@@ -465,7 +465,7 @@
    ]
   },
   {
-   "id": 153,
+   "id": 25,
    "nome": "conversas_texto.py",
    "nos": 153,
    "callables": 104,
@@ -482,7 +482,7 @@
    ]
   },
   {
-   "id": 8,
+   "id": 22,
    "nome": "ref_domain",
    "nos": 151,
    "callables": 83,
@@ -499,7 +499,7 @@
    ]
   },
   {
-   "id": 128,
+   "id": 24,
    "nome": "ref_node_fs",
    "nos": 149,
    "callables": 48,
@@ -516,7 +516,7 @@
    ]
   },
   {
-   "id": 155,
+   "id": 34,
    "nome": "carrier_scores",
    "nos": 140,
    "callables": 0,
@@ -533,7 +533,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 5,
    "nome": "ContactBehavioralTab.tsx",
    "nos": 139,
    "callables": 80,
@@ -550,7 +550,7 @@
    ]
   },
   {
-   "id": 6,
+   "id": 10,
    "nome": "useAuth",
    "nos": 138,
    "callables": 113,
@@ -567,7 +567,7 @@
    ]
   },
   {
-   "id": 156,
+   "id": 28,
    "nome": "lazyPages.tsx",
    "nos": 138,
    "callables": 0,
@@ -584,7 +584,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 30,
    "nome": "vitest",
    "nos": 134,
    "callables": 27,
@@ -601,7 +601,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 31,
    "nome": "09_triggers.sql",
    "nos": 129,
    "callables": 0,
@@ -611,7 +611,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 72,
    "nome": "external-data/index.ts",
    "nos": 129,
    "callables": 69,
@@ -628,7 +628,7 @@
    ]
   },
   {
-   "id": 272,
+   "id": 37,
    "nome": "supabase-mgmt.mjs",
    "nos": 114,
    "callables": 60,
@@ -645,7 +645,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 39,
    "nome": "withAuth",
    "nos": 111,
    "callables": 20,
@@ -662,7 +662,7 @@
    ]
   },
   {
-   "id": 1105,
+   "id": 41,
    "nome": "_pgdocs.py",
    "nos": 105,
    "callables": 56,
@@ -678,7 +678,7 @@
    ]
   },
   {
-   "id": 168,
+   "id": 42,
    "nome": "importar_contatos_whaticket.py",
    "nos": 104,
    "callables": 71,
@@ -693,7 +693,7 @@
    ]
   },
   {
-   "id": 185,
+   "id": 35,
    "nome": "ContactOverviewTab.tsx",
    "nos": 99,
    "callables": 53,
@@ -710,7 +710,7 @@
    ]
   },
   {
-   "id": 189,
+   "id": 49,
    "nome": "public.get_hot_leads",
    "nos": 97,
    "callables": 0,
@@ -720,7 +720,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 46,
    "nome": "_lib.ts",
    "nos": 93,
    "callables": 75,
@@ -737,7 +737,7 @@
    ]
   },
   {
-   "id": 19,
+   "id": 79,
    "nome": "scopedCorsHeaders",
    "nos": 92,
    "callables": 43,
@@ -754,7 +754,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 141,
    "nome": "Hooks mortos",
    "nos": 92,
    "callables": 81,
@@ -771,7 +771,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 44,
    "nome": "package.json",
    "nos": 91,
    "callables": 3,
@@ -788,7 +788,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 45,
    "nome": "ContactDataTab.tsx",
    "nos": 89,
    "callables": 42,
@@ -805,7 +805,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 290,
    "nome": "ContactDetailHeader.tsx",
    "nos": 87,
    "callables": 51,
@@ -822,7 +822,7 @@
    ]
   },
   {
-   "id": 197,
+   "id": 374,
    "nome": "Obsoleto (86)",
    "nos": 86,
    "callables": 0,
@@ -832,7 +832,7 @@
    ]
   },
   {
-   "id": 208,
+   "id": 393,
    "nome": "Abandonado (código morto) (85)",
    "nos": 85,
    "callables": 0,
@@ -842,7 +842,7 @@
    ]
   },
   {
-   "id": 82,
+   "id": 58,
    "nome": "2. Itens 🟨 / ❌ / ❔",
    "nos": 83,
    "callables": 16,
@@ -859,7 +859,7 @@
    ]
   },
   {
-   "id": 213,
+   "id": 54,
    "nome": "gerar.mjs",
    "nos": 80,
    "callables": 15,
@@ -869,7 +869,7 @@
    ]
   },
   {
-   "id": 221,
+   "id": 55,
    "nome": "generate.py",
    "nos": 80,
    "callables": 68,
@@ -879,7 +879,17 @@
    ]
   },
   {
-   "id": 70,
+   "id": 56,
+   "nome": "20260110000002_baseline_compat_idempotente.sql",
+   "nos": 79,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "supabase/migrations/20260110000002_baseline_compat_idempotente.sql"
+   ]
+  },
+  {
+   "id": 468,
    "nome": "requireCronSecretOrAuth",
    "nos": 79,
    "callables": 47,
@@ -896,17 +906,7 @@
    ]
   },
   {
-   "id": 222,
-   "nome": "20260110000002_baseline_compat_idempotente.sql",
-   "nos": 79,
-   "callables": 0,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "supabase/migrations/20260110000002_baseline_compat_idempotente.sql"
-   ]
-  },
-  {
-   "id": 232,
+   "id": 65,
    "nome": "branch-podaveis.test.mjs",
    "nos": 78,
    "callables": 55,
@@ -923,7 +923,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 112,
    "nome": "Tabela de evidências",
    "nos": 77,
    "callables": 67,
@@ -940,7 +940,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 57,
    "nome": "dependencies",
    "nos": 76,
    "callables": 0,
@@ -950,7 +950,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 59,
    "nome": "08_functions.sql",
    "nos": 74,
    "callables": 0,
@@ -960,24 +960,7 @@
    ]
   },
   {
-   "id": 33,
-   "nome": "ContactCommercialTab.tsx",
-   "nos": 73,
-   "callables": 40,
-   "arquivos": 19,
-   "exemplos_arquivos": [
-    "src/components/contact-detail/ContactCommercialTab.tsx",
-    "src/components/contact-detail/commercial-tab/BestClosingMomentsCard.tsx",
-    "src/components/contact-detail/commercial-tab/CadenceEnrollmentsCard.tsx",
-    "src/components/contact-detail/commercial-tab/ChurnRiskCard.tsx",
-    "src/components/contact-detail/commercial-tab/ClosingScoreAlertsCard.tsx",
-    "src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx",
-    "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx",
-    "src/components/contact-detail/commercial-tab/DealVelocityCard.tsx"
-   ]
-  },
-  {
-   "id": 925,
+   "id": 60,
    "nome": "_lib.sh",
    "nos": 73,
    "callables": 0,
@@ -994,7 +977,24 @@
    ]
   },
   {
-   "id": 79,
+   "id": 63,
+   "nome": "ContactCommercialTab.tsx",
+   "nos": 73,
+   "callables": 40,
+   "arquivos": 19,
+   "exemplos_arquivos": [
+    "src/components/contact-detail/ContactCommercialTab.tsx",
+    "src/components/contact-detail/commercial-tab/BestClosingMomentsCard.tsx",
+    "src/components/contact-detail/commercial-tab/CadenceEnrollmentsCard.tsx",
+    "src/components/contact-detail/commercial-tab/ChurnRiskCard.tsx",
+    "src/components/contact-detail/commercial-tab/ClosingScoreAlertsCard.tsx",
+    "src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx",
+    "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx",
+    "src/components/contact-detail/commercial-tab/DealVelocityCard.tsx"
+   ]
+  },
+  {
+   "id": 64,
    "nome": "externalData.ts",
    "nos": 71,
    "callables": 42,
@@ -1011,7 +1011,21 @@
    ]
   },
   {
-   "id": 233,
+   "id": 69,
+   "nome": "relatoriosAgendadosRegras.ts",
+   "nos": 64,
+   "callables": 48,
+   "arquivos": 5,
+   "exemplos_arquivos": [
+    "src/hooks/__tests__/relatorios-agendados.test.ts",
+    "src/hooks/relatoriosAgendadosErro.ts",
+    "src/hooks/relatoriosAgendadosRegras.ts",
+    "src/hooks/useCampanhasERelatorios.ts",
+    "src/hooks/useRelatoriosAgendados.ts"
+   ]
+  },
+  {
+   "id": 71,
    "nome": "importar_leads_bitrix.py",
    "nos": 64,
    "callables": 35,
@@ -1026,7 +1040,7 @@
    ]
   },
   {
-   "id": 242,
+   "id": 74,
    "nome": "run.mjs",
    "nos": 64,
    "callables": 41,
@@ -1043,21 +1057,7 @@
    ]
   },
   {
-   "id": 243,
-   "nome": "relatoriosAgendadosRegras.ts",
-   "nos": 64,
-   "callables": 48,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "src/hooks/__tests__/relatorios-agendados.test.ts",
-    "src/hooks/relatoriosAgendadosErro.ts",
-    "src/hooks/relatoriosAgendadosRegras.ts",
-    "src/hooks/useCampanhasERelatorios.ts",
-    "src/hooks/useRelatoriosAgendados.ts"
-   ]
-  },
-  {
-   "id": 34,
+   "id": 75,
    "nome": "03_indexes.sql",
    "nos": 61,
    "callables": 0,
@@ -1067,7 +1067,7 @@
    ]
   },
   {
-   "id": 249,
+   "id": 76,
    "nome": "20260110000000_baseline_tabelas_base.sql",
    "nos": 61,
    "callables": 0,
@@ -1077,7 +1077,7 @@
    ]
   },
   {
-   "id": 682,
+   "id": 88,
    "nome": "ref_node_child_process",
    "nos": 61,
    "callables": 37,
@@ -1094,7 +1094,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 77,
    "nome": "CompanyInsightsTab.tsx",
    "nos": 59,
    "callables": 16,
@@ -1111,17 +1111,7 @@
    ]
   },
   {
-   "id": 258,
-   "nome": "relacionamento.ts",
-   "nos": 59,
-   "callables": 20,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "src/types/relacionamento.ts"
-   ]
-  },
-  {
-   "id": 1240,
+   "id": 78,
    "nome": "empresas_novas.py",
    "nos": 59,
    "callables": 34,
@@ -1136,24 +1126,17 @@
    ]
   },
   {
-   "id": 31,
-   "nome": "TriggerAnalyticsTabs.tsx",
-   "nos": 57,
-   "callables": 30,
-   "arquivos": 15,
+   "id": 80,
+   "nome": "relacionamento.ts",
+   "nos": 59,
+   "callables": 20,
+   "arquivos": 1,
    "exemplos_arquivos": [
-    "docs/COMPLETE_SYSTEM_ANALYSIS.md",
-    "src/components/triggers/SmartTemplateSuggestions.tsx",
-    "src/components/triggers/TemplateHistoryByProfile.tsx",
-    "src/components/triggers/TemplatePerformanceComparison.tsx",
-    "src/components/triggers/TriggerAnalytics.tsx",
-    "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
-    "src/components/triggers/template-history/ProfileCard.test.tsx",
-    "src/components/triggers/template-history/ProfileCard.tsx"
+    "src/types/relacionamento.ts"
    ]
   },
   {
-   "id": 107,
+   "id": 94,
    "nome": "ref_jsr_supabase",
    "nos": 57,
    "callables": 24,
@@ -1170,7 +1153,7 @@
    ]
   },
   {
-   "id": 235,
+   "id": 357,
    "nome": "Tabela de vereditos",
    "nos": 57,
    "callables": 12,
@@ -1187,7 +1170,24 @@
    ]
   },
   {
-   "id": 227,
+   "id": 401,
+   "nome": "TriggerAnalyticsTabs.tsx",
+   "nos": 57,
+   "callables": 30,
+   "arquivos": 15,
+   "exemplos_arquivos": [
+    "docs/COMPLETE_SYSTEM_ANALYSIS.md",
+    "src/components/triggers/SmartTemplateSuggestions.tsx",
+    "src/components/triggers/TemplateHistoryByProfile.tsx",
+    "src/components/triggers/TemplatePerformanceComparison.tsx",
+    "src/components/triggers/TriggerAnalytics.tsx",
+    "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
+    "src/components/triggers/template-history/ProfileCard.test.tsx",
+    "src/components/triggers/template-history/ProfileCard.tsx"
+   ]
+  },
+  {
+   "id": 81,
    "nome": "PessoaForm.tsx",
    "nos": 56,
    "callables": 33,
@@ -1204,7 +1204,7 @@
    ]
   },
   {
-   "id": 262,
+   "id": 85,
    "nome": "carteiraLoteRegras.ts",
    "nos": 56,
    "callables": 43,
@@ -1214,7 +1214,7 @@
    ]
   },
   {
-   "id": 269,
+   "id": 87,
    "nome": "20261207180000_funcoes_salespeople_coluna_name.sql",
    "nos": 55,
    "callables": 0,
@@ -2064,19 +2064,19 @@
   ".lovable/memory/features/bulk-revalidation-flow.md": "useBulkRevalidate.ts",
   ".lovable/memory/features/channel-performance-matrix.md": "useChannelPerformanceMatrix.ts",
   ".lovable/memory/features/churn-risk-detection.md": "Pipeline.contract.test.tsx",
-  ".lovable/memory/features/connections-module.md": "SchemaDiscoveryCard.tsx",
+  ".lovable/memory/features/connections-module.md": "AdminSidebar.tsx",
   ".lovable/memory/features/contact-intelligence-hooks.md": "externalData.ts",
   ".lovable/memory/features/conversation-intelligence.md": "conversation-intelligence.md",
   ".lovable/memory/features/custom-reports-engine.md": "custom-reports-engine.md",
   ".lovable/memory/features/customer-success-suite.md": "Hooks mortos",
   ".lovable/memory/features/email-builder-visual.md": "EmailBuilder.tsx",
   ".lovable/memory/features/email-campaigns-detail-send.md": "canonical-side-effect-contracts.test.tsx",
-  ".lovable/memory/features/email-finder-apply-to-contact.md": "useContacts.ts",
+  ".lovable/memory/features/email-finder-apply-to-contact.md": "useEnrichmentSuite.ts",
   ".lovable/memory/features/email-pipeline-monitoring.md": "useEmailPipelineHealth.ts",
   ".lovable/memory/features/error-budget-dashboard.md": "AdminSidebar.tsx",
   ".lovable/memory/features/forecasting-revenue-intelligence.md": "forecasting-revenue-intelligence.md",
   ".lovable/memory/features/inbound-activity-heatmap.md": "InboundActivityHeatmapCard.tsx",
-  ".lovable/memory/features/intelligence-hub.md": "Componentes (`src/components/intel/`)",
+  ".lovable/memory/features/intelligence-hub.md": "ref_lib",
   ".lovable/memory/features/intent-data-module.md": "intent-data-module.md",
   ".lovable/memory/features/knowledge-export-system.md": "knowledge-export-system.md",
   ".lovable/memory/features/landing-pages-module.md": "useLandingPages.ts",
@@ -2104,7 +2104,7 @@
   ".lovable/memory/features/ux-rodada-g-observabilidade.md": "Tabela (só 🟨, ❌ e ❔)",
   ".lovable/memory/features/ux-rodada-h-accessibility.md": "useKeyboardShortcutsEnhanced",
   ".lovable/memory/features/ux-rodada-i-polimento-profundo.md": "keyboardShortcutRegistry.ts",
-  ".lovable/memory/features/ux-rodada-k-observabilidade-integracoes.md": "Entrega (5 melhorias → 55/55)",
+  ".lovable/memory/features/ux-rodada-k-observabilidade-integracoes.md": "SchemaDiscoveryCard.tsx",
   ".lovable/memory/features/ux-rodada-l-governanca-compliance.md": "SchemaDiscoveryCard.tsx",
   ".lovable/memory/features/ux-rodada-m-federacao-dx.md": "ux-rodada-m-federacao-dx.md",
   ".lovable/memory/features/ux-rodada-n-ia-self-healing.md": "IncomingWebhookFormDialog.tsx",
@@ -2418,12 +2418,12 @@
   "AUDITORIA.md": "Achados",
   "AUDITORIA_COMPLETA_SISTEMA.md": "TOP 20 ACHADOS CRÍTICOS",
   "AUDITORIA_SISTEMA.md": "WeeklyReportPanel.tsx",
-  "CHANGELOG.md": "useKeyboardShortcutsEnhanced",
+  "CHANGELOG.md": "CHANGELOG.md",
   "CLAUDE.md": "CLAUDE.md",
   "CONTRIBUTING.md": "Guia de Contribuição — SINGU CRM",
   "ESTADO_ATUAL.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
-  "FIELD_MAPPING.md": "email",
-  "FUNCIONALIDADES_SISTEMA.md": "OnboardingTourWrapper.tsx",
+  "FIELD_MAPPING.md": "useCompanies.ts",
+  "FUNCIONALIDADES_SISTEMA.md": "types/index.ts",
   "HANDOFF.md": "SINGU CRM — Handoff Document",
   "PENDENCIAS.md": "PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)",
   "PLANEJADO_NAO_EXECUTADO.md": "Matriz D, frontend e duplicações C1",
@@ -2438,10 +2438,10 @@
   "docs/AUTOMACAO_LOCAL.md": "Automação local — Singu_V2",
   "docs/CHANGELOG_1.0_1.5.md": "Histórico de versões 1.0.0 a 1.5.0",
   "docs/CHAOS_DRILL.md": "Chaos Drill Runbook",
-  "docs/COMPLETE_SYSTEM_ANALYSIS.md": "WeeklyReportPanel.tsx",
-  "docs/DATABASE_ANALYSIS.md": "email",
+  "docs/COMPLETE_SYSTEM_ANALYSIS.md": "🔧 MÓDULO 4: COMPONENTES (150+)",
+  "docs/DATABASE_ANALYSIS.md": "📊 Análise Exaustiva do Banco de Dados - RelateIQ",
   "docs/DATA_DICTIONARY.md": "SINGU CRM — Dicionário de Dados",
-  "docs/DISASTER_RECOVERY.md": "SINGU CRM — Disaster Recovery Plan",
+  "docs/DISASTER_RECOVERY.md": "RUNBOOK.md",
   "docs/EDGE_FUNCTIONS_API.md": "📡 Endpoints",
   "docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md": "Fonte única de dados: Produtos (Promo Gifts V4), Empresas/Contatos (Singu V2) e Colaboradores (Departamento Pessoal V3)",
   "docs/GET_CONTACT_SIDEBAR_BY_PHONE.md": "RPC `get_contact_sidebar_by_phone(p_phone text)`",
@@ -2451,21 +2451,21 @@
   "docs/HARDENING_PHASE3_FINAL.md": "🛡️ Security Hardening Phase 3 — Final Report",
   "docs/HOTFIX_PROCEDURE.md": "🚨 Procedimento de Hotfix",
   "docs/KPIs_GESTAO.md": "KPIs de Gestão (Singu V2)",
-  "docs/LOAD_TESTING.md": "Load Testing — k6",
-  "docs/MIGRATION_DATA.md": "Migração de Dados — Runbook (psql + \\COPY)",
-  "docs/MIGRATION_DDL.md": "Migração DDL — Runbook",
-  "docs/MIGRATION_EDGE_FUNCTIONS.md": "Migração das Edge Functions — Runbook",
+  "docs/LOAD_TESTING.md": "RUNBOOK.md",
+  "docs/MIGRATION_DATA.md": "MIGRATION_DATA.md",
+  "docs/MIGRATION_DDL.md": "MIGRATION_DATA.md",
+  "docs/MIGRATION_EDGE_FUNCTIONS.md": "MIGRATION_DATA.md",
   "docs/MIGRATION_EXECUTIVE_BRIEF.md": "Migração Supabase — Brief Executivo",
-  "docs/MIGRATION_MASTER_RUNBOOK.md": "Passo a passo",
-  "docs/MIGRATION_PASSWORD_RESET.md": "Passo-a-passo (janela de cutover)",
+  "docs/MIGRATION_MASTER_RUNBOOK.md": "MIGRATION_DATA.md",
+  "docs/MIGRATION_PASSWORD_RESET.md": "MIGRATION_DATA.md",
   "docs/MIGRATION_POSTMORTEM_TEMPLATE.md": "Postmortem — Migração Origem para Destino",
-  "docs/MIGRATION_STORAGE.md": "canonical-side-effect-contracts.test.tsx",
+  "docs/MIGRATION_STORAGE.md": "MIGRATION_DATA.md",
   "docs/ONBOARDING.md": "SINGU CRM — Guia de Onboarding para Desenvolvedores",
   "docs/POPs_PROCESSOS.md": "POPs — Procedimentos Operacionais Padrão (Singu V2)",
   "docs/PR3_CLOSED_REFERENCE.md": "withAuth",
-  "docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md": "🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM",
-  "docs/QA_ANALYSIS_REPORT.md": "📋 Relatório de Análise QA - RelateIQ",
-  "docs/RUNBOOK.md": "SINGU CRM — Runbook Operacional",
+  "docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md": "📋 PLANO DE AÇÃO PRIORIZADO",
+  "docs/QA_ANALYSIS_REPORT.md": "types/index.ts",
+  "docs/RUNBOOK.md": "💰 Error Budget Policy",
   "docs/SECURITY.md": "withAuth",
   "docs/SIGNING_KEY_ROTATION.md": "Signing Key Rotation Runbook",
   "docs/SYSTEM_EXCELLENCE_10_10.md": "🛠️ Melhorias Implementadas (Rodada Final)",
@@ -2532,7 +2532,7 @@
   "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts": "mapbox-proxy/index.ts",
   "docs/arquivo/functions-prod-only/mcp-query/index.ts": "mcp-query/index.ts",
   "docs/arquivo/functions-prod-only/media-pipeline/index.ts": "ref_jsr_supabase",
-  "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts": "ref_jsr_supabase",
+  "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts": "email",
   "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts": "phantombuster-proxy/index.ts",
   "docs/arquivo/functions-prod-only/product-description-gen/index.ts": "ref_jsr_supabase",
   "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
@@ -2551,7 +2551,7 @@
   "docs/auditoria/02_ACHADOS_EDGE_FUNCTIONS.md": "Achados",
   "docs/auditoria/03_ACHADOS_FRONTEND.md": "Achados",
   "docs/auditoria/04_ACHADOS_BANCO.md": "Matriz D, frontend e duplicações C1",
-  "docs/auditoria/05_ACHADOS_TESTES_BUILD_DOCS.md": "Achados",
+  "docs/auditoria/05_ACHADOS_TESTES_BUILD_DOCS.md": "🧪 Achados — Testes, Build, Config, CI & Docs-vs-Realidade",
   "docs/auditoria/06_REAUDITORIA_IMPLEMENTACAO_20261002.md": "Reauditoria de implementação — 2026-10-02",
   "docs/auditoria/99_MATRIZ_DE_RISCO.md": "🎯 Matriz de Risco Consolidada — Auditoria SINGU CRM v2",
   "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md": "Auditoria byte a byte de branches e PRs — 2026-12-16",
@@ -2562,74 +2562,74 @@
   "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md": "atualizacao-2026-12-14/README.md",
   "docs/auditoria/atualizacao-2026-12-14/README.md": "O que falta no sistema (14/12/2026)",
   "docs/auditoria/conclusao-sistema-20261205/00_LEIA_PRIMEIRO.md": "atualizacao-2026-12-14/README.md",
-  "docs/auditoria/conclusao-sistema-20261205/01_PLANO_DE_CONCLUSAO.md": "Plano de conclusão do Singu_V2, por módulo do produto",
-  "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md": "A3 · Edge functions, crons e logs (17)",
+  "docs/auditoria/conclusao-sistema-20261205/01_PLANO_DE_CONCLUSAO.md": "🔧 MÓDULO 4: COMPONENTES (150+)",
+  "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md": "AppLayout.tsx",
   "docs/auditoria/conclusao-sistema-20261205/03_FONTES_NAO_COBERTAS.md": "Pendências (167)",
   "docs/auditoria/conclusao-sistema-20261205/04_CORRECOES_E_RECLASSIFICACOES.md": "atualizacao-2026-12-14/README.md",
   "docs/auditoria/conclusao-sistema-20261205/05_DECISOES_DO_DONO.md": "atualizacao-2026-12-14/README.md",
-  "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md": "severity",
+  "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md": "ActiveSessionsDialog.tsx",
   "docs/auditoria/infra-20261212/CI-E2E.md": "CI — carga de E2E contra o Supabase de produção",
   "docs/auditoria/infra-20261212/RECONCILIACAO-PRS-E-BRANCHES.md": "renomear_pa_padrao.py",
   "docs/auditoria/ledger-20261202/RECONCILIACAO.md": "storage-public-guard.ts",
-  "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md": "email",
-  "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md": "Tabela (só 🟨, ❌ e ❔)",
+  "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md": "lacunas/README.md",
+  "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md": "lacunas/README.md",
   "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md": "Componentes e features órfãs",
   "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md": "requireCronSecretOrAuth",
   "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
-  "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md": "withAuth",
+  "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
   "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md": "withAuth",
   "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md": "Tabela (só 🟨, ❌ e ❔)",
   "docs/ci/README.md": "Detalhe",
   "docs/contexto/regras/manual/README.md": "manual/README.md",
   "docs/contexto/regras/manual/TEMPLATE-regras-de-negocio.md": "Regras de negócio — preencha o que o código não diz",
   "docs/contexto/regras/manual/regras.md": "Regras de negócio do dono: carteira, status do cliente e cadastro de empresas",
-  "docs/data-dictionary.md": "useContactIntelligence.ts",
+  "docs/data-dictionary.md": "📖 Dicionário de Dados — SINGU CRM",
   "docs/dr-drills/2026-Q2.md": "📂 Disaster Recovery Drill — 2026 Q2",
-  "docs/dr-drills/README.md": "DR Drills & Game Days — Índice",
+  "docs/dr-drills/README.md": "RUNBOOK.md",
   "docs/dr/backup-encryption-check.md": "Backup Encryption Verification",
   "docs/dr/backup-strategy.md": "Estratégia de Backup e Disaster Recovery",
   "docs/er-diagram.md": "📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM",
   "docs/estado/01_CORE_CRM.md": "Achados relevantes",
-  "docs/estado/02_INTELIGENCIA_IA.md": "Tabela de evidências",
-  "docs/estado/03_MARKETING_AUTOMACAO.md": "2. Itens 🟨 / ❌ / ❔",
+  "docs/estado/02_INTELIGENCIA_IA.md": "DISCTrainingMode.tsx",
+  "docs/estado/03_MARKETING_AUTOMACAO.md": "marketing-automation-suite.md",
   "docs/estado/04_REVOPS_VENDAS.md": "Tabela de evidências",
-  "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md": "withAuth",
+  "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
   "docs/estado/06_INTEGRACOES.md": "withAuth",
   "docs/estado/07_DADOS_BACKEND.md": "Estado — Camada de Dados e Backend",
-  "docs/estado/08_INFRA_CI_TESTES_DOCS.md": "Scripts — inventário por finalidade",
-  "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md": "Tabela de vereditos",
+  "docs/estado/08_INFRA_CI_TESTES_DOCS.md": "Gates de CI",
+  "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
   "docs/estado/10_VERIFICACAO_ADVERSARIAL_DADOS.md": "Verificação adversarial — camada de dados",
   "docs/estado/11_VERIFICACAO_ADVERSARIAL_MARKETING.md": "Tabela de vereditos",
-  "docs/estado/12_VALIDACAO_DA_AUDITORIA.md": "Validação da auditoria — o que quebrou quando testei meu próprio trabalho",
+  "docs/estado/12_VALIDACAO_DA_AUDITORIA.md": "ref_domain",
   "docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md": "13 — Auditoria de edges órfãs consolidada (pós-#300)",
   "docs/incidents/2026-10-12-ask-crm-leitura-de-papeis.md": "Query do Ask CRM lia papeis de qualquer usuario",
   "docs/incidents/README.md": "Incidentes e post-mortems",
-  "docs/lacunas/A_docs_raiz_e_memoria_lovable.md": "Componentes e features órfãs",
-  "docs/lacunas/B1_reverificacao_estado_01_04.md": "Tabela de evidências",
-  "docs/lacunas/B2_reverificacao_estado_05_10.md": "withAuth",
-  "docs/lacunas/C1_docs_produto_ux_qa.md": "withAuth",
+  "docs/lacunas/A_docs_raiz_e_memoria_lovable.md": "useCompanies.ts",
+  "docs/lacunas/B1_reverificacao_estado_01_04.md": "useErpData.ts",
+  "docs/lacunas/B2_reverificacao_estado_05_10.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
+  "docs/lacunas/C1_docs_produto_ux_qa.md": "replay.ts",
   "docs/lacunas/C2_adrs_migracao_dr_operacao.md": "sdk-runtime-contract_test.ts",
-  "docs/lacunas/D_ui_rotas_componentes.md": "Tabela de evidências",
-  "docs/lacunas/E_contratos_front_backend.md": "E — Camada de dados do front × contratos de backend (SINGU CRM v2)",
-  "docs/lacunas/F_edge_functions.md": "atividades_bitrix_mapa.py",
+  "docs/lacunas/D_ui_rotas_componentes.md": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
+  "docs/lacunas/E_contratos_front_backend.md": "Hooks mortos",
+  "docs/lacunas/F_edge_functions.md": "withAuth",
   "docs/lacunas/G_banco_de_dados.md": "MockSupabase",
-  "docs/lacunas/H_ci_testes_deploy_infra.md": "Fatia H — CI/CD, testes, infra, observabilidade e tooling",
+  "docs/lacunas/H_ci_testes_deploy_infra.md": "Deploy (front, edge functions, migrations)",
   "docs/lacunas/MATRIZ_RECONCILIADA_20261012.md": "MATRIZ_RECONCILIADA_20261012.md",
   "docs/lacunas/MATRIZ_RECONCILIADA_20261012_BANCO_CI.md": "MATRIZ_RECONCILIADA_20261012.md",
   "docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md": "MATRIZ_RECONCILIADA_20261012.md",
   "docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md": "MATRIZ_RECONCILIADA_20261012.md",
   "docs/lacunas/MATRIZ_RECONCILIADA_20261012_SEGURANCA.md": "Segurança e documentos raiz",
-  "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md": "Matriz D, frontend e duplicações C1",
+  "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md": "MATRIZ_RECONCILIADA_20261012.md",
   "docs/lacunas/README.md": "lacunas/README.md",
   "docs/pendencias/_linha-de-base.md": "Linha de base do estado real — Singu_V2",
   "docs/perf/explain-analyze.md": "⚡ EXPLAIN — consultas centrais",
-  "docs/postmortem-example.md": "Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data)",
-  "docs/postmortem-template.md": "Post-Mortem — {Título do Incidente}",
+  "docs/postmortem-example.md": "healthy",
+  "docs/postmortem-template.md": "healthy",
   "docs/prod-readiness.md": "Prod Readiness ? Singu_V2",
   "docs/qa/CERTIFICATION_10_10.md": "Certificação QA 10/10 — Rodada 27/10",
   "docs/qa/ficha360-deep-link-filtros.md": "Teste manual: Sincronização URL → UI dos filtros da Ficha 360",
   "docs/qa/findings.md": "QA Findings — Rodada 27/10",
-  "docs/qa/functions-authenticated-allowlist.md": "Categorias",
+  "docs/qa/functions-authenticated-allowlist.md": "Regra",
   "docs/qa/security-definer-audit.md": "Baseline atual — 203 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16)",
   "docs/qa/static-audit.md": "Auditoria Estática — Rodada 27/10",
   "docs/qa/surface-map.md": "Superfície do Sistema — Rodada 27/10",
@@ -2667,7 +2667,7 @@
   "scripts/_sqlseguro.py": "_sqlseguro.py",
   "scripts/ai-context/README.md": "ai-context — contexto de código para agentes de IA",
   "scripts/ai-context/cenarios.mjs": "cenarios.mjs",
-  "scripts/ai-context/gerar.mjs": "modulos",
+  "scripts/ai-context/gerar.mjs": "isSrc",
   "scripts/ai-context/gerar.unit.mjs": "check-test-inventory.mjs",
   "scripts/ai-context/lib/y": "cenarios.mjs",
   "scripts/ai-context/pages/C": "cenarios.mjs",
@@ -2704,16 +2704,16 @@
   "scripts/bitrix/bitrix_spas_ficha.py": "importar_leads_bitrix.py",
   "scripts/bitrix/cadastro_bitrix_gravacao.py": "cadastro_bitrix_gravacao.py",
   "scripts/bitrix/cadastro_bitrix_plano.py": "pathlib",
-  "scripts/bitrix/cadastro_bitrix_regras.py": "email",
+  "scripts/bitrix/cadastro_bitrix_regras.py": "cadastro_bitrix_regras.py",
   "scripts/bitrix/gravar_ligar_leads.py": "gravar_ligar_leads.py",
   "scripts/bitrix/ia_leads_bitrix.py": "extrair_conversas.py",
   "scripts/bitrix/ia_leads_regras.py": "conversas_texto.py",
-  "scripts/bitrix/importar_atividades_bitrix.py": "atividades_bitrix_mapa.py",
+  "scripts/bitrix/importar_atividades_bitrix.py": "pathlib",
   "scripts/bitrix/importar_cadastro_bitrix.py": "pathlib",
-  "scripts/bitrix/importar_ficha_pessoal_bitrix.py": "conversas_texto.py",
+  "scripts/bitrix/importar_ficha_pessoal_bitrix.py": "pathlib",
   "scripts/bitrix/importar_leads_bitrix.py": "importar_leads_bitrix.py",
   "scripts/bitrix/importar_spas_cadastro_bitrix.py": "importar_leads_bitrix.py",
-  "scripts/bitrix/ligar_leads_bitrix.py": "Regras",
+  "scripts/bitrix/ligar_leads_bitrix.py": "pathlib",
   "scripts/bitrix/ligar_leads_receita.py": "empresas_novas.py",
   "scripts/bitrix/ligar_leads_regras.py": "conversas_texto.py",
   "scripts/bitrix/test_gravacao_atividades_pg.py": "Gravacao",
@@ -2769,7 +2769,7 @@
   "scripts/conversas/empresas_novas.py": "empresas_novas.py",
   "scripts/conversas/extrair_conversas.py": "extrair_conversas.py",
   "scripts/conversas/fonte_whaticket.py": "gravar_ligar_leads.py",
-  "scripts/conversas/fontes_conversas.py": "extrair_conversas.py",
+  "scripts/conversas/fontes_conversas.py": "conversas_texto.py",
   "scripts/conversas/gravar_conversas.py": "extrair_conversas.py",
   "scripts/conversas/gravar_empresas_novas.py": "test_criar_empresas.py",
   "scripts/conversas/ia_conversas.py": "extrair_conversas.py",
@@ -2777,7 +2777,7 @@
   "scripts/conversas/papel_conversas.py": "extrair_conversas.py",
   "scripts/conversas/receita_conversas.py": "extrair_conversas.py",
   "scripts/conversas/relatorio_conversas.py": "extrair_conversas.py",
-  "scripts/conversas/test_conversas.py": "extrair_conversas.py",
+  "scripts/conversas/test_conversas.py": "conversas_texto.py",
   "scripts/conversas/test_criar_empresas.py": "test_criar_empresas.py",
   "scripts/conversas/test_gravar_conversas.py": "FonteZapp",
   "scripts/conversas/test_ia_conversas.py": "extrair_conversas.py",
@@ -2831,7 +2831,7 @@
   "scripts/inventario/banco.test.mjs": "ref_node_fs",
   "scripts/inventario/chamadas-supabase.mjs": "gerar-rotas.mjs",
   "scripts/inventario/gerar-banco.mjs": "gerar-banco.mjs",
-  "scripts/inventario/gerar-banco.test.mjs": "supabase-mgmt.mjs",
+  "scripts/inventario/gerar-banco.test.mjs": "gerar-banco.mjs",
   "scripts/inventario/gerar-edge-tabela.mjs": "gerar-rotas.mjs",
   "scripts/inventario/gerar-edge-tabela.test.mjs": "gerar-rotas.mjs",
   "scripts/inventario/gerar-repo.mjs": "gerar-repo.mjs",
@@ -2874,7 +2874,7 @@
   "scripts/maintenance/tests/transaction.mjs": "ref_node_fs",
   "scripts/maintenance/typecheck.mjs": "run.mjs",
   "scripts/migration/_lib.sh": "_lib.sh",
-  "scripts/migration/_mock_supabase.ts": "MockSupabase",
+  "scripts/migration/_mock_supabase.ts": "_mock_supabase.ts",
   "scripts/migration/_pg_teste.ts": "order-guard_test.ts",
   "scripts/migration/auth/export-identities.sh": "export-identities.sh",
   "scripts/migration/auth/import-identities.sh": "import-identities.sh",
@@ -2900,13 +2900,13 @@
   "scripts/migration/ddl/00_extensions.sql": "00_extensions.sql",
   "scripts/migration/ddl/01_schemas_and_enums.sql": "01_schemas_and_enums.sql",
   "scripts/migration/ddl/02_tables.sql": "02_tables.sql",
-  "scripts/migration/ddl/03_indexes.sql": "idx_contact_behavior_approver_id",
+  "scripts/migration/ddl/03_indexes.sql": "public.score_history",
   "scripts/migration/ddl/04_foreign_keys.sql": "04_foreign_keys.sql",
   "scripts/migration/ddl/05_grants.sql": "05_grants.sql",
   "scripts/migration/ddl/06_rls_enable.sql": "06_rls_enable.sql",
   "scripts/migration/ddl/07_policies.sql": "07_policies.sql",
-  "scripts/migration/ddl/08_functions.sql": "public.move_deal",
-  "scripts/migration/ddl/09_triggers.sql": "tr_sync_meta_to_contact",
+  "scripts/migration/ddl/08_functions.sql": "public.validate_entity_relationship",
+  "scripts/migration/ddl/09_triggers.sql": "handle_updated_at",
   "scripts/migration/ddl/10_views.sql": "10_views.sql",
   "scripts/migration/ddl/11_partitions.sql": "11_partitions.sql",
   "scripts/migration/ddl/12_cron_jobs.sql": "12_cron_jobs.sql",
@@ -3186,17 +3186,17 @@
   "scripts/retry-failed.js": "supabase-mgmt.mjs",
   "scripts/rls-matrix/README.md": "Suíte de exposição RLS (etapa 84 do plano banco-único)",
   "scripts/rls-matrix/check-rls-baseline.mjs": "check-rls-baseline.mjs",
-  "scripts/rls-matrix/check-rls-baseline.test.mjs": "ref_node_fs",
+  "scripts/rls-matrix/check-rls-baseline.test.mjs": "contact-detail-partial-failures.test.tsx",
   "scripts/run_explain_analyze.py": "_pgdocs.py",
   "scripts/sql-raiz.test.mjs": "sql-raiz.test.mjs",
   "scripts/supabase_snapshot/README.md": "MockSupabase",
-  "scripts/supabase_snapshot/snapshot.py": "Any",
-  "scripts/supabase_snapshot/test_snapshot.py": "SnapshotDBStatsTests",
+  "scripts/supabase_snapshot/snapshot.py": "is_caller_source",
+  "scripts/supabase_snapshot/test_snapshot.py": "SnapshotFunctionCallerTests",
   "scripts/supabase_snapshot/test_snapshot_pg.py": "SnapshotAgainstPostgres",
   "scripts/supabase_snapshot/test_snapshot_seguranca.py": "FailureModeTests",
   "scripts/tabelas-ausentes.md": "Tabelas/views ausentes no Singu (referenciadas pelo código do Lovable)",
   "scripts/test_generate_docs.py": "GeradoresComBanco",
-  "scripts/test_run_explain_analyze.py": "ExplainComBanco",
+  "scripts/test_run_explain_analyze.py": "SemBanco",
   "scripts/test_unified_comm.sql": "test_unified_comm.sql",
   "scripts/test_unified_comm2.sql": "test_unified_comm2.sql",
   "scripts/whaticket/baixar_conversas_whaticket.py": "Arquivo",
@@ -3204,7 +3204,7 @@
   "scripts/whaticket/gravar_whaticket.py": "importar_contatos_whaticket.py",
   "scripts/whaticket/importar_contatos_whaticket.py": "importar_contatos_whaticket.py",
   "scripts/whaticket/midia_whaticket.py": "Midia",
-  "scripts/whaticket/test_baixar_conversas_whaticket.py": "Arquivo",
+  "scripts/whaticket/test_baixar_conversas_whaticket.py": "pathlib",
   "scripts/whaticket/test_gravar_whaticket.py": "importar_contatos_whaticket.py",
   "scripts/whaticket/test_whaticket.py": "importar_contatos_whaticket.py",
   "scripts/whaticket/whaticket_api.py": "gravar_ligar_leads.py",
@@ -3214,7 +3214,7 @@
   "src/App.tsx": "Achados",
   "src/__tests__/architecture-compliance.test.ts": "lint-providers.cjs",
   "src/__tests__/design-system-audit.test.ts": "lint-providers.cjs",
-  "src/__tests__/e2e-regression-suite.test.ts": "Estado dos testes",
+  "src/__tests__/e2e-regression-suite.test.ts": "lint-providers.cjs",
   "src/__tests__/integration/auth-flow.test.ts": "auth-flow.test.ts",
   "src/__tests__/integration/data-validation.test.ts": "vitest",
   "src/__tests__/integration/resilience-patterns.test.ts": "vitest",
@@ -3228,7 +3228,7 @@
   "src/app/__tests__/rotas-protegidas.test.ts": "ref_node_fs",
   "src/app/__tests__/shell-de-rotas.render.test.tsx": "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado",
   "src/app/__tests__/shell-de-rotas.test.ts": "shell-de-rotas.test.ts",
-  "src/app/lazyPages.tsx": "lazyPages.tsx",
+  "src/app/lazyPages.tsx": "AppChrome.tsx",
   "src/app/queryClient.ts": "ref_hooks",
   "src/components/ScrollToTop.tsx": "react",
   "src/components/abm/ABMAccountEditDialog.tsx": "react",
@@ -3681,7 +3681,7 @@
   "src/components/crm/CadenceRulesConfig.tsx": "ref_types",
   "src/components/crm/EscalationAutomation.tsx": "@tanstack/react-query",
   "src/components/crm/NextBestAction.contract.test.tsx": "@testing-library/react",
-  "src/components/crm/NextBestAction.tsx": "date-fns",
+  "src/components/crm/NextBestAction.tsx": "🔧 MÓDULO 4: COMPONENTES (150+)",
   "src/components/crm/RelationshipKPIsDashboard.tsx": "recharts",
   "src/components/crm/behavior/BehavioralAuditSubTab.tsx": "ContactBehavioralTab.tsx",
   "src/components/crm/behavior/NeuromarketingTimeline.tsx": "recharts",
@@ -3816,7 +3816,7 @@
   "src/components/enrichment/PeopleIntelTimeline.tsx": "date-fns",
   "src/components/enrichment/PhoneValidatorWidget.tsx": "react",
   "src/components/enrichment/ValidateAllButton.tsx": "@tanstack/react-query",
-  "src/components/enrichment/ValidationQueueCard.tsx": "useBulkRevalidate.ts",
+  "src/components/enrichment/ValidationQueueCard.tsx": "ref_hooks",
   "src/components/enroll/EnrollContactDialog.contract.test.tsx": "@testing-library/react",
   "src/components/enroll/EnrollContactDialog.tsx": "@tanstack/react-query",
   "src/components/erp/CompanyErpProposalsWidget.test.tsx": "ref_hooks",
@@ -4470,7 +4470,7 @@
   "src/components/win-loss/WinLossRecordsTable.tsx": "ref_hooks",
   "src/config/channelPersistence.config.ts": "channelPersistence.config.ts",
   "src/contexts/DensityContext.tsx": "DensityContext.tsx",
-  "src/contexts/NavigationStackContext.test.tsx": "ref_hooks",
+  "src/contexts/NavigationStackContext.test.tsx": "NavigationStackContext.tsx",
   "src/contexts/NavigationStackContext.tsx": "NavigationStackContext.tsx",
   "src/data/__tests__/analyticsExport.test.ts": "analyticsData.ts",
   "src/data/__tests__/carnegieAppreciation.test.ts": "vitest",
@@ -4600,10 +4600,10 @@
   "src/hooks/__tests__/confianca-metaprogramas.test.ts": "perfil-nlp.ts",
   "src/hooks/__tests__/configuracoesECompartilhamento.test.tsx": "@tanstack/react-query",
   "src/hooks/__tests__/consoleDados.test.ts": "vitest",
-  "src/hooks/__tests__/contact-cache-concurrency.test.tsx": "contact-cache-concurrency.test.tsx",
+  "src/hooks/__tests__/contact-cache-concurrency.test.tsx": "support/auth.ts",
   "src/hooks/__tests__/contact-cache-revalidation.test.tsx": "contact-cache-revalidation.test.tsx",
   "src/hooks/__tests__/contact-contracts.test.ts": "useContacts.ts",
-  "src/hooks/__tests__/contact-detail-external-retry.test.tsx": "contact-detail-external-retry.test.tsx",
+  "src/hooks/__tests__/contact-detail-external-retry.test.tsx": "healthy",
   "src/hooks/__tests__/contact-detail-partial-failures.test.tsx": "contact-detail-partial-failures.test.tsx",
   "src/hooks/__tests__/contactNotes.test.ts": "useContactNotes.ts",
   "src/hooks/__tests__/create-task-contract.test.ts": "useTasks.ts",
@@ -4816,7 +4816,7 @@
   "src/hooks/useCompanies.ts": "useCompanies.ts",
   "src/hooks/useCompaniesCompletoView.ts": "useCompanyIntelligence.ts",
   "src/hooks/useCompaniesDuplicatasView.ts": "useCompanyIntelligence.ts",
-  "src/hooks/useCompanyActions.ts": "canonical-mutation-contracts.test.tsx",
+  "src/hooks/useCompanyActions.ts": "Hooks mortos",
   "src/hooks/useCompanyAgenda.ts": "useSalesTasks.ts",
   "src/hooks/useCompanyCommercial.ts": "Matriz D, frontend e duplicações C1",
   "src/hooks/useCompanyCommercialActions.ts": "useTerritoryAssignments.ts",
@@ -5457,7 +5457,7 @@
   "src/pages/CentralNotificacoes.tsx": "ref_components",
   "src/pages/Clientes.tsx": "Clientes.tsx",
   "src/pages/Comissoes.contract.test.tsx": "Comissoes.contract.test.tsx",
-  "src/pages/Comissoes.tsx": "ref_hooks",
+  "src/pages/Comissoes.tsx": "Comissoes.contract.test.tsx",
   "src/pages/CompanyProfileAnalytics.tsx": "ref_hooks",
   "src/pages/Configuracoes.tsx": "ref_components",
   "src/pages/ContatoDetalhe.errors.test.tsx": "CompanyInteractionsTab.tsx",
@@ -5612,7 +5612,7 @@
   "src/pages/mapa/MapMarkerCluster.security.test.ts": "MapMarkerCluster.tsx",
   "src/pages/mapa/MapMarkerCluster.tsx": "MapMarkerCluster.tsx",
   "src/pages/mapa/companyPopup.ts": "MapMarkerCluster.tsx",
-  "src/pages/mapa/companyQueries.contract.test.ts": "MapaEmpresas.batch.test.tsx",
+  "src/pages/mapa/companyQueries.contract.test.ts": "Estado — Camada de Dados e Backend",
   "src/pages/mapa/companyQueries.ts": "MapaEmpresas.batch.test.tsx",
   "src/pages/mapa/geocoding.test.ts": "MapaEmpresas.batch.test.tsx",
   "src/pages/mapa/geocoding.ts": "MapaEmpresas.batch.test.tsx",
@@ -5686,8 +5686,8 @@
   "supabase/functions/_shared/auth_test.ts": "requireCronSecretOrAuth",
   "supabase/functions/_shared/automation-runner.ts": "automation-runner.ts",
   "supabase/functions/_shared/automation-runner_test.ts": "automation-runner.ts",
-  "supabase/functions/_shared/automation.ts": "automation.ts",
-  "supabase/functions/_shared/automation_test.ts": "automation.ts",
+  "supabase/functions/_shared/automation.ts": "automation-runner.ts",
+  "supabase/functions/_shared/automation_test.ts": "cadenciasAutomacoes.test.ts",
   "supabase/functions/_shared/behavioral-generation-mock.ts": "functions/_shared/auth.ts",
   "supabase/functions/_shared/behavioral-retry-contract_test.ts": "contrato.test.ts",
   "supabase/functions/_shared/best-effort-write.ts": "functions/_shared/auth.ts",
@@ -5935,9 +5935,9 @@
   "supabase/migrations/20260109144944_1cfd4579-a713-4b94-89fc-38494c14566f.sql": "20260109144944_1cfd4579-a713-4b94-89fc-38494c14566f.sql",
   "supabase/migrations/20260109144945_baseline_tabelas_fundadoras.sql": "20260109144945_baseline_tabelas_fundadoras.sql",
   "supabase/migrations/20260109173224_f27798ce-ebf4-4249-9a8f-9514c71cea4a.sql": "20260109173224_f27798ce-ebf4-4249-9a8f-9514c71cea4a.sql",
-  "supabase/migrations/20260110000000_baseline_tabelas_base.sql": "public.company_addresses",
+  "supabase/migrations/20260110000000_baseline_tabelas_base.sql": "public.campaign_members",
   "supabase/migrations/20260110000001_compat_colunas_producao.sql": "20260110000001_compat_colunas_producao.sql",
-  "supabase/migrations/20260110000002_baseline_compat_idempotente.sql": "public.company_addresses",
+  "supabase/migrations/20260110000002_baseline_compat_idempotente.sql": "public.campaign_members",
   "supabase/migrations/20260111000000_garante_colunas_homologacao_suppliers.sql": "20260111000000_garante_colunas_homologacao_suppliers.sql",
   "supabase/migrations/20260111010914_d0b0ab7c-31d9-4a05-99c5-bbd77320bdd8.sql": "20260111010914_d0b0ab7c-31d9-4a05-99c5-bbd77320bdd8.sql",
   "supabase/migrations/20260111011309_3cf6eaa0-1797-40c2-88e3-ecf1283452bd.sql": "20260111011309_3cf6eaa0-1797-40c2-88e3-ecf1283452bd.sql",
@@ -6422,7 +6422,7 @@
   "supabase/migrations/20260410170826_harden_rls_public_to_authenticated.sql": "20260410170826_harden_rls_public_to_authenticated.sql",
   "supabase/migrations/20260411003910_fix_connector_log_policy_roles.sql": "20260411003910_fix_connector_log_policy_roles.sql",
   "supabase/migrations/20260411003940_optimize_rls_auth_uid_initplan.sql": "20260411003940_optimize_rls_auth_uid_initplan.sql",
-  "supabase/migrations/20260411012403_harden_pks_policies_fk_indexes.sql": "20260411012403_harden_pks_policies_fk_indexes.sql",
+  "supabase/migrations/20260411012403_harden_pks_policies_fk_indexes.sql": "idx_achievements_salesperson_id",
   "supabase/migrations/20260411012438_cleanup_redundant_mcp_policies.sql": "20260411012438_cleanup_redundant_mcp_policies.sql",
   "supabase/migrations/20260411210744_09aca5e5-6ada-49f6-930e-916f55f104a3.sql": "20260411210744_09aca5e5-6ada-49f6-930e-916f55f104a3.sql",
   "supabase/migrations/20260411212046_c6a8c367-17de-4bf5-b40f-9c435f0288f4.sql": "20260411212046_c6a8c367-17de-4bf5-b40f-9c435f0288f4.sql",
@@ -6488,11 +6488,11 @@
   "supabase/migrations/20260416224850_94abbf44-14e8-4a42-8402-1899595fe9c2.sql": "20260416224850_94abbf44-14e8-4a42-8402-1899595fe9c2.sql",
   "supabase/migrations/20260416230402_singu_triggers_batch_a.sql": "20260416230402_singu_triggers_batch_a.sql",
   "supabase/migrations/20260416230430_singu_triggers_batch_b.sql": "20260416230430_singu_triggers_batch_b.sql",
-  "supabase/migrations/20260416230539_singu_indexes_batch_1.sql": "20260416230539_singu_indexes_batch_1.sql",
-  "supabase/migrations/20260416230608_singu_indexes_batch_2.sql": "20260416230608_singu_indexes_batch_2.sql",
+  "supabase/migrations/20260416230539_singu_indexes_batch_1.sql": "public.churn_risk_scores",
+  "supabase/migrations/20260416230608_singu_indexes_batch_2.sql": "public.handoff_requests",
   "supabase/migrations/20260416230644_singu_indexes_batch_3.sql": "20260416230644_singu_indexes_batch_3.sql",
   "supabase/migrations/20260416231124_3f12de1f-6365-48b0-8a87-461f3968a40d.sql": "20260416231124_3f12de1f-6365-48b0-8a87-461f3968a40d.sql",
-  "supabase/migrations/20260416232129_singu_indexes_batch_4.sql": "20260416232129_singu_indexes_batch_4.sql",
+  "supabase/migrations/20260416232129_singu_indexes_batch_4.sql": "public.trigger_ab_tests",
   "supabase/migrations/20260416232151_singu_create_push_subscriptions_safe_view.sql": "public.push_subscriptions_safe",
   "supabase/migrations/20260416232258_singu_add_missing_service_role_policies.sql": "20260416232258_singu_add_missing_service_role_policies.sql",
   "supabase/migrations/20260416232800_aca98b93-9185-4f06-99ae-dd1cd5abafff.sql": "20260416232800_aca98b93-9185-4f06-99ae-dd1cd5abafff.sql",
@@ -6875,7 +6875,7 @@
   "supabase/migrations/20260721215925_revoke_assert_helpers_from_authenticated.sql": "20260721215925_revoke_assert_helpers_from_authenticated.sql",
   "supabase/migrations/20260721220706_rls_missing_user_tables.sql": "20260721220706_rls_missing_user_tables.sql",
   "supabase/migrations/20260721220722_fix_push_subscriptions_and_shared_fields.sql": "20260721220722_fix_push_subscriptions_and_shared_fields.sql",
-  "supabase/migrations/20260721221440_idx_user_id_rls_tables.sql": "20260721221440_idx_user_id_rls_tables.sql",
+  "supabase/migrations/20260721221440_idx_user_id_rls_tables.sql": "idx_contact_notes_user_id",
   "supabase/migrations/20260721221516_fix_auth_rls_initplan.sql": "20260721221516_fix_auth_rls_initplan.sql",
   "supabase/migrations/20260721221642_drop_unused_fk_indexes.sql": "20260721221642_drop_unused_fk_indexes.sql",
   "supabase/migrations/20260721222845_fix_blanket_isnull_policies.sql": "20260721222845_fix_blanket_isnull_policies.sql",
@@ -7163,8 +7163,8 @@
   "supabase/migrations/20261207250000_recupera_colunas_somente_producao.sql": "20261207250000_recupera_colunas_somente_producao.sql",
   "supabase/migrations/20261207255000_recupera_tipos_de_coluna.sql": "20261207255000_recupera_tipos_de_coluna.sql",
   "supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql": "public.competitive_losses",
-  "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql": "companies",
-  "supabase/migrations/20261207262000_recupera_views_somente_producao.sql": "public.v_daily_kpis",
+  "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql": "20261207261000_recupera_funcoes_somente_producao.sql",
+  "supabase/migrations/20261207262000_recupera_views_somente_producao.sql": "public.vw_notification_dashboard",
   "supabase/migrations/20261207270000_cria_log_de_reset_de_senha.sql": "20261207270000_cria_log_de_reset_de_senha.sql",
   "supabase/migrations/20261207280000_cria_busca_semantica.sql": "20261207280000_cria_busca_semantica.sql",
   "supabase/migrations/20261207290000_reconcilia_colunas_consumidas_pela_ui.sql": "20261207290000_reconcilia_colunas_consumidas_pela_ui.sql",

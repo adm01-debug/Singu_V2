@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46237fd1addb21b0f59940f20e4619790b7cb958",
+  "commit": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
   "branch": "main",
-  "data_commit": "2026-12-21T17:41:23Z",
+  "data_commit": "2026-12-21T17:04:51-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "446c3df",
+    "data": "2026-12-21",
+    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)"
+   },
    {
     "sha": "46237fd",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "e7c2724",
     "data": "2026-12-17",
     "assunto": "fix: atalhos da página aberta aparecem na lista de atalhos (?) (#898)"
-   },
-   {
-    "sha": "8ff1b4b",
-    "data": "2026-12-17",
-    "assunto": "fix: modo compacto global passa a valer também para as listas (#897)"
    }
   ],
-  "arquivos_mudados_7d": 356,
+  "arquivos_mudados_7d": 340,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",

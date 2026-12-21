@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "46237fd1addb21b0f59940f20e4619790b7cb958",
+  "sha": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 17:45 UTC",
+  "generated_at": "2026-12-21 20:31 UTC",
   "files_total": 5132,
   "code_files": 4601,
   "code_lines": 644022
@@ -496914,10 +496914,21 @@
   }
  },
  "git": {
-  "sha": "46237fd1addb21b0f59940f20e4619790b7cb958",
+  "sha": "446c3dfc4aa0e5154044d1447e374ec7fbd03ced",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "446c3df",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/graph.html",
+     "graphify-out/graph.json"
+    ]
+   },
    {
     "sha": "46237fd",
     "date": "2026-12-21",
@@ -497396,15 +497407,6 @@
      "src/hooks/useRelatoriosSalvos.ts",
      "src/types/__tests__/relatoriosEHistorico.test.ts",
      "src/types/relatoriosSalvos.ts"
-    ]
-   },
-   {
-    "sha": "905b076",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): recontagem das 5 alegacoes numericas do plano mestre (#892)",
-    "files": [
-     "docs/auditoria/00_PLANO_MESTRE_AUDITORIA.md"
     ]
    }
   ],
