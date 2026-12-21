@@ -44,7 +44,8 @@ export function parseProviderBase(raw: string | undefined): string | null {
   if (!raw) return null;
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol !== "https:") return null;
+    const loopback = parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost" || parsed.hostname === "[::1]";
+    if (parsed.protocol !== "https:" && !(loopback && parsed.protocol === "http:")) return null;
     if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
     let base = raw;
     while (base.endsWith("/")) base = base.slice(0, -1);

@@ -107,9 +107,11 @@ async function enfileirarNotificacao(corpo: unknown, ownerId: string | null): Pr
     payload: dados.payload && typeof dados.payload === 'object' ? dados.payload : {},
     decided_channel: 'in_app',
     decision_reason: 'manual_enqueue',
-  }).select('id').single();
+  }).select('id');
   if (erroInsert) return jsonError(erroInsert.message, 500);
-  return (criada as { id: string }).id;
+  const linha = (Array.isArray(criada) ? criada[0] : criada) as { id?: string } | null;
+  if (!linha?.id) return jsonError('Notificação não confirmada pelo banco', 502);
+  return linha.id;
 }
 
 Deno.serve(async (req) => {
@@ -123,7 +125,7 @@ Deno.serve(async (req) => {
   if (envelope.notificacao !== undefined) {
     const criada = await enfileirarNotificacao(envelope.notificacao, envelope.ownerId);
     if (criada instanceof Response) return criada;
-    return new Response(JSON.stringify({ success: true, id: criada, stats: { notificationsSent: 0 } }), {
+    return new Response(JSON.stringify({ success: true, id: criada || null, stats: { notificationsSent: 0 } }), {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
   }
