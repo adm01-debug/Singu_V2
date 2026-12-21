@@ -7,7 +7,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { z } from "npm:zod@3.23.8";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
       ...(history || []).map(m => ({ role: m.role, content: m.content })),
     ];
 
-    const model = openRouterModel();
+    const model = aiModel();
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
