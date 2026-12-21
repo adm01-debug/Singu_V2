@@ -21,6 +21,18 @@ DECLARE
   v_empresas    integer;
   v_novo_dono   uuid;
 BEGIN
+  -- Um único anti-join com auth.users para as 25 mil linhas (a medição de 2026-12-21 mostrou
+  -- que repetir o NOT EXISTS linha a linha estoura o limite de tempo do banco).
+  CREATE TEMP TABLE _contas_inexistentes ON COMMIT DROP AS
+    SELECT s.user_id
+      FROM (SELECT user_id FROM public.contacts WHERE user_id IS NOT NULL
+            UNION SELECT user_id FROM public.interactions WHERE user_id IS NOT NULL
+            UNION SELECT user_id FROM public.companies WHERE user_id IS NOT NULL
+            UNION SELECT user_id FROM public.deals WHERE user_id IS NOT NULL) s
+     WHERE NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = s.user_id);
+
+  CREATE INDEX ON _contas_inexistentes (user_id);
+
   -- 1. Contatos: 95 conversas de WhatsApp apontavam para uma conta já apagada. O dono correto
   --    é o vendedor que atende a carteira do SDR de WhatsApp (dono único do dado). Os 5 que
   --    sobrarem sem dono (as fichas de exemplo Carlos Mendes etc.) ficam com o primeiro admin.
@@ -33,8 +45,7 @@ BEGIN
 
   SELECT count(*) INTO v_contatos
   FROM public.contacts c
-  WHERE c.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id);
+  WHERE c.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   IF v_contatos > 0 AND v_novo_dono IS NULL THEN
     RAISE EXCEPTION 'A4-016: há % contatos órfãos e nenhum admin ativo para assumi-los', v_contatos;
@@ -42,8 +53,7 @@ BEGIN
 
   UPDATE public.contacts c
   SET user_id = v_novo_dono
-  WHERE c.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id);
+  WHERE c.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   -- 2. Interações: 2 registros de uma conta apagada que pertencem a empresas com dono atual.
   UPDATE public.interactions i
@@ -60,13 +70,11 @@ BEGIN
   ) s
   WHERE i.company_id = s.company_id
     AND s.dono IS NOT NULL
-    AND i.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
+    AND i.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   SELECT count(*) INTO v_interacoes
   FROM public.interactions i
-  WHERE i.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
+  WHERE i.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   IF v_interacoes > 0 AND v_novo_dono IS NOT NULL THEN
     UPDATE public.interactions i
@@ -78,8 +86,7 @@ BEGIN
   -- 2b. Oportunidades: 1 deal ("Projeto Brindes 2026") aponta para a mesma conta apagada.
   UPDATE public.deals d
   SET user_id = v_novo_dono
-  WHERE d.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = d.user_id);
+  WHERE d.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   -- 3. Empresas: user_id é coluna legada (nenhum INSERT do app a grava) mas ainda define escopo
   --    em algumas consultas do front (busca conversacional, deduplicação de contatos). Os 3.606
@@ -88,8 +95,7 @@ BEGIN
   --    quando não há carteira fica com o admin. Nenhuma empresa em branco.
   SELECT count(*) INTO v_empresas
   FROM public.companies co
-  WHERE co.user_id IS NOT NULL
-    AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = co.user_id);
+  WHERE co.user_id IN (SELECT user_id FROM _contas_inexistentes);
 
   -- Uma única passagem: dono de carteira da empresa, quando existir e ainda estiver ativo.
   WITH dores AS MATERIALIZED (
@@ -106,8 +112,7 @@ BEGIN
   FROM (
     SELECT c.id, c.user_id
       FROM public.companies c
-     WHERE c.user_id IS NOT NULL
-       AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = c.user_id)
+     WHERE c.user_id IN (SELECT user_id FROM _contas_inexistentes)
   ) alvo
   LEFT JOIN dores d ON d.company_id = alvo.id
   WHERE co.id = alvo.id;
