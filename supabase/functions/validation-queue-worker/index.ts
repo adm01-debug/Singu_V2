@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 
@@ -22,7 +23,9 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-  const guard = await requireCronSecretOrAuth(req);
+  // SEGU-176/EDGE-164: a fila e global (claim_validation_batch processa itens de
+  // todos os usuarios), entao o caminho JWT exige admin; o cron segue pelo x-cron-secret.
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "worker";

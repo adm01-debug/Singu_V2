@@ -1,14 +1,136 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { sendTrackedNotification } from "../_shared/notification-delivery.ts";
 import { scopedCorsHeaders, jsonError, jsonOk, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { whatsappProviderFromEnv } from "../_shared/whatsapp-channel.ts";
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
+interface EnvelopeNotificacao {
+  notificacao?: unknown;
+  ownerId: string | null;
+}
+
+/**
+ * Envelope explicito do enfileiramento manual:
+ *   { "action": "enqueue", "notification": { title, body, ... } }
+ * Qualquer outro corpo e uma requisicao de lote. O corpo e clonado para nao
+ * consumir o stream de quem for ler depois.
+ */
+async function lerEnvelope(req: Request): Promise<EnvelopeNotificacao> {
+  if (req.method !== 'POST' && req.method !== 'PUT') return { ownerId: null };
+  let bruto: Record<string, unknown> | null = null;
+  try {
+    const texto = await req.clone().text();
+    if (texto.trim()) bruto = JSON.parse(texto) as Record<string, unknown>;
+  } catch {
+    return { ownerId: null };
+  }
+  if (!bruto || bruto.action !== 'enqueue') return { ownerId: null };
+
+  const notificacao = bruto.notification ?? null;
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim().replace(/\s+/g, '');
+  if (token) {
+    const url = Deno.env.get('SUPABASE_URL');
+    const anon = Deno.env.get('SUPABASE_ANON_KEY');
+    if (!url || !anon) return { notificacao, ownerId: null };
+    try {
+      const resposta = await fetch(`${url}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: anon } });
+      if (!resposta.ok) return { notificacao, ownerId: null };
+      const perfil = await resposta.json() as { id?: string };
+      return { notificacao, ownerId: perfil?.id ?? null };
+    } catch {
+      return { notificacao, ownerId: null };
+    }
+  }
+  const cron = Deno.env.get('CRON_SECRET');
+  const alvo = bruto.userId;
+  if (cron && req.headers.get('x-cron-secret') === cron && typeof alvo === 'string') return { notificacao, ownerId: alvo };
+  return { notificacao, ownerId: null };
+}
+
+const TIPO_DE_EVENTO = /^[a-z0-9_.:-]{1,64}$/i;
+const URGENCIAS = ['low', 'normal', 'high', 'critical'];
+
+/**
+ * Insere UMA notificacao do usuario dono do pedido, com a mesma janela de
+ * deduplicacao por bundle_key (6h) da RPC enqueue_smart_notification — que e
+ * SECURITY DEFINER e por isso nao serve ao JWT do proprio usuario.
+ */
+async function enfileirarNotificacao(corpo: unknown, ownerId: string | null): Promise<string | Response> {
+  if (!ownerId) return jsonError('Não autenticado', 401);
+  const dados = (corpo && typeof corpo === 'object' ? corpo : {}) as Record<string, unknown>;
+  const eventType = typeof dados.event_type === 'string' ? dados.event_type.trim() : '';
+  const title = typeof dados.title === 'string' ? dados.title.trim() : '';
+  if (!TIPO_DE_EVENTO.test(eventType)) return jsonError('event_type invalido', 400);
+  if (!title || title.length > 200) return jsonError('title obrigatorio (ate 200 caracteres)', 400);
+  const urgency = URGENCIAS.includes(String(dados.urgency)) ? String(dados.urgency) : 'normal';
+  const bundleKey = typeof dados.bundle_key === 'string' && dados.bundle_key.trim() ? dados.bundle_key.trim() : null;
+  const texto = (valor: unknown, limite: number) =>
+    typeof valor === 'string' && valor.trim() ? valor.trim().slice(0, limite) : null;
+
+  const supabase = createClient(
+    Deno.env.get('SUPABASE_URL') ?? '',
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+    { auth: { persistSession: false, autoRefreshToken: false } },
+  );
+
+  if (bundleKey) {
+    const { data: existente, error: erroBusca } = await supabase.from('smart_notifications')
+      .select('id, urgency, bundle_count')
+      .eq('user_id', ownerId).eq('bundle_key', bundleKey)
+      .in('status', ['pending', 'delivered', 'snoozed'])
+      .gte('created_at', new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString())
+      .order('created_at', { ascending: false }).limit(1).maybeSingle();
+    if (erroBusca) return jsonError(erroBusca.message, 500);
+    if (existente) {
+      const atual = (existente as { id: string; urgency?: string; bundle_count?: number });
+      const nova = urgency === 'critical' || atual.urgency === 'critical' ? 'critical'
+        : urgency === 'high' || atual.urgency === 'high' ? 'high' : atual.urgency;
+      const { error: erroUpdate } = await supabase.from('smart_notifications')
+        .update({ bundle_count: (atual.bundle_count ?? 1) + 1, urgency: nova })
+        .eq('id', atual.id);
+      if (erroUpdate) return jsonError(erroUpdate.message, 500);
+      return atual.id;
+    }
+  }
+
+  const { data: criada, error: erroInsert } = await supabase.from('smart_notifications').insert({
+    user_id: ownerId,
+    event_type: eventType.slice(0, 64),
+    title: title.slice(0, 200),
+    body: texto(dados.body, 2000),
+    entity_type: texto(dados.entity_type, 64),
+    entity_id: texto(dados.entity_id, 128),
+    urgency,
+    bundle_key: bundleKey,
+    action_url: texto(dados.action_url, 500),
+    payload: dados.payload && typeof dados.payload === 'object' ? dados.payload : {},
+    decided_channel: 'in_app',
+    decision_reason: 'manual_enqueue',
+  }).select('id');
+  if (erroInsert) return jsonError(erroInsert.message, 500);
+  const linha = (Array.isArray(criada) ? criada[0] : criada) as { id?: string } | null;
+  if (!linha?.id) return jsonError('Notificação não confirmada pelo banco', 502);
+  return linha.id;
+}
+
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
-  const guard = await requireCronSecretOrAuth(req);
+  // EDGE-164: o lote abaixo varre TODOS os profiles e roda com service_role, entao
+  // o caminho JWT exige admin (o cron continua pelo x-cron-secret). O enfileiramento
+  // manual de UMA notificacao vem antes, restrito ao proprio usuario.
+  const envelope = await lerEnvelope(req);
+  if (envelope.notificacao !== undefined) {
+    const criada = await enfileirarNotificacao(envelope.notificacao, envelope.ownerId);
+    if (criada instanceof Response) return criada;
+    return new Response(JSON.stringify({ success: true, id: criada || null, stats: { notificationsSent: 0 } }), {
+      headers: { ...cors, 'Content-Type': 'application/json' },
+    });
+  }
+
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   const supabaseClient = createClient(
