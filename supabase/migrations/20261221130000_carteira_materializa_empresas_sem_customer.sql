@@ -79,7 +79,8 @@ BEGIN
            SELECT 1 FROM public.carteira_protecoes p
             WHERE p.customer_id = cu.id AND p.encerrada_em IS NULL)
          OR c.ic_reprovada_em IS NOT NULL
-         OR (cu.origem_cadastro = 'CADASTRO_VENDEDOR'
+         -- IS NOT DISTINCT FROM (e nao =) para nao anular o NOT quando a origem e NULL.
+         OR (cu.origem_cadastro IS NOT DISTINCT FROM 'CADASTRO_VENDEDOR'
              AND NOT EXISTS (SELECT 1 FROM public.customer_purchases cp WHERE cp.customer_id = cu.id)
              AND NOT EXISTS (SELECT 1 FROM public.validacoes_ic v
                               WHERE v.customer_id = cu.id AND v.status = 'APROVADA'))
