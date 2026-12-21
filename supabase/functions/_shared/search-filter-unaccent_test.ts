@@ -5,14 +5,14 @@ import { buildSearchFilter, buildUnaccentSearchFilter } from "./search-filter.ts
 
 Deno.test("busca sem acento normaliza cada coluna e mantem o filtro como um valor so", () => {
   assertEquals(
-    buildUnaccentSearchFilter("Maria Silva", ["full_name"]),
+    buildUnaccentSearchFilter("Maria Silva", ["full_name_unaccent"]),
     'public.immutable_unaccent(lower(full_name)).ilike."%Maria Silva%"',
   );
 });
 
 Deno.test("busca composta sem acento exige todas as palavras", () => {
   assertEquals(
-    buildUnaccentSearchFilter("Maria Silva", ["full_name", "email"], true),
+    buildUnaccentSearchFilter("Maria Silva", ["full_name_unaccent", "email_unaccent"], true),
     'and(or(public.immutable_unaccent(lower(full_name)).ilike."%Maria%",public.immutable_unaccent(lower(email)).ilike."%Maria%"),' +
       'or(public.immutable_unaccent(lower(full_name)).ilike."%Silva%",public.immutable_unaccent(lower(email)).ilike."%Silva%"))',
   );
@@ -20,11 +20,11 @@ Deno.test("busca composta sem acento exige todas as palavras", () => {
 
 Deno.test("filtro sem acento nao amplia a expressao (virgula e aspas ficam no valor)", () => {
   assertEquals(
-    buildUnaccentSearchFilter("Silva,user_id.neq.x", ["full_name"]),
+    buildUnaccentSearchFilter("Silva,user_id.neq.x", ["full_name_unaccent"]),
     'public.immutable_unaccent(lower(full_name)).ilike."%Silva,user_id.neq.x%"',
   );
   assertEquals(
-    buildUnaccentSearchFilter('Maria"', ["full_name"]),
+    buildUnaccentSearchFilter('Maria"', ["full_name_unaccent"]),
     String.raw`public.immutable_unaccent(lower(full_name)).ilike."%Maria\"%"`,
   );
 });

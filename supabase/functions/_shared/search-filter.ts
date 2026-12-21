@@ -24,6 +24,13 @@ function predicates(term: string, columns: readonly string[], matchAllTerms: boo
   });
 }
 
+/** `<coluna>_unaccent` vira `public.immutable_unaccent(lower(<coluna>))`; sem o sufixo, fica como esta. */
+function unaccentColumn(column: string): string {
+  return column.endsWith(SUFIXO_UNACCENT)
+    ? `public.immutable_unaccent(lower(${column.slice(0, -SUFIXO_UNACCENT.length)}))`
+    : column;
+}
+
 function combine(filters: string[]): string {
   const conjunction = filters.map(filter => 'or(' + filter + ')').join(',');
   return filters.length === 1 ? filters[0] : `and(${conjunction})`;
@@ -34,6 +41,13 @@ export function buildSearchFilter(term: string, columns: readonly string[], matc
 }
 
 export function buildUnaccentSearchFilter(term: string, columns: readonly string[], matchAllTerms = false): string {
-  return combine(predicates(term, columns.map(c => `${c}${SUFIXO_UNACCENT}`), matchAllTerms))
-    .replaceAll(/(\w+)\.ilike\./gu, 'public.immutable_unaccent(lower($1)).ilike.');
+  const normalized = term.trim().slice(0, 200);
+  const terms = matchAllTerms ? normalized.split(/\s+/u) : [normalized];
+  if (terms.length > MAX_SEARCH_TERMS) {
+    throw new SearchFilterInputError('A busca composta aceita até 10 palavras.');
+  }
+  return combine(terms.map(word => {
+    const value = quotePostgrestValue(`%${word}%`);
+    return columns.map(column => `${unaccentColumn(column)}.ilike.${value}`).join(',');
+  }));
 }
