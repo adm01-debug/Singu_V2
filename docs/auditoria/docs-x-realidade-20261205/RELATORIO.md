@@ -736,7 +736,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### VEND-202 · [medio] Rodízio: helper com RPC dinâmica sem validação de argumentos (E-H10)
 - Fontes: docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:78
 - Status declarado nos docs: implementado_parcial.
-- Evidência: src/lib/rodizioRpc.ts:51-62: callRodizioRpc faz cast de supabase.rpc para (fn: string, args?: Record<string, unknown>), sem validar os argumentos. O comentário ainda diz 'ainda fora dos tipos gerados', mas types.ts já contém rodizio_sugerir_distribuicao. grep callRodizioRpc encontra 10 ocorrências em src.
+- Evidência: src/lib/rodizioRpc.ts:31-42: callRodizioRpc faz cast de supabase.rpc para (fn: string, args?: Record<string, unknown>), sem validar os argumentos. O comentário ainda diz 'ainda fora dos tipos gerados', mas types.ts já contém rodizio_sugerir_distribuicao. grep callRodizioRpc encontra 10 ocorrências em src.
 - O que falta: Usar supabase.rpc tipado ou validar os argumentos com Zod, para que uma assinatura errada reprove o typecheck.
 
 ### VEND-214 · [medio] Fallback de RPC para table query (useTasks, useInteractions)
