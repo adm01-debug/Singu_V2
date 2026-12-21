@@ -9,10 +9,22 @@
 --                           de 12/04/2026 na empresa AGUAS MINERAIS FONTES D MIRANDA LTDA,
 --                           cujo dono atual em customers é o vendedor bitrix 15)
 --
--- As três FKs foram derrubadas pelo alinhamento de estrutura (20261216240000) justamente
--- porque não havia ligação segura. Aqui os órfãos são reatribuídos e as FKs voltam com
--- ON DELETE SET NULL, para que apagar uma conta no futuro apenas solte o vínculo em vez de
--- apagar o registro de negócio (empresa, contato ou interação).
+--
+-- A trava é SECURITY DEFINER porque `authenticated` não tem (e não deve ter) SELECT em
+-- auth.users: sem isso, qualquer insert de empresa feito por RPC DEFINER (persist_company_composite)
+-- passava o INSERT sob o papel do chamador e morria em "permission denied for table users".
+-- O corpo só devolve booleano, tem search_path fixo e EXECUTE revogado de anon/authenticated.
+--
+-- Depois da entrega, uma conta apagada entre a migration e o uso deixa linhas órfãs que
+-- continuam visíveis como órfãs (nada é apagado nem escondido). A conta e1beebbf-… tinha
+-- configuração própria em compatibility_settings e health_alert_settings criada pelo seed
+-- 20261207430000; as linhas ficam preservadas como histórico e voltam a funcionar se a conta
+-- retornar com o mesmo id.
+--
+-- As FKs foram derrubadas pelo alinhamento de estrutura (20261216240000) justamente porque não
+-- havia ligação segura. Aqui os órfãos são reatribuídos e a trava volta por trigger de escrita:
+-- uma FK física faria o banco varrer auth.users em cada carga em massa (medido em 21/12/2026:
+-- mais de 5 minutos só para validar as linhas já existentes).
 
 DO $$
 DECLARE
@@ -83,10 +95,17 @@ BEGIN
       AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = i.user_id);
   END IF;
 
-  -- 2b. Oportunidades: 1 deal ("Projeto Brindes 2026") aponta para a mesma conta apagada.
+  -- 2b. Oportunidades: 1 deal ("Projeto Brindes 2026") aponta para a mesma conta apagada; ele
+  --     vai para o dono da empresa dele, e só sem empresa cai no admin.
   UPDATE public.deals d
-  SET user_id = v_novo_dono
-  WHERE d.user_id IN (SELECT user_id FROM _contas_inexistentes);
+  SET user_id = COALESCE(co.user_id, v_novo_dono)
+  FROM (
+    SELECT dd.id, dd.company_id
+      FROM public.deals dd
+     WHERE dd.user_id IN (SELECT user_id FROM _contas_inexistentes)
+  ) alvo
+  LEFT JOIN public.companies co ON co.id = alvo.company_id
+  WHERE d.id = alvo.id;
 
   -- 3. Empresas: user_id é coluna legada (nenhum INSERT do app a grava) mas ainda define escopo
   --    em algumas consultas do front (busca conversacional, deduplicação de contatos). Os 3.606
@@ -127,6 +146,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.user_id_existente()
 RETURNS trigger
 LANGUAGE plpgsql
+SECURITY DEFINER
 SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
@@ -164,6 +184,9 @@ DROP TRIGGER IF EXISTS tr_user_id_existente ON public.deals;
 CREATE TRIGGER tr_user_id_existente
   BEFORE INSERT OR UPDATE OF user_id ON public.deals
   FOR EACH ROW EXECUTE FUNCTION public.user_id_existente();
+
+REVOKE ALL ON FUNCTION public.user_id_existente() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.user_id_existente() TO service_role;
 
 COMMENT ON FUNCTION public.user_id_existente() IS
   'A4-016: impede gravar user_id de conta inexistente em contacts, interactions, companies e deals (no lugar das FKs derrubadas em 20261216240000).';
