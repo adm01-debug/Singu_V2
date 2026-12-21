@@ -8,12 +8,13 @@
 # docs/agentes/edges-externas.md
 #
 # Uma por linha. Linha vazia e linha comecando com # sao ignoradas.
+#
+# 2026-12-21: removidos bitrix-extract-companies e bitrix24-proxy (apagadas de producao
+# junto com as edges Bitrix do repositorio). Restam 41 externas (21 proxies + 20 IA/ML).
 
 # --- Proxies de integracao e executores (verify_jwt = false: chamaveis sem autenticacao)
 bigquery-cnpj-proxy
 bigquery-proxy
-bitrix-extract-companies
-bitrix24-proxy
 bling-proxy
 cloudflare-proxy
 comtele-proxy

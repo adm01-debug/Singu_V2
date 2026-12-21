@@ -24,7 +24,7 @@ Método padrão: **POST** (todas as funções rejeitam outros métodos).
 |-------|-------------|---------|
 | **Frontend (JWT)** | `withAuth` | ai-writing-assistant, disc-analyzer, elevenlabs-tts, elevenlabs-scribe-token, enrich-contacts, enrichlayer-linkedin, evolution-api, external-data, firecrawl-scrape, generate-insights, generate-offer-suggestions, lux-trigger, rfm-analyzer, social-behavior-analyzer, social-events-detector, social-profile-scraper, suggest-next-action, voice-agent, voice-to-text |
 | **Cron** | `x-cron-secret` | check-health-alerts, check-notifications, client-notifications, smart-reminders, template-success-notifications, weekly-digest |
-| **Webhook** | Secret específico | bitrix24-webhook, evolution-webhook, lux-webhook |
+| **Webhook** | Secret específico | evolution-webhook, lux-webhook |
 | **Health** | Público (anon key) | health |
 | **Push** | `withAuthOrServiceRole` | send-push-notification |
 
@@ -359,8 +359,7 @@ Todas exigem header `x-cron-secret`:
 
 | Função | Secret Header | Descrição |
 |--------|--------------|-----------|
-| `evolution-webhook` | `x-evolution-secret` | Recebe mensagens WhatsApp |
-| `bitrix24-webhook` | `x-bitrix-secret` | Sincroniza com Bitrix24 |
+| `evolution-webhook` | `x-evolution-secret` | Recebe mensagens WhatsApp (e chamadas — `call_logs`) |
 | `lux-webhook` | `x-lux-secret` | Callback de enriquecimento LUX |
 
 ---
