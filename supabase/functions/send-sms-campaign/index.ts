@@ -8,6 +8,7 @@ import {
   TAMANHO_PAGINA,
   type ContatoSms,
 } from "./recipients.ts";
+import { planejarPatches } from "../_shared/upsert-parcial.ts";
 
 
 const TWILIO_GATEWAY = "https://connector-gateway.lovable.dev/twilio";
@@ -236,10 +237,13 @@ Deno.serve(async (req) => {
       // Batch-write all outcomes after the loop. Antes o resultado do Promise.all
       // era descartado: se a gravacao falhasse, a campanha respondia sucesso com
       // destinatarios sem status no banco.
-      const gravacoes = await Promise.all([
-        sentRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(sentRows, { onConflict: "id" }) : Promise.resolve({ error: null }),
-        failedRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(failedRows, { onConflict: "id" }) : Promise.resolve({ error: null }),
-      ]);
+      // EDGE-033: update por id. O upsert com a linha parcial vira INSERT e o
+      // banco recusa com 23502 (campaign_id/user_id/phone_number NOT NULL).
+      const gravacoes = await Promise.all(
+        planejarPatches([...sentRows, ...failedRows]).map((p) =>
+          admin.from("sms_campaign_recipients").update(p.valor).in("id", p.ids)
+        ),
+      );
       for (const g of gravacoes) {
         if (g.error) {
           console.error("send-sms-campaign: falha ao gravar o status dos destinatarios:", g.error.message);
