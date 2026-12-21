@@ -1064,6 +1064,7 @@ Uso e tamanho em `stats.md`.
 | public.interactions | idx_interactions_usuario_responsavel_id | btree | usuario_responsavel_id | não | sim |  |
 | public.interactions | interactions_pkey | btree | id | sim | sim |  |
 | public.interactions | uq_interactions_bitrix_activity_id | btree | bitrix_activity_id | sim | sim | `(bitrix_activity_id IS NOT NULL)` |
+| public.interactions | uq_interactions_hello_ligacao | btree | external_id | sim | sim | `((source_system)::text = 'hello'::text)` |
 | public.interactions_audit | interactions_audit_pkey | btree | id | sim | sim |  |
 | public.ip_whitelist | idx_ip_whitelist_user_id | btree | user_id | não | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |

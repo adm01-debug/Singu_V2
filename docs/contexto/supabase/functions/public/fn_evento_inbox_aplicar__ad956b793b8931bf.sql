@@ -15,6 +15,9 @@ BEGIN
   IF p_evento.tipo IN ('compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta') THEN
     RETURN public.fn_evento_inbox_aplicar_fornecedor(p_evento);
   END IF;
+  IF p_evento.tipo = 'ligacao.registrada' THEN
+    RETURN public.fn_evento_inbox_aplicar_ligacao(p_evento);
+  END IF;
   IF p_evento.tipo NOT IN ('pedido.formalizado', 'orcamento.enviado') THEN
     RETURN 'IGNORADO';  -- tipo que o Singu recebe mas não transforma em registro
   END IF;

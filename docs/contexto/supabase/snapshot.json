@@ -209461,9 +209461,13 @@
             {
               "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_reprocessar",
@@ -209477,7 +209481,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "a2adad0ca03a28c0",
+        "definition_sha": "f681687842fc7a77",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209499,9 +209503,13 @@
             {
               "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar"
@@ -209530,6 +209538,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento evento_inbox",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "88e3deea89322b59",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_evento_inbox_aplicar_ligacao",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
@@ -209549,7 +209594,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "59da48f0e3477478",
+        "definition_sha": "fe831b0c7a25ad96",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -232617,6 +232662,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/_shared/search-filter.ts",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20260317190144_a4e52de8-ce69-4a34-b2aa-3a81dd6305e1.sql",
               "hits": 18
             },
@@ -232669,7 +232718,7 @@
               "hits": 29
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.search_companies_semantic",
@@ -238330,9 +238379,13 @@
             {
               "file": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar"
@@ -247857,11 +247910,16 @@
             {
               "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
+            "public.fn_evento_inbox_aplicar_ligacao",
             "public.ingest_zapp_whatsapp_messages",
             "public.sync_interaction_from_zapp"
           ],
@@ -280741,6 +280799,20 @@
       },
       {
         "columns": [
+          "external_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_interactions_hello_ligacao ON public.interactions USING btree (external_id) WHERE ((source_system)::text = 'hello'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_interactions_hello_ligacao",
+        "predicate": "((source_system)::text = 'hello'::text)",
+        "schema": "public",
+        "table": "interactions"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX interactions_audit_pkey ON public.interactions_audit USING btree (id)",
@@ -302349,6 +302421,11 @@
         "name": "compras_e_orcamentos_por_evento",
         "statements": null,
         "version": "20261217090000"
+      },
+      {
+        "name": "ligacao_hello_no_historico",
+        "statements": null,
+        "version": "20261221171500"
       }
     ],
     "policies": [

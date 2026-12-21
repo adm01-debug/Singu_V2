@@ -13,7 +13,8 @@ BEGIN
   FOR r IN
     SELECT * FROM public.evento_inbox e
      WHERE e.processado_em IS NULL
-       AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta')
+       AND e.tipo IN ('pedido.formalizado', 'orcamento.enviado', 'compra.emitida', 'pagamento.efetuado', 'ocorrencia.aberta',
+                      'ligacao.registrada')
      ORDER BY e.recebido_em LIMIT greatest(p_limite, 1)
   LOOP
     BEGIN

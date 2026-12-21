@@ -142,6 +142,7 @@
 | idx_interactions_usuario_responsavel_id | btree | usuario_responsavel_id | não | sim |  | `CREATE INDEX idx_interactions_usuario_responsavel_id ON public.interactions USING btree (usuario_responsavel_id)` |
 | interactions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX interactions_pkey ON public.interactions USING btree (id)` |
 | uq_interactions_bitrix_activity_id | btree | bitrix_activity_id | sim | sim | `(bitrix_activity_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_interactions_bitrix_activity_id ON public.interactions USING btree (bitrix_activity_id) WHERE (bitrix_activity_id IS NOT NULL)` |
+| uq_interactions_hello_ligacao | btree | external_id | sim | sim | `((source_system)::text = 'hello'::text)` | `CREATE UNIQUE INDEX uq_interactions_hello_ligacao ON public.interactions USING btree (external_id) WHERE ((source_system)::text = 'hello'::text)` |
 
 
 ## Policies (RLS)
