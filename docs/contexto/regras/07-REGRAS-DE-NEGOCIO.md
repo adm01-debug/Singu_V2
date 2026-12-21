@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5d8fca467` · branch `main` · 2026-12-21 16:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `46237fd1ad` · branch `main` · 2026-12-21 17:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1703,6 +1703,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `decision_made` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `delay_tactic` | escreve | `src/hooks/useAdvancedTriggers.ts` |
 | `type` | `direct_judgment` | escreve | `src/types/carnegie-extended.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/fetch-utils.ts`<br>`supabase/functions/_shared/fetch-utils_test.ts` |
 | `type` | `disc` | escreve | `src/components/nlp/CommunicationCoherencePanel.tsx`<br>`src/components/nlp/NLPRealtimeCoach.tsx` |
 | `type` | `divider` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
 | `type` | `ebook` | escreve | `src/hooks/useLeadMagnets.ts`<br>`src/pages/MarketingHub.tsx` |
@@ -1905,8 +1906,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cadastrada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
-| `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| … +262 linhas — lista completa em `context.json` | | | |
+| … +263 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4878,7 +4878,7 @@ _nenhum item encontrado_
   ```
   switch (field) { case "relationship_score": case "score": return contact.relationship_score; case "relationship_stage": case "stage": return contact.relationship_stage; case "sentiment": return contact.sentiment; case "tags": return contact.tags ?? []; default: return undefined; }
   ```
-- **applyOpenRouterAuth(opts: RequestInit, key: string | undefined)** — `supabase/functions/_shared/fetch-utils.ts`
+- **applyAiAuth(opts: RequestInit, key: string | undefined)** — `supabase/functions/_shared/fetch-utils.ts`
   ```
   if (!key) return opts; const headers = new Headers(opts.headers as HeadersInit | undefined); if (!headers.has('authorization')) return opts; headers.set('Authorization', `Bearer ${key}`); return { ...opts, headers };
   ```
@@ -5511,7 +5511,7 @@ _nenhum item encontrado_
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
 | `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
-| … +112 linhas — lista completa em `context.json` | | |
+| … +113 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

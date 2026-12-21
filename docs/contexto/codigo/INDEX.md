@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5d8fca46768e98df1f93ce212cdd455f00c9c5a` (2026-12-21T12:54:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46237fd1addb21b0f59940f20e4619790b7cb958` (2026-12-21T17:41:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5026 |
 | arquivos_codigo | 3058 |
-| linhas_codigo | 530135 |
+| linhas_codigo | 530129 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36526 nós · 59059 arestas · 3820 comunidades · grafo do commit `b5d8fca4`
-- comunidades maiores: @tanstack/react-query (772), Implementado OK (729) (730), ref_hooks (725), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (365), functions/_shared/auth.ts (360), Iniciado e parado no meio (360) (360), framer-motion (337), ref_types (321), react-router-dom (290), date-fns (289), ref_components (283)
+- 36526 nós · 59055 arestas · 3828 comunidades · grafo do commit `46237fd1`
+- comunidades maiores: @tanstack/react-query (777), Implementado OK (729) (730), ref_hooks (623), 20261207261000_recupera_funcoes_somente_producao.sql (531), functions/_shared/auth.ts (369), ref_lib (360), Iniciado e parado no meio (360) (360), react (335), framer-motion (330), ref_types (297), date-fns (284), ref_components (276)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `46237fd` feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)
 - 2026-12-21 `b5d8fca` chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)
 - 2026-12-21 `a3c3341` chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)
 - 2026-12-21 `7c49c0a` chore(deps): bump the minor-and-patch group with 32 updates (#915)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `4890d45` feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)
 - 2026-12-17 `f14038b` fix: tecla ? abre um só guia de atalhos, com a seção "Nesta página" (#909)
 - 2026-12-17 `048f4ca` feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)
-- 2026-12-17 `bc56ccd` feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

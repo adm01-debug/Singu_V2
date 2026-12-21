@@ -1225,6 +1225,10 @@
     "arquivos": 2
    },
    {
+    "host": "api.deepseek.com",
+    "arquivos": 2
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 2
    },
@@ -1262,10 +1266,6 @@
    },
    {
     "host": "oauth2.googleapis.com",
-    "arquivos": 2
-   },
-   {
-    "host": "openrouter.ai",
     "arquivos": 2
    },
    {
@@ -1310,10 +1310,6 @@
    },
    {
     "host": "a.exemplo",
-    "arquivos": 1
-   },
-   {
-    "host": "api.deepseek.com",
     "arquivos": 1
    },
    {
@@ -1458,6 +1454,10 @@
    },
    {
     "host": "notlinkedin.com",
+    "arquivos": 1
+   },
+   {
+    "host": "openrouter.ai",
     "arquivos": 1
    },
    {

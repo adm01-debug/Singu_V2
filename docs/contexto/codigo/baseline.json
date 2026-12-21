@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5d8fca46768e98df1f93ce212cdd455f00c9c5a",
+  "commit": "46237fd1addb21b0f59940f20e4619790b7cb958",
   "branch": "main",
-  "data_commit": "2026-12-21T12:54:42-03:00",
+  "data_commit": "2026-12-21T17:41:23Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "46237fd",
+    "data": "2026-12-21",
+    "assunto": "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)"
+   },
    {
     "sha": "b5d8fca",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "8ff1b4b",
     "data": "2026-12-17",
     "assunto": "fix: modo compacto global passa a valer também para as listas (#897)"
-   },
-   {
-    "sha": "894bac7",
-    "data": "2026-12-17",
-    "assunto": "fix: \"Novidades do sistema\" volta a poder ser reaberto pela barra de comandos (#896)"
    }
   ],
-  "arquivos_mudados_7d": 365,
+  "arquivos_mudados_7d": 356,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 156
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5026,
   "arquivos_codigo": 3058,
-  "linhas_codigo": 530135,
+  "linhas_codigo": 530129,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 258,
-   "linhas": 40439
+   "linhas": 40433
   },
   "tailwind.config.ts": {
    "arquivos": 1,

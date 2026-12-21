@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5d8fca46768e98df1f93ce212cdd455f00c9c5a",
+  "sha": "46237fd1addb21b0f59940f20e4619790b7cb958",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 16:00 UTC",
+  "generated_at": "2026-12-21 17:45 UTC",
   "files_total": 5132,
   "code_files": 4601,
-  "code_lines": 644028
+  "code_lines": 644022
  },
  "version": "1.3.2",
- "facts_hash": "7729e603a561a1cc",
+ "facts_hash": "cc3bfac62a79ef70",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205867,7 +205867,7 @@
   {
    "module": "supabase/functions",
    "files": 258,
-   "lines": 40439,
+   "lines": 40433,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -258889,6 +258889,11 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/_shared/fetch-utils.ts",
+    "name": "DEFAULT_AI_MODEL",
+    "value": "'deepseek-flash'"
+   },
+   {
     "file": "supabase/functions/_shared/push_test.ts",
     "name": "PUBLICA",
     "value": "\"B\""
@@ -269873,8 +269878,20 @@
    },
    {
     "file": "supabase/functions/_shared/fetch-utils.ts",
+    "field": "type",
+    "value": "disabled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils.ts",
     "field": "status",
     "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils_test.ts",
+    "field": "type",
+    "value": "disabled",
     "kind": "escreve"
    },
    {
@@ -277273,7 +277290,7 @@
    },
    {
     "file": "supabase/functions/_shared/fetch-utils.ts",
-    "name": "applyOpenRouterAuth",
+    "name": "applyAiAuth",
     "params": "opts: RequestInit, key: string | undefined",
     "body": "if (!key) return opts; const headers = new Headers(opts.headers as HeadersInit | undefined); if (!headers.has('authorization')) return opts; headers.set('Authorization', `Bearer ${key}`); return { ...opts, headers };"
    },
@@ -354436,6 +354453,10 @@
      ],
      "automation": [
       "escreve:supabase/functions/_shared/automation-runner.ts"
+     ],
+     "disabled": [
+      "escreve:supabase/functions/_shared/fetch-utils.ts",
+      "escreve:supabase/functions/_shared/fetch-utils_test.ts"
      ],
      "AAAA": [
       "compara:supabase/functions/_shared/safe-http_test.ts"
@@ -476535,7 +476556,7 @@
   },
   "supabase/functions/_shared/fetch-utils.ts": {
    "path": "supabase/functions/_shared/fetch-utils.ts",
-   "lines": 247,
+   "lines": 240,
    "exports": [
     "const AI_TIMEOUT_MS",
     "const SCRAPE_TIMEOUT_MS",
@@ -476543,13 +476564,13 @@
     "const HEALTH_TIMEOUT_MS",
     "function fetchWithTimeout",
     "function fetchAI",
-    "const DEFAULT_OPENROUTER_MODEL",
-    "function openRouterModel",
-    "const OPENROUTER_CHAT_URL",
+    "const DEFAULT_AI_MODEL",
+    "function aiModel",
+    "const AI_CHAT_URL",
     "function envValue",
-    "function openRouterKey",
-    "function applyOpenRouterAuth",
-    "function routeToOpenRouter",
+    "function aiKey",
+    "function applyAiAuth",
+    "function routeToAi",
     "function fetchScrape",
     "function fetchAPI"
    ],
@@ -476573,9 +476594,18 @@
     {
      "name": "HEALTH_TIMEOUT_MS",
      "value": "10"
+    },
+    {
+     "name": "DEFAULT_AI_MODEL",
+     "value": "'deepseek-flash'"
     }
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "success",
@@ -476596,7 +476626,7 @@
    "doc": "Shared fetch helpers for Supabase edge functions. Deno isolates have a hard 60-second wall-clock limit per invocation, but a stalled fetch() still blocks the event loop and consumes a concurrency slot for the full duration — starving other requests. Always pass a deadline. Recommended timeouts by ca …",
    "calc_fns": [
     {
-     "name": "applyOpenRouterAuth",
+     "name": "applyAiAuth",
      "params": "opts: RequestInit, key: string | undefined",
      "body": "if (!key) return opts; const headers = new Headers(opts.headers as HeadersInit | undefined); if (!headers.has('authorization')) return opts; headers.set('Authorization', `Bearer ${key}`); return { ...opts, headers };"
     }
@@ -476605,8 +476635,13 @@
   },
   "supabase/functions/_shared/fetch-utils_test.ts": {
    "path": "supabase/functions/_shared/fetch-utils_test.ts",
-   "lines": 95,
+   "lines": 96,
    "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    },
     {
      "field": "role",
      "value": "user",
@@ -496879,10 +496914,31 @@
   }
  },
  "git": {
-  "sha": "b5d8fca46768e98df1f93ce212cdd455f00c9c5a",
+  "sha": "46237fd1addb21b0f59940f20e4619790b7cb958",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "46237fd",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)",
+    "files": [
+     "supabase/functions/_shared/fetch-utils.ts",
+     "supabase/functions/_shared/fetch-utils_test.ts",
+     "supabase/functions/ai-assistant/index.ts",
+     "supabase/functions/ai-suggest-mapping/index.ts",
+     "supabase/functions/ask-crm/index.ts",
+     "supabase/functions/connection-anomaly-detector/index.ts",
+     "supabase/functions/conversational-search/index.ts",
+     "supabase/functions/email-thread-summary/index.ts",
+     "supabase/functions/generate-behavioral-profile/index.ts",
+     "supabase/functions/meeting-summary/index.ts",
+     "supabase/functions/smart-reminders/index.ts",
+     "supabase/functions/visual-search/index.ts",
+     "supabase/functions/voice-to-text/index.ts"
+    ]
+   },
    {
     "sha": "b5d8fca",
     "date": "2026-12-21",
@@ -497350,15 +497406,6 @@
     "files": [
      "docs/auditoria/00_PLANO_MESTRE_AUDITORIA.md"
     ]
-   },
-   {
-    "sha": "e34822b",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(admin): religa a auditoria ao módulo extraído e devolve a trilha LGPD (#891)",
-    "files": [
-     "src/pages/AdminAuditTrail.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -497369,6 +497416,58 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
+   ],
+   [
+    "supabase/functions/_shared/fetch-utils.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/fetch-utils_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/ai-assistant/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/ai-suggest-mapping/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/ask-crm/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/connection-anomaly-detector/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/conversational-search/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-thread-summary/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-behavioral-profile/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/meeting-summary/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/smart-reminders/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/visual-search/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/voice-to-text/index.ts",
+    2
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
@@ -497389,58 +497488,6 @@
    [
     "inventario/estado/rotas.json",
     2
-   ],
-   [
-    "docs/auditoria/ORFAOS_20261217.md",
-    2
-   ],
-   [
-    "src/components/keyboard/KeyboardShortcutsCheatsheet.tsx",
-    2
-   ],
-   [
-    "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
-    2
-   ],
-   [
-    "src/components/keyboard/__tests__/KeyboardShortcutsCheatsheet.pagina.test.tsx",
-    2
-   ],
-   [
-    "src/pages/AdminAuditTrail.tsx",
-    2
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    2
-   ],
-   [
-    "src/components/layout/MobileSidebarDrawer.tsx",
-    2
-   ],
-   [
-    "src/app/lazyPages.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
-    1
-   ],
-   [
-    ".github/workflows/fix-jwt-proxies-externas.yml",
-    1
-   ],
-   [
-    "docs/ci/README.md",
-    1
-   ],
-   [
-    "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
-    1
    ]
   ]
  }
