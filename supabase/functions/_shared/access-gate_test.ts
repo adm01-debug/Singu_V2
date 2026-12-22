@@ -5,8 +5,29 @@ import { assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/ass
 // validate-access chamado pelo navegador. Estes casos cobrem a decisao pura
 // (motivoDaRecusa) e o caminho de recusa com dado ausente (fail-closed).
 
-Deno.env.set("SUPABASE_URL", "https://exemplo.supabase.co");
-Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
+/** Simula o ambiente da edge function sem depender de `--allow-env`: a leitura
+ * e o set de process.env basta para o modulo carregar as constantes. */
+const ambiente = (original: Record<string, string | undefined>) => {
+  const antes: Record<string, string | undefined> = {};
+  for (const chave of Object.keys(original)) {
+    antes[chave] = process.env[chave];
+    const valor = original[chave];
+    if (valor === undefined) delete process.env[chave];
+    else process.env[chave] = valor;
+  }
+  return () => {
+    for (const chave of Object.keys(antes)) {
+      const valor = antes[chave];
+      if (valor === undefined) delete process.env[chave];
+      else process.env[chave] = valor;
+    }
+  };
+};
+
+const restaurarAmbiente = ambiente({
+  SUPABASE_URL: "https://exemplo.supabase.co",
+  SUPABASE_SERVICE_ROLE_KEY: "chave-de-teste",
+});
 
 const { assertAccessAllowed } = await import("./auth.ts");
 
@@ -71,3 +92,5 @@ Deno.test("IP dentro da lista passa mesmo com a restricao ligada", async () => {
     assertEquals(await assertAccessAllowed("usuario-ip-liberado", request({ "x-forwarded-for": "198.51.100.7" })), null);
   } finally { servidor.restaurar(); }
 });
+
+restaurarAmbiente();
