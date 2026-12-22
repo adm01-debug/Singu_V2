@@ -1367,7 +1367,7 @@
    "hooks_exportados": [
     "useAutomationRules"
    ],
-   "linhas": 296,
+   "linhas": 328,
    "dominio": "hooks",
    "tabelas": [
     "automation_logs",
@@ -5518,10 +5518,12 @@
    "hooks_exportados": [
     "useDISCConversionData"
    ],
-   "linhas": 114,
+   "linhas": 216,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
+    "deals",
+    "disc_analysis_history",
     "interactions"
    ],
    "rpcs": [],
@@ -5537,7 +5539,7 @@
    "usado_por_arquivos": [
     "src/components/disc/DISCConversionMetrics.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDISCConversionMetrics.ts",

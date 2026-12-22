@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78e094fcaa` · branch `main` · 2026-12-22 02:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c531c8f04` · branch `main` · 2026-12-22 03:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 586 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 587 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -472,7 +472,7 @@
 - `supabase/functions/evolution-webhook/index.ts`
 - `supabase/functions/external-data/actor-writes_test.ts`
 - `supabase/functions/external-data/audit.ts`
-- … +436 (lista completa em `context.json`)
+- … +437 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

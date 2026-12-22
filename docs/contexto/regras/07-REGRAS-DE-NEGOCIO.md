@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78e094fcaa` · branch `main` · 2026-12-22 02:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c531c8f04` · branch `main` · 2026-12-22 03:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1786,6 +1786,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `no_contact` | escreve | `src/hooks/usePortfolioHealth.ts` |
 | `type` | `normalization` | escreve | `src/data/carnegieEmpathyTemplates.ts` |
 | `type` | `notFound` | compara | `src/components/feedback/ErrorState.tsx` |
+| `type` | `nota` | escreve | `supabase/functions/mcp-server/isolamento_test.ts` |
 | `type` | `note` | escreve | `src/components/dashboard/StrategicNextStepsCard.tsx`<br>`src/components/interactions/insights/SuggestedResponseModal.tsx`<br>`supabase/functions/_shared/validation-contract_test.ts` |
 | `type` | `number` | compara, escreve | `src/components/contact-detail/behavioral-tab/PersonalityFrameworkInsights.tsx`<br>`src/components/crm/marketing/components/BehavioralSegmentation.tsx`<br>`src/hooks/useContactSegmentation.ts`<br>`src/lib/reports/reportEngine.ts`<br>`supabase/functions/_shared/validate.ts`<br>… +13 |
 | `type` | `number_list` | escreve | `src/data/copywritingData.ts` |
@@ -1887,6 +1888,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `RASCUNHO` | compara, filtra | `src/components/lead-routing/tabs/RoutingRulesTab.tsx`<br>`src/hooks/useRodizioOndas.ts` |
 | `status` | `READ` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/_shared/evolution-ownership-contract_test.ts`<br>`supabase/functions/evolution-webhook/messages.ts` |
 | `status` | `abandoned` | escreve | `supabase/functions/_shared/edge-types-contract_test.ts`<br>`supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`supabase/functions/process-webhook-dlq/index.ts` |
+| `status` | `aberto` | escreve | `supabase/functions/mcp-server/isolamento_test.ts` |
 | `status` | `accepted` | compara, escreve | `src/components/contact-detail/LifeEventsTab.tsx`<br>`src/components/crm/commercial/OfferSuggestionsElite.tsx`<br>`supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/cadencias-automacoes/CadenciasTab.tsx`<br>`src/components/nurturing/NurturingEnrollmentsPanel.tsx`<br>`src/components/sequences/SequenceCard.tsx`<br>`src/components/sequences/SequenceDetailDrawer.tsx`<br>`src/hooks/useNurturingEnrollments.ts`<br>… +13 |
 | `status` | `added` | compara, escreve | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx` |
@@ -1904,9 +1906,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
 | `status` | `busy` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/evolution-webhook/events.ts` |
 | `status` | `cadastrada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
-| `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
-| … +263 linhas — lista completa em `context.json` | | | |
+| … +268 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4350,6 +4350,10 @@ _nenhum item encontrado_
   ```
   queryClient.invalidateQueries({ queryKey: ['cooperativa-indicadores', companyId] });
   ```
+- **calcularMetricasDeConversao(analises: Array<{ contact_id: string; primary_profile: string; confidence?: number | null }>, contatos: Array<{ id: stri)** — `src/hooks/useDISCConversionData.ts`
+  ```
+  const porPerfil: Record<string, { contatos: Set<string>; oportunidades: Set<string>; ganhos: Array<{ valor: number; dias: number }>; perdidos: number; somaScore: number; somaConfianca: number; }> = {}; // Uma análise por contato (a mais recente vence) para não contar o mesmo contato duas vezes. const perfilDoContato = new Map<string, { profile: string; confidence: number | null }>(); for (const analise of analises) { if (!analise?.contact_id || !['D', 'I', 'S', 'C'].includes(analise.primary_prof …
+  ```
 - **generateFingerprint()** — `src/hooks/useDeviceDetection.ts`
   ```
   const parts = [ navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, new Date().getTimezoneOffset().toString(), navigator.hardwareConcurrency?.toString() ?? '0', ]; let hash = 0; const str = parts.join('|'); for (let i = 0; i < str.length; i++) { const char = str.charCodeAt(i); hash = ((hash << 5) - hash) + char; hash |= 0; } return Math.abs(hash).toString(36);
@@ -5366,6 +5370,7 @@ _nenhum item encontrado_
 | `MS_POR_DIA` | `24` | `src/hooks/useContactDaysWithout.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useConversationalSearch.ts` |
+| `DIAS_MS` | `24` | `src/hooks/useDISCConversionData.ts` |
 | `JANELAS` | `7` | `src/hooks/useDashboardInteractions.ts` |
 | `LIMITE_CONTATOS_VIEW` | `500` | `src/hooks/useDashboardInteractions.ts` |
 | `TABLE` | `'dashboard_layouts'` | `src/hooks/useDashboardLayout.ts` |
@@ -5510,8 +5515,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
-| … +114 linhas — lista completa em `context.json` | | |
+| … +117 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5739,7 +5743,9 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCrossReference.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useDISCCommunicationLogs.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDISCCommunicationLogs.ts` |
+| `const DIAS_MS = 24 * 60 * 60 * 1000;` | `src/hooks/useDISCConversionData.ts` |
 | `const cycleDays = Math.round((lastDate.getTime() - firstDate.getTime()) / (1000 * 60 * 60 * 24));` | `src/hooks/useDISCConversionData.ts` |
+| `const desde = new Date(Date.now() - DIAS_POR_PERIODO[period] * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useDISCConversionData.ts` |
 | `staleTime: 15 * 60 * 1000,` | `src/hooks/useDailyKpis.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useDailySummary.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDashboardLayout.ts` |
@@ -5815,9 +5821,7 @@ _nenhum item encontrado_
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
-| … +346 linhas — lista completa em `context.json` | |
+| … +348 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6429,7 +6433,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1094 linhas — lista completa em `context.json` | |
+| … +1096 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6473,7 +6477,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5353 testes em 477 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5358 testes em 478 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6777,7 +6781,7 @@ _nenhum item encontrado_
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
-| … +177 linhas — lista completa em `context.json` | | |
+| … +178 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7321,4 +7325,4 @@ _nenhum item encontrado_
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +342 linhas — lista completa em `context.json` | |
+| … +344 linhas — lista completa em `context.json` | |

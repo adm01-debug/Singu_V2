@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1292,
+ "total": 1293,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -2479,7 +2479,7 @@
     "DISCConversionMetricsPanel"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 99,
    "dominio": "components/analytics",
    "hooks_locais": [
     "useDISCConversionMetrics",
@@ -2502,6 +2502,20 @@
     "useDiscDashboardView",
     "useDiscProfileConfig"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/analytics/DISCPanelEmptyStates.tsx",
+   "exports": [
+    "DISCSemDados"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "dominio": "components/analytics",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -17233,7 +17247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 716,
+   "usado_por": 717,
    "orfao": false
   },
   {
@@ -17268,7 +17282,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 742,
+   "usado_por": 743,
    "orfao": false
   },
   {
@@ -19279,7 +19293,7 @@
     "Automacoes"
    ],
    "export_default": "Automacoes",
-   "linhas": 138,
+   "linhas": 139,
    "dominio": "pages",
    "hooks_locais": [
     "useAutomationRules",
@@ -19324,7 +19338,7 @@
     "RuleRunDialog"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 183,
    "dominio": "pages/automacoes",
    "hooks_locais": [],
    "tabelas": [

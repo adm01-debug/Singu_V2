@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2544,
- "arestas": 11135,
+ "nos": 2546,
+ "arestas": 11138,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 742
+   "importado_por": 743
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 717
+   "importado_por": 718
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -269,6 +269,7 @@
   "supabase/functions/external-data/telemetry_test.ts",
   "supabase/functions/health/probe_test.ts",
   "supabase/functions/intent-pixel-snippet/snippet_test.ts",
+  "supabase/functions/mcp-server/isolamento_test.ts",
   "supabase/functions/nurturing-runner/pausa_test.ts",
   "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
   "supabase/functions/send-sms-campaign/recipients_test.ts",

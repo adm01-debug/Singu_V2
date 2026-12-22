@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "78e094fcaaa637ab053142a0ff773a1e221238b7",
+  "commit": "6c531c8f045a7c88e458ba6716e0d26ccc95c848",
   "branch": "main",
-  "data_commit": "2026-12-22T02:28:06Z",
+  "data_commit": "2026-12-22T02:47:44Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6c531c8",
+    "data": "2026-12-22",
+    "assunto": "feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)"
+   },
+   {
+    "sha": "2d0d184",
+    "data": "2026-12-22",
+    "assunto": "test(seguranca): prova isolamento de tenant no mcp-server (INFR-033) (#944)"
+   },
+   {
+    "sha": "875eba1",
+    "data": "2026-12-22",
+    "assunto": "docs(adr): revisa decisões frente ao estado atual e marca ADR-005 como superada (INFR-094) (#945)"
+   },
+   {
+    "sha": "130acf8",
+    "data": "2026-12-22",
+    "assunto": "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)"
+   },
    {
     "sha": "78e094f",
     "data": "2026-12-22",
@@ -111,29 +131,9 @@
     "sha": "dbe2676",
     "data": "2026-12-21",
     "assunto": "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)"
-   },
-   {
-    "sha": "1a27546",
-    "data": "2026-12-21",
-    "assunto": "feat(compras): compras e orçamentos do cliente e compras com fornecedor chegam pela malha de eventos (#887)"
-   },
-   {
-    "sha": "2aecfa9",
-    "data": "2026-12-21",
-    "assunto": "chore: inventario do estado real [auto] (#912)"
-   },
-   {
-    "sha": "4890d45",
-    "data": "2026-12-18",
-    "assunto": "feat(contatos): botao de WhatsApp abre a conversa no Zapp Web V2 (#910)"
-   },
-   {
-    "sha": "f14038b",
-    "data": "2026-12-17",
-    "assunto": "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 387,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 181
+    "mudancas": 180
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 163
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 146
+    "mudancas": 147
    },
    {
     "pasta": "src/components/ui",
@@ -165,11 +165,15 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 65
+    "mudancas": 63
    },
    {
     "pasta": "src/components/crm",
     "mudancas": 57
+   },
+   {
+    "pasta": "src/components/analytics",
+    "mudancas": 56
    },
    {
     "pasta": "src/components/company-detail",
@@ -177,10 +181,6 @@
    },
    {
     "pasta": ".lovable/memory/features",
-    "mudancas": 54
-   },
-   {
-    "pasta": "src/components/analytics",
     "mudancas": 54
    },
    {
@@ -301,30 +301,30 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 295
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5036,
-  "arquivos_codigo": 3062,
-  "linhas_codigo": 530486,
+  "arquivos_total": 5039,
+  "arquivos_codigo": 3065,
+  "linhas_codigo": 531359,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 178,
-  "componentes": 1292,
+  "componentes": 1293,
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
   "migrations": 1326,
   "cron_jobs": 66,
-  "testes": 521,
+  "testes": 522,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 196
@@ -687,8 +687,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1238,
-   "linhas": 175853
+   "arquivos": 1239,
+   "linhas": 175902
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 690,
-   "linhas": 89160
+   "arquivos": 691,
+   "linhas": 89371
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 38958
+   "linhas": 39011
   },
   "src/store": {
    "arquivos": 1,
@@ -743,8 +743,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 262,
-   "linhas": 40774
+   "arquivos": 263,
+   "linhas": 41334
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -861,6 +861,10 @@
    "linhas": 702
   },
   {
+   "arquivo": "supabase/functions/_shared/automation-runner.ts",
+   "linhas": 692
+  },
+  {
    "arquivo": "src/data/triggersAdvancedData.ts",
    "linhas": 691
   },
@@ -885,6 +889,10 @@
    "linhas": 653
   },
   {
+   "arquivo": "supabase/functions/_shared/automation-runner_test.ts",
+   "linhas": 640
+  },
+  {
    "arquivo": "src/components/forms/InteractionForm.tsx",
    "linhas": 635
   },
@@ -895,14 +903,6 @@
   {
    "arquivo": "src/data/copywritingData.ts",
    "linhas": 628
-  },
-  {
-   "arquivo": "src/pages/MarketingHub.tsx",
-   "linhas": 625
-  },
-  {
-   "arquivo": "src/data/triggerConflictsMatrix.ts",
-   "linhas": 606
   }
  ],
  "qualidade": {

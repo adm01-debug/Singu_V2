@@ -36616,7 +36616,7 @@
      "closed_at"
     ]
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "abm-account-scorer",
     "comissoes-gestao",
@@ -37540,7 +37540,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "disc-analyzer"
    ],

@@ -541,7 +541,7 @@
    "nome": "automation-runner",
    "entrada": "supabase/functions/automation-runner/index.ts",
    "arquivos": 1,
-   "linhas": 250,
+   "linhas": 264,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2718,11 +2718,15 @@
   {
    "nome": "mcp-server",
    "entrada": "supabase/functions/mcp-server/index.ts",
-   "arquivos": 1,
-   "linhas": 302,
+   "arquivos": 2,
+   "linhas": 636,
    "verify_jwt": false,
    "metodos": [
-    "OPTIONS"
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST"
    ],
    "tabelas": [
     "companies",
@@ -2735,6 +2739,7 @@
    ],
    "rpcs": [],
    "env": [
+    "HOME",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],

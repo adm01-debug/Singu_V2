@@ -1296,6 +1296,7 @@
    "src/types/index.ts"
   ],
   "src/components/analytics/DISCConversionMetricsPanel.tsx": [
+   "src/components/analytics/DISCPanelEmptyStates.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1303,6 +1304,10 @@
    "src/hooks/useDISCConversionMetrics.ts",
    "src/hooks/useEdgeFunctionActions.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/analytics/DISCPanelEmptyStates.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx"
   ],
   "src/components/analytics/DailyStatsWidget.tsx": [
    "src/components/ui/badge.tsx",

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 521,
+ "total": 522,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 417
+  "unit": 418
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 178
+   "arquivos": 179
   },
   {
    "padrao": "outro",
@@ -3465,6 +3465,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/useDISCConversionData.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/hooks/useDISCConversionData.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/useErpData.partial-failure.test.tsx",
    "tipo": "unit",
    "linhas": 35,
@@ -5041,7 +5050,7 @@
   "src/hooks/useContactSegmentation.ts": 1,
   "src/hooks/useContacts.ts": 16,
   "src/hooks/useConversationIntel.ts": 2,
-  "src/hooks/useDISCConversionData.ts": 1,
+  "src/hooks/useDISCConversionData.ts": 2,
   "src/hooks/useDailyKpis.ts": 1,
   "src/hooks/useDailySummary.ts": 1,
   "src/hooks/useDashboardInteractions.ts": 1,
