@@ -158,7 +158,7 @@ function avaliarContato(
  * Fica fora de `Deno.serve` para não estourar o limite de complexidade do lint.
  */
 async function resolverEnderecosDeEmail(
-  supabase: ReturnType<typeof createClient>,
+  supabase: SupabaseClient,
   settings: HealthAlertSettings[],
 ): Promise<(s: HealthAlertSettings) => string | null> {
   const semEndereco = settings
