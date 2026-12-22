@@ -14,6 +14,56 @@ export type AuditEntry = {
 
 type Filtros = { entityFilter: string; actionFilter: string; periodFilter: string };
 
+/** Tamanho maximo de uma lista `in` por request (o PostgREST corta URLs longas). */
+export const LOTE_IDS = 40;
+
+/**
+ * Carrega as linhas de `audit_log` cujas chaves JSON contenham o termo.
+ * A busca roda no servidor: antes o painel baixava 400 linhas e procurava no
+ * navegador, entao um registro antigo simplesmente nao aparecia (FNC-012).
+ */
+export async function buscarIdsPorTexto(q: string, desdePeriodo: string | null): Promise<Set<string>> {
+  const ids = new Set<string>();
+  const campos = ['old_data', 'new_data'] as const;
+  for (const campo of campos) {
+    let consulta = supabase
+      .from('audit_log')
+      .select('id')
+      .ilike(campo, `%${q}%`)
+      .order('created_at', { ascending: false })
+      .limit(1000);
+    if (desdePeriodo) consulta = consulta.gte('created_at', desdePeriodo);
+    const { data, error } = await consulta;
+    if (error) throw error;
+    for (const row of data ?? []) ids.add(String((row as { id: string }).id));
+  }
+  return ids;
+}
+
+/** Busca ids de chave primaria em blocos para nao estourar a URL do PostgREST. */
+export async function carregarPorIds(
+  tabela: 'audit_log' | 'contact_relatives_audit',
+  coluna: string,
+  ids: string[],
+  colunaTempo: string,
+  desdePeriodo: string | null,
+): Promise<Array<Record<string, unknown>>> {
+  const unicos = [...new Set(ids)];
+  const linhas: Array<Record<string, unknown>> = [];
+  for (let i = 0; i < unicos.length; i += LOTE_IDS) {
+    let consulta = supabase
+      .from(tabela)
+      .select(coluna)
+      .in('id', unicos.slice(i, i + LOTE_IDS))
+      .order(colunaTempo, { ascending: false });
+    if (desdePeriodo) consulta = consulta.gte(colunaTempo, desdePeriodo);
+    const { data, error } = await consulta;
+    if (error) throw error;
+    linhas.push(...((data ?? []) as unknown as Array<Record<string, unknown>>));
+  }
+  return linhas;
+}
+
 function toAuditEntries(
   prefix: string,
   rows: Array<{ id: string; contact_id: string | null; operation: string; old_data: unknown; new_data: unknown; user_id: string | null; created_at: string | null }> | null,
