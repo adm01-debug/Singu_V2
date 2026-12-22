@@ -269,12 +269,15 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
 
       let externalContacts: SearchResult[] = [];
       try {
-        const { data: extResults } = wantsContacts ? await queryExternalData<SearchContact>({ table: 'vw_search_contacts', filters: [{ type: 'eq', column: 'user_id', value: user?.id ?? '' }], search: { term: searchQuery.trim(), columns: ['full_name', 'nome_tratamento', 'email', 'phone'] }, range: { from: 0, to: 4 } }) : { data: [] as SearchContact[] };
+        const { data: extResults } = wantsContacts ? await queryExternalData<SearchContact>({ table: 'vw_search_contacts', search: { term: searchQuery.trim(), columns: ['full_name', 'nome_tratamento', 'email', 'phone'] }, range: { from: 0, to: 4 } }) : { data: [] as SearchContact[] };
         if (extResults?.length) {
           const localIdSet = new Set(localIds);
           externalContacts = extResults.filter(e => !localIdSet.has(e.id)).map(e => ({ id: e.id, type: 'contact' as const, title: e.full_name, subtitle: e.company || e.email || undefined, meta: e.phone || undefined }));
         }
-      } catch { /* best-effort */ }
+      } catch (error) {
+        // O complemento é opcional: a busca principal (RPCs) já trouxe os contatos locais.
+        logger.warn('GlobalSearch: complemento vw_search_contacts indisponível', { error: error instanceof Error ? error.message : String(error) });
+      }
 
       if (gen !== searchGenRef.current) return;
       setResults({
