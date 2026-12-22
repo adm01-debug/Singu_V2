@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
+  "commit": "7617e1d7d24a413d21a7c60f0d209123d587df47",
   "branch": "main",
-  "data_commit": "2026-12-22T08:50:51-03:00",
+  "data_commit": "2026-12-22T08:51:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7617e1d",
+    "data": "2026-12-22",
+    "assunto": "docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)"
+   },
    {
     "sha": "ff1b508",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "d8b94bf",
     "data": "2026-12-22",
     "assunto": "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)"
-   },
-   {
-    "sha": "b7e45e8",
-    "data": "2026-12-22",
-    "assunto": "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)"
    }
   ],
   "arquivos_mudados_7d": 433,
@@ -176,12 +176,12 @@
     "mudancas": 56
    },
    {
-    "pasta": "src/components/company-detail",
-    "mudancas": 55
-   },
-   {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
+   },
+   {
+    "pasta": "src/components/company-detail",
+    "mudancas": 52
    },
    {
     "pasta": "docs/arquivo/functions-prod-only",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",

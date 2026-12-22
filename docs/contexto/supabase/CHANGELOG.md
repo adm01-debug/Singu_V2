@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 12:27 UTC
+
+- **functions** alterado (2): `public.ensure_ai_gateway_metrics_partition(target_month date)`, `public.whatsapp_phone_key(p_phone text)`
+
 ## 2026-12-22 10:27 UTC
 
 - **functions** alterado (6): `public.fn_check_carrier_score_alerts()`, `public.fn_check_supplier_score_alerts()`, `public.form_submissions_link_contact()`, `public.generate_auto_alerts()`, `public.generate_smart_alerts()`, `public.generate_smart_alerts(p_user_id uuid)`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)",
    "feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)",
    "fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)",
    "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)",
-   "fix(a1-005): widget do painel que falha aparece como falha (#976)",
-   "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)"
+   "fix(a1-005): widget do painel que falha aparece como falha (#976)"
   ]
  },
  "pr_template": null,

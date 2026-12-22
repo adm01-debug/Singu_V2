@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
+  "sha": "7617e1d7d24a413d21a7c60f0d209123d587df47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 12:02 UTC",
+  "generated_at": "2026-12-22 12:50 UTC",
   "files_total": 5168,
   "code_files": 4634,
   "code_lines": 650063
@@ -499835,10 +499835,19 @@
   }
  },
  "git": {
-  "sha": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
+  "sha": "7617e1d7d24a413d21a7c60f0d209123d587df47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7617e1d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "ff1b508",
     "date": "2026-12-22",
@@ -500164,24 +500173,12 @@
     "files": [
      "supabase/functions/mcp-server/isolamento_test.ts"
     ]
-   },
-   {
-    "sha": "875eba1",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(adr): revisa decisões frente ao estado atual e marca ADR-005 como superada (INFR-094) (#945)",
-    "files": [
-     "docs/adr/005-ai-gateway-integration.md",
-     "docs/adr/006-realtime-scoped-policies.md",
-     "docs/adr/007-scoped-cors.md",
-     "docs/adr/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    13
+    14
    ],
    [
     ".github/workflows/ci.yml",
