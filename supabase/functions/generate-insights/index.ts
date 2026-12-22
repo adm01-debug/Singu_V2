@@ -121,6 +121,7 @@ Gere entre 3 e 8 insights relevantes baseados nestes dados. Retorne um JSON com 
         log.warn("insufficient_credits");
         return jsonError("Créditos insuficientes. Adicione créditos em Configurações > Workspace > Uso.", 402, req);
       }
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const errorText = await response.text();
       log.error("ai_gateway_failed", { status: response.status, error: errorText });
       return jsonError("Erro ao gerar insights", 500, req);

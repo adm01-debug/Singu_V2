@@ -243,6 +243,7 @@ ${interaction.content.slice(0, 12000)}`;
     const txt = await aiResp.text();
     if (aiResp.status === 429) return jsonError("Rate limit do gateway IA. Tente em alguns segundos.", 429, req);
     if (aiResp.status === 402) return jsonError("Créditos de IA esgotados. Adicione créditos em Settings > Workspace > Usage.", 402, req);
+    if (aiResp.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
     console.error("AI gateway error:", aiResp.status, txt);
     return jsonError("Falha ao chamar IA", 500, req);
   }

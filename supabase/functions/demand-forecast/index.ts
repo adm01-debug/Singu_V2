@@ -112,6 +112,7 @@ Retorne EXATAMENTE um JSON com a estrutura usando a tool fornecida.`;
     if (!response.ok) {
       if (response.status === 429) return jsonError('Rate limit exceeded', 429, req);
       if (response.status === 402) return jsonError('Payment required', 402, req);
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       throw new Error(`AI Gateway error: ${response.status}`);
     }
 

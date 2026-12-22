@@ -182,6 +182,7 @@ Deno.serve(async (req) => {
     if (!aiResponse.ok) {
       if (aiResponse.status === 429) return jsonError("Rate limit IA excedido. Tente novamente.", 429, req);
       if (aiResponse.status === 402) return jsonError("Créditos IA insuficientes.", 402, req);
+      if (aiResponse.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const txt = await aiResponse.text();
       console.error("AI error:", aiResponse.status, txt);
       return jsonError("Erro ao interpretar pergunta", 500, req);
