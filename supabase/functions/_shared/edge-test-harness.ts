@@ -5,7 +5,7 @@ const owner = "11111111-1111-4111-8111-111111111111";
 export async function withHandler(
   name: string,
   backend: (req: Request) => Response | Promise<Response>,
-  check: (submit: (body: unknown, headers?: Record<string, string>) => Promise<Response>) => Promise<void>,
+  check: (submit: (body: unknown, headers?: Record<string, string>, query?: string) => Promise<Response>) => Promise<void>,
   mockAI = false,
   extraEnv?: (base: string) => Record<string, string>,
 ) {
@@ -82,7 +82,7 @@ export async function withHandler(
     assertEquals(preflight.ok, true);
     await preflight.body?.cancel();
     let requestId = 0;
-    await check((body, headers = {}) => fetch(endpoint, {
+    await check((body, headers = {}, query = "") => fetch(query ? `${endpoint}?${query}` : endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": `192.0.2.${++requestId}`, ...headers },
       body: JSON.stringify(body),
