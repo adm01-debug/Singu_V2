@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
+  "commit": "b7082bd97317446ce1c5f21aed289e2d34b76484",
   "branch": "main",
-  "data_commit": "2026-12-22T13:37:02-03:00",
+  "data_commit": "2026-12-22T13:37:06-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b7082bd",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): roda o teste do score abm no passo deno (#979)"
+   },
    {
     "sha": "d527d6f",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "0fc9bd7",
     "data": "2026-12-22",
     "assunto": "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)"
-   },
-   {
-    "sha": "667b175",
-    "data": "2026-12-22",
-    "assunto": "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -258,6 +258,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/AdminAuditTrail.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5065,
-  "arquivos_codigo": 3081,
-  "linhas_codigo": 534567,
+  "arquivos_total": 5067,
+  "arquivos_codigo": 3083,
+  "linhas_codigo": 534804,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 596,
   "migrations": 1331,
   "cron_jobs": 66,
-  "testes": 528,
+  "testes": 530,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -683,8 +683,8 @@
    "linhas": 6
   },
   "src/__tests__": {
-   "arquivos": 9,
-   "linhas": 3065
+   "arquivos": 10,
+   "linhas": 3090
   },
   "src/app": {
    "arquivos": 9,
@@ -719,8 +719,8 @@
    "linhas": 70322
   },
   "src/lib": {
-   "arquivos": 158,
-   "linhas": 12865
+   "arquivos": 159,
+   "linhas": 13068
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 212,
-   "linhas": 39394
+   "linhas": 39403
   },
   "src/store": {
    "arquivos": 1,

@@ -18856,7 +18856,7 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 311,
+   "linhas": 320,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"

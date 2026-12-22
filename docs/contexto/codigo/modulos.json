@@ -6,7 +6,7 @@
   {
    "modulo": "__tests__",
    "arquivos": 0,
-   "testes": 9,
+   "testes": 10,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -17060,7 +17060,7 @@
    "modulo": "lib",
    "arquivos": 96,
    "testes": 28,
-   "linhas": 8348,
+   "linhas": 8464,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17288,7 +17288,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 25,
+   "testes": 26,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -17418,7 +17418,7 @@
    "modulo": "pages",
    "arquivos": 148,
    "testes": 12,
-   "linhas": 30071,
+   "linhas": 30080,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",

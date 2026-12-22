@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d527d6fbbe` · branch `main` · 2026-12-22 16:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7082bd973` · branch `main` · 2026-12-22 16:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5489,6 +5489,7 @@ _nenhum item encontrado_
 | `LIMITE_ID_WHATSAPP` | `120` | `src/hooks/whatsappMensagem.regras.ts` |
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/voice/useTranscriptProcessor.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/voice/useVoiceState.ts` |
+| `LOTE_IDS` | `40` | `src/lib/admin-audit-trail.ts` |
 | `BASE_NEUTRA` | `50` | `src/lib/carnegieMessageReview.ts` |
 | `MAX_ENTRIES` | `32` | `src/lib/channelCountsCache.ts` |
 | `DEAL_RISK_LOOKBACK_DAYS` | `60` | `src/lib/deal-risk-constants.ts` |
@@ -5535,8 +5536,7 @@ _nenhum item encontrado_
 | `POR_PAGINA` | `25` | `src/pages/QualidadeCadastral.tsx` |
 | `SMS_LIMIT` | `160` | `src/pages/SmsMarketing.tsx` |
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
-| `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
-| … +122 linhas — lista completa em `context.json` | | |
+| … +123 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6148,7 +6148,7 @@ _nenhum item encontrado_
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
-| … +83 linhas — lista completa em `context.json` | |
+| … +84 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6502,7 +6502,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5387 testes em 484 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5394 testes em 486 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6806,7 +6806,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +184 linhas — lista completa em `context.json` | | |
+| … +186 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7329,6 +7329,7 @@ _nenhum item encontrado_
 | * O banco guarda qualquer texto como URL; a regra de entrega segura (https, endereço público) fica aqui. */ | `src/hooks/useWebhooksSaida.ts` |
 | Silent — logging must never break the voice flow | `src/hooks/voice/logVoiceCommand.ts` |
 | - Strict action validation | `src/hooks/voice/processTranscript.ts` |
+| * Tamanho maximo de uma lista `in` por request (o PostgREST corta URLs longas). */ | `src/lib/admin-audit-trail.ts` |
 | Funções puras: a regra do texto fica testável sem montar componente. | `src/lib/carteiraTextos.ts` |
 | Caminho rápido: aceita apenas a parte da data se vier ISO completo. | `src/lib/civilDate.ts` |
 | * Quantos itens do dataset bruto sobreviveriam se APENAS este filtro estivesse ativo. */ | `src/lib/computeIsolatedFilterCounts.ts` |
@@ -7352,5 +7353,4 @@ _nenhum item encontrado_
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
-| * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +350 linhas — lista completa em `context.json` | |
+| … +351 linhas — lista completa em `context.json` | |

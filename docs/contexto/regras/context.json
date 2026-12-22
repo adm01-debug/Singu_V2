@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
+  "sha": "b7082bd97317446ce1c5f21aed289e2d34b76484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 16:40 UTC",
-  "files_total": 5171,
-  "code_files": 4637,
-  "code_lines": 650278
+  "generated_at": "2026-12-22 16:49 UTC",
+  "files_total": 5173,
+  "code_files": 4639,
+  "code_lines": 650515
  },
  "version": "1.3.2",
- "facts_hash": "55f7245f6fdf3794",
+ "facts_hash": "00258880cbde566e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1560,
    ".tsx": 1510,
-   ".ts": 1341,
+   ".ts": 1343,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -204958,19 +204958,22 @@
   },
   {
    "module": "src/__tests__",
-   "files": 9,
-   "lines": 3065,
+   "files": 10,
+   "lines": 3090,
    "tables": [],
    "exports": [],
    "docs": [
     "design-system-audit.test.ts: SINGU Design System Audit Tests Validates all P0 design improvements across the codebase Categories: 1. Semantic Token Compliance (no hardcoded colors in non-print components) 2. Accessibility (aria-labels, roles, focus management) 3. Mobile UX (touch-manipulation, font sizes, iOS zoom prevention) 4 …",
     "performance-and-a11y.test.ts: Tests for performance optimizations and accessibility improvements. Validates React.memo wrappers, lazy loading, aria-labels, and SkipNav.",
+    "pwa-icons.test.ts: FRON-038: os ícones do PWA estavam gravados como texto base64 em arquivos .png, então o app instalado e as notificações push ficavam sem ícone.",
     "data-validation.test.ts: Integration tests — Data Validation Validates Zod schemas, input sanitization, and data integrity rules.",
     "resilience-patterns.test.ts: Integration tests — Resilience Patterns Validates circuit breaker, rate limiting, retry logic, and graceful degradation."
    ],
    "deps": [
     "dompurify",
     "fs",
+    "node:fs",
+    "node:path",
     "path",
     "vitest"
    ],
@@ -204982,6 +204985,7 @@
     "src/__tests__/design-system-audit.test.ts",
     "src/__tests__/e2e-regression-suite.test.ts",
     "src/__tests__/performance-and-a11y.test.ts",
+    "src/__tests__/pwa-icons.test.ts",
     "src/__tests__/ui-improvements-verification.test.ts",
     "src/__tests__/validate-dashboard-improvements.test.ts",
     "src/__tests__/integration/auth-flow.test.ts",
@@ -205964,8 +205968,8 @@
   },
   {
    "module": "src/lib",
-   "files": 158,
-   "lines": 12865,
+   "files": 159,
+   "lines": 13068,
    "tables": [
     "activities",
     "audit_log",
@@ -205979,7 +205983,7 @@
     "vak_analysis_history"
    ],
    "exports": [
-    "admin-audit-trail.ts: AuditEntry, carregarEntradasAuditoria",
+    "admin-audit-trail.ts: AuditEntry, LOTE_IDS, buscarIdsPorTexto, carregarPorIds, carregarEntradasAuditoria",
     "assinaturaDocumento.ts: EntradaEnvioAssinatura, PayloadEnvioAssinatura, linkAssinatura, montarPayloadEnvio, envioConfirmado",
     "baixarArquivo.ts: baixarArquivo",
     "behavioralAlertStats.ts: AlertRowLike, AlertStats, computeAlertStats, formatMtta",
@@ -206139,7 +206143,7 @@
   {
    "module": "src/pages",
    "files": 212,
-   "lines": 39394,
+   "lines": 39403,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -216323,7 +216327,7 @@
    },
    {
     "file": "src/lib/admin-audit-trail.ts",
-    "count": 1
+    "count": 2
    },
    {
     "file": "src/lib/storageUrls.ts",
@@ -229271,6 +229275,10 @@
    {
     "file": "src/hooks/voice/processTranscript.ts",
     "text": "- Strict action validation"
+   },
+   {
+    "file": "src/lib/admin-audit-trail.ts",
+    "text": "* Tamanho maximo de uma lista `in` por request (o PostgREST corta URLs longas). */"
    },
    {
     "file": "src/lib/carteiraTextos.ts",
@@ -259433,6 +259441,11 @@
     "value": "5000"
    },
    {
+    "file": "src/lib/admin-audit-trail.ts",
+    "name": "LOTE_IDS",
+    "value": "40"
+   },
+   {
     "file": "src/lib/carnegieMessageReview.ts",
     "name": "BASE_NEUTRA",
     "value": "50"
@@ -284943,6 +284956,14 @@
     "name": "RouteAnnouncer is in the app composition root"
    },
    {
+    "file": "src/__tests__/pwa-icons.test.ts",
+    "name": "ícones do PWA"
+   },
+   {
+    "file": "src/__tests__/pwa-icons.test.ts",
+    "name": "%s é um PNG real de %ipx"
+   },
+   {
     "file": "src/__tests__/ui-improvements-verification.test.ts",
     "name": "toTitleCase — Title Case Formatting"
    },
@@ -299197,6 +299218,26 @@
    {
     "file": "src/lib/systemHealth.test.ts",
     "name": "propaga erro de transporte em vez de inferir estado saudável"
+   },
+   {
+    "file": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    "name": "carregarEntradasAuditoria"
+   },
+   {
+    "file": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    "name": "busca o termo no servidor em old_data e new_data"
+   },
+   {
+    "file": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    "name": "devolve apenas os registros que casam com o termo, inclusive os antigos"
+   },
+   {
+    "file": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    "name": "sem termo continua usando apenas a consulta paginada normal"
+   },
+   {
+    "file": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    "name": "respeita o filtro de entidade no resultado da busca"
    },
    {
     "file": "src/lib/__tests__/behavioralAlertStats.test.ts",
@@ -352502,6 +352543,10 @@
    {
     "file": "src/hooks/commercial/useSocialSync.ts",
     "limit": "100"
+   },
+   {
+    "file": "src/lib/admin-audit-trail.ts",
+    "limit": "1000"
    },
    {
     "file": "src/lib/admin-audit-trail.ts",
@@ -406672,7 +406717,7 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/lib/admin-audit-trail.ts"
     ]
@@ -415237,6 +415282,16 @@
     "ContactsTableView has aria-label",
     "AriaLiveProvider is in the app composition root",
     "RouteAnnouncer is in the app composition root"
+   ]
+  },
+  "src/__tests__/pwa-icons.test.ts": {
+   "path": "src/__tests__/pwa-icons.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "doc": "FRON-038: os ícones do PWA estavam gravados como texto base64 em arquivos .png, então o app instalado e as notificações push ficavam sem ícone.",
+   "tests": [
+    "ícones do PWA",
+    "%s é um PNG real de %ipx"
    ]
   },
   "src/__tests__/ui-improvements-verification.test.ts": {
@@ -467620,12 +467675,19 @@
   },
   "src/lib/admin-audit-trail.ts": {
    "path": "src/lib/admin-audit-trail.ts",
-   "lines": 141,
+   "lines": 257,
    "exports": [
     "type AuditEntry",
+    "const LOTE_IDS",
+    "function buscarIdsPorTexto",
+    "function carregarPorIds",
     "function carregarEntradasAuditoria"
    ],
    "tables": [
+    {
+     "table": "audit_log",
+     "op": "select"
+    },
     {
      "table": "audit_log",
      "op": "select"
@@ -467641,14 +467703,7 @@
    ],
    "table_cols": {
     "audit_log": [
-     "action",
-     "created_at",
-     "entity_id",
-     "entity_type",
-     "id",
-     "new_data",
-     "old_data",
-     "user_id"
+     "id"
     ],
     "sync_log": [
      "created_at",
@@ -467673,8 +467728,18 @@
      "user_id"
     ]
    },
-   "dyn_from": 1,
+   "dyn_from": 2,
+   "params": [
+    {
+     "name": "LOTE_IDS",
+     "value": "40"
+    }
+   ],
+   "rule_comments": [
+    "* Tamanho maximo de uma lista `in` por request (o PostgREST corta URLs longas). */"
+   ],
    "pagination": [
+    "1000",
     "400"
    ]
   },
@@ -470022,6 +470087,19 @@
     }
    ]
   },
+  "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts": {
+   "path": "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "doc": "FNC-012: a busca da trilha de auditoria precisa rodar no servidor. O painel baixava 400 linhas e filtrava no navegador, entao registro antigo nao aparecia.",
+   "tests": [
+    "carregarEntradasAuditoria",
+    "busca o termo no servidor em old_data e new_data",
+    "devolve apenas os registros que casam com o termo, inclusive os antigos",
+    "sem termo continua usando apenas a consulta paginada normal",
+    "respeita o filtro de entidade no resultado da busca"
+   ]
+  },
   "src/lib/__tests__/behavioralAlertStats.test.ts": {
    "path": "src/lib/__tests__/behavioralAlertStats.test.ts",
    "lines": 88,
@@ -471001,7 +471079,7 @@
   },
   "src/pages/AdminAuditTrail.tsx": {
    "path": "src/pages/AdminAuditTrail.tsx",
-   "lines": 311,
+   "lines": 320,
    "exports": [
     "function AdminAuditTrail"
    ],
@@ -499946,10 +500024,26 @@
   }
  },
  "git": {
-  "sha": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
+  "sha": "b7082bd97317446ce1c5f21aed289e2d34b76484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b7082bd",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): roda o teste do score abm no passo deno (#979)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "public/apple-touch-icon.png",
+     "public/pwa-192x192.png",
+     "public/pwa-512x512.png",
+     "src/__tests__/pwa-icons.test.ts",
+     "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+     "src/lib/admin-audit-trail.ts",
+     "src/pages/AdminAuditTrail.tsx"
+    ]
+   },
    {
     "sha": "d527d6f",
     "date": "2026-12-22",
@@ -500273,21 +500367,12 @@
     "files": [
      "e2e/deal-room-publico.spec.ts"
     ]
-   },
-   {
-    "sha": "2aa0c3f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(dr): marca o drill de 2026-Q2 como não comprovado e aponta a evidência real (INFR-081) (#950)",
-    "files": [
-     "docs/dr-drills/2026-Q2.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    15
+    16
    ],
    [
     ".github/workflows/ci.yml",
@@ -500306,8 +500391,32 @@
     2
    ],
    [
-    "docs/dr-drills/2026-Q2.md",
-    2
+    "public/apple-touch-icon.png",
+    1
+   ],
+   [
+    "public/pwa-192x192.png",
+    1
+   ],
+   [
+    "public/pwa-512x512.png",
+    1
+   ],
+   [
+    "src/__tests__/pwa-icons.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/adminAuditTrail.buscaServidor.test.ts",
+    1
+   ],
+   [
+    "src/lib/admin-audit-trail.ts",
+    1
+   ],
+   [
+    "src/pages/AdminAuditTrail.tsx",
+    1
    ],
    [
     "supabase/functions/_shared/preferencias-de-entrega.ts",
@@ -500339,30 +500448,6 @@
    ],
    [
     "src/pages/cadastro/PendenciasPanel.tsx",
-    1
-   ],
-   [
-    "src/pages/cadastro/TriagemFila.tsx",
-    1
-   ],
-   [
-    "supabase/functions/zapp-messages-sync/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/zapp-messages-sync/mapear_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/zapp-messages-sync/triagem.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
-    1
-   ],
-   [
-    "tests/rls/funil_entrada_contatos.sql",
     1
    ]
   ]

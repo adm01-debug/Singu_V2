@@ -3949,10 +3949,13 @@
    "camada": "lib",
    "exports": [
     "AuditEntry",
-    "carregarEntradasAuditoria"
+    "LOTE_IDS",
+    "buscarIdsPorTexto",
+    "carregarEntradasAuditoria",
+    "carregarPorIds"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 257,
    "tabelas": [
     "audit_log",
     "contact_relatives_audit",
@@ -3971,7 +3974,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
