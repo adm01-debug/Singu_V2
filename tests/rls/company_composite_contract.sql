@@ -9,6 +9,9 @@ SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting
 SELECT set_config('rls.company_id', gen_random_uuid()::text, true);
 -- O "outro usuário" precisa existir de verdade: a trava de user_id (A4-016) recusa gravar
 -- empresas com conta inexistente. Conta que não é dona da empresa continua sem enxergar nada.
+INSERT INTO public.config_regras_negocio (chave, valor, descricao) VALUES
+  ('DOMINIOS_SIGNUP_PERMITIDOS', 'rls.example.invalid', 'Fixture: conta de prova do gate de RLS')
+ON CONFLICT (chave) DO UPDATE SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'rls.example.invalid');
 SELECT set_config('rls.company_intruder', gen_random_uuid()::text, true);
 INSERT INTO auth.users (id, email, raw_user_meta_data)
 VALUES (current_setting('rls.company_intruder')::uuid, 'intruso-company-composite@rls.example.invalid',
