@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- casos de autenticacao e isolamento de tenant do mcp-server: dividir esconderia o contrato unico do servidor. */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { withHandler } from "../_shared/edge-test-harness.ts";
 
@@ -46,6 +47,7 @@ function fixture(options: FixtureOptions = {}) {
   const representation = (req: Request) =>
     req.headers.get("prefer")?.includes("return=representation");
 
+  /* eslint-disable-next-line sonarjs/cognitive-complexity -- banco falso do mcp-server: roteia por tabela/metodo como o PostgREST real; dividir esconderia o contrato. */
   const backend = async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
     const table = String(url.pathname.split("/").pop());

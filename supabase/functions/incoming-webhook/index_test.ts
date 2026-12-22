@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- casos de assinatura, replay e DLQ do webhook: dividir esconderia o contrato unico do endpoint. */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { withHandler } from "../_shared/edge-test-harness.ts";
 
