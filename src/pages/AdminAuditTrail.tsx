@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { carregarEntradasAuditoria } from '@/lib/admin-audit-trail';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
@@ -54,19 +54,11 @@ export default function AdminAuditTrail() {
   const [actionFilter, setActionFilter] = useState('all');
   const [periodFilter, setPeriodFilter] = useState('30');
   const [searchQuery, setSearchQuery] = useState('');
-  // A busca roda no servidor: sem isso so os 400 registros mais recentes eram
-  // vasculhados e um registro antigo nunca aparecia (FNC-012).
-  const [termoBusca, setTermoBusca] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const id = setTimeout(() => setTermoBusca(searchQuery.trim()), 500);
-    return () => clearTimeout(id);
-  }, [searchQuery]);
-
   const { data: entries = [], isLoading } = useQuery({
-    queryKey: ['audit-trail', entityFilter, actionFilter, periodFilter, termoBusca],
-    queryFn: async () => carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter, termo: termoBusca }),
+    queryKey: ['audit-trail', entityFilter, actionFilter, periodFilter],
+    queryFn: async () => carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter }),
     staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
@@ -77,11 +69,10 @@ export default function AdminAuditTrail() {
     return Array.from(types).sort();
   }, [entries]);
 
-  // O servidor ja filtrou pelo termo; aqui so sobra o recorte local das entidades
-  // que nao guardam old_data/new_data (sincronizacoes).
+  // Search filter
   const filtered = useMemo(() => {
-    if (!termoBusca) return entries;
-    const q = termoBusca.toLowerCase();
+    if (!searchQuery.trim()) return entries;
+    const q = searchQuery.toLowerCase();
     return entries.filter(e => {
       const oldStr = JSON.stringify(e.old_data || {}).toLowerCase();
       const newStr = JSON.stringify(e.new_data || {}).toLowerCase();
@@ -92,7 +83,7 @@ export default function AdminAuditTrail() {
         e.entity_id.toLowerCase().includes(q)
       );
     });
-  }, [entries, termoBusca]);
+  }, [entries, searchQuery]);
 
   // Stats
   const stats = useMemo(() => ({
