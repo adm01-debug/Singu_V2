@@ -193,20 +193,105 @@ export interface ReportResult {
   totals: Record<string, number>;
 }
 
+/** Caracteres que o PostgREST usa na sintaxe de filtro: em valor livre viram curinga/quebra de filtro. */
+const ESCAPE_POSTGREST: Record<string, string> = {
+  '\\': '\\\\',
+  '%': '\\%',
+  _: '\\_',
+  ',': '\\,',
+  '(': '\\(',
+  ')': '\\)',
+};
+
+/**
+ * Escapa um valor antes de mandá-lo na URL do PostgREST.
+ * Sem isso `contains` com vírgula ou parêntese quebra o filtro inteiro (erro 400),
+ * e `%`/`_` do usuário viram curinga do ilike.
+ */
+export function escaparValorPostgrest(valor: string): string {
+  return valor.replace(/[\\%_,()]/g, (ch) => ESCAPE_POSTGREST[ch] ?? ch);
+}
+
+/**
+ * Traduz um filtro do relatório para a query do Supabase, devolvendo a linha já
+ * filtrada pelo banco. Antes o `limit` era aplicado e só depois o filtro rodava no
+ * cliente: relatório com mais de `limit` linhas saía com total e agrupamento errados
+ * (FNC-022).
+ *
+ * `contains`/`starts_with` viram `ilike` — quando o usuário digita `%` ou `_` eles são
+ * escapados, então não existe caminho para curinga arbitrário no servidor. O filtro
+ * equivalente continua sendo reaplicado no cliente (applyFilters) sobre as colunas aninhadas.
+ */
+export function aplicarFiltroNoServidor<Q extends FiltroQuery>(query: Q, f: ReportFilter): Q {
+  const valor = f.value;
+  switch (f.operator) {
+    case 'eq':
+      return valor === null || valor === undefined ? query.is(f.fieldKey, null) : query.eq(f.fieldKey, valor);
+    case 'neq':
+      return valor === null || valor === undefined ? query.not(f.fieldKey, 'is', null) : query.neq(f.fieldKey, valor);
+    case 'gt':
+    case 'gte':
+    case 'lt':
+    case 'lte':
+      return query[f.operator](f.fieldKey, valor as string | number);
+    case 'contains':
+      return query.ilike(f.fieldKey, `%${escaparValorPostgrest(String(valor ?? ''))}%`);
+    case 'starts_with':
+      return query.ilike(f.fieldKey, `${escaparValorPostgrest(String(valor ?? ''))}%`);
+    case 'is_null':
+      return query.is(f.fieldKey, null);
+    case 'is_not_null':
+      return query.not(f.fieldKey, 'is', null);
+    default:
+      return query;
+  }
+}
+
+export interface FiltroQuery {
+  eq(coluna: string, valor: unknown): FiltroQuery;
+  neq(coluna: string, valor: unknown): FiltroQuery;
+  gt(coluna: string, valor: unknown): FiltroQuery;
+  gte(coluna: string, valor: unknown): FiltroQuery;
+  lt(coluna: string, valor: unknown): FiltroQuery;
+  lte(coluna: string, valor: unknown): FiltroQuery;
+  ilike(coluna: string, padrao: string): FiltroQuery;
+  is(coluna: string, valor: unknown): FiltroQuery;
+  not(coluna: string, operador: string, valor: unknown): FiltroQuery;
+}
+
+/** Teto de linhas por página ao paginar a exportação. */
+export const PAGINA_RELATORIO = 1000;
+const MAX_PAGINAS_RELATORIO = 50;
+
 export async function runReport(config: ReportConfig, userId: string): Promise<ReportResult> {
   const def = ENTITIES[config.entity];
   // Cast to valid DB table name — ENTITIES dict is constrained to known tables at definition.
   const query = supabase.from(def.table as keyof Database['public']['Tables']).select(def.defaultSelect).eq('user_id' as never, userId as never);
 
+  // Filtro na origem: a RLS continua sendo a fronteira de segurança (só o dono lê a linha).
+  for (const f of config.filters) {
+    aplicarFiltroNoServidor(query as unknown as FiltroQuery, f);
+  }
   if (config.orderBy) {
     query.order(config.orderBy.field, { ascending: config.orderBy.direction === 'asc' });
   }
-  if (config.limit) query.limit(config.limit);
 
-  const { data, error } = await query;
-  if (error) throw error;
+  const teto = config.limit && config.limit > 0 ? config.limit : Infinity;
+  const rawRows: Record<string, unknown>[] = [];
+  for (let pagina = 0; pagina < MAX_PAGINAS_RELATORIO; pagina += 1) {
+    const inicio = pagina * PAGINA_RELATORIO;
+    const tamanho = Math.min(PAGINA_RELATORIO, (teto === Infinity ? Infinity : teto) - rawRows.length);
+    if (tamanho <= 0) break;
+    const { data, error } = await query.range(inicio, inicio + tamanho - 1);
+    if (error) throw error;
+    const lote = (data || []) as unknown as Record<string, unknown>[];
+    rawRows.push(...lote);
+    if (lote.length < tamanho) break;
+  }
 
-  const rawRows = (data || []) as unknown as Record<string, unknown>[];
+  if (teto !== Infinity && rawRows.length > teto) rawRows.length = teto;
+
+  // Reaplica no cliente: cobre colunas aninhadas (company.nome_crm) e valores numéricos digitados como texto.
   const filtered = applyFilters(rawRows, config.filters);
 
   // Totals (sem agrupamento)
