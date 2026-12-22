@@ -24,7 +24,7 @@ vi.mock('@/hooks/useAuth', () => ({
 vi.mock('@/integrations/supabase/client', () => {
   const chain = (data: unknown) => {
     const obj: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'order']) obj[m] = () => obj;
+    for (const m of ['select', 'eq', 'order', 'gte']) obj[m] = () => obj;
     obj.limit = () => Promise.resolve({ data, error: null });
     return obj;
   };
