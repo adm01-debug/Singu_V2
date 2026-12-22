@@ -65,7 +65,11 @@ export async function carregarPorIds(
     if (desdePeriodo) consulta = consulta.gte(colunaTempo, desdePeriodo);
     const { data, error } = await consulta;
     if (error) throw error;
-    linhas.push(...((data ?? []) as unknown as Array<Record<string, unknown>>));
+    // O builder do PostgREST nao garante a ordem depois do `in`, entao filtra-se aqui.
+    const idsDoLote = new Set(unicos.slice(i, i + LOTE_IDS));
+    for (const linha of (data ?? []) as unknown as Array<Record<string, unknown>>) {
+      if (idsDoLote.has(String(linha.id))) linhas.push(linha);
+    }
   }
   return linhas;
 }
