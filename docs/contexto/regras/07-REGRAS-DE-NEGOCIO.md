@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04ac133c2b` · branch `main` · 2026-12-22 09:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d030e7852` · branch `main` · 2026-12-22 09:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6433,7 +6433,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1098 linhas — lista completa em `context.json` | |
+| … +1100 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

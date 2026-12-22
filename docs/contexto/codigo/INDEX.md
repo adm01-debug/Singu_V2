@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04ac133c2b776f6b913284818e7334a93380514b` (2026-12-22T06:19:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d030e7852fd628365e4aa69b5843f8f29913ec8` (2026-12-22T06:32:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2838), SQL (1552), Markdown (197), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2838), SQL (1554), Markdown (197), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5043 |
+| arquivos_total | 5045 |
 | arquivos_codigo | 3068 |
 | linhas_codigo | 532080 |
 | rotas | 161 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 523 |
 | edge_functions | 121 |
 | tabelas | 595 |
-| migrations | 1326 |
+| migrations | 1327 |
 | cron_jobs | 66 |
 | testes | 524 |
 | workflows | 14 |
@@ -537,7 +537,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36632 nós · 59248 arestas · 3722 comunidades · grafo do commit `04ac133c`
+- 36635 nós · 59248 arestas · 3725 comunidades · grafo do commit `7d030e78`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), Iniciado e parado no meio (360) (360), ref_types (358), ref_lib (351), lucide-react (344), ref_hooks (316), framer-motion (309), functions/_shared/auth.ts (308), react (287), react-router-dom (271), date-fns (270)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `7d030e7` fix(alertas): aceita tipo automation no CHECK de alerts (BANC-083) (#955)
 - 2026-12-22 `04ac133` fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)
 - 2026-12-22 `23199c0` docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#95
 - 2026-12-22 `d963820` fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `7e422b1` fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)
 - 2026-12-22 `6c531c8` feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)
 - 2026-12-22 `2d0d184` test(seguranca): prova isolamento de tenant no mcp-server (INFR-033) (#944)
-- 2026-12-22 `875eba1` docs(adr): revisa decisões frente ao estado atual e marca ADR-005 como superada (INFR-094) (#945)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04ac133c2b776f6b913284818e7334a93380514b",
+  "commit": "7d030e7852fd628365e4aa69b5843f8f29913ec8",
   "branch": "main",
-  "data_commit": "2026-12-22T06:19:49-03:00",
+  "data_commit": "2026-12-22T06:32:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7d030e7",
+    "data": "2026-12-22",
+    "assunto": "fix(alertas): aceita tipo automation no CHECK de alerts (BANC-083) (#955)"
+   },
    {
     "sha": "04ac133",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "4a5bceb",
     "data": "2026-12-21",
     "assunto": "feat(eventos): ligação do Hello entra no histórico do cliente (#928)"
-   },
-   {
-    "sha": "d2969fa",
-    "data": "2026-12-21",
-    "assunto": "docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 398,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 169
+    "mudancas": 168
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/ask-crm/index.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5043,
+  "arquivos_total": 5045,
   "arquivos_codigo": 3068,
   "linhas_codigo": 532080,
   "rotas": 161,
@@ -322,7 +322,7 @@
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
-  "migrations": 1326,
+  "migrations": 1327,
   "cron_jobs": 66,
   "testes": 524,
   "workflows": 14,
