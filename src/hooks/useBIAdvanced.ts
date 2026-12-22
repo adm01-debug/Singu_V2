@@ -43,12 +43,25 @@ export function useProfitabilityByContact() {
     queryFn: async () => {
       if (!user) return [];
       // Both queries are independent — run in parallel
-      const [{ data: contacts }, { data: interactions }] = await Promise.all([
+      // `deals` e a tabela viva dos negocios (colunas `valor` e `status`, como em
+      // useTeamDashboard); antes a tela mostrava deals_count e total_value fixos em 0,
+      // escondendo todo negocio do contato (VEND-031).
+      const [{ data: contacts }, { data: interactions }, { data: deals }] = await Promise.all([
         supabase.from('contacts').select('id, first_name, last_name, relationship_score, sentiment').eq('user_id', user.id).limit(100),
         supabase.from('interactions').select('contact_id, type, sentiment').eq('user_id', user.id).limit(5000),
+        supabase.from('deals').select('contact_id, valor, status').eq('user_id', user.id).not('contact_id', 'is', null).limit(5000),
       ]);
 
       if (!contacts) return [];
+
+      const dealsMap = new Map<string, { count: number; value: number }>();
+      for (const d of deals || []) {
+        const key = d.contact_id ?? '';
+        const curr = dealsMap.get(key) || { count: 0, value: 0 };
+        curr.count++;
+        curr.value += Number(d.valor ?? 0);
+        dealsMap.set(key, curr);
+      }
 
       const interactionMap = new Map<string, { count: number; positive: number; negative: number }>();
       for (const i of interactions || []) {
@@ -61,13 +74,14 @@ export function useProfitabilityByContact() {
 
       return contacts.map(c => {
         const stats = interactionMap.get(c.id) || { count: 0, positive: 0, negative: 0 };
+        const dealStats = dealsMap.get(c.id) || { count: 0, value: 0 };
         const sentimentScore = stats.count > 0 ? ((stats.positive - stats.negative) / stats.count) * 100 : 0;
         return {
           id: c.id,
           name: `${c.first_name} ${c.last_name}`.trim(),
           interactions: stats.count,
-          deals_count: 0,
-          total_value: 0,
+          deals_count: dealStats.count,
+          total_value: Math.round(dealStats.value * 100) / 100,
           avg_sentiment_score: Math.round(sentimentScore),
           roi_score: Math.round((c.relationship_score || 0) * 0.6 + (stats.count > 0 ? Math.min(stats.count * 5, 40) : 0)),
         } as ProfitabilityItem;
