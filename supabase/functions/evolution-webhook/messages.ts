@@ -138,13 +138,13 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       msgError = retry.error;
       // Outro reenvio simultâneo inseriu a mesma mensagem: já existe, então não
       // cria interação nem dispara transcrição de novo.
-      if (!retry.error) mensagemJaExistia = true;
+      mensagemJaExistia = !retry.error;
     }
     if (msgError || !upsertedMsg) {
       return jsonResponse({ error: 'Não foi possível confirmar a mensagem no escopo da instância' }, 500);
     }
 
-    if (!msgError && upsertedMsg) {
+    if (upsertedMsg) {
       await bestEffortWrite(supabase.from('whatsapp_ingestion_logs').insert({
         user_id: userId,
         contact_id: contactId,
