@@ -165,3 +165,16 @@ Deno.test("Evolution confirma repetição da mesma mensagem sem trocar seu escop
     assertEquals(f.messages[0].instance_name, "a");
   });
 });
+
+Deno.test("EDGE-053: reenvio da mesma mensagem não recria a interação", async () => {
+  const f = fixture();
+  await withHandler("evolution-webhook", f.backend, async submit => {
+    const body = { event: "messages.upsert", instance: "a", data: message };
+    assertEquals((await submit(body, auth)).status, 200);
+    assertEquals((await submit(body, auth)).status, 200);
+  });
+  const insercaoMensagem = f.requests.filter(r => r.table === "whatsapp_messages" && r.method === "POST");
+  const interacao = f.requests.filter(r => r.table === "interactions" && r.method === "POST");
+  assertEquals(insercaoMensagem.length, 1, "mensagem inserida só na primeira entrega");
+  assertEquals(interacao.length, 1, "a interação não pode ser recriada no reenvio");
+});
