@@ -101,13 +101,13 @@ BEGIN
   --   travado e EXECUTE so para authenticated/service_role (checa has_role(admin) no corpo).
   -- +1 em 2026-12-21 (A4-016): user_id_existente(), trava de user_id (SECURITY DEFINER porque
   --   authenticated nao tem SELECT em auth.users; EXECUTE revogado de public/anon/authenticated).
-  RAISE NOTICE 'DEFINER total = % (baseline 206).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 207).', total;
 
-  IF total <> 206 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 206; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 207 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 207; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 206/206 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 207/207 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;

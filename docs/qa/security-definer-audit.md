@@ -4,6 +4,17 @@
 
 ## Baseline atual — 204 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 MARK-044 em 2026-12-22)
 
+Os +2 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
+
+- `carteira_sem_dono_resumo()` (`20261221140000_carteira_sem_dono_resumo`): leitura do cabeçalho da aba
+  Redistribuição. DEFINER porque conta `companies`/`customers` que o vendedor não lê; `search_path = public,
+  pg_catalog`; `EXECUTE` revogado de `PUBLIC` e concedido a `authenticated`/`service_role`, com checagem de
+  `has_role(..., 'admin')` no corpo.
+- `user_id_existente()` (`20261221183000_a4_016_orfaos_user_id`): trigger `BEFORE INSERT OR UPDATE OF user_id`
+  em `contacts`/`interactions` que recusa vínculo com conta inexistente. DEFINER porque precisa de `auth.users`;
+  `search_path = public, pg_catalog`; só o trigger executa (sem `EXECUTE` para `anon`/`authenticated`).
+
+
 O +1 de 2026-12-22 é `form_submissions_inscreve_nurturing()` (`20261222110000_mark044_formulario_nutricao`):
 trigger `AFTER INSERT` em `form_submissions` que inscreve o contato no fluxo de nutrição do formulário;
 `search_path = public, pg_temp`; `EXECUTE` revogado de `PUBLIC`, `anon` e `authenticated` (só o trigger executa).
