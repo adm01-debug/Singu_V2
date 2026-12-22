@@ -7,6 +7,13 @@ SELECT set_config('rls.company_owner', (SELECT id::text FROM auth.users ORDER BY
 SELECT set_config('request.jwt.claim.sub', current_setting('rls.company_owner'), true);
 SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting('rls.company_owner'), 'role', 'authenticated')::text, true);
 SELECT set_config('rls.company_id', gen_random_uuid()::text, true);
+-- O "outro usuário" precisa existir de verdade: a trava de user_id (A4-016) recusa gravar
+-- empresas com conta inexistente. Conta que não é dona da empresa continua sem enxergar nada.
+SELECT set_config('rls.company_intruder', gen_random_uuid()::text, true);
+INSERT INTO auth.users (id, email, raw_user_meta_data)
+VALUES (current_setting('rls.company_intruder')::uuid, 'intruso-company-composite@rls.example.invalid',
+        '{"first_name":"Prova","last_name":"Intruso"}')
+ON CONFLICT (id) DO NOTHING;
 SET LOCAL ROLE authenticated;
 DO $test$
 DECLARE
@@ -73,13 +80,7 @@ BEGIN
   END IF;
 END;
 $test$;
--- O "outro usuário" precisa existir de verdade: a trava de user_id (A4-016) recusa gravar
--- empresas com conta inexistente. Conta que não é dona da empresa continua sem enxergar nada.
-SELECT set_config('request.jwt.claim.sub', gen_random_uuid()::text, true);
-INSERT INTO auth.users (id, email, raw_user_meta_data)
-VALUES (current_setting('request.jwt.claim.sub')::uuid, 'intruso-company-composite@rls.example.invalid',
-        '{"first_name":"Prova","last_name":"Intruso"}')
-ON CONFLICT (id) DO NOTHING;
+SELECT set_config('request.jwt.claim.sub', current_setting('rls.company_intruder'), true);
 SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting('request.jwt.claim.sub'), 'role', 'authenticated')::text, true);
 DO $tenant$
 DECLARE cid uuid := current_setting('rls.company_id')::uuid; denied boolean := false;
