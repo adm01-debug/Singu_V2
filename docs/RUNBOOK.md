@@ -2,12 +2,13 @@
 
 > **Documento único e autoritativo** para deploy, rollback, monitoramento e resposta a incidentes em produção.
 >
-> **Versão**: v2.2.0 — _Rodada R: observabilidade ativa do error budget (sparkline 30d, retenção 60d, alertas automáticos 50/75/100%)._
+> **Versão**: v2.3.0 — _Endereços e procedimentos alinhados à produção real: front na Vercel (`singu-v2.vercel.app`), banco e Edge Functions no Supabase canônico (`pgxfvjmuubtbowutlide`), IA via DeepSeek e post-mortems em `docs/incidents/`._
 
 ## 📜 Changelog
 
 | Versão | Data | Autor | Mudanças |
 |---|---|---|---|
+| **v2.3.0** | 2026-12-22 | @copilot | Produção, rollback, status, CORS, secrets e provedor de IA atualizados para Vercel + Supabase + DeepSeek; post-mortem aponta `docs/incidents/`; on-call definido no plano de desastre |
 | **v2.2.0** | 2026-04-20 | @lovable-sre | Painel `/admin/error-budget` ganha sparkline de uptime diário (30d) com linha de SLO; retenção automática de snapshots >60d via cron semanal `system-health-snapshots-cleanup`; alertas automáticos `error_budget_50/75/100` em `system_alerts` (idempotentes 24h, exibidos no painel) |
 | v2.1.0 | 2026-04-20 | @lovable-sre | Painel `/admin/error-budget` operacional; placeholders datados; template de postmortem com guard-rails + exemplo preenchido (`postmortem-example.md`); snapshots persistidos em `system_health_snapshots` via cron 5min |
 | v2.0.0 | 2026-04-20 | @lovable-sre | Quick Reference Card, Error Budget Policy, Matriz RACI, Capacity Planning, Game Days, Backup Verification, Dependency Map, On-Call Handoff, link para `postmortem-template.md` e `dr-drills/` |
@@ -19,15 +20,15 @@
 
 ```
 ┌─ HEALTH ────────────────────────────────────────────────────┐
-│ curl https://dialogue-diamond.lovable.app/functions/v1/...  │
+│ curl https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/ │
 │   .../system-health                                          │
 │ UI admin: header → SystemHealthWidget                        │
 │ Pública:  /status                                            │
 └──────────────────────────────────────────────────────────────┘
 
 ┌─ ROLLBACK ───────────────────────────────────────────────────┐
-│ Frontend:      Lovable → Histórico → Reverter (<2min)        │
-│ Edge function: Reverter código + redeploy automático (<5min) │
+│ Frontend:      Vercel → Deployments → Promote/Rollback       │
+│ Edge function: git revert + Actions → Deploy (dry_run=false) │
 │ DB migration:  forward-only (criar migration que desfaz)     │
 └──────────────────────────────────────────────────────────────┘
 
@@ -36,7 +37,7 @@
 │   WHERE name IN ('integration.firecrawl',                    │
 │                  'integration.enrichlayer');                 │
 │ Lux:    UPDATE lux_webhook_config SET is_active = false;     │
-│ Voice AI: invalidar ELEVENLABS_API_KEY em Cloud→Secrets      │
+│ Voice AI: invalidar ELEVENLABS_API_KEY em Supabase→Secrets   │
 └──────────────────────────────────────────────────────────────┘
 
 ┌─ SEVERIDADE (resumo) ────────────────────────────────────────┐
@@ -50,7 +51,7 @@
 │ 1) Plantonista (imediato P0/P1)                              │
 │ 2) Tech Lead (após 15min)                                    │
 │ 3) CTO (após 1h ou se PII exposta)                           │
-│ 4) Suporte Lovable (infra externa)                           │
+│ 4) Suporte Vercel / Supabase (infra externa)                 │
 │ Detalhes: DISASTER_RECOVERY.md §Cadeia de escalation         │
 └──────────────────────────────────────────────────────────────┘
 ```
@@ -61,9 +62,11 @@
 - [`LOAD_TESTING.md`](./LOAD_TESTING.md) — Testes de carga k6, baselines de capacidade
 - [`SECURITY.md`](./SECURITY.md) — Políticas, RLS, hardening
 - [`EDGE_FUNCTIONS_API.md`](./EDGE_FUNCTIONS_API.md) — Contratos de cada função
+- [`incidents/README.md`](./incidents/README.md) — Registro de incidentes reais e post-mortems (pasta oficial)
 - [`postmortem-template.md`](./postmortem-template.md) — Template blameless de post-mortem
 - [`dr-drills/README.md`](./dr-drills/README.md) — Calendário de game days e protocolo de restore mensal
-- [`adr/`](./adr/) — 18 Architecture Decision Records
+- [`adr/`](./adr/) — Architecture Decision Records
+- [`HOTFIX_PROCEDURE.md`](./HOTFIX_PROCEDURE.md) — Procedimento de hotfix
 
 ## 📋 Índice
 
@@ -91,20 +94,24 @@
 
 ## 🚀 Deploy
 
-### Frontend (Lovable)
-- Commits na branch `main` disparam deploy automático.
-- Preview builds por branch/PR em `id-preview--*.lovable.app`.
-- Produção: `https://dialogue-diamond.lovable.app`.
+### Frontend (Vercel)
+- Projeto Vercel `singu-v2` (team `promo-brindes-2027`), integração Git: merge/push na `main` gera o deploy de produção automaticamente.
+- Produção: `https://singu-v2.vercel.app` — único domínio oficial. O antigo `dialogue-diamond.lovable.app` não é mais o canônico.
+- Previews por branch/PR: `https://singu-v2-git-<branch>-promo-brindes-2027.vercel.app` e `https://singu-v2-<hash>-promo-brindes-2027.vercel.app`.
+- Cabeçalhos de segurança (X-Frame-Options, CSP, HSTS, etc.) vêm de `vercel.json`, aplicados pela Vercel — não de `index.html`.
+- Pós-deploy: conferir o deployment verde em Vercel → Deployments e abrir `https://singu-v2.vercel.app`.
 
 ### Edge Functions
-- Deploy automático ao alterar `supabase/functions/`.
-- Verificação pós-deploy: chamar `/functions/v1/system-health`.
+- A publicação é **manual**: Actions → **Deploy edge functions** (`workflow_dispatch` em `.github/workflows/deploy-edge-functions.yml`), informando `all` ou a lista de funções e `dry_run`.
+- `verify_jwt` não vai por flag no deploy: é lido de `supabase/config.toml` (fonte única). Hoje 42 das 44 funções declaradas são chamadas por webhook/cron/integração e estão com `verify_jwt=false`; a proteção fica dentro de cada função (`requireCronSecret*`, `requireWebhookSecret*` ou validação própria — ver `SECURITY.md`).
+- Projeto Supabase canônico: `pgxfvjmuubtbowutlide`. Secrets em Supabase → Edge Functions → Secrets (nunca no repositório).
+- Verificação pós-deploy: o próprio workflow confere `voice-ai-health` publicado (conteúdo com `DEEPSEEK_API_KEY`) e a lista de funções públicas; complementar chamando `/functions/v1/system-health`.
 
 ### Migrations
-1. Criar migration via ferramenta `supabase--migration`.
-2. Aguardar aprovação do usuário.
-3. Executada automaticamente após aprovação.
-4. Tipos atualizados em `src/integrations/supabase/types.ts` (auto-gerado).
+1. Criar o arquivo em `supabase/migrations/` (arquivo `AAAA..._assunto.sql`) (nunca editar migration já aplicada).
+2. Aplicar no projeto canônico `pgxfvjmuubtbowutlide` e registrar a versão em `supabase_migrations.schema_migrations`.
+3. Atualizar `src/integrations/supabase/types.ts`.
+4. DDL é regra 8: a migration entra por PR e só é aplicada com o "ok" do dono.
 
 ### Checklist anti-regressão de Edge Functions
 
@@ -112,7 +119,7 @@
 2. **Lock file** — se deploy falhar com `Module not found`, apagar `supabase/functions/deno.lock` e redeployar.
 3. **Tracing** — usar `tracedLogger(req, "<fn-name>")` e emitir `log.info("request_received", {...})` no início do handler.
 4. **Smoke test** — `supabase--curl_edge_functions` com payload mínimo: HTTP 200, header `x-trace-id`, log `request_received`.
-5. **Rollback** — reverter via histórico Lovable e redeployar (stateless).
+5. **Rollback** — `git revert` do commit problemático e rodar o workflow **Deploy edge functions** (stateless).
 6. **Lint guard** — `node scripts/check-edge-imports.mjs` (exit 1 se importar `esm.sh`).
 
 ---
@@ -121,9 +128,11 @@
 
 | Camada | Procedimento | Tempo |
 |---|---|---|
-| Frontend | Histórico de versões do Lovable | < 2 min |
-| Edge Functions | Reverter código + redeploy | < 5 min |
+| Frontend | Vercel → Deployments → no deployment anterior, **Promote to Production** (ou Rollback do deployment atual) | < 2 min |
+| Edge Functions | `git revert` do commit + Actions → **Deploy edge functions** → `dry_run=false` | < 5 min |
 | Banco de Dados | **Forward-only** — criar nova migration que desfaz | Variável |
+
+> Frontend (Vercel) e Edge Functions (deploy manual) são camadas independentes: voltar uma não volta a outra. Identifique a camada que causou o incidente antes de reverter.
 
 > ⚠️ Migrations destrutivas exigem backup lógico prévio (`pg_dump`).
 
@@ -319,16 +328,16 @@ WHERE dismissed = false GROUP BY 1,2;
 3. **Isolar** — circuit breaker / kill switch (ver [Feature Flags](#-feature-flags--kill-switches)).
 4. **Corrigir** — hotfix ou rollback.
 5. **Validar** — `system-health` verde por 30 min + teste manual.
-6. **Post-mortem** — em até 48 h: causa raiz, impacto (usuários, duração), ações preventivas. Registrar em `docs/postmortems/AAAA-MM-DD.md`.
+6. **Post-mortem** — em até 48 h: causa raiz, impacto (usuários, duração), ações preventivas. Registrar em `docs/incidents/` (arquivo `AAAA-MM-DD-titulo-curto.md`) (pasta oficial; modelo em [`docs/incidents/README.md`](./incidents/README.md), template detalhado em [`postmortem-template.md`](./postmortem-template.md)).
 
-On-call rotation: ver [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md#on-call-rotation).
+On-call e escalation: ver [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md#-on-call-e-canais-de-acionamento).
 
 ---
 
 ## 📣 Playbook de Comunicação
 
 ### Canais oficiais
-- Status page pública: `https://dialogue-diamond.lovable.app/status`
+- Status page pública: `https://singu-v2.vercel.app/status` (rota `/status` → `StatusPage`, em `src/app/AppRoutes.tsx`)
 - Email transacional para usuários ativos (via pipeline Gmail)
 - Notificações in-app via `smart-notify`
 
@@ -338,7 +347,7 @@ On-call rotation: ver [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md#on-call-ro
 ```
 [SINGU] Estamos investigando uma degradação em {módulo}.
 Início: {HH:MM BRT}. Impacto: {descrição em 1 frase}.
-Próxima atualização em 30 min. Status: dialogue-diamond.lovable.app/status
+Próxima atualização em 30 min. Status: singu-v2.vercel.app/status
 ```
 
 **Resolução**
@@ -352,7 +361,7 @@ Post-mortem público em até 48h.
 ```
 Resumo público: o que aconteceu, por quê, impacto medido,
 ações preventivas com owners e prazos.
-Link: docs/postmortems/{AAAA-MM-DD}.md
+Link: docs/incidents/{AAAA-MM-DD}.md
 ```
 
 ---
@@ -376,7 +385,7 @@ A 1ª página usa `countMethod: 'exact'` de propósito (`src/hooks/useCompanies.
 Token JWT expirado → `refreshAuthToken()`. Função usa `withAuth` (não auth manual).
 
 ### 6. Edge Function CORS error
-Origem deve estar em `*.lovable.app`. Confirmar `scopedCorsHeaders(req)`. OPTIONS deve incluir headers CORS.
+A origem precisa estar na allowlist de `supabase/functions/_shared/auth.ts`: `https://singu-v2.vercel.app`, `http://localhost:8080`, `http://localhost:3000` ou um preview do próprio projeto (`https://singu-v2-<slug>-promo-brindes-2027.vercel.app`). Origem fora da lista recebe no header o domínio canônico (`https://singu-v2.vercel.app`) e o navegador bloqueia a leitura — não é wildcard. Confirmar `scopedCorsHeaders(req)` (envia `Vary: Origin`); OPTIONS deve responder com os headers CORS. Domínio novo (ex.: domínio próprio) exige incluir na allowlist e republicar as funções pelo workflow de deploy.
 
 ### 7. Dados duplicados no banco externo
 Constraints UNIQUE, `onConflict` correto em upserts, idempotência de webhooks (`evolution`, `bitrix24`).
@@ -391,7 +400,7 @@ Badge global aparece (`useSlowQueryIndicator`). Confirmar índices e checar `que
 Conferir `FIELD_MAPPING.md` e UI `/admin/field-mapping`. `ai-suggest-mapping` pode propor correções.
 
 ### 11. ElevenLabs 401 (Voice AI down)
-`ELEVENLABS_API_KEY` revogada/expirada. Health: `voice_ai: down`. Rotacionar secret em Lovable Cloud → Secrets.
+`ELEVENLABS_API_KEY` revogada/expirada. Health: `voice_ai: down`. Rotacionar o secret em Supabase → Edge Functions → Secrets.
 
 ### 12. Evolution API instance offline
 Health: `whatsapp: degraded/down`. Reconectar instância em `/admin/conexoes/whatsapp`. Fallback: usuários veem aviso no módulo de Conversas.
@@ -425,7 +434,7 @@ WHERE name IN ('integration.firecrawl','integration.enrichlayer');
 UPDATE lux_webhook_config SET is_active = false;
 
 -- Desabilitar Voice AI (UI esconde módulo se ELEVENLABS_API_KEY ausente)
--- Remover/invalidar secret em Lovable Cloud → Secrets
+-- Remover/invalidar secret em Supabase → Edge Functions → Secrets
 ```
 
 > `connection_configs` **não** serve para isso: a tabela descreve conexões do produto
@@ -442,7 +451,7 @@ UPDATE lux_webhook_config SET is_active = false;
 ## 🔐 Segurança & Rotação de Secrets
 
 ### Web Push (VAPID)
-- Secrets das edge functions (Cloud → Secrets): `VAPID_PUBLIC_KEY` (87 chars, base64url), `VAPID_PRIVATE_KEY` (43 chars) e, opcional, `VAPID_SUBJECT` (`mailto:` ou `https://`; padrão = `SUPABASE_URL`).
+- Secrets das edge functions (Supabase → Edge Functions → Secrets): `VAPID_PUBLIC_KEY` (87 chars, base64url), `VAPID_PRIVATE_KEY` (43 chars) e, opcional, `VAPID_SUBJECT` (`mailto:` ou `https://`; padrão = `SUPABASE_URL`).
 - O front usa a MESMA chave pública (`VITE_VAPID_PUBLIC_KEY` no build ou o valor padrão em `src/lib/pushNotifications.ts`). Par diferente entre front e secrets = o serviço de push responde 401/403 e nada chega.
 - Sem os secrets, `send-push-notification` responde **503** e não apaga nenhuma assinatura.
 - Rotação: gerar par novo (`node -e` com `crypto.createECDH('prime256v1')`), trocar secrets e a chave pública do front no mesmo deploy. O app migra sozinho as assinaturas da chave antiga (cancela e reassina sem novo prompt) ao abrir.
@@ -452,9 +461,10 @@ UPDATE lux_webhook_config SET is_active = false;
 
 | Secret | Owner | Frequência | Procedimento |
 |---|---|---|---|
-| `LOVABLE_API_KEY` | Lovable AI Gateway | Auto-rotacionado | — |
+| `DEEPSEEK_API_KEY` | DeepSeek (lida por `fetchAI` em `_shared/fetch-utils.ts`) | Quando comprometido | Dashboard DeepSeek → regenerar |
+| `DEEPSEEK_MODEL` | Edge Function (opcional) | — | Só trocar se o modelo padrão (`deepseek-flash`) for descontinuado |
 | `GEMINI_API_KEY` (legado) | Google AI Studio | Anual | Console Google → regenerar |
-| `CRON_SECRET` | Plataforma | Trimestral | Atualizar em Cloud + cron jobs |
+| `CRON_SECRET` | Plataforma | Trimestral | Atualizar em Supabase → Edge Functions → Secrets + cron jobs |
 | `EVOLUTION_API_URL` / `EVOLUTION_API_KEY` | Evolution API | Quando comprometido | Regenerar na Evolution |
 | `ELEVENLABS_API_KEY` | ElevenLabs | Anual | Dashboard ElevenLabs |
 | `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY` | DBA externo | Quando comprometido | Regenerar projeto externo |
@@ -587,7 +597,7 @@ Sinais para escalar antes que vire incidente.
 | `interactions` rows | > 5M | Particionar por mês (`PARTITION BY RANGE (created_at)`) |
 | `audit_log` rows | > 10M | Arquivar registros >1 ano em cold storage (parquet) |
 | Edge function invocações sustentadas | > 100/min por 1h | Revisar rate limit, considerar cache no cliente |
-| Tokens Lovable AI consumidos | > R$ 200/dia | Ativar cache em `ask-crm`/`ai-writing-assistant` (TTL 1h) |
+| Tokens DeepSeek consumidos | > R$ 200/dia | Ativar cache em `ask-crm`/`ai-writing-assistant` (TTL 1h) |
 | Pool de conexões DB | > 80% sustentado por 15min | Investigar long-running queries, aumentar `pool_size` ou refatorar |
 | Latência P95 `external-data` | > 1.5s por 30min | Verificar índices no banco externo, ajustar `LISTING_SELECT` |
 | Storage usage | > 80% da quota | Limpar avatares órfãos, comprimir mídias antigas |
@@ -604,7 +614,7 @@ Revisão mensal pelo Tech Lead; thresholds reavaliados a cada 6 meses.
 ### Diagrama de cascata
 
 ```
-Lovable AI Gateway (LOVABLE_API_KEY) DOWN
+DeepSeek (DEEPSEEK_API_KEY) DOWN — `fetchAI` em _shared/fetch-utils.ts
   ├─ ai-writing-assistant      ❌ (sem fallback)
   ├─ ai-email-refine           ❌ (sem fallback)
   ├─ ask-crm                   ❌ (sem fallback)
@@ -647,7 +657,7 @@ Pipeline Email (Pub/Sub Gmail) DOWN
 
 | Falha | Módulos OK | Módulos degradados | Módulos OFF |
 |---|---|---|---|
-| Lovable AI Gateway | Contatos, Empresas, Pipeline, Tarefas | Semantic search, Lead scoring | Ask CRM, todas funções IA |
+| DeepSeek (provedor de IA) | Contatos, Empresas, Pipeline, Tarefas | Semantic search, Lead scoring | Ask CRM, todas funções IA |
 | Banco externo | Auth, Tarefas locais, Notificações | — | Empresas, Contatos, Pipeline (cards vazios) |
 | Evolution API | Email, Voice, IA | Sequências (steps WhatsApp pulam) | WhatsApp inbox |
 | ElevenLabs | Tudo exceto voz | — | Voice AI module (escondido) |
@@ -731,16 +741,17 @@ Próximo handoff: AAAA-MM-DD HH:MM BRT
 - [ ] Nenhum   /   [ ] Provider, desde quando, motivo, plano de reativação
 
 ## 9. Links rápidos
-- system-health: https://dialogue-diamond.lovable.app/functions/v1/system-health
-- Status page:   https://dialogue-diamond.lovable.app/status
-- Logs:          Lovable Cloud → Edge Functions → Logs
+- system-health: https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/system-health
+- Status page:   https://singu-v2.vercel.app/status
+- Logs:          Supabase → Edge Functions → Logs
 - Error logs UI: /admin/error-logs
 - Schema drift:  /admin/schema-drift
 
 ## 10. Cadeia de escalation (validar telefones atualizados)
 - Tech Lead: @nome — tel
 - CTO:       @nome — tel
-- Suporte Lovable: status.lovable.dev
+- Suporte Vercel: www.vercel-status.com
+- Suporte Supabase: status.supabase.com
 ```
 
 > **Regra**: handoff não enviado = plantonista que sai ainda é responsável até confirmação explícita do entrante.
