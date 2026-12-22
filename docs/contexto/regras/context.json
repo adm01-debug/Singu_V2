@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f401c9c81453784416032b2b66b03e936d52f5a3",
+  "sha": "a2287f34bc18edc4102b87795c6e2fafb93ef7b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 20:27 UTC",
+  "generated_at": "2026-12-22 21:09 UTC",
   "files_total": 5179,
   "code_files": 4645,
   "code_lines": 651178
@@ -500448,10 +500448,19 @@
   }
  },
  "git": {
-  "sha": "f401c9c81453784416032b2b66b03e936d52f5a3",
+  "sha": "a2287f34bc18edc4102b87795c6e2fafb93ef7b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a2287f3",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "f401c9c",
     "date": "2026-12-22",
@@ -500784,17 +500793,6 @@
     "subject": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)",
     "files": [
      "scripts/ci/check-test-inventory.mjs"
-    ]
-   },
-   {
-    "sha": "92f7e43",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "docs/dr-drills/2026-12-restore.md",
-     "docs/dr-drills/2026-Q2.md"
     ]
    }
   ],

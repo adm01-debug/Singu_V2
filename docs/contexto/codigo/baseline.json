@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f401c9c81453784416032b2b66b03e936d52f5a3",
+  "commit": "a2287f34bc18edc4102b87795c6e2fafb93ef7b9",
   "branch": "main",
-  "data_commit": "2026-12-22T17:27:00-03:00",
+  "data_commit": "2026-12-22T17:33:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2287f3",
+    "data": "2026-12-22",
+    "assunto": "fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)"
+   },
    {
     "sha": "f401c9c",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "67057ec",
     "data": "2026-12-22",
     "assunto": "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)"
-   },
-   {
-    "sha": "9962a00",
-    "data": "2026-12-22",
-    "assunto": "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)"
    }
   ],
-  "arquivos_mudados_7d": 449,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": ".github/workflows/ci.yml",

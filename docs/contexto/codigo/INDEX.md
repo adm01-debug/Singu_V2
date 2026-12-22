@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f401c9c81453784416032b2b66b03e936d52f5a3` (2026-12-22T17:27:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2287f34bc18edc4102b87795c6e2fafb93ef7b9` (2026-12-22T17:33:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -537,13 +537,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36822 nós · 59568 arestas · 3797 comunidades · grafo do commit `f401c9c8`
+- 36822 nós · 59568 arestas · 3797 comunidades · grafo do commit `a2287f34`
 - comunidades maiores: Implementado OK (729) (730), ref_hooks (533), 20261207261000_recupera_funcoes_somente_producao.sql (531), @tanstack/react-query (472), ref_lib (425), ref_components (391), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (356), ref_types (354), react (315), react-router-dom (302), framer-motion (285)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditoria/atualizacao-2026-12-14/itens.csv (26)
+- docs/auditoria/atualizacao-2026-12-14/itens.csv (27)
 - .github/workflows/ci.yml (24)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - scripts/automation.config.json (16)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `a2287f3` fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)
 - 2026-12-22 `f401c9c` fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)
 - 2026-12-22 `cb39f8c` fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)
 - 2026-12-22 `9149671` fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `ff1b508` feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)
 - 2026-12-22 `d63a13a` fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)
 - 2026-12-22 `08d69d9` fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)
-- 2026-12-22 `8d73063` fix(a1-005): widget do painel que falha aparece como falha (#976)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
