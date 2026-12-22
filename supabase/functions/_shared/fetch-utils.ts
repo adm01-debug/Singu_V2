@@ -157,14 +157,14 @@ export function routeToAi(url: FetchTarget, opts: RequestInit): [FetchTarget, Re
   return [AI_CHAT_URL, { ...routed, body }];
 }
 
-function detectFunctionName(): string {
-  try {
-    // Deno edge runtime path: /home/deno/functions/<name>/index.ts
-    const stack = new Error().stack ?? '';
-    const match = stack.match(/functions[\\/]([\w-]+)[\\/]/);
-    if (match) return match[1];
-  } catch {
-    // ignore
+/** Nome da edge que esta chamando o provedor de IA, lido do stack trace.
+ *  O primeiro frame é sempre este arquivo (`functions/_shared/fetch-utils.ts`), então
+ *  a regex antiga devolvia `_shared` para toda chamada (20.030 linhas em produção).
+ *  Agora o primeiro diretório sob `functions/` que não é `_shared` é o dono da chamada. */
+export function detectFunctionName(stack: string = new Error().stack ?? ''): string {
+  const matches = stack.matchAll(/functions[\\/]([\w-]+)[\\/]/g);
+  for (const match of matches) {
+    if (match[1] !== '_shared') return match[1];
   }
   return 'unknown';
 }

@@ -1,4 +1,14 @@
 BEGIN;
+INSERT INTO public.config_regras_negocio (chave, valor, descricao) VALUES
+  ('DOMINIOS_SIGNUP_PERMITIDOS', 'rls.example.invalid', 'Fixture: conta de prova do gate de RLS')
+ON CONFLICT (chave) DO UPDATE SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'rls.example.invalid');
+
+-- A trava de user_id (A4-016) exige conta em auth.users: as contas de prova vivem so no banco
+-- descartavel do gate, entao a fixture as cria aqui (o cadastro por dominio precisa da liberacao).
+INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+  ('00000000-0000-0000-0000-00000000940a', 'pipeline-owner@rls.example.invalid', '{"first_name":"Prova","last_name":"Pipeline"}'),
+  ('00000000-0000-0000-0000-00000000940b', 'pipeline-other@rls.example.invalid', '{"first_name":"Prova","last_name":"Outro"}')
+ON CONFLICT (id) DO NOTHING;
 
 -- As views do negócio liam `_dormant.deals` (0 linhas, sem escritor) em vez de
 -- `public.deals`, onde o aplicativo escreve. Este teste trava três coisas:
