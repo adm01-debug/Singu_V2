@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 523,
+ "total": 524,
  "por_tipo": {
   "contrato": 63,
-  "e2e": 13,
+  "e2e": 14,
   "pytest": 25,
   "unit": 419
  },
@@ -31,7 +31,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 7
+   "arquivos": 8
   }
  ],
  "arquivos": [
@@ -48,6 +48,13 @@
    "linhas": 28,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "e2e/deal-room-publico.spec.ts",
+   "tipo": "e2e",
+   "linhas": 289,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/gap-modules-smoke.spec.ts",

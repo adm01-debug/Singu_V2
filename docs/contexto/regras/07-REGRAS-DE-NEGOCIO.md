@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e422b1028` · branch `main` · 2026-12-22 03:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8b94bffdc` · branch `main` · 2026-12-22 04:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6477,7 +6477,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5364 testes em 479 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5369 testes em 480 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6769,6 +6769,7 @@ _nenhum item encontrado_
 | `src/lib/reports/reportEngine.test.ts` | 6 | reportEngine: colunas existem em produção · empresas usam nome_crm e não colunas legadas · oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento · os selects de empresa embutida pedem nome_crm, nunca name … |
 | `src/pages/Insights.contract.test.tsx` | 6 | Tela de Insights: geração de IA só sob demanda · não chama generate-insights ao abrir a tela (antes queimava LLM por pageview) · mostra os insights já persistidos sem gerar nada · chama generate-insights uma vez quando o usuário clica no botão … |
 | `src/pages/MapaEmpresas.batch.test.tsx` | 6 | geolocalização do mapa · limita o trabalho automático, conserva as empresas mapeadas e exige continuação manual · cancela a requisição em andamento ao sair do mapa · atualiza inclusões, exclusões e coordenadas no refetch sem iniciar outro lote … |
+| `e2e/deal-room-publico.spec.ts` | 5 | Deal Room público — /dr/:token · token inexistente: visitante anônimo vê link indisponível e não é mandado para o login · link desativado/expirado: não expõe dados do deal room · link válido: visitante sem login vê conteúdo e a visualização é registrada … |
 | `e2e/gap-modules-smoke.spec.ts` | 5 | Gap modules smoke (Rodada 28/10) · carrega ${label} (${path}) sem runtime error · Ask CRM: abre chat flutuante e envia pergunta · Landing page pública (Rodada 28/10) … |
 | `scripts/apply-ddl-real.test.mjs` | 5 | apply-all.js = aplicação de referência (mesmos objetos, mesmas falhas) e reexecução idempotente · chunk-apply.js chega ao mesmo banco que o apply-all.js com muito menos requisições · o SQL de  · apply-migrations.js: arquivo com instrução inválida não entra pela metade; saída coerente; estável ao repetir … |
 | `scripts/check-orphan-modules.test.mjs` | 5 | check-orphan-modules · baseline versionado e uma lista de caminhos · acusa modulo novo sem importador · nao acusa quando o orfao antigo ganhou consumidor … |
@@ -6780,8 +6781,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
-| … +179 linhas — lista completa em `context.json` | | |
+| … +180 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2836)",
+   "TypeScript (2837)",
    "SQL (1552)",
    "Markdown (196)",
    "Shell (155)",
@@ -764,7 +764,7 @@
   {
    "arquivo": "docs/HARDENING_PHASE3_FINAL.md",
    "titulo": "🛡️ Security Hardening Phase 3 — Final Report",
-   "linhas": 116
+   "linhas": 115
   },
   {
    "arquivo": "docs/HOTFIX_PROCEDURE.md",

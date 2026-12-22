@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e422b1028a7050ea142658a99633872f588a179",
+  "commit": "d8b94bffdc82ca0d8a5b28aa12a36c26c1fcac5e",
   "branch": "main",
-  "data_commit": "2026-12-22T03:05:39Z",
+  "data_commit": "2026-12-22T01:08:38-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "d8b94bf",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)"
+   },
+   {
+    "sha": "b7e45e8",
+    "data": "2026-12-22",
+    "assunto": "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)"
+   },
+   {
+    "sha": "2aa0c3f",
+    "data": "2026-12-22",
+    "assunto": "docs(dr): marca o drill de 2026-Q2 como não comprovado e aponta a evidência real (INFR-081) (#950)"
+   },
    {
     "sha": "7e422b1",
     "data": "2026-12-22",
@@ -116,28 +131,13 @@
     "sha": "cff1a38",
     "data": "2026-12-21",
     "assunto": "feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)"
-   },
-   {
-    "sha": "8a61fbc",
-    "data": "2026-12-21",
-    "assunto": "docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)"
-   },
-   {
-    "sha": "59f0812",
-    "data": "2026-12-21",
-    "assunto": "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)"
-   },
-   {
-    "sha": "23c9cc6",
-    "data": "2026-12-21",
-    "assunto": "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)"
    }
   ],
-  "arquivos_mudados_7d": 386,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 200
+    "mudancas": 199
    },
    {
     "pasta": "src/components/contact-detail",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -266,6 +266,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/docs/citacoes-baseline.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 7
    },
@@ -288,14 +296,6 @@
    {
     "arquivo": "deno.lock",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5040,
-  "arquivos_codigo": 3066,
-  "linhas_codigo": 531470,
+  "arquivos_total": 5041,
+  "arquivos_codigo": 3067,
+  "linhas_codigo": 531759,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 595,
   "migrations": 1326,
   "cron_jobs": 66,
-  "testes": 523,
+  "testes": 524,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 196
@@ -345,6 +345,10 @@
   "e2e/contato-carnegie.spec.ts": {
    "arquivos": 1,
    "linhas": 28
+  },
+  "e2e/deal-room-publico.spec.ts": {
+   "arquivos": 1,
+   "linhas": 289
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
@@ -907,7 +911,7 @@
  ],
  "qualidade": {
   "any": 35,
-  "console_log": 202,
+  "console_log": 204,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
