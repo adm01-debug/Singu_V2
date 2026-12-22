@@ -99,13 +99,15 @@ BEGIN
   --   A primeira e service_role only (REVOKE de public/anon/authenticated) e cria a linha em customers
   --   das empresas ativas que estao fora da carteira; a segunda e somente leitura, com search_path
   --   travado e EXECUTE so para authenticated/service_role (checa has_role(admin) no corpo).
-  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
+  -- +1 em 2026-12-21 (A4-016): user_id_existente(), trava de user_id (SECURITY DEFINER porque
+  --   authenticated nao tem SELECT em auth.users; EXECUTE revogado de public/anon/authenticated).
+  RAISE NOTICE 'DEFINER total = % (baseline 206).', total;
 
-  IF total <> 205 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 206 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 206; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 206/206 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
