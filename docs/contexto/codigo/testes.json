@@ -318,7 +318,7 @@
   {
    "arquivo": "scripts/ci/check-test-inventory.test.mjs",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 162,
    "testa": [
     "scripts/ci/check-test-inventory.mjs"
    ],

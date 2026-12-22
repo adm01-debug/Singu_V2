@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5cd128ebe89cd5d8b31cb1dff19112c484072f2d",
+  "commit": "707e937b45950f123ecdc63e569762034e49660b",
   "branch": "main",
-  "data_commit": "2026-12-22T15:28:20-03:00",
+  "data_commit": "2026-12-22T15:28:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "707e937",
+    "data": "2026-12-22",
+    "assunto": "fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)"
+   },
    {
     "sha": "5cd128e",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "23199c0",
     "data": "2026-12-22",
     "assunto": "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#95"
-   },
-   {
-    "sha": "d963820",
-    "data": "2026-12-22",
-    "assunto": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)"
    }
   ],
-  "arquivos_mudados_7d": 444,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5069,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 535007,
+  "linhas_codigo": 535052,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -548,7 +548,7 @@
   },
   "scripts/ci": {
    "arquivos": 16,
-   "linhas": 2785
+   "linhas": 2787
   },
   "scripts/conversas": {
    "arquivos": 21,
@@ -748,7 +748,7 @@
   },
   "supabase/functions": {
    "arquivos": 270,
-   "linhas": 43322
+   "linhas": 43365
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -865,16 +865,16 @@
    "linhas": 702
   },
   {
+   "arquivo": "supabase/functions/mcp-server/index_test.ts",
+   "linhas": 702
+  },
+  {
    "arquivo": "supabase/functions/_shared/automation-runner.ts",
    "linhas": 692
   },
   {
    "arquivo": "src/data/triggersAdvancedData.ts",
    "linhas": 691
-  },
-  {
-   "arquivo": "supabase/functions/mcp-server/index_test.ts",
-   "linhas": 687
   },
   {
    "arquivo": "src/pages/Ficha360.tsx",

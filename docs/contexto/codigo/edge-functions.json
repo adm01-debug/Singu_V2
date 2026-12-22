@@ -2729,7 +2729,7 @@
    "nome": "mcp-server",
    "entrada": "supabase/functions/mcp-server/index.ts",
    "arquivos": 3,
-   "linhas": 1323,
+   "linhas": 1366,
    "verify_jwt": false,
    "metodos": [
     "DELETE",

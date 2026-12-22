@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)",
    "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)",
    "fix(bi): rentabilidade por contato mostra os negocios reais (#982)",
    "fix(ci): roda o teste do score abm no passo deno (#979)",
-   "feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)",
-   "docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)"
+   "feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)"
   ]
  },
  "pr_template": null,

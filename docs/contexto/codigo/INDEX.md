@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5cd128ebe89cd5d8b31cb1dff19112c484072f2d` (2026-12-22T15:28:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `707e937b45950f123ecdc63e569762034e49660b` (2026-12-22T15:28:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5069 |
 | arquivos_codigo | 3085 |
-| linhas_codigo | 535007 |
+| linhas_codigo | 535052 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36797 nós · 59518 arestas · 3803 comunidades · grafo do commit `5cd128eb`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_integrations (491), functions/_shared/auth.ts (384), ref_components (380), Iniciado e parado no meio (360) (360), ref_lib (345), react (332), ref_hooks (316), framer-motion (303), ref_types (300), lucide-react (300)
+- 36799 nós · 59523 arestas · 3808 comunidades · grafo do commit `707e937b`
+- comunidades maiores: Implementado OK (729) (730), ref_hooks (558), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_components (452), ref_lib (447), @tanstack/react-query (378), Iniciado e parado no meio (360) (360), react (344), framer-motion (336), functions/_shared/auth.ts (326), react-router-dom (287), date-fns (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `707e937` fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)
 - 2026-12-22 `5cd128e` feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)
 - 2026-12-22 `73e7351` fix(bi): rentabilidade por contato mostra os negocios reais (#982)
 - 2026-12-22 `b7082bd` fix(ci): roda o teste do score abm no passo deno (#979)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `8fe7d0d` fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)
 - 2026-12-22 `439eb56` fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)
 - 2026-12-22 `baa478c` fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)
-- 2026-12-22 `74912f5` feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
