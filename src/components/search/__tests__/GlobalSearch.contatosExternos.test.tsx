@@ -26,7 +26,15 @@ vi.mock("@/hooks/useAuth", () => ({
 }));
 
 vi.mock("@/hooks/useSemanticSearch", () => ({
-  useSemanticSearch: () => ({ search: vi.fn(), isLoading: false }),
+  useSemanticSearch: () => ({
+    search: vi.fn(), isLoading: false, cached: false, variations: [], reset: vi.fn(),
+  }),
+}));
+
+vi.mock("@/hooks/useConversationalSearch", () => ({
+  useConversationalSearch: () => ({
+    ask: vi.fn(), reset: vi.fn(), loading: false, interpretation: null, items: [], history: [],
+  }),
 }));
 
 import { GlobalSearch } from "../GlobalSearch";
