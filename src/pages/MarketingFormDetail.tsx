@@ -7,7 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ArrowLeft, Save, Copy, ExternalLink } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useForm, useFormSubmissions, type MarketingForm } from '@/hooks/useForms';
+import { useNurturingWorkflows } from '@/hooks/useNurturingWorkflows';
 import { FormBuilder } from '@/components/marketing/FormBuilder';
 import { PublicFormRenderer } from '@/components/marketing/PublicFormRenderer';
 import { supabase } from '@/integrations/supabase/client';
@@ -25,6 +27,7 @@ export default function MarketingFormDetail() {
   const { user } = useAuth();
   const { data: form, isLoading, error: loadError, isFetching, refetch } = useForm(id);
   const { data: submissions = [] } = useFormSubmissions(id);
+  const { workflows } = useNurturingWorkflows();
   const qc = useQueryClient();
 
   const [draft, setDraft] = useState<MarketingForm | null>(null);
@@ -71,6 +74,7 @@ export default function MarketingFormDetail() {
       fields: draft.fields,
       redirect_url: draft.redirect_url,
       success_message: draft.success_message,
+      nurturing_workflow_id: draft.nurturing_workflow_id,
     } as unknown as TablesUpdate<'forms'>).eq('user_id', user.id).eq('id', draft.id);
     if (error) toast.error(parseApiError(error));
     else {
@@ -129,6 +133,28 @@ export default function MarketingFormDetail() {
               <div className="space-y-1">
                 <Label className="text-xs">Redirect URL (opcional)</Label>
                 <Input placeholder="https://..." value={draft.redirect_url ?? ''} onChange={(e) => setDraft({ ...draft, redirect_url: e.target.value })} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">Fluxo de nutrição (opcional)</Label>
+                <Select
+                  value={draft.nurturing_workflow_id ?? 'none'}
+                  onValueChange={(v) => setDraft({ ...draft, nurturing_workflow_id: v === 'none' ? null : v })}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Nenhum" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">Nenhum</SelectItem>
+                    {workflows.map((w) => (
+                      <SelectItem key={w.id} value={w.id}>
+                        {w.name}{w.is_active ? '' : ' (pausado)'}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-[11px] text-muted-foreground">
+                  Quem preencher este formulário entra neste fluxo automaticamente. Fluxos pausados não recebem novas inscrições.
+                </p>
               </div>
             </CardContent>
           </Card>

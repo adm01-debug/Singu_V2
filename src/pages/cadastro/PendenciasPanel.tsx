@@ -6,6 +6,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { parseApiError } from '@/lib/errorMessages';
 import { useContatosSemEmpresa, useEmpresasSemCnpj } from '@/hooks/usePendenciasCadastro';
+import { useTriagemCadastros } from '@/hooks/useTriagemCadastros';
+import { TriagemFila } from './TriagemFila';
 
 const LIMITE = 20;
 
@@ -54,11 +56,22 @@ function Fila({
 }
 
 export function PendenciasPanel() {
+  const triagem = useTriagemCadastros(LIMITE);
   const contatos = useContatosSemEmpresa(LIMITE);
   const empresas = useEmpresasSemCnpj(LIMITE);
 
   return (
     <div className="space-y-6">
+      <Fila
+        titulo="Chegaram sozinhos"
+        descricao={`Pessoas que escreveram ou ligaram sem ter cadastro. Confira o papel e a empresa (até ${LIMITE} por vez)`}
+        carregando={triagem.isLoading}
+        erro={triagem.isError ? (triagem.error as Error) : null}
+        vazio={(triagem.data ?? []).length === 0}
+      >
+        <TriagemFila itens={triagem.data ?? []} />
+      </Fila>
+
       <Fila
         titulo="Contatos sem empresa"
         descricao={`Pessoas cadastradas sem vínculo com nenhuma empresa (até ${LIMITE} mais recentes)`}
