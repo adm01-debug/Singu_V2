@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
+  "sha": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 00:42 UTC",
+  "generated_at": "2026-12-22 02:20 UTC",
   "files_total": 5142,
   "code_files": 4610,
-  "code_lines": 644779
+  "code_lines": 644861
  },
  "version": "1.3.2",
- "facts_hash": "fa3f4a1e408145fb",
+ "facts_hash": "1dbf552f9feb66aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205920,7 +205920,7 @@
   {
    "module": "supabase/functions",
    "files": 262,
-   "lines": 40662,
+   "lines": 40744,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -221669,6 +221669,11 @@
     "values": "off | avisar | exigir"
    },
    {
+    "file": "supabase/functions/ask-crm/sql-guard.ts",
+    "name": "TABELAS_PERMITIDAS",
+    "values": "\"contacts\", \"companies\", \"interactions\", \"deals\", \"tasks\", \"connection_configs\", \"connection_test_logs\", \"incoming_webhooks\", \"incoming_webhook_logs\", \"connection_quotas\", \"connection_anomalies\", \"mcp_tool_calls\","
+   },
+   {
     "file": "supabase/functions/check-health-alerts/health.ts",
     "name": "AlertType",
     "values": "critical | warning"
@@ -229098,6 +229103,10 @@
    {
     "file": "supabase/functions/ask-crm/sql-guard_test.ts",
     "text": "FROM contacts WHERE user_id = '${OUTRO}' LIMIT 20`);"
+   },
+   {
+    "file": "supabase/functions/ask-crm/sql-guard_test.ts",
+    "text": "FROM webhook_secrets WHERE user_id = '${EU}' LIMIT 20`),"
    },
    {
     "file": "supabase/functions/auto-rebatch-behavioral/index.ts",
@@ -479069,7 +479078,7 @@
   },
   "supabase/functions/ask-crm/index.ts": {
    "path": "supabase/functions/ask-crm/index.ts",
-   "lines": 182,
+   "lines": 180,
    "tables": [
     {
      "table": "user_roles",
@@ -479124,12 +479133,21 @@
   },
   "supabase/functions/ask-crm/sql-guard.ts": {
    "path": "supabase/functions/ask-crm/sql-guard.ts",
-   "lines": 96,
+   "lines": 143,
    "exports": [
     "type ResultadoGuard",
+    "const TABELAS_PERMITIDAS",
+    "const TABELAS_DE_INTEGRACAO",
+    "function tabelasCitadas",
     "function temOrNoNivelPrincipal",
     "function predicadoDoUsuario",
     "function validarSqlGerado"
+   ],
+   "enums": [
+    {
+     "name": "TABELAS_PERMITIDAS",
+     "values": "\"contacts\", \"companies\", \"interactions\", \"deals\", \"tasks\", \"connection_configs\", \"connection_test_logs\", \"incoming_webhooks\", \"incoming_webhook_logs\", \"connection_quotas\", \"connection_anomalies\", \"mcp_tool_calls\","
+    }
    ],
    "rule_comments": [
     "* Validacao do SQL gerado pelo modelo antes de executar no banco.",
@@ -479147,7 +479165,7 @@
   },
   "supabase/functions/ask-crm/sql-guard_test.ts": {
    "path": "supabase/functions/ask-crm/sql-guard_test.ts",
-   "lines": 76,
+   "lines": 113,
    "errors": [
     "deveria recusar: ${sql}"
    ],
@@ -479162,7 +479180,8 @@
     "FROM contacts WHERE user_id = '${EU}' or user_id = '${OUTRO}' LIMIT 20`);",
     ") FROM contacts) AS total FROM contacts WHERE user_id = '${EU}' LIMIT 1`,",
     "FROM contacts LIMIT 20\"), \"Consulta deve filtrar por usuário autenticado.\");",
-    "FROM contacts WHERE user_id = '${OUTRO}' LIMIT 20`);"
+    "FROM contacts WHERE user_id = '${OUTRO}' LIMIT 20`);",
+    "FROM webhook_secrets WHERE user_id = '${EU}' LIMIT 20`),"
    ]
   },
   "supabase/functions/attribution-calculator/index.ts": {
@@ -497155,10 +497174,21 @@
   }
  },
  "git": {
-  "sha": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
+  "sha": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7f58d9f",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)",
+    "files": [
+     "supabase/functions/ask-crm/index.ts",
+     "supabase/functions/ask-crm/sql-guard.ts",
+     "supabase/functions/ask-crm/sql-guard_test.ts"
+    ]
+   },
    {
     "sha": "90d3ef6",
     "date": "2026-12-21",
@@ -497609,21 +497639,13 @@
      "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
      "src/components/dashboard/charts/ChartDataUtils.ts"
     ]
-   },
-   {
-    "sha": "95a4c4a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: sino do topo lê a tabela notifications e grava \"já lida\" (#905)",
-    "files": [
-     "src/components/notifications/UnifiedNotificationsBell.tsx",
-     "src/components/notifications/__tests__/UnifiedNotificationsBell.test.tsx",
-     "src/hooks/__tests__/unifiedNotifications.test.tsx",
-     "src/hooks/useUnifiedNotifications.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/ask-crm/index.ts",
+    3
+   ],
    [
     ".github/workflows/ci.yml",
     3
@@ -497658,10 +497680,6 @@
    ],
    [
     "supabase/functions/ai-suggest-mapping/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/ask-crm/index.ts",
     2
    ],
    [

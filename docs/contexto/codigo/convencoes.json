@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)",
    "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)",
    "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)",
    "fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)",
-   "feat(eventos): ligação do Hello entra no histórico do cliente (#928)"
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)"
   ]
  },
  "pr_template": null,

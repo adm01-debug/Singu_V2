@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90d3ef6b9c` · branch `main` · 2026-12-22 00:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f58d9f926` · branch `main` · 2026-12-22 02:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `lalamove_route_cache` | LALAMOVE PLUS: Cache de rotas esperadas para detecção fora da rota | 10 colunas | migration |
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
-| … +703 linhas — lista completa em `context.json` | | | |
+| … +704 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

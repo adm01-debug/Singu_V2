@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90d3ef6b9c` · branch `main` · 2026-12-22 00:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f58d9f926` · branch `main` · 2026-12-22 02:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2212,7 +2212,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
 | MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
 | EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
-| … +112 linhas — lista completa em `context.json` | | |
+| … +113 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -7321,4 +7321,4 @@ _nenhum item encontrado_
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +341 linhas — lista completa em `context.json` | |
+| … +342 linhas — lista completa em `context.json` | |

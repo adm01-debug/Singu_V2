@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
+  "commit": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
   "branch": "main",
-  "data_commit": "2026-12-21T20:54:49-03:00",
+  "data_commit": "2026-12-21T22:34:31-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7f58d9f",
+    "data": "2026-12-21",
+    "assunto": "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)"
+   },
    {
     "sha": "90d3ef6",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "bc56ccd",
     "data": "2026-12-17",
     "assunto": "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)"
-   },
-   {
-    "sha": "4610278",
-    "data": "2026-12-17",
-    "assunto": "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)"
    }
   ],
-  "arquivos_mudados_7d": 356,
+  "arquivos_mudados_7d": 353,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5036,
   "arquivos_codigo": 3062,
-  "linhas_codigo": 530365,
+  "linhas_codigo": 530447,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 262,
-   "linhas": 40662
+   "linhas": 40744
   },
   "tailwind.config.ts": {
    "arquivos": 1,
