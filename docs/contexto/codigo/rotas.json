@@ -23191,6 +23191,7 @@
     "useMotionSafe",
     "useMutation",
     "useNavigate",
+    "useNurturingWorkflows",
     "useQuery",
     "useQueryClient",
     "useReducedMotion",
@@ -23206,12 +23207,14 @@
     "useFormSubmissions",
     "useForms",
     "useMotionSafe",
+    "useNurturingWorkflows",
     "useReducedMotion"
    ],
    "tabelas": [
     "error_logs",
     "form_submissions",
-    "forms"
+    "forms",
+    "nurturing_workflows"
    ],
    "rpcs": [],
    "edges": [
@@ -23223,7 +23226,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,

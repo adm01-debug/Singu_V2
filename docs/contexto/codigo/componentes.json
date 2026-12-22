@@ -17894,7 +17894,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -20739,12 +20739,13 @@
     "MarketingFormDetail"
    ],
    "export_default": "MarketingFormDetail",
-   "linhas": 177,
+   "linhas": 203,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useForm",
-    "useFormSubmissions"
+    "useFormSubmissions",
+    "useNurturingWorkflows"
    ],
    "tabelas": [
     "forms"

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d030e7852` · branch `main` · 2026-12-22 09:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c500afe3bb` · branch `main` · 2026-12-22 10:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -655,6 +655,7 @@
 | status | valor `ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts` |
 | status | valor `not_configured` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-aggregate/index.ts`<br>`compara:supabase/functions/system-health/index.ts`<br>`escreve:supabase/functions/health-aggregate/index.ts`<br>`escreve:supabase/functions/health/index.ts` |
 | status | valor `configured` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health/index.ts` |
+| status | valor `WON` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/mcp-server/index_test.ts` |
 | status | valor `recording` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/VoiceAITestPanel.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/layout/AppSidebar.tsx`<br>`compara:src/components/ui/sidebar/sidebar-layout.tsx`<br>`compara:src/components/ui/sidebar/sidebar-menu.tsx` |
 | status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/NavigationStackContext.tsx` |
@@ -920,8 +921,7 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
-| … +104 linhas — lista completa em `context.json` | | |
+| … +105 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

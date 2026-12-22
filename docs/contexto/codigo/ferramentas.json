@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2838)",
-   "SQL (1554)",
-   "Markdown (197)",
+   "TypeScript (2840)",
+   "SQL (1557)",
+   "Markdown (198)",
    "Shell (155)",
    "JavaScript (150)",
    "Python (81)",
@@ -910,7 +910,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 33
+   "arquivos_md": 34
   },
   {
    "pasta": "docs/adr",
@@ -1197,6 +1197,10 @@
     "arquivos": 3
    },
    {
+    "host": "app.exemplo.com",
+    "arquivos": 3
+   },
+   {
     "host": "app.zappweb.app.br",
     "arquivos": 3
    },
@@ -1234,10 +1238,6 @@
    },
    {
     "host": "api.resend.com",
-    "arquivos": 2
-   },
-   {
-    "host": "app.exemplo.com",
     "arquivos": 2
    },
    {
@@ -1466,6 +1466,10 @@
    },
    {
     "host": "outro-projeto-promo-brindes-2027.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.exemplo.com",
     "arquivos": 1
    },
    {

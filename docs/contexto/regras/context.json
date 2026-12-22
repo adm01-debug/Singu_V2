@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7d030e7852fd628365e4aa69b5843f8f29913ec8",
+  "sha": "c500afe3bb33ccd21714538277f24de84d31257a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 09:37 UTC",
-  "files_total": 5151,
-  "code_files": 4618,
-  "code_lines": 646684
+  "generated_at": "2026-12-22 10:00 UTC",
+  "files_total": 5157,
+  "code_files": 4623,
+  "code_lines": 648209
  },
  "version": "1.3.2",
- "facts_hash": "edb9245d6513b73b",
+ "facts_hash": "331938c0e36af065",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1554,
+   ".sql": 1557,
    ".tsx": 1504,
-   ".ts": 1334,
+   ".ts": 1336,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -4253,7 +4253,9 @@
       "src": "supabase/migrations/20260420125536_bb83da3a-a9cf-42d0-8a60-d1110c7a999f.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint connection_configs_connection_type_check CHECK (connection_type = ANY (ARRAY['supabase_external'::text, 'n8n'::text, 'mcp_claude'::text, 'custom'::text]))"
+    ],
     "src": "supabase/migrations/20260420115057_db3a83d8-00a2-415e-9126-17ba7ba6c80d.sql",
     "comment": "",
     "origin": "migration"
@@ -77260,6 +77262,15 @@
     "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
    },
    {
+    "name": "trg_form_submissions_inscreve_nurturing",
+    "when": "AFTER INSERT",
+    "table": "form_submissions",
+    "function": "form_submissions_inscreve_nurturing",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -101366,6 +101377,27 @@
      "v_responsavel"
     ]
    },
+   "form_submissions_inscreve_nurturing": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _workflow_id UUID; _workflow_user UUID; _ativo BOOLEAN; _inserted BOOLEAN := false; _id UUID; BEGIN IF NEW.contact_id IS NULL OR NEW.form_id IS NULL THEN RETURN NEW; END IF; SELECT f.nurturing_workflow_id, f.user_id INTO _workflow_id, _workflow_user FROM public.forms f WHERE f.id = NEW.form_id; IF _workflow_id IS NULL OR _workflow_user IS DISTINCT FROM NEW.user_id THEN RETURN NEW; END IF; SELECT w.is_active INTO _ativo FROM public.nurturing_workflows w WHERE w.id = _workflow_id AND w.user_id = NEW.user_id; IF NOT COALESCE(_ativo, false) THEN RETURN NEW; END IF; INSERT INTO public.nurturing_executions (user_id, workflow_id, contact_id, status, next_action_at) VALUES (NEW.user_id, _wor …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "SET",
+     "_ativo",
+     "_id",
+     "_workflow_id",
+     "forms",
+     "nurturing_enrollments",
+     "nurturing_executions",
+     "nurturing_workflows"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -120303,6 +120335,8 @@
    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
    "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+   "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
+   "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
    "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -152455,6 +152489,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "form_submissions_inscreve_nurturing",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "form_submissions_inscreve_nurturing",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
    },
    {
     "kind": "revoke",
@@ -193197,14 +193247,15 @@
     "component": "MarketingFormDetail",
     "tables_transitive": [
      "error_logs",
-     "form_submissions"
+     "form_submissions",
+     "nurturing_workflows"
     ],
     "invokes_transitive": [
      "detect-new-device",
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -195881,7 +195932,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "feature_flags"
+    ],
     "env": [
      "EVOLUTION_API_KEY",
      "EVOLUTION_API_URL",
@@ -195914,6 +195967,7 @@
      "call_logs",
      "contacts",
      "crm_consent_audit_logs",
+     "feature_flags",
      "interactions",
      "whatsapp_ingestion_logs",
      "whatsapp_instances",
@@ -196659,6 +196713,7 @@
     "tables": [
      "contact_phones",
      "contacts",
+     "feature_flags",
      "interactions",
      "nurturing_executions",
      "nurturing_workflows",
@@ -196682,7 +196737,7 @@
      "Envio de WhatsApp nao confirmado pelo provedor: ${(error as Error).message}",
      "Envio de WhatsApp nao confirmado pelo provedor: resposta sem id de mensagem",
      "Envio transacional não confirmado pelo provedor",
-     "Passo de WhatsApp do nurturing sem texto configurado"
+     "Integracao Evolution desligada por feature flag"
     ],
     "side_effects": [
      "notify"
@@ -205547,7 +205602,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 39011,
+   "lines": 39037,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -205927,8 +205982,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 264,
-   "lines": 41649,
+   "files": 266,
+   "lines": 42879,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206234,8 +206289,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1322,
-   "lines": 155958,
+   "files": 1324,
+   "lines": 156063,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -206360,8 +206415,8 @@
   },
   {
    "module": "tests",
-   "files": 117,
-   "lines": 11136,
+   "files": 118,
+   "lines": 11300,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -206461,6 +206516,7 @@
     "tests/rls/eventos_compras_fornecedor.sql",
     "tests/rls/eventos_compras_orcamentos.sql",
     "tests/rls/external_rpc_user_scope.sql",
+    "tests/rls/form_nurturing_enroll.sql",
     "tests/rls/frontend_rpcs_authenticated.sql",
     "tests/rls/functions_authenticated_allowlist.sql",
     "tests/rls/functions_least_privilege.sql",
@@ -206472,8 +206528,7 @@
     "tests/rls/ligacao_hello_historico.sql",
     "tests/rls/live_rpc_relations_contract.sql",
     "tests/rls/lote2_auditoria_alertas_acesso.sql",
-    "tests/rls/merge_company_name_override.sql",
-    "tests/rls/merge_records_atomic.sql"
+    "tests/rls/merge_company_name_override.sql"
    ]
   }
  ],
@@ -226513,6 +226568,10 @@
     "msg": "log quebrado"
    },
    {
+    "file": "supabase/functions/_shared/integration-flags_test.ts",
+    "msg": "${arquivo} nao consulta integration.evolution"
+   },
+   {
     "file": "supabase/functions/_shared/lead-score-contract.ts",
     "msg": "Categoria de lead inválida"
    },
@@ -226971,6 +227030,10 @@
    {
     "file": "supabase/functions/nurturing-runner/index.ts",
     "msg": "Envio transacional não confirmado pelo provedor"
+   },
+   {
+    "file": "supabase/functions/nurturing-runner/index.ts",
+    "msg": "Integracao Evolution desligada por feature flag"
    },
    {
     "file": "supabase/functions/nurturing-runner/index.ts",
@@ -227449,6 +227512,10 @@
    {
     "file": "supabase/functions/generate-offer-suggestions/index.ts",
     "value": "owner"
+   },
+   {
+    "file": "supabase/functions/incoming-webhook/index_test.ts",
+    "value": "true"
    },
    {
     "file": "supabase/migrations/20260513143442_29ae388a-6dff-4a07-b25c-8d2b70aec893.sql",
@@ -231892,6 +231959,11 @@
     "table": "connection_configs",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "connection_configs",
+    "column": "(tabela)",
+    "rule": "constraint connection_configs_connection_type_check CHECK (connection_type = ANY (ARRAY['supabase_external'::text, 'n8n'::text, 'mcp_claude'::text, 'custom'::text]))"
    },
    {
     "table": "connection_quotas",
@@ -259306,6 +259378,11 @@
     "value": "12"
    },
    {
+    "file": "supabase/functions/incoming-webhook/index_test.ts",
+    "name": "IDEM",
+    "value": "\"idem-webhook-0001\""
+   },
+   {
     "file": "supabase/functions/intent-aggregator/index.ts",
     "name": "SIGNAL_PAGE_SIZE",
     "value": "5000"
@@ -273436,6 +273513,144 @@
     "field": "status",
     "value": "arquivado",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "novo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "status",
+    "value": "aberto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "novo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "proposta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "status",
+    "value": "ganho",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "novo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "status",
+    "value": "WON",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "negociacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "status",
+    "value": "perdido",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "pipeline_stage",
+    "value": "novo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-server/index_test.ts",
+    "field": "status",
+    "value": "arquivado",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/mcp-server/isolamento_test.ts",
@@ -322364,6 +322579,15 @@
     "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
    },
    {
+    "name": "trg_form_submissions_inscreve_nurturing",
+    "when": "AFTER INSERT",
+    "table": "form_submissions",
+    "function": "form_submissions_inscreve_nurturing",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -346470,6 +346694,27 @@
      "v_responsavel"
     ]
    },
+   "form_submissions_inscreve_nurturing": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _workflow_id UUID; _workflow_user UUID; _ativo BOOLEAN; _inserted BOOLEAN := false; _id UUID; BEGIN IF NEW.contact_id IS NULL OR NEW.form_id IS NULL THEN RETURN NEW; END IF; SELECT f.nurturing_workflow_id, f.user_id INTO _workflow_id, _workflow_user FROM public.forms f WHERE f.id = NEW.form_id; IF _workflow_id IS NULL OR _workflow_user IS DISTINCT FROM NEW.user_id THEN RETURN NEW; END IF; SELECT w.is_active INTO _ativo FROM public.nurturing_workflows w WHERE w.id = _workflow_id AND w.user_id = NEW.user_id; IF NOT COALESCE(_ativo, false) THEN RETURN NEW; END IF; INSERT INTO public.nurturing_executions (user_id, workflow_id, contact_id, status, next_action_at) VALUES (NEW.user_id, _wor …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "SET",
+     "_ativo",
+     "_id",
+     "_workflow_id",
+     "forms",
+     "nurturing_enrollments",
+     "nurturing_executions",
+     "nurturing_workflows"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -353905,6 +354150,7 @@
       "compara:src/hooks/useUnifiedTimeline.ts",
       "escreve:supabase/functions/_shared/conversation-analyzer-contract_test.ts",
       "escreve:supabase/functions/evolution-webhook/events.ts",
+      "escreve:supabase/functions/mcp-server/index_test.ts",
       "filtra:src/hooks/usePreContactBriefing.ts"
      ],
      "at_risk": [
@@ -355462,6 +355708,7 @@
       "compara:src/lib/dealClosing.ts",
       "compara:src/lib/forecastPipeline.ts",
       "compara:supabase/functions/mcp-server/index.ts",
+      "escreve:supabase/functions/mcp-server/index_test.ts",
       "filtra:src/hooks/useOportunidades.ts"
      ],
      "rascunho": [
@@ -355672,7 +355919,8 @@
       "compara:src/hooks/useDealsAtRisk.ts",
       "compara:src/hooks/useReportWidgets.ts",
       "compara:src/lib/dealClosing.ts",
-      "compara:supabase/functions/mcp-server/index.ts"
+      "compara:supabase/functions/mcp-server/index.ts",
+      "escreve:supabase/functions/mcp-server/index_test.ts"
      ],
      "all": [
       "compara:src/hooks/useDealRooms.ts",
@@ -355896,10 +356144,15 @@
       "escreve:supabase/functions/system-health/index.ts"
      ],
      "arquivado": [
-      "compara:supabase/functions/mcp-server/index.ts"
+      "compara:supabase/functions/mcp-server/index.ts",
+      "escreve:supabase/functions/mcp-server/index_test.ts"
      ],
      "aberto": [
+      "escreve:supabase/functions/mcp-server/index_test.ts",
       "escreve:supabase/functions/mcp-server/isolamento_test.ts"
+     ],
+     "WON": [
+      "escreve:supabase/functions/mcp-server/index_test.ts"
      ],
      "replied": [
       "escreve:supabase/functions/sequence-processor/index.ts"
@@ -356354,6 +356607,9 @@
      "perdido": [
       "compara:src/pages/FunilVendas.tsx"
      ],
+     "proposta": [
+      "escreve:supabase/functions/mcp-server/index_test.ts"
+     ],
      "ganho": [
       "escreve:supabase/functions/mcp-server/isolamento_test.ts"
      ],
@@ -356525,8 +356781,15 @@
      "lead": [
       "escreve:src/components/pipeline/DealDetailDrawer.tsx"
      ],
+     "proposta": [
+      "escreve:supabase/functions/mcp-server/index_test.ts"
+     ],
      "novo": [
+      "escreve:supabase/functions/mcp-server/index_test.ts",
       "escreve:supabase/functions/mcp-server/isolamento_test.ts"
+     ],
+     "negociacao": [
+      "escreve:supabase/functions/mcp-server/index_test.ts"
      ]
     },
     "estado": {
@@ -366081,6 +366344,7 @@
    "fn_vendas_registrar_pergunta",
    "fn_vendas_responder_pergunta",
    "fn_xp_conceder",
+   "form_submissions_inscreve_nurturing",
    "form_submissions_link_contact",
    "form_submissions_touchpoint_contact",
    "gc_zombie_messages",
@@ -397889,6 +398153,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "form_submissions_inscreve_nurturing",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "form_submissions_inscreve_nurturing",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -403272,6 +403552,13 @@
     "msg": "valor `configured` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/health/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `WON` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/mcp-server/index_test.ts"
     ]
    },
    {
@@ -471187,7 +471474,7 @@
   },
   "src/pages/MarketingFormDetail.tsx": {
    "path": "src/pages/MarketingFormDetail.tsx",
-   "lines": 177,
+   "lines": 203,
    "exports": [
     "function MarketingFormDetail"
    ],
@@ -477093,7 +477380,7 @@
   },
   "supabase/functions/_shared/edge-test-harness.ts": {
    "path": "supabase/functions/_shared/edge-test-harness.ts",
-   "lines": 113,
+   "lines": 117,
    "exports": [
     "function withHandler",
     "function withEvolutionHandler"
@@ -477510,7 +477797,10 @@
   },
   "supabase/functions/_shared/integration-flags_test.ts": {
    "path": "supabase/functions/_shared/integration-flags_test.ts",
-   "lines": 40
+   "lines": 54,
+   "errors": [
+    "${arquivo} nao consulta integration.evolution"
+   ]
   },
   "supabase/functions/_shared/lead-score-contract.ts": {
    "path": "supabase/functions/_shared/lead-score-contract.ts",
@@ -482797,7 +483087,7 @@
   },
   "supabase/functions/evolution-api/index.ts": {
    "path": "supabase/functions/evolution-api/index.ts",
-   "lines": 425,
+   "lines": 432,
    "rpc": [
     "has_role"
    ],
@@ -483014,7 +483304,7 @@
   },
   "supabase/functions/evolution-webhook/index.ts": {
    "path": "supabase/functions/evolution-webhook/index.ts",
-   "lines": 83,
+   "lines": 90,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -484824,6 +485114,20 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/incoming-webhook/index_test.ts": {
+   "path": "supabase/functions/incoming-webhook/index_test.ts",
+   "lines": 504,
+   "params": [
+    {
+     "name": "IDEM",
+     "value": "\"idem-webhook-0001\""
+    }
+   ],
+   "role_checks": [
+    "true"
+   ],
+   "doc": "eslint-disable max-lines -- casos de assinatura, replay e DLQ do webhook: dividir esconderia o contrato unico do endpoint."
+  },
   "supabase/functions/intent-aggregator/index.ts": {
    "path": "supabase/functions/intent-aggregator/index.ts",
    "lines": 212,
@@ -485742,6 +486046,128 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/mcp-server/index_test.ts": {
+   "path": "supabase/functions/mcp-server/index_test.ts",
+   "lines": 687,
+   "status_values": [
+    {
+     "field": "stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "novo",
+     "kind": "escreve"
+    },
+    {
+     "field": "stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aberto",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "novo",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "proposta",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ganho",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "novo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "WON",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "negociacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "perdido",
+     "kind": "escreve"
+    },
+    {
+     "field": "pipeline_stage",
+     "value": "novo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "arquivado",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "eslint-disable max-lines -- casos de autenticacao e isolamento de tenant do mcp-server: dividir esconderia o contrato unico do servidor."
+  },
   "supabase/functions/mcp-server/isolamento_test.ts": {
    "path": "supabase/functions/mcp-server/isolamento_test.ts",
    "lines": 334,
@@ -486165,7 +486591,7 @@
   },
   "supabase/functions/nurturing-runner/index.ts": {
    "path": "supabase/functions/nurturing-runner/index.ts",
-   "lines": 480,
+   "lines": 487,
    "exports": [
     "function ehFalhaDeConfirmacao",
     "function pausarExecucoes"
@@ -486255,6 +486681,7 @@
     "Envio de WhatsApp nao confirmado pelo provedor: ${(error as Error).message}",
     "Envio de WhatsApp nao confirmado pelo provedor: resposta sem id de mensagem",
     "Envio transacional não confirmado pelo provedor",
+    "Integracao Evolution desligada por feature flag",
     "Passo de WhatsApp do nurturing sem texto configurado",
     "send-transactional-email não disponível (NOT_FOUND)"
    ],
@@ -496907,6 +497334,14 @@
    "lines": 317,
    "uses_service_role": true
   },
+  "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql": {
+   "path": "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
+   "lines": 10
+  },
+  "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql": {
+   "path": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+   "lines": 95
+  },
   "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql": {
    "path": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
    "lines": 59,
@@ -497561,6 +497996,11 @@
    "lines": 90,
    "is_test": true
   },
+  "tests/rls/form_nurturing_enroll.sql": {
+   "path": "tests/rls/form_nurturing_enroll.sql",
+   "lines": 162,
+   "is_test": true
+  },
   "tests/rls/frontend_rpcs_authenticated.sql": {
    "path": "tests/rls/frontend_rpcs_authenticated.sql",
    "lines": 214,
@@ -497773,7 +498213,7 @@
   },
   "tests/rls/security_definer_hardening.sql": {
    "path": "tests/rls/security_definer_hardening.sql",
-   "lines": 108,
+   "lines": 110,
    "is_test": true,
    "uses_service_role": true
   },
@@ -497941,10 +498381,67 @@
   }
  },
  "git": {
-  "sha": "7d030e7852fd628365e4aa69b5843f8f29913ec8",
+  "sha": "c500afe3bb33ccd21714538277f24de84d31257a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c500afe",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/edge-test-harness.ts",
+     "supabase/functions/incoming-webhook/index_test.ts",
+     "supabase/functions/mcp-server/index_test.ts"
+    ]
+   },
+   {
+    "sha": "b87606c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)",
+    "files": [
+     "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql"
+    ]
+   },
+   {
+    "sha": "4cbc48b",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "docs/qa/security-definer-audit.md",
+     "src/pages/MarketingFormDetail.tsx",
+     "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+     "tests/rls/form_nurturing_enroll.sql",
+     "tests/rls/security_definer_hardening.sql"
+    ]
+   },
+   {
+    "sha": "67057ec",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)",
+    "files": [
+     "supabase/functions/_shared/edge-test-harness.ts",
+     "supabase/functions/_shared/integration-flags_test.ts",
+     "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/evolution-webhook/index.ts",
+     "supabase/functions/nurturing-runner/index.ts"
+    ]
+   },
+   {
+    "sha": "9962a00",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)",
+    "files": [
+     "docs/auditoria/PROVA_BRANCHES_20261222.md"
+    ]
+   },
    {
     "sha": "7d030e7",
     "date": "2026-12-22",
@@ -498253,86 +498750,23 @@
      "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
      "tests/rls/ligacao_hello_historico.sql"
     ]
-   },
-   {
-    "sha": "d2969fa",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "ac08239",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "446c3df",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/graph.html",
-     "graphify-out/graph.json"
-    ]
-   },
-   {
-    "sha": "46237fd",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)",
-    "files": [
-     "supabase/functions/_shared/fetch-utils.ts",
-     "supabase/functions/_shared/fetch-utils_test.ts",
-     "supabase/functions/ai-assistant/index.ts",
-     "supabase/functions/ai-suggest-mapping/index.ts",
-     "supabase/functions/ask-crm/index.ts",
-     "supabase/functions/connection-anomaly-detector/index.ts",
-     "supabase/functions/conversational-search/index.ts",
-     "supabase/functions/email-thread-summary/index.ts",
-     "supabase/functions/generate-behavioral-profile/index.ts",
-     "supabase/functions/meeting-summary/index.ts",
-     "supabase/functions/smart-reminders/index.ts",
-     "supabase/functions/visual-search/index.ts",
-     "supabase/functions/voice-to-text/index.ts"
-    ]
-   },
-   {
-    "sha": "b5d8fca",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)",
-    "files": [
-     "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    8
+    7
    ],
    [
     ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
-    "supabase/functions/ask-crm/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/fetch-utils.ts",
+    "supabase/functions/_shared/edge-test-harness.ts",
     2
    ],
    [
-    "supabase/functions/_shared/fetch-utils_test.ts",
+    "supabase/functions/nurturing-runner/index.ts",
     2
    ],
    [
@@ -498344,55 +498778,59 @@
     2
    ],
    [
-    "supabase/functions/ai-assistant/index.ts",
+    "supabase/functions/ask-crm/index.ts",
     2
    ],
    [
-    "supabase/functions/ai-suggest-mapping/index.ts",
-    2
+    "supabase/functions/incoming-webhook/index_test.ts",
+    1
    ],
    [
-    "supabase/functions/conversational-search/index.ts",
-    2
+    "supabase/functions/mcp-server/index_test.ts",
+    1
    ],
    [
-    "supabase/functions/email-thread-summary/index.ts",
-    2
+    "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
+    1
    ],
    [
-    "supabase/functions/meeting-summary/index.ts",
-    2
+    "docs/qa/security-definer-audit.md",
+    1
    ],
    [
-    "supabase/functions/visual-search/index.ts",
-    2
+    "src/pages/MarketingFormDetail.tsx",
+    1
    ],
    [
-    "supabase/functions/voice-to-text/index.ts",
-    2
+    "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+    1
+   ],
+   [
+    "tests/rls/form_nurturing_enroll.sql",
+    1
+   ],
+   [
+    "tests/rls/security_definer_hardening.sql",
+    1
+   ],
+   [
+    "supabase/functions/_shared/integration-flags_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/evolution-api/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/evolution-webhook/index.ts",
+    1
+   ],
+   [
+    "docs/auditoria/PROVA_BRANCHES_20261222.md",
+    1
    ],
    [
     "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
-    1
-   ],
-   [
-    "tests/rls/alerts_tipos_automacao.sql",
-    1
-   ],
-   [
-    "scripts/ci/check-test-inventory.mjs",
-    1
-   ],
-   [
-    "docs/dr-drills/2026-12-restore.md",
-    1
-   ],
-   [
-    "tests/rls/carrier_pracas.sql",
-    1
-   ],
-   [
-    "tests/rls/company_regime_tributario.sql",
     1
    ]
   ]

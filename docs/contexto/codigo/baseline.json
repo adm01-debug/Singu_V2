@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d030e7852fd628365e4aa69b5843f8f29913ec8",
+  "commit": "c500afe3bb33ccd21714538277f24de84d31257a",
   "branch": "main",
-  "data_commit": "2026-12-22T06:32:07-03:00",
+  "data_commit": "2026-12-22T06:39:05-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "c500afe",
+    "data": "2026-12-22",
+    "assunto": "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)"
+   },
+   {
+    "sha": "b87606c",
+    "data": "2026-12-22",
+    "assunto": "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)"
+   },
+   {
+    "sha": "4cbc48b",
+    "data": "2026-12-22",
+    "assunto": "feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)"
+   },
+   {
+    "sha": "67057ec",
+    "data": "2026-12-22",
+    "assunto": "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)"
+   },
+   {
+    "sha": "9962a00",
+    "data": "2026-12-22",
+    "assunto": "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)"
+   },
    {
     "sha": "7d030e7",
     "data": "2026-12-22",
@@ -106,34 +131,9 @@
     "sha": "7f58d9f",
     "data": "2026-12-21",
     "assunto": "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)"
-   },
-   {
-    "sha": "90d3ef6",
-    "data": "2026-12-21",
-    "assunto": "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)"
-   },
-   {
-    "sha": "6804d38",
-    "data": "2026-12-21",
-    "assunto": "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)"
-   },
-   {
-    "sha": "5fe5ce4",
-    "data": "2026-12-21",
-    "assunto": "fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)"
-   },
-   {
-    "sha": "f1d39d4",
-    "data": "2026-12-21",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)"
-   },
-   {
-    "sha": "4a5bceb",
-    "data": "2026-12-21",
-    "assunto": "feat(eventos): ligação do Hello entra no histórico do cliente (#928)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 168
+    "mudancas": 171
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,30 +199,30 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 25
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     "mudancas": 16
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 16
+   },
+   {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     "mudancas": 12
    },
    {
     "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     "mudancas": 11
    },
    {
@@ -232,10 +232,6 @@
    {
     "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5045,
-  "arquivos_codigo": 3068,
-  "linhas_codigo": 532080,
+  "arquivos_total": 5051,
+  "arquivos_codigo": 3070,
+  "linhas_codigo": 533336,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,12 +322,12 @@
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
-  "migrations": 1327,
+  "migrations": 1329,
   "cron_jobs": 66,
   "testes": 524,
   "workflows": 14,
   "scripts": 354,
-  "docs_md": 197
+  "docs_md": 198
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 39011
+   "linhas": 39037
   },
   "src/store": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 264,
-   "linhas": 41649
+   "arquivos": 266,
+   "linhas": 42879
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -873,6 +873,10 @@
    "linhas": 691
   },
   {
+   "arquivo": "supabase/functions/mcp-server/index_test.ts",
+   "linhas": 687
+  },
+  {
    "arquivo": "src/pages/Ficha360.tsx",
    "linhas": 674
   },
@@ -903,10 +907,6 @@
   {
    "arquivo": "src/components/search/GlobalSearch.tsx",
    "linhas": 634
-  },
-  {
-   "arquivo": "src/data/copywritingData.ts",
-   "linhas": 628
   }
  ],
  "qualidade": {
@@ -915,7 +915,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 57
+  "arquivos_acima_500_linhas": 59
  },
  "todos": [
   {

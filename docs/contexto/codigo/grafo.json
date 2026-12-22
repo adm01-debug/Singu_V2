@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2547,
- "arestas": 11140,
+ "nos": 2549,
+ "arestas": 11147,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 219
+   "importado_por": 220
   },
   {
    "arquivo": "src/lib/externalData.ts",
@@ -268,7 +268,9 @@
   "supabase/functions/external-data/optimistic-locking_test.ts",
   "supabase/functions/external-data/telemetry_test.ts",
   "supabase/functions/health/probe_test.ts",
+  "supabase/functions/incoming-webhook/index_test.ts",
   "supabase/functions/intent-pixel-snippet/snippet_test.ts",
+  "supabase/functions/mcp-server/index_test.ts",
   "supabase/functions/mcp-server/isolamento_test.ts",
   "supabase/functions/nurturing-runner/pausa_test.ts",
   "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",

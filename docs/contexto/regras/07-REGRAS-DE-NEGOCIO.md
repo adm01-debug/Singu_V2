@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d030e7852` · branch `main` · 2026-12-22 09:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c500afe3bb` · branch `main` · 2026-12-22 10:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5168 linhas — lista completa em `context.json` | | |
+| … +5169 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +63 linhas — lista completa em `context.json` | | | | |
+| … +64 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1663,7 +1663,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `brain_shift` | escreve | `src/components/neuromarketing/NeuroAlerts.tsx` |
 | `type` | `breakthrough` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `button` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>… +6 |
+| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>… +7 |
 | `type` | `caring` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `celebration` | compara | `public/sw-push.js` |
 | `type` | `challenge_overcome` | escreve | `src/data/carnegieProgressCelebration.ts` |
@@ -1887,8 +1887,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `PLAYED` | compara | `supabase/functions/evolution-webhook/messages.ts` |
 | `status` | `RASCUNHO` | compara, filtra | `src/components/lead-routing/tabs/RoutingRulesTab.tsx`<br>`src/hooks/useRodizioOndas.ts` |
 | `status` | `READ` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/_shared/evolution-ownership-contract_test.ts`<br>`supabase/functions/evolution-webhook/messages.ts` |
+| `status` | `WON` | escreve | `supabase/functions/mcp-server/index_test.ts` |
 | `status` | `abandoned` | escreve | `supabase/functions/_shared/edge-types-contract_test.ts`<br>`supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`supabase/functions/process-webhook-dlq/index.ts` |
-| `status` | `aberto` | escreve | `supabase/functions/mcp-server/isolamento_test.ts` |
+| `status` | `aberto` | escreve | `supabase/functions/mcp-server/index_test.ts`<br>`supabase/functions/mcp-server/isolamento_test.ts` |
 | `status` | `accepted` | compara, escreve | `src/components/contact-detail/LifeEventsTab.tsx`<br>`src/components/crm/commercial/OfferSuggestionsElite.tsx`<br>`supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/cadencias-automacoes/CadenciasTab.tsx`<br>`src/components/nurturing/NurturingEnrollmentsPanel.tsx`<br>`src/components/sequences/SequenceCard.tsx`<br>`src/components/sequences/SequenceDetailDrawer.tsx`<br>`src/hooks/useNurturingEnrollments.ts`<br>… +13 |
 | `status` | `added` | compara, escreve | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx` |
@@ -1898,15 +1899,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `answered` | compara, escreve | `src/components/csat/CSATPanel.tsx`<br>`src/hooks/useCSATSurveys.ts`<br>`src/hooks/useNpsSurveys.ts`<br>`src/pages/NPS.tsx`<br>`src/pages/PublicSurvey.tsx` |
 | `status` | `approved` | compara, escreve, filtra | `src/components/comissoes/ComissoesGestaoTable.tsx`<br>`src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useRapportSources.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
 | `status` | `archived` | compara | `src/components/sequences/SequenceCard.tsx` |
-| `status` | `arquivado` | compara | `supabase/functions/mcp-server/index.ts` |
+| `status` | `arquivado` | compara, escreve | `supabase/functions/mcp-server/index.ts`<br>`supabase/functions/mcp-server/index_test.ts` |
 | `status` | `ativo` | compara, filtra | `src/components/company-detail/CompanyProfileCard.tsx`<br>`supabase/functions/coop004-pacs-report/index.ts` |
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
 | `status` | `busy` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/evolution-webhook/events.ts` |
-| `status` | `cadastrada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| … +268 linhas — lista completa em `context.json` | | | |
+| … +272 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5515,7 +5515,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| … +118 linhas — lista completa em `context.json` | | |
+| … +119 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6433,7 +6433,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1100 linhas — lista completa em `context.json` | |
+| … +1102 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6469,6 +6469,7 @@ _nenhum item encontrado_
 | `decision_maker` | `supabase/functions/abm-account-scorer/index.ts` |
 | `decision_maker` | `supabase/functions/generate-offer-suggestions/index.ts` |
 | `owner` | `supabase/functions/generate-offer-suggestions/index.ts` |
+| `true` | `supabase/functions/incoming-webhook/index_test.ts` |
 | `admin` | `supabase/migrations/20260513143442_29ae388a-6dff-4a07-b25c-8d2b70aec893.sql` |
 | `admin` | `supabase/migrations/20261012194307_recover_atomic_queue_claims.sql` |
 | `admin` | `supabase/migrations/20261027220000_serialize_contact_relation_writes.sql` |

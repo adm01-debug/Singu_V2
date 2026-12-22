@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1327,
+ "migrations": 1329,
  "seeds": [],
  "avisos": [
   "4897 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -924,6 +924,7 @@
   "fn_xp_limiar",
   "fn_xp_nivel",
   "forecast_revenue",
+  "form_submissions_inscreve_nurturing",
   "form_submissions_link_contact",
   "form_submissions_touchpoint_contact",
   "format_cnpj",
@@ -3211,6 +3212,13 @@
    "evento": "update",
    "tabela": "forecast_quota_settings",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_form_submissions_inscreve_nurturing",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "form_submissions",
+   "funcao": "form_submissions_inscreve_nurturing"
   },
   {
    "nome": "trg_form_submissions_link_contact",
@@ -44633,6 +44641,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "trg_form_submissions_inscreve_nurturing",
     "trg_form_submissions_link_contact",
     "trg_form_submissions_touchpoint_contact"
    ],

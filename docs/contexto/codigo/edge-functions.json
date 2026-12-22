@@ -1806,7 +1806,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 425,
+   "linhas": 432,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -1825,6 +1825,7 @@
    "usa_shared": [
     "auth.ts",
     "fetch-utils.ts",
+    "integration-flags.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
@@ -1839,7 +1840,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 5,
-   "linhas": 795,
+   "linhas": 802,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1872,6 +1873,7 @@
     "auth.ts",
     "best-effort-write.ts",
     "consent-log.ts",
+    "integration-flags.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
@@ -2387,8 +2389,8 @@
   {
    "nome": "incoming-webhook",
    "entrada": "supabase/functions/incoming-webhook/index.ts",
-   "arquivos": 1,
-   "linhas": 440,
+   "arquivos": 2,
+   "linhas": 944,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2410,9 +2412,13 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "app.exemplo.com",
+    "outro.exemplo.com"
+   ],
    "usa_shared": [
     "auth.ts",
+    "edge-test-harness.ts",
     "rate-limit.ts",
     "tracing.ts",
     "webhook-signature.ts"
@@ -2719,8 +2725,8 @@
   {
    "nome": "mcp-server",
    "entrada": "supabase/functions/mcp-server/index.ts",
-   "arquivos": 2,
-   "linhas": 636,
+   "arquivos": 3,
+   "linhas": 1323,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -2750,6 +2756,7 @@
    "usa_shared": [
     "auth.ts",
     "best-effort-write.ts",
+    "edge-test-harness.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
@@ -2914,7 +2921,7 @@
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
    "arquivos": 2,
-   "linhas": 538,
+   "linhas": 545,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2944,6 +2951,7 @@
     "admin-guard.ts",
     "auth.ts",
     "best-effort-write.ts",
+    "integration-flags.ts",
     "queue-claim.ts"
    ],
    "chamada_pelo_front": [

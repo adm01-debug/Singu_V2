@@ -13498,9 +13498,11 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useForms.ts",
+   "src/hooks/useNurturingWorkflows.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts"
@@ -15001,6 +15003,7 @@
   "supabase/functions/evolution-api/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/evolution-webhook/events.ts": [
@@ -15010,6 +15013,7 @@
   ],
   "supabase/functions/evolution-webhook/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/evolution-webhook/events.ts",
    "supabase/functions/evolution-webhook/helpers.ts",
@@ -15129,6 +15133,9 @@
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/_shared/webhook-signature.ts"
   ],
+  "supabase/functions/incoming-webhook/index_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/intent-aggregator/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts",
@@ -15179,6 +15186,9 @@
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/mcp-server/index_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/meeting-summary/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
@@ -15204,6 +15214,7 @@
    "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/best-effort-write.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/queue-claim.ts"
   ],
   "supabase/functions/nurturing-runner/pausa_test.ts": [
