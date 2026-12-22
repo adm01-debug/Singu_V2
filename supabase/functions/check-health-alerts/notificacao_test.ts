@@ -93,8 +93,6 @@ Deno.test('cria alerta, avisa no sino e registra o canal in_app em notified_via'
  * digitou um próprio é o do perfil.
  */
 Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração não tem endereço', async () => {
-  const alertas: { id: string; alerted_at: string }[] = [];
-
   let corpo: { details?: { emailFailures?: string[] } } = {};
   await withHandler('check-health-alerts', async (req) => {
     const path = new URL(req.url).pathname;
@@ -113,7 +111,7 @@ Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração
         created_at: new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString() }]);
     }
     if (path === '/rest/v1/health_alerts') {
-      if (req.method === 'GET') return Response.json(alertas.map(a => ({ ...a, contact_id: contato, alert_type: 'health_warning', dismissed: false, notified_via: [] })));
+      if (req.method === 'GET') return Response.json([]);
       return Response.json([], { status: 201 });
     }
     if (path === '/rest/v1/notifications') return Response.json([], { status: 201 });
