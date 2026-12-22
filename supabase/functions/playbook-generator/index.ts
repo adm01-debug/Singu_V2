@@ -111,6 +111,7 @@ Gere o playbook chamando a function create_playbook.`;
       console.error("AI gateway error", aiResp.status, txt);
       if (aiResp.status === 429) return new Response(JSON.stringify({ error: "Rate limit excedido. Tente em alguns segundos." }), { status: 429, headers: { ...cors, "Content-Type": "application/json" } });
       if (aiResp.status === 402) return new Response(JSON.stringify({ error: "Créditos de IA esgotados. Adicione em Settings > Workspace > Usage." }), { status: 402, headers: { ...cors, "Content-Type": "application/json" } });
+      if (aiResp.status === 503) return new Response(JSON.stringify({ error: "IA indisponível no momento. Tente novamente em alguns minutos." }), { status: 503, headers: { ...cors, "Content-Type": "application/json" } });
       throw new Error("Falha na geração via IA");
     }
 

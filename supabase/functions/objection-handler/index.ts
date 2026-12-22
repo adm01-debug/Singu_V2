@@ -146,6 +146,7 @@ Gere um script que:
     if (!response.ok) {
       if (response.status === 429) return jsonError("Rate limit do gateway IA. Tente em alguns segundos.", 429, req);
       if (response.status === 402) return jsonError("Créditos de IA esgotados. Adicione créditos em Settings.", 402, req);
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const errText = await response.text();
       console.error("AI gateway error:", response.status, errText);
       throw new Error(`AI gateway error: ${response.status}`);

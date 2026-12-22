@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { z } from 'zod';
 import { toast } from 'sonner';
+import { parseAiError } from '@/lib/errorMessages';
 import { useAuth } from '@/hooks/useAuth';
 
 export type ConvEntity = 'contacts' | 'companies' | 'deals' | 'interactions';
@@ -220,7 +221,8 @@ export function useConversationalSearch() {
       setHistory(loadHistory(historyKey));
     } catch (e) {
       if (ctrl.signal.aborted) return;
-      const msg = e instanceof Error ? e.message : 'Erro ao processar pergunta';
+      // IA_I-109: 402/429/503 da IA viram aviso claro; erro de rede/filtro continua como antes.
+      const msg = parseAiError(e);
       logger.error('conversational search failed', e);
       setError(msg);
       toast.error(msg);
