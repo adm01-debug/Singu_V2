@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74912f56da61a93e7f272174ebcdd7676e57a776",
+  "commit": "baa478c0365c776bb0c0a26a965500dc3c5b72de",
   "branch": "main",
-  "data_commit": "2026-12-22T07:52:18-03:00",
+  "data_commit": "2026-12-22T07:52:22-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "baa478c",
+    "data": "2026-12-22",
+    "assunto": "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)"
+   },
    {
     "sha": "74912f5",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "130acf8",
     "data": "2026-12-22",
     "assunto": "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)"
-   },
-   {
-    "sha": "78e094f",
-    "data": "2026-12-22",
-    "assunto": "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)"
    }
   ],
   "arquivos_mudados_7d": 413,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5052,
   "arquivos_codigo": 3071,
-  "linhas_codigo": 533676,
+  "linhas_codigo": 533680,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "src/hooks": {
    "arquivos": 691,
-   "linhas": 89375
+   "linhas": 89379
   },
   "src/integrations": {
    "arquivos": 3,

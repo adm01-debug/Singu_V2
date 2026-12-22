@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)",
    "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)",
    "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)",
    "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)",
-   "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)",
-   "feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)"
+   "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)"
   ]
  },
  "pr_template": null,
