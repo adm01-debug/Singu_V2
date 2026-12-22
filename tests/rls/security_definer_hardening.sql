@@ -93,15 +93,17 @@ BEGIN
   --   producao, nao de DEFINER novo desta branch).
   -- As duas invariantes acima valem para as 202: search_path travado em todas e nenhuma DEFINER
   -- com EXECUTE para anon usa auth.uid() no corpo.
+  -- +1 em 2026-12-22: form_submissions_inscreve_nurturing() (20261222110000_mark044_formulario_nutricao),
+  --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-16: fn_carteira_minhas_empresas() (20261216220000_carteira_visibilidade_do_vendedor),
   --   helper de RLS da carteira, search_path travado, EXECUTE so para authenticated/service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 203).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 204).', total;
 
-  IF total <> 203 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 203; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 204 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 204; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 203/203 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 204/204 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
