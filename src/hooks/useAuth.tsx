@@ -96,8 +96,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [scheduleTokenRefresh]);
 
-  // Política de acesso por conta (IP/geo). Fail-open: se a EF estiver
-  // indisponível, o login segue — bloqueio só quando a política diz não.
+  // SEGU-063: aqui a validação é só um espelho para o usuário. Toda edge que
+  // grava dados chama assertAccessAllowed, então derrubar esta função não
+  // libera nada. A falha continua fail-open para não quebrar leitura.
   const enforceAccessPolicy = useCallback(async () => {
     if (accessCheckedRef.current) return;
     accessCheckedRef.current = true;

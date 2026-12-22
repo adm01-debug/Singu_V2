@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { useActivityHeatmap } from '@/hooks/useInteractionsRpc';
 import { cn } from '@/lib/utils';
 import { Activity } from 'lucide-react';
+import { WidgetErrorCard } from '@/components/dashboard/widgets/WidgetErrorCard';
 
 const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -19,9 +20,9 @@ function intensityClass(count: number, max: number): string {
 }
 
 export const ActivityHeatmapChart = React.memo(function ActivityHeatmapChart({ days = 30 }: { days?: number }) {
-  const { data: heatmapData, isLoading, error } = useActivityHeatmap(days);
+  const { data: heatmapData, isLoading, error, refetch } = useActivityHeatmap(days);
 
-  if (error) return null;
+  if (error) return <WidgetErrorCard title="Mapa de Atividade" onRetry={() => void refetch()} />;
 
   if (isLoading) {
     return (

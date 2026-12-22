@@ -28,17 +28,21 @@ export default defineConfig({
     {
       name: 'e2e-chromium',
       testDir: './e2e',
-      use: { ...devices['Desktop Chrome'] },
+      // Os specs e2e nunca exercitam o modo offline. Com o Service Worker do
+      // VitePWA registrado, o fetch sai do worker e NAO e interceptado por
+      // page.route: no WebKit a escrita do Deal Room escapa do mock, toma 401
+      // do Supabase de producao e o teste falha de forma intermitente.
+      use: { ...devices['Desktop Chrome'], serviceWorkers: 'block' },
     },
     {
       name: 'e2e-firefox',
       testDir: './e2e',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'], serviceWorkers: 'block' },
     },
     {
       name: 'e2e-webkit',
       testDir: './e2e',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'], serviceWorkers: 'block' },
     },
     {
       name: 'regression-chromium',

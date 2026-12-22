@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckSquare, Plus, Check, RotateCcw, Trash2, AlertCircle } from 'lucide-react';
+import { CheckSquare, Plus, Check, RotateCcw, Trash2, AlertCircle, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
@@ -10,11 +10,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
   useContactTasks,
   useCreateTask,
   useCompleteTask,
   useReopenTask,
+  useAdiarTarefa,
   useDeleteTask,
   type Task,
 } from '@/hooks/useTasks';
@@ -54,6 +56,7 @@ export function ContactTasksPanel({ contactId }: ContactTasksPanelProps) {
   const { data: tasks = [], isLoading } = useContactTasks(contactId);
   const createTask = useCreateTask();
   const completeTask = useCompleteTask();
+  const adiarTask = useAdiarTarefa();
   const reopenTask = useReopenTask();
   const deleteTask = useDeleteTask();
 
@@ -206,6 +209,7 @@ export function ContactTasksPanel({ contactId }: ContactTasksPanelProps) {
                 label={`Em aberto (${pending.length})`}
                 tasks={pending}
                 onComplete={id => completeTask.mutate(id)}
+                onSnooze={(id, dias) => adiarTask.mutate({ taskId: id, dias })}
                 onDelete={id => deleteTask.mutate(id)}
               />
               {done.length > 0 && (
@@ -229,10 +233,17 @@ interface TaskGroupProps {
   tasks: Task[];
   onComplete?: (id: string) => void;
   onReopen?: (id: string) => void;
+  onSnooze?: (id: string, dias: number) => void;
   onDelete: (id: string) => void;
 }
 
-function TaskGroup({ label, tasks, onComplete, onReopen, onDelete }: TaskGroupProps) {
+const ADIAR_OPCOES = [
+  { dias: 1, rotulo: 'Adiar 1 dia' },
+  { dias: 3, rotulo: 'Adiar 3 dias' },
+  { dias: 7, rotulo: 'Adiar 7 dias' },
+] as const;
+
+function TaskGroup({ label, tasks, onComplete, onReopen, onSnooze, onDelete }: TaskGroupProps) {
   if (tasks.length === 0) return null;
   return (
     <div className="space-y-2">
@@ -276,6 +287,27 @@ function TaskGroup({ label, tasks, onComplete, onReopen, onDelete }: TaskGroupPr
                   >
                     <Check className="h-3.5 w-3.5" />
                   </Button>
+                )}
+                {onSnooze && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label={`Adiar tarefa ${task.title}`}
+                      >
+                        <Clock className="h-3.5 w-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      {ADIAR_OPCOES.map(o => (
+                        <DropdownMenuItem key={o.dias} onSelect={() => onSnooze(task.id, o.dias)}>
+                          {o.rotulo}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 )}
                 {onReopen && (
                   <Button
