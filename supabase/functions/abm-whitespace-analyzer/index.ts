@@ -81,6 +81,7 @@ Para cada oportunidade, retorne tipo, categoria de produto/serviço, valor estim
 
   if (response.status === 429) throw new Error("ai_gateway_rate_limited");
   if (response.status === 402) throw new Error("insufficient_credits");
+  if (response.status === 503) throw new Error("ai_unavailable");
   if (!response.ok) throw new Error(`Lovable AI error: ${response.status}`);
 
   const data = await response.json();
@@ -180,6 +181,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     log.error("fatal_error", { error: msg });
+    if (msg === "ai_unavailable") return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
     return jsonError("Internal server error", 500, req);
   }
 });

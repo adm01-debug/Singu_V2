@@ -83,6 +83,7 @@ async function analyzeImageWithAI(imageDataUrl: string): Promise<{
 
   if (resp.status === 429) throw new Error("Rate limit exceeded. Tente novamente em instantes.");
   if (resp.status === 402) throw new Error("Créditos esgotados. Adicione créditos no workspace.");
+  if (resp.status === 503) throw new Error("IA indisponível no momento. Tente novamente em alguns minutos.");
   if (!resp.ok) {
     const t = await resp.text();
     throw new Error(`AI gateway error ${resp.status}: ${t}`);
@@ -196,7 +197,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     console.error("visual-search error:", e);
     const msg = e instanceof Error ? e.message : "Unknown error";
-    const status = e instanceof AiToolJsonError ? 502 : msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : 500;
+    const status = e instanceof AiToolJsonError ? 502 : msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : msg.includes("IA indisponível") ? 503 : 500;
     return new Response(JSON.stringify({ error: msg }), {
       status,
       headers: { ...cors, "Content-Type": "application/json" },

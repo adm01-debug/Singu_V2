@@ -38,13 +38,15 @@ export interface WhatsAppProvider {
 
 /**
  * Url https utilizavel como porta: sem credencial embutida, query ou hash.
- * Http em claro expoe o segredo e o texto no caminho, entao e recusado.
+ * Http em claro expoe o segredo e o texto no caminho, entao so e aceito no
+ * loopback (handler de teste em 127.0.0.1), nunca num host de rede.
  */
 export function parseProviderBase(raw: string | undefined): string | null {
   if (!raw) return null;
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol !== "https:") return null;
+    const loopback = parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost" || parsed.hostname === "[::1]";
+    if (parsed.protocol !== "https:" && !(loopback && parsed.protocol === "http:")) return null;
     if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
     let base = raw;
     while (base.endsWith("/")) base = base.slice(0, -1);

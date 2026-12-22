@@ -19,6 +19,12 @@ Deno.test("parseProviderBase aceita https e remove barra final", () => {
   assertEquals(parseProviderBase(URL_ZAPP), URL_ZAPP);
 });
 
+Deno.test("parseProviderBase aceita http apenas no loopback dos testes locais", () => {
+  assertEquals(parseProviderBase("http://127.0.0.1:8123/funcao"), "http://127.0.0.1:8123/funcao");
+  assertEquals(parseProviderBase("http://localhost:8123/funcao"), "http://localhost:8123/funcao");
+  assertEquals(parseProviderBase("http://127.0.0.1:8123/funcao?token=1"), null);
+});
+
 Deno.test("parseProviderBase recusa http, credencial, query e hash", () => {
   // eslint-disable-next-line sonarjs/no-clear-text-protocols -- entrada invalida de proposito: http e recusado
   assertEquals(parseProviderBase("http://zapp.teste/funcao"), null);

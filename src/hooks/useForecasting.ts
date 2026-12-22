@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useAuth } from './useAuth';
-import { parseApiError } from '@/lib/errorMessages';
+import { parseApiError, parseAiError } from '@/lib/errorMessages';
 import { logger } from '@/lib/logger';
 import { montarForecastsDoPeriodo, somarGanhosDoPeriodo, type NegocioDoPipeline, type PeriodoForecast } from '@/lib/forecastPipeline';
 
@@ -258,7 +258,7 @@ export function useAnalyzeForecast() {
       qc.invalidateQueries({ queryKey: ["deal-forecasts"] });
       toast.success("Forecast analisado pela IA");
     },
-    onError: (e: Error) => toast.error(`Erro: ${parseApiError(e)}`),
+    onError: (e: Error) => toast.error(parseAiError(e)),
   });
 }
 
@@ -303,11 +303,16 @@ export function useForecastSummary(periodId: string | undefined) {
 export function useForecastNarrative() {
   return useMutation({
     mutationFn: async (periodId: string) => {
-      const { data, error } = await supabase.functions.invoke("forecast-narrative", { body: { period_id: periodId } });
-      if (error) throw error;
-      return data as { narrative: string; commit: number; best_case: number; quota: number; at_risk_count: number };
+      try {
+        const { data, error } = await supabase.functions.invoke("forecast-narrative", { body: { period_id: periodId } });
+        if (error) throw error;
+        return data as { narrative: string; commit: number; best_case: number; quota: number; at_risk_count: number };
+      } catch (e) {
+        // IA_I-109: a narrativa e gerada pela IA; 402/429/503 ganham aviso proprio.
+        throw new Error(parseAiError(e), { cause: e });
+      }
     },
-    onError: (e: Error) => toast.error(parseApiError(e)),
+    onError: (e: Error) => toast.error(e.message),
   });
 }
 
