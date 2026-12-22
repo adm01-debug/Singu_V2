@@ -85,3 +85,55 @@ Deno.test('cria alerta, avisa no sino e registra o canal in_app em notified_via'
     EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste',
   }));
 });
+
+/**
+ * A3-009: a tela nunca gravou `email_address` (a coluna não existe no formulário), então a
+ * configuração nasce com o e-mail ligado e sem endereço. Em produção eram 23 configurações assim
+ * e nenhuma com endereço, ou seja, o canal de e-mail nunca disparava. O endereço de quem não
+ * digitou um próprio é o do perfil.
+ */
+Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração não tem endereço', async () => {
+  const alertas: { id: string; alerted_at: string }[] = [];
+
+  let corpo: { details?: { emailFailures?: string[] } } = {};
+  await withHandler('check-health-alerts', async (req) => {
+    const path = new URL(req.url).pathname;
+    if (path === '/rest/v1/health_alert_settings') {
+      return Response.json([{ user_id: usuario, email_notifications: true, push_notifications: false,
+        critical_threshold: 80, warning_threshold: 95, notify_on_critical: true, notify_on_warning: false,
+        email_address: null }]);
+    }
+    if (path === '/rest/v1/profiles') return Response.json([{ id: usuario, email: 'dono@perfil.invalid' }]);
+    if (path === '/rest/v1/contacts') {
+      return Response.json([{ id: contato, user_id: usuario, first_name: 'Ana', last_name: 'Souza',
+        full_name: 'Ana Souza', relationship_score: 10, sentiment: 'negative' }]);
+    }
+    if (path === '/rest/v1/interactions') {
+      return Response.json([{ contact_id: contato, user_id: usuario,
+        created_at: new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString() }]);
+    }
+    if (path === '/rest/v1/health_alerts') {
+      if (req.method === 'GET') return Response.json(alertas.map(a => ({ ...a, contact_id: contato, alert_type: 'health_warning', dismissed: false, notified_via: [] })));
+      return Response.json([], { status: 201 });
+    }
+    if (path === '/rest/v1/notifications') return Response.json([], { status: 201 });
+    if (path.includes('/auth/v1/admin/users')) return Response.json({ user: { id: usuario } });
+    return Response.json([]);
+  }, async (submit) => {
+    const res = await submit({}, { 'x-cron-secret': 'cron-teste' });
+    assert(res.ok || res.status === 200, `status ${res.status}`);
+    corpo = await res.clone().json();
+  }, false, (base) => ({
+    EXTERNAL_SUPABASE_URL: base,
+    EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste',
+  }));
+
+  // Sem a chave do provedor no processo isolado, o envio não é confirmado e entra em
+  // emailFailures — mas só entra quando o endereço existiu. Antes da correção, sem
+  // email_address não havia nem tentativa: emailFailures ficava vazio.
+  const falhas = corpo.details?.emailFailures ?? [];
+  // Sem RESEND_API_KEY no processo isolado o provedor não confirma: a tentativa aparece em
+  // emailFailures com o endereço do perfil resolvido antes do envio.
+  assert(falhas.some(f => f.includes('RESEND_API_KEY')),
+    `o canal de e-mail nem foi tentado: ${JSON.stringify(corpo)}`);
+});

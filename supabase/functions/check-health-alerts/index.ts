@@ -187,6 +187,31 @@ Deno.serve(async (req) => {
       return jsonOk({ success: true, alertsCreated: 0, notificationsSent: 0, message: 'No health alert settings configured', traceId }, req);
     }
 
+    // A3-009: a tela nunca gravou `email_address` (a coluna não existe no formulário), então
+    // ligar o e-mail não bastava: em produção as 23 configurações tinham o canal ligado e nenhuma
+    // tinha endereço. O e-mail de quem não digitou um endereço próprio é o do perfil,
+    // que é o cadastro do próprio usuário e já recebe os demais avisos do sistema.
+    const semEndereco = settings
+      .filter(s => s.email_notifications && !(s.email_address ?? '').trim())
+      .map(s => s.user_id);
+    const emailDoPerfil = new Map<string, string>();
+    if (semEndereco.length > 0) {
+      const perfis = await fetchAllPages<{ id: string; email: string | null }>((from, to) => supabase
+        .from("profiles")
+        .select("id, email")
+        .in("id", semEndereco)
+        .order("id")
+        .range(from, to));
+      for (const p of perfis) {
+        const email = (p.email ?? '').trim();
+        if (email) emailDoPerfil.set(p.id, email);
+      }
+    }
+    const enderecoDe = (s: HealthAlertSettings): string | null => {
+      const proprio = (s.email_address ?? '').trim();
+      return proprio || emailDoPerfil.get(s.user_id) || null;
+    };
+
     const allUserIds = settings.map(s => s.user_id);
     const now = Date.now();
     const cooldownIso = new Date(now - COOLDOWN_DIAS * 24 * 60 * 60 * 1000).toISOString();
@@ -287,9 +312,10 @@ Deno.serve(async (req) => {
           pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId, alertType: a.alertType });
         }
         inAppTargets.push({ userId: userSettings.user_id, title: a.title, message: a.body, alertType: a.alertType, contactId: a.contactId });
-        if (userSettings.email_notifications && userSettings.email_address) {
+        const enderecoEmail = enderecoDe(userSettings);
+        if (userSettings.email_notifications && enderecoEmail) {
           emailTargets.push({
-            to: userSettings.email_address,
+            to: enderecoEmail,
             subject: a.title,
             html: `<p>${a.body}</p>`,
             idempotencyKey: `health-alert-${a.alertKey}-${dia}`,
