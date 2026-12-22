@@ -6,6 +6,20 @@ import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { validate } from "../_shared/validate.ts";
 import { planejarPatches } from "../_shared/upsert-parcial.ts";
 
+// O CRM usa "ganho"/"perdido"; os demais vocabularios ficam aceitos para importacoes historicas.
+// Sem esta lista um negocio ganho segue contando como aberto e infla o score da conta.
+export const DESFECHOS_FECHADOS: ReadonlySet<string> = new Set([
+  "ganho",
+  "perdido",
+  "closed_won",
+  "closed_lost",
+  "fechado",
+]);
+
+export function negocioAberto(status: unknown): boolean {
+  return !DESFECHOS_FECHADOS.has(String(status ?? ""));
+}
+
 interface ScoreBreakdown {
   fit: number;
   engagement: number;
@@ -84,7 +98,7 @@ async function pontuarUsuario(supabase: Supa, userId: string, accountId?: string
       if (!d.company_id) continue;
       const entry = dealsByCompany.get(d.company_id) ?? { total: 0, open: 0 };
       entry.total++;
-      if (d.status !== "closed_won" && d.status !== "closed_lost" && d.status !== "fechado") entry.open++;
+      if (negocioAberto(d.status)) entry.open++;
       dealsByCompany.set(d.company_id, entry);
     }
   }
