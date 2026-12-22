@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 20:15 UTC
+
+- **functions** alterado (1): `public.reopen_task(p_task_id uuid)`
+
 ## 2026-12-22 12:27 UTC
 
 - **functions** alterado (2): `public.ensure_ai_gateway_metrics_partition(target_month date)`, `public.whatsapp_phone_key(p_phone text)`

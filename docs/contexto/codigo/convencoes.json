@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)",
    "fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)",
    "fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)",
    "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)",
-   "fix(bi): rentabilidade por contato mostra os negocios reais (#982)",
-   "fix(ci): roda o teste do score abm no passo deno (#979)"
+   "fix(bi): rentabilidade por contato mostra os negocios reais (#982)"
   ]
  },
  "pr_template": null,

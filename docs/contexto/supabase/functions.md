@@ -12,8 +12,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 |---|---|
 | código do repo | coleta atual |
 | cron | coleta atual |
-| triggers | coleta anterior |
-| views | coleta anterior |
+| triggers | coleta atual |
+| views | coleta atual |
 | outras funções | coleta atual |
 
 | função | args | retorno | linguagem | tipo | trigger fn | security definer | volatilidade | config | EXECUTE (roles API) | código | cron | triggers | banco | comentário |
@@ -1272,7 +1272,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | [public.remove_company_tag](functions/public/remove_company_tag__c8a3bf9acda78062.sql) | `p_company_id uuid, p_tag text` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useCompanyQuickActions.ts |  |  |  |  |
 | [public.remove_document](functions/public/remove_document__8a83bf93d9f93596.sql) | `p_document_id uuid, p_user_id uuid` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useAgendaDocumentos.ts |  |  |  | Remove documento (apenas pelo dono) |
 | [public.remove_tag](functions/public/remove_tag__c8a3bf9acda78062.sql) | `p_company_id uuid, p_tag text` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useQualidadeCadastro.ts |  |  |  |  |
-| [public.reopen_task](functions/public/reopen_task__6963602e5353aa3a.sql) | `p_task_id uuid` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql |  |  |  |  |
+| [public.reopen_task](functions/public/reopen_task__6963602e5353aa3a.sql) | `p_task_id uuid` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useTasks.ts, supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql |  |  |  |  |
 | [public.requeue_social_sync_stuck](functions/public/requeue_social_sync_stuck__34ab7a57051c4ee3.sql) | `p_stuck_minutes integer` | `integer` | plpgsql | function |  | sim | volatile | search_path=public | service_role | supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql | 2465:singu-social-requeue-stuck |  |  |  |
 | [public.reschedule_followup](functions/public/reschedule_followup__1e1f5f63ec4bdcd8.sql) | `p_interaction_id uuid, p_new_date timestamp with time zone` | `jsonb` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useCompanyAgenda.ts |  |  |  | Reagenda data de followup |
 | [public.reschedule_visit](functions/public/reschedule_visit__1d3d8bcdfaa5b09c.sql) | `p_visit_id uuid, p_new_date timestamp with time zone, p_reason text` | `boolean` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useCompanyAgenda.ts |  |  |  | Reagenda uma visita |

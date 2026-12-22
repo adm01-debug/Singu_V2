@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9149671f6e69f6dcf81798a42da074f180e0d53e` (2026-12-22T16:35:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7` (2026-12-22T17:05:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5070 |
 | arquivos_codigo | 3086 |
-| linhas_codigo | 535095 |
+| linhas_codigo | 535099 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -537,7 +537,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36802 nós · 59530 arestas · 3758 comunidades · grafo do commit `9149671f`
+- 36802 nós · 59530 arestas · 3758 comunidades · grafo do commit `cb39f8c4`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (414), Iniciado e parado no meio (360) (360), ref_types (355), useAuth (342), ref_lib (336), framer-motion (336), functions/_shared/auth.ts (311), react (297), react-router-dom (294), lucide-react (288)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `cb39f8c` fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)
 - 2026-12-22 `9149671` fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)
 - 2026-12-22 `707e937` fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)
 - 2026-12-22 `5cd128e` feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `08d69d9` fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)
 - 2026-12-22 `8d73063` fix(a1-005): widget do painel que falha aparece como falha (#976)
 - 2026-12-22 `8fe7d0d` fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)
-- 2026-12-22 `439eb56` fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

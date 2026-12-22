@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9149671f6e69f6dcf81798a42da074f180e0d53e",
+  "sha": "cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 19:37 UTC",
+  "generated_at": "2026-12-22 20:12 UTC",
   "files_total": 5176,
   "code_files": 4642,
-  "code_lines": 650806
+  "code_lines": 650810
  },
  "version": "1.3.2",
- "facts_hash": "e239e832f056249f",
+ "facts_hash": "afb622ab59df6e29",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204598,7 +204598,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 678,
+   "lines": 682,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -407352,7 +407352,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 56,
+   "lines": 60,
    "exports": [
     "default defineConfig"
    ],
@@ -500189,10 +500189,19 @@
   }
  },
  "git": {
-  "sha": "9149671f6e69f6dcf81798a42da074f180e0d53e",
+  "sha": "cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cb39f8c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)",
+    "files": [
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "9149671",
     "date": "2026-12-22",
@@ -500526,21 +500535,12 @@
      "tests/rls/psychographic_matrix.sql",
      "tests/rls/views_negocio_tabela_viva.sql"
     ]
-   },
-   {
-    "sha": "667b175",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    17
+    16
    ],
    [
     ".github/workflows/ci.yml",
@@ -500561,6 +500561,10 @@
    [
     "supabase/functions/_shared/edge-test-harness.ts",
     2
+   ],
+   [
+    "playwright.config.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useReopenTask.canonical.test.tsx",
@@ -500612,10 +500616,6 @@
    ],
    [
     "public/pwa-192x192.png",
-    1
-   ],
-   [
-    "public/pwa-512x512.png",
     1
    ]
   ]
