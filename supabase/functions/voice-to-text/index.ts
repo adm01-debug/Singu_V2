@@ -115,6 +115,9 @@ Deno.serve(async (req) => {
       }),
     });
 
+    if (response.status === 503) {
+      return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
+    }
     if (!response.ok) {
       throw new Error(`AI Gateway error: ${response.status}`);
     }

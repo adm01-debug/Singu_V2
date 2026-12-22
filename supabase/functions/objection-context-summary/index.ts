@@ -188,6 +188,7 @@ Gere o resumo do contexto.`;
           402, req,
         );
       }
+      if (aiResponse.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const t = await aiResponse.text();
       console.error("AI gateway error:", aiResponse.status, t);
       return jsonError("Falha ao gerar resumo via IA", 502, req);

@@ -80,6 +80,7 @@ Deno.serve(async (req) => {
 
     if (response.status === 429) return jsonError('Limite de requisições da IA atingido. Tente novamente em instantes.', 429, req);
     if (response.status === 402) return jsonError('Créditos da IA esgotados. Adicione créditos no workspace.', 402, req);
+    if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
     if (!response.ok) {
       const text = await response.text();
       console.error('AI gateway error:', response.status, text);

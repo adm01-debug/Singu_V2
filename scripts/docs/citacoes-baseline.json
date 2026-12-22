@@ -1,7 +1,7 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 234,
+  "total": 233,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
@@ -172,7 +172,6 @@
     "docs/estado/04_REVOPS_VENDAS.md -> supabase/functions/lead-routing/index.ts:243 (arquivo nao existe)",
     "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md -> supabase/functions/connection-tester/index.ts:295 (arquivo tem 205 linhas)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/bitrix24-webhook/index.ts (arquivo nao existe)",
-    "docs/estado/06_INTEGRACOES.md -> supabase/functions/bitrix24-webhook/index.ts:40 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/connection-tester/index.ts:197-208 (arquivo tem 205 linhas)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/connection-tester/index.ts:227-249 (arquivo tem 205 linhas)",
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260417120721_...sql:14-22 (arquivo nao existe)",

@@ -166,6 +166,7 @@ Deno.serve(async (req) => {
         log.warn("insufficient_credits");
         return jsonError("Créditos esgotados. Adicione créditos em Configurações.", 402, req);
       }
+      if (aiResponse.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const errText = await aiResponse.text();
       log.error("ai_gateway_failed", { status: aiResponse.status, error: errText });
       return jsonError("Falha ao gerar resposta", 500, req);

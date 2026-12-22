@@ -151,6 +151,11 @@ Responda APENAS com JSON válido no formato:
         status: 402, headers: { ...cors, "Content-Type": "application/json" },
       });
     }
+    if (aiResponse.status === 503) {
+      return new Response(JSON.stringify({ error: "IA indisponível no momento. Tente novamente em alguns minutos." }), {
+        status: 503, headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
     if (!aiResponse.ok) {
       const errText = await aiResponse.text().catch(() => "");
       console.error("AI API error:", aiResponse.status, errText);

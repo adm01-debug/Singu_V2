@@ -116,6 +116,7 @@ Responda APENAS com um JSON válido no formato especificado.`;
     if (!response.ok) {
       if (response.status === 429) return jsonError("Rate limit exceeded. Please try again later.", 429, req);
       if (response.status === 402) return jsonError("Insufficient credits.", 402, req);
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       throw new Error(`AI gateway error: ${response.status}`);
     }
 
