@@ -22,13 +22,15 @@ const pendingReservations: Partial<Record<Scenario, unknown[]>> = { 'reserva-rej
  */
 const state: { nextActionAt: string | null; claimActive: boolean } = { nextActionAt: null, claimActive: false };
 
+// A reserva por contato existe enquanto o envio esta em andamento; nas rejeicoes
+// conhecidas (42501) ela nunca chegou a ser gravada.
+function mockReservationRead(scenario: Scenario): Response {
+  if (scenario.startsWith('reserva-rejeitada-')) return json(pendingReservations[scenario] ?? []);
+  return json([{ contact_id: contact }]);
+}
+
 function mockRead(table: string, scenario: Scenario, query: URLSearchParams): Response {
-  // A reserva por contato existe enquanto o envio esta em andamento; nas rejeicoes
-  // conhecidas (42501) ela nunca chegou a ser gravada.
-  if (table === 'sequence_email_reservations') {
-    if (scenario.startsWith('reserva-rejeitada-')) return json(pendingReservations[scenario] ?? []);
-    return json([{ contact_id: contact }]);
-  }
+  if (table === 'sequence_email_reservations') return mockReservationRead(scenario);
   const currentStep = scenario.startsWith('progresso-nulo') ? null : 0;
   if (table === 'sequence_enrollments') return json([{
     id: enrollment, sequence_id: sequence, contact_id: contact, user_id: owner,
