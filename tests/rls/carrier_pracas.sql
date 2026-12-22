@@ -10,6 +10,16 @@
 BEGIN;
 SELECT set_config('rls.cp_owner', :'user_a', true);
 SELECT set_config('rls.cp_outro', :'user_b', true);
+INSERT INTO public.config_regras_negocio (chave, valor, descricao) VALUES
+  ('DOMINIOS_SIGNUP_PERMITIDOS', 'rls.example.invalid', 'Fixture: conta de prova do gate de RLS')
+ON CONFLICT (chave) DO UPDATE SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'rls.example.invalid');
+
+-- A trava de user_id (A4-016) exige conta em auth.users e o cadastro por dominio precisa do
+-- dominio da fixture liberado: a conta de prova so existia no banco descartavel, nunca em producao.
+INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+  (:'user_a'::uuid, 'user-a@rls.example.invalid', '{"first_name":"Prova","last_name":"A"}'),
+  (:'user_b'::uuid, 'user-b@rls.example.invalid', '{"first_name":"Prova","last_name":"B"}')
+ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.companies (user_id, nome_crm)
 VALUES (:'user_a'::uuid, 'Contrato pracas transportadora')
 RETURNING set_config('rls.cp_company', id::text, true);
