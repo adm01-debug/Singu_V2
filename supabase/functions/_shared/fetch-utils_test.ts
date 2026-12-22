@@ -4,7 +4,7 @@
  * Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi, detectFunctionName } from "./fetch-utils.ts";
+import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi, detectFunctionName, fetchAI } from "./fetch-utils.ts";
 
 Deno.test("fetchWithTimeout: aborts with TimeoutError when deadline elapses", async () => {
   const ac = new AbortController();
@@ -116,4 +116,150 @@ Deno.test("detectFunctionName: so _shared no stack devolve unknown (nao inventa 
 
 Deno.test("detectFunctionName: stack vazio devolve unknown", () => {
   assertEquals(detectFunctionName(""), "unknown");
+});
+
+const OPTS_STUB = { sanitizeOps: false, sanitizeResources: false };
+
+function jwtTeste(payload: Record<string, unknown>): string {
+  const enc = (o: unknown) =>
+    btoa(JSON.stringify(o)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  return `${enc({ alg: "HS256" })}.${enc(payload)}.assinatura`;
+}
+
+async function esperar(cond: () => boolean, ms = 1500): Promise<void> {
+  const fim = Date.now() + ms;
+  while (!cond() && Date.now() < fim) await new Promise((r) => setTimeout(r, 10));
+}
+
+interface RegistroStub {
+  rpc: Record<string, unknown>[];
+  metrics: Record<string, unknown>[];
+  provider: number;
+}
+
+async function comStubIa(
+  rpc: (corpo: Record<string, unknown>) => Response,
+  run: (base: string, registro: RegistroStub) => Promise<void>,
+) {
+  const registro: RegistroStub = { rpc: [], metrics: [], provider: 0 };
+  const server = Deno.serve({ port: 0, hostname: "127.0.0.1", onListen() {} }, async (req) => {
+    const url = new URL(req.url);
+    if (url.pathname.endsWith("/rpc/check_ai_gateway_budget")) {
+      const corpo = await req.json();
+      registro.rpc.push(corpo);
+      return rpc(corpo);
+    }
+    if (url.pathname.endsWith("/rest/v1/ai_gateway_metrics")) {
+      registro.metrics.push(await req.json());
+      return new Response(null, { status: 201 });
+    }
+    registro.provider++;
+    await req.body?.cancel();
+    return Response.json({ usage: { prompt_tokens: 3, completion_tokens: 4 } });
+  });
+  const urlAntes = Deno.env.get("SUPABASE_URL");
+  const keyAntes = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.set("SUPABASE_URL", `http://127.0.0.1:${server.addr.port}`);
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
+  try {
+    await run(`http://127.0.0.1:${server.addr.port}`, registro);
+  } finally {
+    if (urlAntes === undefined) Deno.env.delete("SUPABASE_URL");
+    else Deno.env.set("SUPABASE_URL", urlAntes);
+    if (keyAntes === undefined) Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+    else Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", keyAntes);
+    await server.shutdown();
+  }
+}
+
+Deno.test("fetchAI: teto por usuario/dia bloqueia com 429 sem chamar o provedor", OPTS_STUB, async () => {
+  const uid = "33333333-3333-4333-8333-333333333333";
+  await comStubIa(
+    () =>
+      Response.json([{
+        allowed: false,
+        used: 0,
+        max_calls: null,
+        window_minutes: null,
+        user_used: 500,
+        max_calls_per_user_day: 500,
+        blocked_by: "user",
+      }]),
+    async (base, registro) => {
+      const res = await fetchAI(`${base}/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwtTeste({ sub: uid, role: "authenticated" })}`,
+        },
+        body: JSON.stringify({ model: "x", messages: [] }),
+      }, { functionName: "ask-crm" });
+      assertEquals(res.status, 429);
+      const corpo = await res.json();
+      assertEquals(corpo.error.code, "ai_budget_exceeded");
+      assertEquals(registro.provider, 0);
+      assertEquals(registro.rpc[0]._function_name, "ask-crm");
+      assertEquals(registro.rpc[0]._user_id, uid);
+      await esperar(() => registro.metrics.length > 0);
+      assertEquals(registro.metrics[0].user_id, uid);
+      assertEquals(registro.metrics[0].status, "rate_limited");
+      assertEquals(registro.metrics[0].http_status, 429);
+      assertEquals(registro.metrics[0].function_name, "ask-crm");
+    },
+  );
+});
+
+Deno.test("fetchAI: chamada liberada grava function_name e user_id na telemetria", OPTS_STUB, async () => {
+  const uid = "44444444-4444-4444-8444-444444444444";
+  await comStubIa(
+    () =>
+      Response.json([{
+        allowed: true,
+        used: 1,
+        max_calls: 100,
+        window_minutes: 60,
+        user_used: 1,
+        max_calls_per_user_day: 500,
+        blocked_by: null,
+      }]),
+    async (base, registro) => {
+      const res = await fetchAI(`${base}/chat`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${jwtTeste({ sub: uid, role: "authenticated" })}` },
+        body: JSON.stringify({ model: "x" }),
+      }, { functionName: "ask-crm" });
+      assertEquals(res.status, 200);
+      await res.json();
+      assertEquals(registro.provider, 1);
+      assertEquals(registro.rpc[0]._function_name, "ask-crm");
+      assertEquals(registro.rpc[0]._user_id, uid);
+      await esperar(() => registro.metrics.length > 0);
+      assertEquals(registro.metrics[0].function_name, "ask-crm");
+      assertEquals(registro.metrics[0].user_id, uid);
+      assertEquals(registro.metrics[0].status, "success");
+    },
+  );
+});
+
+Deno.test("fetchAI: RPC antiga sem _user_id mantem a chamada e a telemetria", OPTS_STUB, async () => {
+  const uid = "55555555-5555-4555-8555-555555555555";
+  await comStubIa(
+    (corpo) =>
+      "_user_id" in corpo
+        ? Response.json({ code: "PGRST202", message: "Could not find the function" }, { status: 404 })
+        : Response.json([{ allowed: true, used: 0, max_calls: 10, window_minutes: 60 }]),
+    async (base, registro) => {
+      const res = await fetchAI(`${base}/chat`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${jwtTeste({ sub: uid, role: "authenticated" })}` },
+      }, { functionName: "ask-crm" });
+      assertEquals(res.status, 200);
+      await res.json();
+      assertEquals(registro.provider, 1);
+      assertEquals(registro.rpc.length, 2);
+      assertEquals("_user_id" in registro.rpc[1], false);
+      await esperar(() => registro.metrics.length > 0);
+      assertEquals(registro.metrics[0].user_id, uid);
+    },
+  );
 });
