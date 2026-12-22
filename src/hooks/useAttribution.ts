@@ -52,6 +52,41 @@ export function useTouchpoints(opts: { contactId?: string; dealId?: string }) {
   });
 }
 
+export interface DealOption {
+  id: string;
+  titulo: string;
+  status: string | null;
+  valor: number | null;
+  contact_name: string | null;
+}
+
+/** Negócios do usuario para escolher na atribuicao, sem precisar digitar o UUID. */
+export function useDealsForAttribution() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['deals-for-attribution', user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('deals')
+        .select('id, titulo, status, valor, contact:contacts(first_name, last_name)')
+        .eq('user_id', user!.id)
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      return ((data ?? []) as unknown as Array<{
+        id: string; titulo: string; status: string | null; valor: number | null;
+        contact: { first_name: string | null; last_name: string | null } | null;
+      }>).map(({ contact, ...deal }) => ({
+        ...deal,
+        contact_name: contact ? [contact.first_name, contact.last_name].filter(Boolean).join(' ') || null : null,
+      })) as DealOption[];
+    },
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+}
+
 export interface AttributionResult {
   model: string;
   allocations: Allocation[];
