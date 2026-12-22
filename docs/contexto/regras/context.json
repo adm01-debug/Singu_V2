@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fc9c3bb8380acacf6a2772e0e8a6f35dcb211d0e",
+  "sha": "e5e2eef31106bfcb5b8e66e2c96b8bf6ec854bd6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 04:58 UTC",
+  "generated_at": "2026-12-22 05:47 UTC",
   "files_total": 5148,
   "code_files": 4616,
   "code_lines": 646468
@@ -497918,10 +497918,19 @@
   }
  },
  "git": {
-  "sha": "fc9c3bb8380acacf6a2772e0e8a6f35dcb211d0e",
+  "sha": "e5e2eef31106bfcb5b8e66e2c96b8bf6ec854bd6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e5e2eef",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "fc9c3bb",
     "date": "2026-12-22",
@@ -498290,51 +498299,12 @@
     "files": [
      ".github/workflows/deploy-edge-functions.yml"
     ]
-   },
-   {
-    "sha": "dbe2676",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)",
-    "files": [
-     "scripts/docs/citacoes-baseline.json",
-     "scripts/migration/functions/deploy-all.sh",
-     "src/components/admin/adminTools.ts",
-     "src/components/admin/conexoes/ConnectionFormDialog.tsx",
-     "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
-     "src/components/admin/conexoes/webhookTemplates.ts",
-     "src/components/bitrix/BitrixSyncButton.tsx",
-     "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
-     "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
-     "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
-     "src/components/rodizio-acoes/VincularBitrixCard.tsx",
-     "src/hooks/__tests__/qualidadeCadastro.test.ts",
-     "src/hooks/__tests__/rodizioAcoes.test.ts",
-     "src/hooks/qualidadeCadastro.regras.ts",
-     "src/hooks/useConnections.ts",
-     "src/hooks/useQualidadeCadastro.ts",
-     "src/hooks/useRodizioAcoes.ts",
-     "src/lib/circuitBreaker.ts",
-     "src/pages/AdminConexoes.tsx",
-     "src/pages/AdminKnowledgeExport.tsx",
-     "src/pages/ContatoDetalhe.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "src/pages/Leads.tsx",
-     "src/pages/QualidadeCadastral.tsx",
-     "src/pages/QualidadeCadastro.tsx",
-     "src/pages/RodizioAcoes.tsx",
-     "supabase/config.toml",
-     "supabase/functions/bitrix-outbound/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/connection-tester/index.ts",
-     "supabase/functions/evolution-bitrix-connector/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    5
+    6
    ],
    [
     ".github/workflows/ci.yml",
@@ -498346,10 +498316,6 @@
    ],
    [
     "docs/EDGE_FUNCTIONS_API.md",
-    2
-   ],
-   [
-    "scripts/docs/citacoes-baseline.json",
     2
    ],
    [
@@ -498410,6 +498376,10 @@
    ],
    [
     "supabase/functions/smart-notify/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/validation-queue-worker/index.ts",
     1
    ]
   ]
