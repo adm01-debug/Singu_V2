@@ -12,7 +12,13 @@ export type AuditEntry = {
   created_at: string;
 };
 
-type Filtros = { entityFilter: string; actionFilter: string; periodFilter: string };
+type Filtros = {
+  entityFilter: string;
+  actionFilter: string;
+  periodFilter: string;
+  /** Termo buscado em old_data/new_data — filtrado no servidor (FNC-012). */
+  termo?: string;
+};
 
 /** Tamanho maximo de uma lista `in` por request (o PostgREST corta URLs longas). */
 export const LOTE_IDS = 40;
@@ -84,11 +90,25 @@ function toAuditEntries(
 // Mescla as fontes de auditoria que nao passam pelo trigger generico de audit_log:
 // contact_cadence_audit e interactions_audit (policies proprias de admin),
 // sync_log (sincronizacoes externas) e contact_relatives_audit (LGPD).
-export async function carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter }: Filtros): Promise<AuditEntry[]> {
+export async function carregarEntradasAuditoria({ entityFilter, actionFilter, periodFilter, termo }: Filtros): Promise<AuditEntry[]> {
+  const termoBusca = termo?.trim() ? termo.trim() : null;
+  const desdePeriodoFiltro = periodFilter !== 'all'
+    ? subDays(new Date(), Number(periodFilter)).toISOString()
+    : null;
   // Query regular audit_log
+  const colunasAudit = 'id, entity_type, entity_id, action, old_data, new_data, user_id, created_at';
+  const consultaAuditPorIds = async (ids: string[]): Promise<AuditEntry[]> => {
+    const linhas = await carregarPorIds('audit_log', colunasAudit, ids, 'created_at', desdePeriodoFiltro);
+    return linhas.filter((r) => {
+      if (entityFilter !== 'all' && r.entity_type !== entityFilter) return false;
+      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC' && r.action !== actionFilter) return false;
+      return true;
+    }) as unknown as AuditEntry[];
+  };
+
   let auditQuery = supabase
     .from('audit_log')
-    .select('id, entity_type, entity_id, action, old_data, new_data, user_id, created_at')
+    .select(colunasAudit)
     .order('created_at', { ascending: false })
     .limit(400);
 
@@ -102,10 +122,17 @@ export async function carregarEntradasAuditoria({ entityFilter, actionFilter, pe
     auditQuery = auditQuery.gte('created_at', since);
   }
 
-  const { data: auditData, error: auditError } = await auditQuery;
-  if (auditError) throw auditError;
-
-  const auditEntries = (auditData || []) as AuditEntry[];
+  // Com termo de busca o servidor devolve tudo que casa, e a pagina mostra o
+  // resultado completo em vez do recorte dos 400 registros mais recentes.
+  let auditEntries: AuditEntry[];
+  if (termoBusca) {
+    const ids = await buscarIdsPorTexto(termoBusca, desdePeriodoFiltro);
+    auditEntries = ids.size > 0 ? await consultaAuditPorIds([...ids]) : [];
+  } else {
+    const { data: auditData, error: auditError } = await auditQuery;
+    if (auditError) throw auditError;
+    auditEntries = (auditData || []) as AuditEntry[];
+  }
 
   if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') return auditEntries;
 
@@ -160,20 +187,55 @@ export async function carregarEntradasAuditoria({ entityFilter, actionFilter, pe
 
   // contact_relatives_audit: trigger próprio (LGPD — dados de parentes). Visível para
   // admin via policy dedicada; não vive em audit_log, por isso entra como fonte à parte.
-  let relativesQuery = supabase
+  const relativesQueryBuilder = () => supabase
     .from('contact_relatives_audit')
     .select('id, relative_id, change_type, old_data, new_data, user_id, changed_at')
-    .order('changed_at', { ascending: false })
-    .limit(400);
+    .order('changed_at', { ascending: false });
+  let relativesQuery = relativesQueryBuilder().limit(400);
   if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
     relativesQuery = relativesQuery.eq('change_type', actionFilter);
   }
   if (periodFilter !== 'all') {
     relativesQuery = relativesQuery.gte('changed_at', subDays(new Date(), Number(periodFilter)).toISOString());
   }
-  const { data: relativesData } = await relativesQuery;
+  type LinhaRelatives = {
+    id: string;
+    relative_id: string | null;
+    change_type: string;
+    old_data: unknown;
+    new_data: unknown;
+    user_id: string | null;
+    changed_at: string | null;
+  };
+  let relativesData: LinhaRelatives[] = [];
+  if (termoBusca) {
+    const campos = ['old_data', 'new_data'] as const;
+    const idsRelatives = new Set<string>();
+    for (const campo of campos) {
+      let q = relativesQueryBuilder().select('id').ilike(campo, `%${termoBusca}%`).limit(1000);
+      if (periodFilter !== 'all') {
+        q = q.gte('changed_at', subDays(new Date(), Number(periodFilter)).toISOString());
+      }
+      const { data } = await q;
+      for (const row of data ?? []) idsRelatives.add(String((row as { id: string }).id));
+    }
+    relativesData = (await carregarPorIds(
+      'contact_relatives_audit',
+      'id, relative_id, change_type, old_data, new_data, user_id, changed_at',
+      [...idsRelatives],
+      'changed_at',
+      desdePeriodoFiltro,
+    )) as unknown as LinhaRelatives[];
+    if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
+      relativesData = relativesData.filter((r) => r.change_type === actionFilter);
+    }
+  } else {
+    const { data } = await relativesQuery;
+    relativesData = data ?? [];
+  }
 
-  const relativesEntries: AuditEntry[] = (relativesData || []).map((row) => ({
+  const relativesEntries: AuditEntry[] = relativesData.map((row) => ({
+
     id: `relative-${row.id}`,
     entity_type: 'contact_relatives',
     entity_id: row.relative_id ?? '',
