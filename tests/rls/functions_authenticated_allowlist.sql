@@ -101,6 +101,12 @@ INSERT INTO _definer_auth(sig) VALUES
 -- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_carteira_minhas_empresas()');
+-- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
+-- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
+-- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
+-- pela edge carteira-admin.
+INSERT INTO _definer_auth(sig) VALUES
+  ('carteira_sem_dono_resumo()');
 -- Contatos de empresa reprovada pela IC (20261206231000): helpers de RLS que só respondem sim/não
 -- se o id informado (empresa ou contato) pertence a empresa reprovada.
 INSERT INTO _definer_auth(sig) VALUES
