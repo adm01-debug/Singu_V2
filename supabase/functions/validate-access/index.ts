@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
         country_code: country,
         city,
         user_agent,
+        block_reason: resultado.reason,
         reason: resultado.reason.replace("_blocked", "_not_whitelisted").replace("_indisponivel", "_unavailable"),
       }), "access_blocked_log insert error:");
       return jsonOk({ allowed: false, reason: resultado.reason, message: MENSAGENS_RECUSA[resultado.reason] }, req);
