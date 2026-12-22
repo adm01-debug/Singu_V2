@@ -8415,6 +8415,13 @@
   "src/components/search/voice/usePhaseColors.ts": [
    "src/hooks/useVoiceAgent.ts"
   ],
+  "src/components/security/AccessBlockedLogPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAccessBlockedLog.ts"
+  ],
   "src/components/security/ActiveSessionsDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -9770,6 +9777,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/useAccessBlockedLog.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useAccessSecurity.ts": [
    "src/hooks/useAuth.tsx",
@@ -13982,6 +13993,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/Security.tsx": [
+   "src/components/security/AccessBlockedLogPanel.tsx",
    "src/components/security/CityWhitelistManager.tsx",
    "src/components/security/GeoBlockingManager.tsx",
    "src/components/security/IPRestrictionManager.tsx",
@@ -14578,6 +14590,9 @@
   "supabase/functions/_shared/abm-scoring_test.ts": [
    "supabase/functions/_shared/abm-scoring.ts"
   ],
+  "supabase/functions/_shared/access-gate_test.ts": [
+   "supabase/functions/_shared/auth.ts"
+  ],
   "supabase/functions/_shared/admin-guard.ts": [
    "supabase/functions/_shared/auth.ts"
   ],
@@ -14589,6 +14604,9 @@
   ],
   "supabase/functions/_shared/ai-tool-json_test.ts": [
    "supabase/functions/_shared/ai-tool-json.ts"
+  ],
+  "supabase/functions/_shared/auth.ts": [
+   "supabase/functions/_shared/best-effort-write.ts"
   ],
   "supabase/functions/_shared/auth_test.ts": [
    "supabase/functions/_shared/auth.ts"

@@ -52,6 +52,7 @@
  "shared": [
   "supabase/functions/_shared/abm-scoring.ts",
   "supabase/functions/_shared/abm-scoring_test.ts",
+  "supabase/functions/_shared/access-gate_test.ts",
   "supabase/functions/_shared/admin-guard.ts",
   "supabase/functions/_shared/admin-guard_test.ts",
   "supabase/functions/_shared/ai-gateway-budget_test.ts",
@@ -4154,7 +4155,7 @@
    "nome": "validate-access",
    "entrada": "supabase/functions/validate-access/index.ts",
    "arquivos": 3,
-   "linhas": 258,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -4557,6 +4558,7 @@
   }
  ],
  "chamadas_sem_pasta": [
-  "external-send-message"
+  "external-send-message",
+  "qualquer"
  ]
 }

@@ -5515,6 +5515,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useABM.ts",
+   "src/hooks/useAccessBlockedLog.ts",
    "src/hooks/useAccessibleToast.ts",
    "src/hooks/useAccessSecurity.ts",
    "src/hooks/useAccountChurnPrediction.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 524,
+ "total": 525,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -657,6 +657,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useAccessBlockedLog.ts",
+   "hooks_exportados": [
+    "useAccessBlockedLog"
+   ],
+   "linhas": 64,
+   "dominio": "hooks",
+   "tabelas": [
+    "access_blocked_log"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/security/AccessBlockedLogPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useAccessibleToast.ts",
    "hooks_exportados": [
     "useAccessibleToast"
@@ -1288,7 +1313,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 406,
+   "linhas": 407,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1308,7 +1333,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 427,
+   "usado_por": 428,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",

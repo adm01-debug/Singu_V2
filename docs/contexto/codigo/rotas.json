@@ -28104,6 +28104,7 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAccessBlockedLog",
     "useAccessSecurity",
     "useAllowedIPs",
     "useAuth",
@@ -28126,6 +28127,7 @@
     "useWebAuthn"
    ],
    "hooks_locais": [
+    "useAccessBlockedLog",
     "useAccessSecurity",
     "useAllowedIPs",
     "useAuth",
@@ -28137,6 +28139,7 @@
     "useWebAuthn"
    ],
    "tabelas": [
+    "access_blocked_log",
     "access_security_settings",
     "city_whitelist",
     "error_logs",
@@ -28154,7 +28157,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,

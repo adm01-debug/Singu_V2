@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7",
+  "commit": "f401c9c81453784416032b2b66b03e936d52f5a3",
   "branch": "main",
-  "data_commit": "2026-12-22T17:05:54-03:00",
+  "data_commit": "2026-12-22T17:27:00-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f401c9c",
+    "data": "2026-12-22",
+    "assunto": "fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)"
+   },
    {
     "sha": "cb39f8c",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "9962a00",
     "data": "2026-12-22",
     "assunto": "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)"
-   },
-   {
-    "sha": "7d030e7",
-    "data": "2026-12-22",
-    "assunto": "fix(alertas): aceita tipo automation no CHECK de alerts (BANC-083) (#955)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 163
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5070,
-  "arquivos_codigo": 3086,
-  "linhas_codigo": 535099,
+  "arquivos_total": 5073,
+  "arquivos_codigo": 3089,
+  "linhas_codigo": 535467,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 178,
-  "componentes": 1295,
-  "hooks": 524,
+  "componentes": 1296,
+  "hooks": 525,
   "edge_functions": 121,
   "tabelas": 596,
   "migrations": 1331,
@@ -691,8 +691,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1242,
-   "linhas": 176057
+   "arquivos": 1243,
+   "linhas": 176134
   },
   "src/config": {
    "arquivos": 1,
@@ -711,8 +711,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 696,
-   "linhas": 89724
+   "arquivos": 697,
+   "linhas": 89789
   },
   "src/integrations": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 212,
-   "linhas": 39403
+   "linhas": 39405
   },
   "src/store": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 270,
-   "linhas": 43365
+   "arquivos": 271,
+   "linhas": 43589
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,7 +915,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 59
+  "arquivos_acima_500_linhas": 60
  },
  "todos": [
   {
@@ -996,7 +996,8 @@
    "whatsapp-import"
   ],
   "edges_chamadas_sem_pasta": [
-   "external-send-message"
+   "external-send-message",
+   "qualquer"
   ],
   "tabelas_sem_rls": [
    "audit_log_default",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb39f8c409` · branch `main` · 2026-12-22 20:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f401c9c814` · branch `main` · 2026-12-22 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -901,6 +901,7 @@
 | tabela | tabela `usage_records` usada no código não existe nas migrations/types do repo | `docs/arquivo/functions-prod-only/cost-calculator/index.ts` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
 | tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
+| rls | `access_blocked_log`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useAccessBlockedLog.ts` |
 | rls | `calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
 | rls | `carrier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
 | rls | `company_social_media`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeCadastro.ts` |
@@ -920,8 +921,7 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
-| … +104 linhas — lista completa em `context.json` | | |
+| … +105 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

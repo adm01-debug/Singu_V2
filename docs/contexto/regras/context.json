@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7",
+  "sha": "f401c9c81453784416032b2b66b03e936d52f5a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 20:12 UTC",
-  "files_total": 5176,
-  "code_files": 4642,
-  "code_lines": 650810
+  "generated_at": "2026-12-22 20:27 UTC",
+  "files_total": 5179,
+  "code_files": 4645,
+  "code_lines": 651178
  },
  "version": "1.3.2",
- "facts_hash": "afb622ab59df6e29",
+ "facts_hash": "76617680f5174272",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,8 +275,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1560,
-   ".tsx": 1513,
-   ".ts": 1343,
+   ".tsx": 1514,
+   ".ts": 1345,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -194811,6 +194811,7 @@
     "file": "src/pages/Security.tsx",
     "component": "Security",
     "tables_transitive": [
+     "access_blocked_log",
      "access_security_settings",
      "city_whitelist",
      "error_logs",
@@ -194823,7 +194824,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -195325,6 +195326,7 @@
     "tables": [
      "abm_accounts",
      "abm_buying_committee",
+     "access_blocked_log",
      "deals",
      "interactions"
     ],
@@ -195354,7 +195356,8 @@
     "tables": [
      "abm_accounts",
      "abm_buying_committee",
-     "abm_whitespace_opportunities"
+     "abm_whitespace_opportunities",
+     "access_blocked_log"
     ],
     "env": [
      "DEEPSEEK_API_KEY",
@@ -195383,6 +195386,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "ai_chat_messages",
      "ai_chat_threads",
      "companies",
@@ -195408,7 +195412,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY"
     ],
@@ -195427,7 +195433,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY"
     ],
@@ -195448,7 +195456,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY"
     ],
@@ -195472,6 +195482,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "user_roles"
     ],
     "env": [
@@ -195497,7 +195508,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -195518,6 +195531,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "audit_log"
     ],
     "env": [
@@ -195540,6 +195554,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "behavioral_insight_feedback",
      "contact_analytical_profiles"
     ],
@@ -195566,6 +195581,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "behavioral_profile_regen_queue",
      "system_alerts"
     ],
@@ -195594,6 +195610,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "automation_logs",
      "automation_rules",
@@ -195628,6 +195645,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "validation_queue"
     ],
@@ -195651,7 +195669,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -195672,6 +195692,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "health_alert_settings",
      "health_alerts",
@@ -195707,6 +195728,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contact_relatives",
      "contacts",
      "insights",
@@ -195756,6 +195778,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "contacts",
      "interactions",
@@ -195782,6 +195805,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "commissions",
      "deals",
      "profiles",
@@ -195807,6 +195831,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "connection_anomalies",
      "incoming_webhook_logs",
      "incoming_webhooks"
@@ -195833,6 +195858,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "connection_configs"
     ],
     "env": [
@@ -195855,6 +195881,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "connection_configs",
      "connection_test_logs"
     ],
@@ -195888,6 +195915,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "conversation_analyses",
      "conversation_topics_catalog",
      "interactions",
@@ -195915,6 +195943,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "conversation_analyses"
     ],
     "env": [
@@ -195938,6 +195967,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "conversational_search_cache"
     ],
     "env": [
@@ -195962,7 +195992,9 @@
      "OPTIONS"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -195983,6 +196015,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "companies"
     ],
     "env": [
@@ -196005,6 +196038,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "crm_automation_logs"
     ],
@@ -196028,6 +196062,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "cs_accounts",
      "cs_health_signals"
@@ -196051,7 +196086,9 @@
      "OPTIONS"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -196074,6 +196111,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "deal_room_milestones",
      "deal_room_stakeholders",
      "deal_rooms"
@@ -196099,6 +196137,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "deal_rooms"
     ],
     "env": [
@@ -196121,6 +196160,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "interactions"
     ],
     "env": [
@@ -196148,6 +196188,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "churn_risk_scores",
      "contacts",
      "interactions"
@@ -196172,6 +196213,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "device_login_notifications",
      "user_known_devices"
     ],
@@ -196195,6 +196237,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "disc_analysis_history",
      "disc_communication_logs"
@@ -196223,6 +196266,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "feature_flags"
     ],
     "env": [
@@ -196247,7 +196291,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "ELEVENLABS_API_KEY"
     ],
@@ -196268,7 +196314,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "ELEVENLABS_API_KEY"
     ],
@@ -196290,6 +196338,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "email_finder_results"
     ],
     "env": [
@@ -196315,7 +196364,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "EXTERNAL_SUPABASE_ANON_KEY",
      "EXTERNAL_SUPABASE_URL",
@@ -196339,6 +196390,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "email_thread_summaries",
      "interactions"
     ],
@@ -196363,6 +196415,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "email_verifications"
     ],
@@ -196386,6 +196439,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contacts"
     ],
     "env": [
@@ -196413,6 +196467,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "feature_flags",
      "social_profiles"
     ],
@@ -196437,6 +196492,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "system_alerts",
      "system_health_snapshots"
     ],
@@ -196505,6 +196561,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "feature_flags"
     ],
     "env": [
@@ -196536,6 +196593,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "call_logs",
      "contacts",
      "crm_consent_audit_logs",
@@ -196572,6 +196630,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "external_data_audit_log",
      "query_telemetry"
     ],
@@ -196600,6 +196659,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "ficha360_conversation_summaries"
     ],
     "env": [
@@ -196623,6 +196683,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "feature_flags"
     ],
     "env": [
@@ -196644,6 +196705,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "deal_forecasts",
      "forecast_quota_settings"
     ],
@@ -196670,6 +196732,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "deal_forecasts",
      "forecast_periods"
     ],
@@ -196696,6 +196759,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "deal_forecasts",
      "forecast_periods",
      "forecast_snapshots"
@@ -196719,7 +196783,9 @@
      "OPTIONS"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -196740,6 +196806,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "behavioral_insight_feedback",
      "call_logs",
      "contacts",
@@ -196768,6 +196835,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "insights"
     ],
     "env": [
@@ -196793,6 +196861,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contact_analytical_profiles",
      "contacts",
      "interactions",
@@ -196822,6 +196891,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "document_signatures",
      "document_views"
     ],
@@ -196845,6 +196915,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "companies",
      "connection_configs",
@@ -196882,6 +196953,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "companies",
      "profiles"
     ],
@@ -196907,6 +196979,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "incoming_webhook_dlq",
      "incoming_webhook_logs",
      "incoming_webhook_nonces",
@@ -196932,6 +197005,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "intent_scores",
      "intent_signals"
     ],
@@ -196958,7 +197032,9 @@
      "OPTIONS"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_URL"
     ],
@@ -196980,6 +197056,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "intent_signals",
      "intent_tracking_pixels"
@@ -197004,6 +197081,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "interactions",
      "lead_score_recompute_queue"
     ],
@@ -197031,6 +197109,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "contacts",
      "lead_score_threshold_automations",
@@ -197063,6 +197142,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "intent_signals",
      "interactions",
@@ -197096,6 +197176,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "lux_intelligence",
      "lux_webhook_config"
     ],
@@ -197122,6 +197203,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "lux_intelligence"
     ],
@@ -197145,6 +197227,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "companies",
      "connection_configs",
      "contacts",
@@ -197176,6 +197259,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "interactions",
      "meeting_summaries"
     ],
@@ -197200,6 +197284,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "lead_scores",
      "mql_classifications",
      "mql_criteria"
@@ -197224,6 +197309,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contact_analytical_profiles",
      "contact_next_actions",
      "contacts",
@@ -197256,6 +197342,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "companies",
      "contacts",
      "emotional_states_history",
@@ -197283,6 +197370,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contact_phones",
      "contacts",
      "feature_flags",
@@ -197325,6 +197413,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "interactions"
     ],
     "env": [
@@ -197348,6 +197437,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contact_behavior",
      "contact_objection_scripts",
      "contact_personality",
@@ -197378,6 +197468,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "phone_validations"
     ],
@@ -197401,6 +197492,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "sales_playbooks"
     ],
     "env": [
@@ -197431,6 +197523,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "battle_cards",
      "sales_playbooks"
     ],
@@ -197456,6 +197549,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "behavioral_profile_regen_queue"
     ],
     "env": [
@@ -197483,6 +197577,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "incoming_webhook_dlq",
      "incoming_webhooks"
     ],
@@ -197506,6 +197601,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "custom_reports"
     ],
     "env": [
@@ -197528,6 +197624,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "behavioral_profile_regen_queue"
     ],
     "env": [
@@ -197554,6 +197651,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "deal_forecasts",
      "mql_classifications",
@@ -197580,6 +197678,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "interactions",
      "purchase_history"
@@ -197606,6 +197705,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "semantic_search_cache"
     ],
     "env": [
@@ -197629,6 +197729,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "notification_preferences",
      "notifications",
      "push_subscriptions"
@@ -197653,6 +197754,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "document_signatures"
     ],
     "env": [
@@ -197676,6 +197778,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "sms_campaign_recipients",
      "sms_campaigns",
@@ -197710,6 +197813,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "csat_surveys",
      "whatsapp_instances"
@@ -197738,7 +197842,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "RESEND_API_KEY",
      "RESEND_FROM",
@@ -197760,6 +197866,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "sequence_email_reservations",
      "sequence_enrollments",
@@ -197799,6 +197906,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "sequence_events",
      "sequence_send_log"
     ],
@@ -197825,7 +197933,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -197846,6 +197956,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contact_automation_settings",
      "contact_next_actions",
      "notification_logs",
@@ -197880,6 +197991,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contact_automation_settings",
      "contact_next_actions",
      "contacts",
@@ -197907,6 +198019,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contact_analytical_profiles",
      "contacts",
      "interactions",
@@ -197937,6 +198050,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "notifications",
      "social_life_events",
      "social_profiles",
@@ -197965,6 +198079,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "social_life_events",
      "social_profiles",
      "social_scraping_schedule",
@@ -197993,6 +198108,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "document_signatures"
     ],
     "env": [
@@ -198015,6 +198131,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "contact_predictive_roadmap",
      "contacts",
      "interactions"
@@ -198043,6 +198160,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "products"
     ],
     "env": [
@@ -198070,6 +198188,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "interactions",
      "psychographic_audit_log",
@@ -198100,6 +198219,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "companies",
      "connection_configs",
@@ -198136,6 +198256,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "alerts",
      "contacts",
      "favorite_templates",
@@ -198163,6 +198284,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "sales_team_members"
     ],
     "env": [
@@ -198213,6 +198335,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "validation_queue"
     ],
     "env": [
@@ -198239,7 +198362,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
@@ -198267,7 +198392,9 @@
      "POST?"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY"
     ],
@@ -198288,7 +198415,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "access_blocked_log"
+    ],
     "env": [
      "DEEPSEEK_API_KEY",
      "ELEVENLABS_API_KEY"
@@ -198309,6 +198438,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "interactions",
      "whatsapp_messages"
     ],
@@ -198336,6 +198466,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "interactions",
      "profiles",
@@ -198364,6 +198495,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "companies",
      "contacts",
      "whatsapp_ingestion_logs",
@@ -198395,6 +198527,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "win_loss_insights",
      "win_loss_records"
     ],
@@ -198421,6 +198554,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "access_blocked_log",
      "win_loss_records"
     ],
     "env": [
@@ -198443,6 +198577,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "access_blocked_log",
      "contacts",
      "messages",
      "whatsapp_sync_cursor"
@@ -199891,7 +200026,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1242,
+  "components_count": 1243,
   "hooks": [
    {
     "name": "useContacts",
@@ -200048,6 +200183,10 @@
    {
     "name": "useAIWritingAssistant",
     "file": "src/hooks/useAIWritingAssistant.ts"
+   },
+   {
+    "name": "useAccessBlockedLog",
+    "file": "src/hooks/useAccessBlockedLog.ts"
    },
    {
     "name": "useAccessSecurity",
@@ -205086,8 +205225,8 @@
   },
   {
    "module": "src/components",
-   "files": 1242,
-   "lines": 176057,
+   "files": 1243,
+   "lines": 176134,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -205548,14 +205687,15 @@
   },
   {
    "module": "src/hooks",
-   "files": 696,
-   "lines": 89724,
+   "files": 697,
+   "lines": 89789,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
     "abm_buying_committee",
     "abm_campaigns",
     "abm_whitespace_opportunities",
+    "access_blocked_log",
     "access_security_settings",
     "activities",
     "ai_chat_messages",
@@ -205854,6 +205994,7 @@
     "useABM.ts: AccountTier, AccountStatus, CommitteeRole, WhitespaceType, CampaignType, ABMAccount",
     "useAIApprovals.ts: SuggestedRapportIntel, useAIApprovals",
     "useAIWritingAssistant.ts: MessageType, MessageTone, PersuasionFramework, useAIWritingAssistant",
+    "useAccessBlockedLog.ts: BloqueioDeAcesso, useAccessBlockedLog",
     "useAccessSecurity.ts: useAccessSecurity",
     "useAccessibleToast.ts: useAccessibleToast",
     "useAccountChurnPrediction.ts: AccountChurnRisk, AccountRiskFactor, StakeholderHealthMetrics, ContactRiskSummary, useAccountChurnPrediction",
@@ -205866,8 +206007,7 @@
     "useAiAssistant.ts: ChatThread, ChatMessage, useAiAssistant",
     "useAiGatewayCriticalToast.ts: useAiGatewayCriticalToast",
     "useAiGatewayHealth.ts: AiGatewayFunctionRow, AiGatewayModelRow, AiGatewayActiveAlert, AiGatewayResolvedRow, AiGatewayMttrRow, AiGatewayHeatmapCell",
-    "useAiGatewayPartitionStats.ts: AiGatewayPartitionStat, useAiGatewayPartitionStats",
-    "useAlertasPendentes.ts: LIMITE_LOTE, validarLote, alternarSelecao, ordenarAlertas, useAlertasPendentes, useResolverAlertasEmLote"
+    "useAiGatewayPartitionStats.ts: AiGatewayPartitionStat, useAiGatewayPartitionStats"
    ],
    "docs": [
     "carteiraLoteRegras.ts: Regras puras da fatia \"Carteira em lote e estrutura\". Cada função espelha o que a RPC do banco valida (ou o que ela NÃO valida e, por isso, precisa de regra no front). Sem I/O: testável.",
@@ -205934,6 +206074,7 @@
     "src/hooks/useABM.ts",
     "src/hooks/useAIApprovals.ts",
     "src/hooks/useAIWritingAssistant.ts",
+    "src/hooks/useAccessBlockedLog.ts",
     "src/hooks/useAccessSecurity.ts",
     "src/hooks/useAccessibleToast.ts",
     "src/hooks/useAccountChurnPrediction.ts",
@@ -205986,8 +206127,7 @@
     "src/hooks/useCadenceEnrollments.ts",
     "src/hooks/useCadenciasAutomacoes.ts",
     "src/hooks/useCalcularChurn.ts",
-    "src/hooks/useCalcularClosingScore.ts",
-    "src/hooks/useCampaignRecipients.ts"
+    "src/hooks/useCalcularClosingScore.ts"
    ]
   },
   {
@@ -206192,7 +206332,7 @@
   {
    "module": "src/pages",
    "files": 212,
-   "lines": 39403,
+   "lines": 39405,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -206572,8 +206712,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 270,
-   "lines": 43365,
+   "files": 271,
+   "lines": 43589,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206798,6 +206938,7 @@
    "file_list": [
     "supabase/functions/_shared/abm-scoring.ts",
     "supabase/functions/_shared/abm-scoring_test.ts",
+    "supabase/functions/_shared/access-gate_test.ts",
     "supabase/functions/_shared/admin-guard.ts",
     "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/ai-gateway-budget_test.ts",
@@ -206874,8 +207015,7 @@
     "supabase/functions/_shared/version-guard_test.ts",
     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
     "supabase/functions/_shared/webhook-signature.ts",
-    "supabase/functions/_shared/webhook-signature_test.ts",
-    "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts"
+    "supabase/functions/_shared/webhook-signature_test.ts"
    ]
   },
   {
@@ -207206,7 +207346,14 @@
     ]
    },
    "access_blocked_log": {
+    "select": [
+     "src/hooks/useAccessBlockedLog.ts"
+    ],
+    "update": [
+     "src/hooks/useAccessBlockedLog.ts"
+    ],
     "insert": [
+     "supabase/functions/_shared/auth.ts",
      "supabase/functions/validate-access/index.ts"
     ]
    },
@@ -210927,6 +211074,18 @@
     "product_category",
     "rationale",
     "status",
+    "user_id"
+   ],
+   "access_blocked_log": [
+    "attempted_endpoint",
+    "block_reason",
+    "city",
+    "country_code",
+    "created_at",
+    "id",
+    "ip_address",
+    "is_resolved",
+    "user_agent",
     "user_id"
    ],
    "access_security_settings": [
@@ -224675,6 +224834,14 @@
     "msg": "Usuário não autenticado"
    },
    {
+    "file": "src/hooks/useAccessBlockedLog.ts",
+    "msg": "Erro ao marcar o bloqueio como resolvido."
+   },
+   {
+    "file": "src/hooks/useAccessBlockedLog.ts",
+    "msg": "Não autenticado"
+   },
+   {
     "file": "src/hooks/useAccessSecurity.ts",
     "msg": "Erro ao salvar."
    },
@@ -228728,6 +228895,10 @@
    },
    {
     "file": "src/hooks/useAuth.tsx",
+    "text": "SEGU-063: aqui a validação é só um espelho para o usuário. Toda edge que"
+   },
+   {
+    "file": "src/hooks/useAuth.tsx",
     "text": "o acesso (a EF é passiva e devolve apenas is_new/is_trusted)."
    },
    {
@@ -229633,6 +229804,10 @@
    {
     "file": "src/types/triggers-advanced.ts",
     "text": "Regra pico-fim"
+   },
+   {
+    "file": "supabase/functions/_shared/access-gate_test.ts",
+    "text": "exigir permissao `--allow-env` extra para carregar o arquivo."
    },
    {
     "file": "supabase/functions/_shared/aiGatewayLogger.ts",
@@ -351641,6 +351816,10 @@
     "limit": "500"
    },
    {
+    "file": "src/hooks/useAccessBlockedLog.ts",
+    "limit": "50"
+   },
+   {
     "file": "src/hooks/useActiveAlerts.ts",
     "limit": "0"
    },
@@ -366645,6 +366824,13 @@
   },
   "risky": [
    {
+    "table": "access_blocked_log",
+    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/useAccessBlockedLog.ts"
+    ]
+   },
+   {
     "table": "calendar_events",
     "issue": "acessada do front (2 arquivo(s)) sem RLS (não encontrado)",
     "files": [
@@ -366912,6 +367098,7 @@
    "src/components/relatorios/RelatoriosSalvosCard.tsx",
    "src/lib/relacionamentoDb.ts",
    "src/types/relatoriosSalvos.ts",
+   "supabase/functions/_shared/access-gate_test.ts",
    "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/admin-guard_test.ts",
    "supabase/functions/_shared/ai-gateway-budget_test.ts",
@@ -406349,6 +406536,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`access_blocked_log`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/useAccessBlockedLog.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useAgendaDocumentos.ts",
@@ -432813,6 +433007,13 @@
     "usePhaseColors"
    ]
   },
+  "src/components/security/AccessBlockedLogPanel.tsx": {
+   "path": "src/components/security/AccessBlockedLogPanel.tsx",
+   "lines": 77,
+   "exports": [
+    "function AccessBlockedLogPanel"
+   ]
+  },
   "src/components/security/ActiveSessionsDialog.tsx": {
    "path": "src/components/security/ActiveSessionsDialog.tsx",
    "lines": 111,
@@ -440504,6 +440705,48 @@
     "invoke("
    ]
   },
+  "src/hooks/useAccessBlockedLog.ts": {
+   "path": "src/hooks/useAccessBlockedLog.ts",
+   "lines": 64,
+   "exports": [
+    "interface BloqueioDeAcesso",
+    "function useAccessBlockedLog"
+   ],
+   "tables": [
+    {
+     "table": "access_blocked_log",
+     "op": "select"
+    },
+    {
+     "table": "access_blocked_log",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "access_blocked_log": [
+     "attempted_endpoint",
+     "block_reason",
+     "city",
+     "country_code",
+     "created_at",
+     "id",
+     "ip_address",
+     "is_resolved",
+     "user_agent",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Erro ao marcar o bloqueio como resolvido.",
+    "Não autenticado"
+   ],
+   "hooks": [
+    "useAccessBlockedLog"
+   ],
+   "pagination": [
+    "50"
+   ]
+  },
   "src/hooks/useAccessSecurity.ts": {
    "path": "src/hooks/useAccessSecurity.ts",
    "lines": 59,
@@ -441331,7 +441574,7 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 406,
+   "lines": 407,
    "exports": [
     "function AuthProvider",
     "function useAuth",
@@ -441359,6 +441602,7 @@
     }
    ],
    "rule_comments": [
+    "SEGU-063: aqui a validação é só um espelho para o usuário. Toda edge que",
     "o acesso (a EF é passiva e devolve apenas is_new/is_trusted)."
    ],
    "hooks": [
@@ -474209,7 +474453,7 @@
   },
   "src/pages/Security.tsx": {
    "path": "src/pages/Security.tsx",
-   "lines": 83,
+   "lines": 85,
    "exports": [
     "function Security"
    ]
@@ -477960,6 +478204,14 @@
    "lines": 48,
    "doc": "F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo."
   },
+  "supabase/functions/_shared/access-gate_test.ts": {
+   "path": "supabase/functions/_shared/access-gate_test.ts",
+   "lines": 92,
+   "rule_comments": [
+    "exigir permissao `--allow-env` extra para carregar o arquivo."
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/admin-guard.ts": {
    "path": "supabase/functions/_shared/admin-guard.ts",
    "lines": 55,
@@ -478073,7 +478325,7 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 413,
+   "lines": 544,
    "exports": [
     "function timingSafeStringEqual",
     "const corsHeaders",
@@ -478088,6 +478340,7 @@
     "interface AuthenticatedCaller",
     "function withAuthCaller",
     "function isServiceRoleCaller",
+    "function assertAccessAllowed",
     "function withAuthOrServiceRole",
     "function requireCronCaller",
     "function requireInternalCaller",
@@ -478095,6 +478348,12 @@
     "function guardBody",
     "function requireCronSecretOrAuth",
     "function requireWebhookSecret"
+   ],
+   "tables": [
+    {
+     "table": "access_blocked_log",
+     "op": "insert"
+    }
    ],
    "env": [
     "CRON_SECRET",
@@ -491643,7 +491902,7 @@
   },
   "supabase/functions/validate-access/index.ts": {
    "path": "supabase/functions/validate-access/index.ts",
-   "lines": 97,
+   "lines": 98,
    "tables": [
     {
      "table": "access_security_settings",
@@ -500189,10 +500448,27 @@
   }
  },
  "git": {
-  "sha": "cb39f8c4097b7c86d8f18c3a84af0a12f3e8aea7",
+  "sha": "f401c9c81453784416032b2b66b03e936d52f5a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f401c9c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/components/security/AccessBlockedLogPanel.tsx",
+     "src/hooks/useAccessBlockedLog.ts",
+     "src/hooks/useAuth.tsx",
+     "src/pages/Security.tsx",
+     "supabase/functions/_shared/access-gate_test.ts",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/validate-access/index.ts"
+    ]
+   },
    {
     "sha": "cb39f8c",
     "date": "2026-12-22",
@@ -500520,31 +500796,16 @@
      "docs/dr-drills/2026-12-restore.md",
      "docs/dr-drills/2026-Q2.md"
     ]
-   },
-   {
-    "sha": "0fc9bd7",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)",
-    "files": [
-     "tests/rls/carrier_pracas.sql",
-     "tests/rls/company_regime_tributario.sql",
-     "tests/rls/contato_dados_pessoais.sql",
-     "tests/rls/cooperativa_indicadores_ifdata.sql",
-     "tests/rls/pipeline_summary_contract.sql",
-     "tests/rls/psychographic_matrix.sql",
-     "tests/rls/views_negocio_tabela_viva.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    16
+    17
    ],
    [
     ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
     "src/hooks/useTasks.ts",
@@ -500561,6 +500822,34 @@
    [
     "supabase/functions/_shared/edge-test-harness.ts",
     2
+   ],
+   [
+    "src/components/security/AccessBlockedLogPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAccessBlockedLog.ts",
+    1
+   ],
+   [
+    "src/hooks/useAuth.tsx",
+    1
+   ],
+   [
+    "src/pages/Security.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/access-gate_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/auth.ts",
+    1
+   ],
+   [
+    "supabase/functions/validate-access/index.ts",
+    1
    ],
    [
     "playwright.config.ts",
@@ -500588,34 +500877,6 @@
    ],
    [
     "supabase/functions/mcp-server/index.ts",
-    1
-   ],
-   [
-    "src/components/contact-detail/ContactTasksPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAdiarTarefa.test.tsx",
-    1
-   ],
-   [
-    "src/components/bi/ProfitabilityPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useProfitabilityByContact.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBIAdvanced.ts",
-    1
-   ],
-   [
-    "public/apple-touch-icon.png",
-    1
-   ],
-   [
-    "public/pwa-192x192.png",
     1
    ]
   ]

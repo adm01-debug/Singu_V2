@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb39f8c409` · branch `main` · 2026-12-22 20:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f401c9c814` · branch `main` · 2026-12-22 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5898,6 +5898,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useABM.ts` |
 | 50 | `src/hooks/useABM.ts` |
 | 500 | `src/hooks/useAIApprovals.ts` |
+| 50 | `src/hooks/useAccessBlockedLog.ts` |
 | 0 | `src/hooks/useActiveAlerts.ts` |
 | 50 | `src/hooks/useAgendaDocumentos.ts` |
 | 100 | `src/hooks/useAiAssistant.ts` |
@@ -6147,8 +6148,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| 1 | `src/hooks/commercial/useSocialSync.ts` |
-| … +84 linhas — lista completa em `context.json` | |
+| … +85 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6454,7 +6454,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1108 linhas — lista completa em `context.json` | |
+| … +1110 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7175,6 +7175,7 @@ _nenhum item encontrado_
 | verificado quando a validação (validation_queue) confirmar o endereço. | `src/hooks/useApplyFoundEmail.ts` |
 | 3) Enfileira a validação do endereço. Falha aqui não desfaz o e-mail: | `src/hooks/useApplyFoundEmail.ts` |
 | * Calcula a atribuicao server-side, pela edge `attribution-calculator` (com tracing e limite proprio). */ | `src/hooks/useAttribution.ts` |
+| SEGU-063: aqui a validação é só um espelho para o usuário. Toda edge que | `src/hooks/useAuth.tsx` |
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | A regra é avaliada no backend (`automation-runner`), que aplica as ações, | `src/hooks/useAutomationRules.ts` |
 | MARK-002: a regra casou, mas já rodou para este contato na janela. | `src/hooks/useAutomationRules.ts` |
@@ -7352,5 +7353,4 @@ _nenhum item encontrado_
 | Em prod, persistimos apenas se for aviso importante ou erro | `src/lib/logger.ts` |
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
-| com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
-| … +353 linhas — lista completa em `context.json` | |
+| … +355 linhas — lista completa em `context.json` | |

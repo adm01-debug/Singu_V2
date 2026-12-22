@@ -6,12 +6,12 @@
    "src/pages (157)"
   ],
   "componentes": [
-   "src/components (1100)",
+   "src/components (1101)",
    "src/pages (186)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (496)",
+   "src/hooks (497)",
    "src/components (17)",
    "src/stores (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1295)"
+  ".tsx (1296)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)",
    "fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)",
    "fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)",
    "fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)",
-   "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)",
-   "fix(bi): rentabilidade por contato mostra os negocios reais (#982)"
+   "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)"
   ]
  },
  "pr_template": null,

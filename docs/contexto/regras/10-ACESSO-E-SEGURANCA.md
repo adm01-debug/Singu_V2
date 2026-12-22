@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb39f8c409` · branch `main` · 2026-12-22 20:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f401c9c814` · branch `main` · 2026-12-22 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 591 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 592 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -402,6 +402,7 @@
 - `src/components/relatorios/RelatoriosSalvosCard.tsx`
 - `src/lib/relacionamentoDb.ts`
 - `src/types/relatoriosSalvos.ts`
+- `supabase/functions/_shared/access-gate_test.ts`
 - `supabase/functions/_shared/admin-guard.ts`
 - `supabase/functions/_shared/admin-guard_test.ts`
 - `supabase/functions/_shared/ai-gateway-budget_test.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/evolution-api/index.ts`
 - `supabase/functions/evolution-webhook/helpers.ts`
 - `supabase/functions/evolution-webhook/index.ts`
-- `supabase/functions/external-data/actor-writes_test.ts`
-- … +441 (lista completa em `context.json`)
+- … +442 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -1063,6 +1063,7 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `access_blocked_log` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useAccessBlockedLog.ts` |
 | `calendar_events` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
 | `carrier_qualification_config` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
 | `company_social_media` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeCadastro.ts` |

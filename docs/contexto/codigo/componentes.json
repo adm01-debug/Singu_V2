@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1295,
+ "total": 1296,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -15851,6 +15851,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/AccessBlockedLogPanel.tsx",
+   "exports": [
+    "AccessBlockedLogPanel"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useAccessBlockedLog"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/ActiveSessionsDialog.tsx",
    "exports": [
     "ActiveSessionsDialog"
@@ -17247,7 +17263,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 661,
+   "usado_por": 662,
    "orfao": false
   },
   {
@@ -17262,7 +17278,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 719,
+   "usado_por": 720,
    "orfao": false
   },
   {
@@ -17297,7 +17313,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 744,
+   "usado_por": 745,
    "orfao": false
   },
   {
@@ -18069,7 +18085,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 304,
+   "usado_por": 305,
    "orfao": false
   },
   {
@@ -18648,7 +18664,7 @@
     "RequireAuth"
    ],
    "export_default": null,
-   "linhas": 406,
+   "linhas": 407,
    "dominio": "hooks",
    "hooks_locais": [
     "useAuth",
@@ -18658,7 +18674,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 427,
+   "usado_por": 428,
    "orfao": false
   },
   {
@@ -21590,7 +21606,7 @@
     "Security"
    ],
    "export_default": "Security",
-   "linhas": 83,
+   "linhas": 85,
    "dominio": "pages",
    "hooks_locais": [
     "useIPMaskingPreference"
