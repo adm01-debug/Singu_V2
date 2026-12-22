@@ -1,19 +1,23 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { requireCronSecret, scopedCorsHeaders } from '../_shared/auth.ts';
+import { AI_CHAT_URL, aiKey, aiModel, fetchAI } from '../_shared/fetch-utils.ts';
 import { filtroDepoisDoCursor, mapearMensagens, type Cursor, type ZappContato, type ZappMensagem } from './mapear.ts';
+import { INSTRUCAO_TRIAGEM, lerRespostaTriagem, type RespostaTriagem } from './triagem.ts';
 
 /**
  * Copia o histórico de WhatsApp do Zapp Web (banco próprio) para public.whatsapp_messages do Singu.
- * Cron a cada 3 min (x-cron-secret). Lê por cursor (created_at, id), nunca relê; grava só mensagens
- * de telefones que já são contatos do Singu; reenvio não duplica (índice único + ON CONFLICT).
+ * Cron a cada 3 min (x-cron-secret). Lê por cursor (created_at, id), nunca relê; número que ninguém
+ * conhece vira contato pendente (ou já ligado à empresa); reenvio não duplica (índice único + ON CONFLICT).
  * O trigger trg_enqueue_bpr_whatsapp enfileira o perfil comportamental de cada contato tocado.
- * Depois, roda o DISC de até DISC_POR_EXECUCAO contatos com mensagens longas recebidas.
+ * Depois, a IA sugere o papel de até TRIAGEM_POR_EXECUCAO contatos pendentes e roda o DISC de até
+ * DISC_POR_EXECUCAO contatos com mensagens longas recebidas.
  */
 
 const FONTE = 'zapp-web';
 const LOTE = 1000;
 const LOTE_CONTATOS = 200;
 const DISC_POR_EXECUCAO = 3;
+const TRIAGEM_POR_EXECUCAO = 3;
 
 function json(data: unknown, status: number, cors: Record<string, string>) {
   return new Response(JSON.stringify(data), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -49,6 +53,57 @@ async function rodarDisc(admin: SupabaseClient) {
     else falhas++;
   }
   return { contatos: pendentes.length, ok, falhas };
+}
+
+async function perguntarPapel(trecho: string): Promise<RespostaTriagem | null> {
+  try {
+    const resp = await fetchAI(AI_CHAT_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${aiKey()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: aiModel(),
+        thinking: { type: 'disabled' },
+        response_format: { type: 'json_object' },
+        temperature: 0,
+        max_tokens: 400,
+        messages: [
+          { role: 'system', content: INSTRUCAO_TRIAGEM },
+          { role: 'user', content: trecho },
+        ],
+      }),
+    }, { functionName: 'zapp-triagem-cadastro' });
+    if (!resp.ok) return null;
+    const corpo = await resp.json() as { choices?: Array<{ message?: { content?: unknown } }> };
+    return lerRespostaTriagem(corpo.choices?.[0]?.message?.content);
+  } catch {
+    return null; // tempo esgotado ou rede: triagem_registrar(null) agenda nova tentativa
+  }
+}
+
+/** Papel de quem chegou sozinho. Falha aqui não derruba a cópia das mensagens. */
+async function rodarTriagem(admin: SupabaseClient) {
+  if (!aiKey()) return { ligada: false };
+  const { data, error } = await admin.rpc('triagem_pendentes', { p_limit: TRIAGEM_POR_EXECUCAO });
+  if (error) {
+    // PGRST202: a migration do funil ainda não foi aplicada neste banco.
+    if (error.code !== 'PGRST202') console.error('zapp-messages-sync triagem:', error.code ?? 'erro');
+    return { ligada: false };
+  }
+  const pendentes = (data ?? []) as Array<{ contact_id: string; trecho: string; ate: string }>;
+  const estados = await Promise.all(pendentes.map(async (p) => {
+    const resposta = await perguntarPapel(p.trecho);
+    const { data: estado, error: gravaError } = await admin.rpc('triagem_registrar', {
+      p_contact_id: p.contact_id, p_ia: resposta, p_ate: p.ate,
+    });
+    if (gravaError) console.error('zapp-messages-sync triagem:', gravaError.code ?? 'erro');
+    return gravaError ? 'erro' : (estado as string | null);
+  }));
+  return {
+    ligada: true,
+    contatos: pendentes.length,
+    aplicados: estados.filter((e) => e === 'aplicado').length,
+    sugeridos: estados.filter((e) => e === 'sugerido').length,
+  };
 }
 
 Deno.serve(async (req) => {
@@ -87,7 +142,9 @@ Deno.serve(async (req) => {
     if (msgsError) throw new Error(`mensagens do Zapp: ${msgsError.code ?? 'erro'}`);
 
     const lote = (msgs ?? []) as ZappMensagem[];
-    let ingestao = { recebidas: 0, casadas: 0, inseridas: 0 };
+    let ingestao: { recebidas: number; casadas: number; inseridas: number; contatos_criados?: number } = {
+      recebidas: 0, casadas: 0, inseridas: 0,
+    };
     if (lote.length > 0) {
       const idsContato = [...new Set(lote.map((m) => m.contact_id).filter((id): id is string => Boolean(id)))];
       const contatos = await lerContatosZapp(zapp, idsContato);
@@ -109,8 +166,9 @@ Deno.serve(async (req) => {
       if (salvaError) throw new Error(`salvar cursor: ${salvaError.code ?? 'erro'}`);
     }
 
+    const triagem = await rodarTriagem(admin);
     const disc = await rodarDisc(admin);
-    return json({ ok: true, lidas: lote.length, ...ingestao, disc, alcancou_o_fim: lote.length < LOTE }, 200, cors);
+    return json({ ok: true, lidas: lote.length, ...ingestao, triagem, disc, alcancou_o_fim: lote.length < LOTE }, 200, cors);
   } catch (error) {
     console.error('zapp-messages-sync:', error instanceof Error ? error.message : error);
     return json({ error: 'Falha na sincronização do histórico do Zapp' }, 500, cors);

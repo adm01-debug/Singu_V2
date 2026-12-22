@@ -5,7 +5,7 @@ const owner = "11111111-1111-4111-8111-111111111111";
 export async function withHandler(
   name: string,
   backend: (req: Request) => Response | Promise<Response>,
-  check: (submit: (body: unknown, headers?: Record<string, string>) => Promise<Response>) => Promise<void>,
+  check: (submit: (body: unknown, headers?: Record<string, string>, query?: string) => Promise<Response>) => Promise<void>,
   mockAI = false,
   extraEnv?: (base: string) => Record<string, string>,
 ) {
@@ -18,6 +18,10 @@ export async function withHandler(
     if (path === "/rest/v1/rpc/rate_limit_hit") {
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Kill switch de integracao (integration-flags.ts): o backend falso nao tem a tabela,
+    // e a leitura falhar com "relation does not exist" derrubava o handler no teste.
+    // Flag ausente = integracao ligada (fail-open), entao responder vazio e o estado real.
+    if (path === "/rest/v1/feature_flags" && ["evolution-webhook", "evolution-api", "nurturing-runner"].includes(name)) return Response.json(null);
     return backend(req);
   });
   const base = `http://127.0.0.1:${api.addr.port}`;
@@ -82,7 +86,7 @@ export async function withHandler(
     assertEquals(preflight.ok, true);
     await preflight.body?.cancel();
     let requestId = 0;
-    await check((body, headers = {}) => fetch(endpoint, {
+    await check((body, headers = {}, query = "") => fetch(query ? `${endpoint}?${query}` : endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": `192.0.2.${++requestId}`, ...headers },
       body: JSON.stringify(body),

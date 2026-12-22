@@ -1,5 +1,6 @@
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { filtroDepoisDoCursor, mapearMensagens, type ZappContato, type ZappMensagem } from './mapear.ts';
+import { lerRespostaTriagem } from './triagem.ts';
 
 const base: ZappMensagem = {
   id: '00000000-0000-0000-0000-000000000001', contact_id: 'c1', sender: 'contact', content: 'Olá',
@@ -44,4 +45,25 @@ Deno.test('descarta sem contato, telefone curto ou sem conteúdo', () => {
 Deno.test('mídia sem texto ganha rótulo', () => {
   const [linha] = mapearMensagens([{ ...base, content: null, message_type: 'audio' }], contatos);
   assertEquals(linha.content, '[Áudio]');
+});
+
+Deno.test('triagem: lê o papel e descarta valores fora da lista', () => {
+  assertEquals(
+    lerRespostaTriagem('```json\n{"papeis":["fornecedor","chefe"],"categoria_fornecedor":"gravação","tipo_atuacao":"prestador de serviço","empresa":" Grava Bem ","prova":"faço laser","confianca":"altissima"}\n```'),
+    {
+      papeis: ['fornecedor'], categoria_fornecedor: 'gravação', tipo_atuacao: 'prestador de serviço',
+      empresa: 'Grava Bem', prova: 'faço laser', confianca: 'baixa',
+    },
+  );
+});
+
+Deno.test('triagem: categoria de fornecedor não vaza para cliente', () => {
+  const r = lerRespostaTriagem('{"papeis":["cliente"],"categoria_fornecedor":"revenda","tipo_atuacao":"fabricante","confianca":"alta"}');
+  assertEquals([r?.categoria_fornecedor, r?.tipo_atuacao, r?.confianca], ['', '', 'alta']);
+});
+
+Deno.test('triagem: resposta fora do formato conta como falha', () => {
+  for (const ruim of ['não sei', '[]', '{"papeis":"cliente"}', '{"papeis":["chefe"]}', null]) {
+    assertEquals(lerRespostaTriagem(ruim), null);
+  }
 });

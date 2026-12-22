@@ -5,6 +5,9 @@ import { DollarSign, Users, AlertTriangle } from 'lucide-react';
 import { useProfitabilityByContact } from '@/hooks/useBIAdvanced';
 import { cn } from '@/lib/utils';
 
+const formatarMoeda = (v: number) =>
+  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
+
 function roiColor(score: number): string {
   if (score >= 70) return 'text-emerald-500';
   if (score >= 40) return 'text-warning';
@@ -83,6 +86,8 @@ export const ProfitabilityPanel = React.memo(function ProfitabilityPanel() {
                   <span>{item.interactions} interações</span>
                   <span>·</span>
                   <span>Sentimento: {item.avg_sentiment_score > 0 ? '+' : ''}{item.avg_sentiment_score}%</span>
+                  <span>·</span>
+                  <span>{item.deals_count} negócio{item.deals_count === 1 ? '' : 's'} · {formatarMoeda(item.total_value)}</span>
                 </div>
               </div>
               <div className="w-20">
