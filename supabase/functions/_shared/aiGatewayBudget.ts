@@ -35,9 +35,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  *  Devolve null para service_role/anon, token opaco ou payload sem `sub` uuid. */
 export function userIdFromAuthHeader(auth: string | null | undefined): string | null {
   if (!auth) return null;
-  const match = auth.match(/^Bearer\s+(.+)$/i);
-  if (!match) return null;
-  const parts = match[1].trim().split('.');
+  if (!/^Bearer\s+/i.test(auth)) return null;
+  const parts = auth.trim().slice(7).trim().split('.');
   if (parts.length !== 3) return null;
   try {
     let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');

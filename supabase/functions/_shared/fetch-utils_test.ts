@@ -122,7 +122,7 @@ const OPTS_STUB = { sanitizeOps: false, sanitizeResources: false };
 
 function jwtTeste(payload: Record<string, unknown>): string {
   const enc = (o: unknown) =>
-    btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    btoa(JSON.stringify(o)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
   return `${enc({ alg: "HS256" })}.${enc(payload)}.assinatura`;
 }
 
