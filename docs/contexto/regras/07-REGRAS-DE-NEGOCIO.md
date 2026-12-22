@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c500afe3bb` · branch `main` · 2026-12-22 10:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cffa814eb` · branch `main` · 2026-12-22 10:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -7327,4 +7327,4 @@ _nenhum item encontrado_
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +344 linhas — lista completa em `context.json` | |
+| … +345 linhas — lista completa em `context.json` | |

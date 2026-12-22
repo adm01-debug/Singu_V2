@@ -62301,6 +62301,7 @@
    },
    "usada_no_front": 18,
    "usada_em_edges": [
+    "check-health-alerts",
     "comissoes-gestao",
     "health",
     "health-aggregate",

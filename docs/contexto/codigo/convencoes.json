@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)",
    "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)",
    "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)",
    "feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)",
-   "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)",
-   "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)"
+   "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)"
   ]
  },
  "pr_template": null,

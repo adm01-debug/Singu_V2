@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c500afe3bb33ccd21714538277f24de84d31257a",
+  "sha": "6cffa814eb7031b3b4b096e93cef03b37e24882b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 10:00 UTC",
+  "generated_at": "2026-12-22 10:19 UTC",
   "files_total": 5157,
   "code_files": 4623,
-  "code_lines": 648209
+  "code_lines": 648295
  },
  "version": "1.3.2",
- "facts_hash": "331938c0e36af065",
+ "facts_hash": "5968d9468dc1c372",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -195105,7 +195105,8 @@
      "health_alert_settings",
      "health_alerts",
      "interactions",
-     "notifications"
+     "notifications",
+     "profiles"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -205983,7 +205984,7 @@
   {
    "module": "supabase/functions",
    "files": 266,
-   "lines": 42879,
+   "lines": 42965,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -209128,6 +209129,7 @@
      "src/pages/Configuracoes.tsx",
      "src/pages/Notificacoes.tsx",
      "src/pages/RolesPage.tsx",
+     "supabase/functions/check-health-alerts/index.ts",
      "supabase/functions/comissoes-gestao/index.ts",
      "supabase/functions/health-aggregate/index.ts",
      "supabase/functions/health/index.ts",
@@ -229278,6 +229280,10 @@
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
     "text": "(contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint."
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "text": "Fica fora de `Deno.serve` para não estourar o limite de complexidade do lint."
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -480584,7 +480590,7 @@
   },
   "supabase/functions/check-health-alerts/index.ts": {
    "path": "supabase/functions/check-health-alerts/index.ts",
-   "lines": 397,
+   "lines": 433,
    "tables": [
     {
      "table": "health_alerts",
@@ -480601,6 +480607,10 @@
     {
      "table": "health_alerts",
      "op": "update"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
     },
     {
      "table": "health_alert_settings",
@@ -480631,6 +480641,10 @@
      "id",
      "notified_via",
      "user_id"
+    ],
+    "profiles": [
+     "email",
+     "id"
     ],
     "contacts": [
      "deleted_at",
@@ -480737,6 +480751,7 @@
    "rule_comments": [
     "* Depois que o usuário dispensa um alerta, o mesmo alerta só volta após este prazo. */",
     "(contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint.",
+    "Fica fora de `Deno.serve` para não estourar o limite de complexidade do lint.",
     "Tudo paginado: o PostgREST devolve no máximo 1.000 linhas por consulta. Antes, contatos,"
    ],
    "temporal": [
@@ -480754,7 +480769,7 @@
   },
   "supabase/functions/check-health-alerts/notificacao_test.ts": {
    "path": "supabase/functions/check-health-alerts/notificacao_test.ts",
-   "lines": 88,
+   "lines": 138,
    "side_effects": [
     "notify_on_critical",
     "notify_on_warning"
@@ -498381,10 +498396,20 @@
   }
  },
  "git": {
-  "sha": "c500afe3bb33ccd21714538277f24de84d31257a",
+  "sha": "6cffa814eb7031b3b4b096e93cef03b37e24882b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6cffa81",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)",
+    "files": [
+     "supabase/functions/check-health-alerts/index.ts",
+     "supabase/functions/check-health-alerts/notificacao_test.ts"
+    ]
+   },
    {
     "sha": "c500afe",
     "date": "2026-12-22",
@@ -498740,16 +498765,6 @@
      "docs/resgate-bd-docker/4a66246a9186.sql",
      "docs/resgate-bd-docker/README.md"
     ]
-   },
-   {
-    "sha": "4a5bceb",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): ligação do Hello entra no histórico do cliente (#928)",
-    "files": [
-     "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
-     "tests/rls/ligacao_hello_historico.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -498780,6 +498795,14 @@
    [
     "supabase/functions/ask-crm/index.ts",
     2
+   ],
+   [
+    "supabase/functions/check-health-alerts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-health-alerts/notificacao_test.ts",
+    1
    ],
    [
     "supabase/functions/incoming-webhook/index_test.ts",
@@ -498823,14 +498846,6 @@
    ],
    [
     "supabase/functions/evolution-webhook/index.ts",
-    1
-   ],
-   [
-    "docs/auditoria/PROVA_BRANCHES_20261222.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
     1
    ]
   ]

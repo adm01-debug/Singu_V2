@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c500afe3bb33ccd21714538277f24de84d31257a",
+  "commit": "6cffa814eb7031b3b4b096e93cef03b37e24882b",
   "branch": "main",
-  "data_commit": "2026-12-22T06:39:05-03:00",
+  "data_commit": "2026-12-22T06:46:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6cffa81",
+    "data": "2026-12-22",
+    "assunto": "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)"
+   },
    {
     "sha": "c500afe",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "b922fe0",
     "data": "2026-12-21",
     "assunto": "docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)"
-   },
-   {
-    "sha": "7f58d9f",
-    "data": "2026-12-21",
-    "assunto": "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)"
    }
   ],
-  "arquivos_mudados_7d": 409,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -230,11 +230,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 10
+    "arquivo": "scripts/orphan-modules-baseline.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "scripts/orphan-modules-baseline.json",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 9
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5051,
   "arquivos_codigo": 3070,
-  "linhas_codigo": 533336,
+  "linhas_codigo": 533422,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "supabase/functions": {
    "arquivos": 266,
-   "linhas": 42879
+   "linhas": 42965
   },
   "tailwind.config.ts": {
    "arquivos": 1,

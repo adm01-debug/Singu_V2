@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c500afe3bb33ccd21714538277f24de84d31257a` (2026-12-22T06:39:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6cffa814eb7031b3b4b096e93cef03b37e24882b` (2026-12-22T06:46:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5051 |
 | arquivos_codigo | 3070 |
-| linhas_codigo | 533336 |
+| linhas_codigo | 533422 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -331,7 +331,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation-runner` (verify_jwt=false) — tabelas: automation_rules, contacts, tasks; chamada por 1 arquivo(s) do front, por SQL/cron
 - `bulk-revalidate` — tabelas: contacts, validation_queue; chamada por 1 arquivo(s) do front
 - `carteira-admin` — tabelas: -; chamada por 1 arquivo(s) do front
-- `check-health-alerts` (verify_jwt=false) — tabelas: contacts, health_alert_settings, health_alerts, interactions, notifications; chamada por 1 arquivo(s) do front, por SQL/cron
+- `check-health-alerts` (verify_jwt=false) — tabelas: contacts, health_alert_settings, health_alerts, interactions, notifications, profiles; chamada por 1 arquivo(s) do front, por SQL/cron
 - `check-notifications` (verify_jwt=false) — tabelas: contact_relatives, contacts, insights, interactions, life_events; chamada por 0 arquivo(s) do front, por SQL/cron
 - `clear-must-reset-flag` — tabelas: migration_password_reset_log; chamada por 1 arquivo(s) do front
 - `client-notifications` (verify_jwt=false) — tabelas: alerts, contacts, interactions, life_events, purchase_history; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36662 nós · 59283 arestas · 3835 comunidades · grafo do commit `c500afe3`
-- comunidades maiores: ref_hooks (808), Implementado OK (729) (730), ref_integrations (622), @tanstack/react-query (593), ref_components (553), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_lib (413), Iniciado e parado no meio (360) (360), framer-motion (354), react-router-dom (336), ref_types (316), functions/_shared/auth.ts (312)
+- 36663 nós · 59284 arestas · 3802 comunidades · grafo do commit `6cffa814`
+- comunidades maiores: @tanstack/react-query (807), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_hooks (485), functions/_shared/auth.ts (374), Iniciado e parado no meio (360) (360), ref_types (356), ref_lib (353), framer-motion (327), react-router-dom (324), react (323), date-fns (284)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -551,8 +551,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/atualizacao-2026-12-14/itens.csv (12)
 - docs/RUNBOOK.md (11)
 - tests/rls/functions_authenticated_allowlist.sql (11)
-- src/app/AppRoutes.tsx (10)
 - scripts/orphan-modules-baseline.json (9)
+- src/app/AppRoutes.tsx (9)
 - src/app/lazyPages.tsx (9)
 - src/integrations/supabase/types.ts (9)
 - docs/qa/functions-authenticated-allowlist.md (8)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `6cffa81` fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)
 - 2026-12-22 `c500afe` test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)
 - 2026-12-22 `b87606c` chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)
 - 2026-12-22 `4cbc48b` feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `667b175` chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)
 - 2026-12-22 `e5e2eef` chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)
 - 2026-12-22 `fc9c3bb` fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)
-- 2026-12-22 `d8b94bf` docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

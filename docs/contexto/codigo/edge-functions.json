@@ -640,7 +640,7 @@
    "nome": "check-health-alerts",
    "entrada": "supabase/functions/check-health-alerts/index.ts",
    "arquivos": 4,
-   "linhas": 782,
+   "linhas": 868,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -653,7 +653,8 @@
     "health_alert_settings",
     "health_alerts",
     "interactions",
-    "notifications"
+    "notifications",
+    "profiles"
    ],
    "rpcs": [],
    "env": [
