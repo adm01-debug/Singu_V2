@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 10:27 UTC
+
+- **functions** alterado (6): `public.fn_check_carrier_score_alerts()`, `public.fn_check_supplier_score_alerts()`, `public.form_submissions_link_contact()`, `public.generate_auto_alerts()`, `public.generate_smart_alerts()`, `public.generate_smart_alerts(p_user_id uuid)`
+
 ## 2026-12-21 22:14 UTC
 
 - **functions** adicionado (1): `public.fn_evento_inbox_aplicar_ligacao(p_evento evento_inbox)`

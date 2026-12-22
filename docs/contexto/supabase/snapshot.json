@@ -208864,9 +208864,13 @@
             {
               "file": "supabase/migrations/20260330121942_create_fn_carrier_daily_check.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_carrier_daily_check"
@@ -208938,9 +208942,13 @@
             {
               "file": "supabase/migrations/20260329181512_create_fn_supplier_daily_check.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_supplier_daily_check"
@@ -211805,9 +211813,13 @@
             {
               "file": "supabase/migrations/20261205200000_captura_gera_contato.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -212094,9 +212106,13 @@
             {
               "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "4882:singu-generate-auto-alerts-daily"
           ],
@@ -212731,9 +212747,13 @@
             {
               "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "4881:singu-generate-smart-alerts-daily"
           ],
@@ -212772,9 +212792,13 @@
             {
               "file": "supabase/migrations/20261214000006_cron_geracao_alertas_crm.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "4881:singu-generate-smart-alerts-daily"
           ],
