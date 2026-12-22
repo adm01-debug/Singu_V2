@@ -65,6 +65,9 @@ BEGIN
 END;
 $fn$;
 
+-- Funcao de trigger nao e RPC: anon/authenticated nao devem executa-la.
+REVOKE ALL ON FUNCTION public.evolution_webhook_dlq_touch_updated_at() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS evolution_webhook_dlq_touch ON public.evolution_webhook_dlq;
 CREATE TRIGGER evolution_webhook_dlq_touch
     BEFORE UPDATE ON public.evolution_webhook_dlq
