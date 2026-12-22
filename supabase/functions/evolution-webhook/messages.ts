@@ -113,9 +113,10 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       },
     };
 
-    // EDGE-053: sem UNIQUE em (user_id, instance_name, message_id) o insert não
-    // acusa 23505, então o retry da Evolution criaria mensagem, interação e
-    // transcrição duplicadas. A sondagem antes do insert decide criar x atualizar.
+    // EDGE-053: a unicidade de (user_id, instance_name, message_id) é garantida pelo
+    // índice único whatsapp_messages_user_instance_msg_uidx (20261207090000). A sondagem
+    // antes do insert decide criar x atualizar; dois reenvios simultâneos caem no 23505
+    // e são tratados abaixo como atualização, então interação e transcrição não duplicam.
     const { data: mensagensExistentes, error: probeError } = await supabase
       .from('whatsapp_messages')
       .select('id')
@@ -135,6 +136,9 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       const retry = await atualizarMensagemExistente();
       upsertedMsg = retry.data;
       msgError = retry.error;
+      // Outro reenvio simultâneo inseriu a mesma mensagem: já existe, então não
+      // cria interação nem dispara transcrição de novo.
+      if (!retry.error) mensagemJaExistia = true;
     }
     if (msgError || !upsertedMsg) {
       return jsonResponse({ error: 'Não foi possível confirmar a mensagem no escopo da instância' }, 500);
