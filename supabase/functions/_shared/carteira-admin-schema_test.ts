@@ -32,3 +32,9 @@ Deno.test("modelo de mensagem: tipo e tamanho do conteúdo", () => {
   assertEquals(AcaoSchema.safeParse({ acao: "criar_modelo_mensagem", nome: "Boas-vindas", conteudo: "Olá, tudo bem?", tipo: "whatsapp" }).success, true);
   assertEquals(AcaoSchema.safeParse({ acao: "criar_modelo_mensagem", nome: "Boas-vindas", conteudo: "Olá", tipo: "sms" }).success, false);
 });
+
+Deno.test("materializar empresas sem cadastro e aceita sem parametros", () => {
+  const r = AcaoSchema.safeParse({ acao: "materializar_empresas_sem_cadastro" });
+  assertEquals(r.success, true);
+  assertEquals("limite" in (r.success ? r.data : {}), false);
+});

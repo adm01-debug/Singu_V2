@@ -25,7 +25,7 @@ export type RodizioRpc =
   | 'rodizio_sdr_executar'
   | 'rodizio_sugerir_distribuicao_sem_dono';
 
-/** RPC de leitura da carteira sem dono (A4-002), que também não está nos tipos gerados. */
+/** RPCs de carteira (A4-002) fora dos tipos gerados; a de resumo e chamavel pelo admin no front. */
 export type CarteiraRpc = 'carteira_sem_dono_resumo';
 
 /**
