@@ -18,6 +18,10 @@ export async function withHandler(
     if (path === "/rest/v1/rpc/rate_limit_hit") {
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Kill switch de integracao (integration-flags.ts): o backend falso nao tem a tabela,
+    // e a leitura falhar com "relation does not exist" derrubava o handler no teste.
+    // Flag ausente = integracao ligada (fail-open), entao responder vazio e o estado real.
+    if (path === "/rest/v1/feature_flags" && ["evolution-webhook", "evolution-api", "nurturing-runner"].includes(name)) return Response.json(null);
     return backend(req);
   });
   const base = `http://127.0.0.1:${api.addr.port}`;
