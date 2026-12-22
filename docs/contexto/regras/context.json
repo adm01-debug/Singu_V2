@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23199c093594c49fa2d673948be1cb686b905a24",
+  "sha": "04ac133c2b776f6b913284818e7334a93380514b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 09:22 UTC",
+  "generated_at": "2026-12-22 09:28 UTC",
   "files_total": 5149,
   "code_files": 4616,
-  "code_lines": 646544
+  "code_lines": 646568
  },
  "version": "1.3.2",
- "facts_hash": "ff188a5ad4468b5f",
+ "facts_hash": "6c47401e3cb2ec98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205927,7 +205927,7 @@
   {
    "module": "supabase/functions",
    "files": 264,
-   "lines": 41625,
+   "lines": 41649,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -477383,6 +477383,7 @@
     "function aiKey",
     "function applyAiAuth",
     "function routeToAi",
+    "function detectFunctionName",
     "function fetchScrape",
     "function fetchAPI"
    ],
@@ -477447,7 +477448,7 @@
   },
   "supabase/functions/_shared/fetch-utils_test.ts": {
    "path": "supabase/functions/_shared/fetch-utils_test.ts",
-   "lines": 96,
+   "lines": 120,
    "status_values": [
     {
      "field": "type",
@@ -497918,10 +497919,20 @@
   }
  },
  "git": {
-  "sha": "23199c093594c49fa2d673948be1cb686b905a24",
+  "sha": "04ac133c2b776f6b913284818e7334a93380514b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "04ac133",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)",
+    "files": [
+     "supabase/functions/_shared/fetch-utils.ts",
+     "supabase/functions/_shared/fetch-utils_test.ts"
+    ]
+   },
    {
     "sha": "23199c0",
     "date": "2026-12-22",
@@ -498279,16 +498290,6 @@
      ".github/workflows/fix-jwt-proxies-externas.yml",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "7c49c0a",
-    "date": "2026-12-21",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the minor-and-patch group with 32 updates (#915)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -498303,6 +498304,14 @@
    [
     "supabase/functions/ask-crm/index.ts",
     3
+   ],
+   [
+    "supabase/functions/_shared/fetch-utils.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/fetch-utils_test.ts",
+    2
    ],
    [
     "docs/estado/06_INTEGRACOES.md",
@@ -498338,14 +498347,6 @@
    ],
    [
     "supabase/functions/voice-to-text/index.ts",
-    2
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [

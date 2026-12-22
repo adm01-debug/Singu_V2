@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)",
    "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#959)",
    "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)",
    "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)",
-   "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)",
-   "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)"
+   "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)"
   ]
  },
  "pr_template": null,

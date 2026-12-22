@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "23199c093594c49fa2d673948be1cb686b905a24",
+  "commit": "04ac133c2b776f6b913284818e7334a93380514b",
   "branch": "main",
-  "data_commit": "2026-12-22T05:59:15-03:00",
+  "data_commit": "2026-12-22T06:19:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "04ac133",
+    "data": "2026-12-22",
+    "assunto": "fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)"
+   },
    {
     "sha": "23199c0",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "d2969fa",
     "data": "2026-12-21",
     "assunto": "docs(auditoria): A4-016 tem PR aberta (929) e orfaos medidos (#930)"
-   },
-   {
-    "sha": "ac08239",
-    "data": "2026-12-21",
-    "assunto": "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)"
    }
   ],
   "arquivos_mudados_7d": 396,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 167
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/smart-notify/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "deno.lock",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5043,
   "arquivos_codigo": 3068,
-  "linhas_codigo": 532056,
+  "linhas_codigo": 532080,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "supabase/functions": {
    "arquivos": 264,
-   "linhas": 41625
+   "linhas": 41649
   },
   "tailwind.config.ts": {
    "arquivos": 1,
