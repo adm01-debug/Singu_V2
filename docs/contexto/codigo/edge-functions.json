@@ -192,7 +192,7 @@
    "nome": "abm-whitespace-analyzer",
    "entrada": "supabase/functions/abm-whitespace-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 186,
+   "linhas": 188,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -230,7 +230,7 @@
    "nome": "ai-assistant",
    "entrada": "supabase/functions/ai-assistant/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -269,7 +269,7 @@
    "nome": "ai-email-refine",
    "entrada": "supabase/functions/ai-email-refine/index.ts",
    "arquivos": 1,
-   "linhas": 109,
+   "linhas": 110,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -299,7 +299,7 @@
    "nome": "ai-suggest-mapping",
    "entrada": "supabase/functions/ai-suggest-mapping/index.ts",
    "arquivos": 1,
-   "linhas": 168,
+   "linhas": 169,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -332,7 +332,7 @@
    "nome": "ai-writing-assistant",
    "entrada": "supabase/functions/ai-writing-assistant/index.ts",
    "arquivos": 1,
-   "linhas": 328,
+   "linhas": 329,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -365,7 +365,7 @@
    "nome": "ask-crm",
    "entrada": "supabase/functions/ask-crm/index.ts",
    "arquivos": 3,
-   "linhas": 436,
+   "linhas": 437,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -932,7 +932,7 @@
    "nome": "conversation-analyzer",
    "entrada": "supabase/functions/conversation-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 365,
+   "linhas": 366,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1006,7 +1006,7 @@
    "nome": "conversational-search",
    "entrada": "supabase/functions/conversational-search/index.ts",
    "arquivos": 1,
-   "linhas": 248,
+   "linhas": 249,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1271,7 +1271,7 @@
    "nome": "demand-forecast",
    "entrada": "supabase/functions/demand-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 136,
+   "linhas": 137,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1374,7 +1374,7 @@
    "nome": "disc-analyzer",
    "entrada": "supabase/functions/disc-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 319,
+   "linhas": 320,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1580,7 +1580,7 @@
    "nome": "email-thread-summary",
    "entrada": "supabase/functions/email-thread-summary/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 216,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2008,7 +2008,7 @@
    "nome": "forecast-analyzer",
    "entrada": "supabase/functions/forecast-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 192,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2046,7 +2046,7 @@
    "nome": "forecast-narrative",
    "entrada": "supabase/functions/forecast-narrative/index.ts",
    "arquivos": 1,
-   "linhas": 81,
+   "linhas": 82,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2197,7 +2197,7 @@
    "nome": "generate-insights",
    "entrada": "supabase/functions/generate-insights/index.ts",
    "arquivos": 1,
-   "linhas": 220,
+   "linhas": 221,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2756,7 +2756,7 @@
    "nome": "meeting-summary",
    "entrada": "supabase/functions/meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 239,
+   "linhas": 244,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2952,7 +2952,7 @@
    "nome": "objection-context-summary",
    "entrada": "supabase/functions/objection-context-summary/index.ts",
    "arquivos": 1,
-   "linhas": 223,
+   "linhas": 224,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2986,7 +2986,7 @@
    "nome": "objection-handler",
    "entrada": "supabase/functions/objection-handler/index.ts",
    "arquivos": 1,
-   "linhas": 195,
+   "linhas": 196,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3058,7 +3058,7 @@
    "nome": "playbook-generator",
    "entrada": "supabase/functions/playbook-generator/index.ts",
    "arquivos": 1,
-   "linhas": 158,
+   "linhas": 159,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3744,7 +3744,7 @@
    "nome": "social-behavior-analyzer",
    "entrada": "supabase/functions/social-behavior-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 175,
+   "linhas": 176,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3895,7 +3895,7 @@
    "nome": "suggest-next-action",
    "entrada": "supabase/functions/suggest-next-action/index.ts",
    "arquivos": 1,
-   "linhas": 252,
+   "linhas": 253,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4198,7 +4198,7 @@
    "nome": "visual-search",
    "entrada": "supabase/functions/visual-search/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4236,7 +4236,7 @@
    "nome": "voice-agent",
    "entrada": "supabase/functions/voice-agent/index.ts",
    "arquivos": 1,
-   "linhas": 190,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -4301,7 +4301,7 @@
    "nome": "voice-to-text",
    "entrada": "supabase/functions/voice-to-text/index.ts",
    "arquivos": 1,
-   "linhas": 157,
+   "linhas": 160,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

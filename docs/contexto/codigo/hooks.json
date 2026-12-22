@@ -1036,7 +1036,7 @@
    "hooks_exportados": [
     "useAIWritingAssistant"
    ],
-   "linhas": 109,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4614,7 +4614,7 @@
    "hooks_exportados": [
     "useConversationalSearch"
    ],
-   "linhas": 248,
+   "linhas": 250,
    "dominio": "hooks",
    "tabelas": [
     "companies",
@@ -7134,7 +7134,7 @@
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
-   "linhas": 344,
+   "linhas": 349,
    "dominio": "hooks",
    "tabelas": [
     "deal_forecasts",

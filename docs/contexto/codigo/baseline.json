@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
+  "commit": "78e094fcaaa637ab053142a0ff773a1e221238b7",
   "branch": "main",
-  "data_commit": "2026-12-21T22:34:31-03:00",
+  "data_commit": "2026-12-22T02:28:06Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "78e094f",
+    "data": "2026-12-22",
+    "assunto": "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)"
+   },
+   {
+    "sha": "b922fe0",
+    "data": "2026-12-21",
+    "assunto": "docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)"
+   },
    {
     "sha": "7f58d9f",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "f14038b",
     "data": "2026-12-17",
     "assunto": "fix: tecla ? abre um só guia de atalhos, com a seção \"Nesta página\" (#909)"
-   },
-   {
-    "sha": "048f4ca",
-    "data": "2026-12-17",
-    "assunto": "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)"
-   },
-   {
-    "sha": "bc56ccd",
-    "data": "2026-12-17",
-    "assunto": "feat(navegacao): toda tela existente ganha caminho de menu e o celular espelha o desktop (#901)"
    }
   ],
-  "arquivos_mudados_7d": 353,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -218,12 +218,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "arquivo": "docs/RUNBOOK.md",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 10
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/ask-crm/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5036,
   "arquivos_codigo": 3062,
-  "linhas_codigo": 530447,
+  "linhas_codigo": 530486,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 690,
-   "linhas": 89151
+   "linhas": 89160
   },
   "src/integrations": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 262,
-   "linhas": 40744
+   "linhas": 40774
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)",
+   "docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)",
    "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)",
    "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)",
-   "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)",
-   "fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)"
+   "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)"
   ]
  },
  "pr_template": null,

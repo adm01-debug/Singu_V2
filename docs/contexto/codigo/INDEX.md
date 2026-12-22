@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f58d9f92608d7c6000f01d8b288ae5994b7f20c` (2026-12-21T22:34:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `78e094fcaaa637ab053142a0ff773a1e221238b7` (2026-12-22T02:28:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5036 |
 | arquivos_codigo | 3062 |
-| linhas_codigo | 530447 |
+| linhas_codigo | 530486 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36572 nós · 59124 arestas · 3832 comunidades · grafo do commit `7f58d9f9`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (666), @tanstack/react-query (617), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (451), react (377), Iniciado e parado no meio (360) (360), ref_components (332), framer-motion (326), ref_types (310), date-fns (276), functions/_shared/auth.ts (273)
+- 36573 nós · 59134 arestas · 3795 comunidades · grafo do commit `78e094fc`
+- comunidades maiores: @tanstack/react-query (762), Implementado OK (729) (730), ref_hooks (607), 20261207261000_recupera_funcoes_somente_producao.sql (531), react (438), useAuth (390), ref_lib (375), Iniciado e parado no meio (360) (360), framer-motion (348), ref_components (324), date-fns (319), functions/_shared/auth.ts (310)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -548,8 +548,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - docs/qa/security-definer-audit.md (12)
 - tests/rls/security_definer_hardening.sql (12)
+- docs/RUNBOOK.md (11)
 - tests/rls/functions_authenticated_allowlist.sql (11)
-- docs/RUNBOOK.md (10)
 - package.json (10)
 - src/app/AppRoutes.tsx (10)
 - scripts/orphan-modules-baseline.json (9)
@@ -642,7 +642,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/COMPLETE_SYSTEM_ANALYSIS.md` — 📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM (922 linhas)
 - `docs/DATABASE_ANALYSIS.md` — 📊 Análise Exaustiva do Banco de Dados - RelateIQ (1291 linhas)
 - `docs/DATA_DICTIONARY.md` — SINGU CRM — Dicionário de Dados (112 linhas)
-- `docs/DISASTER_RECOVERY.md` — SINGU CRM — Disaster Recovery Plan (114 linhas)
+- `docs/DISASTER_RECOVERY.md` — SINGU CRM — Disaster Recovery Plan (130 linhas)
 - `docs/EDGE_FUNCTIONS_API.md` — SINGU CRM — Edge Functions API Reference (388 linhas)
 - `docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md` — Fonte única de dados: Produtos (Promo Gifts V4), Empresas/Contatos (Singu V2) e Colaboradores (Depar (182 linhas)
 - `docs/GET_CONTACT_SIDEBAR_BY_PHONE.md` — RPC `get_contact_sidebar_by_phone(p_phone text)` (94 linhas)
@@ -666,8 +666,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PR3_CLOSED_REFERENCE.md` — PR #3 — Fechado como referência histórica (28 linhas)
 - `docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md` — 🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM (883 linhas)
 - `docs/QA_ANALYSIS_REPORT.md` — 📋 Relatório de Análise QA - RelateIQ (377 linhas)
-- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (747 linhas)
-- `docs/SECURITY.md` — SINGU CRM — Política de Segurança (83 linhas)
+- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (758 linhas)
+- `docs/SECURITY.md` — SINGU CRM — Política de Segurança (96 linhas)
 - `docs/SIGNING_KEY_ROTATION.md` — Signing Key Rotation Runbook (79 linhas)
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
 - `docs/TECH_DEBT.md` — 🚩 TECH DEBT BACKLOG — SINGU CRM (46 linhas)
@@ -682,6 +682,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `78e094f` fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)
+- 2026-12-21 `b922fe0` docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)
 - 2026-12-21 `7f58d9f` fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)
 - 2026-12-21 `90d3ef6` fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)
 - 2026-12-21 `6804d38` fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)
@@ -695,8 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `b5d8fca` chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)
 - 2026-12-21 `a3c3341` chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)
 - 2026-12-21 `7c49c0a` chore(deps): bump the minor-and-patch group with 32 updates (#915)
-- 2026-12-21 `593b648` chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)
-- 2026-12-21 `cff1a38` feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

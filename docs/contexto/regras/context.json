@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
+  "sha": "78e094fcaaa637ab053142a0ff773a1e221238b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 02:20 UTC",
+  "generated_at": "2026-12-22 02:45 UTC",
   "files_total": 5142,
   "code_files": 4610,
-  "code_lines": 644861
+  "code_lines": 644900
  },
  "version": "1.3.2",
- "facts_hash": "1dbf552f9feb66aa",
+ "facts_hash": "c2a6aed8060d3014",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -194744,6 +194744,7 @@
      "DEEPSEEK_API_KEY not configured",
      "Lovable AI error: ${response.status}",
      "ai_gateway_rate_limited",
+     "ai_unavailable",
      "insufficient_credits"
     ],
     "side_effects": [],
@@ -197619,6 +197620,7 @@
      "AI gateway error ${resp.status}: ${t}",
      "Créditos esgotados. Adicione créditos no workspace.",
      "DEEPSEEK_API_KEY not configured",
+     "IA indisponível no momento. Tente novamente em alguns minutos.",
      "Rate limit exceeded. Tente novamente em instantes."
     ],
     "side_effects": [],
@@ -204897,7 +204899,7 @@
   {
    "module": "src/hooks",
    "files": 690,
-   "lines": 89151,
+   "lines": 89160,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205920,7 +205922,7 @@
   {
    "module": "supabase/functions",
    "files": 262,
-   "lines": 40744,
+   "lines": 40774,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -224870,10 +224872,6 @@
    },
    {
     "file": "src/hooks/useForecasting.ts",
-    "msg": "Erro: ${parseApiError(e)}"
-   },
-   {
-    "file": "src/hooks/useForecasting.ts",
     "msg": "Não autenticado"
    },
    {
@@ -226642,6 +226640,10 @@
    },
    {
     "file": "supabase/functions/abm-whitespace-analyzer/index.ts",
+    "msg": "ai_unavailable"
+   },
+   {
+    "file": "supabase/functions/abm-whitespace-analyzer/index.ts",
     "msg": "insufficient_credits"
    },
    {
@@ -227151,6 +227153,10 @@
    {
     "file": "supabase/functions/visual-search/index.ts",
     "msg": "DEEPSEEK_API_KEY not configured"
+   },
+   {
+    "file": "supabase/functions/visual-search/index.ts",
+    "msg": "IA indisponível no momento. Tente novamente em alguns minutos."
    },
    {
     "file": "supabase/functions/visual-search/index.ts",
@@ -438323,7 +438329,7 @@
   },
   "src/hooks/useAIWritingAssistant.ts": {
    "path": "src/hooks/useAIWritingAssistant.ts",
-   "lines": 109,
+   "lines": 111,
    "exports": [
     "type MessageType",
     "type MessageTone",
@@ -445911,7 +445917,7 @@
   },
   "src/hooks/useConversationalSearch.ts": {
    "path": "src/hooks/useConversationalSearch.ts",
-   "lines": 248,
+   "lines": 250,
    "exports": [
     "type ConvEntity",
     "interface ConvFilters",
@@ -449975,7 +449981,7 @@
   },
   "src/hooks/useForecasting.ts": {
    "path": "src/hooks/useForecasting.ts",
-   "lines": 344,
+   "lines": 349,
    "exports": [
     "type ForecastCategory",
     "interface ForecastPeriod",
@@ -450094,7 +450100,6 @@
     "forecast-narrative"
    ],
    "errors": [
-    "Erro: ${parseApiError(e)}",
     "Não autenticado",
     "Período de forecast não encontrado"
    ],
@@ -478709,7 +478714,7 @@
   },
   "supabase/functions/abm-whitespace-analyzer/index.ts": {
    "path": "supabase/functions/abm-whitespace-analyzer/index.ts",
-   "lines": 186,
+   "lines": 188,
    "tables": [
     {
      "table": "abm_accounts",
@@ -478742,6 +478747,7 @@
     "DEEPSEEK_API_KEY not configured",
     "Lovable AI error: ${response.status}",
     "ai_gateway_rate_limited",
+    "ai_unavailable",
     "insufficient_credits"
    ],
    "status_values": [
@@ -478820,7 +478826,7 @@
   },
   "supabase/functions/ai-assistant/index.ts": {
    "path": "supabase/functions/ai-assistant/index.ts",
-   "lines": 206,
+   "lines": 207,
    "tables": [
     {
      "table": "ai_chat_threads",
@@ -478923,7 +478929,7 @@
   },
   "supabase/functions/ai-email-refine/index.ts": {
    "path": "supabase/functions/ai-email-refine/index.ts",
-   "lines": 109,
+   "lines": 110,
    "env": [
     "DEEPSEEK_API_KEY"
    ],
@@ -478956,7 +478962,7 @@
   },
   "supabase/functions/ai-suggest-mapping/index.ts": {
    "path": "supabase/functions/ai-suggest-mapping/index.ts",
-   "lines": 168,
+   "lines": 169,
    "env": [
     "DEEPSEEK_API_KEY"
    ],
@@ -478987,7 +478993,7 @@
   },
   "supabase/functions/ai-writing-assistant/index.ts": {
    "path": "supabase/functions/ai-writing-assistant/index.ts",
-   "lines": 328,
+   "lines": 329,
    "env": [
     "DEEPSEEK_API_KEY"
    ],
@@ -479078,7 +479084,7 @@
   },
   "supabase/functions/ask-crm/index.ts": {
    "path": "supabase/functions/ask-crm/index.ts",
-   "lines": 180,
+   "lines": 181,
    "tables": [
     {
      "table": "user_roles",
@@ -480358,7 +480364,7 @@
   },
   "supabase/functions/conversation-analyzer/index.ts": {
    "path": "supabase/functions/conversation-analyzer/index.ts",
-   "lines": 365,
+   "lines": 366,
    "tables": [
     {
      "table": "interactions",
@@ -480840,7 +480846,7 @@
   },
   "supabase/functions/conversational-search/index.ts": {
    "path": "supabase/functions/conversational-search/index.ts",
-   "lines": 248,
+   "lines": 249,
    "tables": [
     {
      "table": "conversational_search_cache",
@@ -481374,7 +481380,7 @@
   },
   "supabase/functions/demand-forecast/index.ts": {
    "path": "supabase/functions/demand-forecast/index.ts",
-   "lines": 136,
+   "lines": 137,
    "tables": [
     {
      "table": "interactions",
@@ -481574,7 +481580,7 @@
   },
   "supabase/functions/disc-analyzer/index.ts": {
    "path": "supabase/functions/disc-analyzer/index.ts",
-   "lines": 319,
+   "lines": 320,
    "tables": [
     {
      "table": "disc_analysis_history",
@@ -481778,7 +481784,7 @@
   },
   "supabase/functions/email-thread-summary/index.ts": {
    "path": "supabase/functions/email-thread-summary/index.ts",
-   "lines": 215,
+   "lines": 216,
    "tables": [
     {
      "table": "interactions",
@@ -483058,7 +483064,7 @@
   },
   "supabase/functions/forecast-analyzer/index.ts": {
    "path": "supabase/functions/forecast-analyzer/index.ts",
-   "lines": 192,
+   "lines": 193,
    "tables": [
     {
      "table": "forecast_quota_settings",
@@ -483173,7 +483179,7 @@
   },
   "supabase/functions/forecast-narrative/index.ts": {
    "path": "supabase/functions/forecast-narrative/index.ts",
-   "lines": 81,
+   "lines": 82,
    "tables": [
     {
      "table": "forecast_periods",
@@ -483495,7 +483501,7 @@
   },
   "supabase/functions/generate-insights/index.ts": {
    "path": "supabase/functions/generate-insights/index.ts",
-   "lines": 220,
+   "lines": 221,
    "tables": [
     {
      "table": "insights",
@@ -485086,7 +485092,7 @@
   },
   "supabase/functions/meeting-summary/index.ts": {
    "path": "supabase/functions/meeting-summary/index.ts",
-   "lines": 239,
+   "lines": 244,
    "tables": [
     {
      "table": "interactions",
@@ -485620,7 +485626,7 @@
   },
   "supabase/functions/objection-context-summary/index.ts": {
    "path": "supabase/functions/objection-context-summary/index.ts",
-   "lines": 223,
+   "lines": 224,
    "tables": [
     {
      "table": "interactions",
@@ -485699,7 +485705,7 @@
   },
   "supabase/functions/objection-handler/index.ts": {
    "path": "supabase/functions/objection-handler/index.ts",
-   "lines": 195,
+   "lines": 196,
    "tables": [
     {
      "table": "contacts",
@@ -485863,7 +485869,7 @@
   },
   "supabase/functions/playbook-generator/index.ts": {
    "path": "supabase/functions/playbook-generator/index.ts",
-   "lines": 158,
+   "lines": 159,
    "tables": [
     {
      "table": "sales_playbooks",
@@ -487656,7 +487662,7 @@
   },
   "supabase/functions/social-behavior-analyzer/index.ts": {
    "path": "supabase/functions/social-behavior-analyzer/index.ts",
-   "lines": 175,
+   "lines": 176,
    "tables": [
     {
      "table": "social_profiles",
@@ -487945,7 +487951,7 @@
   },
   "supabase/functions/suggest-next-action/index.ts": {
    "path": "supabase/functions/suggest-next-action/index.ts",
-   "lines": 252,
+   "lines": 253,
    "tables": [
     {
      "table": "contacts",
@@ -488855,7 +488861,7 @@
   },
   "supabase/functions/visual-search/index.ts": {
    "path": "supabase/functions/visual-search/index.ts",
-   "lines": 206,
+   "lines": 207,
    "rpc": [
     "search_products_semantic"
    ],
@@ -488869,6 +488875,7 @@
     "AI gateway error ${resp.status}: ${t}",
     "Créditos esgotados. Adicione créditos no workspace.",
     "DEEPSEEK_API_KEY not configured",
+    "IA indisponível no momento. Tente novamente em alguns minutos.",
     "Rate limit exceeded. Tente novamente em instantes."
    ],
    "status_values": [
@@ -488965,7 +488972,7 @@
   },
   "supabase/functions/voice-agent/index.ts": {
    "path": "supabase/functions/voice-agent/index.ts",
-   "lines": 190,
+   "lines": 191,
    "env": [
     "DEEPSEEK_API_KEY"
    ],
@@ -489200,7 +489207,7 @@
   },
   "supabase/functions/voice-to-text/index.ts": {
    "path": "supabase/functions/voice-to-text/index.ts",
-   "lines": 157,
+   "lines": 160,
    "tables": [
     {
      "table": "whatsapp_messages",
@@ -497174,10 +497181,57 @@
   }
  },
  "git": {
-  "sha": "7f58d9f92608d7c6000f01d8b288ae5994b7f20c",
+  "sha": "78e094fcaaa637ab053142a0ff773a1e221238b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "78e094f",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)",
+    "files": [
+     "src/hooks/useAIWritingAssistant.ts",
+     "src/hooks/useConversationalSearch.ts",
+     "src/hooks/useForecasting.ts",
+     "supabase/functions/abm-whitespace-analyzer/index.ts",
+     "supabase/functions/ai-assistant/index.ts",
+     "supabase/functions/ai-email-refine/index.ts",
+     "supabase/functions/ai-suggest-mapping/index.ts",
+     "supabase/functions/ai-writing-assistant/index.ts",
+     "supabase/functions/ask-crm/index.ts",
+     "supabase/functions/conversation-analyzer/index.ts",
+     "supabase/functions/conversational-search/index.ts",
+     "supabase/functions/demand-forecast/index.ts",
+     "supabase/functions/disc-analyzer/index.ts",
+     "supabase/functions/email-thread-summary/index.ts",
+     "supabase/functions/forecast-analyzer/index.ts",
+     "supabase/functions/forecast-narrative/index.ts",
+     "supabase/functions/generate-insights/index.ts",
+     "supabase/functions/meeting-summary/index.ts",
+     "supabase/functions/objection-context-summary/index.ts",
+     "supabase/functions/objection-handler/index.ts",
+     "supabase/functions/playbook-generator/index.ts",
+     "supabase/functions/social-behavior-analyzer/index.ts",
+     "supabase/functions/suggest-next-action/index.ts",
+     "supabase/functions/visual-search/index.ts",
+     "supabase/functions/voice-agent/index.ts",
+     "supabase/functions/voice-to-text/index.ts"
+    ]
+   },
+   {
+    "sha": "b922fe0",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)",
+    "files": [
+     "docs/DISASTER_RECOVERY.md",
+     "docs/HOTFIX_PROCEDURE.md",
+     "docs/RUNBOOK.md",
+     "docs/SECURITY.md",
+     "docs/postmortem-template.md"
+    ]
+   },
    {
     "sha": "7f58d9f",
     "date": "2026-12-21",
@@ -497608,42 +497662,39 @@
      "src/lib/tab-utils.ts",
      "src/lib/ux-messages.ts"
     ]
-   },
-   {
-    "sha": "4f6894b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: tela de leads lê os 20 mil leads importados do Bitrix24 (#906)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/components/layout/pageTitles.ts",
-     "src/components/leads/LeadCard.tsx",
-     "src/hooks/__tests__/leads.test.tsx",
-     "src/hooks/useLeads.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Leads.test.tsx",
-     "src/pages/Leads.tsx",
-     "supabase/migrations/20261217030000_indices_da_tela_de_leads.sql"
-    ]
-   },
-   {
-    "sha": "85a75de",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: gráficos do dashboard param de mostrar série fictícia quando não há dado (#907)",
-    "files": [
-     "src/components/dashboard/DashboardCharts.tsx",
-     "src/components/dashboard/__tests__/DashboardCharts.semDados.test.tsx",
-     "src/components/dashboard/charts/ChartDataUtils.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/ask-crm/index.ts",
+    4
+   ],
+   [
+    "supabase/functions/ai-assistant/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/ai-suggest-mapping/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/conversational-search/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/email-thread-summary/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/meeting-summary/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/visual-search/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/voice-to-text/index.ts",
     3
    ],
    [
@@ -497657,6 +497708,10 @@
    [
     "src/pages/EmpresaDetalhe.tsx",
     3
+   ],
+   [
+    "docs/RUNBOOK.md",
+    2
    ],
    [
     "package-lock.json",
@@ -497675,23 +497730,7 @@
     2
    ],
    [
-    "supabase/functions/ai-assistant/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/ai-suggest-mapping/index.ts",
-    2
-   ],
-   [
     "supabase/functions/connection-anomaly-detector/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/conversational-search/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/email-thread-summary/index.ts",
     2
    ],
    [
@@ -497699,27 +497738,11 @@
     2
    ],
    [
-    "supabase/functions/meeting-summary/index.ts",
-    2
-   ],
-   [
     "supabase/functions/smart-reminders/index.ts",
     2
    ],
    [
-    "supabase/functions/visual-search/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/voice-to-text/index.ts",
-    2
-   ],
-   [
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
-    2
-   ],
-   [
-    "scripts/docs/citacoes-baseline.json",
     2
    ]
   ]

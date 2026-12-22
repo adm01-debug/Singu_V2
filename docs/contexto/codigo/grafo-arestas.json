@@ -9753,6 +9753,7 @@
   "src/hooks/useAIWritingAssistant.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useAccessSecurity.ts": [
@@ -10462,6 +10463,7 @@
   "src/hooks/useConversationalSearch.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useCooperativaIndicadores.ts": [

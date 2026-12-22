@@ -729,7 +729,7 @@
   {
    "arquivo": "docs/DISASTER_RECOVERY.md",
    "titulo": "SINGU CRM — Disaster Recovery Plan",
-   "linhas": 114
+   "linhas": 130
   },
   {
    "arquivo": "docs/EDGE_FUNCTIONS_API.md",
@@ -849,12 +849,12 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "SINGU CRM — Runbook Operacional",
-   "linhas": 747
+   "linhas": 758
   },
   {
    "arquivo": "docs/SECURITY.md",
    "titulo": "SINGU CRM — Política de Segurança",
-   "linhas": 83
+   "linhas": 96
   },
   {
    "arquivo": "docs/SIGNING_KEY_ROTATION.md",
