@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DollarSign, Target, MessageSquare, AlertTriangle, Clock, TrendingUp } from 'lucide-react';
 import { useInstantKpis } from '@/hooks/useInstantKpis';
+import { WidgetErrorCard } from '@/components/dashboard/widgets/WidgetErrorCard';
 
 const formatCurrency = (v: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
@@ -18,9 +19,9 @@ const kpiConfig = [
 ];
 
 export const ExecutiveKpisWidget = React.memo(function ExecutiveKpisWidget() {
-  const { data: kpis, isLoading, error } = useInstantKpis();
+  const { data: kpis, isLoading, error, refetch } = useInstantKpis();
 
-  if (error) return null; // Silently degrade — other widgets cover basics
+  if (error) return <WidgetErrorCard title="KPIs Executivos" onRetry={() => void refetch()} />;
   if (isLoading) {
     return (
       <Card>
