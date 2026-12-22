@@ -7,6 +7,7 @@ import { useDISCConversionMetrics } from '@/hooks/useDISCConversionMetrics';
 import { useEdgeFunctionActions } from '@/hooks/useEdgeFunctionActions';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { DISCSemDados } from '@/components/analytics/DISCPanelEmptyStates';
 
 const DISC_COLORS: Record<string, string> = {
   D: 'text-destructive',
@@ -20,6 +21,17 @@ export function DISCConversionMetricsPanel() {
   const { runRFMAnalyzer, loading: actionLoading } = useEdgeFunctionActions();
 
   if (loading) return null;
+
+  // A tabela disc_conversion_metrics nunca é escrita por ninguém: sem dado
+  // agregado a tela precisa dizer onde o DISC aparece de verdade.
+  if (metrics.length === 0) {
+    return (
+      <DISCSemDados
+        titulo="Conversão por Perfil DISC"
+        descricao="Nenhum contato tem perfil comportamental analisado. A conversão por perfil aparece depois que a análise DISC de um contato é gerada (aba DISC do contato ou análise automática das conversas)."
+      />
+    );
+  }
 
   return (
     <Card>
