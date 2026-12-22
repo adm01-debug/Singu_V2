@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e5e2eef31106bfcb5b8e66e2c96b8bf6ec854bd6",
+  "sha": "667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 05:47 UTC",
+  "generated_at": "2026-12-22 06:19 UTC",
   "files_total": 5148,
   "code_files": 4616,
   "code_lines": 646468
@@ -497918,10 +497918,19 @@
   }
  },
  "git": {
-  "sha": "e5e2eef31106bfcb5b8e66e2c96b8bf6ec854bd6",
+  "sha": "667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "667b175",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "e5e2eef",
     "date": "2026-12-22",
@@ -498290,21 +498299,12 @@
      "supabase/functions/evolution-webhook/events.ts",
      "supabase/functions/evolution-webhook/payload.ts"
     ]
-   },
-   {
-    "sha": "23c9cc6",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    6
+    7
    ],
    [
     ".github/workflows/ci.yml",

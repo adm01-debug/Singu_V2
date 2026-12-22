@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)",
    "chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)",
    "fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)",
    "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)",
-   "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)",
-   "docs(dr): marca o drill de 2026-Q2 como não comprovado e aponta a evidência real (INFR-081) (#950)"
+   "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)"
   ]
  },
  "pr_template": null,

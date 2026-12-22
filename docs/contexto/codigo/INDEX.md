@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e5e2eef31106bfcb5b8e66e2c96b8bf6ec854bd6` (2026-12-22T04:13:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3` (2026-12-22T02:48:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -537,7 +537,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36624 nós · 59238 arestas · 3798 comunidades · grafo do commit `e5e2eef3`
+- 36624 nós · 59238 arestas · 3798 comunidades · grafo do commit `667b175e`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (416), sonner (380), ref_lib (379), Iniciado e parado no meio (360) (360), framer-motion (332), ref_integrations (326), functions/_shared/auth.ts (318), react (299), react-router-dom (291), lucide-react (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -550,14 +550,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tests/rls/security_definer_hardening.sql (12)
 - docs/RUNBOOK.md (11)
 - tests/rls/functions_authenticated_allowlist.sql (11)
-- package.json (10)
 - src/app/AppRoutes.tsx (10)
+- docs/auditoria/atualizacao-2026-12-14/itens.csv (9)
+- package.json (9)
 - scripts/orphan-modules-baseline.json (9)
 - src/app/lazyPages.tsx (9)
 - src/integrations/supabase/types.ts (9)
-- docs/auditoria/atualizacao-2026-12-14/itens.csv (8)
 - docs/qa/functions-authenticated-allowlist.md (8)
-- package-lock.json (8)
+- src/components/layout/AppSidebar.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `667b175` chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)
 - 2026-12-22 `e5e2eef` chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)
 - 2026-12-22 `fc9c3bb` fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)
 - 2026-12-22 `d8b94bf` docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `b922fe0` docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)
 - 2026-12-21 `7f58d9f` fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)
 - 2026-12-21 `90d3ef6` fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)
-- 2026-12-21 `6804d38` fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
