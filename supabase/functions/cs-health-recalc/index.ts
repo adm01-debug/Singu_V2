@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, jsonError, jsonOk } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
+import { planejarPatches } from "../_shared/upsert-parcial.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: scopedCorsHeaders(req) });
@@ -96,25 +97,20 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // Split updates to avoid upsert padding lifecycle_stage=null on rows that don't set it
-    const withStage = accountUpdates.filter(r => r.lifecycle_stage !== undefined);
-    const withoutStage = accountUpdates.filter(r => r.lifecycle_stage === undefined);
-
-    const [r1, r2, r3] = await Promise.all([
-      withStage.length > 0
-        ? supabase.from("cs_accounts").upsert(withStage, { onConflict: "id" })
-        : Promise.resolve({ error: null }),
-      withoutStage.length > 0
-        ? supabase.from("cs_accounts").upsert(withoutStage, { onConflict: "id" })
-        : Promise.resolve({ error: null }),
+    // EDGE-033: update por id agrupado por colunas. O upsert com a linha
+    // parcial vira INSERT e o banco recusa com 23502 (user_id/account_name
+    // NOT NULL). `lifecycle_stage` so entra para quem o calculou.
+    const patchesConta = planejarPatches(accountUpdates, ["lifecycle_stage"]);
+    const [contas, r3] = await Promise.all([
+      Promise.all(patchesConta.map((p) => supabase.from("cs_accounts").update(p.valor).in("id", p.ids))),
       alertRows.length > 0
         ? supabase.from("alerts").insert(alertRows)
         : Promise.resolve({ error: null }),
     ]);
-    if (r1.error) console.error("cs_accounts upsert (with stage) failed:", r1.error.message);
-    if (r2.error) console.error("cs_accounts upsert (without stage) failed:", r2.error.message);
+    const erroConta = contas.find((r) => r.error)?.error;
+    if (erroConta) console.error("cs_accounts update failed:", erroConta.message);
     if (r3.error) console.error("alerts insert failed:", r3.error.message);
-    if (r1.error || r2.error) {
+    if (erroConta) {
       return jsonError("Falha ao persistir health score", 500, req);
     }
 

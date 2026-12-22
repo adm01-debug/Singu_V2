@@ -67,6 +67,7 @@ Inclua: status vs quota, principais riscos, recomendações de ação. Tom execu
     if (!aiResp.ok) {
       if (aiResp.status === 429) return jsonError("Rate limit", 429, req);
       if (aiResp.status === 402) return jsonError("Créditos esgotados", 402, req);
+      if (aiResp.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       throw new Error(`AI ${aiResp.status}`);
     }
     const result = await aiResp.json();

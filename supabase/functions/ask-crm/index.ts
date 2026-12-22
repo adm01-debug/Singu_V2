@@ -1,11 +1,11 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { checkAiGatewayBudget } from "../_shared/aiGatewayBudget.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
-import { validarSqlGerado } from "./sql-guard.ts";
+import { validarSqlGerado, TABELAS_DE_INTEGRACAO } from "./sql-guard.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit exceeded for ask-crm." });
 
@@ -13,10 +13,8 @@ const InputSchema = z.object({
   question: z.string().min(3).max(500),
 });
 
-const CONNECTION_TABLES = [
-  "connection_configs", "connection_test_logs", "incoming_webhooks",
-  "incoming_webhook_logs", "connection_quotas", "connection_anomalies", "mcp_tool_calls",
-];
+// Fonte unica: a mesma allowlist que o guard usa para aceitar/recusar a consulta.
+const CONNECTION_TABLES: readonly string[] = TABELAS_DE_INTEGRACAO;
 
 const SYSTEM_PROMPT = `Você é o assistente inteligente do SINGU CRM. O usuário fará perguntas em linguagem natural sobre dados do CRM e integrações.
 
@@ -82,7 +80,7 @@ Deno.serve(async (req) => {
     }
     const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
 
-    const model = openRouterModel();
+    const model = aiModel();
     // Step 1: Generate SQL from question
     const aiResponse = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -104,6 +102,7 @@ Deno.serve(async (req) => {
     if (!aiResponse.ok) {
       if (aiResponse.status === 429) return jsonError("Limite de requisições excedido.", 429, req);
       if (aiResponse.status === 402) return jsonError("Créditos insuficientes.", 402, req);
+      if (aiResponse.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       log.error("AI gateway error", { status: aiResponse.status });
       return jsonError("Erro ao processar pergunta", 500, req);
     }

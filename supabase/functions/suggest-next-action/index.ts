@@ -189,6 +189,7 @@ Com base nestes dados, qual é a melhor próxima ação a ser tomada com este co
     if (!response.ok) {
       if (response.status === 429) return jsonError("Limite de requisições excedido. Tente novamente em alguns minutos.", 429, req);
       if (response.status === 402) return jsonError("Créditos insuficientes. Adicione créditos em Configurações > Workspace > Uso.", 402, req);
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const errorText = await response.text();
       console.error("AI gateway error:", response.status, errorText);
       return jsonError("Erro ao gerar sugestão", 500, req);

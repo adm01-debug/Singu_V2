@@ -1,7 +1,7 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, withAuthOrServiceRole, isServiceRoleCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { z } from "npm:zod@3.23.8";
 
@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
       throw new Error('DEEPSEEK_API_KEY is not configured');
     }
 
-    const model = openRouterModel();
+    const model = aiModel();
     const response = await fetchAI('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -115,6 +115,9 @@ Deno.serve(async (req) => {
       }),
     });
 
+    if (response.status === 503) {
+      return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
+    }
     if (!response.ok) {
       throw new Error(`AI Gateway error: ${response.status}`);
     }

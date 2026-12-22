@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
+import { parseAiError } from '@/lib/errorMessages';
 
 export type MessageType = 'follow_up' | 'introduction' | 'proposal' | 'check_in' | 'thank_you' | 'meeting_request' | 'custom';
 export type MessageTone = 'formal' | 'casual' | 'friendly';
@@ -91,7 +92,8 @@ export function useAIWritingAssistant(): UseAIWritingAssistantResult {
         setSuggestions([]);
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erro ao gerar sugestões';
+      // IA_I-109: sem isto a tela de sugestões mostrava erro cru do provedor.
+      const msg = parseAiError(err);
       setError(msg);
       logger.error('AI Writing Assistant error:', err);
     } finally {

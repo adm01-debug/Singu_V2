@@ -1,6 +1,6 @@
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 
@@ -80,7 +80,7 @@ ${JSON.stringify(example_payload, null, 2)}
 
 Produza o mapeamento JSON conforme instruído.`;
 
-    const model = openRouterModel();
+    const model = aiModel();
     const aiRes = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
@@ -98,6 +98,7 @@ Produza o mapeamento JSON conforme instruído.`;
     if (!aiRes.ok) {
       if (aiRes.status === 429) return jsonError("Rate limit IA. Tente em 1 minuto.", 429, req);
       if (aiRes.status === 402) return jsonError("Créditos IA esgotados.", 402, req);
+      if (aiRes.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       log.error("AI gateway error", { status: aiRes.status, body: await aiRes.text() });
       return jsonError("Erro no gateway IA", 500, req);
     }

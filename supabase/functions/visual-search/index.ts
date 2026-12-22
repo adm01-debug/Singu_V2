@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
-import { fetchAI, openRouterModel } from "../_shared/fetch-utils.ts";
+import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
@@ -22,7 +22,7 @@ async function analyzeImageWithAI(imageDataUrl: string): Promise<{
 }> {
   const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
   if (!apiKey) throw new Error("DEEPSEEK_API_KEY not configured");
-  const model = openRouterModel();
+  const model = aiModel();
 
   const resp = await fetchAI("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
@@ -83,6 +83,7 @@ async function analyzeImageWithAI(imageDataUrl: string): Promise<{
 
   if (resp.status === 429) throw new Error("Rate limit exceeded. Tente novamente em instantes.");
   if (resp.status === 402) throw new Error("Créditos esgotados. Adicione créditos no workspace.");
+  if (resp.status === 503) throw new Error("IA indisponível no momento. Tente novamente em alguns minutos.");
   if (!resp.ok) {
     const t = await resp.text();
     throw new Error(`AI gateway error ${resp.status}: ${t}`);
@@ -196,7 +197,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     console.error("visual-search error:", e);
     const msg = e instanceof Error ? e.message : "Unknown error";
-    const status = e instanceof AiToolJsonError ? 502 : msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : 500;
+    const status = e instanceof AiToolJsonError ? 502 : msg.includes("Rate limit") ? 429 : msg.includes("Créditos") ? 402 : msg.includes("IA indisponível") ? 503 : 500;
     return new Response(JSON.stringify({ error: msg }), {
       status,
       headers: { ...cors, "Content-Type": "application/json" },
