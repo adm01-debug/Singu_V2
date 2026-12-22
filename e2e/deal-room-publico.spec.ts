@@ -27,14 +27,21 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 
 /**
- * Origem do Supabase de PRODUÇÃO, lida das mesmas variáveis que o client usa
- * (src/integrations/supabase/client.ts:6). Serve só para interceptar as chamadas
- * públicas do Deal Room: o CI roda a SPA contra o Supabase de produção e as RPCs
- * do visitante anônimo não podem receber escrita a partir do teste.
+ * Origem do Supabase usada pelo build da SPA. O bundle embute a URL de
+ * build-time (src/integrations/supabase/client.ts:6), então o CI passa
+ * VITE_SUPABASE_URL ao Playwright. Serve para (a) interceptar as chamadas
+ * públicas do Deal Room — o visitante anônimo não pode escrever — e (b) liberar
+ * a origem no CSP do index.html, que sem isso faz o navegador recusar o fetch e
+ * a página fica travada em "Carregando...".
  */
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL ?? '';
 const SUPABASE_ORIGIN = SUPABASE_URL ? new URL(SUPABASE_URL).origin : '';
 const RPC_PUBLICA = `${SUPABASE_ORIGIN}/rest/v1/rpc/get_deal_room_by_token*`;
+
+/** CSP do index.html fixa connect-src no Supabase de produção; quando o build aponta
+ * para outra origem (stub local) ou em teste com mocks, o bypass evita que o
+ * navegador recuse o fetch e deixe a página travada em "Carregando...". */
+test.use({ bypassCSP: true });
 
 const TOKEN_INEXISTENTE = 'e2e-token-inexistente-000000000000';
 const TOKEN_VALIDO = 'e2e-token-publico-valido';
@@ -111,29 +118,31 @@ function corpoJson(req: Request): Record<string, unknown> | null {
   }
 }
 
-const CORS = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS',
+  'content-type': 'application/json',
+};
 
 /**
  * Intercepta o backend público do Deal Room no navegador. Devolve os arrays de
  * chamadas, que são preenchidos à medida que a página as dispara.
  */
 async function mockDealRoom(page: Page, rpcBody: unknown) {
+  if (process.env.E2E_DEBUG === '1') {
+    page.on('request', (r) => console.log('[REQ]', r.method(), r.url()));
+    page.on('console', (m) => console.log('[CONSOLE]', m.type(), m.text().slice(0, 240)));
+  }
   const chamadas = {
     views: [] as Chamada[],
     toggles: [] as Chamada[],
     comments: [] as Chamada[],
   };
 
-  page.on('request', (r) => { if (r.url().includes('54321') || r.url().includes('/rest/v1/rpc')) console.log('[REQ]', r.method(), r.url()); });
-  page.on('console', (m) => console.log('[CONSOLE]', m.type(), m.text().slice(0, 300)));
-  await page.route('**/*', async (route) => {
-    const u = route.request().url();
-    if (u.includes('/rpc/get_deal_room_by_token')) {
-      console.log('[MOCK-ROOM]', u);
-      return route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) });
-    }
-    return route.fallback();
-  });
+  await page.route(RPC_PUBLICA, (route) =>
+    route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) }),
+  );
   await page.route('**/functions/v1/deal-room-buyer-view*', (route) => {
     chamadas.views.push({ body: corpoJson(route.request()) });
     return route.fulfill({
@@ -172,6 +181,7 @@ async function bloquearEscritasDiretas(page: Page): Promise<string[]> {
 }
 
 test.describe('Deal Room público — /dr/:token', () => {
+
   test('token inexistente: visitante anônimo vê link indisponível e não é mandado para o login', async ({ page }) => {
     const escritas = await bloquearEscritasDiretas(page);
     await mockDealRoom(page, null);
