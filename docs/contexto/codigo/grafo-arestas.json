@@ -4797,12 +4797,14 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/widgets/DailySummaryWidget.tsx": [
+   "src/components/dashboard/widgets/WidgetErrorCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDailySummary.ts"
   ],
   "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx": [
+   "src/components/dashboard/widgets/WidgetErrorCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4833,6 +4835,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/widgets/StrategicAccountsWidget.tsx": [
+   "src/components/dashboard/widgets/WidgetErrorCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4840,9 +4843,14 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/widgets/WeeklySummaryWidget.tsx": [
+   "src/components/dashboard/widgets/WidgetErrorCard.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useWeeklySummary.ts"
+  ],
+  "src/components/dashboard/widgets/WidgetErrorCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx"
   ],
   "src/components/data-export/AdvancedDataExporter.tsx": [
    "src/components/ui/button.tsx",
@@ -6107,6 +6115,7 @@
    "src/lib/computeIsolatedFilterCounts.ts"
   ],
   "src/components/interactions/ActivityHeatmapChart.tsx": [
+   "src/components/dashboard/widgets/WidgetErrorCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",

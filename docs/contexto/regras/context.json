@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "baa478c0365c776bb0c0a26a965500dc3c5b72de",
+  "sha": "8d730638425b89dfef3a2330455cd790b4510d6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 11:05 UTC",
-  "files_total": 5158,
-  "code_files": 4624,
-  "code_lines": 648553
+  "generated_at": "2026-12-22 11:47 UTC",
+  "files_total": 5161,
+  "code_files": 4627,
+  "code_lines": 648844
  },
  "version": "1.3.2",
- "facts_hash": "d61614fca77021fe",
+ "facts_hash": "5be5be166ff7e5d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1557,
-   ".tsx": 1505,
+   ".tsx": 1508,
    ".ts": 1336,
    ".mjs": 130,
    ".py": 81,
@@ -199319,7 +199319,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1239,
+  "components_count": 1242,
   "hooks": [
    {
     "name": "useContacts",
@@ -204498,8 +204498,8 @@
   },
   {
    "module": "src/components",
-   "files": 1239,
-   "lines": 175902,
+   "files": 1242,
+   "lines": 176020,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -205429,7 +205429,7 @@
   {
    "module": "src/lib",
    "files": 158,
-   "lines": 12692,
+   "lines": 12865,
    "tables": [
     "activities",
     "audit_log",
@@ -228803,6 +228803,14 @@
    {
     "file": "src/lib/insights/pickTopPassages.ts",
     "text": "* Limite máximo absoluto de passagens retornadas (requisito: até 5). */"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.ts",
+    "text": "filtrada pelo banco. Antes o `limit` era aplicado e só depois o filtro rodava no"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.ts",
+    "text": "cliente: relatório com mais de `limit` linhas saía com total e agrupamento errados"
    },
    {
     "file": "src/pages/Configuracoes.tsx",
@@ -258918,6 +258926,16 @@
     "value": "5"
    },
    {
+    "file": "src/lib/reports/reportEngine.ts",
+    "name": "PAGINA_RELATORIO",
+    "value": "1000"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.ts",
+    "name": "MAX_PAGINAS_RELATORIO",
+    "value": "50"
+   },
+   {
     "file": "src/lib/vendas/xp.ts",
     "name": "DESEMPENHO_MIGRATION",
     "value": "'20261209174600_vendas_desempenho_e_historico_do_negocio'"
@@ -263001,12 +263019,6 @@
     "file": "src/components/search/GlobalSearch.tsx",
     "field": "type",
     "value": "interaction",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/search/GlobalSearch.tsx",
-    "field": "type",
-    "value": "eq",
     "kind": "escreve"
    },
    {
@@ -277748,6 +277760,18 @@
     "body": "return rows.filter(row => filters.every(f => { const v = getValue(row, f.fieldKey); switch (f.operator) { case 'eq': return v == f.value; case 'neq': return v != f.value; case 'gt': return typeof v === 'number' && typeof f.value === 'number' && v > f.value; case 'gte': return typeof v === 'number' && typeof f.value === 'number' && v >= f.value; case 'lt': return typeof v === 'number' && typeof f.value === 'number' && v < f.value; case 'lte': return typeof v === 'number' && typeof f.value === 'nu …"
    },
    {
+    "file": "src/lib/reports/reportEngine.ts",
+    "name": "escaparValorPostgrest",
+    "params": "valor: string",
+    "body": "return valor.replace(/[\\\\%_,()]/g, (ch) => ESCAPE_POSTGREST[ch] ?? ch);"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.ts",
+    "name": "aplicarFiltroNoServidor",
+    "params": "query: FiltroQuery, f: ReportFilter",
+    "body": "const valor = f.value; switch (f.operator) { case 'eq': return valor === null || valor === undefined ? query.is(f.fieldKey, null) : query.eq(f.fieldKey, valor); case 'neq': return valor === null || valor === undefined ? query.not(f.fieldKey, 'is', null) : query.neq(f.fieldKey, valor); case 'gt': case 'gte': case 'lt': case 'lte': return query[f.operator](f.fieldKey, valor as string | number); case 'contains': return query.ilike(f.fieldKey, `%${escaparValorPostgrest(String(valor ?? ''))}%`); case …"
+   },
+   {
     "file": "src/lib/vendas/xp.ts",
     "name": "canaisEmFalta",
     "params": "p: Pick<PainelDesempenho, 'metas' | 'realizado'>",
@@ -285874,6 +285898,14 @@
     "name": "não apresenta falha de consulta como ausência de pendências"
    },
    {
+    "file": "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
+    "name": "widgets do painel — falha visível (A1-005)"
+   },
+   {
+    "file": "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
+    "name": "%s mostra cartão de erro com "
+   },
+   {
     "file": "src/components/enroll/EnrollContactDialog.contract.test.tsx",
     "name": "Inscrição com busca e cache da carteira (dialógo genérico)"
    },
@@ -287244,6 +287276,18 @@
    {
     "file": "src/components/revops/__tests__/BenchmarkConfigForm.exclusao.test.tsx",
     "name": "exclui o benchmark salvo depois da confirmação"
+   },
+   {
+    "file": "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
+    "name": "GlobalSearch — complemento de contatos (FRON-010)"
+   },
+   {
+    "file": "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
+    "name": "consulta vw_search_contacts sem filtro por coluna inexistente"
+   },
+   {
+    "file": "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
+    "name": "registra a falha do complemento em vez de engolir em silêncio"
    },
    {
     "file": "src/components/security/ConfigSecurityActions.test.tsx",
@@ -299532,6 +299576,22 @@
    {
     "file": "src/lib/reports/reportEngine.test.ts",
     "name": "empresa sem endereço devolve undefined em vez de quebrar"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "reportEngine: filtro no servidor e paginacao (FNC-022)"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "manda o filtro para o banco antes do limite em vez de filtrar depois"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "pagina a exportacao inteira quando nao ha limite"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "escapa curinga e separador do PostgREST no texto livre"
    },
    {
     "file": "src/lib/vendas/__tests__/xp.test.ts",
@@ -354217,7 +354277,6 @@
       "escreve:src/components/enroll/EnrollContactDialog.tsx",
       "escreve:src/components/intelligence/CrossRefTab.tsx",
       "escreve:src/components/intelligence/Entity360Tab.tsx",
-      "escreve:src/components/search/GlobalSearch.tsx",
       "escreve:src/components/sequences/SequenceEnrollDialog.tsx",
       "escreve:src/hooks/useApplyFoundEmail.ts",
       "escreve:src/hooks/useAvaliacaoParceiros.ts",
@@ -423406,7 +423465,7 @@
   },
   "src/components/dashboard/widgets/DailySummaryWidget.tsx": {
    "path": "src/components/dashboard/widgets/DailySummaryWidget.tsx",
-   "lines": 79,
+   "lines": 80,
    "exports": [
     "const DailySummaryWidget"
    ],
@@ -423420,7 +423479,7 @@
   },
   "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx": {
    "path": "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx",
-   "lines": 77,
+   "lines": 78,
    "exports": [
     "const ExecutiveKpisWidget"
    ],
@@ -423472,7 +423531,7 @@
   },
   "src/components/dashboard/widgets/StrategicAccountsWidget.tsx": {
    "path": "src/components/dashboard/widgets/StrategicAccountsWidget.tsx",
-   "lines": 106,
+   "lines": 107,
    "exports": [
     "const StrategicAccountsWidget"
    ],
@@ -423486,7 +423545,7 @@
   },
   "src/components/dashboard/widgets/WeeklySummaryWidget.tsx": {
    "path": "src/components/dashboard/widgets/WeeklySummaryWidget.tsx",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "const WeeklySummaryWidget"
    ],
@@ -423496,6 +423555,23 @@
      "params": "v: number",
      "body": ""
     }
+   ]
+  },
+  "src/components/dashboard/widgets/WidgetErrorCard.tsx": {
+   "path": "src/components/dashboard/widgets/WidgetErrorCard.tsx",
+   "lines": 35,
+   "exports": [
+    "function WidgetErrorCard"
+   ]
+  },
+  "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx": {
+   "path": "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "doc": "A1-005: widgets com erro sumiam (return null). Agora precisam mostrar cartão com retry.",
+   "tests": [
+    "widgets do painel — falha visível (A1-005)",
+    "%s mostra cartão de erro com "
    ]
   },
   "src/components/data-export/AdvancedDataExporter.tsx": {
@@ -426052,7 +426128,7 @@
   },
   "src/components/interactions/ActivityHeatmapChart.tsx": {
    "path": "src/components/interactions/ActivityHeatmapChart.tsx",
-   "lines": 124,
+   "lines": 125,
    "exports": [
     "const ActivityHeatmapChart"
    ]
@@ -430956,7 +431032,7 @@
   },
   "src/components/search/GlobalSearch.tsx": {
    "path": "src/components/search/GlobalSearch.tsx",
-   "lines": 634,
+   "lines": 637,
    "exports": [
     "const GlobalSearch"
    ],
@@ -431008,11 +431084,6 @@
     {
      "field": "type",
      "value": "interaction",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "eq",
      "kind": "escreve"
     },
     {
@@ -431296,6 +431367,17 @@
     "default VoiceSearchOverlayConnected"
    ],
    "doc": "VoiceSearchOverlayConnected — Self-contained voice overlay with built-in useVoiceAgent. Lazy-load this component so @elevenlabs/react only loads when voice is activated."
+  },
+  "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx": {
+   "path": "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
+   "lines": 25,
+   "is_test": true,
+   "doc": "FRON-010: o complemento de contatos da busca global mandava filtro `user_id` para `vw_search_contacts`, coluna que a view não tem — o PostgREST devolvia 400, o erro era engolido sem rastro e o complemento nunca funcionou em produção.",
+   "tests": [
+    "GlobalSearch — complemento de contatos (FRON-010)",
+    "consulta vw_search_contacts sem filtro por coluna inexistente",
+    "registra a falha do complemento em vez de engolir em silêncio"
+   ]
   },
   "src/components/search/global-search/SearchLocalGroups.tsx": {
    "path": "src/components/search/global-search/SearchLocalGroups.tsx",
@@ -469278,7 +469360,7 @@
   },
   "src/lib/reports/reportEngine.test.ts": {
    "path": "src/lib/reports/reportEngine.test.ts",
-   "lines": 50,
+   "lines": 132,
    "is_test": true,
    "tests": [
     "reportEngine: colunas existem em produção",
@@ -469286,12 +469368,16 @@
     "oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento",
     "os selects de empresa embutida pedem nome_crm, nunca name",
     "cidade e estado do contato vêm de company_addresses",
-    "empresa sem endereço devolve undefined em vez de quebrar"
+    "empresa sem endereço devolve undefined em vez de quebrar",
+    "reportEngine: filtro no servidor e paginacao (FNC-022)",
+    "manda o filtro para o banco antes do limite em vez de filtrar depois",
+    "pagina a exportacao inteira quando nao ha limite",
+    "escapa curinga e separador do PostgREST no texto livre"
    ]
   },
   "src/lib/reports/reportEngine.ts": {
    "path": "src/lib/reports/reportEngine.ts",
-   "lines": 264,
+   "lines": 355,
    "exports": [
     "type EntityKey",
     "type FieldType",
@@ -469307,6 +469393,10 @@
     "function applyFilters",
     "function aggregate",
     "interface ReportResult",
+    "function escaparValorPostgrest",
+    "function aplicarFiltroNoServidor",
+    "interface FiltroQuery",
+    "const PAGINA_RELATORIO",
     "function runReport",
     "function exportToCsv",
     "function downloadCsv"
@@ -469327,6 +469417,16 @@
     {
      "name": "AggregationFn",
      "values": "count | sum | avg | min | max"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAGINA_RELATORIO",
+     "value": "1000"
+    },
+    {
+     "name": "MAX_PAGINAS_RELATORIO",
+     "value": "50"
     }
    ],
    "status_values": [
@@ -469526,12 +469626,26 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "filtrada pelo banco. Antes o `limit` era aplicado e só depois o filtro rodava no",
+    "cliente: relatório com mais de `limit` linhas saía com total e agrupamento errados"
+   ],
    "doc": "Report Engine — motor de relatórios customizáveis. Define entidades, campos disponíveis, operadores de filtro, agregações e fornece executores que rodam a query no Supabase + agregam client-side.",
    "calc_fns": [
     {
      "name": "applyFilters",
      "params": "rows: Record<string, unknown>[], filters: ReportFilter[]",
      "body": "return rows.filter(row => filters.every(f => { const v = getValue(row, f.fieldKey); switch (f.operator) { case 'eq': return v == f.value; case 'neq': return v != f.value; case 'gt': return typeof v === 'number' && typeof f.value === 'number' && v > f.value; case 'gte': return typeof v === 'number' && typeof f.value === 'number' && v >= f.value; case 'lt': return typeof v === 'number' && typeof f.value === 'number' && v < f.value; case 'lte': return typeof v === 'number' && typeof f.value === 'nu …"
+    },
+    {
+     "name": "escaparValorPostgrest",
+     "params": "valor: string",
+     "body": "return valor.replace(/[\\\\%_,()]/g, (ch) => ESCAPE_POSTGREST[ch] ?? ch);"
+    },
+    {
+     "name": "aplicarFiltroNoServidor",
+     "params": "query: FiltroQuery, f: ReportFilter",
+     "body": "const valor = f.value; switch (f.operator) { case 'eq': return valor === null || valor === undefined ? query.is(f.fieldKey, null) : query.eq(f.fieldKey, valor); case 'neq': return valor === null || valor === undefined ? query.not(f.fieldKey, 'is', null) : query.neq(f.fieldKey, valor); case 'gt': case 'gte': case 'lt': case 'lte': return query[f.operator](f.fieldKey, valor as string | number); case 'contains': return query.ilike(f.fieldKey, `%${escaparValorPostgrest(String(valor ?? ''))}%`); case …"
     }
    ]
   },
@@ -498472,10 +498586,48 @@
   }
  },
  "git": {
-  "sha": "baa478c0365c776bb0c0a26a965500dc3c5b72de",
+  "sha": "8d730638425b89dfef3a2330455cd790b4510d6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8d73063",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(a1-005): widget do painel que falha aparece como falha (#976)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/components/dashboard/widgets/DailySummaryWidget.tsx",
+     "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx",
+     "src/components/dashboard/widgets/StrategicAccountsWidget.tsx",
+     "src/components/dashboard/widgets/WeeklySummaryWidget.tsx",
+     "src/components/dashboard/widgets/WidgetErrorCard.tsx",
+     "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
+     "src/components/interactions/ActivityHeatmapChart.tsx"
+    ]
+   },
+   {
+    "sha": "8fe7d0d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/components/search/GlobalSearch.tsx",
+     "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx"
+    ]
+   },
+   {
+    "sha": "439eb56",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/lib/reports/reportEngine.test.ts",
+     "src/lib/reports/reportEngine.ts"
+    ]
+   },
    {
     "sha": "baa478c",
     "date": "2026-12-22",
@@ -498798,60 +498950,23 @@
      "docs/SECURITY.md",
      "docs/postmortem-template.md"
     ]
-   },
-   {
-    "sha": "7f58d9f",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(ask-crm): consulta só lê tabelas da allowlist e testa a recusa (INFR-034) (#939)",
-    "files": [
-     "supabase/functions/ask-crm/index.ts",
-     "supabase/functions/ask-crm/sql-guard.ts",
-     "supabase/functions/ask-crm/sql-guard_test.ts"
-    ]
-   },
-   {
-    "sha": "90d3ef6",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/edge-types-contract_test.ts",
-     "supabase/functions/nurturing-runner/index.ts",
-     "supabase/functions/nurturing-runner/pausa_test.ts"
-    ]
-   },
-   {
-    "sha": "6804d38",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    9
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
+    12
    ],
    [
     "src/hooks/useForecasting.ts",
     2
    ],
    [
-    "supabase/functions/_shared/edge-test-harness.ts",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    "supabase/functions/nurturing-runner/index.ts",
+    "supabase/functions/_shared/edge-test-harness.ts",
     2
    ],
    [
@@ -498863,8 +498978,48 @@
     2
    ],
    [
-    "supabase/functions/ask-crm/index.ts",
-    2
+    "src/components/dashboard/widgets/DailySummaryWidget.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/widgets/StrategicAccountsWidget.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/widgets/WeeklySummaryWidget.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/widgets/WidgetErrorCard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
+    1
+   ],
+   [
+    "src/components/interactions/ActivityHeatmapChart.tsx",
+    1
+   ],
+   [
+    "src/components/search/GlobalSearch.tsx",
+    1
+   ],
+   [
+    "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
+    1
+   ],
+   [
+    "src/lib/reports/reportEngine.test.ts",
+    1
+   ],
+   [
+    "src/lib/reports/reportEngine.ts",
+    1
    ],
    [
     "src/pages/RolePermissionsPage.tsx",
@@ -498876,42 +499031,6 @@
    ],
    [
     "supabase/functions/check-health-alerts/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-health-alerts/notificacao_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/incoming-webhook/index_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/mcp-server/index_test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
-    1
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    1
-   ],
-   [
-    "src/pages/MarketingFormDetail.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
-    1
-   ],
-   [
-    "tests/rls/form_nurturing_enroll.sql",
-    1
-   ],
-   [
-    "tests/rls/security_definer_hardening.sql",
     1
    ]
   ]

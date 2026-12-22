@@ -6,7 +6,7 @@
    "src/pages (157)"
   ],
   "componentes": [
-   "src/components (1099)",
+   "src/components (1100)",
    "src/pages (185)",
    "src/app (4)"
   ],
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (270)",
+   "co-localizado (__tests__) (272)",
    "co-localizado (*.test) (180)",
    "outro (38)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1293)"
+  ".tsx (1294)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a1-005): widget do painel que falha aparece como falha (#976)",
+   "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)",
+   "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)",
    "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)",
-   "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)",
-   "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)",
-   "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)",
-   "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)"
+   "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)"
   ]
  },
  "pr_template": null,

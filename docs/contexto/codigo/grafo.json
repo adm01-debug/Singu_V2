@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2549,
- "arestas": 11152,
+ "nos": 2550,
+ "arestas": 11159,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 743
+   "importado_por": 744
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 718
+   "importado_por": 719
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -321,7 +321,7 @@
   {
    "modulo": "components/dashboard",
    "depende_de": 13,
-   "importado_por": 10
+   "importado_por": 11
   },
   {
    "modulo": "components/layout",
@@ -374,14 +374,14 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/interactions",
+   "depende_de": 9,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/triggers",
    "depende_de": 7,
    "importado_por": 5
-  },
-  {
-   "modulo": "components/crm",
-   "depende_de": 7,
-   "importado_por": 4
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "baa478c0365c776bb0c0a26a965500dc3c5b72de",
+  "commit": "8d730638425b89dfef3a2330455cd790b4510d6d",
   "branch": "main",
-  "data_commit": "2026-12-22T07:52:22-03:00",
+  "data_commit": "2026-12-22T08:38:17-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d73063",
+    "data": "2026-12-22",
+    "assunto": "fix(a1-005): widget do painel que falha aparece como falha (#976)"
+   },
+   {
+    "sha": "8fe7d0d",
+    "data": "2026-12-22",
+    "assunto": "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)"
+   },
+   {
+    "sha": "439eb56",
+    "data": "2026-12-22",
+    "assunto": "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)"
+   },
    {
     "sha": "baa478c",
     "data": "2026-12-22",
@@ -116,24 +131,9 @@
     "sha": "6c531c8",
     "data": "2026-12-22",
     "assunto": "feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)"
-   },
-   {
-    "sha": "2d0d184",
-    "data": "2026-12-22",
-    "assunto": "test(seguranca): prova isolamento de tenant no mcp-server (INFR-033) (#944)"
-   },
-   {
-    "sha": "875eba1",
-    "data": "2026-12-22",
-    "assunto": "docs(adr): revisa decisões frente ao estado atual e marca ADR-005 como superada (INFR-094) (#945)"
-   },
-   {
-    "sha": "130acf8",
-    "data": "2026-12-22",
-    "assunto": "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 422,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 167
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 63
+    "mudancas": 69
    },
    {
     "pasta": "src/components/crm",
@@ -199,7 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 24
+    "mudancas": 21
+   },
+   {
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -208,10 +212,6 @@
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 16
-   },
-   {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5052,
-  "arquivos_codigo": 3071,
-  "linhas_codigo": 533680,
+  "arquivos_total": 5055,
+  "arquivos_codigo": 3074,
+  "linhas_codigo": 533971,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 178,
-  "componentes": 1293,
+  "componentes": 1294,
   "hooks": 523,
   "edge_functions": 121,
   "tabelas": 595,
   "migrations": 1329,
   "cron_jobs": 66,
-  "testes": 525,
+  "testes": 527,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -691,8 +691,8 @@
    "linhas": 1013
   },
   "src/components": {
-   "arquivos": 1239,
-   "linhas": 175902
+   "arquivos": 1242,
+   "linhas": 176020
   },
   "src/config": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "src/lib": {
    "arquivos": 158,
-   "linhas": 12692
+   "linhas": 12865
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -901,12 +901,12 @@
    "linhas": 640
   },
   {
-   "arquivo": "src/components/forms/InteractionForm.tsx",
-   "linhas": 635
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "linhas": 637
   },
   {
-   "arquivo": "src/components/search/GlobalSearch.tsx",
-   "linhas": 634
+   "arquivo": "src/components/forms/InteractionForm.tsx",
+   "linhas": 635
   }
  ],
  "qualidade": {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1293,
+ "total": 1294,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -8808,7 +8808,7 @@
     "DailySummaryWidget"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 80,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDailySummary"
@@ -8824,7 +8824,7 @@
     "ExecutiveKpisWidget"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 78,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useInstantKpis"
@@ -8891,7 +8891,7 @@
     "StrategicAccountsWidget"
    ],
    "export_default": "StrategicAccountsWidget",
-   "linhas": 106,
+   "linhas": 107,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useStrategicAccounts"
@@ -8907,7 +8907,7 @@
     "WeeklySummaryWidget"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useWeeklySummary"
@@ -8915,6 +8915,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/widgets/WidgetErrorCard.tsx",
+   "exports": [
+    "WidgetErrorCard"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -11603,7 +11617,7 @@
     "ActivityHeatmapChart"
    ],
    "export_default": "ActivityHeatmapChart",
-   "linhas": 124,
+   "linhas": 125,
    "dominio": "components/interactions",
    "hooks_locais": [
     "useActivityHeatmap"
@@ -15695,7 +15709,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 634,
+   "linhas": 637,
    "dominio": "components/search",
    "hooks_locais": [
     "useAuth",
@@ -17247,7 +17261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 717,
+   "usado_por": 718,
    "orfao": false
   },
   {
@@ -17282,7 +17296,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 743,
+   "usado_por": 744,
    "orfao": false
   },
   {

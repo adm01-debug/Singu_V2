@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `baa478c036` · branch `main` · 2026-12-22 11:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d73063842` · branch `main` · 2026-12-22 11:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1712,7 +1712,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `empathy` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `enroll_in_sequence` | compara, escreve | `src/components/automation/AutomationTemplates.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
 | `type` | `enum` | escreve | `src/lib/reports/reportEngine.ts` |
-| `type` | `eq` | compara, escreve | `src/components/contact-detail/ContactBehavioralTab.tsx`<br>`src/components/contact-detail/ContactCommercialTab.tsx`<br>`src/components/contact-detail/DuplicateManagementPanel.tsx`<br>`src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx`<br>`src/components/contacts/ExternalContactLookupDialog.tsx`<br>… +72 |
+| `type` | `eq` | compara, escreve | `src/components/contact-detail/ContactBehavioralTab.tsx`<br>`src/components/contact-detail/ContactCommercialTab.tsx`<br>`src/components/contact-detail/DuplicateManagementPanel.tsx`<br>`src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx`<br>`src/components/contacts/ExternalContactLookupDialog.tsx`<br>… +71 |
 | `type` | `error` | compara | `src/lib/queryErrorReporter.ts` |
 | `type` | `error_budget_100` | escreve | `supabase/functions/error-budget/index.ts` |
 | `type` | `error_budget_50` | escreve | `supabase/functions/error-budget/index.ts` |
@@ -4762,6 +4762,14 @@ _nenhum item encontrado_
   ```
   return rows.filter(row => filters.every(f => { const v = getValue(row, f.fieldKey); switch (f.operator) { case 'eq': return v == f.value; case 'neq': return v != f.value; case 'gt': return typeof v === 'number' && typeof f.value === 'number' && v > f.value; case 'gte': return typeof v === 'number' && typeof f.value === 'number' && v >= f.value; case 'lt': return typeof v === 'number' && typeof f.value === 'number' && v < f.value; case 'lte': return typeof v === 'number' && typeof f.value === 'nu …
   ```
+- **escaparValorPostgrest(valor: string)** — `src/lib/reports/reportEngine.ts`
+  ```
+  return valor.replace(/[\\%_,()]/g, (ch) => ESCAPE_POSTGREST[ch] ?? ch);
+  ```
+- **aplicarFiltroNoServidor(query: FiltroQuery, f: ReportFilter)** — `src/lib/reports/reportEngine.ts`
+  ```
+  const valor = f.value; switch (f.operator) { case 'eq': return valor === null || valor === undefined ? query.is(f.fieldKey, null) : query.eq(f.fieldKey, valor); case 'neq': return valor === null || valor === undefined ? query.not(f.fieldKey, 'is', null) : query.neq(f.fieldKey, valor); case 'gt': case 'gte': case 'lt': case 'lte': return query[f.operator](f.fieldKey, valor as string | number); case 'contains': return query.ilike(f.fieldKey, `%${escaparValorPostgrest(String(valor ?? ''))}%`); case …
+  ```
 - **canaisEmFalta(p: Pick<PainelDesempenho, 'metas' | 'realizado'>)** — `src/lib/vendas/xp.ts`
   ```
   return CANAIS .filter((c) => p.metas[c] > 0 && p.realizado[c] < p.metas[c]) .sort((a, b) => (p.metas[b] - p.realizado[b]) - (p.metas[a] - p.realizado[a]));
@@ -5499,6 +5507,8 @@ _nenhum item encontrado_
 | `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
 | `DEFAULT_EXCERPT_PRESET` | `"medium"` | `src/lib/insights/excerptWindow.ts` |
 | `MAX_TOTAL_CAP` | `5` | `src/lib/insights/pickTopPassages.ts` |
+| `PAGINA_RELATORIO` | `1000` | `src/lib/reports/reportEngine.ts` |
+| `MAX_PAGINAS_RELATORIO` | `50` | `src/lib/reports/reportEngine.ts` |
 | `DESEMPENHO_MIGRATION` | `'20261209174600_vendas_desempenho_e_historico_do_negocio'` | `src/lib/vendas/xp.ts` |
 | `NIVEL_MAXIMO` | `100` | `src/lib/vendas/xp.ts` |
 | `META_MAXIMA` | `500` | `src/lib/vendas/xp.ts` |
@@ -5513,9 +5523,7 @@ _nenhum item encontrado_
 | `SMS_LIMIT` | `160` | `src/pages/SmsMarketing.tsx` |
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
-| `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
-| `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| … +119 linhas — lista completa em `context.json` | | |
+| … +121 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6481,7 +6489,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5373 testes em 481 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5382 testes em 483 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6646,6 +6654,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useTriggerHistory.test.tsx` | 10 | useTriggerHistory · carrega o historico do usuario e resume as estatisticas · nao quebra quando o historico vem vazio · registra o erro de leitura e termina o carregamento … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/lib/__tests__/familyInfo.test.ts` | 10 | parseFamilyInfo / formatFamilyInfo — leitura tolerante · texto livre continua texto · JSON antigo da Ficha 360 {spouse, children} fica legível · JSON da importação {nome_mae, nome_pai} fica legível … |
+| `src/lib/reports/reportEngine.test.ts` | 10 | reportEngine: colunas existem em produção · empresas usam nome_crm e não colunas legadas · oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento · os selects de empresa embutida pedem nome_crm, nunca name … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
 | `scripts/check-jwt-parity.test.mjs` | 9 | listas iguais passam (exit 0) · funcao publica no config sem estar no deploy reprova · funcao publica no deploy sem estar no config reprova · verify_jwt = true no config nao entra na lista de publicas … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
@@ -6770,7 +6779,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
 | `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
 | `src/lib/__tests__/rpcChurn.test.ts` | 6 | parseChurnWindow · aceita janelas válidas · cai no default para valores inválidos, nulos ou maliciosos · churnToCsv … |
-| `src/lib/reports/reportEngine.test.ts` | 6 | reportEngine: colunas existem em produção · empresas usam nome_crm e não colunas legadas · oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento · os selects de empresa embutida pedem nome_crm, nunca name … |
 | `src/pages/Insights.contract.test.tsx` | 6 | Tela de Insights: geração de IA só sob demanda · não chama generate-insights ao abrir a tela (antes queimava LLM por pageview) · mostra os insights já persistidos sem gerar nada · chama generate-insights uma vez quando o usuário clica no botão … |
 | `src/pages/MapaEmpresas.batch.test.tsx` | 6 | geolocalização do mapa · limita o trabalho automático, conserva as empresas mapeadas e exige continuação manual · cancela a requisição em andamento ao sair do mapa · atualiza inclusões, exclusões e coordenadas no refetch sem iniciar outro lote … |
 | `e2e/deal-room-publico.spec.ts` | 5 | Deal Room público — /dr/:token · token inexistente: visitante anônimo vê link indisponível e não é mandado para o login · link desativado/expirado: não expõe dados do deal room · link válido: visitante sem login vê conteúdo e a visualização é registrada … |
@@ -6785,7 +6793,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +181 linhas — lista completa em `context.json` | | |
+| … +183 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7330,4 +7338,4 @@ _nenhum item encontrado_
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +345 linhas — lista completa em `context.json` | |
+| … +347 linhas — lista completa em `context.json` | |
