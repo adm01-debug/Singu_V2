@@ -19,10 +19,24 @@
 -- Todos os outros tipos ja estavam no vocabulario; so 'automation' faltava.
 -- O CHECK continua fechando o vocabulario: tipo novo fora daqui segue recusado.
 --
--- Idempotente.
-ALTER TABLE public.alerts DROP CONSTRAINT IF EXISTS alerts_type_check;
+-- Idempotente: "DROP CONSTRAINT IF EXISTS" + "ADD CONSTRAINT" sem IF NOT EXISTS
+-- quebra se o arquivo for reaplicado, então o ADD fica no mesmo bloco condicional.
+-- Não se apoia na definição vigente de propósito: o vocabulário completo abaixo
+-- (33 tipos + 'automation') é a fonte de verdade.
+DO $banc083$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.alerts'::regclass
+      AND conname = 'alerts_type_check'
+      AND pg_get_constraintdef(oid) LIKE '%''automation''%'
+  ) THEN
+    RETURN;
+  END IF;
 
-ALTER TABLE public.alerts ADD CONSTRAINT alerts_type_check CHECK (type = ANY (ARRAY[
+  ALTER TABLE public.alerts DROP CONSTRAINT IF EXISTS alerts_type_check;
+
+  ALTER TABLE public.alerts ADD CONSTRAINT alerts_type_check CHECK (type = ANY (ARRAY[
   -- os 33 tipos que ja existiam (24 originais + 9 de 20261201023043)
   'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text,
   'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text,
@@ -38,5 +52,7 @@ ALTER TABLE public.alerts ADD CONSTRAINT alerts_type_check CHECK (type = ANY (AR
   'birthday'::text, 'renewal'::text, 'at_risk'::text, 'health_alert'::text,
   'template_success'::text, 'cs_health_drop'::text,
   -- BANC-083: gravado pelo automation-runner no create_alert
-  'automation'::text
-]));
+    'automation'::text
+  ]));
+END
+$banc083$;
