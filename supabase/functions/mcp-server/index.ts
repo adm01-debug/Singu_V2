@@ -42,37 +42,44 @@ type Admin = SupabaseClient;
  * seguintes se enxergam em sequência e precisam continuar válidas.
  */
 function escaparIlike(valor: string): string {
-  let saida = valor.slice(0, 200).replace(/\u0000/g, "");
+  let saida = valor.slice(0, 200).split(String.fromCharCode(0)).join("");
   for (const [de, para] of [["\\", "\\\\"], ["%", "\\%"], ["_", "\\_"], ["*", "\\*"]] as const) {
     saida = saida.split(de).join(para);
   }
   return saida;
 }
 
+/**
+ * Busca contatos por nome, sobrenome ou e-mail sem montar `.or()` com texto do usuário
+ * (vírgula e parêntese viram sintaxe): três ilike parametrizados + união local.
+ */
+async function buscarContatos(admin: Admin, ownerUserId: string, termo: string, limit: number) {
+  const padrao = `%${escaparIlike(termo)}%`;
+  const consultas = ["first_name", "last_name", "email"].map((campo) =>
+    admin.from("contacts")
+      .select("id,first_name,last_name,email,phone")
+      .eq("user_id", ownerUserId)
+      .ilike(campo, padrao)
+      .limit(limit)
+  );
+  const respostas = await Promise.all(consultas);
+  const vistos = new Set<string>();
+  const data: Array<{ id: string } & Record<string, unknown>> = [];
+  for (const resposta of respostas) {
+    for (const linha of resposta.data ?? []) {
+      if (vistos.has(linha.id) || data.length >= limit) continue;
+      vistos.add(linha.id);
+      data.push(linha);
+    }
+  }
+  return data;
+}
+
 async function callTool(name: string, args: Record<string, unknown>, admin: Admin, ownerUserId: string) {
   const limit = Math.min(Number(args.limit ?? 10), 100);
 
   if (name === "search_contacts") {
-    // Nada de .or() montado com texto do usuário: a vírgula e o parêntese do termo viram sintaxe.
-    // Três ilike parametrizados + união local dão o mesmo resultado sem superfície de injeção.
-    const padrao = `%${escaparIlike(String(args.query ?? ""))}%`;
-    const consultas = ["first_name", "last_name", "email"].map((campo) =>
-      admin.from("contacts")
-        .select("id,first_name,last_name,email,phone")
-        .eq("user_id", ownerUserId)
-        .ilike(campo, padrao)
-        .limit(limit)
-    );
-    const respostas = await Promise.all(consultas);
-    const vistos = new Set<string>();
-    const data: Array<{ id: string } & Record<string, unknown>> = [];
-    for (const resposta of respostas) {
-      for (const linha of resposta.data ?? []) {
-        if (vistos.has(linha.id) || data.length >= limit) continue;
-        vistos.add(linha.id);
-        data.push(linha);
-      }
-    }
+    const data = await buscarContatos(admin, ownerUserId, String(args.query ?? ""), limit);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
   }
   if (name === "search_companies") {
