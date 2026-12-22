@@ -1,5 +1,5 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
-import { createClient, FunctionsHttpError } from "npm:@supabase/supabase-js@2";
+import { createClient, FunctionsHttpError, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
@@ -83,6 +83,37 @@ async function isMissingEmailFunction(error: unknown): Promise<boolean> {
   return body !== null && typeof body === "object" && "code" in body && body.code === "NOT_FOUND";
 }
 
+/** Mensagem de falha de envio, sem acento e em minusculas (MARK-028). */
+function normalizar(texto: string): string {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+/** O provedor nao confirmou o envio: pausar em vez de retentar a cada tick. */
+export function ehFalhaDeConfirmacao(mensagem: string): boolean {
+  return normalizar(mensagem).includes("nao confirmado");
+}
+
+/**
+ * Pausa cada execucao sem tocar em `context`, `current_step` nem `next_action_at`.
+ * Um upsert de linha parcial viraria INSERT no PostgREST e estouraria as colunas
+ * NOT NULL (MKT-001), alem de apagar o contexto da execucao.
+ */
+export function pausarExecucoes(
+  supabase: SupabaseClient,
+  rows: ReadonlyArray<{ id: string; status: string; error_message: string }>,
+): PromiseLike<{ error: unknown }> {
+  let write: PromiseLike<{ error: unknown }> = Promise.resolve({ error: null });
+  for (const row of rows) {
+    write = write.then(async anterior => {
+      if (anterior.error) return anterior;
+      return await supabase.from("nurturing_executions")
+        .update({ status: row.status, error_message: row.error_message })
+        .eq("id", row.id);
+    });
+  }
+  return write;
+}
+
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
@@ -161,15 +192,9 @@ Deno.serve(async (req) => {
     const interactionRows: never[] = [];
     const completedExecIds: string[] = [];
     const advanceExecRows: AdvanceRow[] = [];
-    // As tres colunas NOT NULL vao aqui pelo mesmo motivo do AdvanceRow (MKT-001).
-    const failedExecRows: Array<{
-      id: string;
-      user_id: string;
-      workflow_id: string;
-      contact_id: string;
-      status: string;
-      error_message: string;
-    }> = [];
+    // MARK-028: pausa e so troca status/error_message no registro que ja existe. Upsert de
+    // linha parcial vira INSERT no PostgREST e estoura as colunas NOT NULL (MKT-001).
+    const pausedExecRows: Array<{ id: string; status: string; error_message: string }> = [];
     const completedWorkflowIds: string[] = [];
 
     const markCompleted = (exec: ExecutionRow): void => {
@@ -381,17 +406,11 @@ Deno.serve(async (req) => {
           msg.includes("NOT_FOUND") ||
           // Provedor de envio nao confirmou: pausar para o operador ver o motivo,
           // em vez de retentar o mesmo passo a cada tick indefinidamente.
-          msg.includes("nao confirmado pelo provedor") ||
-          msg.includes("nao confirmado")
+          // A checagem ignora acento: o passo de e-mail diz "não confirmado".
+          ehFalhaDeConfirmacao(msg) ||
+          msg.startsWith("Passo de WhatsApp do nurturing sem texto configurado")
         ) {
-          failedExecRows.push({
-            id: exec.id,
-            user_id: exec.user_id,
-            workflow_id: exec.workflow_id,
-            contact_id: exec.contact_id,
-            status: "paused",
-            error_message: msg,
-          });
+          pausedExecRows.push({ id: exec.id, status: "paused", error_message: msg });
         } else {
           console.error("nurturing-runner step falhou (retry no proximo tick):", msg);
         }
@@ -428,10 +447,10 @@ Deno.serve(async (req) => {
             "nurturing_executions advance upsert error:",
           )
         : Promise.resolve(),
-      failedExecRows.length > 0
+      pausedExecRows.length > 0
         ? bestEffortWrite(
-            supabase.from("nurturing_executions").upsert(failedExecRows, { onConflict: "id" }),
-            "nurturing_executions failed upsert error:",
+            pausarExecucoes(supabase, pausedExecRows),
+            "nurturing_executions failed update error:",
           )
         : Promise.resolve(),
       // Workflow completion RPCs run in parallel (one per completed workflow)
@@ -444,7 +463,7 @@ Deno.serve(async (req) => {
     await releaseClaim(supabase, "nurturing_executions", execs, new Set<string>([
       ...completedExecIds,
       ...advanceExecRows.map((row) => row.id),
-      ...failedExecRows.map((row) => row.id),
+      ...pausedExecRows.map((row) => row.id),
     ]));
 
     return new Response(JSON.stringify({ ok: true, stats }), {
