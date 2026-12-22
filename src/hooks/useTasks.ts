@@ -4,6 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 type TaskListSnapshot = { queryKey: readonly unknown[]; data: Task[] | undefined }[];
 
@@ -323,6 +325,46 @@ export function useReopenTask() {
     onError: () => toast.error('Erro ao reabrir tarefa'),
     onSettled: () => {
       qc.invalidateQueries({ queryKey: ['tasks'] });
+    },
+  });
+}
+
+/**
+ * Adia a data de vencimento de uma tarefa. A RPC do banco `snooze_task` espera o
+ * id da linha em `tasks` (`p_task_type` e legado e so trata follow_up/reminder —
+ * ver o corpo em producao), por isso aqui so somamos os dias em `due_date`.
+ */
+export function useAdiarTarefa() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ taskId, dias }: { taskId: string; dias: number }) => {
+      const { data: atual, error: erroLeitura } = await supabase
+        .from('tasks')
+        .select('id, due_date')
+        .eq('id', taskId)
+        .maybeSingle();
+      if (erroLeitura) throw erroLeitura;
+      if (!atual) throw new Error('Tarefa não encontrada.');
+
+      const base = atual.due_date ? new Date(`${atual.due_date}T12:00:00`) : new Date();
+      const hoje = new Date();
+      hoje.setHours(12, 0, 0, 0);
+      const partida = base.getTime() < hoje.getTime() ? hoje : base;
+      partida.setDate(partida.getDate() + dias);
+      const novaData = partida.toISOString().slice(0, 10);
+
+      const { error } = await supabase.from('tasks').update({ due_date: novaData } as never).eq('id', taskId);
+      if (error) throw error;
+      return novaData;
+    },
+    onSuccess: (novaData) => {
+      void qc.invalidateQueries({ queryKey: ['tasks'] });
+      const dia = format(new Date(`${novaData}T12:00:00`), 'dd/MM', { locale: ptBR });
+      toast.success(`Tarefa adiada para ${dia}`);
+    },
+    onError: (e: unknown) => {
+      logger.error('[tarefas] falha ao adiar', e);
+      toast.error('Não foi possível adiar a tarefa.');
     },
   });
 }
