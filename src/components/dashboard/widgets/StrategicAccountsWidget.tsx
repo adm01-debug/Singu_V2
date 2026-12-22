@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Building2, Target, Crown } from 'lucide-react';
 import { useStrategicAccounts } from '@/hooks/useCompanyIntelligence';
 import { cn } from '@/lib/utils';
+import { WidgetErrorCard } from '@/components/dashboard/widgets/WidgetErrorCard';
 
 const formatCurrency = (v: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact' }).format(v);
@@ -16,9 +17,9 @@ function healthColor(score: number): string {
 }
 
 export const StrategicAccountsWidget = React.memo(function StrategicAccountsWidget() {
-  const { data: accounts, isLoading, error } = useStrategicAccounts();
+  const { data: accounts, isLoading, error, refetch } = useStrategicAccounts();
 
-  if (error) return null;
+  if (error) return <WidgetErrorCard title="Contas Estratégicas" onRetry={() => void refetch()} />;
 
   if (isLoading) {
     return (

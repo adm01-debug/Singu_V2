@@ -71,7 +71,9 @@ function fixture(options: FixtureOptions = {}) {
     }
     if (method === "GET" && table === "contacts") {
       queries.push({ table, url });
-      if (p.has("or")) return Response.json(options.contacts ?? []);
+      if (p.has("first_name") || p.has("last_name") || p.get("email")?.startsWith("ilike.%")) {
+        return Response.json(options.contacts ?? []);
+      }
       if (p.has("email") || p.has("phone")) {
         return Response.json(
           options.existingContact
@@ -318,7 +320,7 @@ Deno.test("mcp-server valida params de tools/call e aplica a allowlist da conex�
   });
 });
 
-Deno.test("mcp-server search_contacts filtra pelo dono e neutraliza operadores do filtro .or()", async () => {
+Deno.test("mcp-server search_contacts filtra pelo dono e escapa o curinga do ilike", async () => {
   const contatos = [{
     id: "c-1",
     first_name: "Ana",
@@ -328,29 +330,42 @@ Deno.test("mcp-server search_contacts filtra pelo dono e neutraliza operadores d
   }];
   const f = fixture({ contacts: contatos });
   await withHandler("mcp-server", f.backend, async (submit) => {
+    // Termo que, em .or() montado por texto, virava operador do PostgREST e vazava outro tenant.
     const response = await submit(
       call("search_contacts", {
-        query: "x),user_id.neq.0,first_name.ilike.(",
+        query: "x),user_id.neq.0,first_name.ilike.(a%_b*",
         limit: 500,
       }),
       auth,
     );
     assertEquals(response.status, 200);
     assertEquals(textOf(await response.json()), contatos);
-    const query = f.queries.find((q) => q.url.searchParams.has("or"));
-    assertEquals(Boolean(query), true);
-    const params = query!.url.searchParams;
-    assertEquals(params.get("user_id"), `eq.${owner}`);
-    assertEquals(params.get("limit"), "100");
-    assertEquals(params.has("select"), true);
-    const or = String(params.get("or"));
-    const termo = "xuser_idneq0first_nameilike";
-    assertEquals(
-      or,
-      `(first_name.ilike.%${termo}%,last_name.ilike.%${termo}%,email.ilike.%${termo}%)`,
-    );
-    assertEquals(or.includes("user_id."), false);
-    assertEquals(or.includes("neq."), false);
+
+    const buscas = f.queries.filter((q) => q.table === "contacts" && q.url.pathname.endsWith("/contacts"));
+    assertEquals(buscas.length, 3);
+    const campos = new Set<string>();
+    // `*` é curinga do Supabase, `%`/`_` do ilike do Postgres, `\` é o escape: todos precisam sair
+    // escapados, e o termo nunca pode virar cláusula do filtro enviado ao PostgREST.
+    const padrao = "%x),user\\_id.neq.0,first\\_name.ilike.(a\\%\\_b\\*%";
+    for (const q of buscas) {
+      const p = q.url.searchParams;
+      assertEquals(p.has("or"), false);
+      assertEquals(p.get("user_id"), `eq.${owner}`);
+      assertEquals(p.get("limit"), "100");
+      assertEquals(p.has("select"), true);
+      const camposComPadrao = ["first_name", "last_name", "email"].filter(
+        (campo) => p.get(campo) === `ilike.${padrao}`,
+      );
+      assertEquals(camposComPadrao.length, 1);
+      campos.add(camposComPadrao[0]);
+    }
+    assertEquals([...campos].sort(), ["email", "first_name", "last_name"]);
+    for (const q of buscas) {
+      for (const [chave, valor] of q.url.searchParams) {
+        if (chave === "user_id" || chave === "limit" || chave === "select") continue;
+        assertEquals(valor.startsWith("ilike."), true, `${chave}=${valor}`);
+      }
+    }
     assertEquals(f.toolCalls.length, 1);
     assertEquals(f.toolCalls[0].arguments_summary, {
       keys: ["query", "limit"],
