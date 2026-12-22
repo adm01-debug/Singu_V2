@@ -22,7 +22,11 @@ export type RodizioRpc =
   | 'rodizio_aprovar_bloqueio'
   | 'rodizio_reverter_execucao'
   | 'rodizio_closer_executar'
-  | 'rodizio_sdr_executar';
+  | 'rodizio_sdr_executar'
+  | 'rodizio_sugerir_distribuicao_sem_dono';
+
+/** RPC de leitura da carteira sem dono (A4-002), que também não está nos tipos gerados. */
+export type CarteiraRpc = 'carteira_sem_dono_resumo';
 
 /**
  * Assinaturas reais das RPCs do rodízio (conferidas em produção em 21/12/2026 com
@@ -76,7 +80,7 @@ const ARGUMENTOS: Record<RodizioRpc | CarteiraRpc, z.ZodType<Record<string, unkn
 
 /** `supabase.rpc(...)` para as RPCs do rodízio ainda fora dos tipos gerados. */
 export async function callRodizioRpc<T = unknown>(
-  fn: RodizioRpc,
+  fn: RodizioRpc | CarteiraRpc,
   args?: Record<string, unknown>,
 ): Promise<T> {
   const validado = ARGUMENTOS[fn].safeParse(args ?? {});
