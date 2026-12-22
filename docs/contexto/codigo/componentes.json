@@ -5960,9 +5960,10 @@
     "ContactTasksPanel"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 339,
    "dominio": "components/contact-detail",
    "hooks_locais": [
+    "useAdiarTarefa",
     "useCompleteTask",
     "useContactTasks",
     "useCreateTask",
@@ -17479,7 +17480,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {

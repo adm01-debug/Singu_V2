@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73e7351d08fc0275f9c468a5e93ae688a2a40bc2",
+  "commit": "5cd128ebe89cd5d8b31cb1dff19112c484072f2d",
   "branch": "main",
-  "data_commit": "2026-12-22T14:57:12-03:00",
+  "data_commit": "2026-12-22T15:28:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "5cd128e",
+    "data": "2026-12-22",
+    "assunto": "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)"
+   },
    {
     "sha": "73e7351",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "d963820",
     "data": "2026-12-22",
     "assunto": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)"
-   },
-   {
-    "sha": "92f7e43",
-    "data": "2026-12-22",
-    "assunto": "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 149
+    "mudancas": 150
    },
    {
     "pasta": "src/components/ui",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    "mudancas": 24
    },
    {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 23
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5068,
-  "arquivos_codigo": 3084,
-  "linhas_codigo": 534870,
+  "arquivos_total": 5069,
+  "arquivos_codigo": 3085,
+  "linhas_codigo": 535007,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 596,
   "migrations": 1331,
   "cron_jobs": 66,
-  "testes": 531,
+  "testes": 532,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -692,7 +692,7 @@
   },
   "src/components": {
    "arquivos": 1242,
-   "linhas": 176025
+   "linhas": 176057
   },
   "src/config": {
    "arquivos": 1,
@@ -711,8 +711,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 694,
-   "linhas": 89576
+   "arquivos": 695,
+   "linhas": 89681
   },
   "src/integrations": {
    "arquivos": 3,

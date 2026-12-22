@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73e7351d08` · branch `main` · 2026-12-22 18:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5cd128ebe8` · branch `main` · 2026-12-22 18:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6454,7 +6454,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1106 linhas — lista completa em `context.json` | |
+| … +1108 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6502,7 +6502,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5396 testes em 487 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5399 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6806,7 +6806,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +187 linhas — lista completa em `context.json` | | |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7314,6 +7314,7 @@ _nenhum item encontrado_
 | Check if permission is granted | `src/hooks/useStakeholderAlerts.ts` |
 | Limit to 3 risks | `src/hooks/useStakeholderSimulator.ts` |
 | (`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento. | `src/hooks/useTasks.ts` |
+| * Adia a data de vencimento de uma tarefa. A RPC do banco `snooze_task` espera o | `src/hooks/useTasks.ts` |
 | esse pertence a `_dormant.deals`, outra geração do modelo de negócio — vazia, | `src/hooks/useTeamDashboard.ts` |
 | * Negócio ainda em jogo: conta no pipeline. */ | `src/hooks/useTeamDashboard.ts` |
 | * Negócio fechado com sucesso. */ | `src/hooks/useTeamDashboard.ts` |
@@ -7352,5 +7353,4 @@ _nenhum item encontrado_
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
-| * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
-| … +352 linhas — lista completa em `context.json` | |
+| … +353 linhas — lista completa em `context.json` | |

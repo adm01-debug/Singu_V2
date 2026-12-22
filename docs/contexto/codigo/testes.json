@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 531,
+ "total": 532,
  "por_tipo": {
   "contrato": 64,
   "e2e": 14,
   "pytest": 25,
-  "unit": 425
+  "unit": 426
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 276
+   "arquivos": 277
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3024,6 +3024,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/useTasks.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useAuth.test.tsx",
    "tipo": "unit",
    "linhas": 309,
@@ -5212,7 +5221,7 @@
   "src/hooks/useSistemaAdmin.ts": 1,
   "src/hooks/useSocialInsights.ts": 1,
   "src/hooks/useSupportTickets.ts": 1,
-  "src/hooks/useTasks.ts": 2,
+  "src/hooks/useTasks.ts": 3,
   "src/hooks/useTeamDashboard.ts": 1,
   "src/hooks/useTerritories.ts": 1,
   "src/hooks/useTerritoryAssignments.ts": 3,

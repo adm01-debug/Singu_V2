@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73e7351d08fc0275f9c468a5e93ae688a2a40bc2",
+  "sha": "5cd128ebe89cd5d8b31cb1dff19112c484072f2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 18:04 UTC",
-  "files_total": 5174,
-  "code_files": 4640,
-  "code_lines": 650581
+  "generated_at": "2026-12-22 18:32 UTC",
+  "files_total": 5175,
+  "code_files": 4641,
+  "code_lines": 650718
  },
  "version": "1.3.2",
- "facts_hash": "20949b9cc0c14215",
+ "facts_hash": "76c2ed594200f81d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1560,
-   ".tsx": 1511,
+   ".tsx": 1512,
    ".ts": 1343,
    ".mjs": 130,
    ".py": 81,
@@ -191645,6 +191645,7 @@
      "smart_notifications",
      "stakeholder_alerts",
      "system_alerts",
+     "tasks",
      "trigger_usage_history",
      "user_roles",
      "vak_analysis_history"
@@ -191928,6 +191929,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -192116,6 +192118,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history",
      "whatsapp_messages"
@@ -192165,6 +192168,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_known_devices",
      "user_roles",
      "vak_analysis_history",
@@ -192275,6 +192279,7 @@
      "suggested_life_events",
      "suggested_rapport_intel",
      "system_alerts",
+     "tasks",
      "user_roles",
      "v_life_events_audit",
      "vak_analysis_history",
@@ -192391,6 +192396,7 @@
      "suggested_life_events",
      "suggested_rapport_intel",
      "system_alerts",
+     "tasks",
      "user_roles",
      "v_life_events_audit",
      "vak_analysis_history",
@@ -192677,6 +192683,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -192792,6 +192799,7 @@
      "stakeholder_alerts",
      "supplier_purchases",
      "system_alerts",
+     "tasks",
      "territory_assignments",
      "user_roles",
      "vak_analysis_history"
@@ -192956,6 +192964,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -193002,6 +193011,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -193148,6 +193158,7 @@
      "smart_notifications",
      "suggested_rapport_intel",
      "system_alerts",
+     "tasks",
      "user_roles",
      "user_ui_preferences",
      "vak_analysis_history"
@@ -193255,6 +193266,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -193333,6 +193345,7 @@
      "metaprogram_analysis",
      "notifications",
      "smart_notifications",
+     "tasks",
      "vak_analysis_history"
     ],
     "invokes_transitive": [
@@ -193418,6 +193431,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -193465,6 +193479,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -193563,6 +193578,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "user_ui_preferences",
      "vak_analysis_history"
@@ -193855,6 +193871,7 @@
      "reminders",
      "sales_goals",
      "smart_notifications",
+     "tasks",
      "territory_assignments",
      "user_goals"
     ],
@@ -193947,6 +193964,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -194030,6 +194048,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -194862,7 +194881,8 @@
      "audit_log",
      "companies",
      "contacts",
-     "error_logs"
+     "error_logs",
+     "tasks"
     ],
     "invokes_transitive": [
      "detect-new-device",
@@ -195074,6 +195094,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "tasks",
      "user_roles",
      "vak_analysis_history"
     ],
@@ -195206,6 +195227,7 @@
      "suggested_life_events",
      "suggested_rapport_intel",
      "system_alerts",
+     "tasks",
      "trigger_usage_history",
      "user_roles",
      "v_contact_personality_audit",
@@ -203682,6 +203704,10 @@
     "file": "src/hooks/useTasks.ts"
    },
    {
+    "name": "useAdiarTarefa",
+    "file": "src/hooks/useTasks.ts"
+   },
+   {
     "name": "useSnoozeReminder",
     "file": "src/hooks/useTasks.ts"
    },
@@ -205039,7 +205065,7 @@
   {
    "module": "src/components",
    "files": 1242,
-   "lines": 176025,
+   "lines": 176057,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -205500,8 +205526,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 694,
-   "lines": 89576,
+   "files": 695,
+   "lines": 89681,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205739,6 +205765,7 @@
     "system_alerts",
     "system_config",
     "system_health_snapshots",
+    "tasks",
     "territories",
     "territory_assignments",
     "ticket_comments",
@@ -210348,13 +210375,17 @@
     ]
    },
    "tasks": {
+    "select": [
+     "src/hooks/useTasks.ts",
+     "supabase/functions/automation-runner/index.ts"
+    ],
+    "update": [
+     "src/hooks/useTasks.ts"
+    ],
     "insert": [
      "supabase/functions/_shared/automation-runner.ts",
      "supabase/functions/lead-score-threshold-runner/index.ts",
      "supabase/functions/nurturing-runner/index.ts"
-    ],
-    "select": [
-     "supabase/functions/automation-runner/index.ts"
     ]
    },
    "territories": {
@@ -213568,6 +213599,7 @@
    "tasks": [
     "contact_id",
     "due_date",
+    "id",
     "status",
     "user_id"
    ],
@@ -226375,7 +226407,15 @@
    },
    {
     "file": "src/hooks/useTasks.ts",
+    "msg": "Não foi possível adiar a tarefa."
+   },
+   {
+    "file": "src/hooks/useTasks.ts",
     "msg": "Não foi possível adiar o lembrete."
+   },
+   {
+    "file": "src/hooks/useTasks.ts",
+    "msg": "Tarefa não encontrada."
    },
    {
     "file": "src/hooks/useTasks.ts",
@@ -229216,6 +229256,10 @@
    {
     "file": "src/hooks/useTasks.ts",
     "text": "(`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento."
+   },
+   {
+    "file": "src/hooks/useTasks.ts",
+    "text": "* Adia a data de vencimento de uma tarefa. A RPC do banco `snooze_task` espera o"
    },
    {
     "file": "src/hooks/useTeamDashboard.ts",
@@ -296803,6 +296847,18 @@
    {
     "file": "src/hooks/__tests__/unifiedNotifications.test.tsx",
     "name": "mantém as demais fontes (alertas) junto dos avisos persistidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+    "name": "useAdiarTarefa"
+   },
+   {
+    "file": "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+    "name": "soma os dias na data de vencimento existente e grava em tasks"
+   },
+   {
+    "file": "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+    "name": "propaga a falha de leitura sem gravar data"
    },
    {
     "file": "src/hooks/__tests__/useAuth.test.tsx",
@@ -421075,7 +421131,7 @@
   },
   "src/components/contact-detail/ContactTasksPanel.tsx": {
    "path": "src/components/contact-detail/ContactTasksPanel.tsx",
-   "lines": 307,
+   "lines": 339,
    "exports": [
     "function ContactTasksPanel"
    ],
@@ -462290,7 +462346,7 @@
   },
   "src/hooks/useTasks.ts": {
    "path": "src/hooks/useTasks.ts",
-   "lines": 355,
+   "lines": 405,
    "exports": [
     "interface Task",
     "function usePendingTasks",
@@ -462303,8 +462359,25 @@
     "function useDeleteTask",
     "function useCompleteTask",
     "function useReopenTask",
+    "function useAdiarTarefa",
     "function useSnoozeReminder"
    ],
+   "tables": [
+    {
+     "table": "tasks",
+     "op": "select"
+    },
+    {
+     "table": "tasks",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "tasks": [
+     "due_date",
+     "id"
+    ]
+   },
    "rpc": [
     "snooze_reminder"
    ],
@@ -462316,7 +462389,9 @@
     "Erro ao excluir tarefa",
     "Erro ao reabrir tarefa",
     "Lembrete não encontrado.",
+    "Não foi possível adiar a tarefa.",
     "Não foi possível adiar o lembrete.",
+    "Tarefa não encontrada.",
     "Título da tarefa é obrigatório"
    ],
    "status_values": [
@@ -462357,7 +462432,8 @@
     }
    ],
    "rule_comments": [
-    "(`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento."
+    "(`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento.",
+    "* Adia a data de vencimento de uma tarefa. A RPC do banco `snooze_task` espera o"
    ],
    "hooks": [
     "usePendingTasks",
@@ -462369,6 +462445,7 @@
     "useDeleteTask",
     "useCompleteTask",
     "useReopenTask",
+    "useAdiarTarefa",
     "useSnoozeReminder"
    ],
    "temporal": [
@@ -466586,6 +466663,16 @@
     "erro da RPC vira aviso na tela e log, sem derrubar o sino",
     "sem usuário autenticado não consulta nada",
     "mantém as demais fontes (alertas) junto dos avisos persistidos"
+   ]
+  },
+  "src/hooks/__tests__/useAdiarTarefa.test.tsx": {
+   "path": "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "useAdiarTarefa",
+    "soma os dias na data de vencimento existente e grava em tasks",
+    "propaga a falha de leitura sem gravar data"
    ]
   },
   "src/hooks/__tests__/useAuth.test.tsx": {
@@ -500065,10 +500152,22 @@
   }
  },
  "git": {
-  "sha": "73e7351d08fc0275f9c468a5e93ae688a2a40bc2",
+  "sha": "5cd128ebe89cd5d8b31cb1dff19112c484072f2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5cd128e",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/components/contact-detail/ContactTasksPanel.tsx",
+     "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+     "src/hooks/useTasks.ts"
+    ]
+   },
    {
     "sha": "73e7351",
     "date": "2026-12-22",
@@ -500398,19 +500497,6 @@
      "supabase/functions/smart-notify/index.ts",
      "supabase/functions/validation-queue-worker/index.ts"
     ]
-   },
-   {
-    "sha": "d8b94bf",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)",
-    "files": [
-     "docs/EDGE_FUNCTIONS_API.md",
-     "docs/HARDENING_PHASE3_FINAL.md",
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "docs/estado/06_INTEGRACOES.md",
-     "scripts/docs/citacoes-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -500431,8 +500517,16 @@
     2
    ],
    [
-    "docs/estado/06_INTEGRACOES.md",
-    2
+    "src/components/contact-detail/ContactTasksPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAdiarTarefa.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useTasks.ts",
+    1
    ],
    [
     "src/components/bi/ProfitabilityPanel.tsx",
@@ -500484,14 +500578,6 @@
    ],
    [
     "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/abm-account-scorer/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-push-notification/index.ts",
     1
    ]
   ]
