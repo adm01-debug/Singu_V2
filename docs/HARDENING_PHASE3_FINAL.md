@@ -20,7 +20,7 @@
 ### 2. Edge Functions Hardened (2/45)
 - **bitrix24-proxy v2.0-hardened**
   - Removed hardcoded `AUTH_KEY` in query param
-  - Added `x-bitrix-secret` header validation
+  - Added `x-bitrix-secret` header validation *(edge removida em 21/12/2026)*
   - Constant-time comparison prevents timing attacks
   
 - **evolution-proxy v2.0-hardened**
@@ -72,15 +72,14 @@ DROP POLICY IF EXISTS mcp_public_read ON salespeople;
 ### Edge Function Secrets (Dashboard → Edge Functions → Secrets)
 | Secret Name | Header |
 |-------------|--------|
-| `BITRIX24_WEBHOOK_SECRET` | `x-bitrix-secret` |
+| ~~`BITRIX24_WEBHOOK_SECRET`~~ | ~~`x-bitrix-secret`~~ (Bitrix24 descomissionado em 21/12/2026 — secret dispensa rotação) |
 | `EVOLUTION_WEBHOOK_SECRET` | `x-evolution-secret` |
 | `EVOLUTION_API_SECRET` | (API calls) |
 | `LUX_WEBHOOK_SECRET` | `x-lux-secret` |
 | `CRON_SECRET` | `x-cron-secret` |
 
 After creating secrets, update:
-- Bitrix24 outbound webhook
-- Evolution API webhook config
+- Evolution API webhook config (header `apikey`, secret `EVOLUTION_API_SECRET`)
 - n8n workflow Lux
 - pg_cron / scheduled functions
 
