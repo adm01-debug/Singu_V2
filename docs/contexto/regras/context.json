@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92f7e432c8229746a999b4ab2470a340de087979",
+  "sha": "23199c093594c49fa2d673948be1cb686b905a24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 07:15 UTC",
+  "generated_at": "2026-12-22 09:22 UTC",
   "files_total": 5149,
   "code_files": 4616,
-  "code_lines": 646542
+  "code_lines": 646544
  },
  "version": "1.3.2",
- "facts_hash": "2a9c10d0e4a3e419",
+ "facts_hash": "ff188a5ad4468b5f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204126,7 +204126,7 @@
   {
    "module": "scripts",
    "files": 380,
-   "lines": 65969,
+   "lines": 65971,
    "tables": [
     "__proto__",
     "a",
@@ -409395,7 +409395,7 @@
   },
   "scripts/ci/check-test-inventory.mjs": {
    "path": "scripts/ci/check-test-inventory.mjs",
-   "lines": 260,
+   "lines": 262,
    "exports": [
     "const RAIZ",
     "const ALLOWLIST_NODE",
@@ -497918,10 +497918,29 @@
   }
  },
  "git": {
-  "sha": "92f7e432c8229746a999b4ab2470a340de087979",
+  "sha": "23199c093594c49fa2d673948be1cb686b905a24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "23199c0",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#959)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "docs/estado/06_INTEGRACOES.md"
+    ]
+   },
+   {
+    "sha": "d963820",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)",
+    "files": [
+     "scripts/ci/check-test-inventory.mjs"
+    ]
+   },
    {
     "sha": "92f7e43",
     "date": "2026-12-22",
@@ -498270,41 +498289,24 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "593b648",
-    "date": "2026-12-21",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#911)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml"
-    ]
-   },
-   {
-    "sha": "cff1a38",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): historico de analise vira append-only e guard de RLS ganha retry do pooler (#889)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/auditoria/AUDITORIA_BRANCHES_PRS_20261216.md",
-     "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
-     "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    7
+    8
    ],
    [
     ".github/workflows/ci.yml",
-    4
+    3
    ],
    [
     "supabase/functions/ask-crm/index.ts",
     3
+   ],
+   [
+    "docs/estado/06_INTEGRACOES.md",
+    2
    ],
    [
     "docs/dr-drills/2026-Q2.md",
@@ -498347,6 +498349,10 @@
     2
    ],
    [
+    "scripts/ci/check-test-inventory.mjs",
+    1
+   ],
+   [
     "docs/dr-drills/2026-12-restore.md",
     1
    ],
@@ -498364,14 +498370,6 @@
    ],
    [
     "tests/rls/cooperativa_indicadores_ifdata.sql",
-    1
-   ],
-   [
-    "tests/rls/pipeline_summary_contract.sql",
-    1
-   ],
-   [
-    "tests/rls/psychographic_matrix.sql",
     1
    ]
   ]

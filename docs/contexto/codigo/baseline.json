@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92f7e432c8229746a999b4ab2470a340de087979",
+  "commit": "23199c093594c49fa2d673948be1cb686b905a24",
   "branch": "main",
-  "data_commit": "2026-12-22T03:27:07-03:00",
+  "data_commit": "2026-12-22T05:59:15-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "23199c0",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#95"
+   },
+   {
+    "sha": "d963820",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)"
+   },
    {
     "sha": "92f7e43",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "ac08239",
     "data": "2026-12-21",
     "assunto": "docs(auditoria): registrar A4-002, FRON-052, EDGE-033 e MARK-028 no ledger (#926)"
-   },
-   {
-    "sha": "446c3df",
-    "data": "2026-12-21",
-    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.67) (#927)"
-   },
-   {
-    "sha": "46237fd",
-    "data": "2026-12-21",
-    "assunto": "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)"
    }
   ],
-  "arquivos_mudados_7d": 395,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -222,12 +222,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 10
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5043,
   "arquivos_codigo": 3068,
-  "linhas_codigo": 532054,
+  "linhas_codigo": 532056,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -548,7 +548,7 @@
   },
   "scripts/ci": {
    "arquivos": 16,
-   "linhas": 2783
+   "linhas": 2785
   },
   "scripts/conversas": {
    "arquivos": 21,
