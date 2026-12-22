@@ -175,12 +175,21 @@ export function useDISCConversionData(period: ConversionPeriod) {
           negocios ?? [],
         ).map(metric => {
           const legado = profileData[metric.profile];
-          if (metric.opportunities > 0 || legado.conversions === 0) return metric;
+          if (metric.opportunities > 0 || legado.conversions === 0) {
+            if (metric.totalContacts > 0 || legado.contacts === 0) return metric;
+            return {
+              ...metric,
+              totalContacts: legado.contacts,
+              avgRelationshipScore: Math.round(legado.totalRelationshipScore / legado.contacts),
+            };
+          }
           return {
             ...metric,
+            totalContacts: Math.max(metric.totalContacts, legado.contacts),
             opportunities: legado.opportunities,
             conversions: legado.conversions,
             conversionRate: legado.opportunities > 0 ? Math.round((legado.conversions / legado.opportunities) * 100) : 0,
+            avgRelationshipScore: legado.contacts > 0 ? Math.round(legado.totalRelationshipScore / legado.contacts) : metric.avgRelationshipScore,
           };
         });
 
