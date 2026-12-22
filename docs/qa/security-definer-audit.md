@@ -2,7 +2,11 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 203 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16)
+## Baseline atual — 204 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22)
+
+O +1 de 2026-12-22 é `landing_page_submissions_touchpoint()` (`20261221230000_atribuicao_touchpoint_landing_page`, MARK-063):
+trigger `AFTER INSERT` que grava o touchpoint da submissão de landing page. `search_path = public` travado e `EXECUTE`
+revogado de `PUBLIC`/`anon`/`authenticated` (só dispara como trigger).
 
 O +1 de 2026-12-16 é `fn_carteira_minhas_empresas()` (`20261216220000_carteira_visibilidade_do_vendedor`): helper
 de RLS que devolve só os ids das empresas da carteira do próprio chamador (`customers.vendedor_id =

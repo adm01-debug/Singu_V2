@@ -307,7 +307,7 @@ Deno.test('Sequências: confirmação precede log, evento e avanço canônico', 
   assertEquals(writes[3].body.p_next_action_at, null);
   assertEquals(writes[3].body.p_subject, 'Olá Pessoa');
   assertEquals(writes[1].body.idempotencyKey, `seq-${enrollment}-step-1`);
-  assertEquals(writes[3].body.p_token, writes[0].body.p_token);
+  assertEquals(writes[4].body.p_token, writes[0].body.p_token);
 }));
 
 Deno.test('Sequências: progresso nulo usa a primeira etapa após normalização', () => withProcessor('progresso-nulo', async (call, operations) => {

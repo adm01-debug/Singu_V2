@@ -95,13 +95,15 @@ BEGIN
   -- com EXECUTE para anon usa auth.uid() no corpo.
   -- +1 em 2026-12-16: fn_carteira_minhas_empresas() (20261216220000_carteira_visibilidade_do_vendedor),
   --   helper de RLS da carteira, search_path travado, EXECUTE so para authenticated/service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 203).', total;
+  -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
+  --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+  RAISE NOTICE 'DEFINER total = % (baseline 204).', total;
 
-  IF total <> 203 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 203; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 204 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 204; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 203/203 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 204/204 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
