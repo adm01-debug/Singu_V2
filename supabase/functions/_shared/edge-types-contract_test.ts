@@ -363,7 +363,12 @@ Deno.test("nurturing nao avanca passo de WhatsApp quando o provedor nao confirma
       return Response.json({ status: "PENDING" });
     }
     if (req.method === "POST") pausas.push(await req.text());
-    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
+    if (table === "nurturing_executions" && req.method === "PATCH") {
+      // A pausa virou UPDATE por id (MARK-028); o claim carrega o filtro de status.
+      if (url.searchParams.has("status")) return claimOk("exec-claim");
+      pausas.push(await req.text());
+      return new Response(null, { status: 204 });
+    }
     return url.pathname.endsWith("/nurturing_executions") ? new Response(null, { status: 204 }) : denied();
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });
