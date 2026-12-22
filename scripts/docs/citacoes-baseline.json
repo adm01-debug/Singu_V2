@@ -1,7 +1,7 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 232,
+  "total": 226,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
@@ -92,7 +92,6 @@
     "docs/QA_ANALYSIS_REPORT.md -> src/lib/security.ts (arquivo nao existe)",
     "docs/QA_ANALYSIS_REPORT.md -> src/lib/undoable-action.ts (arquivo nao existe)",
     "docs/RUNBOOK.md -> docs/dr-drills/AAAA-MM-restore.md (arquivo nao existe)",
-    "docs/RUNBOOK.md -> docs/postmortems/AAAA-MM-DD.md (arquivo nao existe)",
     "docs/TECH_DEBT.md -> src/app/composeProviders.tsx (arquivo nao existe)",
     "docs/agentes/automacoes-estado-real.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "docs/agentes/contexto-ia.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
@@ -169,7 +168,6 @@
     "docs/estado/04_REVOPS_VENDAS.md -> supabase/functions/lead-routing/index.ts:237-240 (arquivo nao existe)",
     "docs/estado/04_REVOPS_VENDAS.md -> supabase/functions/lead-routing/index.ts:243 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/bitrix24-webhook/index.ts (arquivo nao existe)",
-    "docs/estado/06_INTEGRACOES.md -> supabase/functions/bitrix24-webhook/index.ts:40 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260417120721_...sql:14-22 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260512105729_...sql:11 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260712223208_...sql:1-23 (arquivo nao existe)",
@@ -229,7 +227,6 @@
     "docs/lacunas/H_ci_testes_deploy_infra.md -> monitoring/check-runbook-coverage.sh (arquivo nao existe)",
     "docs/lacunas/H_ci_testes_deploy_infra.md -> src/sw.ts (arquivo nao existe)",
     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_BANCO_CI.md -> tests/run-all.sh (arquivo nao existe)",
-    "docs/postmortem-template.md -> docs/postmortems/AAAA-MM-DD-slug.md (arquivo nao existe)",
     "docs/prod-readiness.md -> supabase/functions/bitrix24-webhook/index.ts (arquivo nao existe)",
     "docs/prod-readiness.md -> supabase/functions/evolution-bitrix-connector/index.ts (arquivo nao existe)"
   ]

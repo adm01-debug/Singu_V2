@@ -16,11 +16,20 @@ Data da varredura: 2026-08-16 · Commit auditado: working tree em `/home/user/si
 > mas **`DEEPSEEK_API_KEY` foi criada no projeto em 2026-11-24** com a chave do OpenRouter (as EFs de LLM passam a encontrar a chave;
 > `LOVABLE_API_KEY` continua inexistente). As tabelas abaixo descrevem a varredura de 2026-08-16 (mudança na PR #327).
 
+> **Atualização 2026-12-21 (Bitrix24 descomissionado).** As edges `bitrix24-webhook` (item 11),
+> `bitrix-outbound` e `evolution-bitrix-connector` deixaram de existir no código e em produção
+> (`git log --diff-filter=D -- supabase/functions/bitrix24-webhook/index.ts` → commit `dbe267613`, PR #914),
+> e `connection-tester` perdeu o `testBitrix` (item 12) e o `case "bitrix24"`. A recepção de eventos que
+> era do Bitrix passa por `incoming-webhook` (item 16), que já tem `incoming_webhook_dlq` e drenagem por
+> `process-webhook-dlq`. Os itens 11, 12 e 32 abaixo ficam como histórico da varredura de 2026-08-16.
+> Restam apenas colunas herdadas (`bitrix_company_id`, `bitrix_contact_id`, `profiles.bitrix_user_id`, etc.)
+> que continuam sendo usadas por RPCs do rodízio/carteira — não são integração viva.
+
 ---
 
 ## Resumo
 
-Total de integrações de terceiros identificadas: **32**
+Total de integrações de terceiros identificadas: **32** (o Bitrix24 saiu em 21/12/2026 — ver atualização no topo)
 
 | Classificação | Qtd | % |
 |---|---|---|
@@ -58,8 +67,8 @@ Números de apoio (contados, não estimados):
 | 8 | **Firecrawl (web scraping)** | ✅ | saída | `firecrawl-scrape/index.ts:45`, `social-profile-scraper/index.ts:159`, `social-events-detector/index.ts:113` | `FIRECRAWL_API_KEY` (`firecrawl-scrape:40`, `social-profile-scraper:137`, `social-events-detector:39`) | UI — `src/hooks/useEdgeFunctionActions.ts:50,44`; `social-events-detector` também por cron (`:35`) | `social_profiles` (`social-profile-scraper:221`), `social_life_events` (`:281`), `social_scraping_schedule` (`:169,267`), `suggested_rapport_intel` (`:275`). `firecrawl-scrape` **não persiste** | Falta de chave → 500 explícito (`firecrawl-scrape:41-42`); timeout 90s via `fetchScrape` (`_shared/fetch-utils.ts:163`). **Sem retry, sem DLQ** | Uso real: `NAO_VERIFICADO` |
 | 9 | **EnrichLayer (enriquecimento LinkedIn)** | ✅ | saída | `supabase/functions/enrichlayer-linkedin/index.ts:97` | `ENRICHLAYER_API_KEY` (`:89`) | UI — `src/hooks/useEdgeFunctionActions.ts:47` | `social_profiles` (`:145`) | Falta de chave → 500 (`:90-92`); parse inválido → 500 (`:115`); rate limit 10/min (`:59`). **Upsert de persistência é fire-and-forget: erro só vai para `console.error`** (`:147`) | Uso real: `NAO_VERIFICADO` |
 | 10 | **Twilio (SMS)** — via `connector-gateway.lovable.dev` | 🟨 | saída | `supabase/functions/send-sms-campaign/index.ts:7,138-146` | `TWILIO_API_KEY` (`:108`) + `LOVABLE_API_KEY` (`:107`) | UI — `src/hooks/useSmsCampaigns.ts:106` | `sms_campaign_recipients`, `sms_campaigns` (`:117,176`) | Sem provedor → marca **todos** os destinatários como `failed` (`:120-126`); erro por mensagem → linha `failed` (`:148,155`). **Sem retry, sem DLQ, sem backoff** | `TWILIO_API_KEY` **não está em `.env.example` nem no inventário de secrets do `docs/RUNBOOK.md:402-414`**. Envio é loop sequencial sem paralelismo nem rate-limit do provedor. Uso real: `NAO_VERIFICADO` |
-| 11 | **Bitrix24 — webhook de entrada (chamadas)** | ✅ | entrada-webhook | `supabase/functions/bitrix24-webhook/index.ts` (187 linhas) | `BITRIX24_WEBHOOK_SECRET` (string literal em `:40`) | Bitrix24 externo (POST, JSON ou form-urlencoded — `:59-82`) | `interactions` (`:162`) | **Autenticado** via `requireWebhookSecret(...,'x-bitrix24-secret')` (`:40`); rate limit 100/min/IP (`:6`); body ≤512KB (`:52-54`). **Sem DLQ e sem retry** — erro devolve 500 e o evento se perde (`:183-186`) | Contato não encontrado → `skipped` silencioso (`:121-128`). Header no código é `x-bitrix24-secret`, doc diz `x-bitrix-secret` (ver Contradições) |
-| 12 | **Bitrix24 — teste de conexão (saída)** | ⬛ | saída | **Removido em #914** — `testBitrix` não existe mais em `supabase/functions/connection-tester/index.ts` | — | — | — | — | Integração Bitrix24 desligada; nada mais passa por ela |
+| 11 | **Bitrix24 — webhook de entrada (chamadas)** *(removido — ver atualização 2026-12-21)* | ⛔ | entrada-webhook | `supabase/functions/bitrix24-webhook/index.ts` (187 linhas) | `BITRIX24_WEBHOOK_SECRET` (string literal em `:40`) | Bitrix24 externo (POST, JSON ou form-urlencoded — `:59-82`) | `interactions` (`:162`) | **Autenticado** via `requireWebhookSecret(...,'x-bitrix24-secret')` (`:40`); rate limit 100/min/IP (`:6`); body ≤512KB (`:52-54`). **Sem DLQ e sem retry** — erro devolve 500 e o evento se perde (`:183-186`) | Contato não encontrado → `skipped` silencioso (`:121-128`). Header no código é `x-bitrix24-secret`, doc diz `x-bitrix-secret` (ver Contradições) |
+| 12 | **Bitrix24 — teste de conexão (saída)** *(removido — ver atualização 2026-12-21)* | ⛔ | saída | `supabase/functions/connection-tester/index.ts:197-208` (`testBitrix`) | Nenhum (URL vem de `connection_configs`) | UI — `src/hooks/useConnections.ts:125` | `connection_configs`, `connection_test_logs` (`:332,338`) | Guarda SSRF: allowlist de CIDR + `redirect:"error"` (`:37,162-171`); corpo da resposta descartado (`:207`) | **Só faz `GET /profile.json` de teste.** Não existe nenhuma escrita/sincronização de dados para o Bitrix24 no repo — a integração de saída é apenas health-check |
 | 13 | **n8n / Lux Intelligence** | ✅ | bidirecional | Saída: `lux-trigger/index.ts:155-171` · Entrada: `lux-webhook/index.ts` (143 linhas) | `N8N_LUX_WEBHOOK_URL` (fallback — `lux-trigger:117`), `LUX_WEBHOOK_SECRET` (`lux-webhook:18`) | Saída: UI — `src/hooks/useLuxIntelligence.ts:141` · Entrada: n8n externo | `lux_intelligence` (`lux-trigger:132`, `lux-webhook:73`); config em `lux_webhook_config` (`lux-trigger:110`) | **Melhor caso do repo:** retry com backoff exponencial até 16s (`lux-trigger:26-52`), timeout configurável (`:118`), status `error` gravado no registro após esgotar retries (`:173-179`) | Entrada autenticada por `x-lux-secret` (`lux-webhook:18`). **Ainda sem DLQ** — se o retry esgota, não há reprocessamento automático. Uso real: `NAO_VERIFICADO` |
 | 14 | **Supabase externo (federação de dados)** | ✅ | saída | `external-data/index.ts:157-158,243-261,289`; `enrich-contacts/index.ts:38-39`; `territory-optimization`, `health`, `health-aggregate:33-34`, `system-health:34-35`, `email-pipeline-health` | `EXTERNAL_SUPABASE_URL`, `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`, `EXTERNAL_SUPABASE_ANON_KEY` | UI — `src/hooks/useExternalLookup.ts:9,33`; `src/components/admin/AdminQuickActions.tsx:79` | Escreve na base externa (`external-data:459,474,493,516`) | Timeout 30s via `fetchAPI` (`_shared/fetch-utils.ts:171`); optimistic locking com 409 (`external-data:493`, `_shared/auth.ts:147`). **Sem retry, sem DLQ** | 8 EFs dependem desse par de secrets. Uso real: `NAO_VERIFICADO` |
 | 16 | **Webhooks genéricos de entrada** (Bitrix/n8n/Stripe/GitHub/form) | ✅ | entrada-webhook | `supabase/functions/incoming-webhook/index.ts` (274 linhas) | Segredo **por webhook**, em `incoming_webhooks.webhook_secret` (`:125`) — não é env var | Qualquer sistema externo (POST com token em path ou `x-webhook-token` — `:70-72`) | Tabela-alvo de `contacts`/`companies`/`deals`/`interactions`/`notes` (`:205-222`); logs em `incoming_webhook_logs` (`:249`); quota via RPC (`:172`) | **Melhor tratamento de falha do repo:** insere em `incoming_webhook_dlq` com `next_retry_at` (`:227-234`), drenado por `process-webhook-dlq` (cron — `:27`, backoff/abandono em `:156-159`) | **HMAC é OPCIONAL** — só valida se `webhook.require_signature` for verdadeiro (`:114`). Ver Achado A-2 |
@@ -85,7 +94,7 @@ Números de apoio (contados, não estimados):
 | 29 | **GitHub** | `CHANGELOG.md:99`; `src/components/admin/conexoes/webhookTemplates.ts:78` (`github-issue-opened`) | Idem — só template de mapeamento. Sem validação de `X-Hub-Signature-256` | 🟦 É preset de UI, não integração |
 | 30 | **Slack (alertas)** | `monitoring/alertmanager/alertmanager.yml:29-31,36-38`; `.lovable/memory/index.md:18` | Config do Alertmanager com `api_url: 'https://hooks.slack.com/services/REPLACE_ME'` — **placeholder literal**. Fora do runtime da aplicação (infra separada, não versionada como deploy) | 🟦 Não configurado |
 | 31 | **PagerDuty (alertas)** | `monitoring/alertmanager/alertmanager.yml:42-43`; `docs/adr/019-external-observability-alerting.md` | Receiver `pagerduty-db` declarado, sem `service_key` real | 🟦 Não configurado |
-| 32 | **Bitrix24 — sincronização de saída (CRM ↔ CRM)** | `docs/HARDENING_PHASE3_FINAL.md:82` — "update: Bitrix24 outbound webhook"; `.lovable/memory/features/connections-module.md:19` | Só o health-check `testBitrix` (item 12). Não existe código que **escreva** leads/deals no Bitrix24 | 🟦 Prometido pela narrativa do módulo de conexões, inexistente |
+| 32 | **Bitrix24 — sincronização de saída (CRM ↔ CRM)** *(nunca existiu; descomissionado)* | `docs/HARDENING_PHASE3_FINAL.md:82` — "update: Bitrix24 outbound webhook"; `.lovable/memory/features/connections-module.md:19` | Só o health-check `testBitrix` (item 12). Não existe código que **escreva** leads/deals no Bitrix24 | 🟦 Prometido pela narrativa do módulo de conexões, inexistente |
 
 ---
 
@@ -94,7 +103,6 @@ Números de apoio (contados, não estimados):
 | Endpoint | Autenticado? | Mecanismo | Evidência `arquivo:linha` |
 |---|---|---|---|
 | `evolution-webhook` | ✅ Sim | Segredo compartilhado no header `apikey`, comparação timing-safe | `evolution-webhook/index.ts:20` → `_shared/auth.ts:333-348` |
-| `bitrix24-webhook` | ✅ Sim | Segredo no header `x-bitrix24-secret`, timing-safe | `bitrix24-webhook/index.ts:40` |
 | `lux-webhook` | ✅ Sim | Segredo no header `x-lux-secret`, timing-safe | `lux-webhook/index.ts:18` |
 | `mcp-server` | ✅ Sim | Token `x-mcp-token` validado por `verify_mcp_connection` contra `connection_configs.encrypted_config` | `mcp-server/index.ts:189` |
 | `incoming-webhook` | 🟨 **Condicional** | Token obrigatório (`:92`) + HMAC SHA-256 com anti-replay **apenas se `require_signature` = true** (`:114-144`) | `incoming-webhook/index.ts:92,114,125` |
@@ -128,7 +136,6 @@ Backend (Edge Functions):
 | `TWILIO_API_KEY` | `send-sms-campaign` | ❌ **Não** |
 | `N8N_LUX_WEBHOOK_URL` | `lux-trigger` (fallback de `lux_webhook_config`) | ❌ **Não** |
 | `LUX_WEBHOOK_SECRET` *(literal em `lux-webhook/index.ts:18`)* | `lux-webhook` | ❌ **Não** |
-| `BITRIX24_WEBHOOK_SECRET` *(literal em `bitrix24-webhook/index.ts:40`)* | `bitrix24-webhook` | ❌ **Não** |
 | `CRON_SECRET` | `_shared/auth.ts:271` → 28 EFs de cron; `connection-anomaly-detector` | ❌ **Não** |
 | `EXTERNAL_SUPABASE_URL` | `external-data`, `enrich-contacts`, `territory-optimization`, `evolution-webhook`, `health`, `health-aggregate`, `email-pipeline-health`, `system-health` | ❌ **Não** |
 | `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY` | as mesmas 8 EFs acima | ❌ **Não** |
@@ -206,15 +213,15 @@ Ver inventário acima. 22 variáveis exigidas em runtime, 0 declaradas. Onboardi
 
 | # | Documentação diz | Código diz | Evidência |
 |---|---|---|---|
-| C-1 | `BITRIX24_WEBHOOK_SECRET` usa o header **`x-bitrix-secret`** | Header é **`x-bitrix24-secret`** | `docs/HARDENING_PHASE3_FINAL.md:75` vs `supabase/functions/bitrix24-webhook/index.ts:40` |
-| C-2 | Existe secret **`EVOLUTION_WEBHOOK_SECRET`** com header `x-evolution-secret` | A EF usa **`EVOLUTION_API_SECRET`** no header **`apikey`**. `EVOLUTION_WEBHOOK_SECRET` não aparece em nenhum arquivo `.ts` | `docs/HARDENING_PHASE3_FINAL.md:76` e `docs/HARDENING_PHASE2_20260410.md:43` vs `supabase/functions/evolution-webhook/index.ts:20` |
+| C-1 | ~~`BITRIX24_WEBHOOK_SECRET` usa o header **`x-bitrix-secret`**~~ | **Resolvido em 21/12/2026** — a edge foi removida e a linha do `HARDENING_PHASE3_FINAL.md` está riscada; o secret dispensa rotação | PR #914 + `docs/HARDENING_PHASE3_FINAL.md` |
+| C-2 | Existe secret **`EVOLUTION_WEBHOOK_SECRET`** com header `x-evolution-secret` | A EF usa **`EVOLUTION_API_SECRET`** no header **`apikey`**. `EVOLUTION_WEBHOOK_SECRET` não aparece em nenhum arquivo `.ts` | `docs/HARDENING_PHASE3_FINAL.md` e `docs/HARDENING_PHASE2_20260410.md:43` vs `supabase/functions/evolution-webhook/index.ts:20` |
 | C-3 | **Proxycurl** é uma integração ativa com `PROXYCURL_API_KEY` | Zero código; scraping social usa Firecrawl | `HANDOFF.md:127` vs `supabase/functions/social-profile-scraper/index.ts:137,159` |
 | C-4 | `GEMINI_API_KEY` está no inventário de rotação de secrets | Nenhuma EF lê essa variável | `docs/RUNBOOK.md:405` vs busca vazia em `supabase/functions/` |
 | C-5 | `VAPID_PRIVATE_KEY` / `VAPID_PUBLIC_KEY` são secrets a rotacionar a cada 2 anos | Nenhum código lê `VAPID_*`; a pública está hard-coded no fonte do frontend | `docs/RUNBOOK.md:410` vs `src/lib/pushNotifications.ts:6` |
 | C-6 | Inventário de secrets do RUNBOOK é a fonte de verdade | **Faltam** `TWILIO_API_KEY`, `LEGACY_SUPABASE_URL`, `LEGACY_SERVICE_ROLE_KEY`, `DUAL_WRITE_TABLES`, `EVOLUTION_INSTANCE_NAME`, `EVOLUTION_API_SECRET`, `N8N_LUX_WEBHOOK_URL`, `SUPABASE_DB_URL` | `docs/RUNBOOK.md:402-414` vs inventário acima |
 | C-7 | `evolution-api` é integração de produção, com rate limit documentado | Sem nenhum chamador no repositório | `docs/EDGE_FUNCTIONS_API.md:25,324` e `docs/RUNBOOK.md:198` vs busca vazia em `src/` |
 | C-8 | `AUDITORIA_COMPLETA_SISTEMA.md` recomenda "implementar `requireWebhookSecret` com `EVOLUTION_API_SECRET`" no `evolution-webhook` | **Já está implementado** — documento de auditoria desatualizado | `AUDITORIA_COMPLETA_SISTEMA.md:73` vs `supabase/functions/evolution-webhook/index.ts:20` |
-| C-10 | `ARCHITECTURE.md:48-52` desenha as integrações como 5 caixas (external-data, n8n, AI Gateway, Evolution, ElevenLabs) | São **24** integrações com código, incluindo Twilio, Firecrawl, EnrichLayer, MCP, Web Push, Nominatim, ipapi, Bitrix24 | `ARCHITECTURE.md:46-53` vs tabela mestra |
+| C-10 | `ARCHITECTURE.md:48-52` desenha as integrações como 5 caixas (external-data, n8n, AI Gateway, Evolution, ElevenLabs) | São **24** integrações com código, incluindo Twilio, Firecrawl, EnrichLayer, MCP, Web Push, Nominatim, ipapi (Bitrix24 descomissionado em 21/12/2026) | `ARCHITECTURE.md:46-53` vs tabela mestra |
 | C-11 | `README.md:133` — "webhooks com secret, cron com `CRON_SECRET`" | Verdadeiro para 4 dos 9 endpoints de entrada; **o cron versionado não envia `CRON_SECRET`** (Achado A-1) | `README.md:133` vs `supabase/migrations/20260512105729_...sql:11` |
 
 ---
