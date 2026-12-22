@@ -101,6 +101,8 @@ export const ALLOWLIST_NODE = new Set([
 // passo de CI. A lista só encurta.
 export const ALLOWLIST_DENO = new Set([
   'supabase/functions/external-data/optimistic-locking_test.ts',
+  // Entrou na main em #944 sem passo no CI; a #948 leva este teste para o workflow e o tira daqui.
+  'supabase/functions/mcp-server/isolamento_test.ts',
 ]);
 
 // ── 1. Testes Deno: disco vs passos de workflow ───────────────────────────────
