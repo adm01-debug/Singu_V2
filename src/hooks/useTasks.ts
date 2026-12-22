@@ -329,6 +329,13 @@ export function useReopenTask() {
   });
 }
 
+/** Data no fuso local (toISOString usaria UTC e adiantaria o dia a noite). */
+function dataLocal(d: Date): string {
+  const mes = String(d.getMonth() + 1).padStart(2, '0');
+  const dia = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mes}-${dia}`;
+}
+
 /**
  * Adia a data de vencimento de uma tarefa. A RPC do banco `snooze_task` espera o
  * id da linha em `tasks` (`p_task_type` e legado e so trata follow_up/reminder —
@@ -346,12 +353,13 @@ export function useAdiarTarefa() {
       if (erroLeitura) throw erroLeitura;
       if (!atual) throw new Error('Tarefa não encontrada.');
 
-      const base = atual.due_date ? new Date(`${atual.due_date}T12:00:00`) : new Date();
+      const [ano, mes, dia] = atual.due_date ? atual.due_date.split('-').map(Number) : [];
+      const base = ano ? new Date(ano, mes - 1, dia) : new Date();
       const hoje = new Date();
-      hoje.setHours(12, 0, 0, 0);
+      hoje.setHours(0, 0, 0, 0);
       const partida = base.getTime() < hoje.getTime() ? hoje : base;
       partida.setDate(partida.getDate() + dias);
-      const novaData = partida.toISOString().slice(0, 10);
+      const novaData = dataLocal(partida);
 
       const { error } = await supabase.from('tasks').update({ due_date: novaData } as never).eq('id', taskId);
       if (error) throw error;

@@ -6,7 +6,12 @@ import { useAdiarTarefa } from '../useTasks';
 
 const db = vi.hoisted(() => ({ from: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: (...a: unknown[]) => db.from(...a) } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: (...a: unknown[]) => db.from(...a),
+    auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }) },
+  },
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/lib/logger', () => ({ logger: { warn: vi.fn(), error: vi.fn() } }));
 
