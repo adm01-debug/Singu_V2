@@ -26,6 +26,16 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 
+/**
+ * Origem do Supabase de PRODUÇÃO, lida das mesmas variáveis que o client usa
+ * (src/integrations/supabase/client.ts:6). Serve só para interceptar as chamadas
+ * públicas do Deal Room: o CI roda a SPA contra o Supabase de produção e as RPCs
+ * do visitante anônimo não podem receber escrita a partir do teste.
+ */
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL ?? '';
+const SUPABASE_ORIGIN = SUPABASE_URL ? new URL(SUPABASE_URL).origin : '';
+const RPC_PUBLICA = `${SUPABASE_ORIGIN}/rest/v1/rpc/get_deal_room_by_token*`;
+
 const TOKEN_INEXISTENTE = 'e2e-token-inexistente-000000000000';
 const TOKEN_VALIDO = 'e2e-token-publico-valido';
 const TOKEN_DESABILITADO = 'e2e-token-desabilitado';
@@ -114,9 +124,16 @@ async function mockDealRoom(page: Page, rpcBody: unknown) {
     comments: [] as Chamada[],
   };
 
-  await page.route('**/rest/v1/rpc/get_deal_room_by_token*', (route) =>
-    route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) }),
-  );
+  page.on('request', (r) => { if (r.url().includes('54321') || r.url().includes('/rest/v1/rpc')) console.log('[REQ]', r.method(), r.url()); });
+  page.on('console', (m) => console.log('[CONSOLE]', m.type(), m.text().slice(0, 300)));
+  await page.route('**/*', async (route) => {
+    const u = route.request().url();
+    if (u.includes('/rpc/get_deal_room_by_token')) {
+      console.log('[MOCK-ROOM]', u);
+      return route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) });
+    }
+    return route.fallback();
+  });
   await page.route('**/functions/v1/deal-room-buyer-view*', (route) => {
     chamadas.views.push({ body: corpoJson(route.request()) });
     return route.fulfill({
@@ -137,12 +154,30 @@ async function mockDealRoom(page: Page, rpcBody: unknown) {
   return chamadas;
 }
 
+/**
+ * Aborta qualquer escrita direta nas tabelas/edges do Deal Room vinda do
+ * visitante anônimo. As RPCs legítimas do comprador são interceptadas por
+ * mockDealRoom; isto pega uma regressão que tente gravar por outro caminho.
+ * Deve ser registrado ANTES dos mocks (no Playwright a última rota vence).
+ */
+async function bloquearEscritasDiretas(page: Page): Promise<string[]> {
+  const bloqueadas: string[] = [];
+  for (const padrao of [`${SUPABASE_ORIGIN}/rest/v1/deal_room_**`, `${SUPABASE_ORIGIN}/functions/v1/deal-room-**`]) {
+    await page.route(padrao, (route) => {
+      bloqueadas.push(`${route.request().method()} ${new URL(route.request().url()).pathname}`);
+      return route.abort();
+    });
+  }
+  return bloqueadas;
+}
+
 test.describe('Deal Room público — /dr/:token', () => {
   test('token inexistente: visitante anônimo vê link indisponível e não é mandado para o login', async ({ page }) => {
+    const escritas = await bloquearEscritasDiretas(page);
     await mockDealRoom(page, null);
-    // O token inexistente precisa passar pela RPC pública real: só o mock acima não serve,
-    // então remove a interceptação do get_deal_room_by_token para este caso.
-    await page.unroute('**/rest/v1/rpc/get_deal_room_by_token*');
+    // O token inexistente precisa passar pela RPC pública real: aqui só o mock
+    // das escritas permanece; a leitura vai ao backend de produção (read-only).
+    await page.unroute(RPC_PUBLICA);
 
     await page.goto(`${BASE}/dr/${TOKEN_INEXISTENTE}`);
 
@@ -150,9 +185,11 @@ test.describe('Deal Room público — /dr/:token', () => {
     expect(new URL(page.url()).pathname).toBe(`/dr/${TOKEN_INEXISTENTE}`);
     expect(new URL(page.url()).pathname).not.toContain('/auth');
     await expect(page.getByText('Plano de Ação')).toHaveCount(0);
+    expect(escritas).toEqual([]);
   });
 
   test('link desativado/expirado: não expõe dados do deal room', async ({ page }) => {
+    const escritas = await bloquearEscritasDiretas(page);
     const chamadas = await mockDealRoom(page, null);
 
     await page.goto(`${BASE}/dr/${TOKEN_DESABILITADO}`);
@@ -169,9 +206,11 @@ test.describe('Deal Room público — /dr/:token', () => {
     expect(chamadas.views[0].body).toMatchObject({ token: TOKEN_DESABILITADO });
     expect(chamadas.toggles).toHaveLength(0);
     expect(chamadas.comments).toHaveLength(0);
+    expect(escritas).toEqual([]);
   });
 
   test('link válido: visitante sem login vê conteúdo e a visualização é registrada', async ({ page }) => {
+    const escritas = await bloquearEscritasDiretas(page);
     const chamadas = await mockDealRoom(page, ROOM_VALIDO);
 
     await page.goto(`${BASE}/dr/${TOKEN_VALIDO}`);
@@ -200,9 +239,11 @@ test.describe('Deal Room público — /dr/:token', () => {
 
     await expect.poll(() => chamadas.views.length).toBe(1);
     expect(chamadas.views[0].body).toMatchObject({ token: TOKEN_VALIDO });
+    expect(escritas).toEqual([]);
   });
 
   test('link válido: comprador marca milestone e comenta com o nome informado', async ({ page }) => {
+    const escritas = await bloquearEscritasDiretas(page);
     const chamadas = await mockDealRoom(page, ROOM_VALIDO);
 
     await page.goto(`${BASE}/dr/${TOKEN_VALIDO}`);
@@ -233,5 +274,6 @@ test.describe('Deal Room público — /dr/:token', () => {
       _label: 'Ana Compradora',
     });
     expect(await page.evaluate(() => localStorage.getItem('dr_buyer_label'))).toBe('Ana Compradora');
+    expect(escritas).toEqual([]);
   });
 });
