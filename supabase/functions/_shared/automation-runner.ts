@@ -13,12 +13,22 @@ interface ExecuteOptions {
   event?: AutomationEvent;
   /** Limite por execução para não travar a edge function com base grande. */
   maxRules?: number;
+  /**
+   * MARK-001: simula a regra sem efeito colateral. As ações são avaliadas,
+   * mas nada é gravado (nem tabelas de efeito, nem `automation_logs`, nem o
+   * contador `execution_count`) e `outcomes[].effect` diz o que aconteceria.
+   */
+  dryRun?: boolean;
 }
 
 export interface ActionOutcome {
   type: string;
   ok: boolean;
   error?: string;
+  /** MARK-001: verdadeiro quando a ação foi apenas simulada (nada gravado). */
+  simulated?: boolean;
+  /** MARK-001: descrição do efeito que a ação teria neste contato (modo simulação). */
+  effect?: string;
 }
 
 export interface ExecutionSummary {
@@ -125,6 +135,10 @@ function tipoConfianca(value: unknown): number | null {
  * MARK-005: ações que gravam achados derivados da regra no contato. Ficam fora
  * de `runAction` porque somavam complexidade cognitiva ao switch de ações.
  */
+/** Valores aceitos por `create_insight`/`create_hidden_objection` (usados também na simulação). */
+const CATEGORIAS_INSIGHT = ["opportunity", "risk", "pattern", "suggestion"];
+const SEVERIDADES_OBJECAO = ["high", "medium", "low"];
+
 async function acaoDeAchado(
   db: Db,
   tipo: string,
@@ -135,9 +149,8 @@ async function acaoDeAchado(
 ): Promise<void> {
   switch (tipo) {
     case "create_insight": {
-      const categorias = ["opportunity", "risk", "pattern", "suggestion"];
       const categoria = txt(cfg.category) ?? "suggestion";
-      if (!categorias.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
+      if (!CATEGORIAS_INSIGHT.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
       const title = txt(cfg.title) ?? ruleName;
       const content = txt(cfg.content) ?? `Gerado pela automação "${ruleName}".`;
       // Colunas reais de `public.insights` (sem `type`/`content`): `description`
@@ -157,9 +170,8 @@ async function acaoDeAchado(
     }
 
     case "create_hidden_objection": {
-      const severidades = ["high", "medium", "low"];
       const severidade = txt(cfg.severity) ?? "medium";
-      if (!severidades.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
+      if (!SEVERIDADES_OBJECAO.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
       const objectionType = txt(cfg.objection_type) ?? "nao_dito";
       // A UI já pode ter registrado esta objeção: não duplicar.
       const { data: existente, error: existErr } = await db.from("hidden_objections")
@@ -346,6 +358,120 @@ async function runAction(
 }
 
 /**
+ * MARK-001: avalia uma ação em modo de simulação. Não escreve nada — só lê o
+ * necessário para saber se a ação faria algo (sequência existe/está ativa,
+ * inscrição/objeção já existe) — e devolve em `effect` o que aconteceria
+ * neste contato. Configuração inválida vira `ok: false`, como na execução real.
+ */
+async function simulateAction(
+  db: Db,
+  action: AutomationAction,
+  contact: ContactSnapshot,
+  userId: string,
+  ruleName: string,
+): Promise<ActionOutcome> {
+  const cfg = action.config ?? {};
+  const simulado = (effect: string): ActionOutcome => ({ type: action.type, ok: true, simulated: true, effect });
+  try {
+    switch (action.type) {
+      case "create_insight": {
+        const categoria = txt(cfg.category) ?? "suggestion";
+        if (!CATEGORIAS_INSIGHT.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
+        return simulado(`criaria o insight (${categoria}) "${txt(cfg.title) ?? ruleName}"`);
+      }
+
+      case "create_hidden_objection": {
+        const severidade = txt(cfg.severity) ?? "medium";
+        if (!SEVERIDADES_OBJECAO.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
+        const objectionType = txt(cfg.objection_type) ?? "nao_dito";
+        const { data: existente, error } = await db.from("hidden_objections")
+          .select("id")
+          .eq("user_id", userId)
+          .eq("contact_id", contact.id)
+          .eq("objection_type", objectionType)
+          .maybeSingle();
+        if (error) throw new Error(error.message);
+        if (existente) return simulado(`objeção oculta "${objectionType}" já registrada neste contato`);
+        return simulado(`registraria a objeção oculta "${objectionType}" (${severidade})`);
+      }
+
+      case "create_alert": {
+        const alertTitle = txt(cfg.title) ?? `Automação: ${ruleName}`;
+        return simulado(`criaria o alerta "${alertTitle}"`);
+      }
+
+      case "create_task": {
+        const dueDays = Math.max(0, delta(cfg.due_days ?? 1));
+        const title = txt(cfg.title) ?? `Follow-up: ${ruleName}`;
+        return simulado(`criaria a tarefa "${title}" para daqui a ${dueDays} dia(s)`);
+      }
+
+      case "update_stage": {
+        const stage = txt(cfg.stage);
+        if (!stage) throw new Error("config.stage ausente");
+        if (contact.relationship_stage === stage) return simulado(`contato já está no estágio "${stage}"`);
+        return simulado(`mudaria o estágio de "${contact.relationship_stage ?? "—"}" para "${stage}"`);
+      }
+
+      case "add_tag": {
+        const tag = txt(cfg.tag);
+        if (!tag) throw new Error("config.tag ausente");
+        if ((contact.tags ?? []).includes(tag)) return simulado(`contato já tem a tag "${tag}"`);
+        return simulado(`adicionaria a tag "${tag}"`);
+      }
+
+      case "send_notification": {
+        return simulado(`enviaria a notificação "${txt(cfg.title) ?? ruleName}"`);
+      }
+
+      case "update_score": {
+        const change = delta(cfg.delta);
+        if (!change) return simulado("score não mudaria (variação zero)");
+        const atual = contact.relationship_score ?? 0;
+        const novo = Math.min(100, Math.max(0, atual + change));
+        if (novo === atual) return simulado(`score já está no limite (${atual})`);
+        return simulado(`mudaria o score de ${atual} para ${novo}`);
+      }
+
+      case "enroll_in_sequence": {
+        const sequenceId = txt(cfg.sequence_id);
+        if (!sequenceId) throw new Error("config.sequence_id ausente");
+        const { data: sequence, error: seqError } = await db.from("sequences")
+          .select("id, is_active, status")
+          .eq("id", sequenceId)
+          .eq("user_id", userId)
+          .maybeSingle();
+        if (seqError) throw new Error(seqError.message);
+        if (!sequence) throw new Error("sequência não encontrada");
+        if (sequence.is_active === false || (sequence.status && sequence.status !== "active")) {
+          throw new Error("sequência inativa");
+        }
+        const { data: existente, error: existErr } = await db.from("sequence_enrollments")
+          .select("id")
+          .eq("sequence_id", sequenceId)
+          .eq("contact_id", contact.id)
+          .eq("user_id", userId)
+          .in("status", ["active", "paused"])
+          .maybeSingle();
+        if (existErr) throw new Error(existErr.message);
+        if (existente) return simulado("contato já inscrito nesta sequência");
+        return simulado("inscreveria o contato nesta sequência");
+      }
+
+      default:
+        throw new Error(`tipo de ação não suportado: ${action.type}`);
+    }
+  } catch (error) {
+    return {
+      type: action.type,
+      ok: false,
+      simulated: true,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
+
+/**
  * MARK-005: estado que os gatilhos novos precisam e que não vem na linha do
  * contato. Cada consulta só roda quando alguma regra ativa usa o gatilho, para
  * não custar nada nas avaliações disparadas por interação.
@@ -496,7 +622,11 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
       const actions = normalizeActions(rule.actions);
       const outcomes: ActionOutcome[] = [];
       for (const action of actions) {
-        outcomes.push(await runAction(db, action, contact, userId, rule.name, now));
+        outcomes.push(
+          opts.dryRun
+            ? await simulateAction(db, action, contact, userId, rule.name)
+            : await runAction(db, action, contact, userId, rule.name, now),
+        );
       }
       const falhas = outcomes.filter((o) => !o.ok);
       const summary: ExecutionSummary = {
@@ -507,7 +637,8 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
         error: falhas.length ? falhas.map((f) => `${f.type}: ${f.error}`).join("; ") : null,
       };
       summaries.push(summary);
-      await logExecution(db, rule, summary, contact, actions, userId, now);
+      // MARK-001: simulação não grava histórico nem incrementa o contador.
+      if (!opts.dryRun) await logExecution(db, rule, summary, contact, actions, userId, now);
     }
   } catch (error) {
     console.error("runAutomationRules falhou:", error instanceof Error ? error.message : String(error));

@@ -148,6 +148,7 @@ Regras:
     if (!aiResp.ok) {
       if (aiResp.status === 429) return jsonError("Rate limit no AI Gateway", 429, req);
       if (aiResp.status === 402) return jsonError("Créditos AI esgotados", 402, req);
+      if (aiResp.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       throw new Error(`AI Gateway error ${aiResp.status}`);
     }
 

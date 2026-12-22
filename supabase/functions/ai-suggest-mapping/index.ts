@@ -98,6 +98,7 @@ Produza o mapeamento JSON conforme instruído.`;
     if (!aiRes.ok) {
       if (aiRes.status === 429) return jsonError("Rate limit IA. Tente em 1 minuto.", 429, req);
       if (aiRes.status === 402) return jsonError("Créditos IA esgotados.", 402, req);
+      if (aiRes.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       log.error("AI gateway error", { status: aiRes.status, body: await aiRes.text() });
       return jsonError("Erro no gateway IA", 500, req);
     }

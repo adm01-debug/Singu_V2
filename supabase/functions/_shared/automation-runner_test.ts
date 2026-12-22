@@ -556,3 +556,84 @@ Deno.test("create_hidden_objection grava objeção oculta e não duplica", async
   assertEquals(res2[0].success, true);
   assertEquals(insere(dup.ops, "hidden_objections").length, 0);
 });
+
+Deno.test("MARK-001: dryRun simula sem gravar nada (log, contador e efeitos intactos)", async () => {
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regraAtiva] });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { previous: { relationship_score: 20 } },
+    dryRun: true,
+  });
+
+  assertEquals(res.length, 1);
+  assertEquals(res[0].success, true);
+  assertEquals(res[0].outcomes.map((o) => o.type), ["update_stage", "create_alert"]);
+  assertEquals(res[0].outcomes.every((o) => o.ok && o.simulated === true), true);
+  assertEquals(res[0].outcomes[0].effect, 'mudaria o estágio de "prospect" para "advocate"');
+  assertEquals(res[0].outcomes[1].effect, 'criaria o alerta "Subiu!"');
+
+  const escritas = ops.filter((o) => o.kind === "insert" || o.kind === "update");
+  assertEquals(escritas.length, 0);
+});
+
+Deno.test("MARK-001: dryRun aponta ação inválida e ação sem efeito sem executar", async () => {
+  const regra = {
+    ...regraAtiva,
+    actions: [
+      { type: "update_stage", config: { stage: "prospect" } },
+      { type: "update_score", config: { delta: 10 } },
+      { type: "add_tag", config: {} },
+      { type: "enroll_in_sequence", config: { sequence_id: "s1" } },
+    ],
+  };
+  const { db, ops } = fakeDb({
+    contacts: [contatoBase],
+    rules: [regra],
+    selects: { sequences: { id: "s1", is_active: false, status: "inactive" } },
+  });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { previous: { relationship_score: 20 } },
+    dryRun: true,
+  });
+
+  assertEquals(res[0].success, false);
+  assertEquals(res[0].outcomes[0].effect, 'contato já está no estágio "prospect"');
+  assertEquals(res[0].outcomes[1].effect, "mudaria o score de 40 para 50");
+  assertEquals(res[0].outcomes[2].ok, false);
+  assertEquals(res[0].outcomes[2].error, "config.tag ausente");
+  assertEquals(res[0].outcomes[3].ok, false);
+  assertEquals(res[0].outcomes[3].error, "sequência inativa");
+  assertEquals(ops.filter((o) => o.kind === "insert" || o.kind === "update").length, 0);
+});
+
+Deno.test("MARK-001: dryRun reconhece inscrição existente em sequência ativa", async () => {
+  const regra = {
+    ...regraAtiva,
+    actions: [{ type: "enroll_in_sequence", config: { sequence_id: "s1" } }],
+  };
+  const { db, ops } = fakeDb({
+    contacts: [contatoBase],
+    rules: [regra],
+    selects: {
+      sequences: { id: "s1", is_active: true, status: "active" },
+      sequence_enrollments: { id: "e1" },
+    },
+  });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { previous: { relationship_score: 20 } },
+    dryRun: true,
+  });
+
+  assertEquals(res[0].success, true);
+  assertEquals(res[0].outcomes[0].simulated, true);
+  assertEquals(res[0].outcomes[0].effect, "contato já inscrito nesta sequência");
+  assertEquals(ops.filter((o) => o.kind === "insert" || o.kind === "update").length, 0);
+});

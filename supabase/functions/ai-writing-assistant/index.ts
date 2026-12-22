@@ -264,6 +264,7 @@ ${vakStyle ? `3. Conselho VAK: ${vakStyle.advice}` : ''}
       if (response.status === 402) {
         return jsonError("Créditos insuficientes. Adicione créditos na sua conta Lovable.", 402, req);
       }
+      if (response.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
       const errorText = await response.text();
       console.error("AI gateway error:", response.status, errorText);
       throw new Error(`AI gateway error: ${response.status}`);
