@@ -10,26 +10,24 @@ import { assertAccessAllowed } from "./auth.ts";
 // `auth.ts` le as variaveis dentro das funcoes, e assim o teste roda no CI sem
 // exigir permissao `--allow-env` extra para carregar o arquivo.
 
-// Referencia o nome importado para o tipo do retorno ficar explicito.
-void assertAccessAllowed;
-
-const comAmbiente = (nome: string, corpo: () => Promise<unknown>) => async () => {
-  const anteriores: Record<string, string | undefined> = {};
-  const definir = (chave: string, valor: string) => {
-    anteriores[chave] = Deno.env.get(chave);
-    Deno.env.set(chave, valor);
-  };
-  definir("SUPABASE_URL", "https://exemplo.supabase.co");
-  definir("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
-  try {
-    return await corpo();
-  } finally {
-    for (const [chave, valor] of Object.entries(anteriores)) {
-      if (valor === undefined) Deno.env.delete(chave);
-      else Deno.env.set(chave, valor);
+const comAmbiente = (_nome: string, corpo: () => Promise<unknown>) =>
+  async (): Promise<void> => {
+    const anteriores: Record<string, string | undefined> = {};
+    const definir = (chave: string, valor: string) => {
+      anteriores[chave] = Deno.env.get(chave);
+      Deno.env.set(chave, valor);
+    };
+    definir("SUPABASE_URL", "https://exemplo.supabase.co");
+    definir("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
+    try {
+      await corpo();
+    } finally {
+      for (const [chave, valor] of Object.entries(anteriores)) {
+        if (valor === undefined) Deno.env.delete(chave);
+        else Deno.env.set(chave, valor);
+      }
     }
-  }
-};
+  };
 
 const request = (headers: Record<string, string> = {}) =>
   new Request("https://exemplo.supabase.co/functions/v1/qualquer", { method: "POST", headers });
