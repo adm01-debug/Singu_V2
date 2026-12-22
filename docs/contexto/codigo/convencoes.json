@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: score de conta ABM, icones do PWA, busca da auditoria e preferencias de entrega (#991)",
    "fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)",
    "fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)",
    "fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)",
-   "fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)",
-   "fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)"
+   "fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)"
   ]
  },
  "pr_template": null,

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a2287f34bc18edc4102b87795c6e2fafb93ef7b9",
+  "sha": "33d218ebb04e834a3608f738ec13889ef6b59631",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 21:09 UTC",
+  "generated_at": "2026-12-22 23:25 UTC",
   "files_total": 5179,
   "code_files": 4645,
   "code_lines": 651178
@@ -500448,10 +500448,20 @@
   }
  },
  "git": {
-  "sha": "a2287f34bc18edc4102b87795c6e2fafb93ef7b9",
+  "sha": "33d218ebb04e834a3608f738ec13889ef6b59631",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "33d218e",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix: score de conta ABM, icones do PWA, busca da auditoria e preferencias de entrega (#991)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "a2287f3",
     "date": "2026-12-22",
@@ -500785,25 +500795,16 @@
      "docs/auditoria/atualizacao-2026-12-14/itens.csv",
      "docs/estado/06_INTEGRACOES.md"
     ]
-   },
-   {
-    "sha": "d963820",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(ci): registra o isolamento do mcp-server na allowlist herdada e destrava a guarda de inventario (#958)",
-    "files": [
-     "scripts/ci/check-test-inventory.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    17
+    18
    ],
    [
     ".github/workflows/ci.yml",
-    4
+    5
    ],
    [
     "src/hooks/useTasks.ts",
@@ -500811,10 +500812,6 @@
    ],
    [
     "supabase/functions/mcp-server/index_test.ts",
-    2
-   ],
-   [
-    "scripts/ci/check-test-inventory.mjs",
     2
    ],
    [
@@ -500875,6 +500872,10 @@
    ],
    [
     "supabase/functions/mcp-server/index.ts",
+    1
+   ],
+   [
+    "src/components/contact-detail/ContactTasksPanel.tsx",
     1
    ]
   ]
