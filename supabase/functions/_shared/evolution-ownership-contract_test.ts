@@ -46,7 +46,7 @@ function fixture(options: { localA?: boolean; external?: boolean; fail?: string;
         messages.splice(0, messages.length, row);
         return Response.json(row);
       }
-      const rows = messages.filter(row => [...url.searchParams].every(([key, value]) => key === "select" || value === `eq.${row[key]}`));
+      const rows = messages.filter(row => [...url.searchParams].every(([key, value]) => key === "select" || key === "limit" || value === `eq.${row[key]}`));
       if (req.method === "GET") return Response.json(rows);
       for (const row of rows) Object.assign(row, body);
       return Response.json(rows);
@@ -164,4 +164,26 @@ Deno.test("Evolution confirma repetição da mesma mensagem sem trocar seu escop
     assertEquals(f.messages[0].user_id, ownerA);
     assertEquals(f.messages[0].instance_name, "a");
   });
+});
+
+Deno.test("EDGE-053: dois reenvios simultâneos da mesma mensagem criam uma só interação", async () => {
+  const f = fixture();
+  // Sonda enxerga a tabela vazia nas duas entregas (corrida): a segunda inserção
+  // recebe 23505 e deve atualizar a mensagem existente sem recriar a interação.
+  const backendCorrida = async (req: Request) => {
+    const url = new URL(req.url);
+    if (req.method === "GET" && url.pathname.endsWith("/whatsapp_messages")) return Response.json([]);
+    return f.backend(req);
+  };
+  await withHandler("evolution-webhook", backendCorrida, async submit => {
+    const body = { event: "messages.upsert", instance: "a", data: message };
+    assertEquals((await submit(body, auth)).status, 200);
+    assertEquals((await submit(body, auth)).status, 200);
+  });
+  const insercaoMensagem = f.requests.filter(r => r.table === "whatsapp_messages" && r.method === "POST");
+  const atualizacaoMensagem = f.requests.filter(r => r.table === "whatsapp_messages" && r.method === "PATCH");
+  const interacao = f.requests.filter(r => r.table === "interactions" && r.method === "POST");
+  assertEquals(insercaoMensagem.length, 2, "as duas entregas tentam inserir na corrida");
+  assertEquals(atualizacaoMensagem.length, 1, "o 23505 da segunda vira atualização");
+  assertEquals(interacao.length, 1, "a interação não pode duplicar na corrida");
 });
