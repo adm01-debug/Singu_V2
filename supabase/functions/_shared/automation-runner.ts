@@ -396,7 +396,8 @@ async function simulateAction(
       }
 
       case "create_alert": {
-        return simulado(`criaria o alerta "${txt(cfg.title) ?? `Automação: ${ruleName}`}"`);
+        const alertTitle = txt(cfg.title) ?? `Automação: ${ruleName}`;
+        return simulado(`criaria o alerta "${alertTitle}"`);
       }
 
       case "create_task": {
