@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8d730638425b89dfef3a2330455cd790b4510d6d",
+  "sha": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 11:47 UTC",
-  "files_total": 5161,
-  "code_files": 4627,
-  "code_lines": 648844
+  "generated_at": "2026-12-22 12:02 UTC",
+  "files_total": 5168,
+  "code_files": 4634,
+  "code_lines": 650063
  },
  "version": "1.3.2",
- "facts_hash": "5be5be166ff7e5d0",
+ "facts_hash": "32f756359f5cac3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1557,
-   ".tsx": 1508,
-   ".ts": 1336,
+   ".sql": 1560,
+   ".tsx": 1510,
+   ".ts": 1338,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -57488,6 +57488,133 @@
     "comment": "Pagamentos feitos e divergências de recebimento de cada compra com fornecedor (resumo; o comprovante fica no Promo Finance e a ocorrência no Estoki).",
     "origin": "migration"
    },
+   "cadastro_triagem": {
+    "columns": [
+     {
+      "name": "contact_id",
+      "type": "uuid PRIMARY KEY REFERENCES public.contacts(id) ON DELETE CASCADE",
+      "fk": "contacts.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL DEFAULT 'outro' CHECK (origem IN ('zapp', 'hello', 'outro'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'aguardando' CHECK (status IN ('aguardando', 'sugerido', 'aplicado', 'confirmado'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "papel",
+      "type": "text CHECK (papel IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "confianca",
+      "type": "text CHECK (confianca IN ('alta', 'media', 'baixa'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "categoria_fornecedor",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "prova",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "empresa_citada",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid REFERENCES public.companies(id) ON DELETE SET NULL",
+      "fk": "companies.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "metodo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "tentativas",
+      "type": "int NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "proxima_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "textos_ate",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "decidido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "decidido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "comment": "Funil de entrada: papel e empresa de cada contato que chegou sozinho pelo Zapp ou Hello.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -73860,6 +73987,36 @@
     "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
    },
    {
+    "name": "cadastro_triagem_select",
+    "table": "cadastro_triagem",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "name": "cadastro_triagem_insert",
+    "table": "cadastro_triagem",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "name": "cadastro_triagem_update",
+    "table": "cadastro_triagem",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "check": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -77260,6 +77417,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
+   },
+   {
+    "name": "z_contacts_abre_triagem",
+    "when": "AFTER INSERT",
+    "table": "contacts",
+    "function": "trg_contacts_abre_triagem",
+    "condition": "'cadastro_pendente' = ANY (NEW.tags)",
+    "each": "row",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
     "name": "trg_form_submissions_inscreve_nurturing",
@@ -83032,10 +83198,10 @@
     "args": "target_month date DEFAULT NULL",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261006140000_ai_gateway_observability.sql",
+    "src": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date; m_end date; part_name text; BEGIN m_end := (m_start + interval '1 month')::date; part_name := format('ai_gateway_metrics_%s', to_char(m_start, 'YYYY_MM')); IF to_regclass(format('public.%I', part_name)) IS NULL THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.ai_gateway_metrics FOR VALUES FROM (%L) TO (%L)', part_name, m_start, m_end ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', part_name); EXECUTE format('GRANT ALL ON public.%I TO service_role', part_name); …",
+    "body": "DECLARE m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date; m_end date; part_name text; BEGIN m_end := (m_start + interval '1 month')::date; part_name := format('ai_gateway_metrics_%s', to_char(m_start, 'YYYY_MM')); IF to_regclass(format('public.%I', part_name)) IS NULL THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.ai_gateway_metrics FOR VALUES FROM (%L) TO (%L)', part_name, m_start, m_end ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); EXECUTE format('DROP POLICY IF EXISTS \"Service role manages ai_gateway_metrics\" ON public.%I', part_name); EXECUTE format( 'CREATE POLICY \"Service role mana …",
     "raises": [],
     "tables": [
      "PUBLIC"
@@ -86188,10 +86354,10 @@
     "args": "p_messages jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_recebidas int; v_casadas int; v_inseridas int; BEGIN IF p_messages IS NULL OR jsonb_typeof(p_messages) <> 'array' THEN RAISE EXCEPTION 'p_messages deve ser um array JSON'; END IF; IF jsonb_array_length(p_messages) > 2000 THEN RAISE EXCEPTION 'lote acima de 2000 mensagens'; END IF; WITH src AS ( SELECT x.*, public.whatsapp_phone_key(x.phone) AS chave FROM jsonb_to_recordset(p_messages) AS x( zapp_message_id text, phone text, from_me boolean, message_type text, content text, sender_name text, sent_at timestamptz ) WHERE x.zapp_message_id IS NOT NULL AND x.sent_at IS NOT NULL ), contato AS ( SELECT c.id, c.user_id, c.company_id, c.updated_at, k.chave FROM public.contacts c CROSS JOIN …",
+    "body": "DECLARE v_recebidas int; v_casadas int; v_inseridas int; v_criados int; BEGIN IF p_messages IS NULL OR jsonb_typeof(p_messages) <> 'array' THEN RAISE EXCEPTION 'p_messages deve ser um array JSON'; END IF; IF jsonb_array_length(p_messages) > 2000 THEN RAISE EXCEPTION 'lote acima de 2000 mensagens'; END IF; v_criados := public.zapp_criar_contatos_novos(p_messages); WITH src AS ( SELECT x.*, public.whatsapp_phone_key(x.phone) AS chave FROM jsonb_to_recordset(p_messages) AS x( zapp_message_id text, phone text, from_me boolean, message_type text, content text, sender_name text, sent_at timestamptz ) WHERE x.zapp_message_id IS NOT NULL AND x.sent_at IS NOT NULL ), contato AS ( SELECT c.id, c.user_ …",
     "raises": [
      "p_messages deve ser um array JSON",
      "lote acima de 2000 mensagens"
@@ -86199,6 +86365,7 @@
     "tables": [
      "LATERAL",
      "alvo",
+     "contact_phones",
      "contacts",
      "contato",
      "ins",
@@ -101375,6 +101542,158 @@
      "v_empresas",
      "v_interacao",
      "v_responsavel"
+    ]
+   },
+   "trg_contacts_abre_triagem": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.cadastro_triagem (contact_id, origem, company_id) VALUES ( NEW.id, CASE WHEN NEW.notes ILIKE '%hello%' THEN 'hello' WHEN NEW.source::text = 'WHATSAPP' THEN 'zapp' ELSE 'outro' END, NEW.company_id ) ON CONFLICT (contact_id) DO NOTHING; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem"
+    ]
+   },
+   "cadastro_papel_empresa": {
+    "args": "p_company_id uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN (c.is_customer IS TRUE)::int + (c.is_supplier IS TRUE)::int + (c.is_carrier IS TRUE)::int <> 1 THEN NULL WHEN c.is_customer THEN 'cliente' WHEN c.is_carrier THEN 'transportadora' WHEN EXISTS (SELECT 1 FROM public.suppliers s WHERE s.company_id = c.id AND s.tipo_fornecedor = 'prestador de serviço') THEN 'prestador' ELSE 'fornecedor' END FROM public.companies c WHERE c.id = p_company_id AND c.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "companies",
+     "suppliers"
+    ]
+   },
+   "zapp_criar_contatos_novos": {
+    "args": "p_messages jsonb",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_responsavel uuid; v_novo record; v_empresas uuid[]; v_empresa uuid; v_papel text; v_contato uuid; v_criados int := 0; BEGIN SELECT p.id INTO v_responsavel FROM public.profiles p WHERE p.is_active IS TRUE AND EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p.id AND ur.role = 'admin') ORDER BY p.created_at ASC NULLS LAST LIMIT 1; IF v_responsavel IS NULL THEN RETURN 0; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); FOR v_novo IN SELECT DISTINCT ON (s.chave) s.chave, substr(s.digitos, 3) AS numero, s.sent_at, nullif(btrim(left(s.sender_name, 200)), '') AS nome FROM ( SELECT x.*, regexp_replace(coalesce(x.phone, ''), '\\D', '', 'g') AS digito …",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "companies",
+     "company_phones",
+     "contact_phones",
+     "contacts",
+     "jsonb_to_recordset",
+     "profiles",
+     "user_roles",
+     "v_contato",
+     "v_empresas",
+     "v_responsavel"
+    ]
+   },
+   "triagem_pendentes": {
+    "args": "p_limit int DEFAULT 3",
+    "returns": "TABLE (contact_id uuid, nome text, trecho text, ate timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT t.contact_id, coalesce(c.full_name, c.first_name), x.trecho, r.ultima FROM public.cadastro_triagem t JOIN public.contacts c ON c.id = t.contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (c.tags) CROSS JOIN LATERAL ( SELECT max(m.\"timestamp\") AS ultima, count(*) AS n, coalesce(sum(length(m.content)), 0) AS letras FROM public.whatsapp_messages m WHERE m.contact_id = t.contact_id AND NOT m.from_me AND m.message_type = 'text' ) r CROSS JOIN LATERAL ( SELECT left(string_agg(CASE WHEN y.from_me THEN 'A: ' ELSE 'C: ' END || left(y.content, 500), E'\\n' ORDER BY y.\"timestamp\", y.id), 4000) AS trecho FROM (SELECT m.id, m.from_me, m.content, m.\"timestamp\" FROM public.whatsapp_mes …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cadastro_triagem",
+     "contacts",
+     "whatsapp_messages"
+    ]
+   },
+   "triagem_achar_empresa": {
+    "args": "p_contact_id uuid, OUT company_id uuid, OUT metodo text",
+    "returns": "?",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_nossas constant text := '(promo ?brindes|brasil marcas|brindes ?web|promo gifts)'; v_texto text; v_cnpjs text[]; v_emails text[]; v_dominios text[]; v_ids uuid[]; BEGIN SELECT string_agg(y.content, E'\\n') INTO v_texto FROM (SELECT m.content FROM public.whatsapp_messages m WHERE m.contact_id = p_contact_id AND NOT m.from_me AND m.message_type = 'text' ORDER BY m.\"timestamp\" DESC LIMIT 200) y; IF v_texto IS NULL THEN RETURN; END IF; SELECT array_agg(DISTINCT regexp_replace(r[1], '\\D', '', 'g')) INTO v_cnpjs FROM regexp_matches(v_texto, '(?<![0-9])([0-9]{2}\\.?[0-9]{3}\\.?[0-9]{3}/?[0-9]{4}-?[0-9]{2})(?![0-9])', 'g') r; IF v_cnpjs IS NOT NULL THEN SELECT array_agg(DISTINCT c.id) INTO v_ …",
+    "raises": [],
+    "tables": [
+     "companies",
+     "company_emails",
+     "regexp_matches",
+     "unnest",
+     "v_cnpjs",
+     "v_dominios",
+     "v_emails",
+     "v_ids",
+     "v_texto",
+     "whatsapp_messages"
+    ]
+   },
+   "triagem_fechar_contato": {
+    "args": "p_contact_id uuid, p_company_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.contacts c SET tags = array_remove(c.tags, 'cadastro_pendente'), company_id = coalesce(c.company_id, p_company_id) WHERE c.id = p_contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN false; END IF; UPDATE public.tasks t SET status = 'completed', completed_at = now() WHERE t.contact_id = p_contact_id AND t.title LIKE 'Cadastro pendente:%' AND t.status IN ('pending', 'in_progress'); RETURN true; END;",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "tasks"
+    ]
+   },
+   "triagem_registrar": {
+    "args": "p_contact_id uuid, p_ia jsonb, p_ate timestamptz",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_t public.cadastro_triagem; v_company uuid; v_metodo text; v_papeis text[]; v_papel_ia text; v_confianca text; v_papel_empresa text; v_status text := 'aguardando'; v_papel text; BEGIN SELECT * INTO v_t FROM public.cadastro_triagem WHERE contact_id = p_contact_id FOR UPDATE; IF NOT FOUND OR v_t.status <> 'aguardando' THEN RETURN NULL; END IF; IF p_ia IS NULL OR jsonb_typeof(p_ia) <> 'object' THEN UPDATE public.cadastro_triagem SET tentativas = tentativas + 1, proxima_em = now() + (tentativas + 1) * interval '1 hour', updated_at = now() WHERE contact_id = p_contact_id; RETURN 'aguardando'; END IF; SELECT c.company_id INTO v_company FROM public.contacts c WHERE c.id = p_contact_id; IF …",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "contacts",
+     "jsonb_array_elements_text",
+     "triagem_achar_empresa",
+     "v_company",
+     "v_papeis",
+     "v_t"
+    ]
+   },
+   "get_triagem_cadastros": {
+    "args": "p_limit int DEFAULT 20",
+    "returns": "TABLE (contact_id uuid, nome text, telefone text, origem text, status text, papel text, confianca text,\n               prova text, empresa_citada text, company_id uuid, empresa_nome text, created_at timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT t.contact_id, coalesce(nullif(btrim(c.full_name), ''), c.first_name), coalesce(c.whatsapp, c.phone), t.origem, t.status, t.papel, t.confianca, t.prova, t.empresa_citada, t.company_id, coalesce(e.nome_crm, e.nome_fantasia, e.razao_social), t.created_at FROM public.cadastro_triagem t JOIN public.contacts c ON c.id = t.contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (c.tags) LEFT JOIN public.companies e ON e.id = t.company_id WHERE t.status IN ('aguardando', 'sugerido') ORDER BY (t.status = 'sugerido') DESC, t.created_at DESC LIMIT least(greatest(coalesce(p_limit, 20), 1), 200)",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "companies",
+     "contacts"
+    ]
+   },
+   "triagem_confirmar": {
+    "args": "p_contact_id uuid, p_papel text, p_company_id uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_papel IS NULL OR p_papel NOT IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro') THEN RAISE EXCEPTION 'Papel inválido' USING ERRCODE = '22023'; END IF; UPDATE public.cadastro_triagem t SET status = 'confirmado', papel = p_papel, company_id = p_company_id, decidido_por = auth.uid(), decidido_em = now(), updated_at = now() WHERE t.contact_id = p_contact_id AND t.status IN ('aguardando', 'sugerido'); IF NOT FOUND OR NOT public.triagem_fechar_contato(p_contact_id, p_company_id) THEN RAISE EXCEPTION 'Cadastro já triado ou sem permissão para editar' USING ERRCODE = '42501'; END IF; END;",
+    "raises": [
+     "Papel inválido",
+     "Cadastro já triado ou sem permissão para editar"
+    ],
+    "tables": [
+     "cadastro_triagem"
     ]
    },
    "form_submissions_inscreve_nurturing": {
@@ -117809,6 +118128,22 @@
     "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
    },
    {
+    "name": "cadastro_triagem_abertos_idx",
+    "table": "cadastro_triagem",
+    "columns": "status, proxima_em",
+    "unique": false,
+    "where": "WHERE status IN ('aguardando', 'sugerido')",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "name": "cadastro_triagem_company_idx",
+    "table": "cadastro_triagem",
+    "columns": "company_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -120335,9 +120670,11 @@
    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
    "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+   "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
    "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
    "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
    "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+   "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -120907,6 +121244,7 @@
    "customer_quotes": "enabled",
    "supplier_purchases": "enabled",
    "supplier_purchase_events": "enabled",
+   "cadastro_triagem": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -152493,6 +152831,182 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_contacts_abre_triagem",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastro_papel_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_criar_contatos_novos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ingest_zapp_whatsapp_messages",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_pendentes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_achar_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_registrar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_fechar_contato",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_triagem_cadastros",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_confirmar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastro_papel_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_criar_contatos_novos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ingest_zapp_whatsapp_messages",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_pendentes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_achar_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_registrar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_fechar_contato",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_triagem_cadastros",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_confirmar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "form_submissions_inscreve_nurturing",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -154129,16 +154643,6 @@
     "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql"
    },
    {
-    "function": "ingest_zapp_whatsapp_messages",
-    "msg": "p_messages deve ser um array JSON",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
-   },
-   {
-    "function": "ingest_zapp_whatsapp_messages",
-    "msg": "lote acima de 2000 mensagens",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
-   },
-   {
     "function": "zapp_disc_concluir",
     "msg": "status inválido: %",
     "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
@@ -154952,6 +155456,26 @@
     "function": "fn_evento_inbox_reprocessar",
     "msg": "Operação reservada ao servidor",
     "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "function": "ingest_zapp_whatsapp_messages",
+    "msg": "p_messages deve ser um array JSON",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "ingest_zapp_whatsapp_messages",
+    "msg": "lote acima de 2000 mensagens",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "triagem_confirmar",
+    "msg": "Papel inválido",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "triagem_confirmar",
+    "msg": "Cadastro já triado ou sem permissão para editar",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
     "function": "eventos_publicar",
@@ -190628,6 +191152,7 @@
    "table:customer_quotes": "Resumo de orçamento enviado ao cliente. O documento (itens, PDF) é do Promo Gifts; aqui fica só o vínculo com empresa/contato e o marco, para o histórico de relacionamento.",
    "table:supplier_purchases": "Resumo de ordem de compra emitida a um fornecedor. O documento (itens, preços, negociação) é do Promo Supply; aqui fica o vínculo com o cadastro do fornecedor, para o histórico e a nota dele.",
    "table:supplier_purchase_events": "Pagamentos feitos e divergências de recebimento de cada compra com fornecedor (resumo; o comprovante fica no Promo Finance e a ocorrência no Estoki).",
+   "table:cadastro_triagem": "Funil de entrada: papel e empresa de cada contato que chegou sozinho pelo Zapp ou Hello.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -191346,9 +191871,11 @@
     ],
     "rpc_transitive": [
      "get_companies_without_cnpj",
-     "get_orphan_contacts"
+     "get_orphan_contacts",
+     "get_triagem_cadastros",
+     "triagem_confirmar"
     ],
-    "deps_count": 36
+    "deps_count": 40
    },
    {
     "path": "",
@@ -203238,6 +203765,14 @@
     "file": "src/hooks/useTouchpointSequences.ts"
    },
    {
+    "name": "useTriagemCadastros",
+    "file": "src/hooks/useTriagemCadastros.ts"
+   },
+   {
+    "name": "useConfirmarTriagem",
+    "file": "src/hooks/useTriagemCadastros.ts"
+   },
+   {
     "name": "useTriggerAnalytics",
     "file": "src/hooks/useTriggerAnalytics.ts"
    },
@@ -204960,8 +205495,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 691,
-   "lines": 89379,
+   "files": 693,
+   "lines": 89515,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205602,8 +206137,8 @@
   },
   {
    "module": "src/pages",
-   "files": 211,
-   "lines": 39291,
+   "files": 212,
+   "lines": 39394,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -205983,8 +206518,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 266,
-   "lines": 42965,
+   "files": 267,
+   "lines": 43107,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206290,8 +206825,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1324,
-   "lines": 156063,
+   "files": 1326,
+   "lines": 156714,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -206416,8 +206951,8 @@
   },
   {
    "module": "tests",
-   "files": 118,
-   "lines": 11300,
+   "files": 119,
+   "lines": 11487,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -206521,6 +207056,7 @@
     "tests/rls/frontend_rpcs_authenticated.sql",
     "tests/rls/functions_authenticated_allowlist.sql",
     "tests/rls/functions_least_privilege.sql",
+    "tests/rls/funil_entrada_contatos.sql",
     "tests/rls/gestor_ve_tudo.sql",
     "tests/rls/historico_append_only.sql",
     "tests/rls/lead_score_persistence_contract.sql",
@@ -206528,8 +207064,7 @@
     "tests/rls/leitura_aberta_tabelas_de_negocio.sql",
     "tests/rls/ligacao_hello_historico.sql",
     "tests/rls/live_rpc_relations_contract.sql",
-    "tests/rls/lote2_auditoria_alertas_acesso.sql",
-    "tests/rls/merge_company_name_override.sql"
+    "tests/rls/lote2_auditoria_alertas_acesso.sql"
    ]
   }
  ],
@@ -214947,6 +215482,9 @@
    "get_top_companies_by_interactions": [
     "src/hooks/useCarteiraParada.ts"
    ],
+   "get_triagem_cadastros": [
+    "src/hooks/useTriagemCadastros.ts"
+   ],
    "get_upsell_candidates": [
     "src/hooks/useOportunidadesCarteira.ts"
    ],
@@ -215255,6 +215793,15 @@
    ],
    "track_magnet_download": [
     "src/pages/PublicLeadMagnet.tsx"
+   ],
+   "triagem_confirmar": [
+    "src/hooks/useTriagemCadastros.ts"
+   ],
+   "triagem_pendentes": [
+    "supabase/functions/zapp-messages-sync/index.ts"
+   ],
+   "triagem_registrar": [
+    "supabase/functions/zapp-messages-sync/index.ts"
    ],
    "trigger_workflow_event": [
     "src/hooks/useCadenciasAutomacoes.ts"
@@ -215953,6 +216500,7 @@
     "satisfaction_scores",
     "smart_reminders",
     "trigger_usage_log",
+    "cadastro_triagem",
     "conversational_search_cache",
     "custom_field_values",
     "custom_fields",
@@ -216093,7 +216641,8 @@
     "pre_contact_briefings",
     "satisfaction_scores",
     "smart_reminders",
-    "trigger_usage_log"
+    "trigger_usage_log",
+    "cadastro_triagem"
    ],
    "companies": [
     "ai_tone_preferences",
@@ -216482,6 +217031,7 @@
    "battle_participants",
    "bitrix24_sync_logs",
    "blocked_ips",
+   "cadastro_triagem",
    "cadence_steps",
    "cadence_tasks",
    "cadences",
@@ -218243,6 +218793,22 @@
     "name": "result",
     "kind": "object",
     "body": "{ enrollment_id: z.string().uuid(), receipt_id: z.string().uuid(), status: z.string(), already_resumed: z.boolean(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useTriagemCadastros.ts",
+    "name": "papelSchema",
+    "kind": "enum",
+    "body": "['cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro']",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useTriagemCadastros.ts",
+    "name": "triagemSchema",
+    "kind": "array",
+    "body": "z.object({ contact_id: z.string(), nome: z.string().nullable(), telefone: z.string().nullable(), origem: z.string(), status: z.enum(['aguardando', 'sugerido']), papel: papelSchema.nullable(), confianca: z.enum(['alta', 'media', 'baixa']).nullable(), prova: z.string().nullable(), empresa_citada: z.string().nullable(), company_id: z.string().nullable(), empresa_nome: z.string().nullable(), created_at: z.string(), }),",
     "refines": [],
     "chain": []
    },
@@ -221789,6 +222355,11 @@
     "file": "supabase/functions/external-data/telemetry.ts",
     "name": "Severity",
     "values": "normal | slow | very_slow | error"
+   },
+   {
+    "file": "supabase/functions/zapp-messages-sync/triagem.ts",
+    "name": "PAPEIS",
+    "values": "'cliente', 'fornecedor', 'transportadora', 'concorrente', 'parceiro', 'indefinido'"
    }
   ],
   "error_messages": [
@@ -257014,6 +257585,56 @@
     "rule": "UNIQUE (tipo, origem_ref)"
    },
    {
+    "table": "cadastro_triagem",
+    "column": "contact_id",
+    "rule": "PK; FK → contacts.id ON DELETE CASCADE"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "origem",
+    "rule": "default 'outro'; CHECK origem IN ('zapp', 'hello', 'outro')"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "status",
+    "rule": "default 'aguardando'; CHECK status IN ('aguardando', 'sugerido', 'aplicado', 'confirmado')"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "papel",
+    "rule": "CHECK papel IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro')"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "confianca",
+    "rule": "CHECK confianca IN ('alta', 'media', 'baixa')"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "company_id",
+    "rule": "FK → companies.id ON DELETE SET NULL"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "tentativas",
+    "rule": "default 0"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "proxima_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cadastro_triagem",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -259608,6 +260229,11 @@
    {
     "file": "supabase/functions/zapp-messages-sync/index.ts",
     "name": "DISC_POR_EXECUCAO",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/zapp-messages-sync/index.ts",
+    "name": "TRIAGEM_POR_EXECUCAO",
     "value": "3"
    }
   ],
@@ -269220,6 +269846,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/cadastro/TriagemFila.tsx",
+    "field": "status",
+    "value": "sugerido",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/contatos/ContatosContent.tsx",
     "field": "relationship_stage",
     "value": "churned",
@@ -275754,6 +276386,30 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/zapp-messages-sync/index.ts",
+    "field": "type",
+    "value": "disabled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-messages-sync/index.ts",
+    "field": "type",
+    "value": "json_object",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-messages-sync/index.ts",
+    "field": "role",
+    "value": "system",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-messages-sync/index.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/migrations/20260416220523_singu_create_lead_assignments.sql",
     "field": "sla_status",
     "value": "na",
@@ -280704,6 +281360,22 @@
    {
     "file": "supabase/migrations/20261216233000_alinha_corpo_de_funcoes_com_a_producao.sql",
     "line": "AND timestamp > now() - interval '24 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "line": "AND (r.n >= 5 OR r.ultima < now() - interval '10 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "line": "SET tentativas = tentativas + 1, proxima_em = now() + (tentativas + 1) * interval '1 hour', updated_at = now()"
+   },
+   {
+    "file": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
+    "line": "m_end := (m_start + interval '1 month')::date;"
+   },
+   {
+    "file": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
+    "line": "m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date;"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -297300,6 +297972,26 @@
    {
     "file": "src/hooks/__tests__/useTasks.test.tsx",
     "name": "propaga falha de atualizacao e de exclusao"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    "name": "useTriagemCadastros"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    "name": "busca a fila com o limite informado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    "name": "recusa papel fora da lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    "name": "confirma com papel e empresa escolhidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    "name": "propaga a recusa do banco"
    },
    {
     "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
@@ -319278,6 +319970,36 @@
     "src": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql"
    },
    {
+    "name": "cadastro_triagem_select",
+    "table": "cadastro_triagem",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "name": "cadastro_triagem_insert",
+    "table": "cadastro_triagem",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "name": "cadastro_triagem_update",
+    "table": "cadastro_triagem",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "check": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -322678,6 +323400,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql"
+   },
+   {
+    "name": "z_contacts_abre_triagem",
+    "when": "AFTER INSERT",
+    "table": "contacts",
+    "function": "trg_contacts_abre_triagem",
+    "condition": "'cadastro_pendente' = ANY (NEW.tags)",
+    "each": "row",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
     "name": "trg_form_submissions_inscreve_nurturing",
@@ -328450,10 +329181,10 @@
     "args": "target_month date DEFAULT NULL",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261006140000_ai_gateway_observability.sql",
+    "src": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date; m_end date; part_name text; BEGIN m_end := (m_start + interval '1 month')::date; part_name := format('ai_gateway_metrics_%s', to_char(m_start, 'YYYY_MM')); IF to_regclass(format('public.%I', part_name)) IS NULL THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.ai_gateway_metrics FOR VALUES FROM (%L) TO (%L)', part_name, m_start, m_end ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', part_name); EXECUTE format('GRANT ALL ON public.%I TO service_role', part_name); …",
+    "body": "DECLARE m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date; m_end date; part_name text; BEGIN m_end := (m_start + interval '1 month')::date; part_name := format('ai_gateway_metrics_%s', to_char(m_start, 'YYYY_MM')); IF to_regclass(format('public.%I', part_name)) IS NULL THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.ai_gateway_metrics FOR VALUES FROM (%L) TO (%L)', part_name, m_start, m_end ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); EXECUTE format('DROP POLICY IF EXISTS \"Service role manages ai_gateway_metrics\" ON public.%I', part_name); EXECUTE format( 'CREATE POLICY \"Service role mana …",
     "raises": [],
     "tables": [
      "PUBLIC"
@@ -331606,10 +332337,10 @@
     "args": "p_messages jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_recebidas int; v_casadas int; v_inseridas int; BEGIN IF p_messages IS NULL OR jsonb_typeof(p_messages) <> 'array' THEN RAISE EXCEPTION 'p_messages deve ser um array JSON'; END IF; IF jsonb_array_length(p_messages) > 2000 THEN RAISE EXCEPTION 'lote acima de 2000 mensagens'; END IF; WITH src AS ( SELECT x.*, public.whatsapp_phone_key(x.phone) AS chave FROM jsonb_to_recordset(p_messages) AS x( zapp_message_id text, phone text, from_me boolean, message_type text, content text, sender_name text, sent_at timestamptz ) WHERE x.zapp_message_id IS NOT NULL AND x.sent_at IS NOT NULL ), contato AS ( SELECT c.id, c.user_id, c.company_id, c.updated_at, k.chave FROM public.contacts c CROSS JOIN …",
+    "body": "DECLARE v_recebidas int; v_casadas int; v_inseridas int; v_criados int; BEGIN IF p_messages IS NULL OR jsonb_typeof(p_messages) <> 'array' THEN RAISE EXCEPTION 'p_messages deve ser um array JSON'; END IF; IF jsonb_array_length(p_messages) > 2000 THEN RAISE EXCEPTION 'lote acima de 2000 mensagens'; END IF; v_criados := public.zapp_criar_contatos_novos(p_messages); WITH src AS ( SELECT x.*, public.whatsapp_phone_key(x.phone) AS chave FROM jsonb_to_recordset(p_messages) AS x( zapp_message_id text, phone text, from_me boolean, message_type text, content text, sender_name text, sent_at timestamptz ) WHERE x.zapp_message_id IS NOT NULL AND x.sent_at IS NOT NULL ), contato AS ( SELECT c.id, c.user_ …",
     "raises": [
      "p_messages deve ser um array JSON",
      "lote acima de 2000 mensagens"
@@ -331617,6 +332348,7 @@
     "tables": [
      "LATERAL",
      "alvo",
+     "contact_phones",
      "contacts",
      "contato",
      "ins",
@@ -346795,6 +347527,158 @@
      "v_responsavel"
     ]
    },
+   "trg_contacts_abre_triagem": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.cadastro_triagem (contact_id, origem, company_id) VALUES ( NEW.id, CASE WHEN NEW.notes ILIKE '%hello%' THEN 'hello' WHEN NEW.source::text = 'WHATSAPP' THEN 'zapp' ELSE 'outro' END, NEW.company_id ) ON CONFLICT (contact_id) DO NOTHING; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem"
+    ]
+   },
+   "cadastro_papel_empresa": {
+    "args": "p_company_id uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN (c.is_customer IS TRUE)::int + (c.is_supplier IS TRUE)::int + (c.is_carrier IS TRUE)::int <> 1 THEN NULL WHEN c.is_customer THEN 'cliente' WHEN c.is_carrier THEN 'transportadora' WHEN EXISTS (SELECT 1 FROM public.suppliers s WHERE s.company_id = c.id AND s.tipo_fornecedor = 'prestador de serviço') THEN 'prestador' ELSE 'fornecedor' END FROM public.companies c WHERE c.id = p_company_id AND c.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "companies",
+     "suppliers"
+    ]
+   },
+   "zapp_criar_contatos_novos": {
+    "args": "p_messages jsonb",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_responsavel uuid; v_novo record; v_empresas uuid[]; v_empresa uuid; v_papel text; v_contato uuid; v_criados int := 0; BEGIN SELECT p.id INTO v_responsavel FROM public.profiles p WHERE p.is_active IS TRUE AND EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p.id AND ur.role = 'admin') ORDER BY p.created_at ASC NULLS LAST LIMIT 1; IF v_responsavel IS NULL THEN RETURN 0; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); FOR v_novo IN SELECT DISTINCT ON (s.chave) s.chave, substr(s.digitos, 3) AS numero, s.sent_at, nullif(btrim(left(s.sender_name, 200)), '') AS nome FROM ( SELECT x.*, regexp_replace(coalesce(x.phone, ''), '\\D', '', 'g') AS digito …",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "companies",
+     "company_phones",
+     "contact_phones",
+     "contacts",
+     "jsonb_to_recordset",
+     "profiles",
+     "user_roles",
+     "v_contato",
+     "v_empresas",
+     "v_responsavel"
+    ]
+   },
+   "triagem_pendentes": {
+    "args": "p_limit int DEFAULT 3",
+    "returns": "TABLE (contact_id uuid, nome text, trecho text, ate timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT t.contact_id, coalesce(c.full_name, c.first_name), x.trecho, r.ultima FROM public.cadastro_triagem t JOIN public.contacts c ON c.id = t.contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (c.tags) CROSS JOIN LATERAL ( SELECT max(m.\"timestamp\") AS ultima, count(*) AS n, coalesce(sum(length(m.content)), 0) AS letras FROM public.whatsapp_messages m WHERE m.contact_id = t.contact_id AND NOT m.from_me AND m.message_type = 'text' ) r CROSS JOIN LATERAL ( SELECT left(string_agg(CASE WHEN y.from_me THEN 'A: ' ELSE 'C: ' END || left(y.content, 500), E'\\n' ORDER BY y.\"timestamp\", y.id), 4000) AS trecho FROM (SELECT m.id, m.from_me, m.content, m.\"timestamp\" FROM public.whatsapp_mes …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cadastro_triagem",
+     "contacts",
+     "whatsapp_messages"
+    ]
+   },
+   "triagem_achar_empresa": {
+    "args": "p_contact_id uuid, OUT company_id uuid, OUT metodo text",
+    "returns": "?",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_nossas constant text := '(promo ?brindes|brasil marcas|brindes ?web|promo gifts)'; v_texto text; v_cnpjs text[]; v_emails text[]; v_dominios text[]; v_ids uuid[]; BEGIN SELECT string_agg(y.content, E'\\n') INTO v_texto FROM (SELECT m.content FROM public.whatsapp_messages m WHERE m.contact_id = p_contact_id AND NOT m.from_me AND m.message_type = 'text' ORDER BY m.\"timestamp\" DESC LIMIT 200) y; IF v_texto IS NULL THEN RETURN; END IF; SELECT array_agg(DISTINCT regexp_replace(r[1], '\\D', '', 'g')) INTO v_cnpjs FROM regexp_matches(v_texto, '(?<![0-9])([0-9]{2}\\.?[0-9]{3}\\.?[0-9]{3}/?[0-9]{4}-?[0-9]{2})(?![0-9])', 'g') r; IF v_cnpjs IS NOT NULL THEN SELECT array_agg(DISTINCT c.id) INTO v_ …",
+    "raises": [],
+    "tables": [
+     "companies",
+     "company_emails",
+     "regexp_matches",
+     "unnest",
+     "v_cnpjs",
+     "v_dominios",
+     "v_emails",
+     "v_ids",
+     "v_texto",
+     "whatsapp_messages"
+    ]
+   },
+   "triagem_fechar_contato": {
+    "args": "p_contact_id uuid, p_company_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.contacts c SET tags = array_remove(c.tags, 'cadastro_pendente'), company_id = coalesce(c.company_id, p_company_id) WHERE c.id = p_contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN false; END IF; UPDATE public.tasks t SET status = 'completed', completed_at = now() WHERE t.contact_id = p_contact_id AND t.title LIKE 'Cadastro pendente:%' AND t.status IN ('pending', 'in_progress'); RETURN true; END;",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "tasks"
+    ]
+   },
+   "triagem_registrar": {
+    "args": "p_contact_id uuid, p_ia jsonb, p_ate timestamptz",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_t public.cadastro_triagem; v_company uuid; v_metodo text; v_papeis text[]; v_papel_ia text; v_confianca text; v_papel_empresa text; v_status text := 'aguardando'; v_papel text; BEGIN SELECT * INTO v_t FROM public.cadastro_triagem WHERE contact_id = p_contact_id FOR UPDATE; IF NOT FOUND OR v_t.status <> 'aguardando' THEN RETURN NULL; END IF; IF p_ia IS NULL OR jsonb_typeof(p_ia) <> 'object' THEN UPDATE public.cadastro_triagem SET tentativas = tentativas + 1, proxima_em = now() + (tentativas + 1) * interval '1 hour', updated_at = now() WHERE contact_id = p_contact_id; RETURN 'aguardando'; END IF; SELECT c.company_id INTO v_company FROM public.contacts c WHERE c.id = p_contact_id; IF …",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "contacts",
+     "jsonb_array_elements_text",
+     "triagem_achar_empresa",
+     "v_company",
+     "v_papeis",
+     "v_t"
+    ]
+   },
+   "get_triagem_cadastros": {
+    "args": "p_limit int DEFAULT 20",
+    "returns": "TABLE (contact_id uuid, nome text, telefone text, origem text, status text, papel text, confianca text,\n               prova text, empresa_citada text, company_id uuid, empresa_nome text, created_at timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT t.contact_id, coalesce(nullif(btrim(c.full_name), ''), c.first_name), coalesce(c.whatsapp, c.phone), t.origem, t.status, t.papel, t.confianca, t.prova, t.empresa_citada, t.company_id, coalesce(e.nome_crm, e.nome_fantasia, e.razao_social), t.created_at FROM public.cadastro_triagem t JOIN public.contacts c ON c.id = t.contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (c.tags) LEFT JOIN public.companies e ON e.id = t.company_id WHERE t.status IN ('aguardando', 'sugerido') ORDER BY (t.status = 'sugerido') DESC, t.created_at DESC LIMIT least(greatest(coalesce(p_limit, 20), 1), 200)",
+    "raises": [],
+    "tables": [
+     "cadastro_triagem",
+     "companies",
+     "contacts"
+    ]
+   },
+   "triagem_confirmar": {
+    "args": "p_contact_id uuid, p_papel text, p_company_id uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_papel IS NULL OR p_papel NOT IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro') THEN RAISE EXCEPTION 'Papel inválido' USING ERRCODE = '22023'; END IF; UPDATE public.cadastro_triagem t SET status = 'confirmado', papel = p_papel, company_id = p_company_id, decidido_por = auth.uid(), decidido_em = now(), updated_at = now() WHERE t.contact_id = p_contact_id AND t.status IN ('aguardando', 'sugerido'); IF NOT FOUND OR NOT public.triagem_fechar_contato(p_contact_id, p_company_id) THEN RAISE EXCEPTION 'Cadastro já triado ou sem permissão para editar' USING ERRCODE = '42501'; END IF; END;",
+    "raises": [
+     "Papel inválido",
+     "Cadastro já triado ou sem permissão para editar"
+    ],
+    "tables": [
+     "cadastro_triagem"
+    ]
+   },
    "form_submissions_inscreve_nurturing": {
     "args": "",
     "returns": "TRIGGER",
@@ -348599,16 +349483,6 @@
     "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql"
    },
    {
-    "function": "ingest_zapp_whatsapp_messages",
-    "msg": "p_messages deve ser um array JSON",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
-   },
-   {
-    "function": "ingest_zapp_whatsapp_messages",
-    "msg": "lote acima de 2000 mensagens",
-    "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
-   },
-   {
     "function": "zapp_disc_concluir",
     "msg": "status inválido: %",
     "src": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql"
@@ -349422,6 +350296,26 @@
     "function": "fn_evento_inbox_reprocessar",
     "msg": "Operação reservada ao servidor",
     "src": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql"
+   },
+   {
+    "function": "ingest_zapp_whatsapp_messages",
+    "msg": "p_messages deve ser um array JSON",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "ingest_zapp_whatsapp_messages",
+    "msg": "lote acima de 2000 mensagens",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "triagem_confirmar",
+    "msg": "Papel inválido",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "triagem_confirmar",
+    "msg": "Cadastro já triado ou sem permissão para editar",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
     "function": "eventos_publicar",
@@ -354040,6 +354934,19 @@
      "type": "uuid REFERENCES public.pipeline_stages(id)"
     },
     {
+     "table": "cadastro_triagem",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "aguardando",
+      "aplicado",
+      "confirmado",
+      "sugerido"
+     ],
+     "default": "aguardando",
+     "type": "text NOT NULL DEFAULT 'aguardando' CHECK (status IN ('aguardando', 'sugerido', 'aplicado', 'confirmado'))"
+    },
+    {
      "table": "tarefa_colunas",
      "column": "status",
      "enum": "",
@@ -355314,7 +356221,8 @@
      ],
      "disabled": [
       "escreve:supabase/functions/_shared/fetch-utils.ts",
-      "escreve:supabase/functions/_shared/fetch-utils_test.ts"
+      "escreve:supabase/functions/_shared/fetch-utils_test.ts",
+      "escreve:supabase/functions/zapp-messages-sync/index.ts"
      ],
      "AAAA": [
       "compara:supabase/functions/_shared/safe-http_test.ts"
@@ -355379,7 +356287,8 @@
      ],
      "json_object": [
       "escreve:supabase/functions/ai-email-refine/index.ts",
-      "escreve:supabase/functions/email-thread-summary/index.ts"
+      "escreve:supabase/functions/email-thread-summary/index.ts",
+      "escreve:supabase/functions/zapp-messages-sync/index.ts"
      ],
      "relative_birthday": [
       "escreve:supabase/functions/check-notifications/index.ts"
@@ -356124,6 +357033,9 @@
       "compara:src/pages/SmsMarketing.tsx",
       "escreve:supabase/functions/send-sms-campaign/index.ts"
      ],
+     "sugerido": [
+      "compara:src/pages/cadastro/TriagemFila.tsx"
+     ],
      "string": [
       "compara:src/types/relatoriosSalvos.ts"
      ],
@@ -356761,7 +357673,8 @@
       "escreve:supabase/functions/voice-agent/index.ts",
       "escreve:supabase/functions/voice-ai-health/index.ts",
       "escreve:supabase/functions/voice-to-text/index.ts",
-      "escreve:supabase/functions/win-loss-analyzer/index.ts"
+      "escreve:supabase/functions/win-loss-analyzer/index.ts",
+      "escreve:supabase/functions/zapp-messages-sync/index.ts"
      ],
      "main": [
       "compara:src/components/carteira-lote/GrupoEconomicoCard.tsx"
@@ -356823,7 +357736,8 @@
       "escreve:supabase/functions/voice-agent/index.ts",
       "escreve:supabase/functions/voice-ai-health/index.ts",
       "escreve:supabase/functions/voice-to-text/index.ts",
-      "escreve:supabase/functions/win-loss-analyzer/index.ts"
+      "escreve:supabase/functions/win-loss-analyzer/index.ts",
+      "escreve:supabase/functions/zapp-messages-sync/index.ts"
      ],
      "authenticated": [
       "escreve:supabase/functions/connection-tester/index_test.ts"
@@ -357084,6 +357998,11 @@
     "chat_messages",
     "role",
     "TEXT NOT NULL CHECK (role IN ('user','assistant'))"
+   ],
+   [
+    "cadastro_triagem",
+    "papel",
+    "text CHECK (papel IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro'))"
    ]
   ],
   "jwt_claims": [
@@ -357792,6 +358711,19 @@
     ],
     "UPDATE": [
      "public: (EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = brain_dominance_analysis.contact_id) AND (c.user_id = (select auth.uid())))))"
+    ],
+    "DELETE": []
+   },
+   "cadastro_triagem": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id)"
+    ],
+    "INSERT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))"
+    ],
+    "UPDATE": [
+     "authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = cadastro_triagem.contact_id AND c.user_id = (SELECT auth.uid()))"
     ],
     "DELETE": []
    },
@@ -366266,6 +367198,8 @@
    "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
    "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
    "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
+   "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+   "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -366275,6 +367209,7 @@
    "tests/rbac/rbac_has_role_nao_expoe_papeis.setup.sql",
    "tests/rbac/steps/00_preambulo.sql",
    "tests/rls/ai_gateway_health_mttr.sql",
+   "tests/rls/ai_gateway_metrics_least_privilege.sql",
    "tests/rls/atomic_queue_claims_contract.sql",
    "tests/rls/authenticated_least_privilege.sql",
    "tests/rls/behavioral_sla_claim.sql",
@@ -398259,6 +399194,182 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "cadastro_triagem",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_contacts_abre_triagem",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastro_papel_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_criar_contatos_novos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ingest_zapp_whatsapp_messages",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_pendentes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_achar_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_registrar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_fechar_contato",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_triagem_cadastros",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "triagem_confirmar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastro_papel_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_criar_contatos_novos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ingest_zapp_whatsapp_messages",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_pendentes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_achar_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_registrar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_fechar_contato",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_triagem_cadastros",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_confirmar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "form_submissions_inscreve_nurturing",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -400061,10 +401172,11 @@
    "_dormant.notifications",
    "customer_health_scores",
    "customer_quotes",
-   "supplier_purchases"
+   "supplier_purchases",
+   "cadastro_triagem"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.14,
+  "tenant_cov": 0.15,
   "soft_delete": [
    [
     "automation_rules",
@@ -402365,6 +403477,10 @@
    ],
    "supplier_purchase_events": [
     "created_at"
+   ],
+   "cadastro_triagem": [
+    "created_at",
+    "updated_at"
    ],
    "chave_mestra_registro": [
     "criado_em"
@@ -406017,7 +407133,7 @@
    "`lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "476/591 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "476/592 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -461673,6 +462789,41 @@
     "expõe a falha da RPC sem apresentar dados de sucesso"
    ]
   },
+  "src/hooks/useTriagemCadastros.ts": {
+   "path": "src/hooks/useTriagemCadastros.ts",
+   "lines": 67,
+   "exports": [
+    "const PAPEIS_TRIAGEM",
+    "type PapelTriagem",
+    "type CadastroEmTriagem",
+    "function useTriagemCadastros",
+    "function useConfirmarTriagem"
+   ],
+   "rpc": [
+    "get_triagem_cadastros",
+    "triagem_confirmar"
+   ],
+   "zod": [
+    {
+     "name": "papelSchema",
+     "kind": "enum",
+     "body": "['cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro']",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "triagemSchema",
+     "kind": "array",
+     "body": "z.object({ contact_id: z.string(), nome: z.string().nullable(), telefone: z.string().nullable(), origem: z.string(), status: z.enum(['aguardando', 'sugerido']), papel: papelSchema.nullable(), confianca: z.enum(['alta', 'media', 'baixa']).nullable(), prova: z.string().nullable(), empresa_citada: z.string().nullable(), company_id: z.string().nullable(), empresa_nome: z.string().nullable(), created_at: z.string(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useTriagemCadastros",
+    "useConfirmarTriagem"
+   ]
+  },
   "src/hooks/useTriggerAnalytics.ts": {
    "path": "src/hooks/useTriggerAnalytics.ts",
    "lines": 50,
@@ -465856,6 +467007,18 @@
     "mostra erro quando a criacao falha no banco",
     "atualiza e exclui tarefa com sucesso",
     "propaga falha de atualizacao e de exclusao"
+   ]
+  },
+  "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "useTriagemCadastros",
+    "busca a fila com o limite informado",
+    "recusa papel fora da lista",
+    "confirma com papel e empresa escolhidos",
+    "propaga a recusa do banco"
    ]
   },
   "src/hooks/__tests__/useTriggerHistory.test.tsx": {
@@ -473435,7 +474598,7 @@
   },
   "src/pages/cadastro/PendenciasPanel.tsx": {
    "path": "src/pages/cadastro/PendenciasPanel.tsx",
-   "lines": 124,
+   "lines": 137,
    "exports": [
     "function PendenciasPanel"
    ],
@@ -473485,6 +474648,20 @@
      "field": "type",
      "value": "in",
      "kind": "escreve"
+    }
+   ]
+  },
+  "src/pages/cadastro/TriagemFila.tsx": {
+   "path": "src/pages/cadastro/TriagemFila.tsx",
+   "lines": 90,
+   "exports": [
+    "function TriagemFila"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sugerido",
+     "kind": "compara"
     }
    ]
   },
@@ -490982,7 +492159,7 @@
   },
   "supabase/functions/zapp-messages-sync/index.ts": {
    "path": "supabase/functions/zapp-messages-sync/index.ts",
-   "lines": 119,
+   "lines": 177,
    "tables": [
     {
      "table": "contacts",
@@ -491029,6 +492206,8 @@
    },
    "rpc": [
     "ingest_zapp_whatsapp_messages",
+    "triagem_pendentes",
+    "triagem_registrar",
     "zapp_disc_concluir",
     "zapp_disc_pendentes"
    ],
@@ -491066,6 +492245,32 @@
     {
      "name": "DISC_POR_EXECUCAO",
      "value": "3"
+    },
+    {
+     "name": "TRIAGEM_POR_EXECUCAO",
+     "value": "3"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "json_object",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "system",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
     }
    ],
    "side_effects": [
@@ -491088,7 +492293,24 @@
   },
   "supabase/functions/zapp-messages-sync/mapear_test.ts": {
    "path": "supabase/functions/zapp-messages-sync/mapear_test.ts",
-   "lines": 48
+   "lines": 70
+  },
+  "supabase/functions/zapp-messages-sync/triagem.ts": {
+   "path": "supabase/functions/zapp-messages-sync/triagem.ts",
+   "lines": 62,
+   "exports": [
+    "const PAPEIS",
+    "interface RespostaTriagem",
+    "const INSTRUCAO_TRIAGEM",
+    "function lerRespostaTriagem"
+   ],
+   "enums": [
+    {
+     "name": "PAPEIS",
+     "values": "'cliente', 'fornecedor', 'transportadora', 'concorrente', 'parceiro', 'indefinido'"
+    }
+   ],
+   "doc": "Regras puras da triagem de quem chegou sozinho pelo WhatsApp (testáveis sem rede). Mesmos papéis e critérios da carga de 09/12 (scripts/conversas/papel_conversas.py)."
   },
   "supabase/migrations/20260109144944_1cfd4579-a713-4b94-89fc-38494c14566f.sql": {
    "path": "supabase/migrations/20260109144944_1cfd4579-a713-4b94-89fc-38494c14566f.sql",
@@ -497539,6 +498761,15 @@
    "lines": 317,
    "uses_service_role": true
   },
+  "supabase/migrations/20261221214000_funil_entrada_contatos.sql": {
+   "path": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+   "lines": 562,
+   "temporal": [
+    "AND (r.n >= 5 OR r.ultima < now() - interval '10 minutes')",
+    "SET tentativas = tentativas + 1, proxima_em = now() + (tentativas + 1) * interval '1 hour', updated_at = now()"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql": {
    "path": "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
    "lines": 10
@@ -497554,6 +498785,15 @@
     "::text,\n  ",
     "automation"
    ]
+  },
+  "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql": {
+   "path": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
+   "lines": 89,
+   "temporal": [
+    "m_end := (m_start + interval '1 month')::date;",
+    "m_start date := date_trunc('month', COALESCE(target_month, (now() + interval '1 month')::date))::date;"
+   ],
+   "uses_service_role": true
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -497985,8 +499225,9 @@
   },
   "tests/rls/ai_gateway_metrics_least_privilege.sql": {
    "path": "tests/rls/ai_gateway_metrics_least_privilege.sql",
-   "lines": 78,
-   "is_test": true
+   "lines": 114,
+   "is_test": true,
+   "uses_service_role": true
   },
   "tests/rls/alerts_tipos_automacao.sql": {
    "path": "tests/rls/alerts_tipos_automacao.sql",
@@ -498224,6 +499465,14 @@
    "path": "tests/rls/functions_least_privilege.sql",
    "lines": 38,
    "is_test": true
+  },
+  "tests/rls/funil_entrada_contatos.sql": {
+   "path": "tests/rls/funil_entrada_contatos.sql",
+   "lines": 151,
+   "is_test": true,
+   "temporal": [
+    "v_agora timestamptz := now() - interval '1 hour';"
+   ]
   },
   "tests/rls/gestor_ve_tudo.sql": {
    "path": "tests/rls/gestor_ve_tudo.sql",
@@ -498586,10 +499835,48 @@
   }
  },
  "git": {
-  "sha": "8d730638425b89dfef3a2330455cd790b4510d6d",
+  "sha": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ff1b508",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)",
+    "files": [
+     "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+     "src/hooks/useTriagemCadastros.ts",
+     "src/pages/cadastro/PendenciasPanel.tsx",
+     "src/pages/cadastro/TriagemFila.tsx",
+     "supabase/functions/zapp-messages-sync/index.ts",
+     "supabase/functions/zapp-messages-sync/mapear_test.ts",
+     "supabase/functions/zapp-messages-sync/triagem.ts",
+     "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+     "tests/rls/funil_entrada_contatos.sql"
+    ]
+   },
+   {
+    "sha": "d63a13a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
+     "tests/rls/ai_gateway_metrics_least_privilege.sql"
+    ]
+   },
+   {
+    "sha": "08d69d9",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/ci/check-test-inventory.mjs"
+    ]
+   },
    {
     "sha": "8d73063",
     "date": "2026-12-22",
@@ -498889,80 +500176,19 @@
      "docs/adr/007-scoped-cors.md",
      "docs/adr/README.md"
     ]
-   },
-   {
-    "sha": "130acf8",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)",
-    "files": [
-     "src/hooks/useAutomationRules.ts",
-     "src/pages/Automacoes.tsx",
-     "src/pages/automacoes/RuleRunDialog.tsx",
-     "supabase/functions/_shared/automation-runner.ts",
-     "supabase/functions/_shared/automation-runner_test.ts",
-     "supabase/functions/automation-runner/index.ts"
-    ]
-   },
-   {
-    "sha": "78e094f",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)",
-    "files": [
-     "src/hooks/useAIWritingAssistant.ts",
-     "src/hooks/useConversationalSearch.ts",
-     "src/hooks/useForecasting.ts",
-     "supabase/functions/abm-whitespace-analyzer/index.ts",
-     "supabase/functions/ai-assistant/index.ts",
-     "supabase/functions/ai-email-refine/index.ts",
-     "supabase/functions/ai-suggest-mapping/index.ts",
-     "supabase/functions/ai-writing-assistant/index.ts",
-     "supabase/functions/ask-crm/index.ts",
-     "supabase/functions/conversation-analyzer/index.ts",
-     "supabase/functions/conversational-search/index.ts",
-     "supabase/functions/demand-forecast/index.ts",
-     "supabase/functions/disc-analyzer/index.ts",
-     "supabase/functions/email-thread-summary/index.ts",
-     "supabase/functions/forecast-analyzer/index.ts",
-     "supabase/functions/forecast-narrative/index.ts",
-     "supabase/functions/generate-insights/index.ts",
-     "supabase/functions/meeting-summary/index.ts",
-     "supabase/functions/objection-context-summary/index.ts",
-     "supabase/functions/objection-handler/index.ts",
-     "supabase/functions/playbook-generator/index.ts",
-     "supabase/functions/social-behavior-analyzer/index.ts",
-     "supabase/functions/suggest-next-action/index.ts",
-     "supabase/functions/visual-search/index.ts",
-     "supabase/functions/voice-agent/index.ts",
-     "supabase/functions/voice-to-text/index.ts"
-    ]
-   },
-   {
-    "sha": "b922fe0",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(operacao): runbook, DR, hotfix e seguranca fieis a producao (Vercel + Supabase + DeepSeek) (#941)",
-    "files": [
-     "docs/DISASTER_RECOVERY.md",
-     "docs/HOTFIX_PROCEDURE.md",
-     "docs/RUNBOOK.md",
-     "docs/SECURITY.md",
-     "docs/postmortem-template.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    12
-   ],
-   [
-    "src/hooks/useForecasting.ts",
-    2
+    13
    ],
    [
     ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "scripts/ci/check-test-inventory.mjs",
     2
    ],
    [
@@ -498978,6 +500204,50 @@
     2
    ],
    [
+    "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useTriagemCadastros.ts",
+    1
+   ],
+   [
+    "src/pages/cadastro/PendenciasPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/cadastro/TriagemFila.tsx",
+    1
+   ],
+   [
+    "supabase/functions/zapp-messages-sync/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/zapp-messages-sync/mapear_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/zapp-messages-sync/triagem.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+    1
+   ],
+   [
+    "tests/rls/funil_entrada_contatos.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
+    1
+   ],
+   [
+    "tests/rls/ai_gateway_metrics_least_privilege.sql",
+    1
+   ],
+   [
     "src/components/dashboard/widgets/DailySummaryWidget.tsx",
     1
    ],
@@ -498987,50 +500257,6 @@
    ],
    [
     "src/components/dashboard/widgets/StrategicAccountsWidget.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/WeeklySummaryWidget.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/WidgetErrorCard.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/__tests__/Widgets.erro.test.tsx",
-    1
-   ],
-   [
-    "src/components/interactions/ActivityHeatmapChart.tsx",
-    1
-   ],
-   [
-    "src/components/search/GlobalSearch.tsx",
-    1
-   ],
-   [
-    "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx",
-    1
-   ],
-   [
-    "src/lib/reports/reportEngine.test.ts",
-    1
-   ],
-   [
-    "src/lib/reports/reportEngine.ts",
-    1
-   ],
-   [
-    "src/pages/RolePermissionsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/check-health-alerts/index.ts",
     1
    ]
   ]

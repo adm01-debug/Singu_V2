@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 523,
+ "total": 524,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -746,7 +746,7 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/barramento/FilaBarramento.tsx",
@@ -759,7 +759,8 @@
     "src/pages/Inbox.tsx",
     "src/pages/Tarefas.tsx",
     "src/pages/admin/ComponentGallery.tsx",
-    "src/pages/admin/FeatureFlagsPage.tsx"
+    "src/pages/admin/FeatureFlagsPage.tsx",
+    "src/pages/cadastro/TriagemFila.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -13008,6 +13009,33 @@
     "src/components/dashboard/TouchpointSequenceCard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useTriagemCadastros.ts",
+   "hooks_exportados": [
+    "useConfirmarTriagem",
+    "useTriagemCadastros"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_triagem_cadastros",
+    "triagem_confirmar"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/cadastro/PendenciasPanel.tsx",
+    "src/pages/cadastro/TriagemFila.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTriggerAnalytics.ts",

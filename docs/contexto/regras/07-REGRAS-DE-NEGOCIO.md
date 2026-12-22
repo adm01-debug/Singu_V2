@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d73063842` · branch `main` · 2026-12-22 11:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff1b50840e` · branch `main` · 2026-12-22 12:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `user_roles` | Admins can view all roles | SELECT | authenticated | permissive | `public.has_role_interno((SELECT auth.uid()), 'admin'::public.app_role)` |  |
 | `user_roles` | Admins can insert roles | INSERT | authenticated | permissive |  | `has_role((select auth.uid()), 'admin'::app_role)` |
 | `user_roles` | Admins can update roles | UPDATE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
-| … +1247 linhas — lista completa em `context.json` | | | | | | |
+| … +1250 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5169 linhas — lista completa em `context.json` | | |
+| … +5179 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +64 linhas — lista completa em `context.json` | | | | |
+| … +65 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1316,8 +1316,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `chave_pix_bloquear` | informe o motivo do bloqueio | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
 | `chave_pix_bloquear` | chave PIX não encontrada | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
 | `chave_pix_bloquear` | chave já bloqueada | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql` |
-| `ingest_zapp_whatsapp_messages` | p_messages deve ser um array JSON | `supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql` |
-| `ingest_zapp_whatsapp_messages` | lote acima de 2000 mensagens | `supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql` |
 | `zapp_disc_concluir` | status inválido: % | `supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql` |
 | `fn_cooperativa_indicadores_append_only` | cooperativa_indicadores_ifdata e historico append-only: registre uma nova revisao para corrigir o trimestre % (company %) | `supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql` |
 | `fn_cooperativa_indicadores_append_only` | cooperativa_indicadores_ifdata e historico append-only: DELETE bloqueado (company %, data-base %) | `supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql` |
@@ -1388,7 +1386,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `process_scheduled_actions` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `redistribute_admin_portfolio` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `register_webhook` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +106 linhas — lista completa em `context.json` | | |
+| `save_cnpj_to_cache` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `seed_test_data` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| … +108 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1591,6 +1591,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `_dormant.deals` | `sla_status` | **livre (sem enum/CHECK)** | `ok` |
 | `lead_history` | `stage_anterior_id` | **livre (sem enum/CHECK)** |  |
 | `lead_history` | `stage_novo_id` | **livre (sem enum/CHECK)** |  |
+| `cadastro_triagem` | `status` | `aguardando`, `aplicado`, `confirmado`, `sugerido` | `aguardando` |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
 | `tarefas` | `status_mudou_em` | **livre (sem enum/CHECK)** | `now` |
@@ -1703,7 +1704,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `decision_made` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `delay_tactic` | escreve | `src/hooks/useAdvancedTriggers.ts` |
 | `type` | `direct_judgment` | escreve | `src/types/carnegie-extended.ts` |
-| `type` | `disabled` | escreve | `supabase/functions/_shared/fetch-utils.ts`<br>`supabase/functions/_shared/fetch-utils_test.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/fetch-utils.ts`<br>`supabase/functions/_shared/fetch-utils_test.ts`<br>`supabase/functions/zapp-messages-sync/index.ts` |
 | `type` | `disc` | escreve | `src/components/nlp/CommunicationCoherencePanel.tsx`<br>`src/components/nlp/NLPRealtimeCoach.tsx` |
 | `type` | `divider` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
 | `type` | `ebook` | escreve | `src/hooks/useLeadMagnets.ts`<br>`src/pages/MarketingHub.tsx` |
@@ -1760,7 +1761,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `interest` | escreve | `src/components/ficha-360/TagsInteresseCard.tsx`<br>`src/hooks/useSocialIntelligence.ts`<br>`supabase/functions/social-profile-scraper/index.ts` |
 | `type` | `invalido` | compara | `src/components/contact-detail/data-tab/PhonesCard.tsx` |
 | `type` | `is` | escreve | `src/components/enroll/EnrollContactDialog.tsx`<br>`src/components/sequences/SequenceEnrollDialog.tsx`<br>`src/hooks/useCompanies.ts`<br>`src/hooks/useContacts.ts`<br>`src/hooks/useInteligenciaRamos.ts` |
-| `type` | `json_object` | escreve | `supabase/functions/ai-email-refine/index.ts`<br>`supabase/functions/email-thread-summary/index.ts` |
+| `type` | `json_object` | escreve | `supabase/functions/ai-email-refine/index.ts`<br>`supabase/functions/email-thread-summary/index.ts`<br>`supabase/functions/zapp-messages-sync/index.ts` |
 | `type` | `latency_degradation` | escreve | `supabase/functions/connection-anomaly-detector/index.ts` |
 | `type` | `life_event` | escreve | `src/components/contact-detail/RelationshipTimeline.tsx`<br>`supabase/functions/check-notifications/index.ts`<br>`supabase/functions/client-notifications/index.ts` |
 | `type` | `listen_more` | compara, escreve | `src/data/carnegieTalkRatio.ts` |
@@ -1906,7 +1907,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
 | `status` | `busy` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/evolution-webhook/events.ts` |
-| … +272 linhas — lista completa em `context.json` | | | |
+| … +273 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2212,7 +2213,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
 | MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
 | EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
-| … +113 linhas — lista completa em `context.json` | | |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2602,6 +2603,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **result** (`src/hooks/useSequences.ts`, z.object):
   ```ts
   { enrollment_id: z.string().uuid(), receipt_id: z.string().uuid(), status: z.string(), already_resumed: z.boolean(), }
+  ```
+- **papelSchema** (`src/hooks/useTriagemCadastros.ts`, z.enum):
+  ```ts
+  ['cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro']
+  ```
+- **triagemSchema** (`src/hooks/useTriagemCadastros.ts`, z.array):
+  ```ts
+  z.object({ contact_id: z.string(), nome: z.string().nullable(), telefone: z.string().nullable(), origem: z.string(), status: z.enum(['aguardando', 'sugerido']), papel: papelSchema.nullable(), confianca: z.enum(['alta', 'media', 'baixa']).nullable(), prova: z.string().nullable(), empresa_citada: z.string().nullable(), company_id: z.string().nullable(), empresa_nome: z.string().nullable(), created_at: z.string(), }),
   ```
 - **historyChannelSchema** (`src/hooks/useUnifiedHistory.ts`, z.enum):
   ```ts
@@ -5523,7 +5532,7 @@ _nenhum item encontrado_
 | `SMS_LIMIT` | `160` | `src/pages/SmsMarketing.tsx` |
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
-| … +121 linhas — lista completa em `context.json` | | |
+| … +122 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5829,7 +5838,7 @@ _nenhum item encontrado_
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +349 linhas — lista completa em `context.json` | |
+| … +353 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6489,7 +6498,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5382 testes em 483 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5387 testes em 484 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6793,7 +6802,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +183 linhas — lista completa em `context.json` | | |
+| … +184 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

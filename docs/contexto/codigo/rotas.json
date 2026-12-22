@@ -4250,8 +4250,11 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useActionToast",
+    "useAriaLiveRegion",
     "useAuth",
     "useCallback",
+    "useConfirmarTriagem",
     "useContatosSemEmpresa",
     "useContext",
     "useCreateEntityRelationship",
@@ -4269,16 +4272,21 @@
     "useQuery",
     "useQueryClient",
     "useRef",
-    "useState"
+    "useState",
+    "useTriagemCadastros"
    ],
    "hooks_locais": [
+    "useActionToast",
+    "useAriaLiveRegion",
     "useAuth",
+    "useConfirmarTriagem",
     "useContatosSemEmpresa",
     "useCreateEntityRelationship",
     "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEmpresasSemCnpj",
-    "useEntityRelationships"
+    "useEntityRelationships",
+    "useTriagemCadastros"
    ],
    "tabelas": [
     "activities",
@@ -4287,7 +4295,9 @@
    ],
    "rpcs": [
     "get_companies_without_cnpj",
-    "get_orphan_contacts"
+    "get_orphan_contacts",
+    "get_triagem_cadastros",
+    "triagem_confirmar"
    ],
    "edges": [
     "external-data",
@@ -4300,7 +4310,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,

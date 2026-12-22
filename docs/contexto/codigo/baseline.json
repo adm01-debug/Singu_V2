@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d730638425b89dfef3a2330455cd790b4510d6d",
+  "commit": "ff1b50840eab7a20778fc3236892d7d070ff1e3b",
   "branch": "main",
-  "data_commit": "2026-12-22T08:38:17-03:00",
+  "data_commit": "2026-12-22T08:50:51-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff1b508",
+    "data": "2026-12-22",
+    "assunto": "feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)"
+   },
+   {
+    "sha": "d63a13a",
+    "data": "2026-12-22",
+    "assunto": "fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)"
+   },
+   {
+    "sha": "08d69d9",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)"
+   },
    {
     "sha": "8d73063",
     "data": "2026-12-22",
@@ -116,24 +131,9 @@
     "sha": "b7e45e8",
     "data": "2026-12-22",
     "assunto": "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)"
-   },
-   {
-    "sha": "2aa0c3f",
-    "data": "2026-12-22",
-    "assunto": "docs(dr): marca o drill de 2026-Q2 como não comprovado e aponta a evidência real (INFR-081) (#950)"
-   },
-   {
-    "sha": "7e422b1",
-    "data": "2026-12-22",
-    "assunto": "fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)"
-   },
-   {
-    "sha": "6c531c8",
-    "data": "2026-12-22",
-    "assunto": "feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)"
    }
   ],
-  "arquivos_mudados_7d": 422,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 147
+    "mudancas": 148
    },
    {
     "pasta": "src/components/ui",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5055,
-  "arquivos_codigo": 3074,
-  "linhas_codigo": 533971,
+  "arquivos_total": 5062,
+  "arquivos_codigo": 3078,
+  "linhas_codigo": 534352,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 178,
-  "componentes": 1294,
-  "hooks": 523,
+  "componentes": 1295,
+  "hooks": 524,
   "edge_functions": 121,
-  "tabelas": 595,
-  "migrations": 1329,
+  "tabelas": 596,
+  "migrations": 1331,
   "cron_jobs": 66,
-  "testes": 527,
+  "testes": 528,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -711,8 +711,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 691,
-   "linhas": 89379
+   "arquivos": 693,
+   "linhas": 89515
   },
   "src/integrations": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 211,
-   "linhas": 39291
+   "arquivos": 212,
+   "linhas": 39394
   },
   "src/store": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 266,
-   "linhas": 42965
+   "arquivos": 267,
+   "linhas": 43107
   },
   "tailwind.config.ts": {
    "arquivos": 1,

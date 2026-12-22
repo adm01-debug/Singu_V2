@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d73063842` · branch `main` · 2026-12-22 11:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff1b50840e` · branch `main` · 2026-12-22 12:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -59,6 +59,7 @@
 | `bitrix24_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `brain_dominance_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `cadastro_triagem` | Funil de entrada: papel e empresa de cada contato que chegou sozinho pelo Zapp ou Hello. | 17 colunas | migration |
 | `cadence_enrollments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `cadence_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cadence_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -306,8 +307,7 @@
 | `lalamove_position_log` | LALAMOVE PLUS: Posições do motorista em tempo real para proximidade e parada | 14 colunas | migration |
 | `lalamove_route_cache` | LALAMOVE PLUS: Cache de rotas esperadas para detecção fora da rota | 10 colunas | migration |
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
-| `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
-| … +704 linhas — lista completa em `context.json` | | | |
+| … +706 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -1019,7 +1019,7 @@
 - `lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 476/591 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 476/592 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

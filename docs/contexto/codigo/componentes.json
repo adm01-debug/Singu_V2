@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1294,
+ "total": 1295,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -17246,7 +17246,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 660,
+   "usado_por": 661,
    "orfao": false
   },
   {
@@ -17261,7 +17261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 718,
+   "usado_por": 719,
    "orfao": false
   },
   {
@@ -17908,7 +17908,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -19488,7 +19488,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -19497,11 +19497,12 @@
     "PendenciasPanel"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 137,
    "dominio": "pages/cadastro",
    "hooks_locais": [
     "useContatosSemEmpresa",
-    "useEmpresasSemCnpj"
+    "useEmpresasSemCnpj",
+    "useTriagemCadastros"
    ],
    "tabelas": [],
    "edges": [],
@@ -19535,6 +19536,23 @@
    "hooks_locais": [
     "useDeleteEntityRelationship",
     "useEntityRelationships"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/cadastro/TriagemFila.tsx",
+   "exports": [
+    "TriagemFila"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "dominio": "pages/cadastro",
+   "hooks_locais": [
+    "useActionToast",
+    "useConfirmarTriagem"
    ],
    "tabelas": [],
    "edges": [],

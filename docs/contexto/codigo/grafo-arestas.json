@@ -11900,6 +11900,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useTriagemCadastros.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useTriggerAnalytics.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -14295,7 +14298,9 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/usePendenciasCadastro.ts",
-   "src/lib/errorMessages.ts"
+   "src/hooks/useTriagemCadastros.ts",
+   "src/lib/errorMessages.ts",
+   "src/pages/cadastro/TriagemFila.tsx"
   ],
   "src/pages/cadastro/PessoaForm.tsx": [
    "src/components/ui/button.tsx",
@@ -14314,6 +14319,15 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useEntityRelationships.ts",
    "src/lib/externalData.ts"
+  ],
+  "src/pages/cadastro/TriagemFila.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useActionToast.ts",
+   "src/hooks/useTriagemCadastros.ts",
+   "src/lib/errorMessages.ts",
+   "src/pages/cadastro/EntityPicker.tsx"
   ],
   "src/pages/cadastro/VinculoForm.tsx": [
    "src/components/ui/button.tsx",
@@ -15478,10 +15492,13 @@
   ],
   "supabase/functions/zapp-messages-sync/index.ts": [
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/zapp-messages-sync/mapear.ts"
+   "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/zapp-messages-sync/mapear.ts",
+   "supabase/functions/zapp-messages-sync/triagem.ts"
   ],
   "supabase/functions/zapp-messages-sync/mapear_test.ts": [
-   "supabase/functions/zapp-messages-sync/mapear.ts"
+   "supabase/functions/zapp-messages-sync/mapear.ts",
+   "supabase/functions/zapp-messages-sync/triagem.ts"
   ]
  }
 }

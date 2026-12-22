@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1329,
+ "migrations": 1331,
  "seeds": [],
  "avisos": [
-  "4897 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "4899 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -564,6 +564,7 @@
   "buscar_hierarquia_completa",
   "buyer_add_comment",
   "buyer_toggle_milestone",
+  "cadastro_papel_empresa",
   "calcular_valor_deal",
   "calcular_valor_produto",
   "calculate_all_rfm",
@@ -1482,6 +1483,7 @@
   "get_trend_analysis",
   "get_trend_analysis_semanal",
   "get_trends_analysis",
+  "get_triagem_cadastros",
   "get_unassigned_companies",
   "get_unassigned_companies_by_region",
   "get_unified_communication_history",
@@ -1859,6 +1861,7 @@
   "transition_company_state",
   "trg_after_purchase",
   "trg_companies_eventos_cadastro",
+  "trg_contacts_abre_triagem",
   "trg_contacts_eventos_cadastro",
   "trg_evento_inbox_processar",
   "trg_fn_carrier_recalc_score_after_evaluation",
@@ -1883,6 +1886,11 @@
   "trg_pix_accounts_updated_at",
   "trg_rfm_analysis_consolida",
   "trg_video_queue_updated_at",
+  "triagem_achar_empresa",
+  "triagem_confirmar",
+  "triagem_fechar_contato",
+  "triagem_pendentes",
+  "triagem_registrar",
   "trigger_aggregate_nlp_to_company",
   "trigger_create_deal_on_qualification",
   "trigger_lead_score_recompute",
@@ -1955,6 +1963,7 @@
   "widget_quick_counts",
   "widget_sales_value",
   "widget_salespeople",
+  "zapp_criar_contatos_novos",
   "zapp_disc_concluir",
   "zapp_disc_pendentes",
   "zapp_history"
@@ -2848,6 +2857,13 @@
    "evento": "update",
    "tabela": "contacts",
    "funcao": "log_contact_relationship_changes"
+  },
+  {
+   "nome": "z_contacts_abre_triagem",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "contacts",
+   "funcao": "trg_contacts_abre_triagem"
   },
   {
    "nome": "z_eventos_cadastro_contacts",
@@ -12048,6 +12064,172 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "cadastro_triagem": {
+   "colunas": {
+    "categoria_fornecedor": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "confianca": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": "contacts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_citada": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "metodo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'outro'",
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prova": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "proxima_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aguardando'",
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "textos_ate": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cadastro_triagem_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cadastro_triagem_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cadastro_triagem_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "cadastro_triagem_abertos_idx",
+     "colunas": "status, proxima_em",
+     "unico": false
+    },
+    {
+     "nome": "cadastro_triagem_company_idx",
+     "colunas": "company_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261221214000_funil_entrada_contatos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "cadence_enrollments": {
    "colunas": {
@@ -28688,6 +28870,7 @@
     "trg_record_family_history",
     "trg_sync_contact_fields_dynamic",
     "trigger_log_contact_relationship_changes",
+    "z_contacts_abre_triagem",
     "z_eventos_cadastro_contacts"
    ],
    "sem_rls": false,
@@ -95012,6 +95195,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_triagem_cadastros",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_upsell_candidates",
    "definida": true,
    "usada_em": 1
@@ -95443,6 +95631,21 @@
   },
   {
    "nome": "track_magnet_download",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "triagem_confirmar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "triagem_pendentes",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "triagem_registrar",
    "definida": true,
    "usada_em": 1
   },

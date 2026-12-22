@@ -4512,8 +4512,8 @@
   {
    "nome": "zapp-messages-sync",
    "entrada": "supabase/functions/zapp-messages-sync/index.ts",
-   "arquivos": 3,
-   "linhas": 244,
+   "arquivos": 4,
+   "linhas": 386,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4525,6 +4525,8 @@
    ],
    "rpcs": [
     "ingest_zapp_whatsapp_messages",
+    "triagem_pendentes",
+    "triagem_registrar",
     "zapp_disc_concluir",
     "zapp_disc_pendentes"
    ],
@@ -4540,7 +4542,8 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
-    "auth.ts"
+    "auth.ts",
+    "fetch-utils.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

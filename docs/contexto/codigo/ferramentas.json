@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2844)",
-   "SQL (1557)",
+   "TypeScript (2848)",
+   "SQL (1560)",
    "Markdown (198)",
    "Shell (155)",
    "JavaScript (150)",
@@ -1685,11 +1685,11 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 43
+    "ocorrencias": 44
    },
    {
     "papel": "system",
-    "ocorrencias": 36
+    "ocorrencias": 37
    },
    {
     "papel": "status",
@@ -1828,7 +1828,19 @@
     "ocorrencias": 1
    },
    {
+    "papel": "chefe",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "cliente",
+    "ocorrencias": 1
+   },
+   {
     "papel": "figure",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "fornecedor",
     "ocorrencias": 1
    },
    {
@@ -1845,6 +1857,10 @@
    },
    {
     "papel": "menu",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "outro",
     "ocorrencias": 1
    },
    {

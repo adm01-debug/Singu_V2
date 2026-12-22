@@ -7,11 +7,11 @@
   ],
   "componentes": [
    "src/components (1100)",
-   "src/pages (185)",
+   "src/pages (186)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (495)",
+   "src/hooks (496)",
    "src/components (17)",
    "src/stores (4)"
   ],
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (272)",
+   "co-localizado (__tests__) (273)",
    "co-localizado (*.test) (180)",
    "outro (38)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1294)"
+  ".tsx (1295)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)",
+   "fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)",
+   "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)",
    "fix(a1-005): widget do painel que falha aparece como falha (#976)",
-   "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)",
-   "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)",
-   "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)",
-   "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)"
+   "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)"
   ]
  },
  "pr_template": null,
