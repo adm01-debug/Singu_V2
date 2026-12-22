@@ -102,7 +102,7 @@ export const ALLOWLIST_NODE = new Set([
 export const ALLOWLIST_DENO = new Set([
   'supabase/functions/external-data/optimistic-locking_test.ts',
   // Entrou na main em #944 sem passo no CI; a #948 leva este teste para o workflow e o tira daqui.
-  'supabase/functions/mcp-server/isolamento_test.ts',
+  // (isolamento_test.ts saiu daqui: roda no passo "Testar isolamento e protecao SSRF das conexoes".)
 ]);
 
 // ── 1. Testes Deno: disco vs passos de workflow ───────────────────────────────
