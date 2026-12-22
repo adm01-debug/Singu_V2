@@ -3,6 +3,7 @@ import { createClient, FunctionsHttpError, type SupabaseClient } from "npm:@supa
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
+import { integrationEnabled } from "../_shared/integration-flags.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -314,6 +315,12 @@ Deno.serve(async (req) => {
       const destino = phoneMap.get(exec.contact_id);
       if (!destino) {
         throw new Error("Contato sem telefone para envio no nurturing");
+      }
+
+      // Kill switch: `integration.evolution` = false impede o envio; a execucao nao avanca
+      // (o catch mantem a linha ativa) e o passo e retomado quando a integracao voltar.
+      if (!(await integrationEnabled("evolution"))) {
+        throw new Error("Integracao Evolution desligada por feature flag");
       }
 
       // Mesma configuracao usada por smart-notify: Evolution direto no numero do contato.

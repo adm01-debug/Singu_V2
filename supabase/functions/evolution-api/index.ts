@@ -9,6 +9,7 @@ import {
 } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { integrationEnabled } from "../_shared/integration-flags.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 30 });
 
@@ -46,6 +47,12 @@ Deno.serve(async (req) => {
 
   const authResult = await withAuth(req);
   if (authResult instanceof Response) return authResult;
+
+  // Kill switch: `/admin/feature-flags` com `integration.evolution` = false desliga a
+  // integracao inteira (envio, leitura e administracao de instancias) sem deploy.
+  if (!(await integrationEnabled("evolution"))) {
+    return jsonError("Integracao Evolution desligada por feature flag", 503, req);
+  }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");

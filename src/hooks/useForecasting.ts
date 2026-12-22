@@ -121,8 +121,12 @@ export function useSyncPeriodDeals() {
         .from("deals")
         .select("id, titulo, valor, status, pipeline_stage, probabilidade, previsao_fechamento, contact_id, company_id, updated_at, closed_at")
         .eq("user_id", user.id)
-        .gte("previsao_fechamento", periodo.period_start)
-        .lte("previsao_fechamento", periodo.period_end);
+        // O período traz os negócios abertos previstos para ele E os ganhos que fecharam dentro
+        // dele: sem os ganhos o actual_won_amount (attainment/gap) saía sempre zero.
+        .or(
+          `and(previsao_fechamento.gte.${periodo.period_start},previsao_fechamento.lte.${periodo.period_end}),` +
+          `and(closed_at.gte.${periodo.period_start},closed_at.lte.${periodo.period_end}T23:59:59)`,
+        );
       if (erroNegocios) throw erroNegocios;
 
       const linhas = montarForecastsDoPeriodo({
@@ -130,13 +134,13 @@ export function useSyncPeriodDeals() {
         periodo,
         negocios: (negocios ?? []) as NegocioDoPipeline[],
       });
-      if (linhas.length === 0) return 0;
-
       // O índice único é (deal_id, period_id): reexecutar atualiza em vez de duplicar.
-      const { error: erroUpsert } = await supabase
-        .from("deal_forecasts")
-        .upsert(linhas, { onConflict: "deal_id,period_id" });
-      if (erroUpsert) throw erroUpsert;
+      if (linhas.length > 0) {
+        const { error: erroUpsert } = await supabase
+          .from("deal_forecasts")
+          .upsert(linhas, { onConflict: "deal_id,period_id" });
+        if (erroUpsert) throw erroUpsert;
+      }
 
       // actual_won_amount não era escrito por ninguém: attainment e gap ficavam zerados.
       const ganhos = somarGanhosDoPeriodo((negocios ?? []) as NegocioDoPipeline[], periodo);
