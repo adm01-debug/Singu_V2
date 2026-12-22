@@ -1,7 +1,5 @@
 # Triggers
 
-> ⚠️ Seção `triggers` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 | tabela | trigger | timing | eventos | nível | status | função | definição |
 |---|---|---|---|---|---|---|---|
 | _dormant.automation_rules | set_updated_at_automation_rules | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column | `CREATE TRIGGER set_updated_at_automation_rules BEFORE UPDATE ON _dormant.automation_rules FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()` |
