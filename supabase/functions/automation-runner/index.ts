@@ -38,6 +38,8 @@ interface Body {
   user_id?: string;
   sweep?: boolean;
   trigger_types?: string[];
+  /** MARK-001: simula a execução (nada é gravado, contador não sobe). */
+  dry_run?: boolean;
 }
 
 Deno.serve(async (req) => {
@@ -75,12 +77,14 @@ Deno.serve(async (req) => {
     user_id: { type: "string", maxLength: 36 },
     sweep: { type: "boolean" },
     trigger_types: { type: "array" },
+    dry_run: { type: "boolean" },
   });
   if (!v.ok) return jsonError(v.error, 400, req);
   const body = v.data as Body;
 
   try {
     if (body.sweep) {
+      if (body.dry_run) return jsonError("dry_run não se aplica ao modo sweep", 400, req);
       if (!serviceRoleCaller) return jsonError("sweep exige service-role", 403, req);
       const result = await sweep(supabase, body.trigger_types);
       return jsonOk({ success: true, mode: "sweep", ...result }, req);
@@ -95,10 +99,13 @@ Deno.serve(async (req) => {
     if (ownerErr) throw ownerErr;
     if (!owned) return jsonError("Contact not found", 404, req);
 
-    const summaries = await runAutomationRules(supabase, { contactId: body.contact_id, userId });
+    const dryRun = body.dry_run === true;
+    const summaries = await runAutomationRules(supabase, { contactId: body.contact_id, userId, dryRun });
     return jsonOk({
       success: true,
       mode: "contact",
+      // MARK-001: em simulação nada foi gravado; a UI mostra o que aconteceria.
+      dryRun,
       evaluated: summaries.length,
       failed: summaries.filter((s) => !s.success).length,
       // MARK-002: regras que casaram mas já rodaram na janela de recorrência.
@@ -109,6 +116,13 @@ Deno.serve(async (req) => {
         success: s.success,
         error: s.error,
         skipped: s.skipped ?? false,
+        outcomes: s.outcomes.map((o) => ({
+          type: o.type,
+          ok: o.ok,
+          error: o.error,
+          simulated: o.simulated ?? false,
+          effect: o.effect,
+        })),
       })),
     }, req);
   } catch (error) {
