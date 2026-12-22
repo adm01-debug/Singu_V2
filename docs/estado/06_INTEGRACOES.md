@@ -98,6 +98,26 @@ Números de apoio (contados, não estimados):
 
 ---
 
+
+## Bitrix24 — estado do desligamento (conferido em 22/12/2026)
+
+O runtime já não fala com o Bitrix24: `supabase/functions/` não tem edge com "bitrix" no nome (`bitrix-outbound`, `bitrix24-webhook` e `evolution-bitrix-connector` saíram em 21/12/2026, #914) e `connection_configs` está vazia em produção (0 linhas; nenhuma conexão do tipo `bitrix24`). O CHECK de `connection_type` ainda aceita o valor `bitrix24` — a #951 o retira (migration, regra 8).
+
+O que **permanece no banco e na UI** é dado histórico da migração, não integração viva:
+
+| Ponto | Onde | Produção (22/12) | Situação |
+|---|---|---|---|
+| Ponte de identidade vendedor → login | `profiles.bitrix_user_id` (`src/hooks/useAppUserId.ts:6-7,37-38`) | 9 de 23 perfis com valor; `public.users` tem 26 linhas | **Ainda usada em runtime** por rodízio/carteira/quick-distribute (RPCs que casam `profiles.bitrix_user_id = vendedor_id`). Substituir exige migrar as FKs `vendedor_id integer REFERENCES users(id)` — projeto próprio |
+| ID do cliente no CRM antigo | `companies.bitrix_company_id` (formulário: `CompanyFormStructureTab.tsx:36-38`) | 49.613 de 59.842 empresas | Dado histórico; campo continua editável no formulário |
+| ID do contato no CRM antigo | `contacts.bitrix_contact_id`, `contacts.bitrix_created_at` (card: `ExtraDataCards.tsx:52-82`) | 7.129 de 25.163 contatos | Dado histórico; card "Vínculo legado (Bitrix24)" |
+| Cobertura da migração | view `v_bitrix_coverage` + aba "Vínculo legado" (`QualidadeCadastral.tsx:268-296,497,509`; `useQualidadeCadastral.ts:103-112`) | view existe, 1 linha | Só leitura; sai quando o dono confirmar o fim do Bitrix |
+| Origem de religião sem consentimento | `religiao_origem = 'bitrix_sem_consentimento'` (`SensitivePersonalDataCard.tsx:39-41,160`) | — | Marcador LGPD; mantido |
+| Funções legadas | — | `importar_apelidos_bitrix`, `sync_bitrix_company` **ainda existem** em produção | A migration `20261221100000_remove_rpcs_legadas_bitrix.sql` está no repositório e não foi aplicada (registro de migrations atrás do repo) |
+| Colunas de log/importação | `groups.bitrix_enum_id`, `leads.bitrix_lead_id`, `interactions.bitrix_activity_id`, `companies.bitrix_*`, `users.bitrix_data`, `connector_log.bitrix_response`, `sync_log.bitrix_id` | — | Histórico; sem escritor no código |
+| Scripts de importação | `scripts/bitrix/*.py` | — | Ferramenta de migração (fora do runtime) |
+
+Nenhuma funcionalidade nova deve ser construída sobre esses campos. O desligamento completo (remover colunas, view, aba, campo do formulário e a ponte `bitrix_user_id`) depende de decisão do dono e de migration (regra 8).
+
 ## Webhooks de entrada
 
 | Endpoint | Autenticado? | Mecanismo | Evidência `arquivo:linha` |
