@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7082bd97317446ce1c5f21aed289e2d34b76484",
+  "commit": "73e7351d08fc0275f9c468a5e93ae688a2a40bc2",
   "branch": "main",
-  "data_commit": "2026-12-22T13:37:06-03:00",
+  "data_commit": "2026-12-22T14:57:12-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "73e7351",
+    "data": "2026-12-22",
+    "assunto": "fix(bi): rentabilidade por contato mostra os negocios reais (#982)"
+   },
    {
     "sha": "b7082bd",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "92f7e43",
     "data": "2026-12-22",
     "assunto": "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)"
-   },
-   {
-    "sha": "0fc9bd7",
-    "data": "2026-12-22",
-    "assunto": "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5067,
-  "arquivos_codigo": 3083,
-  "linhas_codigo": 534804,
+  "arquivos_total": 5068,
+  "arquivos_codigo": 3084,
+  "linhas_codigo": 534870,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 596,
   "migrations": 1331,
   "cron_jobs": 66,
-  "testes": 530,
+  "testes": 531,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -692,7 +692,7 @@
   },
   "src/components": {
    "arquivos": 1242,
-   "linhas": 176020
+   "linhas": 176025
   },
   "src/config": {
    "arquivos": 1,
@@ -711,8 +711,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 693,
-   "linhas": 89515
+   "arquivos": 694,
+   "linhas": 89576
   },
   "src/integrations": {
    "arquivos": 3,

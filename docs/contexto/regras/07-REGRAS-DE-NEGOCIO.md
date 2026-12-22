@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7082bd973` · branch `main` · 2026-12-22 16:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73e7351d08` · branch `main` · 2026-12-22 18:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6502,7 +6502,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5394 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5396 testes em 487 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6806,7 +6806,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +187 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7178,6 +7178,7 @@ _nenhum item encontrado_
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | A regra é avaliada no backend (`automation-runner`), que aplica as ações, | `src/hooks/useAutomationRules.ts` |
 | MARK-002: a regra casou, mas já rodou para este contato na janela. | `src/hooks/useAutomationRules.ts` |
+| escondendo todo negocio do contato (VEND-031). | `src/hooks/useBIAdvanced.ts` |
 | funções já escrevem a mensagem em português para o operador: 'barramento: somente | `src/hooks/useBarramento.ts` |
 | admin' (42501) e as recusas de regra (22023). Não há nada a traduzir na UI. | `src/hooks/useBarramento.ts` |
 | * Teto que a própria função aplica (`LIMIT LEAST(GREATEST(...),500)`); espelhado aqui. */ | `src/hooks/useBarramento.ts` |
@@ -7352,5 +7353,4 @@ _nenhum item encontrado_
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
 | com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
-| * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
-| … +351 linhas — lista completa em `context.json` | |
+| … +352 linhas — lista completa em `context.json` | |

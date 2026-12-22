@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 530,
+ "total": 531,
  "por_tipo": {
   "contrato": 64,
   "e2e": 14,
   "pytest": 25,
-  "unit": 424
+  "unit": 425
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 275
+   "arquivos": 276
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3225,6 +3225,15 @@
    "casos": 28
   },
   {
+   "arquivo": "src/hooks/__tests__/useProfitabilityByContact.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/hooks/useBIAdvanced.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRageClickDetector.test.tsx",
    "tipo": "unit",
    "linhas": 66,
@@ -5081,7 +5090,7 @@
   "src/hooks/useApplyFoundEmail.ts": 1,
   "src/hooks/useAuth.tsx": 4,
   "src/hooks/useAutomationRules.ts": 1,
-  "src/hooks/useBIAdvanced.ts": 1,
+  "src/hooks/useBIAdvanced.ts": 2,
   "src/hooks/useBarramento.ts": 1,
   "src/hooks/useBehavioralProfilesList.ts": 2,
   "src/hooks/useBestContactTime.ts": 1,

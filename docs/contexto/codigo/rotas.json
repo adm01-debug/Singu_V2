@@ -4145,6 +4145,7 @@
     "companies",
     "company_addresses",
     "contacts",
+    "deals",
     "error_logs",
     "interactions"
    ],

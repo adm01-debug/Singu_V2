@@ -3094,7 +3094,7 @@
     "ProfitabilityPanel"
    ],
    "export_default": "ProfitabilityPanel",
-   "linhas": 112,
+   "linhas": 117,
    "dominio": "components/bi",
    "hooks_locais": [
     "useProfitabilityByContact"

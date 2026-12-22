@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (275)",
+   "co-localizado (__tests__) (276)",
    "co-localizado (*.test) (180)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(bi): rentabilidade por contato mostra os negocios reais (#982)",
    "fix(ci): roda o teste do score abm no passo deno (#979)",
    "feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)",
    "docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)",
-   "fix(a1-004): revops mostra erro e botao de tentar novamente (#975)",
-   "docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)"
+   "fix(a1-004): revops mostra erro e botao de tentar novamente (#975)"
   ]
  },
  "pr_template": null,

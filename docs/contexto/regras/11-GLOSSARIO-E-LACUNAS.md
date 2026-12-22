@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7082bd973` · branch `main` · 2026-12-22 16:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73e7351d08` · branch `main` · 2026-12-22 18:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -766,6 +766,10 @@
 | coluna | coluna `archived` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `context_entity_id` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `pinned` usada no código não existe no schema de `ai_chat_threads` |  |
+| coluna | coluna `closed_at` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `pipeline_stage` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `previsao_fechamento` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `user_id` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `based_on_count` usada no código não existe no schema de `contact_analytical_profiles` |  |
 | coluna | coluna `model` usada no código não existe no schema de `contact_analytical_profiles` |  |
 | coluna | coluna `summary` usada no código não existe no schema de `contact_analytical_profiles` |  |
@@ -780,10 +784,6 @@
 | coluna | coluna `recommendations` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `score_trend` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores` |  |
-| coluna | coluna `closed_at` usada no código não existe no schema de `deals` |  |
-| coluna | coluna `pipeline_stage` usada no código não existe no schema de `deals` |  |
-| coluna | coluna `previsao_fechamento` usada no código não existe no schema de `deals` |  |
-| coluna | coluna `user_id` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
 | coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
 | coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
