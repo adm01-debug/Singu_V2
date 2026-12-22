@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 524,
+ "total": 525,
  "por_tipo": {
   "contrato": 63,
   "e2e": 14,
   "pytest": 25,
-  "unit": 419
+  "unit": 420
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 269
+   "arquivos": 270
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4209,6 +4209,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "src/pages/RolePermissionsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/Comissoes.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 92,
@@ -5223,6 +5232,7 @@
   "src/pages/PermissionsPage.tsx": 1,
   "src/pages/Pipeline.tsx": 1,
   "src/pages/PublicSurvey.tsx": 1,
+  "src/pages/RolePermissionsPage.tsx": 1,
   "src/pages/contatos/ContatosContent.tsx": 1,
   "src/pages/mapa/MapMarkerCluster.tsx": 1,
   "src/pages/mapa/companyPopup.ts": 1,
@@ -5380,7 +5390,6 @@
    "src/pages/RevOps.tsx",
    "src/pages/Rodizio.tsx",
    "src/pages/RodizioAcoes.tsx",
-   "src/pages/RolePermissionsPage.tsx",
    "src/pages/RolesPage.tsx",
    "src/pages/SSOCallbackPage.tsx",
    "src/pages/Security.tsx",

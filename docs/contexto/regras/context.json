@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6cffa814eb7031b3b4b096e93cef03b37e24882b",
+  "sha": "74912f56da61a93e7f272174ebcdd7676e57a776",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 10:19 UTC",
-  "files_total": 5157,
-  "code_files": 4623,
-  "code_lines": 648295
+  "generated_at": "2026-12-22 10:57 UTC",
+  "files_total": 5158,
+  "code_files": 4624,
+  "code_lines": 648549
  },
  "version": "1.3.2",
- "facts_hash": "5968d9468dc1c372",
+ "facts_hash": "d512d333d3fd1970",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1557,
-   ".tsx": 1504,
+   ".tsx": 1505,
    ".ts": 1336,
    ".mjs": 130,
    ".py": 81,
@@ -194214,7 +194214,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 13
+    "deps_count": 19
    },
    {
     "path": "",
@@ -205602,8 +205602,8 @@
   },
   {
    "module": "src/pages",
-   "files": 210,
-   "lines": 39037,
+   "files": 211,
+   "lines": 39291,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -209072,7 +209072,8 @@
    },
    "permissions": {
     "select": [
-     "src/pages/PermissionsPage.tsx"
+     "src/pages/PermissionsPage.tsx",
+     "src/pages/RolePermissionsPage.tsx"
     ]
    },
    "phone_validations": {
@@ -209309,6 +209310,12 @@
      "src/hooks/useRBAC.tsx",
      "src/pages/RolePermissionsPage.tsx",
      "src/pages/RolesPage.tsx"
+    ],
+    "delete": [
+     "src/pages/RolePermissionsPage.tsx"
+    ],
+    "insert": [
+     "src/pages/RolePermissionsPage.tsx"
     ]
    },
    "runtime_table": {
@@ -227494,6 +227501,18 @@
    {
     "file": "src/pages/Notificacoes.tsx",
     "value": "denied"
+   },
+   {
+    "file": "src/pages/RolePermissionsPage.tsx",
+    "value": "cell"
+   },
+   {
+    "file": "src/pages/RolePermissionsPage.tsx",
+    "value": "role"
+   },
+   {
+    "file": "src/pages/RolePermissionsPage.tsx",
+    "value": "row"
    },
    {
     "file": "src/pages/RolesPage.tsx",
@@ -299899,6 +299918,22 @@
     "name": "mostra o erro em vez de uma lista vazia silenciosa"
    },
    {
+    "file": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+    "name": "RolePermissionsPage (editor)"
+   },
+   {
+    "file": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+    "name": "mostra o interruptor ligado para o papel que já tem a permissão"
+   },
+   {
+    "file": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+    "name": "concede a permissão inserindo o vínculo do papel"
+   },
+   {
+    "file": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+    "name": "remove a permissão apagando o vínculo do papel"
+   },
+   {
     "file": "src/pages/__tests__/docs-template-edge.test.tsx",
     "name": "template de edge function na documentacao"
    },
@@ -351535,7 +351570,11 @@
    },
    {
     "file": "src/pages/RolePermissionsPage.tsx",
-    "limit": "200"
+    "limit": "1000"
+   },
+   {
+    "file": "src/pages/RolePermissionsPage.tsx",
+    "limit": "10000"
    },
    {
     "file": "src/pages/RolesPage.tsx",
@@ -356887,6 +356926,7 @@
    "admin",
    "assistant",
    "buyer",
+   "cell",
    "champion",
    "closer",
    "comprador",
@@ -356918,6 +356958,7 @@
    "partner",
    "recepcao",
    "role",
+   "row",
    "salesperson",
    "sdr",
    "sponsor",
@@ -472494,24 +472535,48 @@
   },
   "src/pages/RolePermissionsPage.tsx": {
    "path": "src/pages/RolePermissionsPage.tsx",
-   "lines": 68,
+   "lines": 210,
    "exports": [
     "function RolePermissionsPage"
    ],
    "tables": [
     {
+     "table": "permissions",
+     "op": "select"
+    },
+    {
      "table": "role_permissions",
      "op": "select"
+    },
+    {
+     "table": "role_permissions",
+     "op": "delete"
+    },
+    {
+     "table": "role_permissions",
+     "op": "insert"
     }
    ],
    "table_cols": {
+    "permissions": [
+     "action",
+     "id",
+     "module",
+     "name"
+    ],
     "role_permissions": [
      "permission_id",
      "role"
     ]
    },
+   "role_checks": [
+    "cell",
+    "role",
+    "row"
+   ],
    "pagination": [
-    "200"
+    "1000",
+    "10000"
    ]
   },
   "src/pages/RolesPage.tsx": {
@@ -472835,6 +472900,17 @@
     "lista as permissões agrupadas por módulo",
     "mostra estado vazio quando a matriz RBAC não tem permissão",
     "mostra o erro em vez de uma lista vazia silenciosa"
+   ]
+  },
+  "src/pages/__tests__/RolePermissionsPage.editor.test.tsx": {
+   "path": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+   "lines": 112,
+   "is_test": true,
+   "tests": [
+    "RolePermissionsPage (editor)",
+    "mostra o interruptor ligado para o papel que já tem a permissão",
+    "concede a permissão inserindo o vínculo do papel",
+    "remove a permissão apagando o vínculo do papel"
    ]
   },
   "src/pages/__tests__/docs-template-edge.test.tsx": {
@@ -498396,10 +498472,21 @@
   }
  },
  "git": {
-  "sha": "6cffa814eb7031b3b4b096e93cef03b37e24882b",
+  "sha": "74912f56da61a93e7f272174ebcdd7676e57a776",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "74912f5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/pages/RolePermissionsPage.tsx",
+     "src/pages/__tests__/RolePermissionsPage.editor.test.tsx"
+    ]
+   },
    {
     "sha": "6cffa81",
     "date": "2026-12-22",
@@ -498753,24 +498840,12 @@
      "supabase/functions/external-data/index.ts",
      "supabase/functions/send-sms-campaign/index.ts"
     ]
-   },
-   {
-    "sha": "f1d39d4",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)",
-    "files": [
-     "docs/resgate-bd-docker/0247eef7d29d.sql",
-     "docs/resgate-bd-docker/4799210e9442.sql",
-     "docs/resgate-bd-docker/4a66246a9186.sql",
-     "docs/resgate-bd-docker/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    7
+    8
    ],
    [
     ".github/workflows/ci.yml",
@@ -498795,6 +498870,14 @@
    [
     "supabase/functions/ask-crm/index.ts",
     2
+   ],
+   [
+    "src/pages/RolePermissionsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
+    1
    ],
    [
     "supabase/functions/check-health-alerts/index.ts",
@@ -498838,14 +498921,6 @@
    ],
    [
     "supabase/functions/_shared/integration-flags_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-api/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-webhook/index.ts",
     1
    ]
   ]

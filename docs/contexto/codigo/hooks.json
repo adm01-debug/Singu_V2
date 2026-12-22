@@ -562,7 +562,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_arquivos": [
     "src/components/ai/AIMessageGenerator.tsx",
     "src/components/analytics/ApproachRecommendationPanel.tsx",
@@ -1307,7 +1307,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 426,
+   "usado_por": 427,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2549,
- "arestas": 11147,
+ "arestas": 11152,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 662
+   "importado_por": 661
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 430
+   "importado_por": 431
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -49,12 +49,12 @@
    "importado_por": 220
   },
   {
-   "arquivo": "src/lib/externalData.ts",
+   "arquivo": "src/lib/errorMessages.ts",
    "importado_por": 154
   },
   {
-   "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 153
+   "arquivo": "src/lib/externalData.ts",
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -125,12 +125,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/components/ui/separator.tsx",
+   "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 38
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 37
+   "arquivo": "src/components/ui/separator.tsx",
+   "importado_por": 38
   },
   {
    "arquivo": "src/types/vak.ts",
@@ -154,7 +154,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 32
+   "importado_por": 33
   },
   {
    "arquivo": "src/hooks/useIsAdmin.ts",

@@ -9638,7 +9638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -17232,7 +17232,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 661,
+   "usado_por": 660,
    "orfao": false
   },
   {
@@ -17481,7 +17481,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -18147,7 +18147,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -18643,7 +18643,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 426,
+   "usado_por": 427,
    "orfao": false
   },
   {
@@ -21515,12 +21515,15 @@
     "RolePermissionsPage"
    ],
    "export_default": "RolePermissionsPage",
-   "linhas": 68,
+   "linhas": 210,
    "dominio": "pages",
    "hooks_locais": [
-    "useIsAdmin"
+    "useAuth",
+    "useIsAdmin",
+    "useToast"
    ],
    "tabelas": [
+    "permissions",
     "role_permissions"
    ],
    "edges": [],

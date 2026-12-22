@@ -2084,19 +2084,23 @@
     "useIsAdmin",
     "useLocation",
     "useMemo",
+    "useMutation",
     "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRef",
-    "useState"
+    "useState",
+    "useToast"
    ],
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useIsAdmin"
+    "useIsAdmin",
+    "useToast"
    ],
    "tabelas": [
     "error_logs",
+    "permissions",
     "role_permissions"
    ],
    "rpcs": [
@@ -2108,9 +2112,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
+    "img",
     "status"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,

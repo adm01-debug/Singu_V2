@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cffa814eb` · branch `main` · 2026-12-22 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74912f56da` · branch `main` · 2026-12-22 10:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `assistant`, `buyer`, `champion`, `closer`, `comprador`, `compras`, `contact`, `decision_maker`, `decisor`, `default`, `denied`, `dono`, `employee_of`, `financeiro`, `granted`, `hybrid`, `influencer`, `inteligencia_comercial`, `juridico`, `main`, `manage_team`, `manager`, `marketing`, `moderator`, `operacional`, `other`, `outros`, `owner`, `papel`, `parent`, `partner`, `recepcao`, `role`, `salesperson`, `sdr`, `sponsor`, `subsidiary`, `supplier`, `ti`, `user`
+`admin`, `assistant`, `buyer`, `cell`, `champion`, `closer`, `comprador`, `compras`, `contact`, `decision_maker`, `decisor`, `default`, `denied`, `dono`, `employee_of`, `financeiro`, `granted`, `hybrid`, `influencer`, `inteligencia_comercial`, `juridico`, `main`, `manage_team`, `manager`, `marketing`, `moderator`, `operacional`, `other`, `outros`, `owner`, `papel`, `parent`, `partner`, `recepcao`, `role`, `row`, `salesperson`, `sdr`, `sponsor`, `subsidiary`, `supplier`, `ti`, `user`
 
 - Tabelas de perfil/permissão: `sales_team_members`, `campaign_members`, `economic_group_members`, `user_roles`, `permissions`, `role_permissions`
 - Colunas de perfil: `ai_chat_messages.role` (text NOT NULL CHECK (role IN ('user','assistant','system','function','tool'))), `contacts.role` (TEXT CHECK (role IN ('owner', 'manager', 'buyer', 'contact', 'decision_maker', 'influencer')) DEFAULT 'contact'), `entity_relationships.role` (public.entity_relationship_role NOT NULL), `sales_team_members.role` (text NOT NULL CHECK (role IN ('sdr','closer','manager','admin'))), `workspace_accounts.is_admin` (bool NOT NULL DEFAULT false), `economic_group_members.role` (text DEFAULT 'member'::text), `salespeople.role` (public.salesperson_role NOT NULL DEFAULT 'hybrid'), `user_roles.role` (app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `chat_messages.role` (TEXT NOT NULL CHECK (role IN ('user','assistant')))

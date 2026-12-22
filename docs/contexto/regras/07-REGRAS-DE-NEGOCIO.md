@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cffa814eb` · branch `main` · 2026-12-22 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74912f56da` · branch `main` · 2026-12-22 10:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6127,7 +6127,7 @@ _nenhum item encontrado_
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +83 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6464,6 +6464,9 @@ _nenhum item encontrado_
 | `admin` | `src/pages/MinhaCarteira.tsx` |
 | `manager` | `src/pages/MinhaCarteira.tsx` |
 | `denied` | `src/pages/Notificacoes.tsx` |
+| `cell` | `src/pages/RolePermissionsPage.tsx` |
+| `role` | `src/pages/RolePermissionsPage.tsx` |
+| `row` | `src/pages/RolePermissionsPage.tsx` |
 | `papel` | `src/pages/RolesPage.tsx` |
 | `champion` | `supabase/functions/abm-account-scorer/index.ts` |
 | `decision_maker` | `supabase/functions/abm-account-scorer/index.ts` |
@@ -6478,7 +6481,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5369 testes em 480 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5373 testes em 481 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6782,7 +6785,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +180 linhas — lista completa em `context.json` | | |
+| … +181 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -13942,11 +13942,16 @@
    "src/components/ui/tabs.tsx"
   ],
   "src/pages/RolePermissionsPage.tsx": [
-   "src/components/ui/badge.tsx",
+   "src/components/feedback/ErrorState.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useIsAdmin.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
   ],
   "src/pages/RolesPage.tsx": [
    "src/components/ui/badge.tsx",
