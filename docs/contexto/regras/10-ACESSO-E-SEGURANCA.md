@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8b94bffdc` · branch `main` · 2026-12-22 04:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc9c3bb838` · branch `main` · 2026-12-22 04:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 587 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 588 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -410,6 +410,7 @@
 - `supabase/functions/_shared/auth.ts`
 - `supabase/functions/_shared/auth_test.ts`
 - `supabase/functions/_shared/behavioral-retry-contract_test.ts`
+- `supabase/functions/_shared/cron-admin-contract_test.ts`
 - `supabase/functions/_shared/edge-test-harness.ts`
 - `supabase/functions/_shared/evolution-ownership-contract_test.ts`
 - `supabase/functions/_shared/fetch-utils.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/evolution-webhook/helpers.ts`
 - `supabase/functions/evolution-webhook/index.ts`
 - `supabase/functions/external-data/actor-writes_test.ts`
-- `supabase/functions/external-data/audit.ts`
-- … +437 (lista completa em `context.json`)
+- … +438 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

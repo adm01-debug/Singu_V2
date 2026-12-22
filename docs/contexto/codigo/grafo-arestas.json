@@ -15319,6 +15319,7 @@
    "supabase/functions/_shared/sistema-admin-schema.ts"
   ],
   "supabase/functions/smart-notify/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/notification-delivery.ts",
    "supabase/functions/_shared/whatsapp-channel.ts"
@@ -15396,6 +15397,7 @@
    "supabase/functions/validate-access/politica.ts"
   ],
   "supabase/functions/validation-queue-worker/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"

@@ -12325,7 +12325,7 @@
    "hooks_exportados": [
     "useSmartNotifications"
    ],
-   "linhas": 179,
+   "linhas": 183,
    "dominio": "hooks",
    "tabelas": [
     "smart_notifications"

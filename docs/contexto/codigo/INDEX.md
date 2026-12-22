@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8b94bffdc82ca0d8a5b28aa12a36c26c1fcac5e` (2026-12-22T01:08:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc9c3bb8380acacf6a2772e0e8a6f35dcb211d0e` (2026-12-22T01:12:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2837), SQL (1552), Markdown (196), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2838), SQL (1552), Markdown (196), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5041 |
-| arquivos_codigo | 3067 |
-| linhas_codigo | 531759 |
+| arquivos_total | 5042 |
+| arquivos_codigo | 3068 |
+| linhas_codigo | 532054 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -415,7 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sequence-processor` (verify_jwt=false) — tabelas: contacts, sequence_email_reservations, sequence_enrollments, sequence_events, sequence_send_log, sequence_steps, sequences; chamada por 1 arquivo(s) do front, por SQL/cron
 - `sequence-track` (verify_jwt=false) — tabelas: sequence_events, sequence_send_log; chamada por 0 arquivo(s) do front
 - `sistema-admin` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `smart-notify` (verify_jwt=false) — tabelas: contact_automation_settings, contact_next_actions, notification_logs, profiles, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
+- `smart-notify` (verify_jwt=false) — tabelas: contact_automation_settings, contact_next_actions, notification_logs, profiles, smart_notifications, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
 - `smart-reminders` — tabelas: contact_automation_settings, contact_next_actions, contacts, interactions, life_events; chamada por 1 arquivo(s) do front
 - `social-behavior-analyzer` — tabelas: contact_analytical_profiles, contacts, interactions, social_behavior_analysis, social_profiles; chamada por 0 arquivo(s) do front
 - `social-events-detector` (verify_jwt=false) — tabelas: notifications, social_life_events, social_profiles, social_scraping_schedule; chamada por 1 arquivo(s) do front
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36618 nós · 59229 arestas · 3701 comunidades · grafo do commit `d8b94bff`
-- comunidades maiores: @tanstack/react-query (920), Implementado OK (729) (730), ref_hooks (669), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_types (504), ref_components (426), ref_lib (395), functions/_shared/auth.ts (383), framer-motion (380), Iniciado e parado no meio (360) (360), lucide-react (338), @testing-library/react (309)
+- 36624 nós · 59238 arestas · 3798 comunidades · grafo do commit `fc9c3bb8`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (416), sonner (380), ref_lib (379), Iniciado e parado no meio (360) (360), framer-motion (332), ref_integrations (326), functions/_shared/auth.ts (318), react (299), react-router-dom (291), lucide-react (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `fc9c3bb` fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)
 - 2026-12-22 `d8b94bf` docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)
 - 2026-12-22 `b7e45e8` test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)
 - 2026-12-22 `2aa0c3f` docs(dr): marca o drill de 2026-Q2 como não comprovado e aponta a evidência real (INFR-081) (#950)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `90d3ef6` fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)
 - 2026-12-21 `6804d38` fix(deps): jsdom ^29.1.1 fecha o aviso alto de parse5 que travou o CI (#933)
 - 2026-12-21 `5fe5ce4` fix(rotinas+carteira): upsert parcial por id nas rotinas e busca sem acento na Carteira (#922)
-- 2026-12-21 `f1d39d4` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#925)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

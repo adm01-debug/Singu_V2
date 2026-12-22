@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8b94bffdc` · branch `main` · 2026-12-22 04:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc9c3bb838` · branch `main` · 2026-12-22 04:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5515,7 +5515,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
 | `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
-| … +117 linhas — lista completa em `context.json` | | |
+| … +118 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5821,7 +5821,7 @@ _nenhum item encontrado_
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +348 linhas — lista completa em `context.json` | |
+| … +349 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6127,7 +6127,7 @@ _nenhum item encontrado_
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
-| … +81 linhas — lista completa em `context.json` | |
+| … +82 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6433,7 +6433,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1097 linhas — lista completa em `context.json` | |
+| … +1098 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6927,6 +6927,7 @@ _nenhum item encontrado_
 | `notify_mention` | `src/types/notificacoesDetalhadas.ts` |
 | `notify_new_lead` | `src/types/notificacoesDetalhadas.ts` |
 | `notify_task_assigned` | `src/types/notificacoesDetalhadas.ts` |
+| `notify` | `supabase/functions/_shared/cron-admin-contract_test.ts` |
 | `notify` | `supabase/functions/_shared/lead-score-threshold-runner_test.ts` |
 | `fcm.` | `supabase/functions/_shared/push.ts` |
 | `notify` | `supabase/functions/_shared/push.ts` |
