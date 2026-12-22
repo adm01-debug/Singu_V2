@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7617e1d7d24a413d21a7c60f0d209123d587df47` (2026-12-22T08:51:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5` (2026-12-22T13:37:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2848), SQL (1560), Markdown (198), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2851), SQL (1560), Markdown (198), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5062 |
-| arquivos_codigo | 3078 |
-| linhas_codigo | 534352 |
+| arquivos_total | 5065 |
+| arquivos_codigo | 3081 |
+| linhas_codigo | 534567 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `revops-snapshot-builder` (verify_jwt=false) — tabelas: contacts, deal_forecasts, mql_classifications, revops_alerts, revops_snapshots; chamada por 1 arquivo(s) do front, por SQL/cron
 - `rfm-analyzer` — tabelas: contacts, interactions, purchase_history; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `semantic-search` — tabelas: semantic_search_cache; chamada por 1 arquivo(s) do front
-- `send-push-notification` — tabelas: notifications, push_subscriptions; chamada por 0 arquivo(s) do front
+- `send-push-notification` — tabelas: notification_preferences, notifications, push_subscriptions; chamada por 0 arquivo(s) do front
 - `send-signature-email` — tabelas: document_signatures; chamada por 1 arquivo(s) do front
 - `send-sms-campaign` (verify_jwt=false) — tabelas: contacts, sms_campaign_recipients, sms_campaigns, sms_opt_outs; chamada por 1 arquivo(s) do front
 - `send-survey` (verify_jwt=false) — tabelas: contacts, csat_surveys, whatsapp_instances; chamada por 0 arquivo(s) do front
@@ -537,14 +537,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36755 nós · 59446 arestas · 3751 comunidades · grafo do commit `7617e1d7`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (372), Iniciado e parado no meio (360) (360), ref_types (355), lucide-react (347), useAuth (340), functions/_shared/auth.ts (337), react (317), framer-motion (315), ref_components (291), date-fns (285)
+- 36774 nós · 59476 arestas · 3730 comunidades · grafo do commit `d527d6fb`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_integrations (531), vitest (530), ref_components (479), ref_lib (414), lucide-react (387), functions/_shared/auth.ts (370), framer-motion (362), Iniciado e parado no meio (360) (360), ref_types (358), react (344)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (22)
-- docs/auditoria/atualizacao-2026-12-14/itens.csv (19)
+- .github/workflows/ci.yml (23)
+- docs/auditoria/atualizacao-2026-12-14/itens.csv (21)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - scripts/automation.config.json (16)
 - docs/qa/security-definer-audit.md (13)
@@ -682,6 +682,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `d527d6f` feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)
+- 2026-12-22 `e72fed2` docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)
+- 2026-12-22 `21d6fb5` fix(a1-004): revops mostra erro e botao de tentar novamente (#975)
 - 2026-12-22 `7617e1d` docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)
 - 2026-12-22 `ff1b508` feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)
 - 2026-12-22 `d63a13a` fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)
@@ -694,9 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `6cffa81` fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)
 - 2026-12-22 `c500afe` test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)
 - 2026-12-22 `b87606c` chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)
-- 2026-12-22 `4cbc48b` feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)
-- 2026-12-22 `67057ec` fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)
-- 2026-12-22 `9962a00` docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

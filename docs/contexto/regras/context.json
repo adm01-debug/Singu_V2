@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7617e1d7d24a413d21a7c60f0d209123d587df47",
+  "sha": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 12:50 UTC",
-  "files_total": 5168,
-  "code_files": 4634,
-  "code_lines": 650063
+  "generated_at": "2026-12-22 16:40 UTC",
+  "files_total": 5171,
+  "code_files": 4637,
+  "code_lines": 650278
  },
  "version": "1.3.2",
- "facts_hash": "32f756359f5cac3b",
+ "facts_hash": "55f7245f6fdf3794",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1560,
    ".tsx": 1510,
-   ".ts": 1338,
+   ".ts": 1341,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -197585,6 +197585,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "notification_preferences",
      "notifications",
      "push_subscriptions"
     ],
@@ -206518,8 +206519,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 267,
-   "lines": 43107,
+   "files": 270,
+   "lines": 43322,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206621,6 +206622,7 @@
     "mql_criteria",
     "neuro_behavioral_history",
     "notification_logs",
+    "notification_preferences",
     "notifications",
     "nurturing_executions",
     "nurturing_workflows",
@@ -206693,6 +206695,7 @@
     "lead-score-contract.ts: StoredLeadGrade, DisplayLeadGrade, storedLeadGrade, displayLeadGrade, scorePayloads, LeadScorePersistence",
     "notification-delivery.ts: sendTrackedNotification",
     "pagination.ts: fetchAllPages",
+    "preferencias-de-entrega.ts: Urgencia, PreferenciasDeEntrega, urgenciaDoTipo, MotivoDoBloqueio, DecisaoDeEntrega, decidirEntregaPush",
     "push.ts: PUSH_HOST_SUFFIXES, isAllowedPushEndpoint, VapidConfig, readVapidConfig, PushPayload, buildPayload",
     "query-telemetry.ts: QueryTelemetrySeverity, QueryTelemetryInput, QueryTelemetryRow, buildTelemetryRow, telemetrySampleRate, shouldRecord",
     "queue-claim.ts: CLAIM_PREFIX_MINUTES, ClaimableRow, claimDueRows, releaseClaim",
@@ -206713,8 +206716,7 @@
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
-    "api.ts: criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura"
+    "api.ts: criarHandlerApi"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -206784,6 +206786,8 @@
     "supabase/functions/_shared/notification-delivery_test.ts",
     "supabase/functions/_shared/pagination.ts",
     "supabase/functions/_shared/pagination_test.ts",
+    "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "supabase/functions/_shared/preferencias-de-entrega_test.ts",
     "supabase/functions/_shared/push.ts",
     "supabase/functions/_shared/push_test.ts",
     "supabase/functions/_shared/query-telemetry.ts",
@@ -206818,9 +206822,7 @@
     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
     "supabase/functions/_shared/webhook-signature.ts",
     "supabase/functions/_shared/webhook-signature_test.ts",
-    "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
-    "supabase/functions/_shared/whatsapp-channel.ts",
-    "supabase/functions/_shared/whatsapp-channel_test.ts"
+    "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts"
    ]
   },
   {
@@ -209470,7 +209472,8 @@
    },
    "notification_preferences": {
     "select": [
-     "src/hooks/useNotificationPreferences.ts"
+     "src/hooks/useNotificationPreferences.ts",
+     "supabase/functions/send-push-notification/index.ts"
     ],
     "upsert": [
      "src/hooks/useNotificationPreferences.ts"
@@ -222272,6 +222275,16 @@
     "values": "A | B | C | D"
    },
    {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "name": "Urgencia",
+    "values": "critical | high | normal | low"
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "name": "MotivoDoBloqueio",
+    "values": "canal_desligado | abaixo_da_urgencia_minima | horario_de_silencio | fim_de_semana_silenciado"
+   },
+   {
     "file": "supabase/functions/_shared/push.ts",
     "name": "PushOutcome",
     "values": "sent | gone | rejected | error | blocked"
@@ -227192,6 +227205,22 @@
     "msg": "Não foi possível reservar a nova tentativa"
    },
    {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "msg": ") || t.includes("
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+    "msg": ", NOITE), { entregar: true });\n  assertEquals(decidirEntregaPush(base, "
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+    "msg": ", SABADO), { entregar: true });\n});\n\nDeno.test("
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+    "msg": ", TARDE),\n    { entregar: false, motivo: "
+   },
+   {
     "file": "supabase/functions/_shared/safe-http.ts",
     "msg": "Cabeçalhos HTTP excedem o limite permitido"
    },
@@ -229794,6 +229823,18 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "text": "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
+   },
+   {
+    "file": "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+    "text": "Guarda de regressao (MARK-087): o CRM registra o desfecho do negocio como"
+   },
+   {
+    "file": "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+    "text": "\"ganho\"/\"perdido\". Se o scorer so reconhecer closed_won/closed_lost, um negocio"
+   },
+   {
+    "file": "supabase/functions/abm-account-scorer/index.ts",
+    "text": "Sem esta lista um negocio ganho segue contando como aberto e infla o score da conta."
    },
    {
     "file": "supabase/functions/abm-account-scorer/index.ts",
@@ -270998,6 +271039,18 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "field": "type",
+    "value": "hour",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "field": "type",
+    "value": "weekday",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/queue-claim.ts",
     "field": "status",
     "value": "active",
@@ -271440,24 +271493,6 @@
     "field": "type",
     "value": "string",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "field": "status",
-    "value": "closed_won",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "field": "status",
-    "value": "closed_lost",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "field": "status",
-    "value": "fechado",
-    "kind": "compara"
    },
    {
     "file": "supabase/functions/abm-whitespace-analyzer/index.ts",
@@ -278624,6 +278659,12 @@
     "name": "integerScore",
     "params": "score: number",
     "body": "if (!Number.isFinite(score)) throw new Error('Pontuação inválida'); return Math.round(Math.min(100, Math.max(0, score)));"
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "name": "urgenciaValida",
+    "params": "valor: unknown",
+    "body": "const v = String(valor ?? \"\").toLowerCase(); return (ORDEM_VALIDAS.has(v) ? v : \"normal\") as Urgencia;"
    },
    {
     "file": "supabase/functions/_shared/query-telemetry.ts",
@@ -304287,6 +304328,14 @@
    },
    {
     "file": "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega.ts",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/functions/_shared/preferencias-de-entrega_test.ts",
     "call": "notify"
    },
    {
@@ -356224,6 +356273,12 @@
       "escreve:supabase/functions/_shared/fetch-utils_test.ts",
       "escreve:supabase/functions/zapp-messages-sync/index.ts"
      ],
+     "hour": [
+      "compara:supabase/functions/_shared/preferencias-de-entrega.ts"
+     ],
+     "weekday": [
+      "compara:supabase/functions/_shared/preferencias-de-entrega.ts"
+     ],
      "AAAA": [
       "compara:supabase/functions/_shared/safe-http_test.ts"
      ],
@@ -357106,15 +357161,6 @@
      "retry_scheduled": [
       "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
       "escreve:supabase/functions/process-webhook-dlq/index.ts"
-     ],
-     "closed_won": [
-      "compara:supabase/functions/abm-account-scorer/index.ts"
-     ],
-     "closed_lost": [
-      "compara:supabase/functions/abm-account-scorer/index.ts"
-     ],
-     "fechado": [
-      "compara:supabase/functions/abm-account-scorer/index.ts"
      ],
      "identified": [
       "escreve:supabase/functions/abm-whitespace-analyzer/index.ts"
@@ -404708,13 +404754,6 @@
     "where": [
      "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
      "escreve:supabase/functions/process-webhook-dlq/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `fechado` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/abm-account-scorer/index.ts"
     ]
    },
    {
@@ -479364,6 +479403,67 @@
    "path": "supabase/functions/_shared/pagination_test.ts",
    "lines": 36
   },
+  "supabase/functions/_shared/preferencias-de-entrega.ts": {
+   "path": "supabase/functions/_shared/preferencias-de-entrega.ts",
+   "lines": 96,
+   "exports": [
+    "type Urgencia",
+    "interface PreferenciasDeEntrega",
+    "function urgenciaDoTipo",
+    "type MotivoDoBloqueio",
+    "type DecisaoDeEntrega",
+    "function decidirEntregaPush"
+   ],
+   "errors": [
+    ") || t.includes("
+   ],
+   "enums": [
+    {
+     "name": "Urgencia",
+     "values": "critical | high | normal | low"
+    },
+    {
+     "name": "MotivoDoBloqueio",
+     "values": "canal_desligado | abaixo_da_urgencia_minima | horario_de_silencio | fim_de_semana_silenciado"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "hour",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "weekday",
+     "kind": "compara"
+    }
+   ],
+   "doc": "FRON-016: as preferencias salvas em `notification_preferences` (tela de configuracoes) eram ignoradas por smart-notify, check-notifications e send-push-notification, entao o usuario recebia push de canal desligado, fora do horario permitido e em fim de semana. Logica pura (sem Deno) para rodar no vi …",
+   "calc_fns": [
+    {
+     "name": "urgenciaValida",
+     "params": "valor: unknown",
+     "body": "const v = String(valor ?? \"\").toLowerCase(); return (ORDEM_VALIDAS.has(v) ? v : \"normal\") as Urgencia;"
+    }
+   ],
+   "side_effects": [
+    "notify"
+   ]
+  },
+  "supabase/functions/_shared/preferencias-de-entrega_test.ts": {
+   "path": "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+   "lines": 64,
+   "errors": [
+    ", NOITE), { entregar: true });\n  assertEquals(decidirEntregaPush(base, ",
+    ", SABADO), { entregar: true });\n});\n\nDeno.test(",
+    ", TARDE),\n    { entregar: false, motivo: "
+   ],
+   "doc": "FRON-016: a tela de configuracoes salva as preferencias em `notification_preferences`, mas smart-notify, check-notifications e send-push-notification nunca as consultavam.",
+   "side_effects": [
+    "notify"
+   ]
+  },
   "supabase/functions/_shared/push.ts": {
    "path": "supabase/functions/_shared/push.ts",
    "lines": 146,
@@ -480908,9 +481008,22 @@
     "o dialeto do kit continua passando nos dois modos"
    ]
   },
+  "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts": {
+   "path": "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+   "lines": 25,
+   "rule_comments": [
+    "Guarda de regressao (MARK-087): o CRM registra o desfecho do negocio como",
+    "\"ganho\"/\"perdido\". Se o scorer so reconhecer closed_won/closed_lost, um negocio"
+   ],
+   "doc": "Guarda de regressao (MARK-087): o CRM registra o desfecho do negocio como \"ganho\"/\"perdido\". Se o scorer so reconhecer closed_won/closed_lost, um negocio ganho continua somando como aberto e infla o score da conta."
+  },
   "supabase/functions/abm-account-scorer/index.ts": {
    "path": "supabase/functions/abm-account-scorer/index.ts",
-   "lines": 221,
+   "lines": 235,
+   "exports": [
+    "const DESFECHOS_FECHADOS",
+    "function negocioAberto"
+   ],
    "tables": [
     {
      "table": "abm_accounts",
@@ -480971,21 +481084,6 @@
      "field": "type",
      "value": "string",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "closed_won",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "closed_lost",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "fechado",
-     "kind": "compara"
     }
    ],
    "role_checks": [
@@ -480993,6 +481091,7 @@
     "decision_maker"
    ],
    "rule_comments": [
+    "Sem esta lista um negocio ganho segue contando como aberto e infla o score da conta.",
     "agendada rodar exatamente a mesma regra da chamada manual."
    ],
    "calc_fns": [
@@ -489086,8 +489185,12 @@
   },
   "supabase/functions/send-push-notification/index.ts": {
    "path": "supabase/functions/send-push-notification/index.ts",
-   "lines": 132,
+   "lines": 148,
    "tables": [
+    {
+     "table": "notification_preferences",
+     "op": "select"
+    },
     {
      "table": "push_subscriptions",
      "op": "select"
@@ -489102,6 +489205,14 @@
     }
    ],
    "table_cols": {
+    "notification_preferences": [
+     "enabled_channels",
+     "min_urgency_push",
+     "quiet_hours_end",
+     "quiet_hours_start",
+     "user_id",
+     "weekend_silence"
+    ],
     "push_subscriptions": [
      "endpoint",
      "user_id"
@@ -499835,10 +499946,41 @@
   }
  },
  "git": {
-  "sha": "7617e1d7d24a413d21a7c60f0d209123d587df47",
+  "sha": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "d527d6f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "supabase/functions/_shared/preferencias-de-entrega.ts",
+     "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+     "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+     "supabase/functions/abm-account-scorer/index.ts",
+     "supabase/functions/send-push-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "e72fed2",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "21d6fb5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(a1-004): revops mostra erro e botao de tentar novamente (#975)",
+    "files": []
+   },
    {
     "sha": "7617e1d",
     "date": "2026-12-22",
@@ -500140,49 +500282,16 @@
     "files": [
      "docs/dr-drills/2026-Q2.md"
     ]
-   },
-   {
-    "sha": "7e422b1",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "src/lib/rodizioRpc.test.ts",
-     "src/lib/rodizioRpc.ts"
-    ]
-   },
-   {
-    "sha": "6c531c8",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)",
-    "files": [
-     "src/components/analytics/DISCConversionMetricsPanel.tsx",
-     "src/components/analytics/DISCPanelEmptyStates.tsx",
-     "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
-     "src/hooks/useDISCConversionData.test.ts",
-     "src/hooks/useDISCConversionData.ts"
-    ]
-   },
-   {
-    "sha": "2d0d184",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "test(seguranca): prova isolamento de tenant no mcp-server (INFR-033) (#944)",
-    "files": [
-     "supabase/functions/mcp-server/isolamento_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    14
+    15
    ],
    [
     ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
     "scripts/ci/check-test-inventory.mjs",
@@ -500199,6 +500308,26 @@
    [
     "docs/dr-drills/2026-Q2.md",
     2
+   ],
+   [
+    "supabase/functions/_shared/preferencias-de-entrega.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/abm-account-scorer/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-push-notification/index.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useTriagemCadastros.contract.test.tsx",
@@ -500234,26 +500363,6 @@
    ],
    [
     "tests/rls/funil_entrada_contatos.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
-    1
-   ],
-   [
-    "tests/rls/ai_gateway_metrics_least_privilege.sql",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/DailySummaryWidget.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/widgets/StrategicAccountsWidget.tsx",
     1
    ]
   ]

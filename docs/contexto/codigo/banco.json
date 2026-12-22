@@ -57642,7 +57642,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "send-push-notification"
+   ],
    "triggers": [
     "trg_notif_prefs_updated_at"
    ],

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7617e1d7d2` · branch `main` · 2026-12-22 12:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d527d6fbbe` · branch `main` · 2026-12-22 16:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `lalamove_position_log` | LALAMOVE PLUS: Posições do motorista em tempo real para proximidade e parada | 14 colunas | migration |
 | `lalamove_route_cache` | LALAMOVE PLUS: Cache de rotas esperadas para detecção fora da rota | 10 colunas | migration |
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
-| … +706 linhas — lista completa em `context.json` | | | |
+| … +708 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -646,7 +646,6 @@
 | status | valor `READ` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts` |
 | status | valor `lido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/sistema-admin-schema_test.ts` |
 | status | valor `retry_scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`escreve:supabase/functions/process-webhook-dlq/index.ts` |
-| status | valor `fechado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/abm-account-scorer/index.ts` |
 | status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
 | status | valor `enriched` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
 | status | valor `already_complete` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
@@ -921,7 +920,8 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| … +105 linhas — lista completa em `context.json` | | |
+| rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
+| … +104 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7617e1d7d2` · branch `main` · 2026-12-22 12:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d527d6fbbe` · branch `main` · 2026-12-22 16:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1743,6 +1743,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `health_alert` | compara, escreve | `public/sw-push.js`<br>`src/hooks/useRealtimeNotifications.ts`<br>`supabase/functions/check-health-alerts/index.ts`<br>`supabase/functions/client-notifications/index.ts` |
 | `type` | `hero_journey` | escreve | `src/data/carnegieStorytelling.ts` |
 | `type` | `hobby` | compara, escreve | `src/components/contact-detail/behavioral-tab/RapportCard.tsx`<br>`src/components/dashboard/widgets/AIApprovalsWidget.tsx`<br>`src/components/ficha-360/DadosPessoaisCard.tsx`<br>`src/components/ficha-360/TagsInteresseCard.tsx`<br>`src/hooks/useAIApprovals.ts`<br>… +1 |
+| `type` | `hour` | compara | `supabase/functions/_shared/preferencias-de-entrega.ts` |
 | `type` | `how_to` | escreve | `src/data/copywritingData.ts` |
 | `type` | `identify_brain` | compara, escreve | `src/components/neuromarketing/NeuroTrainingMode.tsx`<br>`src/data/neuroTrainingQuestions.ts` |
 | `type` | `ilike` | escreve | `src/hooks/useGruposEconomicos.ts` |
@@ -1872,6 +1873,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `vision` | escreve | `src/data/carnegieStorytelling.ts` |
 | `type` | `wait` | compara, escreve | `src/pages/Nurturing.tsx`<br>`supabase/functions/_shared/edge-types-contract_test.ts` |
 | `type` | `warning` | escreve | `src/components/neuromarketing/NeuroAlerts.tsx`<br>`src/data/copywritingData.ts` |
+| `type` | `weekday` | compara | `supabase/functions/_shared/preferencias-de-entrega.ts` |
 | `type` | `whatsapp` | compara, escreve | `src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/interactions/UnifiedCommunicationHistory.tsx`<br>`src/hooks/useUnifiedTimeline.ts`<br>`supabase/functions/_shared/edge-types-contract_test.ts`<br>`supabase/functions/evolution-webhook/messages.ts`<br>… +2 |
 | `type` | `window` | escreve | `public/sw-push.js` |
 | `type` | `works_at` | compara, escreve | `src/components/network/NetworkVisualization.tsx`<br>`src/hooks/useNetworkGraph.ts` |
@@ -1905,9 +1907,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
-| `status` | `busy` | compara, escreve | `supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`supabase/functions/evolution-webhook/events.ts` |
-| … +273 linhas — lista completa em `context.json` | | | |
+| … +272 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2213,7 +2213,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
 | MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
 | EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
-| … +114 linhas — lista completa em `context.json` | | |
+| … +116 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4911,6 +4911,10 @@ _nenhum item encontrado_
   ```
   if (!Number.isFinite(score)) throw new Error('Pontuação inválida'); return Math.round(Math.min(100, Math.max(0, score)));
   ```
+- **urgenciaValida(valor: unknown)** — `supabase/functions/_shared/preferencias-de-entrega.ts`
+  ```
+  const v = String(valor ?? "").toLowerCase(); return (ORDEM_VALIDAS.has(v) ? v : "normal") as Urgencia;
+  ```
 - **shouldRecord(row: QueryTelemetryRow, sampleRate: number, random: ()** — `supabase/functions/_shared/query-telemetry.ts`
   ```
   number = Math.random): boolean {
@@ -6450,7 +6454,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1102 linhas — lista completa em `context.json` | |
+| … +1106 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6950,6 +6954,8 @@ _nenhum item encontrado_
 | `notify_task_assigned` | `src/types/notificacoesDetalhadas.ts` |
 | `notify` | `supabase/functions/_shared/cron-admin-contract_test.ts` |
 | `notify` | `supabase/functions/_shared/lead-score-threshold-runner_test.ts` |
+| `notify` | `supabase/functions/_shared/preferencias-de-entrega.ts` |
+| `notify` | `supabase/functions/_shared/preferencias-de-entrega_test.ts` |
 | `fcm.` | `supabase/functions/_shared/push.ts` |
 | `notify` | `supabase/functions/_shared/push.ts` |
 | `sendNotification` | `supabase/functions/_shared/push.ts` |
@@ -7347,4 +7353,4 @@ _nenhum item encontrado_
 | * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
-| … +347 linhas — lista completa em `context.json` | |
+| … +350 linhas — lista completa em `context.json` | |

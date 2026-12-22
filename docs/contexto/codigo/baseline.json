@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7617e1d7d24a413d21a7c60f0d209123d587df47",
+  "commit": "d527d6fbbea7df1a2f9af79f56c4a951cbf0e9c5",
   "branch": "main",
-  "data_commit": "2026-12-22T08:51:04-03:00",
+  "data_commit": "2026-12-22T13:37:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "d527d6f",
+    "data": "2026-12-22",
+    "assunto": "feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)"
+   },
+   {
+    "sha": "e72fed2",
+    "data": "2026-12-22",
+    "assunto": "docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)"
+   },
+   {
+    "sha": "21d6fb5",
+    "data": "2026-12-22",
+    "assunto": "fix(a1-004): revops mostra erro e botao de tentar novamente (#975)"
+   },
    {
     "sha": "7617e1d",
     "data": "2026-12-22",
@@ -116,24 +131,9 @@
     "sha": "667b175",
     "data": "2026-12-22",
     "assunto": "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)"
-   },
-   {
-    "sha": "e5e2eef",
-    "data": "2026-12-22",
-    "assunto": "chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)"
-   },
-   {
-    "sha": "fc9c3bb",
-    "data": "2026-12-22",
-    "assunto": "fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)"
-   },
-   {
-    "sha": "d8b94bf",
-    "data": "2026-12-22",
-    "assunto": "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 180
+    "mudancas": 179
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 161
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 19
+    "mudancas": 21
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5062,
-  "arquivos_codigo": 3078,
-  "linhas_codigo": 534352,
+  "arquivos_total": 5065,
+  "arquivos_codigo": 3081,
+  "linhas_codigo": 534567,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -747,8 +747,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 267,
-   "linhas": 43107
+   "arquivos": 270,
+   "linhas": 43322
   },
   "tailwind.config.ts": {
    "arquivos": 1,

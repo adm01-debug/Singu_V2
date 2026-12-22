@@ -95,6 +95,8 @@
   "supabase/functions/_shared/notification-delivery_test.ts",
   "supabase/functions/_shared/pagination.ts",
   "supabase/functions/_shared/pagination_test.ts",
+  "supabase/functions/_shared/preferencias-de-entrega.ts",
+  "supabase/functions/_shared/preferencias-de-entrega_test.ts",
   "supabase/functions/_shared/promo-tarefas/api.ts",
   "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -156,8 +158,8 @@
   {
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
-   "arquivos": 1,
-   "linhas": 221,
+   "arquivos": 2,
+   "linhas": 260,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3397,10 +3399,11 @@
    "nome": "send-push-notification",
    "entrada": "supabase/functions/send-push-notification/index.ts",
    "arquivos": 1,
-   "linhas": 132,
+   "linhas": 148,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
+    "notification_preferences",
     "notifications",
     "push_subscriptions"
    ],
@@ -3414,6 +3417,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "preferencias-de-entrega.ts",
     "push.ts",
     "rate-limit.ts",
     "validate.ts"

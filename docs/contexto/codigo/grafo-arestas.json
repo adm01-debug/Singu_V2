@@ -14661,6 +14661,9 @@
   "supabase/functions/_shared/pagination_test.ts": [
    "supabase/functions/_shared/pagination.ts"
   ],
+  "supabase/functions/_shared/preferencias-de-entrega_test.ts": [
+   "supabase/functions/_shared/preferencias-de-entrega.ts"
+  ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts"
@@ -14764,6 +14767,9 @@
   ],
   "supabase/functions/_shared/write-error_test.ts": [
    "supabase/functions/_shared/write-error.ts"
+  ],
+  "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts": [
+   "supabase/functions/abm-account-scorer/index.ts"
   ],
   "supabase/functions/abm-account-scorer/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -15316,6 +15322,7 @@
   ],
   "supabase/functions/send-push-notification/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/preferencias-de-entrega.ts",
    "supabase/functions/_shared/push.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validate.ts"
