@@ -33,6 +33,32 @@ export type ActionType =
   | 'create_insight'
   | 'create_hidden_objection';
 
+/** MARK-001: o que a simulação devolve por ação (efeito que aconteceria). */
+export interface RuleRunOutcome {
+  type: string;
+  ok: boolean;
+  error?: string | null;
+  simulated?: boolean;
+  effect?: string | null;
+}
+
+export interface RuleRunRuleResult {
+  ruleId: string;
+  ruleName: string;
+  success: boolean;
+  error: string | null;
+  skipped: boolean;
+  outcomes: RuleRunOutcome[];
+}
+
+export interface RuleRunResult {
+  evaluated?: number;
+  failed?: number;
+  skipped?: number;
+  dryRun?: boolean;
+  rules?: RuleRunRuleResult[];
+}
+
 export interface AutomationCondition {
   field: string;
   operator: 'eq' | 'neq' | 'gt' | 'lt' | 'gte' | 'lte' | 'contains';
@@ -250,12 +276,16 @@ export function useAutomationRules() {
    * FLX-07: dispara o motor de automação para um contato agora.
    * A regra é avaliada no backend (`automation-runner`), que aplica as ações,
    * grava `automation_logs` e atualiza `execution_count`.
+   *
+   * MARK-001: com `options.dryRun` o backend simula — devolve o que cada ação
+   * faria, sem gravar nada e sem subir o contador.
    */
-  const runRuleForContact = useCallback(async (contactId: string) => {
+  const runRuleForContact = useCallback(async (contactId: string, options?: { dryRun?: boolean }) => {
     if (!user) return null;
+    const dryRun = options?.dryRun === true;
     try {
       const { data, error } = await supabase.functions.invoke('automation-runner', {
-        body: { contact_id: contactId },
+        body: { contact_id: contactId, ...(dryRun ? { dry_run: true } : {}) },
       });
       if (error) throw error;
       const failed = Number((data as { failed?: number } | null)?.failed ?? 0);
@@ -263,19 +293,21 @@ export function useAutomationRules() {
       const skipped = Number((data as { skipped?: number } | null)?.skipped ?? 0);
       const executadas = Math.max(0, evaluated - skipped);
       if (failed > 0) {
-        toast.warning(`${executadas} automação(ões) executada(s), ${failed} com erro.`);
+        toast.warning(`${dryRun ? 'Simulação' : 'Execução'}: ${executadas} automação(ões), ${failed} com erro.`);
       } else if (executadas > 0) {
-        toast.success(`${executadas} automação(ões) executada(s).`);
+        if (dryRun) toast.info(`${executadas} automação(ões) dispararia(m) — nada foi gravado.`);
+        else toast.success(`${executadas} automação(ões) executada(s).`);
       } else if (skipped > 0) {
         // MARK-002: a regra casou, mas já rodou para este contato na janela.
         toast.info(`${skipped} automação(ões) não repetida(s): já rodaram nas últimas horas.`);
       } else {
         toast.info('Nenhuma automação disparou para este contato.');
       }
-      await fetchRules();
-      return data as { evaluated?: number; failed?: number; skipped?: number } | null;
+      // Simulação não muda contador nem histórico: não precisa recarregar as regras.
+      if (!dryRun) await fetchRules();
+      return data as RuleRunResult | null;
     } catch (e: unknown) {
-      toast.error('Erro ao executar automações: ' + parseApiError(e));
+      toast.error(`Erro ao ${dryRun ? 'simular' : 'executar'} automações: ` + parseApiError(e));
       return null;
     }
   }, [user, fetchRules]);

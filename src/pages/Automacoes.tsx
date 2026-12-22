@@ -118,9 +118,10 @@ export default function Automacoes() {
       <RuleRunDialog
         rule={runRule}
         onOpenChange={(open) => { if (!open) setRunRule(null); }}
-        onRun={async (contactId) => {
-          const result = await runRuleForContact(contactId);
-          if (result) { fetchLogs(runRule?.id); }
+        onRun={async (contactId, options) => {
+          const result = await runRuleForContact(contactId, options);
+          // MARK-001: simulação não grava log, então não recarrega o histórico.
+          if (result && !options?.dryRun) { fetchLogs(runRule?.id); }
           return result;
         }}
       />

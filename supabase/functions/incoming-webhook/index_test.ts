@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- casos de assinatura, replay e DLQ do webhook: dividir esconderia o contrato unico do endpoint. */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { withHandler } from "../_shared/edge-test-harness.ts";
 
@@ -30,8 +31,14 @@ async function hmacHex(secret: string, message: string): Promise<string> {
     false,
     ["sign"],
   );
-  const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const digest = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(message),
+  );
+  return Array.from(new Uint8Array(digest)).map((b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
 async function signedHeaders(
@@ -40,7 +47,10 @@ async function signedHeaders(
 ): Promise<Record<string, string>> {
   const timestamp = String(opts.timestamp ?? Date.now());
   const idem = opts.idem ?? IDEM;
-  const signature = await hmacHex(opts.secret ?? SECRET, `${timestamp}.${idem}.${raw}`);
+  const signature = await hmacHex(
+    opts.secret ?? SECRET,
+    `${timestamp}.${idem}.${raw}`,
+  );
   return {
     "x-webhook-token": TOKEN,
     "x-lovable-timestamp": timestamp,
@@ -74,7 +84,8 @@ function fixture(options: FixtureOptions = {}) {
   const rpcs: string[] = [];
   const unexpected: string[] = [];
 
-  const fail = (message: string) => Response.json({ code: "23502", message }, { status: 400 });
+  const fail = (message: string) =>
+    Response.json({ code: "23502", message }, { status: 400 });
 
   const backend = async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
@@ -84,14 +95,21 @@ function fixture(options: FixtureOptions = {}) {
       rpcs.push(String(table));
       if (table === "has_role") return Response.json(options.hasRole === true);
       if (table === "increment_webhook_quota") {
-        return Response.json(options.quota ?? { exceeded: false, overage_blocked: false });
+        return Response.json(
+          options.quota ?? { exceeded: false, overage_blocked: false },
+        );
       }
       return Response.json(null);
     }
     if (method === "GET" && table === "incoming_webhooks") {
       if (!webhook) return Response.json([]);
-      if (url.searchParams.get("token") !== `eq.${String(webhook.token)}`) return Response.json([]);
-      if (webhook.is_active !== true || url.searchParams.get("is_active") !== "eq.true") return Response.json([]);
+      if (url.searchParams.get("token") !== `eq.${String(webhook.token)}`) {
+        return Response.json([]);
+      }
+      if (
+        webhook.is_active !== true ||
+        url.searchParams.get("is_active") !== "eq.true"
+      ) return Response.json([]);
       return Response.json([structuredClone(webhook)]);
     }
     if (method === "PATCH" && table === "incoming_webhooks") {
@@ -103,13 +121,20 @@ function fixture(options: FixtureOptions = {}) {
       return new Response(null, { status: 201 });
     }
     if (method === "POST" && table === "incoming_webhook_nonces") {
-      if (options.duplicateNonce) return Response.json({ code: "23505", message: "duplicate key value" }, { status: 409 });
+      if (options.duplicateNonce) {
+        return Response.json(
+          { code: "23505", message: "duplicate key value" },
+          { status: 409 },
+        );
+      }
       nonces.push(await req.json());
       return new Response(null, { status: 201 });
     }
     if (method === "DELETE" && table === "incoming_webhook_nonces") {
       if (url.searchParams.has("idempotency_key")) {
-        released.push(String(url.searchParams.get("idempotency_key")).replace(/^eq\./, ""));
+        released.push(
+          String(url.searchParams.get("idempotency_key")).replace(/^eq\./, ""),
+        );
       }
       return new Response(null, { status: 204 });
     }
@@ -117,7 +142,9 @@ function fixture(options: FixtureOptions = {}) {
       if (options.insertError) return fail(options.insertError);
       const row = await req.json() as Row;
       written.push(row);
-      if (!req.headers.get("prefer")?.includes("return=representation")) return new Response(null, { status: 201 });
+      if (!req.headers.get("prefer")?.includes("return=representation")) {
+        return new Response(null, { status: 201 });
+      }
       return Response.json([{ ...row, id: "contato-1" }], { status: 201 });
     }
     if (method === "POST" && table === "incoming_webhook_dlq") {
@@ -126,9 +153,22 @@ function fixture(options: FixtureOptions = {}) {
       return new Response(null, { status: 201 });
     }
     unexpected.push(`${method} ${url.pathname}${url.search}`);
-    return Response.json({ code: "XX000", message: "requisicao inesperada" }, { status: 500 });
+    return Response.json({ code: "XX000", message: "requisicao inesperada" }, {
+      status: 500,
+    });
   };
-  return { webhook, logs, nonces, released, written, dlq, stats, rpcs, unexpected, backend };
+  return {
+    webhook,
+    logs,
+    nonces,
+    released,
+    written,
+    dlq,
+    stats,
+    rpcs,
+    unexpected,
+    backend,
+  };
 }
 
 const payload = { name: "Ana", contact: { email: "ana@exemplo.com" } };
@@ -148,13 +188,17 @@ Deno.test("incoming-webhook recusa POST sem token antes de consultar o webhook",
 });
 
 Deno.test("incoming-webhook responde 404 para token desconhecido ou webhook inativo", async () => {
-  const cenarios: (Row | null)[] = [null, { token: "outro-token" }, { is_active: false }];
+  const cenarios: (Row | null)[] = [null, { token: "outro-token" }, {
+    is_active: false,
+  }];
   for (const webhook of cenarios) {
     const f = fixture({ webhook });
     await withHandler("incoming-webhook", f.backend, async (submit) => {
       const response = await submit(payload, { "x-webhook-token": TOKEN });
       assertEquals(response.status, 404, JSON.stringify(webhook));
-      assertEquals(await response.json(), { error: "Webhook inválido ou inativo" });
+      assertEquals(await response.json(), {
+        error: "Webhook inválido ou inativo",
+      });
       assertEquals(f.logs.length, 0);
       assertEquals(f.written.length, 0);
       assertEquals(f.rpcs.length, 0);
@@ -163,13 +207,19 @@ Deno.test("incoming-webhook responde 404 para token desconhecido ou webhook inat
 });
 
 Deno.test("incoming-webhook recusa webhook sem assinatura HMAC obrigatória configurada", async () => {
-  const cenarios: Row[] = [{ require_signature: false }, { webhook_secret: "" }, { webhook_secret: null }];
+  const cenarios: Row[] = [
+    { require_signature: false },
+    { webhook_secret: "" },
+    { webhook_secret: null },
+  ];
   for (const webhook of cenarios) {
     const f = fixture({ webhook });
     await withHandler("incoming-webhook", f.backend, async (submit) => {
       const response = await submit(payload, { "x-webhook-token": TOKEN });
       assertEquals(response.status, 503, JSON.stringify(webhook));
-      assertEquals(await response.json(), { error: "Webhook desativado até configurar assinatura HMAC" });
+      assertEquals(await response.json(), {
+        error: "Webhook desativado até configurar assinatura HMAC",
+      });
       assertEquals(f.written.length, 0);
       assertEquals(f.nonces.length, 0);
       assertEquals(f.rpcs.length, 0);
@@ -179,17 +229,28 @@ Deno.test("incoming-webhook recusa webhook sem assinatura HMAC obrigatória conf
 
 Deno.test("incoming-webhook rejeita assinatura ausente, errada, expirada ou chave de idempotência inválida", async () => {
   const raw = JSON.stringify(payload);
-  for (const cenario of ["ausente", "errada", "expirada", "idem-curta"] as const) {
+  for (
+    const cenario of ["ausente", "errada", "expirada", "idem-curta"] as const
+  ) {
     const f = fixture();
     await withHandler("incoming-webhook", f.backend, async (submit) => {
       let headers: Record<string, string>;
       if (cenario === "ausente") headers = { "x-webhook-token": TOKEN };
-      else if (cenario === "errada") headers = { ...(await signedHeaders(raw)), "x-lovable-signature": `sha256=${"0".repeat(64)}` };
-      else if (cenario === "expirada") headers = await signedHeaders(raw, { timestamp: Date.now() - 301_000 });
-      else headers = await signedHeaders(raw, { idem: "curta" });
+      else if (cenario === "errada") {
+        headers = {
+          ...(await signedHeaders(raw)),
+          "x-lovable-signature": `sha256=${"0".repeat(64)}`,
+        };
+      } else if (cenario === "expirada") {
+        headers = await signedHeaders(raw, { timestamp: Date.now() - 301_000 });
+      } else headers = await signedHeaders(raw, { idem: "curta" });
       const response = await submit(payload, headers);
       assertEquals(response.status, 401, cenario);
-      assertEquals((await response.json()).error, "Headers ou assinatura inválidos", cenario);
+      assertEquals(
+        (await response.json()).error,
+        "Headers ou assinatura inválidos",
+        cenario,
+      );
       assertEquals(f.logs.length, 1, cenario);
       assertEquals(f.logs[0].status, "error", cenario);
       assertEquals(f.logs[0].http_status, 401, cenario);
@@ -201,10 +262,15 @@ Deno.test("incoming-webhook rejeita assinatura ausente, errada, expirada ou chav
 });
 
 Deno.test("incoming-webhook recusa origem fora da allowlist do webhook", async () => {
-  const f = fixture({ webhook: { allowed_origins: ["https://app.exemplo.com"] } });
+  const f = fixture({
+    webhook: { allowed_origins: ["https://app.exemplo.com"] },
+  });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
     const raw = JSON.stringify(payload);
-    const headers = { ...(await signedHeaders(raw)), origin: "https://outro.exemplo.com" };
+    const headers = {
+      ...(await signedHeaders(raw)),
+      origin: "https://outro.exemplo.com",
+    };
     const response = await submit(payload, headers);
     assertEquals(response.status, 403);
     assertEquals(await response.json(), { error: "Origem não permitida" });
@@ -221,7 +287,11 @@ Deno.test("incoming-webhook em dry-run devolve o mapeamento sem gravar, sem cota
   await withHandler("incoming-webhook", f.backend, async (submit) => {
     const raw = JSON.stringify(payload);
     const ts = Date.now();
-    const response = await submit(payload, await signedHeaders(raw, { timestamp: ts }), "dry_run=true");
+    const response = await submit(
+      payload,
+      await signedHeaders(raw, { timestamp: ts }),
+      "dry_run=true",
+    );
     assertEquals(response.status, 200);
     assertEquals(await response.json(), {
       success: true,
@@ -234,7 +304,11 @@ Deno.test("incoming-webhook em dry-run devolve o mapeamento sem gravar, sem cota
     assertEquals(f.written.length, 0);
     assertEquals(f.stats.length, 0);
     assertEquals(f.rpcs.includes("increment_webhook_quota"), false);
-    assertEquals(f.nonces, [{ webhook_id: "wh-1", idempotency_key: IDEM, expires_at: new Date(ts + 300_000).toISOString() }]);
+    assertEquals(f.nonces, [{
+      webhook_id: "wh-1",
+      idempotency_key: IDEM,
+      expires_at: new Date(ts + 300_000).toISOString(),
+    }]);
     assertEquals(f.logs.length, 1);
     assertEquals(f.logs[0].status, "success");
     assertEquals(f.logs[0].http_status, 200);
@@ -244,7 +318,10 @@ Deno.test("incoming-webhook em dry-run devolve o mapeamento sem gravar, sem cota
 Deno.test("incoming-webhook grava o contato no dono do webhook e contabiliza a chamada", async () => {
   const f = fixture();
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 200);
     assertEquals(await response.json(), {
       success: true,
@@ -269,7 +346,10 @@ Deno.test("incoming-webhook grava o contato no dono do webhook e contabiliza a c
 Deno.test("incoming-webhook rejeita replay da mesma chave de idempotência com 409 sem gravar", async () => {
   const f = fixture({ duplicateNonce: true });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 409);
     assertEquals(await response.json(), { error: "Requisição duplicada" });
     assertEquals(f.written.length, 0);
@@ -282,7 +362,10 @@ Deno.test("incoming-webhook rejeita replay da mesma chave de idempotência com 4
 Deno.test("incoming-webhook barra quota mensal excedida com 429 e devolve o nonce", async () => {
   const f = fixture({ quota: { exceeded: true, overage_blocked: true } });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 429);
     assertEquals((await response.json()).error, "Quota mensal excedida");
     assertEquals(f.written.length, 0);
@@ -299,7 +382,10 @@ Deno.test("incoming-webhook enfileira na DLQ quando o destino recusa a gravaçã
   const f = fixture({ insertError: "null value in column first_name" });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
     const before = Date.now();
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 202);
     assertEquals(await response.json(), {
       success: true,
@@ -315,7 +401,10 @@ Deno.test("incoming-webhook enfileira na DLQ quando o destino recusa a gravaçã
     assertEquals(f.dlq[0].payload, payload);
     assertEquals(f.dlq[0].last_error, "null value in column first_name");
     const retry = Date.parse(String(f.dlq[0].next_retry_at));
-    assertEquals(retry >= before + 120_000 && retry <= Date.now() + 120_000, true);
+    assertEquals(
+      retry >= before + 120_000 && retry <= Date.now() + 120_000,
+      true,
+    );
     assertEquals(f.nonces.length, 1);
     assertEquals(f.released, []);
     assertEquals(f.stats[0].total_calls, 8);
@@ -329,7 +418,10 @@ Deno.test("incoming-webhook enfileira na DLQ quando o destino recusa a gravaçã
 Deno.test("incoming-webhook responde 500 e libera o nonce quando destino e DLQ falham", async () => {
   const f = fixture({ insertError: "boom", dlqError: "dlq fora do ar" });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 500);
     assertEquals(await response.json(), {
       success: false,
@@ -351,7 +443,10 @@ Deno.test("incoming-webhook responde 500 e libera o nonce quando destino e DLQ f
 Deno.test("incoming-webhook com entidade sem tabela mapeada só confirma o recebimento", async () => {
   const f = fixture({ webhook: { target_entity: "custom" } });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, await signedHeaders(JSON.stringify(payload)));
+    const response = await submit(
+      payload,
+      await signedHeaders(JSON.stringify(payload)),
+    );
     assertEquals(response.status, 200);
     assertEquals(await response.json(), {
       success: true,
@@ -371,9 +466,15 @@ Deno.test("incoming-webhook com entidade sem tabela mapeada só confirma o receb
 Deno.test("incoming-webhook só aceita replay administrativo com Bearer de admin", async () => {
   const f = fixture({ hasRole: false });
   await withHandler("incoming-webhook", f.backend, async (submit) => {
-    const response = await submit(payload, { "x-webhook-token": TOKEN }, "admin_replay=true");
+    const response = await submit(
+      payload,
+      { "x-webhook-token": TOKEN },
+      "admin_replay=true",
+    );
     assertEquals(response.status, 403);
-    assertEquals(await response.json(), { error: "Replay restrito a administradores" });
+    assertEquals(await response.json(), {
+      error: "Replay restrito a administradores",
+    });
     assertEquals(f.written.length, 0);
     assertEquals(f.nonces.length, 0);
     assertEquals(f.logs.length, 0);
@@ -394,6 +495,9 @@ Deno.test("incoming-webhook admin replay grava com chave própria sem exigir ass
     assertEquals(f.written.length, 1);
     assertEquals(f.written[0].user_id, owner);
     assertEquals(f.nonces.length, 1);
-    assertEquals(String(f.nonces[0].idempotency_key).startsWith("admin-replay-"), true);
+    assertEquals(
+      String(f.nonces[0].idempotency_key).startsWith("admin-replay-"),
+      true,
+    );
   });
 });
