@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `707e937b45` · branch `main` · 2026-12-22 18:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9149671f6e` · branch `main` · 2026-12-22 19:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6502,7 +6502,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5399 testes em 488 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5402 testes em 489 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6806,7 +6806,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
-| … +188 linhas — lista completa em `context.json` | | |
+| … +189 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

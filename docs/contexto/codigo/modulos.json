@@ -1643,6 +1643,7 @@
     "remove_company_tag",
     "remove_document",
     "remove_tag",
+    "reopen_task",
     "reschedule_followup",
     "reschedule_visit",
     "resolve_alert",
@@ -2520,6 +2521,7 @@
    ],
    "rpcs": [
     "has_role",
+    "reopen_task",
     "snooze_reminder"
    ],
    "buckets": [],
@@ -4144,6 +4146,7 @@
     "register_purchase",
     "register_visit",
     "remove_company_tag",
+    "reopen_task",
     "reschedule_followup",
     "reschedule_visit",
     "schedule_visit",
@@ -4677,6 +4680,7 @@
     "get_score_explicability",
     "persist_lead_score_results",
     "predict_churn",
+    "reopen_task",
     "seed_conversation_topics",
     "snooze_reminder",
     "validate_behavioral_consistency"
@@ -5502,6 +5506,7 @@
    ],
    "rpcs": [
     "has_role",
+    "reopen_task",
     "snooze_reminder"
    ],
    "buckets": [],
@@ -6516,6 +6521,7 @@
     "vak_analysis_history"
    ],
    "rpcs": [
+    "reopen_task",
     "snooze_reminder"
    ],
    "buckets": [],
@@ -8182,6 +8188,7 @@
     "mark_all_notifications_read",
     "mark_notification_read",
     "persist_lead_score_results",
+    "reopen_task",
     "restore_company",
     "restore_contact",
     "search_companies_unaccent",
@@ -8823,6 +8830,7 @@
     "recalcular_rfm_metrics",
     "recalculate_all_lead_scores",
     "recalculate_rfm_for_company",
+    "reopen_task",
     "set_sales_goal",
     "snooze_reminder",
     "update_all_lead_scores",
@@ -9557,6 +9565,7 @@
     "mark_all_notifications_read",
     "mark_notification_read",
     "persist_lead_score_results",
+    "reopen_task",
     "restore_company",
     "restore_contact",
     "search_companies_unaccent",
@@ -13392,7 +13401,7 @@
    "modulo": "hooks",
    "arquivos": 515,
    "testes": 33,
-   "linhas": 70843,
+   "linhas": 70839,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15941,6 +15950,7 @@
     "remove_company_tag",
     "remove_document",
     "remove_tag",
+    "reopen_task",
     "reschedule_followup",
     "reschedule_visit",
     "resolve_alert",
@@ -16536,6 +16546,7 @@
      "remove_company_tag",
      "remove_document",
      "remove_tag",
+     "reopen_task",
      "reschedule_followup",
      "reschedule_visit",
      "resolve_alert",
@@ -16763,7 +16774,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 132,
+   "testes": 133,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -19278,6 +19289,7 @@
     "remove_company_tag",
     "remove_document",
     "remove_tag",
+    "reopen_task",
     "reschedule_followup",
     "reschedule_visit",
     "resolve_alert",
@@ -20703,6 +20715,7 @@
     "tasks"
    ],
    "rpcs": [
+    "reopen_task",
     "snooze_reminder"
    ],
    "buckets": [],

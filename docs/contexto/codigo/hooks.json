@@ -12683,12 +12683,13 @@
     "useSnoozeReminder",
     "useUpdateTask"
    ],
-   "linhas": 405,
+   "linhas": 401,
    "dominio": "hooks",
    "tabelas": [
     "tasks"
    ],
    "rpcs": [
+    "reopen_task",
     "snooze_reminder"
    ],
    "edges": [],
@@ -12715,7 +12716,7 @@
     "src/pages/tarefas/TaskCard.tsx",
     "src/pages/tarefas/TaskDetailDrawer.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useTeamDashboard.ts",

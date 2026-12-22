@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "707e937b45950f123ecdc63e569762034e49660b",
+  "commit": "9149671f6e69f6dcf81798a42da074f180e0d53e",
   "branch": "main",
-  "data_commit": "2026-12-22T15:28:24-03:00",
+  "data_commit": "2026-12-22T16:35:52-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9149671",
+    "data": "2026-12-22",
+    "assunto": "fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)"
+   },
    {
     "sha": "707e937",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "04ac133",
     "data": "2026-12-22",
     "assunto": "fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)"
-   },
-   {
-    "sha": "23199c0",
-    "data": "2026-12-22",
-    "assunto": "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#95"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5069,
-  "arquivos_codigo": 3085,
-  "linhas_codigo": 535052,
+  "arquivos_total": 5070,
+  "arquivos_codigo": 3086,
+  "linhas_codigo": 535095,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 596,
   "migrations": 1331,
   "cron_jobs": 66,
-  "testes": 532,
+  "testes": 533,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -711,8 +711,8 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 695,
-   "linhas": 89681
+   "arquivos": 696,
+   "linhas": 89724
   },
   "src/integrations": {
    "arquivos": 3,
