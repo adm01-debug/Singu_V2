@@ -146,6 +146,8 @@ test('a ALLOWLIST_DENO não guarda entrada morta', () => {
 });
 
 test('a ALLOWLIST_DENO só encurta: nenhum teste nela é executado por workflow', () => {
+  // `mcp-server/isolamento_test.ts` foi retirado da lista quando entrou no passo Deno do ci.yml
+  // (#948): é esta guarda cumprindo o papel dela.
   // Se um teste da allowlist entrou num passo `run:`, ele tem de SAIR da lista — senão a
   // lista cresce em silêncio e deixa de medir a dívida que ela existe para registrar.
   const padroes = padroesDosWorkflows(/supabase\/functions\/[A-Za-z0-9_./*-]+_test\.ts/g);

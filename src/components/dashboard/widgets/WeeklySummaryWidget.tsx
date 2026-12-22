@@ -3,14 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CalendarDays, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { useWeeklySummary } from '@/hooks/useWeeklySummary';
+import { WidgetErrorCard } from '@/components/dashboard/widgets/WidgetErrorCard';
 
 const formatCurrency = (v: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
 
 export const WeeklySummaryWidget = React.memo(function WeeklySummaryWidget() {
-  const { data: summary, isLoading, error } = useWeeklySummary();
+  const { data: summary, isLoading, error, refetch } = useWeeklySummary();
 
-  if (error) return null;
+  if (error) return <WidgetErrorCard title="Resumo Semanal" onRetry={() => void refetch()} />;
   if (isLoading) {
     return (
       <Card>
