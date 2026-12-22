@@ -69,17 +69,27 @@ export function useDealsForAttribution() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('deals')
-        .select('id, titulo, status, valor, contact:contacts(first_name, last_name)')
+        .select('id, titulo, status, valor, contact_id')
         .eq('user_id', user!.id)
         .order('created_at', { ascending: false })
         .limit(200);
       if (error) throw error;
-      return ((data ?? []) as unknown as Array<{
-        id: string; titulo: string; status: string | null; valor: number | null;
-        contact: { first_name: string | null; last_name: string | null } | null;
-      }>).map(({ contact, ...deal }) => ({
+      const deals = (data ?? []) as Array<{ id: string; titulo: string; status: string | null; valor: number | null; contact_id: string | null }>;
+      const contactIds = [...new Set(deals.map((d) => d.contact_id).filter((id): id is string => !!id))];
+      const names = new Map<string, string>();
+      if (contactIds.length > 0) {
+        const { data: contacts, error: contactsError } = await supabase
+          .from('contacts')
+          .select('id, first_name, last_name')
+          .in('id', contactIds);
+        if (contactsError) throw contactsError;
+        for (const c of (contacts ?? []) as Array<{ id: string; first_name: string | null; last_name: string | null }>) {
+          names.set(c.id, [c.first_name, c.last_name].filter(Boolean).join(' '));
+        }
+      }
+      return deals.map(({ contact_id, ...deal }) => ({
         ...deal,
-        contact_name: contact ? [contact.first_name, contact.last_name].filter(Boolean).join(' ') || null : null,
+        contact_name: (contact_id && names.get(contact_id)) || null,
       })) as DealOption[];
     },
     staleTime: 60_000,
