@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3",
+  "commit": "92f7e432c8229746a999b4ab2470a340de087979",
   "branch": "main",
-  "data_commit": "2026-12-22T02:48:29-03:00",
+  "data_commit": "2026-12-22T03:27:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "92f7e43",
+    "data": "2026-12-22",
+    "assunto": "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)"
+   },
+   {
+    "sha": "0fc9bd7",
+    "data": "2026-12-22",
+    "assunto": "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)"
+   },
    {
     "sha": "667b175",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "46237fd",
     "data": "2026-12-21",
     "assunto": "feat(ia): IA do Singu passa a usar o DeepSeek Flash (#920)"
-   },
-   {
-    "sha": "b5d8fca",
-    "data": "2026-12-21",
-    "assunto": "chore(bitrix): remove RPCs legadas importar_apelidos_bitrix e sync_bitrix_company (#917)"
-   },
-   {
-    "sha": "a3c3341",
-    "data": "2026-12-21",
-    "assunto": "chore(ci): tira as 2 proxies Bitrix removidas da lista do fix-jwt-proxies-externas (#919)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -226,12 +226,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 9
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "package.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5042,
+  "arquivos_total": 5043,
   "arquivos_codigo": 3068,
   "linhas_codigo": 532054,
   "rotas": 161,
@@ -327,7 +327,7 @@
   "testes": 524,
   "workflows": 14,
   "scripts": 354,
-  "docs_md": 196
+  "docs_md": 197
  },
  "por_pasta": {
   "commitlint.config.cjs": {

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)",
+   "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)",
    "chore(auditoria): fecha no ledger os 11 itens entregues entre #935 e #949 (#954)",
    "chore(auditoria): ledger marca como resolvidos 13 itens ja na main (#937)",
-   "fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)",
-   "docs(bitrix): marca o Bitrix24 como descomissionado na documentação de integrações (#936)",
-   "test(e2e): cobre o deal room público /dr/:token do visitante anônimo (INFR-299) (#949)"
+   "fix(seguranca): lote do smart-notify e fila de validacao exigem admin (EDGE-164) (#935)"
   ]
  },
  "pr_template": null,

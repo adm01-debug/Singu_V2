@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3",
+  "sha": "92f7e432c8229746a999b4ab2470a340de087979",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 06:19 UTC",
-  "files_total": 5148,
+  "generated_at": "2026-12-22 07:15 UTC",
+  "files_total": 5149,
   "code_files": 4616,
-  "code_lines": 646468
+  "code_lines": 646542
  },
  "version": "1.3.2",
- "facts_hash": "404cb7355fd076bb",
+ "facts_hash": "2a9c10d0e4a3e419",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206360,7 +206360,7 @@
   {
    "module": "tests",
    "files": 116,
-   "lines": 11005,
+   "lines": 11079,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -497400,7 +497400,7 @@
   },
   "tests/rls/carrier_pracas.sql": {
    "path": "tests/rls/carrier_pracas.sql",
-   "lines": 92,
+   "lines": 103,
    "is_test": true
   },
   "tests/rls/carteira_visibilidade_vendedor.sql": {
@@ -497433,7 +497433,7 @@
   },
   "tests/rls/company_regime_tributario.sql": {
    "path": "tests/rls/company_regime_tributario.sql",
-   "lines": 84,
+   "lines": 95,
    "is_test": true
   },
   "tests/rls/contact-relation-concurrency.mjs": {
@@ -497473,7 +497473,7 @@
   },
   "tests/rls/contato_dados_pessoais.sql": {
    "path": "tests/rls/contato_dados_pessoais.sql",
-   "lines": 91,
+   "lines": 102,
    "is_test": true
   },
   "tests/rls/contatos_empresa_reprovada_ic.sql": {
@@ -497483,7 +497483,7 @@
   },
   "tests/rls/cooperativa_indicadores_ifdata.sql": {
    "path": "tests/rls/cooperativa_indicadores_ifdata.sql",
-   "lines": 102,
+   "lines": 113,
    "is_test": true
   },
   "tests/rls/custom_reports_entity_logs_scope.sql": {
@@ -497637,7 +497637,7 @@
   },
   "tests/rls/pipeline_summary_contract.sql": {
    "path": "tests/rls/pipeline_summary_contract.sql",
-   "lines": 67,
+   "lines": 77,
    "is_test": true,
    "temporal": [
     "(current_setting('rls.pipeline_company')::uuid, 'RJ', false, now() - interval '1 day'),"
@@ -497695,7 +497695,7 @@
   },
   "tests/rls/psychographic_matrix.sql": {
    "path": "tests/rls/psychographic_matrix.sql",
-   "lines": 235,
+   "lines": 245,
    "is_test": true,
    "role_checks": [
     "admin"
@@ -497866,7 +497866,7 @@
   },
   "tests/rls/views_negocio_tabela_viva.sql": {
    "path": "tests/rls/views_negocio_tabela_viva.sql",
-   "lines": 308,
+   "lines": 318,
    "is_test": true,
    "uses_service_role": true
   },
@@ -497918,10 +497918,36 @@
   }
  },
  "git": {
-  "sha": "667b175e3a9d2ab8008a1bb03ceb6e427cf11bd3",
+  "sha": "92f7e432c8229746a999b4ab2470a340de087979",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "92f7e43",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(infra): registra o resultado do restore drill de 22/12 e fecha o INFR-081 (#953)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "docs/dr-drills/2026-12-restore.md",
+     "docs/dr-drills/2026-Q2.md"
+    ]
+   },
+   {
+    "sha": "0fc9bd7",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "test(rls): fixtures criam as contas de prova que a trava de user_id passou a exigir (#957)",
+    "files": [
+     "tests/rls/carrier_pracas.sql",
+     "tests/rls/company_regime_tributario.sql",
+     "tests/rls/contato_dados_pessoais.sql",
+     "tests/rls/cooperativa_indicadores_ifdata.sql",
+     "tests/rls/pipeline_summary_contract.sql",
+     "tests/rls/psychographic_matrix.sql",
+     "tests/rls/views_negocio_tabela_viva.sql"
+    ]
+   },
    {
     "sha": "667b175",
     "date": "2026-12-22",
@@ -498265,40 +498291,6 @@
      "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
      "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql"
     ]
-   },
-   {
-    "sha": "8a61fbc",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): atualiza inventario e docs apos remover as 5 edges Bitrix de producao (#918)",
-    "files": [
-     "docs/EDGE_FUNCTIONS_API.md",
-     "docs/RUNBOOK.md",
-     "docs/agentes/edges-externas.md",
-     "docs/arquivo/functions-prod-only/README.md",
-     "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "scripts/inventario/edges-externas.txt"
-    ]
-   },
-   {
-    "sha": "59f0812",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(ligacoes): grava call_logs no webhook Evolution e exibe as chamadas no Historico (#916)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
-     "docs/estado/01_CORE_CRM.md",
-     "docs/estado/07_DADOS_BACKEND.md",
-     "docs/lacunas/E_contratos_front_backend.md",
-     "docs/lacunas/G_banco_de_dados.md",
-     "src/hooks/__tests__/canonical-side-effect-contracts.test.tsx",
-     "src/hooks/useUnifiedHistory.ts",
-     "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
-     "supabase/functions/_shared/evolution-ownership-contract_test.ts",
-     "supabase/functions/evolution-webhook/events.ts",
-     "supabase/functions/evolution-webhook/payload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -498315,7 +498307,7 @@
     3
    ],
    [
-    "docs/EDGE_FUNCTIONS_API.md",
+    "docs/dr-drills/2026-Q2.md",
     2
    ],
    [
@@ -498347,10 +498339,6 @@
     2
    ],
    [
-    "docs/RUNBOOK.md",
-    2
-   ],
-   [
     "package-lock.json",
     2
    ],
@@ -498359,27 +498347,31 @@
     2
    ],
    [
-    "src/hooks/useSmartNotifications.ts",
+    "docs/dr-drills/2026-12-restore.md",
     1
    ],
    [
-    "supabase/functions/_shared/cron-admin-contract_test.ts",
+    "tests/rls/carrier_pracas.sql",
     1
    ],
    [
-    "supabase/functions/_shared/whatsapp-channel.ts",
+    "tests/rls/company_regime_tributario.sql",
     1
    ],
    [
-    "supabase/functions/_shared/whatsapp-channel_test.ts",
+    "tests/rls/contato_dados_pessoais.sql",
     1
    ],
    [
-    "supabase/functions/smart-notify/index.ts",
+    "tests/rls/cooperativa_indicadores_ifdata.sql",
     1
    ],
    [
-    "supabase/functions/validation-queue-worker/index.ts",
+    "tests/rls/pipeline_summary_contract.sql",
+    1
+   ],
+   [
+    "tests/rls/psychographic_matrix.sql",
     1
    ]
   ]

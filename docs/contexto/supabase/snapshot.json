@@ -2,7 +2,14 @@
   "api": {
     "enabled": false
   },
-  "carried": [],
+  "carried": [
+    "columns",
+    "constraints",
+    "indexes",
+    "views",
+    "triggers",
+    "policies"
+  ],
   "db": {
     "columns": [
       {
@@ -347652,6 +347659,31 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "columns"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "constraints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "indexes"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "views"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "triggers"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "policies"
+    }
+  ],
   "format_version": 2
 }

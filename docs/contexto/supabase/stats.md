@@ -6,8 +6,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 4.0 GB |
-| schema public | 3.8 GB |
+| tamanho | 3.9 GB |
+| schema public | 3.7 GB |
 | schema zapp_history | 13.4 MB |
 | schema _dormant | 3.5 MB |
 | schema ops_backup | 344.0 KB |
@@ -19,138 +19,140 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.audit_log | ~464.5k | 2.7 GB | 953.7 MB | 71.2 MB | ~76k | ~560 | ~5.7k | 2026-12-21 |
-| public.companies | ~66.8k | 192.1 MB | 117.4 MB | 74.6 MB | ~230 | ~43.9k | ~92.2M | 2026-12-22 |
-| public.health_alerts | ~173.2k | 164.5 MB | 137.3 MB | 27.1 MB | 0 | ~4.3k | ~46.4k |  |
-| public.interactions | ~66.9k | 132.3 MB | 74.5 MB | 27.8 MB | ~3.6k | ~47.3k | ~2.2M | 2026-12-10 |
-| public.contacts | ~27.1k | 92.9 MB | 62.6 MB | 30.2 MB | 0 | ~34.2k | ~8.3M | 2026-12-22 |
+| public.audit_log | ~464.5k | 2.6 GB | 953.7 MB | 71.2 MB | ~82.8k | ~560 | ~5.8k | 2026-12-21 |
+| public.companies | ~66.8k | 192.1 MB | 117.4 MB | 74.6 MB | ~4.2k | ~44.1k | ~94M | 2026-12-22 |
+| public.health_alerts | ~173.2k | 164.5 MB | 137.3 MB | 27.1 MB | 0 | ~4.3k | ~46.7k |  |
+| public.interactions | ~66.9k | 132.3 MB | 74.5 MB | 27.9 MB | ~3.7k | ~47.7k | ~2.2M | 2026-12-10 |
+| public.contacts | ~27.1k | 92.9 MB | 62.6 MB | 30.2 MB | ~510 | ~34.3k | ~8.4M | 2026-12-22 |
 | public.company_cnaes | ~300.2k | 85.7 MB | 31.2 MB | 54.5 MB | 0 | ~40 | ~15.9k |  |
-| public.interactions_audit | ~27.1k | 68.5 MB | 42.4 MB | 1.4 MB | ~3.7k | ~25k | ~360 | 2026-12-10 |
-| public.whatsapp_messages | ~76k | 57.2 MB | 25.2 MB | 32.0 MB | ~320 | ~60 | ~118.7k | 2026-12-14 |
-| public.company_addresses | ~96.7k | 56.1 MB | 27.0 MB | 29.0 MB | ~750 | ~60 | ~1.3M | 2026-12-16 |
-| public.customers | ~43.8k | 39.5 MB | 24.9 MB | 14.6 MB | ~330 | ~2.6k | ~1.8M | 2026-12-21 |
-| public.company_phones | ~94.4k | 36.3 MB | 14.5 MB | 21.7 MB | ~960 | ~1.2k | ~117.6k | 2026-12-16 |
-| public.company_emails | ~59.4k | 32.4 MB | 9.5 MB | 22.9 MB | ~620 | ~50 | ~97k | 2026-12-17 |
+| public.interactions_audit | ~27.1k | 68.7 MB | 42.5 MB | 1.4 MB | ~3.8k | ~25k | ~380 | 2026-12-10 |
+| public.whatsapp_messages | ~76k | 57.2 MB | 25.2 MB | 32.0 MB | ~320 | ~60 | ~118.8k | 2026-12-14 |
+| public.company_addresses | ~96.7k | 56.1 MB | 27.0 MB | 29.0 MB | ~790 | ~70 | ~1.3M | 2026-12-16 |
+| public.customers | ~43.8k | 39.5 MB | 24.9 MB | 14.6 MB | ~400 | ~2.7k | ~1.8M | 2026-12-21 |
+| public.company_phones | ~95.7k | 36.3 MB | 14.5 MB | 21.7 MB | ~20 | ~1.2k | ~117.9k | 2026-12-22 |
+| public.company_emails | ~59.5k | 32.4 MB | 9.5 MB | 22.9 MB | ~40 | ~50 | ~97.3k | 2026-12-22 |
 | public.company_social_media | ~99.1k | 32.3 MB | 18.0 MB | 14.3 MB | 0 | ~60 | ~12.9k |  |
-| public.leads | ~20k | 22.2 MB | 19.2 MB | 2.9 MB | ~20 | ~12.1k | ~29.4k | 2026-12-21 |
-| public.error_logs | ~23.3k | 19.7 MB | 18.6 MB | 1.1 MB | ~360 | ~50 | 5 |  |
-| public.customer_rotation_state | ~48.6k | 17.5 MB | 11.1 MB | 6.4 MB | ~80 | ~11k | ~1.4M | 2026-12-22 |
-| public.company_rfm_scores | ~48.6k | 14.0 MB | 7.8 MB | 6.1 MB | 4 | ~390 | ~3.9k |  |
-| public.crm_relationship_audit_logs | ~37.7k | 10.5 MB | 8.2 MB | 2.3 MB | ~640 | ~6.5k | 3 | 2026-12-22 |
-| public.contact_cadence_audit | ~9.8k | 9.9 MB | 9.4 MB | 456.0 KB | ~890 | ~5.8k | ~360 | 2026-12-16 |
-| public.activities | ~8.5k | 9.7 MB | 8.4 MB | 1.2 MB | ~1.4k | ~6.2k | ~23.1k | 2026-12-15 |
-| public.phone_validations | ~16.5k | 9.1 MB | 6.1 MB | 2.9 MB | ~70 | ~60 | ~4.8k | 2026-12-17 |
-| public.contact_phones | ~21.1k | 8.5 MB | 3.7 MB | 4.8 MB | ~730 | ~5.9k | ~187.8k | 2026-12-17 |
-| public.ai_gateway_metrics_2026_12 | ~18.7k | 8.3 MB | 5.3 MB | 2.9 MB | 0 | ~220 | ~18.5k | 2026-12-18 |
+| public.leads | ~20k | 22.2 MB | 19.2 MB | 2.9 MB | ~30 | ~12.3k | ~29.4k | 2026-12-21 |
+| public.error_logs | ~23.3k | 19.7 MB | 18.6 MB | 1.1 MB | ~370 | ~50 | 5 |  |
+| public.customer_rotation_state | ~48.6k | 17.5 MB | 11.1 MB | 6.4 MB | ~120 | ~11.1k | ~1.4M | 2026-12-22 |
+| public.company_rfm_scores | ~48.6k | 14.0 MB | 7.8 MB | 6.1 MB | 4 | ~390 | ~4k |  |
+| public.crm_relationship_audit_logs | ~37.7k | 10.5 MB | 8.2 MB | 2.3 MB | ~910 | ~6.6k | 3 | 2026-12-22 |
+| public.contact_cadence_audit | ~9.8k | 9.9 MB | 9.4 MB | 456.0 KB | ~930 | ~5.9k | ~380 | 2026-12-16 |
+| public.activities | ~8.5k | 9.7 MB | 8.4 MB | 1.2 MB | ~1.5k | ~6.2k | ~23.1k | 2026-12-15 |
+| public.phone_validations | ~16.5k | 9.1 MB | 6.1 MB | 2.9 MB | ~80 | ~60 | ~4.9k | 2026-12-17 |
+| public.contact_phones | ~21.1k | 8.5 MB | 3.7 MB | 4.8 MB | ~830 | ~5.9k | ~213.6k | 2026-12-17 |
+| public.ai_gateway_metrics_2026_12 | ~18.7k | 8.3 MB | 5.3 MB | 2.9 MB | 0 | ~220 | ~18.6k | 2026-12-18 |
 | public.products | ~8k | 7.1 MB | 6.6 MB | 520.0 KB | 0 | ~40 | ~10 |  |
-| public.validation_queue | ~20.7k | 5.8 MB | 3.1 MB | 2.6 MB | ~1.2k | ~3.5k | ~100.4k | 2026-12-21 |
-| public.social_insights | ~6.1k | 5.4 MB | 3.9 MB | 1.4 MB | 4 | ~40 | ~8.7k | 2026-12-21 |
-| public.behavioral_profile_regen_queue | ~3.6k | 4.5 MB | 1.9 MB | 2.6 MB | ~770 | ~12.2k | ~301k | 2026-12-21 |
-| public.social_behavior_analysis | ~7.6k | 3.9 MB | 3.1 MB | 736.0 KB | 6 | ~50 | ~9k | 2026-12-18 |
+| public.validation_queue | ~20.7k | 5.8 MB | 3.1 MB | 2.6 MB | ~1.5k | ~3.5k | ~100.7k | 2026-12-21 |
+| public.social_insights | ~6.1k | 5.4 MB | 3.9 MB | 1.4 MB | 4 | ~40 | ~8.9k | 2026-12-21 |
+| public.behavioral_profile_regen_queue | ~4.1k | 4.5 MB | 1.9 MB | 2.6 MB | ~180 | ~12.2k | ~301.7k | 2026-12-22 |
+| public.social_behavior_analysis | ~7.6k | 4.1 MB | 3.3 MB | 736.0 KB | 6 | ~50 | ~9.2k | 2026-12-18 |
 | zapp_history.conversation_daily_summaries | 0 | 3.3 MB | 8.0 KB | 3.2 MB | 0 | ~40 | ~12.1k |  |
 | zapp_history.message_audio | 0 | 3.2 MB | 8.0 KB | 3.2 MB | 0 | ~40 | 0 |  |
-| public.psychographic_audit_log | ~7.8k | 3.2 MB | 2.9 MB | 320.0 KB | 2 | ~2.9k | 3 | 2026-12-18 |
+| public.psychographic_audit_log | ~7.8k | 3.2 MB | 2.9 MB | 320.0 KB | 2 | ~3k | 3 | 2026-12-18 |
 | zapp_history.message_embeddings | 0 | 3.2 MB | 0 B | 3.2 MB | 0 | ~40 | 0 |  |
-| public.activity_feed | ~11.9k | 2.5 MB | 1.7 MB | 768.0 KB | ~200 | ~6.1k | ~2.7k | 2026-12-22 |
-| public.contact_emails | ~4.7k | 2.3 MB | 976.0 KB | 1.3 MB | ~890 | ~860 | ~55.2k | 2026-12-17 |
-| public.contact_cadence | ~2.3k | 1.9 MB | 1.3 MB | 632.0 KB | ~460 | ~670 | ~18.1k | 2026-12-16 |
-| public.email_verifications | ~2.5k | 1.6 MB | 1.0 MB | 600.0 KB | ~40 | ~280 | ~6.3k | 2026-12-18 |
-| public.social_sync_queue | ~8.3k | 1.6 MB | 1.1 MB | 472.0 KB | ~970 | ~2.9k | ~22k | 2026-12-21 |
+| public.activity_feed | ~11.9k | 2.5 MB | 1.7 MB | 768.0 KB | ~280 | ~6.2k | ~2.8k | 2026-12-22 |
+| public.contact_emails | ~4.5k | 2.3 MB | 976.0 KB | 1.3 MB | ~30 | ~860 | ~106k | 2026-12-22 |
+| public.contact_cadence | ~2.3k | 1.9 MB | 1.3 MB | 632.0 KB | ~500 | ~670 | ~18.2k | 2026-12-16 |
+| public.evento_publicacao_falha | ~30 | 1.7 MB | 584.0 KB | 1.1 MB | ~3.7k | ~50 | 0 | 2026-12-22 |
+| public.email_verifications | ~2.5k | 1.6 MB | 1.0 MB | 600.0 KB | ~40 | ~280 | ~6.4k | 2026-12-18 |
+| public.social_sync_queue | ~8.3k | 1.6 MB | 1.1 MB | 480.0 KB | ~1.4k | ~3k | ~22.5k | 2026-12-21 |
 | public.staging_portal_sicoob | ~4.4k | 1.5 MB | 1.1 MB | 296.0 KB | 0 | ~2k | 8 |  |
-| public.people_intelligence_events | ~3k | 1.3 MB | 808.0 KB | 440.0 KB | ~580 | ~160 | ~2.9k | 2026-12-09 |
+| public.people_intelligence_events | ~3k | 1.3 MB | 816.0 KB | 448.0 KB | ~590 | ~160 | ~2.9k | 2026-12-09 |
+| public.query_telemetry | ~1.3k | 1.3 MB | 1.1 MB | 120.0 KB | ~10 | ~300 | 0 | 2026-12-22 |
 | zapp_history.messages | 0 | 1.2 MB | 0 B | 1.1 MB | 0 | ~90 | ~140 |  |
-| public.evento_publicacao_falha | ~30 | 1.2 MB | 16.0 KB | 1.1 MB | 0 | ~50 | 0 | 2026-12-22 |
-| public.suppliers | ~1.9k | 1.1 MB | 464.0 KB | 536.0 KB | ~140 | ~460 | ~1.3M | 2026-12-22 |
+| public.suppliers | ~1.9k | 1.1 MB | 464.0 KB | 536.0 KB | ~200 | ~470 | ~1.3M | 2026-12-22 |
 | public.cidades | ~5.6k | 1.1 MB | 720.0 KB | 344.0 KB | 0 | ~40 | ~55.9k |  |
-| public.crm_alerts | ~4k | 1.0 MB | 864.0 KB | 168.0 KB | 0 | ~5.8k | 5 | 2026-12-11 |
-| public.query_telemetry | ~700 | 752.0 KB | 648.0 KB | 72.0 KB | ~20 | ~290 | 0 | 2026-12-22 |
+| public.crm_alerts | ~4k | 1.0 MB | 864.0 KB | 168.0 KB | 0 | ~5.9k | 5 | 2026-12-11 |
+| public.sales_playbooks | ~90 | 768.0 KB | 688.0 KB | 40.0 KB | ~250 | ~11k | 3 | 2026-12-22 |
 | public.sync_log | ~1.5k | 688.0 KB | 360.0 KB | 232.0 KB | 0 | ~40 | 9 |  |
-| public.customer_events | ~40 | 608.0 KB | 24.0 KB | 544.0 KB | ~50 | ~70 | ~4.4k | 2026-12-22 |
+| public.customer_events | ~40 | 608.0 KB | 24.0 KB | 544.0 KB | ~20 | ~70 | ~4.5k | 2026-12-22 |
 | zapp_history.phone_to_contact | ~3k | 584.0 KB | 280.0 KB | 264.0 KB | 0 | ~40 | 0 |  |
-| public.contact_social_media | ~1k | 560.0 KB | 312.0 KB | 208.0 KB | ~20 | ~40 | ~7.6k | 2026-12-22 |
-| public.company_stakeholder_map | ~950 | 488.0 KB | 216.0 KB | 240.0 KB | 0 | ~1.1k | ~14.4k |  |
-| public.customer_purchases | 0 | 464.0 KB | 8.0 KB | 432.0 KB | ~10 | ~468.7k | ~100 | 2026-12-22 |
-| public.system_health_snapshots | ~1k | 408.0 KB | 248.0 KB | 120.0 KB | ~80 | ~40 | ~1.8k | 2026-12-21 |
-| public.contact_analytical_profile_versions | ~120 | 368.0 KB | 200.0 KB | 48.0 KB | 0 | ~7.3k | ~1.4k | 2026-12-22 |
+| public.contact_social_media | ~1k | 560.0 KB | 312.0 KB | 208.0 KB | ~40 | ~40 | ~7.7k | 2026-12-22 |
+| public.company_stakeholder_map | ~950 | 488.0 KB | 216.0 KB | 240.0 KB | 0 | ~1.1k | ~14.6k |  |
+| public.customer_purchases | 0 | 464.0 KB | 8.0 KB | 432.0 KB | ~20 | ~468.9k | ~120 | 2026-12-22 |
+| public.system_health_snapshots | ~1k | 408.0 KB | 248.0 KB | 120.0 KB | ~100 | ~40 | ~1.8k | 2026-12-21 |
+| public.contact_analytical_profile_versions | ~120 | 368.0 KB | 200.0 KB | 48.0 KB | ~30 | ~7.3k | ~1.5k | 2026-12-22 |
 | ops_backup.acl_snapshot | ~1.9k | 344.0 KB | 304.0 KB | 0 B | 0 | ~40 |  |  |
+| public.battle_cards | ~50 | 336.0 KB | 280.0 KB | 16.0 KB | ~130 | ~40 | 4 | 2026-12-22 |
 | public.grupos_economicos | ~1.3k | 336.0 KB | 136.0 KB | 160.0 KB | ~160 | ~80 | ~25.9k |  |
-| public.contact_analytical_profiles | ~60 | 304.0 KB | 152.0 KB | 32.0 KB | ~10 | ~12.8k | ~4.6k | 2026-12-22 |
+| public.contact_analytical_profiles | ~60 | 304.0 KB | 152.0 KB | 32.0 KB | ~30 | ~12.8k | ~4.8k | 2026-12-22 |
 | public.cnaes | ~1.3k | 280.0 KB | 184.0 KB | 56.0 KB | 0 | ~40 | ~26k |  |
-| public.sales_playbooks | ~90 | 264.0 KB | 184.0 KB | 40.0 KB | 0 | ~10.7k | 3 | 2026-12-22 |
-| public.carriers | ~390 | 224.0 KB | 48.0 KB | 136.0 KB | ~70 | ~460 | ~68.8k | 2026-12-16 |
-| public.lead_score_recompute_queue | ~330 | 224.0 KB | 40.0 KB | 144.0 KB | ~40 | ~7.5k | ~990 | 2026-12-22 |
-| public.profiles | ~20 | 216.0 KB | 80.0 KB | 96.0 KB | 0 | ~1.3k | ~193.4k | 2026-12-22 |
-| public.rodizio_distribuicao_staging | 0 | 216.0 KB | 8.0 KB | 184.0 KB | ~20 | ~29.4k | ~2.5k | 2026-12-22 |
-| public.alerts | ~180 | 208.0 KB | 56.0 KB | 112.0 KB | 0 | ~60.1k | ~10.7k | 2026-12-13 |
-| public.battle_cards | ~50 | 208.0 KB | 152.0 KB | 16.0 KB | 0 | ~40 | 4 | 2026-12-22 |
-| public.customer_ownership_history | ~10 | 208.0 KB | 16.0 KB | 152.0 KB | ~40 | ~4.1k | 2 | 2026-12-21 |
-| public.system_alerts | ~110 | 208.0 KB | 80.0 KB | 88.0 KB | ~20 | ~3.7k | ~6.4k | 2026-12-22 |
-| public.automation_logs | ~390 | 200.0 KB | 80.0 KB | 88.0 KB | 1 | ~57.1k | ~25.3k |  |
-| public.rpc_plan_snapshots | 8 | 192.0 KB | 80.0 KB | 48.0 KB | ~10 | ~350 | ~10.4k | 2026-12-22 |
-| public.tasks | ~30 | 192.0 KB | 24.0 KB | 128.0 KB | ~20 | ~70 | ~11.4k | 2026-12-22 |
-| public.deals | 3 | 160.0 KB | 8.0 KB | 112.0 KB | ~20 | ~3.2M | 2 | 2026-12-22 |
+| public.carriers | ~390 | 224.0 KB | 48.0 KB | 136.0 KB | ~80 | ~460 | ~69.6k | 2026-12-16 |
+| public.lead_score_recompute_queue | ~330 | 224.0 KB | 40.0 KB | 144.0 KB | ~60 | ~7.6k | ~1k | 2026-12-22 |
+| public.alerts | ~180 | 216.0 KB | 64.0 KB | 112.0 KB | 2 | ~60.1k | ~11k | 2026-12-13 |
+| public.profiles | ~20 | 216.0 KB | 80.0 KB | 96.0 KB | ~80 | ~1.4k | ~224.6k | 2026-12-22 |
+| public.rodizio_distribuicao_staging | 0 | 216.0 KB | 8.0 KB | 184.0 KB | ~30 | ~29.5k | ~2.5k | 2026-12-22 |
+| public.rpc_plan_snapshots | 8 | 216.0 KB | 80.0 KB | 48.0 KB | ~30 | ~350 | ~10.5k | 2026-12-22 |
+| public.customer_ownership_history | ~10 | 208.0 KB | 16.0 KB | 152.0 KB | ~50 | ~4.1k | 2 | 2026-12-21 |
+| public.system_alerts | ~110 | 208.0 KB | 80.0 KB | 88.0 KB | ~40 | ~3.8k | ~6.6k | 2026-12-22 |
+| public.automation_logs | ~390 | 200.0 KB | 80.0 KB | 88.0 KB | 1 | ~57.3k | ~25.4k |  |
+| public.tasks | ~30 | 192.0 KB | 24.0 KB | 128.0 KB | ~40 | ~80 | ~11.6k | 2026-12-22 |
+| public.automation_rules | ~60 | 160.0 KB | 72.0 KB | 48.0 KB | ~190 | ~2.6k | ~115.5k | 2026-12-22 |
+| public.deals | 3 | 160.0 KB | 8.0 KB | 112.0 KB | 7 | ~3.2M | 2 | 2026-12-22 |
 | public.disc_profile_config | 4 | 160.0 KB | 48.0 KB | 32.0 KB | 0 | ~370 | ~30 |  |
-| public.lead_score_history | 1 | 152.0 KB | 16.0 KB | 96.0 KB | ~50 | ~9.7k | 0 | 2026-12-21 |
-| public.automation_rules | ~60 | 144.0 KB | 56.0 KB | 48.0 KB | 0 | ~2.6k | ~114.4k | 2026-12-22 |
+| public.lead_score_history | 1 | 144.0 KB | 8.0 KB | 96.0 KB | 4 | ~9.8k | 0 | 2026-12-22 |
 | public.offer_suggestions | ~140 | 144.0 KB | 40.0 KB | 64.0 KB | 0 | ~40 | ~2.9k |  |
-| public.rfm_analysis | 0 | 144.0 KB | 8.0 KB | 112.0 KB | ~30 | ~9.1k | ~1.2k | 2026-12-22 |
-| public.hidden_objections | ~110 | 136.0 KB | 24.0 KB | 80.0 KB | 1 | ~90 | ~18.2k |  |
+| public.rfm_analysis | 0 | 144.0 KB | 8.0 KB | 112.0 KB | ~60 | ~9.2k | ~1.2k | 2026-12-22 |
+| public.hidden_objections | ~110 | 136.0 KB | 24.0 KB | 80.0 KB | 1 | ~90 | ~18.3k |  |
 | zapp_history.conversations | 0 | 136.0 KB | 0 B | 112.0 KB | 0 | ~40 | ~80 |  |
 | zapp_history.product_dictionary | ~100 | 136.0 KB | 24.0 KB | 80.0 KB | 0 | ~40 | 0 |  |
-| public.vak_analysis_history | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~20 | ~15.7k | 0 | 2026-12-22 |
-| public.email_logs | ~180 | 120.0 KB | 40.0 KB | 48.0 KB | 0 | ~110 | ~11.6k |  |
-| public.outbox | 0 | 120.0 KB | 40.0 KB | 48.0 KB | ~50 | ~12.6k | ~3.9k | 2026-12-22 |
-| public.churn_predictions | 6 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~8.7k | ~70 |  |
+| public.vak_analysis_history | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~30 | ~15.8k | 0 | 2026-12-22 |
+| public.contact_addresses | ~20 | 120.0 KB | 16.0 KB | 64.0 KB | ~40 | ~3.7k | ~4k | 2026-12-22 |
+| public.email_logs | ~180 | 120.0 KB | 40.0 KB | 48.0 KB | 0 | ~110 | ~11.7k |  |
+| public.churn_predictions | 6 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~8.9k | ~70 |  |
+| public.commissions | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~20 | ~40 | 1 | 2026-12-22 |
 | public.connector_log | 0 | 112.0 KB | 24.0 KB | 48.0 KB | 0 | ~40 | ~20 |  |
-| public.contact_addresses | ~20 | 112.0 KB | 8.0 KB | 64.0 KB | ~20 | ~3.7k | ~4k | 2026-12-22 |
-| public.cs_accounts | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~9.6k | 0 | 2026-12-16 |
-| public.disc_analysis_history | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~30 | ~19.2k | ~80 | 2026-12-22 |
-| public.nurturing_executions | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~50 | ~4.1k | ~470 | 2026-12-16 |
+| public.cs_accounts | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~9.7k | 0 | 2026-12-16 |
+| public.disc_analysis_history | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~50 | ~19.3k | ~80 | 2026-12-22 |
+| public.nurturing_executions | 0 | 112.0 KB | 8.0 KB | 80.0 KB | 4 | ~4.2k | ~480 | 2026-12-22 |
+| public.outbox | 0 | 112.0 KB | 32.0 KB | 48.0 KB | ~40 | ~12.8k | ~4k | 2026-12-22 |
 | public.proposals | 1 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~6.2k | 0 |  |
-| public.sales_activities | 5 | 112.0 KB | 8.0 KB | 64.0 KB | ~40 | ~1.5k | ~1k | 2026-12-22 |
-| public.sequence_send_log | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~30 | ~8.8k | 0 | 2026-12-22 |
-| public.sequence_steps | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~30 | ~14.6k | ~9.9k | 2026-12-22 |
-| public.supplier_evaluations | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~10 | ~1.5k | ~110 | 2026-12-22 |
-| public.workspace_accounts | ~30 | 112.0 KB | 32.0 KB | 48.0 KB | 0 | ~4.2k | 1 |  |
+| public.sales_activities | 5 | 112.0 KB | 8.0 KB | 64.0 KB | 8 | ~1.5k | ~1k | 2026-12-22 |
+| public.sequence_send_log | 0 | 112.0 KB | 8.0 KB | 80.0 KB | 8 | ~9k | 0 | 2026-12-22 |
+| public.sequence_steps | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~14.8k | ~10.1k | 2026-12-22 |
+| public.supplier_evaluations | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~1.6k | ~110 | 2026-12-22 |
+| public.workspace_accounts | ~30 | 112.0 KB | 32.0 KB | 48.0 KB | 0 | ~4.3k | 1 |  |
 | zapp_history.message_links | 2 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~40 | 0 |  |
 | zapp_history.message_media | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~40 | 1 |  |
-| public.commissions | 0 | 104.0 KB | 0 B | 80.0 KB | 0 | ~40 | 1 | 2026-12-22 |
-| public.role_permissions | ~60 | 104.0 KB | 16.0 KB | 48.0 KB | 0 | ~450 | ~530 |  |
+| public.rate_limit_windows | 1 | 104.0 KB | 32.0 KB | 32.0 KB | 3 | ~6.1k | ~9.3k | 2026-12-22 |
+| public.role_permissions | ~60 | 104.0 KB | 16.0 KB | 48.0 KB | 0 | ~460 | ~530 |  |
 | public.user_known_devices | ~10 | 104.0 KB | 32.0 KB | 32.0 KB | ~20 | ~40 | ~13.8k | 2026-12-15 |
-| public.carrier_pracas | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 6 | ~400 | ~7.2k | 2026-12-22 |
-| public.company_regime_tributario | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 3 | ~2.9k | ~2.6k | 2026-12-22 |
-| public.config_regras_negocio | ~40 | 96.0 KB | 24.0 KB | 32.0 KB | ~60 | ~98.7k | ~605.2k | 2026-12-22 |
-| public.contact_behavior | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~6.2k | ~1.9k | 2026-12-22 |
-| public.contact_relatives | 6 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~6.6k | ~1.3k | 2026-12-22 |
-| public.custom_field_values | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~40 | ~9k | 0 | 2026-12-22 |
-| public.custom_fields | 9 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~4.2k | 0 | 2026-12-21 |
-| public.customer_health_scores | 1 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~34.2k | ~300 |  |
+| public.carrier_pracas | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~400 | ~7.3k | 2026-12-22 |
+| public.company_regime_tributario | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~3k | ~2.7k | 2026-12-22 |
+| public.config_regras_negocio | ~40 | 96.0 KB | 24.0 KB | 32.0 KB | ~40 | ~98.7k | ~605.7k | 2026-12-22 |
+| public.contact_behavior | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~6.2k | ~1.9k | 2026-12-22 |
+| public.contact_relatives | 6 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~6.7k | ~1.3k | 2026-12-22 |
+| public.contact_relatives_audit | ~10 | 96.0 KB | 40.0 KB | 16.0 KB | ~50 | ~5.9k | 6 | 2026-12-22 |
+| public.custom_field_values | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~9.1k | 0 | 2026-12-22 |
+| public.custom_fields | 9 | 96.0 KB | 8.0 KB | 48.0 KB | ~30 | ~4.3k | 0 | 2026-12-21 |
+| public.customer_health_scores | 1 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~34.4k | ~300 |  |
 | public.customer_sdr_history | 5 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~3.1k | ~20 |  |
-| public.entity_change_logs | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~8.2k | ~1.3k | 2026-12-22 |
-| public.favorites | 1 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~26.9k | 0 | 2026-12-22 |
-| public.form_submissions | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 7 | ~40 | ~5.8k |  |
-| public.metaprogram_analysis | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~30 | ~15.7k | 0 | 2026-12-21 |
+| public.disc_analysis_history_audit | 0 | 96.0 KB | 48.0 KB | 16.0 KB | ~50 | ~5.9k | 0 | 2026-12-22 |
+| public.entity_change_logs | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~8.3k | ~1.3k | 2026-12-22 |
+| public.favorites | 1 | 96.0 KB | 8.0 KB | 48.0 KB | ~10 | ~27.1k | 0 | 2026-12-22 |
+| public.form_submissions | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~40 | ~5.8k |  |
+| public.metaprogram_analysis | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~40 | ~15.8k | 0 | 2026-12-21 |
 | public.mql_classifications | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~3.7k | ~780 | 2026-12-16 |
-| public.notifications | 5 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~6.2k | ~630 | 2026-12-22 |
-| public.pipeline_stages | 8 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~21k | ~60 | 2026-12-21 |
-| public.pix_accounts | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~14.2k | ~100 | 2026-12-22 |
-| public.rate_limit_windows | 3 | 96.0 KB | 24.0 KB | 32.0 KB | ~160 | ~5.9k | ~6.4k | 2026-12-22 |
-| public.rfm_history | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~30 | ~2.9k | ~950 | 2026-12-21 |
+| public.notifications | 5 | 96.0 KB | 8.0 KB | 48.0 KB | ~30 | ~6.4k | ~640 | 2026-12-22 |
+| public.pipeline_stages | 8 | 96.0 KB | 8.0 KB | 48.0 KB | ~50 | ~21.1k | ~60 | 2026-12-21 |
+| public.pix_accounts | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~14.4k | ~100 | 2026-12-22 |
+| public.rfm_history | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~40 | ~2.9k | ~970 | 2026-12-21 |
 | public.rodizio_execucoes | 0 | 96.0 KB | 8.0 KB | 16.0 KB | 2 | ~980 | 0 |  |
-| public.sales | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~2.5k | ~2.7k | 2026-12-21 |
-| public.sales_opportunities | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~2.8k | ~1.1k | 2026-12-21 |
-| public.salespeople | ~10 | 96.0 KB | 8.0 KB | 48.0 KB | 6 | ~23.6k | ~30 | 2026-12-22 |
-| public.sequence_events | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~10.4k | ~4.1k | 2026-12-22 |
+| public.sales | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 4 | ~2.6k | ~2.7k | 2026-12-22 |
+| public.sales_opportunities | 0 | 96.0 KB | 8.0 KB | 64.0 KB | 6 | ~2.9k | ~1.1k | 2026-12-22 |
+| public.salespeople | ~10 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~23.9k | ~30 | 2026-12-22 |
+| public.sequence_enrollments | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~40 | ~45.5k | ~37.4k | 2026-12-22 |
+| public.sequence_events | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~10.6k | ~4.1k | 2026-12-22 |
 | public.social_profiles | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~50 | ~2.9k |  |
-| public.supplier_scores | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~30 | ~2.5k | ~1.4k | 2026-12-22 |
-| public.xp_history | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~40 | ~1.9k | ~120 | 2026-12-22 |
-| public.contact_relatives_audit | ~10 | 88.0 KB | 32.0 KB | 16.0 KB | 0 | ~5.8k | 6 | 2026-12-22 |
+| public.supplier_score_history | 0 | 96.0 KB | 16.0 KB | 48.0 KB | ~60 | ~280 | ~20 | 2026-12-22 |
+| public.supplier_scores | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~60 | ~2.6k | ~1.4k | 2026-12-22 |
+| public.xp_history | 2 | 96.0 KB | 8.0 KB | 48.0 KB | 5 | ~1.9k | ~120 | 2026-12-22 |
 | public.daily_challenges | ~260 | 88.0 KB | 40.0 KB | 16.0 KB | 0 | ~50 | 0 |  |
-| public.data_retention_policies | ~30 | 88.0 KB | 16.0 KB | 32.0 KB | ~50 | ~840 | ~340 | 2026-12-15 |
-| public.evento_inbox | 0 | 88.0 KB | 24.0 KB | 32.0 KB | ~50 | ~330 | ~280 | 2026-12-22 |
+| public.data_retention_policies | ~30 | 88.0 KB | 16.0 KB | 32.0 KB | ~50 | ~850 | ~340 | 2026-12-15 |
+| public.health_alert_settings | ~20 | 88.0 KB | 16.0 KB | 32.0 KB | ~60 | ~1.1k | ~22.1k | 2026-12-22 |
 | public.lead_sources | ~10 | 88.0 KB | 16.0 KB | 32.0 KB | 0 | ~20k | ~80 |  |
 | public.sales_tasks | 0 | 88.0 KB | 0 B | 64.0 KB | 0 | ~40 | 0 |  |
-| public.sequence_enrollments | 0 | 88.0 KB | 0 B | 64.0 KB | 0 | ~44.6k | ~36.8k | 2026-12-22 |
 | public.supplier_homologations | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 0 | ~40 | ~33.1k |  |
 | public.trigger_bundles | 6 | 88.0 KB | 8.0 KB | 72.0 KB | 0 | ~40 | 0 |  |
 | _dormant.alertas_inativacao | 0 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~50 | 0 |  |
@@ -158,122 +160,120 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.carrier_evaluations | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~40 | ~60 |  |
 | public.carrier_homologations | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~40 | ~7.4k |  |
 | public.carrier_scores | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~50 | ~10 |  |
-| public.contact_education | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~4.5k | ~2.5k | 2026-12-22 |
-| public.contact_professional_history | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~5k | ~1.9k | 2026-12-22 |
+| public.contact_education | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~4.5k | ~2.5k | 2026-12-22 |
+| public.contact_professional_history | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~5.1k | ~1.9k | 2026-12-22 |
 | public.conversation_topics_catalog | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~40 | ~3.6k | 2026-12-16 |
-| public.cooperativa_indicadores_ifdata | 0 | 80.0 KB | 8.0 KB | 48.0 KB | 4 | ~4k | 3 | 2026-12-22 |
-| public.csat_surveys | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~38.8k | 0 | 2026-12-22 |
-| public.customer_quotes | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~30 | 6 | ~1.3k |  |
-| public.deal_velocity_analysis | 1 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~8.7k | 0 |  |
-| public.disc_analysis_history_audit | 0 | 80.0 KB | 32.0 KB | 16.0 KB | ~30 | ~5.8k | 0 | 2026-12-22 |
+| public.cooperativa_indicadores_ifdata | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~4.1k | 3 | 2026-12-22 |
+| public.csat_surveys | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~39.1k | 0 | 2026-12-22 |
+| public.customer_quotes | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~40 | 6 | ~1.5k |  |
+| public.deal_velocity_analysis | 1 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~8.8k | 0 |  |
+| public.evento_inbox | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~30 | ~360 | ~340 | 2026-12-22 |
 | public.forecast_periods | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~650 | ~300 | 2026-12-16 |
-| public.forms | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~710 | ~980 |  |
-| public.health_alert_settings | ~20 | 80.0 KB | 8.0 KB | 32.0 KB | 0 | ~1.1k | ~21.5k | 2026-12-22 |
-| public.insights | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | ~330 | ~26.5k |  |
-| public.lead_scores | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~8.7k | ~1.7k | 2026-12-22 |
-| public.pix_accounts_historico | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~40 | ~1.8k | ~1.3k | 2026-12-22 |
+| public.forms | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~710 | ~1k |  |
+| public.insights | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | ~330 | ~26.7k |  |
+| public.integration_logs | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~30 | ~180 | 0 | 2026-12-22 |
+| public.lead_scores | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~8.8k | ~1.7k | 2026-12-22 |
 | public.purchase_history | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~2k | ~3.9k |  |
 | public.relationship_score_history | 7 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~103.5k | 0 |  |
-| public.reminders | 3 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~24.1k | 0 |  |
-| public.rpc_perf_samples | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | 2 | ~6k | ~10 | 2026-12-22 |
-| public.salesperson_preferences | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~270 | ~3.7k | 2026-12-21 |
-| public.scheduled_visits | 3 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~2.9k | 0 |  |
+| public.reminders | 3 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~24.3k | 0 |  |
+| public.rfm_metrics | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~40 | ~1000 | 2026-12-22 |
+| public.rpc_perf_samples | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | 7 | ~6k | ~10 | 2026-12-22 |
+| public.salesperson_preferences | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~40 | ~280 | ~3.7k | 2026-12-21 |
+| public.scheduled_visits | 3 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~3k | 0 |  |
 | public.sdr_alert_history | ~90 | 80.0 KB | 32.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.sdr_closer_assignments | 4 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~50 | ~40 |  |
-| public.sequence_email_reservations | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~30 | ~15.2k | ~3k | 2026-12-22 |
-| public.supplier_purchase_events | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~60 | ~240 | 2026-12-22 |
-| public.supplier_purchases | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~260 | ~720 | 2026-12-22 |
-| public.supplier_score_history | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~30 | ~280 | ~20 | 2026-12-22 |
+| public.sequence_email_reservations | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~40 | ~15.7k | ~3k | 2026-12-22 |
+| public.sequences | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~50 | ~85.4k | ~4.6k | 2026-12-22 |
+| public.supplier_purchase_events | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~80 | ~260 | 2026-12-22 |
+| public.supplier_purchases | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~30 | ~360 | ~760 | 2026-12-22 |
 | public.trigger_types | ~20 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~50 | ~130 |  |
 | public.uapi_sessions | ~20 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~50 | 0 |  |
-| public.activity_goals | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | ~20 | ~280 | ~4.2k | 2026-12-22 |
-| public.compatibility_settings | ~20 | 72.0 KB | 8.0 KB | 32.0 KB | 0 | ~790 | ~21.5k | 2026-12-22 |
-| public.contact_sensitive_personal_data | ~20 | 72.0 KB | 16.0 KB | 16.0 KB | ~50 | ~4.6k | ~4.3k | 2026-12-17 |
+| public.activity_goals | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | ~30 | ~280 | ~4.2k | 2026-12-22 |
+| public.compatibility_settings | ~20 | 72.0 KB | 8.0 KB | 32.0 KB | ~60 | ~800 | ~22.1k | 2026-12-22 |
+| public.contact_sensitive_personal_data | ~20 | 72.0 KB | 16.0 KB | 16.0 KB | ~50 | ~4.6k | ~4.4k | 2026-12-17 |
 | public.disc_approach_recommendations | ~10 | 72.0 KB | 24.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.feature_flags | 0 | 72.0 KB | 24.0 KB | 16.0 KB | 0 | ~460 | ~50 |  |
-| public.rfm_metrics | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~980 | 2026-12-22 |
-| public.salesperson_xp | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | 7 | ~280 | ~5.4k | 2026-12-22 |
-| public.user_roles | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | 0 | ~60.1k | ~18.2M | 2026-12-22 |
+| public.salesperson_xp | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | ~40 | ~280 | ~5.5k | 2026-12-22 |
+| public.user_roles | ~10 | 72.0 KB | 8.0 KB | 32.0 KB | ~40 | ~60.9k | ~18.2M | 2026-12-22 |
 | zapp_history.async_request_log | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~40 | 0 |  |
 | public.ai_gateway_metrics_2026_11 | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~50 | ~4.2k |  |
-| public.ai_recommendation_audit_logs_v2 | ~60 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~5.8k | 0 |  |
+| public.ai_recommendation_audit_logs_v2 | ~60 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~5.9k | 0 |  |
+| public.behavioral_insight_feedback | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~29.4k | ~30 | 2026-12-22 |
 | public.connection_configs | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~50 | ~10 |  |
-| public.contact_automation_settings | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~8.4k | 0 | 2026-12-22 |
+| public.contact_automation_settings | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~8.5k | 0 | 2026-12-22 |
 | public.coop_sistemas | 8 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~50 | 0 |  |
-| public.custom_reports | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~2.6k | 0 | 2026-12-22 |
+| public.custom_reports | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~30 | ~2.7k | 0 | 2026-12-22 |
 | public.data_quality_audits | 0 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
-| public.deal_stage_history | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~200 | 0 | 2026-12-22 |
-| public.documents | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~8.8k | 0 |  |
-| public.evento_destinos | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~167.3k | ~580 | 2026-12-22 |
+| public.deal_stage_history | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~30 | ~200 | 0 | 2026-12-22 |
+| public.documents | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~8.9k | 0 |  |
+| public.evento_destinos | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~171.7k | ~580 | 2026-12-22 |
 | public.external_data_audit_log | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | 0 |  |
-| public.integration_logs | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~160 | 0 | 2026-12-22 |
-| public.landing_pages | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~710 | ~1.7k |  |
+| public.landing_pages | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~720 | ~1.7k |  |
 | public.lead_history | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~30 | ~140 | ~60 | 2026-12-21 |
 | public.lead_score_rules | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~40 | ~20 |  |
-| public.lead_score_threshold_automations | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~2.1k | 0 | 2026-12-21 |
-| public.lead_score_threshold_log | 0 | 64.0 KB | 16.0 KB | 16.0 KB | ~40 | ~6.4k | 0 | 2026-12-17 |
-| public.meeting_summaries | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~5.8k | ~2.9k |  |
+| public.lead_score_threshold_automations | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 3 | ~2.1k | 0 | 2026-12-22 |
+| public.lead_score_threshold_log | 0 | 64.0 KB | 16.0 KB | 16.0 KB | ~50 | ~6.5k | 0 | 2026-12-17 |
+| public.meeting_summaries | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~5.9k | ~2.9k |  |
 | public.mql_criteria | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~3.5k | ~40 | 2026-12-16 |
-| public.notification_logs | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~2.9k | 2 |  |
-| public.nurturing_enrollments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | ~50 | ~2.9k |  |
-| public.nurturing_workflows | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~106.8k | 0 | 2026-12-16 |
-| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~13.7k | ~410 | 2026-12-22 |
+| public.notification_logs | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~3k | 2 |  |
+| public.nurturing_enrollments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~50 | ~3k |  |
+| public.nurturing_workflows | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 4 | ~107.3k | 0 | 2026-12-22 |
+| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~50 | ~13.8k | ~410 | 2026-12-22 |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~370 | ~2.5k |  |
 | public.pipelines | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~20.9k | 7 | 2026-12-21 |
-| public.quick_notes | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~2.9k | 0 |  |
+| public.pix_accounts_historico | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~1.9k | ~1.3k | 2026-12-22 |
+| public.quick_notes | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~3k | 0 |  |
 | public.rfm_segment_config | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | ~80 |  |
 | public.sales_team_members | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~400 | 0 |  |
 | public.seller_daily_metrics | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | 2 |  |
-| public.territories | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 3 | ~410 | ~1.9k | 2026-12-22 |
+| public.territories | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~420 | ~1.9k | 2026-12-22 |
 | public.user_goals | 6 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~150 | 0 |  |
-| public.users | ~30 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~521.5k | ~740 | 2026-12-21 |
+| public.users | ~30 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~521.7k | ~750 | 2026-12-22 |
 | public.whatsapp_instances | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~50 | 4 |  |
 | public.win_loss_reasons | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~40 | ~20 |  |
 | singu_migration._checklist | ~50 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.abm_accounts | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~140 |  |
-| public.behavioral_insight_feedback | 0 | 56.0 KB | 0 B | 32.0 KB | 0 | ~29.3k | ~30 | 2026-12-22 |
-| public.cadence_enrollments | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~91k |  |
-| public.campaign_members | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~11.6k |  |
+| public.cadence_enrollments | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~91.5k |  |
+| public.campaign_members | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~11.7k |  |
 | public.carrier_score_history | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~40 | 0 |  |
-| public.carteira_protecoes | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~168.6k |  |
+| public.carteira_protecoes | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~169k |  |
 | public.company_cadences | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~2.9k |  |
-| public.deal_rooms | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~4k |  |
+| public.deal_rooms | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~4.1k |  |
 | public.entity_relationships | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~380 | 0 |  |
-| public.handoff_requests | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~5.8k | ~2.9k |  |
-| public.lead_assignments | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~2k | ~6.7k |  |
+| public.handoff_requests | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~5.9k | ~2.9k |  |
+| public.lead_assignments | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~2k | ~6.8k |  |
 | public.lead_routing_rules | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~50 | 0 |  |
 | public.push_subscriptions | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~40 | 8 |  |
 | public.score_history | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~2.9k |  |
 | public.search_products_cache | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | 0 |  |
-| public.sequences | 0 | 56.0 KB | 0 B | 32.0 KB | 0 | ~84k | ~4.6k | 2026-12-22 |
 | _dormant.disc_compatibility | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
-| _dormant.inactivity_alerts | 0 | 48.0 KB | 8.0 KB | 16.0 KB | ~30 | ~40 | ~3.2k | 2026-12-22 |
+| _dormant.inactivity_alerts | 0 | 48.0 KB | 8.0 KB | 16.0 KB | ~50 | ~40 | ~3.3k | 2026-12-22 |
 | public.alert_rules | 6 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.automations | 3 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.badges | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
-| public.calendar_events | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~8.7k |  |
+| public.calendar_events | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~8.8k |  |
 | public.carrier_qualification_config | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.churn_risk_factors | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.closing_score_config | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
-| public.cognitive_bias_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.8k |  |
+| public.cognitive_bias_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.9k |  |
 | public.competitive_losses | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~3.9k |  |
-| public.contact_decision_making | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.7k |  |
-| public.contact_influence | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.7k |  |
-| public.contact_metaprograms | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.7k |  |
-| public.contact_next_actions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~5.8k |  |
-| public.contact_personality | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.7k |  |
+| public.contact_decision_making | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.8k |  |
+| public.contact_influence | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.8k |  |
+| public.contact_metaprograms | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.8k |  |
+| public.contact_next_actions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~5.9k |  |
+| public.contact_personality | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~7.8k |  |
 | public.contact_rapport_strategy | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~5.8k |  |
 | public.disc_templates | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~40 |  |
-| public.document_signatures | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~5.8k | ~3.2k |  |
-| public.emotional_states_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.8k |  |
-| public.eq_analysis_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.8k |  |
+| public.document_signatures | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~5.9k | ~3.3k |  |
+| public.emotional_states_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.9k |  |
+| public.eq_analysis_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~17.9k |  |
 | public.geo_allowed_countries | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
-| public.inactivity_alerts | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~11.6k |  |
+| public.inactivity_alerts | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~11.7k |  |
 | public.interaction_templates | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~30 |  |
 | public.knowledge_base_articles | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.lead_score_thresholds | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 4 | ~40 | 5 |  |
-| public.loss_reasons | 8 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~130 | ~60 |  |
-| public.meetings | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~8.7k |  |
+| public.loss_reasons | 8 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~140 | ~60 |  |
+| public.meetings | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~8.8k |  |
 | public.migration_password_reset_log | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | 0 |  |
 | public.model_pricing_v2 | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~50 | 0 |  |
 | public.portfolio_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
@@ -286,10 +286,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sms_campaign_recipients | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | ~2.9k |  |
 | public.sms_templates | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.social_life_events | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~2.9k |  |
-| public.supplier_qualification_config | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~820 | ~780 |  |
+| public.supplier_qualification_config | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~840 | ~790 |  |
 | public.trigger_ab_tests | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~2.9k |  |
 | public.trigger_channel_effectiveness | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | ~2.9k |  |
-| public.user_ui_preferences | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~40 | ~3.6k |  |
+| public.user_ui_preferences | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~40 | ~3.7k |  |
 | public.validacoes_ic | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | ~3k |  |
 | public.win_loss_records | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | 0 |  |
 | zapp_history.edge_function_templates | 0 | 48.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
@@ -297,28 +297,28 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | zapp_history.whatsapp_connections | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.ai_chat_threads | 0 | 40.0 KB | 8.0 KB | 24.0 KB | 0 | ~40 | 0 |  |
 | public.campaign_recipients | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~5.8k |  |
-| public.carteira_alertas | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~1.9k |  |
-| public.churn_risk_scores | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~15k |  |
+| public.carteira_alertas | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~2k |  |
+| public.churn_risk_scores | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~15.2k |  |
 | public.conversational_search_cache | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 0 |  |
-| public.customer_surveys | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~11.6k |  |
+| public.customer_surveys | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~11.7k |  |
 | public.deal_competitors | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 0 |  |
-| public.disc_communication_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~17.8k |  |
+| public.disc_communication_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~17.9k |  |
 | public.economic_group_members | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~2.9k |  |
 | public.email_campaigns | 0 | 40.0 KB | 8.0 KB | 24.0 KB | 0 | ~50 | 0 |  |
-| public.email_finder_results | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~5.8k |  |
+| public.email_finder_results | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~5.9k |  |
 | public.email_thread_summaries | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 0 |  |
 | public.estados | ~30 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~240 |  |
 | public.favorite_templates | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~10 |  |
 | public.landing_page_submissions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~5.8k |  |
-| public.lead_magnets | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~370 | ~640 |  |
-| public.life_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~340 | ~5.8k |  |
-| public.nps_surveys | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~7.7k |  |
-| public.playbook_usage_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~960 |  |
+| public.lead_magnets | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~380 | ~640 |  |
+| public.life_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~340 | ~5.9k |  |
+| public.nps_surveys | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~7.8k |  |
+| public.playbook_usage_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~970 |  |
 | public.semantic_search_cache | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 0 |  |
-| public.smart_notifications | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~3.9k | ~32k |  |
+| public.smart_notifications | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~3.9k | ~32.2k |  |
 | public.social_scraping_schedule | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~2.9k |  |
-| public.stakeholder_alerts | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~3.8k |  |
-| public.support_tickets | 0 | 40.0 KB | 8.0 KB | 24.0 KB | 0 | ~3.9k | ~1.9k |  |
+| public.stakeholder_alerts | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~2k | ~3.9k |  |
+| public.support_tickets | 0 | 40.0 KB | 8.0 KB | 24.0 KB | 0 | ~4k | ~1.9k |  |
 | public.tags | ~10 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | ~70 |  |
 | public.trigger_intensity_history | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~12.1k | ~2.9k |  |
 | public.trigger_usage_history | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~2.9k |  |
@@ -329,21 +329,21 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ai_gateway_metrics_2026_09 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~4.2k |  |
 | public.ai_gateway_metrics_2026_10 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~4.2k |  |
 | public.ai_gateway_metrics_2027_01 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~12.3k |  |
-| public.attribution_touchpoints | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 7 | ~6.1k | 0 |  |
-| public.automation_executions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~8.7k | 2 |  |
+| public.attribution_touchpoints | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~6.2k | 0 |  |
+| public.automation_executions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~8.8k | 2 |  |
 | public.campaigns | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.carteira_pesquisas_existencia | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.category_metrics | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~200 | 7 |  |
 | public.client_values | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
-| public.closing_moment_analysis | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.8k | 0 |  |
+| public.closing_moment_analysis | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.9k | 0 |  |
 | public.commission_rules | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.communication_preferences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
 | public.compatibility_alerts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
 | public.competitors | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.connection_anomalies | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
-| public.contact_eq_scores | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.8k | 0 |  |
+| public.contact_eq_scores | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.9k | 0 |  |
 | public.contact_notes | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
-| public.contact_objection_scripts | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.8k | 0 |  |
+| public.contact_objection_scripts | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.9k | 0 |  |
 | public.contact_preferences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
 | public.conversation_analyses | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.9k | ~1.9k |  |
 | public.crm_consent_audit_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
@@ -364,15 +364,15 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.emotional_anchors | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
 | public.emotional_trend_snapshots | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~31k | 0 |  |
 | public.eq_assessment_questions | ~10 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | ~80 |  |
-| public.follow_up_approvals | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.8k | 0 |  |
+| public.follow_up_approvals | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~5.9k | 0 |  |
 | public.forecast_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.incoming_webhook_dlq | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~8.5k |  |
 | public.lead_magnet_downloads | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.9k | ~1.9k |  |
-| public.lux_intelligence | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~8.7k |  |
+| public.lux_intelligence | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~8.8k |  |
 | public.lux_webhook_config | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.oauth_tokens | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.objection_example_feedback | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
-| public.pre_contact_briefings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~2.9k | 0 |  |
+| public.pre_contact_briefings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~3k | 0 |  |
 | public.product_novelties | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~380 | 0 |  |
 | public.revops_benchmarks | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.revops_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
@@ -381,7 +381,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sla_violations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.9k | ~1.9k |  |
 | public.smart_reminders | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~18k | 0 |  |
 | public.sms_campaigns | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
-| public.sms_opt_outs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~2k | ~960 |  |
+| public.sms_opt_outs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~2k | ~970 |  |
 | public.suggested_life_events | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~2.9k |  |
 | public.territory_assignments | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~100 | ~300 |  |
 | public.ticket_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
@@ -389,7 +389,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.vak_keywords | ~40 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | ~250 |  |
 | public.webauthn_credentials | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 0 |  |
 | public.weekly_challenges | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
-| public.whatsapp_ingestion_logs | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~2.9k | 1 |  |
+| public.whatsapp_ingestion_logs | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~3k | 1 |  |
 | public.whatsapp_sync_cursor | 1 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~5.6k | ~1.6k |  |
 | zapp_history.admin_grants | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | zapp_history.ai_cost_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 1 |  |
@@ -416,7 +416,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | _dormant.daily_streak_achievements | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | _dormant.dashboard_layouts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | _dormant.deal_products_catalog | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
-| _dormant.deals | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~130 | 0 |  |
+| _dormant.deals | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~140 | 0 |  |
 | _dormant.disc_analysis_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~12.1k | 0 |  |
 | _dormant.disc_communication_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~12.1k | 0 |  |
 | _dormant.disc_conversion_metrics | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
@@ -463,12 +463,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | _dormant.whatsapp_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.abm_account_plans | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.abm_campaigns | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~70 |  |
-| public.access_security_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~40.9k |  |
+| public.access_security_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~41.1k |  |
 | public.ai_chat_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~60 | 0 |  |
 | public.ai_tone_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~2.9k |  |
 | public.attribution_models_cache | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.brain_dominance_analysis | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~5.8k |  |
-| public.call_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~29.7k | 0 |  |
+| public.call_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~29.8k | 0 |  |
 | public.canned_responses | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.city_whitelist | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.clients | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
@@ -481,12 +481,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.contact_predictive_roadmap | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~5.8k |  |
 | public.contact_report_overrides | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~5.8k |  |
 | public.contact_time_analysis | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~5.8k |  |
-| public.contact_trigger_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~7.7k | 0 |  |
+| public.contact_trigger_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~7.8k | 0 |  |
 | public.crm_cadence_rules | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.dashboard_layouts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.deal_chat_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~200 | 0 |  |
-| public.deal_forecasts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~9.3k | 0 |  |
-| public.deal_outcomes | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~670 | 0 |  |
+| public.deal_forecasts | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~9.4k | 0 |  |
+| public.deal_outcomes | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~680 | 0 |  |
 | public.deal_room_activities | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.deal_room_comments | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.device_login_notifications | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
@@ -503,7 +503,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ip_whitelist | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.lead_score_config | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.neuro_behavioral_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~50 | ~2.9k |  |
-| public.neuro_pnl_sessions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~3.9k | ~3.8k |  |
+| public.neuro_pnl_sessions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4k | ~3.9k |  |
 | public.notification_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~50 | 0 |  |
 | public.pipeline_stage_transitions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~380 | ~300 |  |
 | public.proximo_passo_feedback | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
@@ -516,8 +516,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.secret_rotation_log | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.sentiment_annotations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | ~1.9k |  |
 | public.social_consent_audit | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~50 | ~2.9k |  |
-| public.suggested_rapport_intel | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~360 | ~2.9k |  |
-| public.user_contacts_link | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~12.6k | 0 |  |
+| public.suggested_rapport_intel | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~370 | ~2.9k |  |
+| public.user_contacts_link | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~12.8k | 0 |  |
 | public.user_disc_profile | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.vak_profiles | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~3.9k | 0 |  |
 | public.visit_checkins | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~3.9k | ~1.9k |  |
@@ -642,45 +642,45 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.abm_whitespace_opportunities | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.access_blocked_log | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~60 | 0 |  |
 | public.ai_gateway_budget | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
-| public.ai_recommendation_audit_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
-| public.ai_recommendation_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
+| public.ai_recommendation_audit_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
+| public.ai_recommendation_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
 | public.applied_objection_responses | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.asia_upload_mapping | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
-| public.coaching_scorecards | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.2k | 0 |  |
-| public.contact_communication_style | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
-| public.contact_preferences_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
-| public.contact_time_analysis_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
+| public.coaching_scorecards | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.3k | 0 |  |
+| public.contact_communication_style | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
+| public.contact_preferences_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
+| public.contact_time_analysis_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
 | public.contact_values | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~17.9k | 0 |  |
-| public.crm_automation_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
+| public.crm_automation_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
 | public.crm_automation_reprocess_queue | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
-| public.crm_metric_overrides | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
+| public.crm_metric_overrides | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
 | public.cron_secrets | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.cs_qbrs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.cs_renewals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~340 | 0 |  |
-| public.disc_assessments | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
-| public.ficha360_conversation_summaries | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
-| public.follow_up_approvals_v2 | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~29.4k | 0 |  |
+| public.disc_assessments | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
+| public.ficha360_conversation_summaries | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
+| public.follow_up_approvals_v2 | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~29.5k | 0 |  |
 | public.guardrail_ml_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
-| public.intent_signals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.8k | 0 |  |
-| public.interaction_summaries | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.7k | 0 |  |
-| public.life_events_history | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.8k | 0 |  |
+| public.intent_signals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.9k | 0 |  |
+| public.interaction_summaries | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.8k | 0 |  |
+| public.life_events_history | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~5.9k | 0 |  |
 | public.login_attempts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
-| public.marketing_campaign_stats | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.7k | 0 |  |
+| public.marketing_campaign_stats | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.8k | 0 |  |
 | public.marketing_roi_data | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
 | public.mcp_tool_calls | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.message_templates | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.nlp_extractions | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.nlp_feedback | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~15k | 0 |  |
-| public.notification_preferences | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | ~30k |  |
+| public.notification_preferences | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | ~30.2k |  |
 | public.objections | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~15k | 0 |  |
 | public.password_reset_requests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.ragas_scores | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
-| public.rapport_score_history | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~2.9k | 0 |  |
-| public.reframing_analysis | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~2.9k | 0 |  |
-| public.reframing_analysis_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~2.9k | 0 |  |
+| public.rapport_score_history | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3k | 0 |  |
+| public.reframing_analysis | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3k | 0 |  |
+| public.reframing_analysis_audit | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3k | 0 |  |
 | public.rodizio_teto_historico | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public.satisfaction_scores | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~31k | 0 |  |
-| public.shared_interests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~2.9k | 0 |  |
+| public.shared_interests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3k | 0 |  |
 | public.sm_upload_mapping | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~40 | 0 |  |
 | public.system_config | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~380 | ~10 |  |
 | public.trigger_templates | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~80 | 0 |  |
@@ -708,7 +708,6 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | idx_company_addresses_cep | public.company_addresses | 2.2 MB |
 | idx_company_addresses_cidade | public.company_addresses | 1.4 MB |
 | idx_company_addresses_created_at | public.company_addresses | 2.2 MB |
-| idx_company_addresses_primary | public.company_addresses | 4.5 MB |
 | idx_company_addresses_tipo_logradouro | public.company_addresses | 1.4 MB |
 | idx_company_cnaes_canonico | public.company_cnaes | 18.8 MB |
 | idx_company_rfm_scores_segment_id | public.company_rfm_scores | 344.0 KB |
@@ -723,7 +722,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | evento_publicacao_falha_vez_idx | public.evento_publicacao_falha | 264.0 KB |
 | idx_phone_val_e164 | public.phone_validations | 736.0 KB |
 | social_insights_contact_id_idx | public.social_insights | 296.0 KB |
-| social_insights_created_at_idx | public.social_insights | 272.0 KB |
+| social_insights_created_at_idx | public.social_insights | 280.0 KB |
 | idx_staging_portal_chave | public.staging_portal_sicoob | 184.0 KB |
 | idx_suppliers_homologado_score | public.suppliers | 136.0 KB |
 | idx_whatsapp_messages_remote_jid | public.whatsapp_messages | 928.0 KB |
@@ -761,20 +760,20 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~4.2k | ~126.4M | 30024.07 | `SELECT pg_sleep($1)` |
-| authenticated | ~19.6k | ~48.9M | 2494.47 | `WITH pgrst_source AS ( SELECT "public"."companies"."id", "public"."companies"."nome_crm", "public"."companies"."nome_fantasia", "public"."companies"."razao_social", "public"."companies"."cnpj", "public"."companies"."cnpj` |
-| authenticated | ~21k | ~43M | 2045.33 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_overdue_tasks"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) AS bod` |
+| postgres | ~4.4k | ~131.8M | 30024.55 | `SELECT pg_sleep($1)` |
+| authenticated | ~19.7k | ~49.1M | 2497.12 | `WITH pgrst_source AS ( SELECT "public"."companies"."id", "public"."companies"."nome_crm", "public"."companies"."nome_fantasia", "public"."companies"."razao_social", "public"."companies"."cnpj", "public"."companies"."cnpj` |
+| authenticated | ~21.1k | ~43.5M | 2056.98 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_overdue_tasks"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) AS bod` |
 | postgres | ~2.6k | ~28.7M | 11121.05 | `SELECT pg_advisory_xact_lock(hashtext($1))` |
-| service_role | ~10.9k | ~15.6M | 1426.24 | `WITH pgrst_source AS ( SELECT "public"."companies"."id", "public"."companies"."nome_crm", "public"."companies"."razao_social", "public"."companies"."nome_fantasia", "public"."companies"."cnpj", "public"."companies"."webs` |
-| service_role | ~8.2k | ~6.7M | 813.78 | `WITH pgrst_source AS ( SELECT "public"."contacts"."id", "public"."contacts"."company_id", "public"."contacts"."first_name", "public"."contacts"."last_name", "public"."contacts"."full_name", "public"."contacts"."cargo", "` |
-| authenticated | ~2.2k | ~5.1M | 2304.61 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
+| service_role | ~10.9k | ~15.6M | 1428.49 | `WITH pgrst_source AS ( SELECT "public"."companies"."id", "public"."companies"."nome_crm", "public"."companies"."razao_social", "public"."companies"."nome_fantasia", "public"."companies"."cnpj", "public"."companies"."webs` |
+| service_role | ~8.2k | ~6.7M | 814.66 | `WITH pgrst_source AS ( SELECT "public"."contacts"."id", "public"."contacts"."company_id", "public"."contacts"."first_name", "public"."contacts"."last_name", "public"."contacts"."full_name", "public"."contacts"."cargo", "` |
+| authenticated | ~2.2k | ~5.2M | 2311.59 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
 | service_role | ~16.9k | ~4.4M | 261.17 | `WITH pgrst_source AS ( SELECT "public"."interactions"."contact_id", "public"."interactions"."created_at", "public"."interactions"."user_id" FROM "public"."interactions" WHERE "public"."interactions"."user_id" = ANY ($1) ` |
 | service_role | ~1.5k | ~4M | 2679.62 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_messages" FROM json_to_record(pgrst_payload.json_data) AS _("p_messages" jsonb) LIMIT $4) pgrst_body , ` |
-| authenticated | ~2.3k | ~3.4M | 1438.40 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_days_ahead" FROM json_to_record(pgrst_payload.json_data) AS _("p_days_ahead" integer) LIMIT $4) pgrst_body , LAT` |
-| postgres | ~360 | ~2.8M | 7763.85 | `SELECT pg_advisory_lock(hashtext($1))` |
-| authenticated | ~30.5k | ~2.2M | 73.49 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_user_id", "_role" FROM json_to_record(pgrst_payload.json_data) AS _("_user_id" uuid, "_role" public.app_` |
-| postgres | ~21.9k | ~1.9M | 87.83 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $5), $6) ), body := $7::jsonb, timeout_milliseconds := $8 )` |
-| service_role | ~6.7k | ~1.7M | 247.36 | `WITH pgrst_source AS (UPDATE "public"."user_known_devices" SET "last_used_at" = "pgrst_body"."last_used_at" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "last_used_at" FROM json_to_record(pgrst_payload.js` |
+| authenticated | ~2.4k | ~3.4M | 1444.81 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_days_ahead" FROM json_to_record(pgrst_payload.json_data) AS _("p_days_ahead" integer) LIMIT $4) pgrst_body , LAT` |
+| postgres | ~360 | ~2.8M | 7742.34 | `SELECT pg_advisory_lock(hashtext($1))` |
+| authenticated | ~30.7k | ~2.3M | 73.74 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_user_id", "_role" FROM json_to_record(pgrst_payload.json_data) AS _("_user_id" uuid, "_role" public.app_` |
+| postgres | ~21.9k | ~1.9M | 87.78 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $5), $6) ), body := $7::jsonb, timeout_milliseconds := $8 )` |
+| service_role | ~6.7k | ~1.7M | 247.33 | `WITH pgrst_source AS (UPDATE "public"."user_known_devices" SET "last_used_at" = "pgrst_body"."last_used_at" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "last_used_at" FROM json_to_record(pgrst_payload.js` |
 | service_role | ~7k | ~1.5M | 212.90 | `WITH pgrst_source AS ( SELECT "public"."contacts"."id", "public"."contacts"."first_name", "public"."contacts"."last_name", "public"."contacts"."full_name", "public"."contacts"."relationship_score", "public"."contacts"."s` |
 
 
@@ -784,9 +783,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | authenticator | idle | 21 |
 | pgbouncer | idle | 1 |
 | postgres | active | 2 |
-| postgres | idle in transaction | 1 |
+| postgres | idle | 1 |
+| postgres | idle in transaction (aborted) | 1 |
 | postgres |  | 1 |
-| supabase_admin | active | 1 |
-| supabase_admin | idle | 5 |
+| supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |
-| supabase_auth_admin | idle | 4 |

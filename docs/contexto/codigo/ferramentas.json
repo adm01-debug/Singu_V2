@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2838)",
    "SQL (1552)",
-   "Markdown (196)",
+   "Markdown (197)",
    "Shell (155)",
    "JavaScript (150)",
    "Python (81)",
@@ -937,11 +937,11 @@
    "arquivos_md": 3
   },
   {
-   "pasta": "docs/dr",
-   "arquivos_md": 2
+   "pasta": "docs/dr-drills",
+   "arquivos_md": 3
   },
   {
-   "pasta": "docs/dr-drills",
+   "pasta": "docs/dr",
    "arquivos_md": 2
   },
   {
