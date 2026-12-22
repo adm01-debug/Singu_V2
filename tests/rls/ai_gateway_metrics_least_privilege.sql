@@ -35,6 +35,42 @@ BEGIN
   END IF;
 END $$;
 
+-- 2b) SEGU-034: toda partição de ai_gateway_metrics tem RLS ligada, nenhum grant a
+--     anon/authenticated e a policy de service_role explícita. O Postgres não herda
+--     policies da tabela-mãe ao acessar a partição diretamente, então a regra precisa
+--     existir em cada partição (migration 20261222150000_segu034_policies_particoes_ia.sql).
+DO $$
+DECLARE
+  _bad int;
+BEGIN
+  SELECT count(*) INTO _bad
+  FROM pg_inherits i
+  JOIN pg_class c ON c.oid = i.inhrelid
+  JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE i.inhparent = 'public.ai_gateway_metrics'::regclass
+    AND n.nspname = 'public'
+    AND (
+      NOT c.relrowsecurity
+      OR EXISTS (
+        SELECT 1 FROM information_schema.role_table_grants g
+        WHERE g.table_schema = 'public'
+          AND g.table_name = c.relname
+          AND g.grantee IN ('anon', 'authenticated')
+          AND g.privilege_type IN ('SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER')
+      )
+      OR NOT EXISTS (
+        SELECT 1 FROM pg_policies p
+        WHERE p.schemaname = 'public'
+          AND p.tablename = c.relname
+          AND 'service_role' = ANY(p.roles)
+      )
+    );
+
+  IF _bad > 0 THEN
+    RAISE EXCEPTION 'INVARIANT VIOLATED: % partição(ões) de ai_gateway_metrics sem policy de service_role, sem RLS ou com grant a anon/authenticated', _bad;
+  END IF;
+END $$;
+
 -- 3) anon NÃO pode executar get_ai_gateway_health
 DO $$
 DECLARE
