@@ -2,6 +2,7 @@
  * EDGE-190: dead letter queue do webhook da Evolution.
  * Sem isso, evento que falha na gravacao se perde quando a Evolution desiste do retry.
  */
+import type { SupabaseAdminClient } from "./helpers.ts";
 
 export const MOTIVO_SEM_CHAVE = "Evento sem chave de idempotencia";
 
@@ -23,6 +24,7 @@ export function chaveDeIdempotencia(event: string, instance: string, payload: un
   const sufixo = estado ? `:${estado}` : "";
   if (id?.trim()) return `${event}:${instance}:${id}${sufixo}`;
   if (telefone) return `${event}:${instance}:${(chave?.fromMe ? "out" : "in")}:${telefone}${sufixo}`;
+  if (estado) return `${event}:${instance}:${estado}`;
   // Payload sem identificador estavel: dedupe pelo conteudo para o retry da
   // Evolution nao abrir varias linhas iguais.
   const canonico = JSON.stringify(dados ?? payload);
@@ -36,8 +38,7 @@ export function chaveDeIdempotencia(event: string, instance: string, payload: un
  * mudar por causa da fila, mas a falha aparece no log para investigacao.
  */
 export async function enfileirarFalha(
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  supabase: any,
+  supabase: SupabaseAdminClient,
   entrada: { event: string; instance: string; userId: string | null; payload: unknown; motivo: string; origem?: string },
 ): Promise<void> {
   const dedupe_key = chaveDeIdempotencia(entrada.event, entrada.instance, entrada.payload);

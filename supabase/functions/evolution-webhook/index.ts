@@ -39,7 +39,17 @@ Deno.serve(async (req) => {
     }
 
     if (typeof event !== 'string' || !EVENTOS_CONHECIDOS.has(event)) return jsonResponse({ status: 'ignored', event });
-    const userId = await resolveInstanceOwner(supabase, instance);
+    let userId: string | null = null;
+    try {
+      userId = await resolveInstanceOwner(supabase, instance);
+    } catch (error) {
+      console.error('Evolution webhook owner lookup error:', error);
+      await enfileirarFalha(supabase, {
+        event, instance, userId: null, payload,
+        motivo: error instanceof Error ? error.message : String(error),
+      });
+      throw error;
+    }
     if (!userId) return jsonResponse({ error: 'Instância sem proprietário inequívoco' }, 403);
 
     // EDGE-190: falha (excecao ou 500) vai para a DLQ antes de responder 500.

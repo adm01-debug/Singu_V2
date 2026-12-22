@@ -8,7 +8,7 @@ const contact = "33333333-3333-4333-8333-333333333333";
 const message = { key: { id: "mensagem-1", remoteJid: "5511999999999@s.whatsapp.net" }, message: { conversation: "Olá" } };
 const evento = { event: "messages.upsert", instance: "teste", data: message };
 
-function backendWebhook(opcoes: { falharMensagem?: boolean; falharContatos?: boolean; falharFila?: boolean; jaNaFila?: boolean } = {}) {
+function backendWebhook(opcoes: { falharMensagem?: boolean; falharContatos?: boolean; falharFila?: boolean; jaNaFila?: boolean; falharDono?: boolean } = {}) {
   const fila: Array<Record<string, unknown>> = [];
   const requests: Array<{ table: string; method: string; body?: Record<string, unknown> }> = [];
   const backend = async (req: Request) => {
@@ -17,7 +17,10 @@ function backendWebhook(opcoes: { falharMensagem?: boolean; falharContatos?: boo
     const body = req.method === "GET" || req.method === "HEAD" ? undefined : await req.json().catch(() => undefined);
     requests.push({ table, method: req.method, body });
     if (table === "invoke") return Response.json({ ok: true });
-    if (table === "whatsapp_instances" && req.method === "GET") return Response.json([{ user_id: owner }]);
+    if (table === "whatsapp_instances" && req.method === "GET") {
+      if (opcoes.falharDono) return Response.json({ code: "XX000", message: "falha simulada" }, { status: 500 });
+      return Response.json([{ user_id: owner }]);
+    }
     if (table === "contacts" && req.method === "GET") {
       if (opcoes.falharContatos) return Response.json({ code: "XX000", message: "falha simulada" }, { status: 500 });
       return Response.json([{ id: contact, user_id: owner, company_id: null }]);
@@ -71,6 +74,20 @@ Deno.test("EDGE-190: excecao no handler (consulta de contato fora) tambem vai pa
   });
 });
 
+Deno.test("EDGE-190: falha ao confirmar o dono da instancia tambem vai para a fila", async () => {
+  const f = backendWebhook({ falharDono: true });
+  await withHandler("evolution-webhook", f.backend, async submit => {
+    const response = await submit(evento, auth);
+    assertEquals(response.status, 500);
+    await response.body?.cancel();
+    assertEquals(f.fila.length, 1);
+    assertEquals(f.fila[0].user_id, null);
+    assertEquals(f.fila[0].event, "messages.upsert");
+    assertEquals(f.fila[0].dedupe_key, "messages.upsert:teste:mensagem-1");
+    assertEquals(String(f.fila[0].last_error).includes("Não foi possível confirmar o proprietário"), true);
+  });
+});
+
 Deno.test("EDGE-190: sucesso nao grava nada na fila", async () => {
   const f = backendWebhook();
   await withHandler("evolution-webhook", f.backend, async submit => {
@@ -118,7 +135,7 @@ Deno.test("EDGE-190: chave de idempotencia difere por evento/instancia e nao dep
   assertEquals(chaveDeIdempotencia("presence.update", "teste", { event: "presence.update", instance: "teste", data: { id: "presenca-1" } }), chaveDeIdempotencia("presence.update", "teste", { event: "presence.update", instance: "teste", data: { id: "presenca-1" } }));
 });
 
-function backendWorker(linha: Record<string, unknown>, opcoes: { falharMensagem?: boolean } = {}) {
+function backendWorker(linha: Record<string, unknown>, opcoes: { falharMensagem?: boolean; donoDaInstancia?: string | null } = {}) {
   const updates: Array<{ id: string; body: Record<string, unknown> }> = [];
   const requests: string[] = [];
   const backend = async (req: Request) => {
@@ -128,6 +145,9 @@ function backendWorker(linha: Record<string, unknown>, opcoes: { falharMensagem?
     const body = req.method === "GET" || req.method === "HEAD" ? undefined : await req.json().catch(() => undefined);
     if (table === "invoke") return Response.json({ ok: true });
     if (table === "claim_evolution_webhook_dlq_batch") return Response.json([linha]);
+    if (table === "whatsapp_instances" && req.method === "GET") {
+      return Response.json(opcoes.donoDaInstancia ? [{ user_id: opcoes.donoDaInstancia }] : []);
+    }
     if (table === "contacts" && req.method === "GET") return Response.json([{ id: contact, user_id: owner, company_id: null }]);
     if (table === "whatsapp_messages" && req.method === "GET") return Response.json([]);
     if (table === "whatsapp_messages" && req.method === "POST") {
@@ -206,14 +226,26 @@ Deno.test("EDGE-190: ultima tentativa sem sucesso vira failed (quarentena)", asy
   });
 });
 
-Deno.test("EDGE-190: linha sem dono (usuario removido) e abandonada sem executar handler", async () => {
-  const f = backendWorker(linhaNaFila({ user_id: null }));
+Deno.test("EDGE-190: linha sem dono e abandonada se a instancia continua sem proprietario", async () => {
+  const f = backendWorker(linhaNaFila({ user_id: null }), { donoDaInstancia: null });
   await withHandler("process-evolution-dlq", f.backend, async submit => {
     const response = await submit({}, cron);
     assertEquals(response.status, 200);
     assertEquals((await response.json()).results[0].status, "abandoned");
     assertEquals(f.updates[0].body.status, "abandoned");
+    assertEquals(f.requests.includes("GET whatsapp_instances"), true);
     assertEquals(f.requests.includes("POST whatsapp_messages"), false);
+  });
+});
+
+Deno.test("EDGE-190: linha sem dono se recupera quando a instancia ainda tem proprietario", async () => {
+  const f = backendWorker(linhaNaFila({ user_id: null }), { donoDaInstancia: owner });
+  await withHandler("process-evolution-dlq", f.backend, async submit => {
+    const response = await submit({}, cron);
+    assertEquals(response.status, 200);
+    assertEquals((await response.json()).results[0].status, "succeeded");
+    assertEquals(f.updates[0].body.status, "succeeded");
+    assertEquals(f.requests.includes("POST whatsapp_messages"), true);
   });
 });
 

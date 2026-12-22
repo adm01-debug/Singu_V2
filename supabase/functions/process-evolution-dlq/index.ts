@@ -1,8 +1,9 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
 import { dispatchEvent } from "../evolution-webhook/dispatch.ts";
+import { resolveInstanceOwner } from "../evolution-webhook/helpers.ts";
 
 interface EvolutionDlqRow {
   id: string;
@@ -10,9 +11,53 @@ interface EvolutionDlqRow {
   instance_name: string;
   user_id: string | null;
   payload: Record<string, unknown>;
+  lease_expires_at?: string | null;
   attempts: number;
   max_attempts: number;
   claimed_by: string;
+}
+
+interface Desfecho {
+  status: "succeeded" | "pending" | "failed" | "abandoned";
+  motivo: string | null;
+}
+
+type Admin = SupabaseClient;
+
+function textoDoErro(error: unknown): string {
+  return (error instanceof Error ? error.message : String(error)).slice(0, 2000);
+}
+
+// A falha pode ter sido justamente na consulta do dono da instancia: tenta de
+// novo agora. So devolve null para instancia sem dono (nada a fazer) ou quando
+// a propria consulta falha de novo.
+async function ownerDaInstancia(admin: Admin, row: EvolutionDlqRow): Promise<{ ownerId: string | null; erro: string | null }> {
+  if (row.user_id) return { ownerId: row.user_id, erro: null };
+  try {
+    return { ownerId: await resolveInstanceOwner(admin, row.instance_name), erro: null };
+  } catch (error) {
+    console.error(`process-evolution-dlq falha ao resolver dono (${row.id}):`, textoDoErro(error));
+    return { ownerId: null, erro: textoDoErro(error) };
+  }
+}
+
+async function executar(admin: Admin, row: EvolutionDlqRow, ownerId: string, esgotou: boolean): Promise<Desfecho> {
+  try {
+    const response = await dispatchEvent(admin, row.event, row.payload, row.instance_name, ownerId);
+    if (response.status < 400) return { status: "succeeded", motivo: null };
+    const motivo = (await response.text()).slice(0, 2000) || `HTTP ${response.status}`;
+    // 4xx e payload rejeitado pelo handler: repetir daria o mesmo resultado.
+    const status = response.status < 500 || esgotou ? "failed" : "pending";
+    return { status, motivo };
+  } catch (error) {
+    const motivo = textoDoErro(error);
+    console.error(`process-evolution-dlq erro no evento ${row.event} (${row.id}):`, motivo);
+    return { status: esgotou ? "failed" : "pending", motivo };
+  }
+}
+
+function desfechoPendenteOuFalha(esgotou: boolean, motivo: string): Desfecho {
+  return { status: esgotou ? "failed" : "pending", motivo };
 }
 
 /**
@@ -64,50 +109,44 @@ Deno.serve(async (req) => {
   const results: { id: string; status: string }[] = [];
   const updates: Record<string, unknown>[] = [];
 
-  for (const row of rows) {
-    const base = { attempts: row.attempts, lease_expires_at: null, claimed_by: null };
-
-    if (!row.user_id) {
-      updates.push({ ...base, id: row.id, status: "abandoned", resolved_at: resolvedAt, last_error: "Dono da instância removido" });
-      results.push({ id: row.id, status: "abandoned" });
-      continue;
-    }
-
-    let status: string;
-    let motivo: string | null = null;
-    try {
-      const response = await dispatchEvent(admin, row.event, row.payload, row.instance_name, row.user_id);
-      if (response.status < 400) {
-        status = "succeeded";
-      } else {
-        motivo = (await response.text()).slice(0, 2000) || `HTTP ${response.status}`;
-        // 4xx e payload rejeitado pelo handler: repetir daria o mesmo resultado.
-        status = response.status < 500 || row.attempts >= row.max_attempts ? "failed" : "pending";
-      }
-    } catch (error) {
-      motivo = (error instanceof Error ? error.message : String(error)).slice(0, 2000);
-      status = row.attempts >= row.max_attempts ? "failed" : "pending";
-      console.error(`process-evolution-dlq erro no evento ${row.event} (${row.id}):`, motivo);
-    }
-
-    if (status === "succeeded") {
-      updates.push({ ...base, id: row.id, status, resolved_at: resolvedAt, last_error: null });
-      results.push({ id: row.id, status });
-    } else if (status === "pending") {
+  // attempts ja inclui a tentativa atual (o RPC incrementa ao reivindicar):
+  // attempts >= max_attempts significa que esta e a ultima chance.
+  const updateFor = (row: EvolutionDlqRow, status: string, motivo: string | null) => {
+    const base: Record<string, unknown> = { id: row.id, attempts: row.attempts, lease_expires_at: null, claimed_by: null };
+    if (status === "pending") {
       const nextRetry = new Date(Date.now() + Math.pow(2, row.attempts) * 60_000).toISOString();
-      updates.push({ ...base, id: row.id, status, next_retry_at: nextRetry, last_error: motivo });
-      results.push({ id: row.id, status });
-    } else {
-      updates.push({ ...base, id: row.id, status, resolved_at: resolvedAt, last_error: motivo });
-      results.push({ id: row.id, status });
+      return { ...base, status, next_retry_at: nextRetry, last_error: motivo };
     }
+    return { ...base, status, resolved_at: resolvedAt, last_error: motivo };
+  };
+
+  for (const row of rows) {
+    const esgotou = row.attempts >= row.max_attempts;
+    const { ownerId, erro } = await ownerDaInstancia(admin, row);
+    let desfecho: Desfecho;
+    if (ownerId) {
+      desfecho = await executar(admin, row, ownerId, esgotou);
+    } else if (erro) {
+      desfecho = desfechoPendenteOuFalha(esgotou, `Não foi possível confirmar o proprietário da instância: ${erro}`);
+    } else {
+      desfecho = { status: "abandoned", motivo: "Instância sem proprietário inequívoco" };
+    }
+    updates.push(updateFor(row, desfecho.status, desfecho.motivo));
+    results.push({ id: row.id, status: desfecho.status });
   }
 
   // Confirma cada desfecho apenas se a linha ainda e a reivindicacao deste worker.
+  // Reserva vencida: outro worker pode estar com a linha — nada e gravado.
+  const claimedBy = new Map<string, string>(rows.map(row => [row.id, row.claimed_by] as [string, string]));
   const confirmed = await Promise.all(updates.map(async ({ id, ...values }) => {
+    const row = rows.find(r => r.id === id);
+    if (row?.lease_expires_at && new Date(row.lease_expires_at).getTime() <= Date.now()) {
+      console.warn(`process-evolution-dlq: reserva vencida, desfecho descartado (${id})`);
+      return null;
+    }
     const { data, error } = await admin.from("evolution_webhook_dlq")
       .update(values)
-      .eq("id", id).eq("status", "processing").eq("claimed_by", rows.find(r => r.id === id)!.claimed_by)
+      .eq("id", id).eq("status", "processing").eq("claimed_by", claimedBy.get(id))
       .select("id");
     if (error) console.error("process-evolution-dlq update error:", error.message);
     return !error && data?.length === 1;

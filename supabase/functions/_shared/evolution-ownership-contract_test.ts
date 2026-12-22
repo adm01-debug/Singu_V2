@@ -93,7 +93,9 @@ Deno.test("Evolution não cria contato após erro de consulta de dono ou telefon
       const response = await submit({ event: "messages.upsert", instance: "a", data: message }, auth);
       assertEquals(response.status, 500);
       await response.body?.cancel();
-      assertEquals(f.requests.some(row => row.method !== "GET"), false);
+      // EDGE-190: a falha vai para a DLQ (POST na fila); nada e gravado em contatos.
+      assertEquals(f.requests.some(row => row.method !== "GET" && !(row.method === "POST" && row.table === "evolution_webhook_dlq")), false);
+      assertEquals(f.requests.some(row => row.table === "evolution_webhook_dlq" && row.method === "POST"), true);
     }, false, fail === "external" ? base => ({ EXTERNAL_SUPABASE_URL: `${base}/external`, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: "externo-simulado" }) : undefined);
   }
 });
