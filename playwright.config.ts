@@ -28,17 +28,22 @@ export default defineConfig({
     {
       name: 'e2e-chromium',
       testDir: './e2e',
-      use: { ...devices['Desktop Chrome'] },
+      // O Service Worker do VitePWA responde primeiro e o fetch dele nao e
+      // interceptado por page.route (no WebKit comprovadamente escapa do mock
+      // e a escrita toma 401 do Supabase de producao). Os specs e2e nunca
+      // precisam de cache offline: bloquear o SW mantem o mock deterministico
+      // em todos os motores.
+      use: { ...devices['Desktop Chrome'], serviceWorkers: 'block' },
     },
     {
       name: 'e2e-firefox',
       testDir: './e2e',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'], serviceWorkers: 'block' },
     },
     {
       name: 'e2e-webkit',
       testDir: './e2e',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'], serviceWorkers: 'block' },
     },
     {
       name: 'regression-chromium',

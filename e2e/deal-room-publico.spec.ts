@@ -140,21 +140,6 @@ async function mockDealRoom(page: Page, rpcBody: unknown) {
     comments: [] as Chamada[],
   };
 
-  // WebKit: o fetch feito pelo Service Worker nao passa por page.route e as
-  // gravacoes iam para o Supabase de producao (401). Registrando o worker antes,
-  // as requisicoes dele tambem sao interceptadas. Precisa vir antes das rotas.
-  await page.context().routeWebKit(RPC_PUBLICA, (route) =>
-    route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) }),
-  );
-  await page.context().routeWebKit('**/rest/v1/rpc/buyer_toggle_milestone*', (route) => {
-    chamadas.toggles.push({ body: corpoJson(route.request()) });
-    return route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(true) });
-  });
-  await page.context().routeWebKit('**/rest/v1/rpc/buyer_add_comment*', (route) => {
-    chamadas.comments.push({ body: corpoJson(route.request()) });
-    return route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(true) });
-  });
-
   await page.route(RPC_PUBLICA, (route) =>
     route.fulfill({ status: 200, headers: CORS, body: JSON.stringify(rpcBody) }),
   );
@@ -203,7 +188,6 @@ test.describe('Deal Room público — /dr/:token', () => {
     // O token inexistente precisa passar pela RPC pública real: aqui só o mock
     // das escritas permanece; a leitura vai ao backend de produção (read-only).
     await page.unroute(RPC_PUBLICA);
-    await page.context().unrouteWebKit(RPC_PUBLICA);
 
     await page.goto(`${BASE}/dr/${TOKEN_INEXISTENTE}`);
 
