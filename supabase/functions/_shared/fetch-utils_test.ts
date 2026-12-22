@@ -4,7 +4,7 @@
  * Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi } from "./fetch-utils.ts";
+import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi, detectFunctionName } from "./fetch-utils.ts";
 
 Deno.test("fetchWithTimeout: aborts with TimeoutError when deadline elapses", async () => {
   const ac = new AbortController();
@@ -92,4 +92,28 @@ Deno.test("chave de IA: sem chave configurada nada e alterado", () => {
 Deno.test("chave de IA: chamada sem Authorization nao ganha chave", () => {
   const opts = { headers: { "Content-Type": "application/json" } };
   assertEquals(applyAiAuth(opts, "chave-nova"), opts);
+});
+
+Deno.test("detectFunctionName: ignora o frame de _shared e devolve a edge chamadora", () => {
+  const stack = [
+    "Error",
+    "    at detectFunctionName (file:///home/deno/functions/_shared/fetch-utils.ts:150:18)",
+    "    at fetchAI (file:///home/deno/functions/_shared/fetch-utils.ts:60:24)",
+    "    at handle (file:///home/deno/functions/ask-crm/index.ts:83:24)",
+  ].join("\n");
+  assertEquals(detectFunctionName(stack), "ask-crm");
+});
+
+Deno.test("detectFunctionName: caminho com barras invertidas tambem resolve a edge", () => {
+  const stack = "at fetchAI (C:\\edge\\functions\\_shared\\fetch-utils.ts:60:24)\n at handler (C:\\edge\\functions\\visual-search\\index.ts:25:14)";
+  assertEquals(detectFunctionName(stack), "visual-search");
+});
+
+Deno.test("detectFunctionName: so _shared no stack devolve unknown (nao inventa nome)", () => {
+  const stack = "at fetchAI (file:///home/deno/functions/_shared/fetch-utils.ts:60:24)";
+  assertEquals(detectFunctionName(stack), "unknown");
+});
+
+Deno.test("detectFunctionName: stack vazio devolve unknown", () => {
+  assertEquals(detectFunctionName(""), "unknown");
 });
