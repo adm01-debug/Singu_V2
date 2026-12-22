@@ -1,4 +1,8 @@
-BEGIN;
+-- A matriz roda todas as fixtures numa transacao unica, com SAVEPOINT antes de cada uma:
+-- um COMMIT aqui fecharia essa transacao e derrubaria as fixtures seguintes (o erro
+-- "user_id ... nao corresponde a uma conta existente" vinha das fixtures rodando soltas,
+-- fora do savepoint, sem as contas e o schema do banco do gate). A fixture deixa o
+-- ROLLBACK para o run.sh.
 SELECT set_config('rls.company_owner', (SELECT id::text FROM auth.users ORDER BY created_at LIMIT 1), true);
 SELECT set_config('request.jwt.claim.sub', current_setting('rls.company_owner'), true);
 SELECT set_config('request.jwt.claims', json_build_object('sub', current_setting('rls.company_owner'), 'role', 'authenticated')::text, true);
@@ -94,4 +98,3 @@ END;
 $tenant$;
 RESET ROLE;
 SELECT 'company_composite_contract: OK' AS result;
-ROLLBACK;
