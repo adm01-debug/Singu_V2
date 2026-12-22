@@ -160,6 +160,7 @@ Responda APENAS com JSON válido:
 
   if (aiResp.status === 429) return jsonError("Limite de requisições IA atingido. Tente novamente em instantes.", 429, req);
   if (aiResp.status === 402) return jsonError("Créditos de IA esgotados. Adicione créditos no workspace.", 402, req);
+  if (aiResp.status === 503) return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
   if (!aiResp.ok) {
     console.error("AI error", aiResp.status, await aiResp.text());
     return jsonError("Erro na IA", 502, req);

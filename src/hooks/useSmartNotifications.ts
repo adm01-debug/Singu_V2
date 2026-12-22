@@ -156,7 +156,11 @@ export function useSmartNotifications() {
 
   const enqueue = useMutation({
     mutationFn: async (input: EnqueueInput) => {
-      const { data, error } = await supabase.functions.invoke('smart-notify', { body: input });
+      // `action: 'enqueue'` separa o enfileiramento individual do lote global de lembretes:
+      // o lote varre todos os usuarios e so roda pelo cron ou por um admin.
+      const { data, error } = await supabase.functions.invoke('smart-notify', {
+        body: { action: 'enqueue', notification: input },
+      });
       if (error) throw error;
       return data;
     },

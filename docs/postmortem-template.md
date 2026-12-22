@@ -1,6 +1,6 @@
 # Post-Mortem — {Título do Incidente}
 
-> ⚠️ **ESTE É UM TEMPLATE.** Ao usar, copie este arquivo para `docs/postmortems/AAAA-MM-DD-slug.md` e substitua **todos** os placeholders: `AAAA-MM-DD`, `@nome`, `{Título}`, `Xh Ymin`, `R$ X`, etc. Não publique com placeholders intactos.
+> ⚠️ **ESTE É UM TEMPLATE.** Ao usar, copie este arquivo para `docs/incidents/` (arquivo `AAAA-MM-DD-slug.md`) (pasta oficial; formato resumido em `docs/incidents/README.md`) e substitua **todos** os placeholders: `AAAA-MM-DD`, `@nome`, `{Título}`, `Xh Ymin`, `R$ X`, etc. Não publique com placeholders intactos.
 >
 > 📖 **Referência viva**: veja [`postmortem-example.md`](./postmortem-example.md) para um incidente fictício 100% preenchido como modelo de qualidade.
 
