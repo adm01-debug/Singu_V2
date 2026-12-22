@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c531c8f045a7c88e458ba6716e0d26ccc95c848",
+  "sha": "7e422b1028a7050ea142658a99633872f588a179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 03:12 UTC",
-  "files_total": 5145,
-  "code_files": 4613,
-  "code_lines": 645773
+  "generated_at": "2026-12-22 03:40 UTC",
+  "files_total": 5146,
+  "code_files": 4614,
+  "code_lines": 645884
  },
  "version": "1.3.2",
- "facts_hash": "d1c414ed02094aa9",
+ "facts_hash": "51281c1b9226c89d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1552,
    ".tsx": 1504,
-   ".ts": 1331,
+   ".ts": 1332,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -205367,8 +205367,8 @@
   },
   {
    "module": "src/lib",
-   "files": 157,
-   "lines": 12581,
+   "files": 158,
+   "lines": 12692,
    "tables": [
     "activities",
     "audit_log",
@@ -221069,7 +221069,7 @@
    {
     "file": "src/lib/rodizioRpc.ts",
     "name": "RodizioRpc",
-    "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar"
+    "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar | rodizio_sugerir_distribuicao_sem_dono"
    },
    {
     "file": "src/lib/roleAssignment.ts",
@@ -225967,6 +225967,10 @@
    {
     "file": "src/lib/pushNotifications.ts",
     "msg": "User not authenticated"
+   },
+   {
+    "file": "src/lib/rodizioRpc.ts",
+    "msg": "Argumentos inválidos para ${fn} — ${detalhe}"
    },
    {
     "file": "src/lib/systemHealth.ts",
@@ -298053,6 +298057,30 @@
    {
     "file": "src/lib/resilientFetch.test.ts",
     "name": "mantém a tentativa adicional para consultas seguras"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "callRodizioRpc valida a assinatura antes de chegar ao banco"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "aceita os argumentos reais de cada RPC usada pelas telas"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "recusa argumento em RPC que nao recebe parametro"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "recusa modo inexistente sem chamar o banco"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "recusa parâmetro com tipo errado ou faltando"
+   },
+   {
+    "file": "src/lib/rodizioRpc.test.ts",
+    "name": "repassa o erro do banco como exceção"
    },
    {
     "file": "src/lib/searchUrlSync.test.ts",
@@ -467726,17 +467754,34 @@
     "function resilientFetch"
    ]
   },
+  "src/lib/rodizioRpc.test.ts": {
+   "path": "src/lib/rodizioRpc.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "callRodizioRpc valida a assinatura antes de chegar ao banco",
+    "aceita os argumentos reais de cada RPC usada pelas telas",
+    "recusa argumento em RPC que nao recebe parametro",
+    "recusa modo inexistente sem chamar o banco",
+    "recusa parâmetro com tipo errado ou faltando",
+    "repassa o erro do banco como exceção"
+   ]
+  },
   "src/lib/rodizioRpc.ts": {
    "path": "src/lib/rodizioRpc.ts",
-   "lines": 40,
+   "lines": 102,
    "exports": [
     "type RodizioRpc",
+    "type CarteiraRpc",
     "function callRodizioRpc"
+   ],
+   "errors": [
+    "Argumentos inválidos para ${fn} — ${detalhe}"
    ],
    "enums": [
     {
      "name": "RodizioRpc",
-     "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar"
+     "values": "rodizio_sugerir_distribuicao | rodizio_aplicar_onda | rodizio_bloquear_cliente | rodizio_aprovar_bloqueio | rodizio_reverter_execucao | rodizio_closer_executar | rodizio_sdr_executar | rodizio_sugerir_distribuicao_sem_dono"
     }
    ]
   },
@@ -497729,10 +497774,21 @@
   }
  },
  "git": {
-  "sha": "6c531c8f045a7c88e458ba6716e0d26ccc95c848",
+  "sha": "7e422b1028a7050ea142658a99633872f588a179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7e422b1",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/lib/rodizioRpc.test.ts",
+     "src/lib/rodizioRpc.ts"
+    ]
+   },
    {
     "sha": "6c531c8",
     "date": "2026-12-21",
@@ -498149,43 +498205,19 @@
      "src/pages/Contatos.search.test.tsx",
      "src/pages/Contatos.tsx"
     ]
-   },
-   {
-    "sha": "048f4ca",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(trilha): a trilha de atividades ganha leitor na ficha e na auditoria (#904)",
-    "files": [
-     "src/components/atividades/TrilhaAtividadesCard.tsx",
-     "src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx",
-     "src/hooks/__tests__/trilhaAtividades.test.tsx",
-     "src/hooks/useTrilhaAtividades.ts",
-     "src/pages/AdminAuditTrail.tsx",
-     "src/pages/ContatoDetalhe.errors.test.tsx",
-     "src/pages/ContatoDetalhe.playbooks.test.tsx",
-     "src/pages/ContatoDetalhe.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
-     "tests/rls/activities_admin_le_trilha.sql",
-     "tests/rls/activities_audit_events_contract.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    4
+   ],
    [
     "supabase/functions/ask-crm/index.ts",
     3
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    3
-   ],
-   [
-    "src/pages/EmpresaDetalhe.tsx",
     3
    ],
    [
@@ -498229,8 +498261,16 @@
     2
    ],
    [
-    "src/pages/ContatoDetalhe.tsx",
+    "src/pages/EmpresaDetalhe.tsx",
     2
+   ],
+   [
+    "src/lib/rodizioRpc.test.ts",
+    1
+   ],
+   [
+    "src/lib/rodizioRpc.ts",
+    1
    ],
    [
     "src/components/analytics/DISCConversionMetricsPanel.tsx",
@@ -498246,10 +498286,6 @@
    ],
    [
     "src/hooks/useDISCConversionData.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useDISCConversionData.ts",
     1
    ]
   ]

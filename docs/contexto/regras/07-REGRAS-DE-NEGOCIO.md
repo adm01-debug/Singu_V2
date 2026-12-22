@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c531c8f04` · branch `main` · 2026-12-22 03:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e422b1028` · branch `main` · 2026-12-22 03:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2197,7 +2197,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RecentEntityType | contact \| company \| interaction \| page | `src/lib/recentItems.ts` |
 | TabelaRelacionamento | disc_assessments \| contact_communication_style \| shared_interests \| satisfaction_scores \| contact_values \| contact_trigger_preferences \| trigger_usage_log \| notification_settings \| user_disc_profile \| smart_reminders \| custom_reports \| trigger_templates \| trigger_types \| digest_history \| rapport_score_history \| user_contacts_link \| audit_log | `src/lib/relacionamentoDb.ts` |
 | RpcRelacionamento | calculate_client_health_score \| generate_rapport_suggestions \| generate_pre_contact_briefing \| get_adapted_script \| suggest_triggers_for_contact \| create_smart_reminder \| generate_daily_digest \| get_notification_summary \| get_available_reports \| save_custom_report \| get_entity_history \| compare_entity_versions \| fn_listar_colegas | `src/lib/relacionamentoDb.ts` |
-| RodizioRpc | rodizio_sugerir_distribuicao \| rodizio_aplicar_onda \| rodizio_bloquear_cliente \| rodizio_aprovar_bloqueio \| rodizio_reverter_execucao \| rodizio_closer_executar \| rodizio_sdr_executar | `src/lib/rodizioRpc.ts` |
+| RodizioRpc | rodizio_sugerir_distribuicao \| rodizio_aplicar_onda \| rodizio_bloquear_cliente \| rodizio_aprovar_bloqueio \| rodizio_reverter_execucao \| rodizio_closer_executar \| rodizio_sdr_executar \| rodizio_sugerir_distribuicao_sem_dono | `src/lib/rodizioRpc.ts` |
 | APP_ROLES | 'admin', 'manager', 'salesperson', 'moderator', 'user', 'compras', 'financeiro' | `src/lib/roleAssignment.ts` |
 | CHURN_WINDOW_VALUES | '6', '24', '168' | `src/lib/rpcChurn.ts` |
 | PlanNodeStatus | unchanged \| changed \| added \| removed | `src/lib/rpcPlanDiff.ts` |
@@ -6433,7 +6433,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1096 linhas — lista completa em `context.json` | |
+| … +1097 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6477,7 +6477,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5358 testes em 478 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5364 testes em 479 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6762,6 +6762,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRiscoChurn.contract.test.tsx` | 6 | useRiscoChurn · chama get_churn_analysis com o periodo em dias · devolve os KPIs e a lista de clientes em risco · aceita ultima_interacao nula e top_10_risco nulo … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
+| `src/lib/rodizioRpc.test.ts` | 6 | callRodizioRpc valida a assinatura antes de chegar ao banco · aceita os argumentos reais de cada RPC usada pelas telas · recusa argumento em RPC que nao recebe parametro · recusa modo inexistente sem chamar o banco … |
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
 | `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
 | `src/lib/__tests__/rpcChurn.test.ts` | 6 | parseChurnWindow · aceita janelas válidas · cai no default para valores inválidos, nulos ou maliciosos · churnToCsv … |
@@ -6780,8 +6781,7 @@ _nenhum item encontrado_
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
-| `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
-| … +178 linhas — lista completa em `context.json` | | |
+| … +179 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

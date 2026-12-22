@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 522,
+ "total": 523,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 418
+  "unit": 419
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 179
+   "arquivos": 180
   },
   {
    "padrao": "outro",
@@ -4140,6 +4140,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/rodizioRpc.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/lib/rodizioRpc.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/searchUrlSync.test.ts",
    "tipo": "unit",
    "linhas": 22,
@@ -5178,6 +5187,7 @@
   "src/lib/relationshipKpis.ts": 1,
   "src/lib/reports/reportEngine.ts": 1,
   "src/lib/resilientFetch.ts": 1,
+  "src/lib/rodizioRpc.ts": 1,
   "src/lib/roleAssignment.ts": 1,
   "src/lib/routePermissions.ts": 1,
   "src/lib/rpcChurn.ts": 1,

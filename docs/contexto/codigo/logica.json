@@ -6083,17 +6083,20 @@
    "arquivo": "src/lib/rodizioRpc.ts",
    "camada": "lib",
    "exports": [
+    "CarteiraRpc",
     "RodizioRpc",
     "callRodizioRpc"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 102,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [],
-   "zod_schemas": 0,
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 8,
    "flags": [],
    "papeis": [],
    "usado_por": 2,
@@ -6101,7 +6104,7 @@
     "components/lead-routing",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (269)",
-   "co-localizado (*.test) (179)",
+   "co-localizado (*.test) (180)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)",
    "feat(disc): métricas de conversão saem do histórico DISC e dos negócios (IA_I-008) (#940)",
    "test(seguranca): prova isolamento de tenant no mcp-server (INFR-033) (#944)",
    "docs(adr): revisa decisões frente ao estado atual e marca ADR-005 como superada (INFR-094) (#945)",
-   "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)",
-   "fix(ia): telas e edges avisam indisponibilidade da IA em vez de erro 500 cru (IA_I-109) (#943)"
+   "feat(automacoes): simula regra sem gravar nada no motor de automacao (MARK-001) (#938)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6c531c8f045a7c88e458ba6716e0d26ccc95c848",
+  "commit": "7e422b1028a7050ea142658a99633872f588a179",
   "branch": "main",
-  "data_commit": "2026-12-22T02:47:44Z",
+  "data_commit": "2026-12-22T03:05:39Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e422b1",
+    "data": "2026-12-22",
+    "assunto": "fix(rodizio): valida argumentos das RPCs antes de chamar o banco (VEND-202) (#947)"
+   },
    {
     "sha": "6c531c8",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "23c9cc6",
     "data": "2026-12-21",
     "assunto": "ci: deploy de edge functions volta a iniciar com a lista de actions permitidas (#913)"
-   },
-   {
-    "sha": "dbe2676",
-    "data": "2026-12-21",
-    "assunto": "chore(bitrix): remove integração legada do Bitrix24 do código e das telas (#914)"
    }
   ],
-  "arquivos_mudados_7d": 387,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/support/auth.ts",
+    "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/docs/citacoes-baseline.json",
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5039,
-  "arquivos_codigo": 3065,
-  "linhas_codigo": 531359,
+  "arquivos_total": 5040,
+  "arquivos_codigo": 3066,
+  "linhas_codigo": 531470,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 595,
   "migrations": 1326,
   "cron_jobs": 66,
-  "testes": 522,
+  "testes": 523,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 196
@@ -715,8 +715,8 @@
    "linhas": 70322
   },
   "src/lib": {
-   "arquivos": 157,
-   "linhas": 12581
+   "arquivos": 158,
+   "linhas": 12692
   },
   "src/main.tsx": {
    "arquivos": 1,
