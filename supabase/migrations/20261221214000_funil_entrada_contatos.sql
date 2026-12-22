@@ -184,10 +184,10 @@ BEGIN
     v_papel := public.cadastro_papel_empresa(v_empresa);
 
     INSERT INTO public.contacts (
-      user_id, company_id, first_name, last_name, full_name, source, tags, notes,
+      user_id, company_id, first_name, last_name, source, tags, notes,
       relationship_score, last_interaction_at
     ) VALUES (
-      v_responsavel, v_empresa, coalesce(v_novo.nome, 'Contato Zapp'), '', v_novo.nome, 'WHATSAPP',
+      v_responsavel, v_empresa, coalesce(v_novo.nome, 'Contato Zapp'), '', 'WHATSAPP',
       CASE WHEN v_papel IS NULL THEN ARRAY['cadastro_pendente'] ELSE '{}'::text[] END,
       'Criado automaticamente: escreveu no WhatsApp (Zapp) e o numero nao existia no Singu.',
       0, v_novo.sent_at
