@@ -7,6 +7,7 @@ import {
   Building2, Users, CheckCircle2, Clock,
 } from 'lucide-react';
 import { useDailySummary } from '@/hooks/useDailySummary';
+import { WidgetErrorCard } from '@/components/dashboard/widgets/WidgetErrorCard';
 
 const formatCurrency = (v: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
@@ -31,9 +32,9 @@ const MetricRow = React.memo(function MetricRow({ icon: Icon, label, value, high
 });
 
 export const DailySummaryWidget = React.memo(function DailySummaryWidget() {
-  const { data, isLoading, error } = useDailySummary();
+  const { data, isLoading, error, refetch } = useDailySummary();
 
-  if (error) return null;
+  if (error) return <WidgetErrorCard title="Resumo do Dia" onRetry={() => void refetch()} />;
 
   if (isLoading) {
     return (
