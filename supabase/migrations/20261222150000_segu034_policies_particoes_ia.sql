@@ -34,6 +34,10 @@ BEGIN
       'CREATE POLICY "Service role manages ai_gateway_metrics" ON public.%I FOR ALL TO service_role USING (true) WITH CHECK (true)',
       part
     );
+    -- Particao criada direto no banco (fora da funcao) pode herdar grants padrao de
+    -- authenticated; aqui o ACL fica igual ao da tabela-mae: so service_role.
+    EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', part);
+    EXECUTE format('GRANT ALL ON public.%I TO service_role', part);
   END LOOP;
 END $segu034$;
 
