@@ -37,3 +37,17 @@ Deno.test("erro de leitura mantem a integracao ligada (fail-open)", async () => 
 Deno.test("sem cliente e sem env nao bloqueia nada", async () => {
   assertEquals(await integrationEnabled("firecrawl"), true);
 });
+
+Deno.test("evolution (API, webhook e nurturing) honra o kill switch integration.evolution", async () => {
+  const arquivos = [
+    "supabase/functions/evolution-api/index.ts",
+    "supabase/functions/evolution-webhook/index.ts",
+    "supabase/functions/nurturing-runner/index.ts",
+  ];
+  for (const arquivo of arquivos) {
+    const fonte = await Deno.readTextFile(arquivo);
+    if (!fonte.includes('integrationEnabled("evolution")')) {
+      throw new Error(`${arquivo} nao consulta integration.evolution`);
+    }
+  }
+});
