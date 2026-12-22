@@ -236,6 +236,133 @@ export function isServiceRoleCaller(authResult: string): boolean {
  * withAuthOrServiceRole — Accepts either a verified user JWT or the exact
  * service_role secret configured in the function environment.
  */
+// ---------------------------------------------------------------------------
+// SEGU-063: politica de acesso por conta (IP/pais) também no servidor.
+// O navegador chamava validate-access, mas quem garante o bloqueio é aqui:
+// toda edge que usa withAuthOrServiceRole passa por esta checagem antes de
+// consultar a allowlist. Sem settings ou sem restrição ligada, nada muda.
+// Com a restrição ligada e IP/pais desconhecido a recusa é fail-closed --
+// dado ausente é exatamente o que o cliente controlaria.
+type RegraDeAcesso = { enable_ip_restriction?: boolean | null; enable_geo_blocking?: boolean | null };
+
+const regrasDeAcesso = new Map<string, Promise<RegraDeAcesso | null>>();
+
+async function regrasDoUsuario(userId: string, fetcher: typeof fetch): Promise<RegraDeAcesso | null> {
+  const emCache = regrasDeAcesso.get(userId);
+  if (emCache) return await emCache;
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return null;
+  const consulta = (async () => {
+    try {
+      const resp = await fetcher(
+        `${url}/rest/v1/access_security_settings?user_id=eq.${encodeURIComponent(userId)}&select=enable_ip_restriction,enable_geo_blocking&limit=1`,
+        { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+      );
+      if (!resp.ok) return null;
+      const linhas = await resp.json();
+      return Array.isArray(linhas) && linhas.length > 0 ? linhas[0] as RegraDeAcesso : null;
+    } catch {
+      return null;
+    }
+  })();
+  regrasDeAcesso.set(userId, consulta);
+  // Cache curto: mudança de política vale em até 30s, e o custo por request fica zero.
+  setTimeout(() => regrasDeAcesso.delete(userId), 30_000);
+  return await consulta;
+}
+
+async function allowlistDoUsuario(userId: string, tabela: "ip_whitelist" | "geo_allowed_countries", coluna: string, fetcher: typeof fetch): Promise<string[]> {
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return [];
+  try {
+    const resp = await fetcher(
+      `${url}/rest/v1/${tabela}?user_id=eq.${encodeURIComponent(userId)}&is_active=eq.true&select=${coluna}`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+    );
+    if (!resp.ok) return [];
+    const linhas = await resp.json();
+    return Array.isArray(linhas) ? linhas.map((l) => String(l[coluna]).toUpperCase()) : [];
+  } catch {
+    return [];
+  }
+}
+
+function mensagemDeRecusa(motivo: string): string {
+  switch (motivo) {
+    case "ip_blocked": return "Acesso negado: este endereco de IP nao esta liberado nesta conta.";
+    case "geo_blocked": return "Acesso negado: acesso fora dos paises liberados nesta conta.";
+    default: return "Nao foi possivel validar a politica de acesso desta conta.";
+  }
+}
+
+function motivoDaRecusa(
+  regras: RegraDeAcesso,
+  ip: string | null,
+  pais: string | null,
+  ips: string[],
+  paises: string[],
+): string | null {
+  if (regras.enable_ip_restriction) {
+    if (!ip) return "ip_indisponivel";
+    if (ips.length > 0 && !ips.includes(ip)) return "ip_blocked";
+  }
+  if (regras.enable_geo_blocking) {
+    if (!pais) return "geo_indisponivel";
+    if (paises.length > 0 && !paises.includes(pais)) return "geo_blocked";
+  }
+  return null;
+}
+
+/**
+ * assertAccessAllowed — devolve null quando o acesso é permitido, ou a
+ * resposta 403 pronta quando a política da conta recusa este IP/país.
+ */
+export async function assertAccessAllowed(userId: string, req: Request): Promise<Response | null> {
+  // Chamada interna (service role) não tem usuário: não é usuário da política.
+  if (userId === SERVICE_ROLE_SENTINEL) return null;
+  const fetcher = globalThis.fetch.bind(globalThis);
+  const regras = await regrasDoUsuario(userId, fetcher);
+  if (!regras || (!regras.enable_ip_restriction && !regras.enable_geo_blocking)) return null;
+
+  const xff = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = xff || req.headers.get("x-real-ip")?.trim() || req.headers.get("cf-connecting-ip")?.trim() || null;
+  const paisBruto = req.headers.get("x-sb-country")?.trim().toUpperCase() ?? "";
+  const pais = /^[A-Z]{2}$/.test(paisBruto) ? paisBruto : null;
+
+  const ips = regras.enable_ip_restriction ? await allowlistDoUsuario(userId, "ip_whitelist", "ip_address", fetcher) : [];
+  const paises = regras.enable_geo_blocking ? await allowlistDoUsuario(userId, "geo_allowed_countries", "country_code", fetcher) : [];
+
+  const motivo = motivoDaRecusa(regras, ip, pais, ips, paises);
+  if (!motivo) return null;
+
+  await logAccessBlocked(userId, req, motivo, ip, pais);
+  return new Response(
+    JSON.stringify({ error: mensagemDeRecusa(motivo), code: "ACCESS_BLOCKED", reason: motivo }),
+    { status: 403, headers: { ...resolveCors(req), "Content-Type": "application/json" } },
+  );
+}
+
+async function logAccessBlocked(userId: string, req: Request, motivo: string, ip: string | null, pais: string | null): Promise<void> {
+  try {
+    const { bestEffortWrite } = await import("./best-effort-write.ts");
+    const { createClient } = await import("npm:@supabase/supabase-js@2");
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const cidade = req.headers.get("x-sb-city")?.slice(0, 100) ?? null;
+    await bestEffortWrite(supabase.from("access_blocked_log").insert({
+      user_id: userId,
+      ip_address: ip,
+      country_code: pais,
+      city: cidade,
+      user_agent: req.headers.get("user-agent")?.slice(0, 512) ?? null,
+      attempted_endpoint: new URL(req.url).pathname.slice(0, 200),
+      block_reason: motivo,
+      reason: motivo,
+    }), "access blocked log error:");
+  } catch { /* log de bloqueio é best effort */ }
+}
+
 export async function withAuthOrServiceRole(req: Request): Promise<string | Response> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
@@ -247,11 +374,15 @@ export async function withAuthOrServiceRole(req: Request): Promise<string | Resp
     return SERVICE_ROLE_SENTINEL;
   }
 
+  let userId: string;
   try {
-    return await authenticateRequest(req);
+    userId = await authenticateRequest(req);
   } catch {
     return jsonError("Unauthorized", 401, req);
   }
+  // SEGU-063: politica de IP/pais da conta vale para toda escrita autenticada,
+  // nao so para o espelho do navegador (validate-access).
+  return (await assertAccessAllowed(userId, req)) ?? userId;
 }
 
 /**
