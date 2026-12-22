@@ -15199,6 +15199,9 @@
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/_shared/queue-claim.ts"
   ],
+  "supabase/functions/nurturing-runner/pausa_test.ts": [
+   "supabase/functions/nurturing-runner/index.ts"
+  ],
   "supabase/functions/objection-context-summary/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
+  "sha": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-21 22:32 UTC",
-  "files_total": 5141,
-  "code_files": 4609,
-  "code_lines": 644697
+  "generated_at": "2026-12-22 00:42 UTC",
+  "files_total": 5142,
+  "code_files": 4610,
+  "code_lines": 644779
  },
  "version": "1.3.2",
- "facts_hash": "9440f23645880f93",
+ "facts_hash": "fa3f4a1e408145fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1552,
    ".tsx": 1503,
-   ".ts": 1328,
+   ".ts": 1329,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -205919,8 +205919,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 261,
-   "lines": 40580,
+   "files": 262,
+   "lines": 40662,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -273379,6 +273379,18 @@
     "field": "status",
     "value": "active",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/nurturing-runner/pausa_test.ts",
+    "field": "status",
+    "value": "paused",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/nurturing-runner/pausa_test.ts",
+    "field": "status",
+    "value": "paused",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/objection-context-summary/index.ts",
@@ -355337,6 +355349,7 @@
       "compara:src/pages/MarketingHub.tsx",
       "escreve:supabase/functions/_shared/automation-runner_test.ts",
       "escreve:supabase/functions/nurturing-runner/index.ts",
+      "escreve:supabase/functions/nurturing-runner/pausa_test.ts",
       "escreve:supabase/functions/sequence-processor/index.ts",
       "filtra:src/hooks/useSequences.ts"
      ],
@@ -476435,7 +476448,7 @@
   },
   "supabase/functions/_shared/edge-types-contract_test.ts": {
    "path": "supabase/functions/_shared/edge-types-contract_test.ts",
-   "lines": 378,
+   "lines": 383,
    "errors": [
     "Consulta inesperada: ${table}",
     "Simulação de indisponibilidade"
@@ -485409,8 +485422,16 @@
   },
   "supabase/functions/nurturing-runner/index.ts": {
    "path": "supabase/functions/nurturing-runner/index.ts",
-   "lines": 461,
+   "lines": 480,
+   "exports": [
+    "function ehFalhaDeConfirmacao",
+    "function pausarExecucoes"
+   ],
    "tables": [
+    {
+     "table": "nurturing_executions",
+     "op": "update"
+    },
     {
      "table": "nurturing_executions",
      "op": "select"
@@ -485438,10 +485459,6 @@
     {
      "table": "nurturing_executions",
      "op": "update"
-    },
-    {
-     "table": "nurturing_executions",
-     "op": "upsert"
     },
     {
      "table": "nurturing_executions",
@@ -485565,6 +485582,22 @@
     "100"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/nurturing-runner/pausa_test.ts": {
+   "path": "supabase/functions/nurturing-runner/pausa_test.ts",
+   "lines": 58,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "paused",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "paused",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/objection-context-summary/index.ts": {
    "path": "supabase/functions/objection-context-summary/index.ts",
@@ -497122,10 +497155,22 @@
   }
  },
  "git": {
-  "sha": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
+  "sha": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "90d3ef6",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/edge-types-contract_test.ts",
+     "supabase/functions/nurturing-runner/index.ts",
+     "supabase/functions/nurturing-runner/pausa_test.ts"
+    ]
+   },
    {
     "sha": "6804d38",
     "date": "2026-12-21",
@@ -497576,59 +497621,15 @@
      "src/hooks/__tests__/unifiedNotifications.test.tsx",
      "src/hooks/useUnifiedNotifications.ts"
     ]
-   },
-   {
-    "sha": "c6715e1",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore: remove código morto sem consumidor (lead-score antigo, closingScore e 34 exports) (#900)",
-    "files": [
-     "scripts/docs/citacoes-baseline.json",
-     "scripts/orphan-modules-baseline.json",
-     "src/components/celebrations/MiniCelebration.tsx",
-     "src/components/contact-detail/ContactIntelligenceTab.tsx",
-     "src/components/feedback/ErrorBoundary.tsx",
-     "src/components/feedback/ErrorState.tsx",
-     "src/components/feedback/index.ts",
-     "src/components/inline-edit/InlineEdit.tsx",
-     "src/components/intel/RecentSnapshotsPanel.tsx",
-     "src/components/keyboard/KeyboardShortcutsDialogEnhanced.tsx",
-     "src/components/layout/Header.tsx",
-     "src/components/lead-score/LeadScoreBadge.tsx",
-     "src/components/lead-score/LeadScoreCard.tsx",
-     "src/components/lead-score/LeadScoreWidget.tsx",
-     "src/components/micro-interactions/AnimatedCounter.tsx",
-     "src/components/micro-interactions/MorphingNumber.tsx",
-     "src/components/micro-interactions/index.ts",
-     "src/components/navigation/NavigationPatterns.tsx",
-     "src/components/navigation/PrefetchLink.tsx",
-     "src/components/neuromarketing/NeuroTooltipSystem.tsx",
-     "src/components/neuromarketing/index.ts",
-     "src/components/quick-actions/FloatingQuickActions.tsx",
-     "src/domain/closingScore.ts",
-     "src/hooks/useCompanyProfileAnalytics.ts",
-     "src/hooks/useDebounce.ts",
-     "src/hooks/useFuzzySearch.ts",
-     "src/hooks/useInteligenciaRelacionamento.ts",
-     "src/hooks/useInteractionsRpc.ts",
-     "src/hooks/useKeyboardShortcutsEnhanced.ts",
-     "src/hooks/useLeadScore.ts",
-     "src/hooks/useModelosDeGatilho.ts",
-     "src/hooks/usePipeline.ts",
-     "src/hooks/useSavedFilters.ts",
-     "src/lib/__tests__/closing-score-logic.test.ts",
-     "src/lib/errorReporting.auth.test.ts",
-     "src/lib/errorReporting.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    ".github/workflows/ci.yml",
     3
    ],
    [
-    "scripts/docs/citacoes-baseline.json",
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     3
    ],
    [
@@ -497641,10 +497642,6 @@
    ],
    [
     "package.json",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -497701,6 +497698,10 @@
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+    2
+   ],
+   [
+    "scripts/docs/citacoes-baseline.json",
     2
    ]
   ]

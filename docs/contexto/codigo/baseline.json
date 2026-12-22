@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6804d38c6b6afe7f537a8d0b1116a46586e16b97",
+  "commit": "90d3ef6b9cc3857f30a8f4dd61a711cb92188c17",
   "branch": "main",
-  "data_commit": "2026-12-21T19:31:03-03:00",
+  "data_commit": "2026-12-21T20:54:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "90d3ef6",
+    "data": "2026-12-21",
+    "assunto": "fix(nurturing): pausa reconhece falha sem acento e preserva o contexto (MARK-028) (#923)"
+   },
    {
     "sha": "6804d38",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "4610278",
     "data": "2026-12-17",
     "assunto": "fix(ia): troca o modelo retirado do OpenRouter e centraliza o padrão (#902)"
-   },
-   {
-    "sha": "8d7ff66",
-    "data": "2026-12-17",
-    "assunto": "docs: relatório da auditoria de código órfão em src/ (17/12/2026) (#908)"
    }
   ],
-  "arquivos_mudados_7d": 353,
+  "arquivos_mudados_7d": 356,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -192,14 +192,14 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 42
+    "pasta": "src/components/triggers",
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,10 +218,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 11
    },
@@ -234,7 +230,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 10
    },
    {
@@ -242,7 +238,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 9
    },
    {
@@ -258,7 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 8
    },
    {
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/pageTitles.ts",
+    "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5035,
-  "arquivos_codigo": 3061,
-  "linhas_codigo": 530283,
+  "arquivos_total": 5036,
+  "arquivos_codigo": 3062,
+  "linhas_codigo": 530365,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -743,8 +743,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 261,
-   "linhas": 40580
+   "arquivos": 262,
+   "linhas": 40662
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -2907,8 +2907,8 @@
   {
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
-   "arquivos": 1,
-   "linhas": 461,
+   "arquivos": 2,
+   "linhas": 538,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
