@@ -14,6 +14,48 @@ const PALAVRAS_PROIBIDAS =
 const OPERADORES_DE_CONJUNTO = /\b(UNION|INTERSECT|EXCEPT)\b/i;
 const SCHEMAS_DO_SISTEMA = /\b(auth\.|pg_|information_schema|supabase_)/i;
 
+/** Tabelas que o assistente pode ler (CRM por usuario + integracoes globais de admin). */
+export const TABELAS_PERMITIDAS = [
+  "contacts",
+  "companies",
+  "interactions",
+  "deals",
+  "tasks",
+  "connection_configs",
+  "connection_test_logs",
+  "incoming_webhooks",
+  "incoming_webhook_logs",
+  "connection_quotas",
+  "connection_anomalies",
+  "mcp_tool_calls",
+] as const;
+
+/** Tabelas globais (integracao) — leitura restrita a admin, sem filtro de user_id. */
+const TABELAS_DE_INTEGRACAO_BASE: readonly string[] = TABELAS_PERMITIDAS.slice(5);
+export const TABELAS_DE_INTEGRACAO: readonly string[] = TABELAS_DE_INTEGRACAO_BASE;
+
+function escaparRegex(texto: string): string {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Nomes de tabela citados na consulta (depois de FROM/JOIN e nas colunas qualificadas
+ * `tabela.coluna`). O guard precisa disso para barrar tabela fora da allowlist: o SQL
+ * roda sem RLS, entao qualquer tabela nao mapeada vira leitura de dado de terceiros.
+ */
+export function tabelasCitadas(sql: string): string[] {
+  const semLiterais = sql.replace(/'(?:[^']|'')*'/g, "''");
+  const nomes = new Set<string>();
+  for (const m of semLiterais.matchAll(/\b(?:from|join)\s+(?:"?public"?\.)?"?([a-z_][a-z0-9_]*)"?/gi)) {
+    nomes.add(m[1].toLowerCase());
+  }
+  for (const m of semLiterais.matchAll(/\b([a-z_][a-z0-9_]*)\.[a-z_][a-z0-9_]*/gi)) {
+    if (/^(public|extensions|storage|realtime|vault|graphql|graphql_public)$/i.test(m[1])) continue;
+    nomes.add(m[1].toLowerCase());
+  }
+  return [...nomes];
+}
+
 /** Conta ocorrencias do token SELECT fora de literais. */
 function contarSelects(sql: string): number {
   return (sql.match(/\bselect\b/gi) ?? []).length;
@@ -77,6 +119,11 @@ export function validarSqlGerado(
   }
   if (OPERADORES_DE_CONJUNTO.test(sql)) {
     return { ok: false, motivo: "Consulta inválida: UNION/INTERSECT/EXCEPT não são permitidos.", status: 403 };
+  }
+  for (const tabela of tabelasCitadas(sql)) {
+    if (!(TABELAS_PERMITIDAS as readonly string[]).includes(tabela)) {
+      return { ok: false, motivo: "Consulta não permitida: tabela fora do escopo do assistente.", status: 403 };
+    }
   }
 
   if (!opcoes.exigirFiltroDeUsuario) return { ok: true };

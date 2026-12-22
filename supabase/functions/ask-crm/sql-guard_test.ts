@@ -1,5 +1,11 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { validarSqlGerado, temOrNoNivelPrincipal } from "./sql-guard.ts";
+import {
+  validarSqlGerado,
+  temOrNoNivelPrincipal,
+  tabelasCitadas,
+  TABELAS_PERMITIDAS,
+  TABELAS_DE_INTEGRACAO,
+} from "./sql-guard.ts";
 
 const EU = "11111111-1111-1111-1111-111111111111";
 const OUTRO = "22222222-2222-2222-2222-222222222222";
@@ -72,4 +78,35 @@ Deno.test("temOrNoNivelPrincipal ignora OR dentro de literal", () => {
   assertEquals(temOrNoNivelPrincipal("SELECT * FROM contacts WHERE name = 'a or b'"), false);
   assertEquals(temOrNoNivelPrincipal("SELECT * FROM contacts WHERE a = 1 OR b = 2"), true);
   assertEquals(temOrNoNivelPrincipal("SELECT * FROM orders WHERE order_id = 1"), false);
+});
+
+Deno.test("INFR-034: recusa tabela fora da allowlist", () => {
+  recusa(`SELECT email FROM auth_users WHERE user_id = '${EU}' LIMIT 20`);
+  // a tabela proibida aparece mesmo sem FROM: em coluna qualificada
+  recusa(`SELECT user_roles.role, name FROM contacts WHERE user_id = '${EU}' LIMIT 20`);
+  recusa(`SELECT p.name FROM contacts c JOIN profiles p ON p.user_id = c.user_id WHERE c.user_id = '${EU}' LIMIT 20`);
+  assertEquals(
+    recusa(`SELECT * FROM webhook_secrets WHERE user_id = '${EU}' LIMIT 20`),
+    "Consulta não permitida: tabela fora do escopo do assistente.",
+  );
+});
+
+Deno.test("INFR-034: continua aceitando todas as tabelas da allowlist", () => {
+  for (const tabela of TABELAS_PERMITIDAS) {
+    const integracao = TABELAS_DE_INTEGRACAO.includes(tabela);
+    const sql = integracao
+      ? `SELECT name FROM ${tabela} LIMIT 20`
+      : `SELECT name FROM public.${tabela} WHERE user_id = '${EU}' LIMIT 20`;
+    const r = validarSqlGerado(sql, { userId: EU, exigirFiltroDeUsuario: !integracao });
+    assertEquals(r.ok, true, `deveria aceitar ${tabela}`);
+  }
+});
+
+Deno.test("INFR-034: nome de tabela citado dentro de literal nao conta", () => {
+  const r = validarSqlGerado(
+    `SELECT name FROM contacts WHERE user_id = '${EU}' AND name = 'profiles' LIMIT 20`,
+    opcoes,
+  );
+  assertEquals(r.ok, true);
+  assertEquals(tabelasCitadas(`SELECT name FROM contacts WHERE note = 'from secrets' LIMIT 20`), ["contacts"]);
 });
