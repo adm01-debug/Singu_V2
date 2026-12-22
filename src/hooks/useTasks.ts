@@ -309,14 +309,10 @@ export function useReopenTask() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (taskId: string) => {
-      const { data, error } = await callExternalRpc('reopen_task', { p_task_id: taskId });
-      if (error) {
-        // Fallback: update direto na tabela
-        const { updateExternalData } = await import('@/lib/externalData');
-        const res = await updateExternalData('tasks', taskId, { status: 'pending', completed_at: null });
-        if (res.error) throw res.error;
-        return res.data;
-      }
+      // reopen_task vive no banco do app; pelo proxy externo o PostgREST nao a lista
+      // (supabase/functions/external-data/tables.ts) e o fallback so trocava o status.
+      const { data, error } = await supabase.rpc('reopen_task', { p_task_id: taskId });
+      if (error) throw error;
       return data;
     },
     onSuccess: () => toast.success('Tarefa reaberta'),
