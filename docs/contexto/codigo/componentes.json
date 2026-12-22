@@ -20809,10 +20809,11 @@
     "MarketingHub"
    ],
    "export_default": "MarketingHub",
-   "linhas": 625,
+   "linhas": 647,
    "dominio": "pages",
    "hooks_locais": [
     "useAttribution",
+    "useDealsForAttribution",
     "useForms",
     "useHandoffMQL",
     "useLeadMagnets",

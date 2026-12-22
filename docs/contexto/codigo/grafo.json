@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2559,
- "arestas": 11186,
+ "nos": 2563,
+ "arestas": 11198,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "src/types/index.ts",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",

@@ -1260,14 +1260,17 @@
    "arquivo": "src/hooks/useAttribution.ts",
    "hooks_exportados": [
     "useAttribution",
+    "useDealsForAttribution",
     "useRecordTouchpoint",
     "useServerAttribution",
     "useTouchpoints"
    ],
-   "linhas": 107,
+   "linhas": 152,
    "dominio": "hooks",
    "tabelas": [
-    "attribution_touchpoints"
+    "attribution_touchpoints",
+    "contacts",
+    "deals"
    ],
    "rpcs": [
     "compute_attribution"

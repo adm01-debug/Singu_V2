@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1331,
+ "migrations": 1335,
  "seeds": [],
  "avisos": [
   "4899 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -641,6 +641,7 @@
   "claim_behavioral_profile_retry",
   "claim_behavioral_profile_sla",
   "claim_behavioral_profile_sla_batch",
+  "claim_evolution_webhook_dlq_batch",
   "claim_regen_batch",
   "claim_validation_batch",
   "claim_webhook_dlq_batch",
@@ -788,6 +789,7 @@
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
   "eventos_reservar_lote",
+  "evolution_webhook_dlq_touch_updated_at",
   "exec_sql",
   "execute_automation_v2",
   "execute_readonly_query",
@@ -1576,6 +1578,7 @@
   "is_valid_cpf",
   "is_valid_email",
   "landing_page_submissions_link_contact",
+  "landing_page_submissions_touchpoint",
   "list_automation_rules",
   "list_companies_by_region",
   "list_companies_by_value_range",
@@ -3202,6 +3205,13 @@
    "funcao": "trg_evento_inbox_processar"
   },
   {
+   "nome": "evolution_webhook_dlq_touch",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "evolution_webhook_dlq",
+   "funcao": "evolution_webhook_dlq_touch_updated_at"
+  },
+  {
    "nome": "feature_flags_updated_at",
    "quando": "before",
    "evento": "update",
@@ -3424,6 +3434,13 @@
    "evento": "insert",
    "tabela": "landing_page_submissions",
    "funcao": "landing_page_submissions_link_contact"
+  },
+  {
+   "nome": "trg_landing_page_submissions_touchpoint",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "landing_page_submissions",
+   "funcao": "landing_page_submissions_touchpoint"
   },
   {
    "nome": "set_landing_pages_updated_at",
@@ -4728,6 +4745,12 @@
    "chama_edge": "process-behavioral-regen-queue"
   },
   {
+   "nome": "singu-edge-process-evolution-dlq",
+   "agenda": "3-59/5 * * * *",
+   "migration": "20261222120000_fila_ingestao_evolution_dlq.sql",
+   "chama_edge": "process-evolution-dlq"
+  },
+  {
    "nome": "singu-edge-process-webhook-dlq",
    "agenda": "1-59/5 * * * *",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
@@ -4750,6 +4773,12 @@
    "agenda": "0 */4 * * *",
    "migration": "20261204004500_cron_smart_notify_canonico.sql",
    "chama_edge": "smart-notify"
+  },
+  {
+   "nome": "singu-edge-sync-product-catalog",
+   "agenda": "17 5 * * *",
+   "migration": "20261217210000_cron_sync_product_catalog.sql",
+   "chama_edge": "sync-product-catalog"
   },
   {
    "nome": "singu-edge-template-success-notifications",
@@ -8455,7 +8484,14 @@
     },
     "max_calls": {
      "tipo": "integer",
-     "nn": true,
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "max_calls_per_user_day": {
+     "tipo": "integer",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -8605,6 +8641,11 @@
     {
      "nome": "idx_ai_gateway_metrics_fn_created",
      "colunas": "function_name, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_ai_gateway_metrics_user_created",
+     "colunas": "user_id, created_at DESC",
      "unico": false
     }
    ],
@@ -10226,7 +10267,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "sequence-processor"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -28821,7 +28864,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 74,
+   "usada_no_front": 75,
    "usada_em_edges": [
     "_shared",
     "ai-assistant",
@@ -36808,7 +36851,7 @@
      "closed_at"
     ]
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "abm-account-scorer",
     "comissoes-gestao",
@@ -43223,6 +43266,169 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "evolution_webhook_dlq": {
+   "colunas": {
+    "attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "claimed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dedupe_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "instance_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lease_expires_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "max_attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "5",
+     "ref": null
+    },
+    "next_retry_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'webhook'",
+     "ref": null
+    },
+    "payload": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolved_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth.users"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins leem a fila de ingestao da Evolution",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "evolution_webhook_dlq_dedupe_uidx",
+     "colunas": "dedupe_key",
+     "unico": true
+    },
+    {
+     "nome": "evolution_webhook_dlq_fila_idx",
+     "colunas": "status, next_retry_at",
+     "unico": false
+    },
+    {
+     "nome": "evolution_webhook_dlq_instancia_idx",
+     "colunas": "instance_name",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->auth.users"
+   ],
+   "criada_em": "20261222120000_fila_ingestao_evolution_dlq.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "evolution-webhook",
+    "process-evolution-dlq"
+   ],
+   "triggers": [
+    "evolution_webhook_dlq_touch"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "external_data_audit_log": {
    "colunas": {
@@ -50357,7 +50563,8 @@
    "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
-    "trg_landing_page_submissions_link_contact"
+    "trg_landing_page_submissions_link_contact",
+    "trg_landing_page_submissions_touchpoint"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -94528,11 +94735,6 @@
    "usada_em": 1
   },
   {
-   "nome": "check_ai_gateway_budget",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "check_contact_health_alerts",
    "definida": true,
    "usada_em": 1
@@ -94549,6 +94751,11 @@
   },
   {
    "nome": "claim_behavioral_profile_sla_batch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "claim_evolution_webhook_dlq_batch",
    "definida": true,
    "usada_em": 1
   },

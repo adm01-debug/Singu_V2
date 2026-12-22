@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2859)",
-   "SQL (1560)",
+   "TypeScript (2863)",
+   "SQL (1564)",
    "Markdown (198)",
    "Shell (155)",
    "JavaScript (150)",
@@ -1655,6 +1655,7 @@
    "mql-evaluator",
    "nurturing-runner",
    "process-behavioral-regen-queue",
+   "process-evolution-dlq",
    "process-webhook-dlq",
    "relatorios-agendados",
    "retry-behavioral-profile",
@@ -1728,6 +1729,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 4
+   },
+   {
     "papel": "decision_maker",
     "ocorrencias": 4
    },
@@ -1738,6 +1743,14 @@
    {
     "papel": "manager",
     "ocorrencias": 4
+   },
+   {
+    "papel": "service_role",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "anon",
+    "ocorrencias": 3
    },
    {
     "papel": "main",
@@ -1758,10 +1771,6 @@
    {
     "papel": "radiogroup",
     "ocorrencias": 3
-   },
-   {
-    "papel": "authenticated",
-    "ocorrencias": 2
    },
    {
     "papel": "closer",
@@ -1800,15 +1809,7 @@
     "ocorrencias": 2
    },
    {
-    "papel": "service_role",
-    "ocorrencias": 2
-   },
-   {
     "papel": "a",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "anon",
     "ocorrencias": 1
    },
    {

@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33d218ebb04e834a3608f738ec13889ef6b59631",
+  "commit": "8d9d825a05c3c61d1f4ad0d6f01cf1c5c0c7f3cc",
   "branch": "main",
-  "data_commit": "2026-12-22T20:21:10-03:00",
+  "data_commit": "2026-12-22T20:27:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d9d825",
+    "data": "2026-12-22",
+    "assunto": "ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)"
+   },
+   {
+    "sha": "4f82ce0",
+    "data": "2026-12-22",
+    "assunto": "fix(edge): evita interacao duplicada em reenvio simultaneo da Evolution (EDGE-053) (#964)"
+   },
+   {
+    "sha": "6cd5bb9",
+    "data": "2026-12-22",
+    "assunto": "feat(edge): fila de reprocessamento (DLQ) do webhook da Evolution (EDGE-190) (#988)"
+   },
+   {
+    "sha": "6118e9c",
+    "data": "2026-12-22",
+    "assunto": "feat(ia): teto diario de IA por usuario em todas as edges de IA (IA_I-107) (#989)"
+   },
+   {
+    "sha": "43f44e9",
+    "data": "2026-12-22",
+    "assunto": "feat(marketing): atribuicao multi-touch sem UUID digitado (MARK-063) (#990)"
+   },
    {
     "sha": "33d218e",
     "data": "2026-12-22",
@@ -106,34 +131,9 @@
     "sha": "baa478c",
     "data": "2026-12-22",
     "assunto": "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)"
-   },
-   {
-    "sha": "74912f5",
-    "data": "2026-12-22",
-    "assunto": "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)"
-   },
-   {
-    "sha": "6cffa81",
-    "data": "2026-12-22",
-    "assunto": "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)"
-   },
-   {
-    "sha": "c500afe",
-    "data": "2026-12-22",
-    "assunto": "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)"
-   },
-   {
-    "sha": "b87606c",
-    "data": "2026-12-22",
-    "assunto": "chore(bitrix): retira bitrix24 do CHECK de connection_configs (FNC-007) (#951)"
-   },
-   {
-    "sha": "4cbc48b",
-    "data": "2026-12-22",
-    "assunto": "feat(marketing): formulario publico inscreve o contato no fluxo de nutricao (MARK-044) (#952)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 454,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 165
+    "mudancas": 173
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "src/components/ui",
@@ -199,27 +199,27 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 25
-   },
-   {
-    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 16
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
+    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -282,7 +282,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/ask-crm/index.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5073,
-  "arquivos_codigo": 3089,
-  "linhas_codigo": 535467,
+  "arquivos_total": 5081,
+  "arquivos_codigo": 3093,
+  "linhas_codigo": 536488,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -320,10 +320,10 @@
   "modulos": 178,
   "componentes": 1296,
   "hooks": 525,
-  "edge_functions": 121,
-  "tabelas": 596,
-  "migrations": 1331,
-  "cron_jobs": 66,
+  "edge_functions": 122,
+  "tabelas": 597,
+  "migrations": 1335,
+  "cron_jobs": 68,
   "testes": 533,
   "workflows": 14,
   "scripts": 354,
@@ -712,7 +712,7 @@
   },
   "src/hooks": {
    "arquivos": 697,
-   "linhas": 89789
+   "linhas": 89834
   },
   "src/integrations": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 212,
-   "linhas": 39405
+   "linhas": 39427
   },
   "src/store": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 7914
   },
   "supabase/functions": {
-   "arquivos": 271,
-   "linhas": 43589
+   "arquivos": 275,
+   "linhas": 44543
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -897,16 +897,16 @@
    "linhas": 653
   },
   {
+   "arquivo": "src/pages/MarketingHub.tsx",
+   "linhas": 647
+  },
+  {
+   "arquivo": "supabase/functions/sequence-processor/index.ts",
+   "linhas": 646
+  },
+  {
    "arquivo": "supabase/functions/_shared/automation-runner_test.ts",
    "linhas": 640
-  },
-  {
-   "arquivo": "src/components/search/GlobalSearch.tsx",
-   "linhas": 637
-  },
-  {
-   "arquivo": "src/components/forms/InteractionForm.tsx",
-   "linhas": 635
   }
  ],
  "qualidade": {

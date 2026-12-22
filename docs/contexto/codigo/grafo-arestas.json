@@ -14650,8 +14650,15 @@
    "supabase/functions/_shared/edge-test-harness.ts",
    "supabase/functions/evolution-webhook/payload.ts"
   ],
+  "supabase/functions/_shared/evolution-dlq-contract_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts",
+   "supabase/functions/evolution-webhook/dlq.ts"
+  ],
   "supabase/functions/_shared/evolution-ownership-contract_test.ts": [
    "supabase/functions/_shared/edge-test-harness.ts"
+  ],
+  "supabase/functions/_shared/fetch-utils.ts": [
+   "supabase/functions/_shared/aiGatewayBudget.ts"
   ],
   "supabase/functions/_shared/fetch-utils_test.ts": [
    "supabase/functions/_shared/fetch-utils.ts"
@@ -15059,6 +15066,14 @@
    "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/evolution-webhook/dispatch.ts": [
+   "supabase/functions/evolution-webhook/events.ts",
+   "supabase/functions/evolution-webhook/helpers.ts",
+   "supabase/functions/evolution-webhook/messages.ts"
+  ],
+  "supabase/functions/evolution-webhook/dlq.ts": [
+   "supabase/functions/evolution-webhook/helpers.ts"
+  ],
   "supabase/functions/evolution-webhook/events.ts": [
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/evolution-webhook/helpers.ts",
@@ -15068,9 +15083,9 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts",
-   "supabase/functions/evolution-webhook/events.ts",
-   "supabase/functions/evolution-webhook/helpers.ts",
-   "supabase/functions/evolution-webhook/messages.ts"
+   "supabase/functions/evolution-webhook/dispatch.ts",
+   "supabase/functions/evolution-webhook/dlq.ts",
+   "supabase/functions/evolution-webhook/helpers.ts"
   ],
   "supabase/functions/evolution-webhook/messages.ts": [
    "supabase/functions/_shared/best-effort-write.ts",
@@ -15303,6 +15318,13 @@
   "supabase/functions/process-behavioral-regen-queue/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
+  ],
+  "supabase/functions/process-evolution-dlq/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/validate.ts",
+   "supabase/functions/evolution-webhook/dispatch.ts",
+   "supabase/functions/evolution-webhook/helpers.ts"
   ],
   "supabase/functions/process-webhook-dlq/dlq-destino_test.ts": [
    "supabase/functions/process-webhook-dlq/destino.ts"

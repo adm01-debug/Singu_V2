@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 121,
+ "total": 122,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -31,6 +31,7 @@
   "mql-evaluator",
   "nurturing-runner",
   "process-behavioral-regen-queue",
+  "process-evolution-dlq",
   "process-webhook-dlq",
   "relatorios-agendados",
   "retry-behavioral-profile",
@@ -82,6 +83,7 @@
   "supabase/functions/_shared/email-verify.ts",
   "supabase/functions/_shared/email-verify_test.ts",
   "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+  "supabase/functions/_shared/evolution-dlq-contract_test.ts",
   "supabase/functions/_shared/evolution-ownership-contract_test.ts",
   "supabase/functions/_shared/fetch-utils.ts",
   "supabase/functions/_shared/fetch-utils_test.ts",
@@ -1843,8 +1845,8 @@
   {
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
-   "arquivos": 5,
-   "linhas": 802,
+   "arquivos": 7,
+   "linhas": 905,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1852,6 +1854,7 @@
    "tabelas": [
     "call_logs",
     "contacts",
+    "evolution_webhook_dlq",
     "interactions",
     "whatsapp_ingestion_logs",
     "whatsapp_instances",
@@ -3178,6 +3181,40 @@
    "testes": 0
   },
   {
+   "nome": "process-evolution-dlq",
+   "entrada": "supabase/functions/process-evolution-dlq/index.ts",
+   "arquivos": 1,
+   "linhas": 162,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "evolution_webhook_dlq"
+   ],
+   "rpcs": [
+    "claim_evolution_webhook_dlq_batch"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
    "arquivos": 3,
@@ -3578,12 +3615,13 @@
    "nome": "sequence-processor",
    "entrada": "supabase/functions/sequence-processor/index.ts",
    "arquivos": 1,
-   "linhas": 589,
+   "linhas": 646,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "attribution_touchpoints",
     "contacts",
     "sequence_email_reservations",
     "sequence_enrollments",
@@ -3983,7 +4021,7 @@
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },

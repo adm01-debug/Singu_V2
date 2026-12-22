@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33d218ebb04e834a3608f738ec13889ef6b59631",
+  "sha": "8d9d825a05c3c61d1f4ad0d6f01cf1c5c0c7f3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-22 23:25 UTC",
-  "files_total": 5179,
-  "code_files": 4645,
-  "code_lines": 651178
+  "generated_at": "2026-12-22 23:33 UTC",
+  "files_total": 5187,
+  "code_files": 4653,
+  "code_lines": 652549
  },
  "version": "1.3.2",
- "facts_hash": "76617680f5174272",
+ "facts_hash": "3cfcc0860e5e7303",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1560,
+   ".sql": 1564,
    ".tsx": 1514,
-   ".ts": 1345,
+   ".ts": 1349,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -312,6 +312,7 @@
     "nurturing-runner",
     "process-behavioral-regen-queue",
     "dual-write-proxy",
+    "process-evolution-dlq",
     "process-webhook-dlq",
     "relatorios-agendados",
     "retry-behavioral-profile",
@@ -49031,7 +49032,7 @@
      },
      {
       "name": "max_calls",
-      "type": "integer NOT NULL CHECK (max_calls > 0)",
+      "type": "integer CHECK (max_calls > 0)",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql"
@@ -49056,6 +49057,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql"
+     },
+     {
+      "name": "max_calls_per_user_day",
+      "type": "integer CHECK (max_calls_per_user_day IS NULL OR max_calls_per_user_day > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
      }
     ],
     "constraints": [],
@@ -57613,6 +57621,137 @@
     "constraints": [],
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
     "comment": "Funil de entrada: papel e empresa de cada contato que chegou sozinho pelo Zapp ou Hello.",
+    "origin": "migration"
+   },
+   "evolution_webhook_dlq": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "event",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "instance_name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "UUID REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "dedupe_key",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "payload",
+      "type": "JSONB NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "origem",
+      "type": "TEXT NOT NULL DEFAULT 'webhook'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "attempts",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "max_attempts",
+      "type": "INTEGER NOT NULL DEFAULT 5",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "next_retry_at",
+      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "status",
+      "type": "TEXT NOT NULL DEFAULT 'pending'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "last_error",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "claimed_by",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "lease_expires_at",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "resolved_at",
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT evolution_webhook_dlq_status_check CHECK (status IN ('pending', 'processing', 'succeeded', 'failed', 'abandoned'))",
+     "CONSTRAINT evolution_webhook_dlq_event_check CHECK (event IN ('messages.upsert', 'messages.update', 'connection.update', 'contacts.upsert', 'presence.update', 'call', 'send.message'))",
+     "CONSTRAINT evolution_webhook_dlq_attempts_check CHECK (attempts >= 0 AND max_attempts BETWEEN 1 AND 20)"
+    ],
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+    "comment": "EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -74017,6 +74156,16 @@
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
+    "name": "Admins leem a fila de ingestao da Evolution",
+    "table": "evolution_webhook_dlq",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -77428,6 +77577,15 @@
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
+    "name": "trg_landing_page_submissions_touchpoint",
+    "when": "AFTER INSERT",
+    "table": "landing_page_submissions",
+    "function": "landing_page_submissions_touchpoint",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql"
+   },
+   {
     "name": "trg_form_submissions_inscreve_nurturing",
     "when": "AFTER INSERT",
     "table": "form_submissions",
@@ -77435,6 +77593,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "name": "evolution_webhook_dlq_touch",
+    "when": "BEFORE UPDATE",
+    "table": "evolution_webhook_dlq",
+    "function": "evolution_webhook_dlq_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -85273,24 +85440,6 @@
     "raises": [],
     "tables": [
      "user_roles"
-    ]
-   },
-   "check_ai_gateway_budget": {
-    "args": "_function_name text",
-    "returns": "TABLE (allowed boolean, used integer, max_calls integer, window_minutes integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cfg public.ai_gateway_budget%ROWTYPE; usado integer; BEGIN IF _function_name IS NULL OR btrim(_function_name) = '' THEN RAISE EXCEPTION 'check_ai_gateway_budget: function_name obrigatorio'; END IF; SELECT * INTO cfg FROM public.ai_gateway_budget b WHERE b.function_name = _function_name; IF NOT FOUND OR NOT cfg.enabled THEN RETURN QUERY SELECT true, 0, NULL::integer, NULL::integer; RETURN; END IF; SELECT count(*)::integer INTO usado FROM public.ai_gateway_metrics m WHERE m.function_name = _function_name AND m.status IN ('success', 'error', 'rate_limited', 'timeout') AND m.created_at >= now() - make_interval(mins => cfg.window_minutes); RETURN QUERY SELECT usado < cfg.max_calls, usado, …",
-    "raises": [
-     "check_ai_gateway_budget: function_name obrigatorio"
-    ],
-    "tables": [
-     "ai_gateway_budget",
-     "ai_gateway_metrics",
-     "cfg",
-     "usado"
     ]
    },
    "rate_limit_hit": {
@@ -101696,6 +101845,20 @@
      "cadastro_triagem"
     ]
    },
+   "landing_page_submissions_touchpoint": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.attribution_touchpoints ( user_id, contact_id, touchpoint_type, source, medium, campaign, page_url, metadata ) VALUES ( NEW.user_id, COALESCE(NEW.contact_id, ( SELECT s.contact_id FROM public.landing_page_submissions s WHERE s.id = NEW.id )), 'referral', COALESCE(NULLIF(btrim(NEW.utm_source), ''), 'landing_page'), NEW.utm_medium, NEW.utm_campaign, 'landing_page:' || NEW.landing_page_id::text, jsonb_build_object( 'landing_page_id', NEW.landing_page_id, 'submission_id', NEW.id, 'email', NEW.email, 'phone', NEW.phone ) ); RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "attribution_touchpoints",
+     "landing_page_submissions"
+    ]
+   },
    "form_submissions_inscreve_nurturing": {
     "args": "",
     "returns": "TRIGGER",
@@ -101715,6 +101878,53 @@
      "nurturing_enrollments",
      "nurturing_executions",
      "nurturing_workflows"
+    ]
+   },
+   "check_ai_gateway_budget": {
+    "args": "_function_name text, _user_id uuid DEFAULT NULL",
+    "returns": "TABLE (\n  allowed boolean,\n  used integer,\n  max_calls integer,\n  window_minutes integer,\n  user_used integer,\n  max_calls_per_user_day integer,\n  blocked_by text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cfg public.ai_gateway_budget%ROWTYPE; global_cfg public.ai_gateway_budget%ROWTYPE; tem_cfg boolean; tem_global boolean; v_usado integer := 0; v_usado_u integer := 0; v_lim_u integer; v_ok boolean := true; v_bloqueio text; v_inicio timestamptz; BEGIN IF _function_name IS NULL OR btrim(_function_name) = '' THEN RAISE EXCEPTION 'check_ai_gateway_budget: function_name obrigatorio'; END IF; SELECT * INTO cfg FROM public.ai_gateway_budget b WHERE b.function_name = _function_name; tem_cfg := FOUND AND cfg.enabled; SELECT * INTO global_cfg FROM public.ai_gateway_budget b WHERE b.function_name = '*'; tem_global := FOUND AND global_cfg.enabled; IF NOT tem_cfg AND NOT tem_global THEN RETURN QUE …",
+    "raises": [
+     "check_ai_gateway_budget: function_name obrigatorio"
+    ],
+    "tables": [
+     "ai_gateway_budget",
+     "ai_gateway_metrics",
+     "cfg",
+     "global_cfg",
+     "v_usado",
+     "v_usado_u"
+    ]
+   },
+   "evolution_webhook_dlq_touch_updated_at": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "claim_evolution_webhook_dlq_batch": {
+    "args": "p_batch_size integer DEFAULT 20, p_lease_minutes integer DEFAULT 5",
+    "returns": "SETOF public.evolution_webhook_dlq",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_batch_size IS NULL OR p_lease_minutes IS NULL OR p_batch_size NOT BETWEEN 1 AND 100 OR p_lease_minutes NOT BETWEEN 1 AND 60 THEN RAISE EXCEPTION 'Limites invalidos para a fila da Evolution' USING ERRCODE = '22023'; END IF; UPDATE public.evolution_webhook_dlq SET status = 'failed', resolved_at = now(), lease_expires_at = NULL, claimed_by = NULL, last_error = COALESCE(last_error, 'Prazo do reprocessamento excedido') WHERE status = 'processing' AND attempts >= max_attempts AND (lease_expires_at IS NULL OR lease_expires_at <= now()); RETURN QUERY UPDATE public.evolution_webhook_dlq AS d SET status = 'processing', attempts = d.attempts + 1, lease_expires_at = now() + make_interval(mins …",
+    "raises": [
+     "Limites invalidos para a fila da Evolution"
+    ],
+    "tables": [
+     "SKIP",
+     "evolution_webhook_dlq"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -118144,6 +118354,38 @@
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
+    "name": "idx_ai_gateway_metrics_user_created",
+    "table": "ai_gateway_metrics",
+    "columns": "user_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE user_id IS NOT NULL",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "name": "evolution_webhook_dlq_dedupe_uidx",
+    "table": "evolution_webhook_dlq",
+    "columns": "dedupe_key",
+    "unique": true,
+    "where": "WHERE status IN ('pending', 'processing')",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "name": "evolution_webhook_dlq_fila_idx",
+    "table": "evolution_webhook_dlq",
+    "columns": "status, next_retry_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "name": "evolution_webhook_dlq_instancia_idx",
+    "table": "evolution_webhook_dlq",
+    "columns": "instance_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -120667,13 +120909,17 @@
    "supabase/migrations/20261217090000_compras_e_orcamentos_por_evento.sql",
    "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
    "supabase/migrations/20261217190000_alinha_estrutura_com_a_producao.sql",
+   "supabase/migrations/20261217210000_cron_sync_product_catalog.sql",
    "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "supabase/migrations/20261221100000_remove_rpcs_legadas_bitrix.sql",
    "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
    "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+   "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
    "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
    "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
+   "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql",
    "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
+   "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
    "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -121245,6 +121491,7 @@
    "supplier_purchases": "enabled",
    "supplier_purchase_events": "enabled",
    "cadastro_triagem": "enabled",
+   "evolution_webhook_dlq": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -153007,6 +153254,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "landing_page_submissions_touchpoint",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "form_submissions_inscreve_nurturing",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -153019,6 +153274,62 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_ai_gateway_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_ai_gateway_budget",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evolution_webhook_dlq_touch_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evolution_webhook_dlq",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evolution_webhook_dlq",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_evolution_webhook_dlq_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_evolution_webhook_dlq_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "kind": "revoke",
@@ -154418,11 +154729,6 @@
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
    },
    {
-    "function": "check_ai_gateway_budget",
-    "msg": "check_ai_gateway_budget: function_name obrigatorio",
-    "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql"
-   },
-   {
     "function": "rate_limit_hit",
     "msg": "rate_limit_hit: bucket obrigatorio",
     "src": "supabase/migrations/20261205190000_rate_limit_persistente.sql"
@@ -155476,6 +155782,16 @@
     "function": "triagem_confirmar",
     "msg": "Cadastro já triado ou sem permissão para editar",
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "check_ai_gateway_budget",
+    "msg": "check_ai_gateway_budget: function_name obrigatorio",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "function": "claim_evolution_webhook_dlq_batch",
+    "msg": "Limites invalidos para a fila da Evolution",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "function": "eventos_publicar",
@@ -191153,6 +191469,7 @@
    "table:supplier_purchases": "Resumo de ordem de compra emitida a um fornecedor. O documento (itens, preços, negociação) é do Promo Supply; aqui fica o vínculo com o cadastro do fornecedor, para o histórico e a nota dele.",
    "table:supplier_purchase_events": "Pagamentos feitos e divergências de recebimento de cada compra com fornecedor (resumo; o comprovante fica no Promo Finance e a ocorrência no Estoki).",
    "table:cadastro_triagem": "Funil de entrada: papel e empresa de cada contato que chegou sozinho pelo Zapp ou Hello.",
+   "table:evolution_webhook_dlq": "EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -192235,6 +192552,7 @@
      "csat_surveys",
      "custom_field_values",
      "custom_fields",
+     "deals",
      "disc_analysis_history",
      "documents",
      "email_finder_results",
@@ -192353,6 +192671,7 @@
      "csat_surveys",
      "custom_field_values",
      "custom_fields",
+     "deals",
      "disc_analysis_history",
      "documents",
      "email_finder_results",
@@ -193824,6 +194143,7 @@
      "attribution_touchpoints",
      "contact_behavior",
      "contacts",
+     "deals",
      "error_logs",
      "form_submissions",
      "forms",
@@ -195191,6 +195511,7 @@
      "custom_fields",
      "customer_purchases",
      "customer_quotes",
+     "deals",
      "disc_analysis_history",
      "disc_communication_logs",
      "documents",
@@ -196597,6 +196918,7 @@
      "call_logs",
      "contacts",
      "crm_consent_audit_logs",
+     "evolution_webhook_dlq",
      "feature_flags",
      "interactions",
      "whatsapp_ingestion_logs",
@@ -196612,15 +196934,8 @@
     "doc": "",
     "errors": [],
     "side_effects": [],
-    "webhook_events": [
-     "connection.update",
-     "contacts.upsert",
-     "messages.update",
-     "messages.upsert",
-     "presence.update",
-     "send.message"
-    ],
-    "idempotency": false
+    "webhook_events": [],
+    "idempotency": true
    },
    {
     "name": "external-data",
@@ -197569,6 +197884,37 @@
     "idempotency": false
    },
    {
+    "name": "process-evolution-dlq",
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "methods": [
+     "OPTIONS",
+     "POST"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "access_blocked_log",
+     "call_logs",
+     "contacts",
+     "crm_consent_audit_logs",
+     "evolution_webhook_dlq",
+     "interactions",
+     "whatsapp_ingestion_logs",
+     "whatsapp_instances",
+     "whatsapp_messages"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "process-webhook-dlq",
     "file": "supabase/functions/process-webhook-dlq/index.ts",
     "methods": [
@@ -197867,6 +198213,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "access_blocked_log",
+     "attribution_touchpoints",
      "contacts",
      "sequence_email_reservations",
      "sequence_enrollments",
@@ -200306,6 +200653,10 @@
    },
    {
     "name": "useTouchpoints",
+    "file": "src/hooks/useAttribution.ts"
+   },
+   {
+    "name": "useDealsForAttribution",
     "file": "src/hooks/useAttribution.ts"
    },
    {
@@ -205688,7 +206039,7 @@
   {
    "module": "src/hooks",
    "files": 697,
-   "lines": 89789,
+   "lines": 89834,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -206332,7 +206683,7 @@
   {
    "module": "src/pages",
    "files": 212,
-   "lines": 39405,
+   "lines": 39427,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -206712,8 +207063,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 271,
-   "lines": 43589,
+   "files": 275,
+   "lines": 44543,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -206724,6 +207075,7 @@
     "ai_chat_threads",
     "ai_gateway_metrics",
     "alerts",
+    "attribution_touchpoints",
     "audit_log",
     "automation_logs",
     "automation_rules",
@@ -206774,6 +207126,7 @@
     "email_thread_summaries",
     "email_verifications",
     "emotional_states_history",
+    "evolution_webhook_dlq",
     "external_data_audit_log",
     "favorite_templates",
     "feature_flags",
@@ -206873,7 +207226,7 @@
     "abm-scoring.ts: ScoreBreakdown, CommitteeMember, DealsResumo, calcFitScore, calcEngagementScore, calcIntentScore",
     "admin-guard.ts: requireCronSecretOrAdmin, isAdmin",
     "ai-tool-json.ts: AiToolJsonError, parseToolArguments",
-    "aiGatewayBudget.ts: AiBudgetDecision, checkAiGatewayBudget",
+    "aiGatewayBudget.ts: AiBudgetDecision, userIdFromAuthHeader, checkAiGatewayBudget",
     "aiGatewayLogger.ts: AiGatewayStatus, LogAiGatewayCallInput, logAiGatewayCall, withAiGatewayMetrics",
     "auth.ts: timingSafeStringEqual, corsHeaders, scopedCorsHeaders, resolveCors, authenticateRequest, jsonError",
     "automation-runner.ts: ActionOutcome, ExecutionSummary, JANELA_PADRAO_HORAS, JANELA_MAXIMA_HORAS, janelaDeRecorrenciaHoras, chaveExecucao",
@@ -206916,7 +207269,7 @@
     "abm-scoring_test.ts: F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo.",
     "admin-guard_test.ts: SEGU-176 — garante que o caminho JWT das edges de efeito global exige admin. Roda com: deno test --allow-net --allow-env supabase/functions/_shared/admin-guard_test.ts",
     "ai-tool-json.ts: EF-13: JSON de tool call de IA não é contrato — o modelo pode devolver argumentos truncados, com vírgula sobrando ou texto antes/depois do objeto. `JSON.parse` cru transforma isso em 500 genérico e some com a causa. Aqui o valor vem tipado ou a função falha com mensagem própria, que o catch de cada …",
-    "aiGatewayBudget.ts: Gate de orcamento do AI Gateway (MEM-M05). ai_gateway_metrics registra consumo depois do fato; nada impedia uma funcao de gastar sem teto. Este helper consulta public.check_ai_gateway_budget ANTES da chamada ao provedor. Fail-open de proposito: se a checagem nao puder ser feita (RPC indisponivel, en …",
+    "aiGatewayBudget.ts: Gate de orcamento do AI Gateway (MEM-M05 / IA_I-107). ai_gateway_metrics registra consumo depois do fato; nada impedia uma funcao de gastar sem teto. Este helper consulta public.check_ai_gateway_budget ANTES da chamada ao provedor, com dois limites: por funcao (janela deslizante) e por usuario/dia ( …",
     "aiGatewayLogger.ts: Shared helper for edge functions to record Lovable AI Gateway calls into public.ai_gateway_metrics. Best-effort — never throws."
    ],
    "deps": [
@@ -206967,6 +207320,7 @@
     "supabase/functions/_shared/email-verify.ts",
     "supabase/functions/_shared/email-verify_test.ts",
     "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+    "supabase/functions/_shared/evolution-dlq-contract_test.ts",
     "supabase/functions/_shared/evolution-ownership-contract_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
     "supabase/functions/_shared/fetch-utils_test.ts",
@@ -207014,14 +207368,13 @@
     "supabase/functions/_shared/version-guard.ts",
     "supabase/functions/_shared/version-guard_test.ts",
     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
-    "supabase/functions/_shared/webhook-signature.ts",
-    "supabase/functions/_shared/webhook-signature_test.ts"
+    "supabase/functions/_shared/webhook-signature.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1326,
-   "lines": 156714,
+   "files": 1330,
+   "lines": 157062,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -207147,7 +207500,7 @@
   {
    "module": "tests",
    "files": 119,
-   "lines": 11487,
+   "lines": 11489,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -207494,7 +207847,8 @@
      "src/hooks/useAttribution.ts"
     ],
     "insert": [
-     "src/hooks/useAttribution.ts"
+     "src/hooks/useAttribution.ts",
+     "supabase/functions/sequence-processor/index.ts"
     ]
    },
    "audit_log": {
@@ -208225,6 +208579,7 @@
      "src/hooks/useAIApprovals.ts",
      "src/hooks/useActivityOverview.ts",
      "src/hooks/useAgendaDocumentos.ts",
+     "src/hooks/useAttribution.ts",
      "src/hooks/useBIAdvanced.ts",
      "src/hooks/useBehaviorAlerts.ts",
      "src/hooks/useBehavioralProfilesList.ts",
@@ -208680,6 +209035,7 @@
    },
    "deals": {
     "select": [
+     "src/hooks/useAttribution.ts",
      "src/hooks/useBIAdvanced.ts",
      "src/hooks/useCompanyAgenda.ts",
      "src/hooks/useDISCConversionData.ts",
@@ -208899,6 +209255,18 @@
     "insert": [
      "src/lib/errorLogSink.ts",
      "src/lib/uxSignals.ts"
+    ]
+   },
+   "evolution_webhook_dlq": {
+    "select": [
+     "supabase/functions/evolution-webhook/dlq.ts",
+     "supabase/functions/process-evolution-dlq/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/evolution-webhook/dlq.ts"
+    ],
+    "update": [
+     "supabase/functions/process-evolution-dlq/index.ts"
     ]
    },
    "external_data_audit_log": {
@@ -212323,6 +212691,12 @@
    "error_logs": [
     "id"
    ],
+   "evolution_webhook_dlq": [
+    "claimed_by",
+    "dedupe_key",
+    "id",
+    "status"
+   ],
    "favorite_templates": [
     "template_id",
     "user_id"
@@ -213464,6 +213838,7 @@
     "week_start"
    ],
    "sequence_email_reservations": [
+    "contact_id",
     "enrollment_id",
     "token"
    ],
@@ -214805,6 +215180,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
+    "supabase/functions/_shared/fetch-utils_test.ts",
     "supabase/functions/_shared/integration-flags.ts",
     "supabase/functions/_shared/query-telemetry.ts",
     "supabase/functions/_shared/rate-limit.ts",
@@ -214879,6 +215255,7 @@
     "supabase/functions/nurturing-runner/index.ts",
     "supabase/functions/objection-handler/index.ts",
     "supabase/functions/process-behavioral-regen-queue/index.ts",
+    "supabase/functions/process-evolution-dlq/index.ts",
     "supabase/functions/process-webhook-dlq/index.ts",
     "supabase/functions/relatorios-agendados/index.ts",
     "supabase/functions/retry-behavioral-profile/index.ts",
@@ -214948,6 +215325,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
+    "supabase/functions/_shared/fetch-utils_test.ts",
     "supabase/functions/_shared/integration-flags.ts",
     "supabase/functions/_shared/query-telemetry.ts",
     "supabase/functions/_shared/rate-limit.ts",
@@ -215032,6 +215410,7 @@
     "supabase/functions/playbook-generator/index.ts",
     "supabase/functions/playbook-recommender/index.ts",
     "supabase/functions/process-behavioral-regen-queue/index.ts",
+    "supabase/functions/process-evolution-dlq/index.ts",
     "supabase/functions/process-webhook-dlq/index.ts",
     "supabase/functions/relatorios-agendados/index.ts",
     "supabase/functions/retry-behavioral-profile/index.ts",
@@ -215286,9 +215665,6 @@
    "chave_pix_validar": [
     "src/hooks/useChavesPix.ts"
    ],
-   "check_ai_gateway_budget": [
-    "supabase/functions/_shared/aiGatewayBudget.ts"
-   ],
    "check_contact_health_alerts": [
     "src/hooks/useRecalculosContatos.ts"
    ],
@@ -215300,6 +215676,9 @@
    ],
    "claim_behavioral_profile_sla_batch": [
     "supabase/functions/auto-regen-behavioral-profiles/index.ts"
+   ],
+   "claim_evolution_webhook_dlq_batch": [
+    "supabase/functions/process-evolution-dlq/index.ts"
    ],
    "claim_regen_batch": [
     "supabase/functions/process-behavioral-regen-queue/index.ts"
@@ -228356,6 +228735,14 @@
     "value": "papel"
    },
    {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "value": "anon"
+   },
+   {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "value": "service_role"
+   },
+   {
     "file": "supabase/functions/abm-account-scorer/index.ts",
     "value": "champion"
    },
@@ -229810,6 +230197,14 @@
     "text": "exigir permissao `--allow-env` extra para carregar o arquivo."
    },
    {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "text": "excedente. O timeout curto (2,5 s) evita que a checagem coma o prazo da edge."
+   },
+   {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "text": "Token malformado nunca derruba a chamada de IA: apenas fica sem dono."
+   },
+   {
     "file": "supabase/functions/_shared/aiGatewayLogger.ts",
     "text": "swallow — telemetry must never break the caller"
    },
@@ -229932,6 +230327,10 @@
    {
     "file": "supabase/functions/_shared/edge-types-contract_test.ts",
     "text": "FLX-16/N-6: o corpo e so fallback e nao pode furar o bloqueio."
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-ownership-contract_test.ts",
+    "text": "recebe 23505 e deve atualizar a mensagem existente sem recriar a interação."
    },
    {
     "file": "supabase/functions/_shared/fetch-utils.ts",
@@ -230226,6 +230625,10 @@
     "text": "quando o espelhamento passa do limite. Consultar a flag aqui e o que faz o desligamento"
    },
    {
+    "file": "supabase/functions/evolution-webhook/dlq.ts",
+    "text": "* Grava o payload na fila. Best effort: a resposta original do webhook nao pode"
+   },
+   {
     "file": "supabase/functions/evolution-webhook/events.ts",
     "text": "Atualiza somente contatos sem avatar personalizado (IS NULL)"
    },
@@ -230358,6 +230761,10 @@
     "text": "\").eq(\"active\", true).ilike(\"competitor_name\", `%${escapedCompetitor}%`).limit(1).maybeSingle()"
    },
    {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "text": "Confirma cada desfecho apenas se a linha ainda e a reivindicacao deste worker."
+   },
+   {
     "file": "supabase/functions/revops-snapshot-builder/index.ts",
     "text": "VEND-003: o erro do upsert/insert era apenas logado e a funcao respondia 200,"
    },
@@ -230376,6 +230783,10 @@
    {
     "file": "supabase/functions/send-transactional-email/index.ts",
     "text": "sequence-processor; responde { ok: true, messageId } apenas quando o Resend aceita o envio."
+   },
+   {
+    "file": "supabase/functions/sequence-processor/index.ts",
+    "text": "esforco, porque a falta do touchpoint nao pode bloquear o envio ja aceito."
    },
    {
     "file": "supabase/functions/sequence-processor/index.ts",
@@ -253610,7 +254021,7 @@
    {
     "table": "ai_gateway_budget",
     "column": "max_calls",
-    "rule": "obrigatório; CHECK max_calls > 0"
+    "rule": "CHECK max_calls > 0"
    },
    {
     "table": "ai_gateway_budget",
@@ -253621,6 +254032,11 @@
     "table": "ai_gateway_budget",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "ai_gateway_budget",
+    "column": "max_calls_per_user_day",
+    "rule": "CHECK max_calls_per_user_day IS NULL OR max_calls_per_user_day > 0"
    },
    {
     "table": "rate_limit_windows",
@@ -257933,6 +258349,86 @@
     "rule": "default now()"
    },
    {
+    "table": "evolution_webhook_dlq",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "event",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "instance_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "user_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "dedupe_key",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "payload",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "origem",
+    "rule": "default 'webhook'"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "attempts",
+    "rule": "default 0"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "max_attempts",
+    "rule": "default 5"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "next_retry_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "status",
+    "rule": "default 'pending'"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT evolution_webhook_dlq_status_check CHECK (status IN ('pending', 'processing', 'succeeded', 'failed', 'abandoned'))"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT evolution_webhook_dlq_event_check CHECK (event IN ('messages.upsert', 'messages.update', 'connection.update', 'contacts.upsert', 'presence.update', 'call', 'send.message'))"
+   },
+   {
+    "table": "evolution_webhook_dlq",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT evolution_webhook_dlq_attempts_check CHECK (attempts >= 0 AND max_attempts BETWEEN 1 AND 20)"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -260015,6 +260511,11 @@
     "value": "\"11111111-1111-4111-8111-111111111111\""
    },
    {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "name": "BUDGET_RPC_TIMEOUT_MS",
+    "value": "2"
+   },
+   {
     "file": "supabase/functions/_shared/auth.ts",
     "name": "SERVICE_ROLE_SENTINEL",
     "value": "\"__SERVICE_ROLE__\""
@@ -260288,6 +260789,11 @@
     "file": "supabase/functions/error-budget/index.ts",
     "name": "SAMPLE_INTERVAL_MIN",
     "value": "5"
+   },
+   {
+    "file": "supabase/functions/evolution-webhook/dlq.ts",
+    "name": "MOTIVO_SEM_CHAVE",
+    "value": "\"Evento sem chave de idempotencia\""
    },
    {
     "file": "supabase/functions/external-data/audit.ts",
@@ -270389,6 +270895,36 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/ai-gateway-budget_test.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-gateway-budget_test.ts",
+    "field": "role",
+    "value": "service_role",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-gateway-budget_test.ts",
+    "field": "role",
+    "value": "anon",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "field": "role",
+    "value": "service_role",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/aiGatewayBudget.ts",
+    "field": "role",
+    "value": "anon",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/auth_test.ts",
     "field": "role",
     "value": "service_role",
@@ -271193,6 +271729,30 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+    "field": "status",
+    "value": "READ",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+    "field": "status",
+    "value": "DELIVERY_ACK",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+    "field": "status",
+    "value": "ringing",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+    "field": "state",
+    "value": "open",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/evolution-ownership-contract_test.ts",
     "field": "status",
     "value": "READ",
@@ -271202,6 +271762,18 @@
     "file": "supabase/functions/_shared/evolution-ownership-contract_test.ts",
     "field": "state",
     "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils.ts",
+    "field": "status",
+    "value": "rate_limited",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils.ts",
+    "field": "type",
+    "value": "rate_limit_error",
     "kind": "escreve"
    },
    {
@@ -271226,6 +271798,24 @@
     "file": "supabase/functions/_shared/fetch-utils_test.ts",
     "field": "role",
     "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils_test.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils_test.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/fetch-utils_test.ts",
+    "field": "role",
+    "value": "authenticated",
     "kind": "escreve"
    },
    {
@@ -273293,6 +273883,18 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
+    "field": "status",
+    "value": "ignored",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/evolution-webhook/dlq.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/evolution-webhook/events.ts",
     "field": "status",
     "value": "success",
@@ -273374,12 +273976,6 @@
     "file": "supabase/functions/evolution-webhook/helpers.ts",
     "field": "relationship_stage",
     "value": "unknown",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/evolution-webhook/index.ts",
-    "field": "status",
-    "value": "ignored",
     "kind": "escreve"
    },
    {
@@ -275079,6 +275675,42 @@
     "field": "status",
     "value": "fulfilled",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "status",
+    "value": "succeeded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "status",
+    "value": "succeeded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "status",
+    "value": "abandoned",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/process-evolution-dlq/index.ts",
+    "field": "status",
+    "value": "processing",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/process-webhook-dlq/index.ts",
@@ -304133,27 +304765,27 @@
     "event": "updated"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "connection.update"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "contacts.upsert"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "messages.update"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "messages.upsert"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "presence.update"
    },
    {
-    "file": "supabase/functions/evolution-webhook/index.ts",
+    "file": "supabase/functions/evolution-webhook/dispatch.ts",
     "event": "send.message"
    },
    {
@@ -320365,6 +320997,16 @@
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
+    "name": "Admins leem a fila de ingestao da Evolution",
+    "table": "evolution_webhook_dlq",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -323776,6 +324418,15 @@
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
    },
    {
+    "name": "trg_landing_page_submissions_touchpoint",
+    "when": "AFTER INSERT",
+    "table": "landing_page_submissions",
+    "function": "landing_page_submissions_touchpoint",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql"
+   },
+   {
     "name": "trg_form_submissions_inscreve_nurturing",
     "when": "AFTER INSERT",
     "table": "form_submissions",
@@ -323783,6 +324434,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "name": "evolution_webhook_dlq_touch",
+    "when": "BEFORE UPDATE",
+    "table": "evolution_webhook_dlq",
+    "function": "evolution_webhook_dlq_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -331621,24 +332281,6 @@
     "raises": [],
     "tables": [
      "user_roles"
-    ]
-   },
-   "check_ai_gateway_budget": {
-    "args": "_function_name text",
-    "returns": "TABLE (allowed boolean, used integer, max_calls integer, window_minutes integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cfg public.ai_gateway_budget%ROWTYPE; usado integer; BEGIN IF _function_name IS NULL OR btrim(_function_name) = '' THEN RAISE EXCEPTION 'check_ai_gateway_budget: function_name obrigatorio'; END IF; SELECT * INTO cfg FROM public.ai_gateway_budget b WHERE b.function_name = _function_name; IF NOT FOUND OR NOT cfg.enabled THEN RETURN QUERY SELECT true, 0, NULL::integer, NULL::integer; RETURN; END IF; SELECT count(*)::integer INTO usado FROM public.ai_gateway_metrics m WHERE m.function_name = _function_name AND m.status IN ('success', 'error', 'rate_limited', 'timeout') AND m.created_at >= now() - make_interval(mins => cfg.window_minutes); RETURN QUERY SELECT usado < cfg.max_calls, usado, …",
-    "raises": [
-     "check_ai_gateway_budget: function_name obrigatorio"
-    ],
-    "tables": [
-     "ai_gateway_budget",
-     "ai_gateway_metrics",
-     "cfg",
-     "usado"
     ]
    },
    "rate_limit_hit": {
@@ -348044,6 +348686,20 @@
      "cadastro_triagem"
     ]
    },
+   "landing_page_submissions_touchpoint": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.attribution_touchpoints ( user_id, contact_id, touchpoint_type, source, medium, campaign, page_url, metadata ) VALUES ( NEW.user_id, COALESCE(NEW.contact_id, ( SELECT s.contact_id FROM public.landing_page_submissions s WHERE s.id = NEW.id )), 'referral', COALESCE(NULLIF(btrim(NEW.utm_source), ''), 'landing_page'), NEW.utm_medium, NEW.utm_campaign, 'landing_page:' || NEW.landing_page_id::text, jsonb_build_object( 'landing_page_id', NEW.landing_page_id, 'submission_id', NEW.id, 'email', NEW.email, 'phone', NEW.phone ) ); RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "attribution_touchpoints",
+     "landing_page_submissions"
+    ]
+   },
    "form_submissions_inscreve_nurturing": {
     "args": "",
     "returns": "TRIGGER",
@@ -348063,6 +348719,53 @@
      "nurturing_enrollments",
      "nurturing_executions",
      "nurturing_workflows"
+    ]
+   },
+   "check_ai_gateway_budget": {
+    "args": "_function_name text, _user_id uuid DEFAULT NULL",
+    "returns": "TABLE (\n  allowed boolean,\n  used integer,\n  max_calls integer,\n  window_minutes integer,\n  user_used integer,\n  max_calls_per_user_day integer,\n  blocked_by text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cfg public.ai_gateway_budget%ROWTYPE; global_cfg public.ai_gateway_budget%ROWTYPE; tem_cfg boolean; tem_global boolean; v_usado integer := 0; v_usado_u integer := 0; v_lim_u integer; v_ok boolean := true; v_bloqueio text; v_inicio timestamptz; BEGIN IF _function_name IS NULL OR btrim(_function_name) = '' THEN RAISE EXCEPTION 'check_ai_gateway_budget: function_name obrigatorio'; END IF; SELECT * INTO cfg FROM public.ai_gateway_budget b WHERE b.function_name = _function_name; tem_cfg := FOUND AND cfg.enabled; SELECT * INTO global_cfg FROM public.ai_gateway_budget b WHERE b.function_name = '*'; tem_global := FOUND AND global_cfg.enabled; IF NOT tem_cfg AND NOT tem_global THEN RETURN QUE …",
+    "raises": [
+     "check_ai_gateway_budget: function_name obrigatorio"
+    ],
+    "tables": [
+     "ai_gateway_budget",
+     "ai_gateway_metrics",
+     "cfg",
+     "global_cfg",
+     "v_usado",
+     "v_usado_u"
+    ]
+   },
+   "evolution_webhook_dlq_touch_updated_at": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "claim_evolution_webhook_dlq_batch": {
+    "args": "p_batch_size integer DEFAULT 20, p_lease_minutes integer DEFAULT 5",
+    "returns": "SETOF public.evolution_webhook_dlq",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_batch_size IS NULL OR p_lease_minutes IS NULL OR p_batch_size NOT BETWEEN 1 AND 100 OR p_lease_minutes NOT BETWEEN 1 AND 60 THEN RAISE EXCEPTION 'Limites invalidos para a fila da Evolution' USING ERRCODE = '22023'; END IF; UPDATE public.evolution_webhook_dlq SET status = 'failed', resolved_at = now(), lease_expires_at = NULL, claimed_by = NULL, last_error = COALESCE(last_error, 'Prazo do reprocessamento excedido') WHERE status = 'processing' AND attempts >= max_attempts AND (lease_expires_at IS NULL OR lease_expires_at <= now()); RETURN QUERY UPDATE public.evolution_webhook_dlq AS d SET status = 'processing', attempts = d.attempts + 1, lease_expires_at = now() + make_interval(mins …",
+    "raises": [
+     "Limites invalidos para a fila da Evolution"
+    ],
+    "tables": [
+     "SKIP",
+     "evolution_webhook_dlq"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -349623,11 +350326,6 @@
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
    },
    {
-    "function": "check_ai_gateway_budget",
-    "msg": "check_ai_gateway_budget: function_name obrigatorio",
-    "src": "supabase/migrations/20261205150000_ai_gateway_budget.sql"
-   },
-   {
     "function": "rate_limit_hit",
     "msg": "rate_limit_hit: bucket obrigatorio",
     "src": "supabase/migrations/20261205190000_rate_limit_persistente.sql"
@@ -350681,6 +351379,16 @@
     "function": "triagem_confirmar",
     "msg": "Cadastro já triado ou sem permissão para editar",
     "src": "supabase/migrations/20261221214000_funil_entrada_contatos.sql"
+   },
+   {
+    "function": "check_ai_gateway_budget",
+    "msg": "check_ai_gateway_budget: function_name obrigatorio",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "function": "claim_evolution_webhook_dlq_batch",
+    "msg": "Limites invalidos para a fila da Evolution",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "function": "eventos_publicar",
@@ -351852,6 +352560,10 @@
     "limit": "1000"
    },
    {
+    "file": "src/hooks/useAttribution.ts",
+    "limit": "200"
+   },
+   {
     "file": "src/hooks/useAutomationRules.ts",
     "limit": "200"
    },
@@ -353006,6 +353718,10 @@
    {
     "file": "supabase/functions/error-budget/index.ts",
     "limit": "20"
+   },
+   {
+    "file": "supabase/functions/evolution-webhook/dlq.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/evolution-webhook/helpers.ts",
@@ -355320,6 +356036,20 @@
      "type": "text NOT NULL DEFAULT 'aguardando' CHECK (status IN ('aguardando', 'sugerido', 'aplicado', 'confirmado'))"
     },
     {
+     "table": "evolution_webhook_dlq",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "abandoned",
+      "failed",
+      "pending",
+      "processing",
+      "succeeded"
+     ],
+     "default": "pending",
+     "type": "TEXT NOT NULL DEFAULT 'pending'"
+    },
+    {
      "table": "tarefa_colunas",
      "column": "status",
      "enum": "",
@@ -356496,6 +357226,7 @@
       "escreve:supabase/functions/objection-context-summary/index.ts",
       "escreve:supabase/functions/objection-handler/index.ts",
       "escreve:supabase/functions/playbook-generator/index.ts",
+      "escreve:supabase/functions/process-evolution-dlq/index.ts",
       "escreve:supabase/functions/process-webhook-dlq/index.ts",
       "escreve:supabase/functions/retry-behavioral-profile/index.ts",
       "escreve:supabase/functions/revops-snapshot-builder/index.ts",
@@ -356591,6 +357322,9 @@
      ],
      "automation": [
       "escreve:supabase/functions/_shared/automation-runner.ts"
+     ],
+     "rate_limit_error": [
+      "escreve:supabase/functions/_shared/fetch-utils.ts"
      ],
      "disabled": [
       "escreve:supabase/functions/_shared/fetch-utils.ts",
@@ -356784,6 +357518,7 @@
       "compara:src/pages/NPS.tsx",
       "compara:src/pages/admin/AdminSegurancaPage.tsx",
       "compara:supabase/functions/get-signature/index.ts",
+      "compara:supabase/functions/process-evolution-dlq/index.ts",
       "compara:supabase/functions/send-survey/index.ts",
       "compara:supabase/functions/validation-queue-worker/index.ts",
       "escreve:src/components/contact-detail/ContactTasksPanel.tsx",
@@ -356828,6 +357563,7 @@
       "filtra:src/hooks/useUnifiedNotifications.ts",
       "filtra:src/hooks/useWebhookDlq.ts",
       "filtra:supabase/functions/automation-runner/index.ts",
+      "filtra:supabase/functions/evolution-webhook/dlq.ts",
       "filtra:supabase/functions/generate-offer-suggestions/index.ts",
       "filtra:supabase/functions/smart-notify/index.ts",
       "filtra:supabase/functions/smart-reminders/index.ts"
@@ -357135,6 +357871,7 @@
       "escreve:supabase/functions/lux-trigger/index.ts",
       "escreve:supabase/functions/smart-notify/index.ts",
       "escreve:supabase/functions/sync-social-interests/index.ts",
+      "filtra:supabase/functions/process-evolution-dlq/index.ts",
       "filtra:supabase/functions/process-webhook-dlq/index.ts",
       "filtra:supabase/functions/validation-queue-worker/index.ts"
      ],
@@ -357426,11 +358163,13 @@
      "abandoned": [
       "escreve:supabase/functions/_shared/edge-types-contract_test.ts",
       "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
+      "escreve:supabase/functions/process-evolution-dlq/index.ts",
       "escreve:supabase/functions/process-webhook-dlq/index.ts"
      ],
      "succeeded": [
       "escreve:supabase/functions/_shared/edge-types-contract_test.ts",
       "escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts",
+      "escreve:supabase/functions/process-evolution-dlq/index.ts",
       "escreve:supabase/functions/process-webhook-dlq/index.ts"
      ],
      "invalid": [
@@ -357449,6 +358188,7 @@
      ],
      "ignored": [
       "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+      "escreve:supabase/functions/evolution-webhook/dispatch.ts",
       "escreve:supabase/functions/evolution-webhook/events.ts",
       "escreve:supabase/functions/evolution-webhook/index.ts",
       "escreve:supabase/functions/evolution-webhook/messages.ts"
@@ -357470,7 +358210,18 @@
      "READ": [
       "compara:supabase/functions/evolution-webhook/messages.ts",
       "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+      "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts",
       "escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts"
+     ],
+     "DELIVERY_ACK": [
+      "compara:supabase/functions/evolution-webhook/messages.ts",
+      "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts"
+     ],
+     "ringing": [
+      "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts"
+     ],
+     "rate_limited": [
+      "escreve:supabase/functions/_shared/fetch-utils.ts"
      ],
      "101": [
       "compara:supabase/functions/_shared/safe-http.ts"
@@ -357502,9 +358253,6 @@
      ],
      "already_complete": [
       "escreve:supabase/functions/enrich-contacts/index.ts"
-     ],
-     "DELIVERY_ACK": [
-      "compara:supabase/functions/evolution-webhook/messages.ts"
      ],
      "PLAYED": [
       "compara:supabase/functions/evolution-webhook/messages.ts"
@@ -357855,6 +358603,7 @@
       "compara:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
       "compara:supabase/functions/evolution-webhook/events.ts",
       "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+      "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts",
       "escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts"
      ],
      "close": [
@@ -358070,8 +358819,19 @@
       "compara:src/lib/roleAssignment.ts",
       "filtra:supabase/functions/ask-crm/index.ts"
      ],
+     "authenticated": [
+      "escreve:supabase/functions/_shared/ai-gateway-budget_test.ts",
+      "escreve:supabase/functions/_shared/fetch-utils_test.ts",
+      "escreve:supabase/functions/connection-tester/index_test.ts"
+     ],
      "service_role": [
+      "compara:supabase/functions/_shared/aiGatewayBudget.ts",
+      "escreve:supabase/functions/_shared/ai-gateway-budget_test.ts",
       "escreve:supabase/functions/_shared/auth_test.ts"
+     ],
+     "anon": [
+      "compara:supabase/functions/_shared/aiGatewayBudget.ts",
+      "escreve:supabase/functions/_shared/ai-gateway-budget_test.ts"
      ],
      "system": [
       "escreve:supabase/functions/abm-whitespace-analyzer/index.ts",
@@ -358107,9 +358867,6 @@
       "escreve:supabase/functions/voice-to-text/index.ts",
       "escreve:supabase/functions/win-loss-analyzer/index.ts",
       "escreve:supabase/functions/zapp-messages-sync/index.ts"
-     ],
-     "authenticated": [
-      "escreve:supabase/functions/connection-tester/index_test.ts"
      ]
     },
     "situacao": {
@@ -358266,6 +359023,7 @@
  "access": {
   "roles": [
    "admin",
+   "anon",
    "assistant",
    "buyer",
    "cell",
@@ -358303,6 +359061,7 @@
    "row",
    "salesperson",
    "sdr",
+   "service_role",
    "sponsor",
    "subsidiary",
    "supplier",
@@ -361954,6 +362713,15 @@
    "evento_publicacao_falha": {
     "rls": "enabled",
     "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "evolution_webhook_dlq": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -367111,6 +367879,7 @@
    "supabase/functions/_shared/edge-test-harness.ts",
    "supabase/functions/_shared/evolution-ownership-contract_test.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/fetch-utils_test.ts",
    "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
@@ -367200,6 +367969,7 @@
    "supabase/functions/nurturing-runner/index.ts",
    "supabase/functions/objection-handler/index.ts",
    "supabase/functions/process-behavioral-regen-queue/index.ts",
+   "supabase/functions/process-evolution-dlq/index.ts",
    "supabase/functions/process-webhook-dlq/index.ts",
    "supabase/functions/relatorios-agendados/index.ts",
    "supabase/functions/retry-behavioral-profile/index.ts",
@@ -367576,6 +368346,8 @@
    "supabase/migrations/20261217180000_historico_append_only_remove_policies.sql",
    "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
    "supabase/migrations/20261221214000_funil_entrada_contatos.sql",
+   "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql",
+   "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
    "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -367805,6 +368577,7 @@
    "ingest_evolution_event",
    "invoke_edge_function",
    "landing_page_submissions_link_contact",
+   "landing_page_submissions_touchpoint",
    "log_behavioral_change",
    "log_contact_tag_changes",
    "log_deal_forecast_category_change",
@@ -367980,6 +368753,7 @@
    "nurturing-runner",
    "process-behavioral-regen-queue",
    "dual-write-proxy",
+   "process-evolution-dlq",
    "process-webhook-dlq",
    "relatorios-agendados",
    "retry-behavioral-profile",
@@ -399747,6 +400521,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "landing_page_submissions_touchpoint",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "form_submissions_inscreve_nurturing",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -399759,6 +400541,62 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_ai_gateway_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_ai_gateway_budget",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evolution_webhook_dlq_touch_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evolution_webhook_dlq",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evolution_webhook_dlq",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_evolution_webhook_dlq_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_evolution_webhook_dlq_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
    },
    {
     "kind": "revoke",
@@ -403859,6 +404697,10 @@
     "created_at",
     "updated_at"
    ],
+   "evolution_webhook_dlq": [
+    "created_at",
+    "updated_at"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -405069,7 +405911,23 @@
     "where": [
      "compara:supabase/functions/evolution-webhook/messages.ts",
      "escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+     "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts",
      "escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `DELIVERY_ACK` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/evolution-webhook/messages.ts",
+     "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ringing` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/evolution-dlq-contract_test.ts"
     ]
    },
    {
@@ -405106,13 +405964,6 @@
     "msg": "valor `already_complete` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/enrich-contacts/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `DELIVERY_ACK` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/evolution-webhook/messages.ts"
     ]
    },
    {
@@ -407402,13 +408253,6 @@
    },
    {
     "kind": "webhook",
-    "msg": "edge function `evolution-webhook` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado)",
-    "where": [
-     "supabase/functions/evolution-webhook/index.ts"
-    ]
-   },
-   {
-    "kind": "webhook",
     "msg": "edge function `external-data` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado)",
     "where": [
      "supabase/functions/external-data/index.ts"
@@ -407510,7 +408354,7 @@
    "`lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "476/592 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "476/593 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -441491,12 +442335,14 @@
   },
   "src/hooks/useAttribution.ts": {
    "path": "src/hooks/useAttribution.ts",
-   "lines": 107,
+   "lines": 152,
    "exports": [
     "type AttributionModel",
     "interface Touchpoint",
     "interface Allocation",
     "function useTouchpoints",
+    "interface DealOption",
+    "function useDealsForAttribution",
     "interface AttributionResult",
     "function useServerAttribution",
     "function useAttribution",
@@ -441505,6 +442351,14 @@
    "tables": [
     {
      "table": "attribution_touchpoints",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
      "op": "select"
     },
     {
@@ -441527,6 +442381,19 @@
      "touchpoint_type",
      "user_id",
      "value_attributed"
+    ],
+    "deals": [
+     "contact_id",
+     "id",
+     "status",
+     "titulo",
+     "user_id",
+     "valor"
+    ],
+    "contacts": [
+     "first_name",
+     "id",
+     "last_name"
     ]
    },
    "rpc": [
@@ -441547,12 +442414,14 @@
    ],
    "hooks": [
     "useTouchpoints",
+    "useDealsForAttribution",
     "useServerAttribution",
     "useAttribution",
     "useRecordTouchpoint"
    ],
    "pagination": [
-    "1000"
+    "1000",
+    "200"
    ]
   },
   "src/hooks/useAuditAnalytics.ts": {
@@ -473349,7 +474218,7 @@
   },
   "src/pages/MarketingHub.tsx": {
    "path": "src/pages/MarketingHub.tsx",
-   "lines": 625,
+   "lines": 647,
    "exports": [
     "function MarketingHub"
    ],
@@ -478251,10 +479120,27 @@
   },
   "supabase/functions/_shared/ai-gateway-budget_test.ts": {
    "path": "supabase/functions/_shared/ai-gateway-budget_test.ts",
-   "lines": 70,
+   "lines": 138,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "service_role",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "anon",
+     "kind": "escreve"
+    }
    ],
    "uses_service_role": true
   },
@@ -478277,19 +479163,43 @@
   },
   "supabase/functions/_shared/aiGatewayBudget.ts": {
    "path": "supabase/functions/_shared/aiGatewayBudget.ts",
-   "lines": 49,
+   "lines": 124,
    "exports": [
     "interface AiBudgetDecision",
+    "function userIdFromAuthHeader",
     "function checkAiGatewayBudget"
-   ],
-   "rpc": [
-    "check_ai_gateway_budget"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "Gate de orcamento do AI Gateway (MEM-M05). ai_gateway_metrics registra consumo depois do fato; nada impedia uma funcao de gastar sem teto. Este helper consulta public.check_ai_gateway_budget ANTES da chamada ao provedor. Fail-open de proposito: se a checagem nao puder ser feita (RPC indisponivel, en …",
+   "params": [
+    {
+     "name": "BUDGET_RPC_TIMEOUT_MS",
+     "value": "2"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "service_role",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "anon",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "anon",
+    "service_role"
+   ],
+   "rule_comments": [
+    "excedente. O timeout curto (2,5 s) evita que a checagem coma o prazo da edge.",
+    "Token malformado nunca derruba a chamada de IA: apenas fica sem dono."
+   ],
+   "doc": "Gate de orcamento do AI Gateway (MEM-M05 / IA_I-107). ai_gateway_metrics registra consumo depois do fato; nada impedia uma funcao de gastar sem teto. Este helper consulta public.check_ai_gateway_budget ANTES da chamada ao provedor, com dois limites: por funcao (janela deslizante) e por usuario/dia ( …",
    "uses_service_role": true
   },
   "supabase/functions/_shared/aiGatewayLogger.ts": {
@@ -479559,9 +480469,35 @@
     }
    ]
   },
+  "supabase/functions/_shared/evolution-dlq-contract_test.ts": {
+   "path": "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+   "lines": 261,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "READ",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "DELIVERY_ACK",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ringing",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "open",
+     "kind": "escreve"
+    }
+   ]
+  },
   "supabase/functions/_shared/evolution-ownership-contract_test.ts": {
    "path": "supabase/functions/_shared/evolution-ownership-contract_test.ts",
-   "lines": 168,
+   "lines": 192,
    "status_values": [
     {
      "field": "status",
@@ -479574,11 +480510,14 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "recebe 23505 e deve atualizar a mensagem existente sem recriar a interação."
+   ],
    "uses_service_role": true
   },
   "supabase/functions/_shared/fetch-utils.ts": {
    "path": "supabase/functions/_shared/fetch-utils.ts",
-   "lines": 240,
+   "lines": 272,
    "exports": [
     "const AI_TIMEOUT_MS",
     "const SCRAPE_TIMEOUT_MS",
@@ -479625,6 +480564,16 @@
    ],
    "status_values": [
     {
+     "field": "status",
+     "value": "rate_limited",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "rate_limit_error",
+     "kind": "escreve"
+    },
+    {
      "field": "type",
      "value": "disabled",
      "kind": "escreve"
@@ -479658,7 +480607,11 @@
   },
   "supabase/functions/_shared/fetch-utils_test.ts": {
    "path": "supabase/functions/_shared/fetch-utils_test.ts",
-   "lines": 120,
+   "lines": 266,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
    "status_values": [
     {
      "field": "type",
@@ -479669,9 +480622,25 @@
      "field": "role",
      "value": "user",
      "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
     }
    ],
-   "doc": "Edge-case tests for fetchWithTimeout — ensures deadlines abort the request. Uses a local Deno.serve that intentionally stalls. Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts"
+   "doc": "Edge-case tests for fetchWithTimeout — ensures deadlines abort the request. Uses a local Deno.serve that intentionally stalls. Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts",
+   "uses_service_role": true
   },
   "supabase/functions/_shared/insert-payload_test.ts": {
    "path": "supabase/functions/_shared/insert-payload_test.ts",
@@ -480315,7 +481284,7 @@
   },
   "supabase/functions/_shared/sequence-contract_test.ts": {
    "path": "supabase/functions/_shared/sequence-contract_test.ts",
-   "lines": 440,
+   "lines": 466,
    "external_urls": [
     "http://127.0.0.1:8000"
    ],
@@ -485102,6 +486071,75 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/evolution-webhook/dispatch.ts": {
+   "path": "supabase/functions/evolution-webhook/dispatch.ts",
+   "lines": 36,
+   "exports": [
+    "const EVENTOS_CONHECIDOS",
+    "function dispatchEvent"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ignored",
+     "kind": "escreve"
+    }
+   ],
+   "webhook_events": [
+    "connection.update",
+    "contacts.upsert",
+    "messages.update",
+    "messages.upsert",
+    "presence.update",
+    "send.message"
+   ]
+  },
+  "supabase/functions/evolution-webhook/dlq.ts": {
+   "path": "supabase/functions/evolution-webhook/dlq.ts",
+   "lines": 65,
+   "exports": [
+    "const MOTIVO_SEM_CHAVE",
+    "function chaveDeIdempotencia",
+    "function enfileirarFalha"
+   ],
+   "tables": [
+    {
+     "table": "evolution_webhook_dlq",
+     "op": "select"
+    },
+    {
+     "table": "evolution_webhook_dlq",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "evolution_webhook_dlq": [
+     "dedupe_key",
+     "id",
+     "status"
+    ]
+   },
+   "params": [
+    {
+     "name": "MOTIVO_SEM_CHAVE",
+     "value": "\"Evento sem chave de idempotencia\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Grava o payload na fila. Best effort: a resposta original do webhook nao pode"
+   ],
+   "doc": "EDGE-190: dead letter queue do webhook da Evolution. Sem isso, evento que falha na gravacao se perde quando a Evolution desiste do retry.",
+   "pagination": [
+    "1"
+   ]
+  },
   "supabase/functions/evolution-webhook/events.ts": {
    "path": "supabase/functions/evolution-webhook/events.ts",
    "lines": 163,
@@ -485287,7 +486325,7 @@
   },
   "supabase/functions/evolution-webhook/index.ts": {
    "path": "supabase/functions/evolution-webhook/index.ts",
-   "lines": 90,
+   "lines": 88,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -485297,26 +486335,13 @@
      "field": "status",
      "value": "ignored",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ignored",
-     "kind": "escreve"
     }
-   ],
-   "webhook_events": [
-    "connection.update",
-    "contacts.upsert",
-    "messages.update",
-    "messages.upsert",
-    "presence.update",
-    "send.message"
    ],
    "uses_service_role": true
   },
   "supabase/functions/evolution-webhook/messages.ts": {
    "path": "supabase/functions/evolution-webhook/messages.ts",
-   "lines": 342,
+   "lines": 346,
    "exports": [
     "function handleMessageUpsert",
     "function handleMessageUpdate",
@@ -489206,6 +490231,66 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/process-evolution-dlq/index.ts": {
+   "path": "supabase/functions/process-evolution-dlq/index.ts",
+   "lines": 162,
+   "tables": [
+    {
+     "table": "evolution_webhook_dlq",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "evolution_webhook_dlq": [
+     "claimed_by",
+     "id",
+     "status"
+    ]
+   },
+   "rpc": [
+    "claim_evolution_webhook_dlq_batch"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "succeeded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "succeeded",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "abandoned",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "processing",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "Confirma cada desfecho apenas se a linha ainda e a reivindicacao deste worker."
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/process-webhook-dlq/destino.ts": {
    "path": "supabase/functions/process-webhook-dlq/destino.ts",
    "lines": 36,
@@ -490143,7 +491228,7 @@
   },
   "supabase/functions/sequence-processor/index.ts": {
    "path": "supabase/functions/sequence-processor/index.ts",
-   "lines": 589,
+   "lines": 646,
    "tables": [
     {
      "table": "sequence_enrollments",
@@ -490190,6 +491275,14 @@
      "op": "insert"
     },
     {
+     "table": "sequence_email_reservations",
+     "op": "select"
+    },
+    {
+     "table": "attribution_touchpoints",
+     "op": "insert"
+    },
+    {
      "table": "sequence_events",
      "op": "select"
     },
@@ -490206,6 +491299,7 @@
     ],
     "sequences": [
      "id",
+     "name",
      "pause_on_meeting",
      "pause_on_reply",
      "status",
@@ -490241,6 +491335,7 @@
      "step_order"
     ],
     "sequence_email_reservations": [
+     "contact_id",
      "enrollment_id",
      "token"
     ]
@@ -490372,6 +491467,7 @@
     }
    ],
    "rule_comments": [
+    "esforco, porque a falta do touchpoint nao pode bloquear o envio ja aceito.",
     "esta inscricao nao avancou. Nao pode contar como enviado/avancado."
    ],
    "doc": "eslint-disable max-lines -- processador de sequencias com reserva/confirmacao/liberacao de envio no mesmo arquivo; a edge e publicada como arquivo unico.",
@@ -499361,6 +500457,10 @@
    "lines": 86,
    "uses_service_role": true
   },
+  "supabase/migrations/20261217210000_cron_sync_product_catalog.sql": {
+   "path": "supabase/migrations/20261217210000_cron_sync_product_catalog.sql",
+   "lines": 27
+  },
   "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql": {
    "path": "supabase/migrations/20261217223000_admin_le_trilha_de_atividades.sql",
    "lines": 29
@@ -499383,6 +500483,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql": {
+   "path": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
+   "lines": 45
+  },
   "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql": {
    "path": "supabase/migrations/20261222050000_connection_type_sem_bitrix24.sql",
    "lines": 10
@@ -499391,6 +500495,11 @@
    "path": "supabase/migrations/20261222110000_mark044_formulario_nutricao.sql",
    "lines": 95
   },
+  "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql": {
+   "path": "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql",
+   "lines": 120,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql": {
    "path": "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
    "lines": 59,
@@ -499398,6 +500507,11 @@
     "::text,\n  ",
     "automation"
    ]
+  },
+  "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql": {
+   "path": "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
+   "lines": 156,
+   "uses_service_role": true
   },
   "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql": {
    "path": "supabase/migrations/20261222150000_segu034_policies_particoes_ia.sql",
@@ -500280,7 +501394,7 @@
   },
   "tests/rls/security_definer_hardening.sql": {
    "path": "tests/rls/security_definer_hardening.sql",
-   "lines": 110,
+   "lines": 112,
    "is_test": true,
    "uses_service_role": true
   },
@@ -500448,10 +501562,76 @@
   }
  },
  "git": {
-  "sha": "33d218ebb04e834a3608f738ec13889ef6b59631",
+  "sha": "8d9d825a05c3c61d1f4ad0d6f01cf1c5c0c7f3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8d9d825",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)",
+    "files": [
+     "supabase/migrations/20261217210000_cron_sync_product_catalog.sql"
+    ]
+   },
+   {
+    "sha": "4f82ce0",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(edge): evita interacao duplicada em reenvio simultaneo da Evolution (EDGE-053) (#964)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "supabase/functions/_shared/evolution-ownership-contract_test.ts",
+     "supabase/functions/evolution-webhook/messages.ts"
+    ]
+   },
+   {
+    "sha": "6cd5bb9",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(edge): fila de reprocessamento (DLQ) do webhook da Evolution (EDGE-190) (#988)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/migration/functions/deploy-all.sh",
+     "supabase/config.toml",
+     "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+     "supabase/functions/_shared/evolution-ownership-contract_test.ts",
+     "supabase/functions/evolution-webhook/dispatch.ts",
+     "supabase/functions/evolution-webhook/dlq.ts",
+     "supabase/functions/evolution-webhook/index.ts",
+     "supabase/functions/process-evolution-dlq/index.ts",
+     "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql"
+    ]
+   },
+   {
+    "sha": "6118e9c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(ia): teto diario de IA por usuario em todas as edges de IA (IA_I-107) (#989)",
+    "files": [
+     "supabase/functions/_shared/ai-gateway-budget_test.ts",
+     "supabase/functions/_shared/aiGatewayBudget.ts",
+     "supabase/functions/_shared/fetch-utils.ts",
+     "supabase/functions/_shared/fetch-utils_test.ts",
+     "supabase/migrations/20261222120000_ai_gateway_budget_por_usuario.sql"
+    ]
+   },
+   {
+    "sha": "43f44e9",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(marketing): atribuicao multi-touch sem UUID digitado (MARK-063) (#990)",
+    "files": [
+     "docs/qa/security-definer-audit.md",
+     "src/hooks/useAttribution.ts",
+     "src/pages/MarketingHub.tsx",
+     "supabase/functions/_shared/sequence-contract_test.ts",
+     "supabase/functions/sequence-processor/index.ts",
+     "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
+     "tests/rls/security_definer_hardening.sql"
+    ]
+   },
    {
     "sha": "33d218e",
     "date": "2026-12-22",
@@ -500743,58 +501923,6 @@
      "tests/rls/form_nurturing_enroll.sql",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "67057ec",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(integracoes): kill switch integration.evolution bloqueia API, webhook e envio do nurturing (#962)",
-    "files": [
-     "supabase/functions/_shared/edge-test-harness.ts",
-     "supabase/functions/_shared/integration-flags_test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/evolution-webhook/index.ts",
-     "supabase/functions/nurturing-runner/index.ts"
-    ]
-   },
-   {
-    "sha": "9962a00",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): prova byte a byte de que o conteudo das branches antigas ja esta na main (#960)",
-    "files": [
-     "docs/auditoria/PROVA_BRANCHES_20261222.md"
-    ]
-   },
-   {
-    "sha": "7d030e7",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): aceita tipo automation no CHECK de alerts (BANC-083) (#955)",
-    "files": [
-     "supabase/migrations/20261222120000_banc083_alerts_type_check_automation.sql",
-     "tests/rls/alerts_tipos_automacao.sql"
-    ]
-   },
-   {
-    "sha": "04ac133",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(ia): registra a edge chamadora na telemetria de IA em vez de _shared (#961)",
-    "files": [
-     "supabase/functions/_shared/fetch-utils.ts",
-     "supabase/functions/_shared/fetch-utils_test.ts"
-    ]
-   },
-   {
-    "sha": "23199c0",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): registra o estado do desligamento conferido em producao e atualiza o ledger (A5-004, A2-015, FNC-007) (#959)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "docs/estado/06_INTEGRACOES.md"
-    ]
    }
   ],
   "hot_files": [
@@ -500804,7 +501932,19 @@
    ],
    [
     ".github/workflows/ci.yml",
-    5
+    6
+   ],
+   [
+    "supabase/functions/_shared/evolution-ownership-contract_test.ts",
+    2
+   ],
+   [
+    "docs/qa/security-definer-audit.md",
+    2
+   ],
+   [
+    "tests/rls/security_definer_hardening.sql",
+    2
    ],
    [
     "src/hooks/useTasks.ts",
@@ -500815,67 +501955,55 @@
     2
    ],
    [
-    "supabase/functions/_shared/edge-test-harness.ts",
-    2
-   ],
-   [
-    "src/components/security/AccessBlockedLogPanel.tsx",
+    "supabase/migrations/20261217210000_cron_sync_product_catalog.sql",
     1
    ],
    [
-    "src/hooks/useAccessBlockedLog.ts",
+    "supabase/functions/evolution-webhook/messages.ts",
     1
    ],
    [
-    "src/hooks/useAuth.tsx",
+    "scripts/migration/functions/deploy-all.sh",
     1
    ],
    [
-    "src/pages/Security.tsx",
+    "supabase/config.toml",
     1
    ],
    [
-    "supabase/functions/_shared/access-gate_test.ts",
+    "supabase/functions/_shared/evolution-dlq-contract_test.ts",
     1
    ],
    [
-    "supabase/functions/_shared/auth.ts",
+    "supabase/functions/evolution-webhook/dispatch.ts",
     1
    ],
    [
-    "supabase/functions/validate-access/index.ts",
+    "supabase/functions/evolution-webhook/dlq.ts",
     1
    ],
    [
-    "playwright.config.ts",
+    "supabase/functions/evolution-webhook/index.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useReopenTask.canonical.test.tsx",
+    "supabase/functions/process-evolution-dlq/index.ts",
     1
    ],
    [
-    "src/lib/externalData.ts",
+    "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
     1
    ],
    [
-    "scripts/ai-context/gerar.mjs",
+    "supabase/functions/_shared/ai-gateway-budget_test.ts",
     1
    ],
    [
-    "scripts/check-edge-cors.mjs",
+    "supabase/functions/_shared/aiGatewayBudget.ts",
     1
    ],
    [
-    "scripts/ci/check-test-inventory.test.mjs",
-    1
-   ],
-   [
-    "supabase/functions/mcp-server/index.ts",
-    1
-   ],
-   [
-    "src/components/contact-detail/ContactTasksPanel.tsx",
+    "supabase/functions/_shared/fetch-utils.ts",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33d218ebb04e834a3608f738ec13889ef6b59631` (2026-12-22T20:21:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d9d825a05c3c61d1f4ad0d6f01cf1c5c0c7f3cc` (2026-12-22T20:27:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2859), SQL (1560), Markdown (198), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2863), SQL (1564), Markdown (198), Shell (155), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5073 |
-| arquivos_codigo | 3089 |
-| linhas_codigo | 535467 |
+| arquivos_total | 5081 |
+| arquivos_codigo | 3093 |
+| linhas_codigo | 536488 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -44,10 +44,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 178 |
 | componentes | 1296 |
 | hooks | 525 |
-| edge_functions | 121 |
-| tabelas | 596 |
-| migrations | 1331 |
-| cron_jobs | 66 |
+| edge_functions | 122 |
+| tabelas | 597 |
+| migrations | 1335 |
+| cron_jobs | 68 |
 | testes | 533 |
 | workflows | 14 |
 | scripts | 354 |
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 5 | 1030 | 79 | 305 |
+| app | 0 | 0 | 5 | 1031 | 79 | 305 |
 | components/abm | 0 | 0 | 9 | 19 | 3 | 6 |
 | components/admin | 0 | 0 | 60 | 55 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 32 | 1 | 13 |
@@ -99,13 +99,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/intelligence | 0 | 0 | 5 | 15 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 11 | 3 | 4 |
 | components/interactions | 0 | 0 | 44 | 47 | 6 | 17 |
-| components/layout | 0 | 0 | 11 | 402 | 34 | 112 |
+| components/layout | 0 | 0 | 11 | 403 | 34 | 112 |
 | components/lead-routing | 0 | 0 | 6 | 24 | 1 | 10 |
 | components/lead-scoring | 0 | 0 | 14 | 19 | 2 | 7 |
 | components/lux | 0 | 0 | 6 | 3 | 2 | 3 |
-| components/marketing | 0 | 0 | 5 | 15 | 1 | 7 |
+| components/marketing | 0 | 0 | 5 | 16 | 1 | 9 |
 | components/modelos-webhooks | 0 | 0 | 5 | 10 | 1 | 5 |
-| components/navigation | 0 | 0 | 12 | 402 | 34 | 112 |
+| components/navigation | 0 | 0 | 12 | 403 | 34 | 112 |
 | components/neuromarketing | 0 | 0 | 17 | 1 | 0 | 0 |
 | components/nlp | 0 | 0 | 34 | 12 | 3 | 10 |
 | components/notificacoes-eventos | 0 | 0 | 8 | 12 | 1 | 5 |
@@ -128,10 +128,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 17 | 3 | 5 |
 | data | 0 | 0 | 47 | 5 | 1 | 6 |
 | domain | 0 | 0 | 9 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 516 | 1001 | 62 | 280 |
+| hooks | 0 | 0 | 516 | 1002 | 62 | 280 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 96 | 24 | 4 | 16 |
-| pages | 112 | 150 | 148 | 1011 | 77 | 301 |
+| pages | 112 | 150 | 148 | 1012 | 77 | 301 |
 | pages/admin | 7 | 8 | 8 | 20 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 7 | 11 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -366,7 +366,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
 - `evolution-api` — tabelas: -; chamada por 0 arquivo(s) do front
-- `evolution-webhook` (verify_jwt=false) — tabelas: call_logs, contacts, interactions, whatsapp_ingestion_logs, whatsapp_instances, whatsapp_messages; chamada por 0 arquivo(s) do front
+- `evolution-webhook` (verify_jwt=false) — tabelas: call_logs, contacts, evolution_webhook_dlq, interactions, whatsapp_ingestion_logs, whatsapp_instances, whatsapp_messages; chamada por 0 arquivo(s) do front
 - `external-data` — tabelas: external_data_audit_log, query_telemetry; chamada por 3 arquivo(s) do front
 - `ficha360-conversation-summary` — tabelas: ficha360_conversation_summaries; chamada por 1 arquivo(s) do front
 - `firecrawl-scrape` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `playbook-generator` — tabelas: sales_playbooks; chamada por 1 arquivo(s) do front
 - `playbook-recommender` — tabelas: battle_cards, sales_playbooks; chamada por 1 arquivo(s) do front
 - `process-behavioral-regen-queue` (verify_jwt=false) — tabelas: behavioral_profile_regen_queue; chamada por 0 arquivo(s) do front, por SQL/cron
+- `process-evolution-dlq` (verify_jwt=false) — tabelas: evolution_webhook_dlq; chamada por 0 arquivo(s) do front, por SQL/cron
 - `process-webhook-dlq` (verify_jwt=false) — tabelas: incoming_webhook_dlq, incoming_webhooks; chamada por 1 arquivo(s) do front, por SQL/cron
 - `relatorios-agendados` (verify_jwt=false) — tabelas: custom_reports; chamada por 0 arquivo(s) do front, por SQL/cron
 - `retry-behavioral-profile` (verify_jwt=false) — tabelas: behavioral_profile_regen_queue; chamada por 1 arquivo(s) do front
@@ -412,7 +413,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `send-sms-campaign` (verify_jwt=false) — tabelas: contacts, sms_campaign_recipients, sms_campaigns, sms_opt_outs; chamada por 1 arquivo(s) do front
 - `send-survey` (verify_jwt=false) — tabelas: contacts, csat_surveys, whatsapp_instances; chamada por 0 arquivo(s) do front
 - `send-transactional-email` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `sequence-processor` (verify_jwt=false) — tabelas: contacts, sequence_email_reservations, sequence_enrollments, sequence_events, sequence_send_log, sequence_steps, sequences; chamada por 1 arquivo(s) do front, por SQL/cron
+- `sequence-processor` (verify_jwt=false) — tabelas: attribution_touchpoints, contacts, sequence_email_reservations, sequence_enrollments, sequence_events, sequence_send_log, sequence_steps, sequences; chamada por 1 arquivo(s) do front, por SQL/cron
 - `sequence-track` (verify_jwt=false) — tabelas: sequence_events, sequence_send_log; chamada por 0 arquivo(s) do front
 - `sistema-admin` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `smart-notify` (verify_jwt=false) — tabelas: contact_automation_settings, contact_next_actions, notification_logs, profiles, smart_notifications, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
@@ -422,7 +423,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `social-profile-scraper` — tabelas: social_life_events, social_profiles, social_scraping_schedule, suggested_rapport_intel; chamada por 2 arquivo(s) do front
 - `submit-signature` (verify_jwt=false) — tabelas: document_signatures; chamada por 0 arquivo(s) do front
 - `suggest-next-action` — tabelas: contact_predictive_roadmap, contacts, interactions; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `sync-product-catalog` (verify_jwt=false) — tabelas: products; chamada por 0 arquivo(s) do front
+- `sync-product-catalog` (verify_jwt=false) — tabelas: products; chamada por 0 arquivo(s) do front, por SQL/cron
 - `sync-social-interests` (verify_jwt=false) — tabelas: contacts, interactions, psychographic_audit_log, social_behavior_analysis, social_sync_queue; chamada por 1 arquivo(s) do front, por SQL/cron
 - `system-health` — tabelas: alerts, companies, connection_configs, connection_test_logs, email_logs, incoming_webhook_logs, profiles, system_health_snapshots; chamada por 2 arquivo(s) do front
 - `template-success-notifications` (verify_jwt=false) — tabelas: alerts, contacts, favorite_templates, profiles, push_subscriptions, trigger_usage_history; chamada por 1 arquivo(s) do front, por SQL/cron
@@ -472,10 +473,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `singu-edge-mql-evaluator` 27 * * * * → edge mql-evaluator (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-nurturing-runner` 4-59/15 * * * * → edge nurturing-runner (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-process-behavioral-regen-queue` */5 * * * * → edge process-behavioral-regen-queue (20261207090000_historico_whatsapp_zapp_web.sql)
+- `singu-edge-process-evolution-dlq` 3-59/5 * * * * → edge process-evolution-dlq (20261222120000_fila_ingestao_evolution_dlq.sql)
 - `singu-edge-process-webhook-dlq` 1-59/5 * * * * → edge process-webhook-dlq (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-revops-snapshot-builder` 0 4 * * * → edge revops-snapshot-builder (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-sequence-processor` 2-59/5 * * * * → edge sequence-processor (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-smart-notify` 0 */4 * * * → edge smart-notify (20261204004500_cron_smart_notify_canonico.sql)
+- `singu-edge-sync-product-catalog` 17 5 * * * → edge sync-product-catalog (20261217210000_cron_sync_product_catalog.sql)
 - `singu-edge-template-success-notifications` 13 12 * * * → edge template-success-notifications (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-validation-queue-worker` */5 * * * * → edge validation-queue-worker (20261111210500_agenda_edge_functions_cron.sql)
 - `singu-edge-weekly-digest` 23 11 * * 1 → edge weekly-digest (20261111210500_agenda_edge_functions_cron.sql)
@@ -510,11 +513,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
 - hosts mais citados: ai.gateway.lovable.dev, x.supabase.co, singu-v2.vercel.app, x.com, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, example.invalid, exemplo.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
-- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
+- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-evolution-dlq, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
-- papéis no código: alert (66), user (44), system (37), status (34), group (19), button (12), img (7), contact (6), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), manager (4), main (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), closer (2), combobox (2), inteligencia_comercial (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), salesperson (2), sdr (2), service_role (2), a (1), anon (1), b (1), banner (1), branch (1), buyer (1), champion (1), chefe (1), cliente (1), figure (1), fornecedor (1), legado (1), link (1), list (1), menu (1), outro (1), presentation (1), progressbar (1), search (1)
+- papéis no código: alert (66), user (44), system (37), status (34), group (19), button (12), img (7), contact (6), region (5), admin (4), assistant (4), authenticated (4), decision_maker (4), dialog (4), manager (4), service_role (4), anon (3), main (3), meter (3), navigation (3), radio (3), radiogroup (3), closer (2), combobox (2), inteligencia_comercial (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), salesperson (2), sdr (2), a (1), b (1), banner (1), branch (1), buyer (1), champion (1), chefe (1), cliente (1), figure (1), fornecedor (1), legado (1), link (1), list (1), menu (1), outro (1), presentation (1), progressbar (1), search (1)
 - enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|inteligencia_comercial|compras|financeiro; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other; contact_role: decisor|comprador|financeiro|operacional|marketing|ti|juridico|recepcao|outros
 - guards: src/app/lazyPages.tsx, src/components/auth/MFAGuard.tsx, src/hooks/useAuth.tsx · rotas protegidas: 149 · públicas: /*, /auth, /design-system, /dr/:token, /f/:slug, /lm/:slug, /lp/:slug, /reset-password, /signature/:token, /sso/callback, /status, /survey/:token
 - feature flags: deal_rooms
@@ -537,18 +540,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36822 nós · 59568 arestas · 3797 comunidades · grafo do commit `33d218eb`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (533), 20261207261000_recupera_funcoes_somente_producao.sql (531), @tanstack/react-query (472), ref_lib (425), ref_components (391), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (356), ref_types (354), react (315), react-router-dom (302), framer-motion (285)
+- 36879 nós · 59674 arestas · 3834 comunidades · grafo do commit `8d9d825a`
+- comunidades maiores: ref_hooks (804), Implementado OK (729) (730), @tanstack/react-query (654), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_lib (414), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (351), ref_types (340), framer-motion (327), react-router-dom (317), date-fns (312), ref_components (278)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditoria/atualizacao-2026-12-14/itens.csv (28)
-- .github/workflows/ci.yml (25)
-- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
+- docs/auditoria/atualizacao-2026-12-14/itens.csv (29)
+- .github/workflows/ci.yml (24)
 - scripts/automation.config.json (16)
-- docs/qa/security-definer-audit.md (13)
-- tests/rls/security_definer_hardening.sql (13)
+- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (15)
+- docs/qa/security-definer-audit.md (14)
+- tests/rls/security_definer_hardening.sql (14)
 - docs/RUNBOOK.md (11)
 - tests/rls/functions_authenticated_allowlist.sql (11)
 - scripts/orphan-modules-baseline.json (9)
@@ -682,6 +685,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `8d9d825` ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)
+- 2026-12-22 `4f82ce0` fix(edge): evita interacao duplicada em reenvio simultaneo da Evolution (EDGE-053) (#964)
+- 2026-12-22 `6cd5bb9` feat(edge): fila de reprocessamento (DLQ) do webhook da Evolution (EDGE-190) (#988)
+- 2026-12-22 `6118e9c` feat(ia): teto diario de IA por usuario em todas as edges de IA (IA_I-107) (#989)
+- 2026-12-22 `43f44e9` feat(marketing): atribuicao multi-touch sem UUID digitado (MARK-063) (#990)
 - 2026-12-22 `33d218e` fix: score de conta ABM, icones do PWA, busca da auditoria e preferencias de entrega (#991)
 - 2026-12-22 `a2287f3` fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)
 - 2026-12-22 `f401c9c` fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)
@@ -692,11 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `73e7351` fix(bi): rentabilidade por contato mostra os negocios reais (#982)
 - 2026-12-22 `b7082bd` fix(ci): roda o teste do score abm no passo deno (#979)
 - 2026-12-22 `d527d6f` feat(notificacoes): respeita as preferencias de entrega no envio de push (#978)
-- 2026-12-22 `e72fed2` docs(auditoria): aponta a migration e o check de producao do banc-083 (#968)
-- 2026-12-22 `21d6fb5` fix(a1-004): revops mostra erro e botao de tentar novamente (#975)
-- 2026-12-22 `7617e1d` docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)
-- 2026-12-22 `ff1b508` feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)
-- 2026-12-22 `d63a13a` fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
