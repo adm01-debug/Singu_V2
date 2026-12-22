@@ -4,12 +4,10 @@ import { rateLimit } from "../_shared/rate-limit.ts";
 import { integrationEnabled } from "../_shared/integration-flags.ts";
 
 import { jsonResponse, resolveInstanceOwner } from "./helpers.ts";
-import { handleMessageUpsert, handleMessageUpdate, handleSendMessage } from "./messages.ts";
-import { handleConnectionUpdate, handleContactsUpsert, handlePresenceUpdate, handleCall } from "./events.ts";
+import { dispatchEvent, EVENTOS_CONHECIDOS } from "./dispatch.ts";
+import { enfileirarFalha } from "./dlq.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 200 });
-const knownEvents = new Set(['messages.upsert', 'messages.update', 'connection.update',
-  'contacts.upsert', 'presence.update', 'call', 'send.message']);
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -47,36 +45,36 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: 'Invalid instance' }, 400);
     }
 
-    if (typeof event !== 'string' || !knownEvents.has(event)) return jsonResponse({ status: 'ignored', event });
-    const userId = await resolveInstanceOwner(supabase, instance);
+    if (typeof event !== 'string' || !EVENTOS_CONHECIDOS.has(event)) return jsonResponse({ status: 'ignored', event });
+    let userId: string | null = null;
+    try {
+      userId = await resolveInstanceOwner(supabase, instance);
+    } catch (error) {
+      console.error('Evolution webhook owner lookup error:', error);
+      await enfileirarFalha(supabase, {
+        event, instance, userId: null, payload,
+        motivo: error instanceof Error ? error.message : String(error),
+      });
+      throw error;
+    }
     if (!userId) return jsonResponse({ error: 'Instância sem proprietário inequívoco' }, 403);
 
-    // Route to handler based on event type
-    switch (event) {
-      case 'messages.upsert':
-        return await handleMessageUpsert(supabase, payload, instance, userId);
-
-      case 'messages.update':
-        return await handleMessageUpdate(supabase, payload, instance, userId);
-
-      case 'connection.update':
-        return await handleConnectionUpdate(supabase, payload, instance, userId);
-
-      case 'contacts.upsert':
-        return await handleContactsUpsert(supabase, payload, instance, userId);
-
-      case 'presence.update':
-        return await handlePresenceUpdate(supabase, payload, instance);
-
-      case 'call':
-        return await handleCall(supabase, payload, instance, userId);
-
-      case 'send.message':
-        return await handleSendMessage(supabase, payload, instance, userId);
-
-      default:
-        // Unhandled event: ${event}`);
-        return jsonResponse({ status: 'ignored', event });
+    // EDGE-190: falha (excecao ou 500) vai para a DLQ antes de responder 500.
+    // O retry da Evolution e a fila compartilham a idempotencia por message_id.
+    try {
+      const response = await dispatchEvent(supabase, event, payload, instance, userId);
+      if (response.status >= 500) {
+        const motivo = (await response.clone().text()).slice(0, 2000) || `HTTP ${response.status}`;
+        await enfileirarFalha(supabase, { event, instance, userId, payload, motivo });
+      }
+      return response;
+    } catch (error) {
+      console.error('Evolution webhook handler error:', error);
+      await enfileirarFalha(supabase, {
+        event, instance, userId, payload,
+        motivo: error instanceof Error ? error.message : String(error),
+      });
+      throw error;
     }
 
   } catch (error) {
