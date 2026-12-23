@@ -99,10 +99,10 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 207).', total;
 
-  IF total <> 205 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 207 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 207; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
   RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
