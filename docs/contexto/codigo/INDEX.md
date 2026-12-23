@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76714d6e83252ad4e20872525f33012a32dc9c12` (2026-12-23T00:14:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16693251c270bf2f9b5b91375f36b17320aa350c` (2026-12-23T00:36:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,7 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `suggest-next-action` — tabelas: contact_predictive_roadmap, contacts, interactions; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sync-product-catalog` (verify_jwt=false) — tabelas: products; chamada por 0 arquivo(s) do front, por SQL/cron
 - `sync-social-interests` (verify_jwt=false) — tabelas: contacts, interactions, psychographic_audit_log, social_behavior_analysis, social_sync_queue; chamada por 1 arquivo(s) do front, por SQL/cron
-- `system-health` — tabelas: alerts, companies, connection_configs, connection_test_logs, email_logs, incoming_webhook_logs, profiles, system_health_snapshots; chamada por 2 arquivo(s) do front
+- `system-health` (verify_jwt=false) — tabelas: alerts, companies, connection_configs, connection_test_logs, email_logs, incoming_webhook_logs, profiles, system_health_snapshots; chamada por 2 arquivo(s) do front
 - `template-success-notifications` (verify_jwt=false) — tabelas: alerts, contacts, favorite_templates, profiles, push_subscriptions, trigger_usage_history; chamada por 1 arquivo(s) do front, por SQL/cron
 - `territory-optimization` — tabelas: sales_team_members; chamada por 1 arquivo(s) do front
 - `validate-access` — tabelas: access_blocked_log, access_security_settings, geo_allowed_countries, ip_whitelist; chamada por 1 arquivo(s) do front
@@ -513,7 +513,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
 - hosts mais citados: ai.gateway.lovable.dev, x.supabase.co, singu-v2.vercel.app, x.com, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, example.invalid, exemplo.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
-- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-evolution-dlq, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
+- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-evolution-dlq, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, system-health, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
@@ -540,13 +540,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36882 nós · 59682 arestas · 3830 comunidades · grafo do commit `76714d6e`
+- 36882 nós · 59682 arestas · 3830 comunidades · grafo do commit `16693251`
 - comunidades maiores: @tanstack/react-query (841), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_hooks (456), react (367), Iniciado e parado no meio (360) (360), ref_types (352), functions/_shared/auth.ts (349), framer-motion (318), react-router-dom (310), ref_lib (308), date-fns (306)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditoria/atualizacao-2026-12-14/itens.csv (29)
+- docs/auditoria/atualizacao-2026-12-14/itens.csv (30)
 - .github/workflows/ci.yml (24)
 - scripts/automation.config.json (16)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (15)
@@ -685,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `1669325` fix(segu-141): pagina /status mede sem exigir login (#992)
 - 2026-12-23 `76714d6` fix: cursor do zapp-messages-sync manda o fuso como Z (#995)
 - 2026-12-22 `3ddbfe7` fix(revops): mostra erro e botao de tentar novamente nas abas (#994)
 - 2026-12-22 `8d9d825` ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)
@@ -699,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `9149671` fix(tarefas): desfazer usa a funcao oficial de reabrir no banco do app (#981)
 - 2026-12-22 `707e937` fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)
 - 2026-12-22 `5cd128e` feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)
-- 2026-12-22 `73e7351` fix(bi): rentabilidade por contato mostra os negocios reais (#982)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

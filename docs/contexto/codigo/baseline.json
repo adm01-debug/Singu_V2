@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76714d6e83252ad4e20872525f33012a32dc9c12",
+  "commit": "16693251c270bf2f9b5b91375f36b17320aa350c",
   "branch": "main",
-  "data_commit": "2026-12-23T00:14:39Z",
+  "data_commit": "2026-12-23T00:36:24Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1669325",
+    "data": "2026-12-23",
+    "assunto": "fix(segu-141): pagina /status mede sem exigir login (#992)"
+   },
    {
     "sha": "76714d6",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "8d73063",
     "data": "2026-12-22",
     "assunto": "fix(a1-005): widget do painel que falha aparece como falha (#976)"
-   },
-   {
-    "sha": "8fe7d0d",
-    "data": "2026-12-22",
-    "assunto": "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)"
    }
   ],
   "arquivos_mudados_7d": 456,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 7
    },
@@ -278,11 +282,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "e2e/support/auth.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 6
    }
   ],

@@ -45,6 +45,7 @@
   "submit-signature",
   "sync-product-catalog",
   "sync-social-interests",
+  "system-health",
   "template-success-notifications",
   "validation-queue-worker",
   "weekly-digest",
@@ -4068,7 +4069,7 @@
    "entrada": "supabase/functions/system-health/index.ts",
    "arquivos": 1,
    "linhas": 249,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],

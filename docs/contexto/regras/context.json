@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "76714d6e83252ad4e20872525f33012a32dc9c12",
+  "sha": "16693251c270bf2f9b5b91375f36b17320aa350c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-23 00:18 UTC",
+  "generated_at": "2026-12-23 00:38 UTC",
   "files_total": 5188,
   "code_files": 4654,
   "code_lines": 652609
  },
  "version": "1.3.2",
- "facts_hash": "8d202a317d583c82",
+ "facts_hash": "cd8232d36695558e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,6 +326,7 @@
     "submit-signature",
     "sync-product-catalog",
     "sync-social-interests",
+    "system-health",
     "template-success-notifications",
     "validation-queue-worker",
     "weekly-digest",
@@ -198564,7 +198565,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "access_blocked_log",
      "alerts",
@@ -368781,6 +368782,7 @@
    "submit-signature",
    "sync-product-catalog",
    "sync-social-interests",
+   "system-health",
    "template-success-notifications",
    "validation-queue-worker",
    "weekly-digest",
@@ -501587,10 +501589,21 @@
   }
  },
  "git": {
-  "sha": "76714d6e83252ad4e20872525f33012a32dc9c12",
+  "sha": "16693251c270bf2f9b5b91375f36b17320aa350c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1669325",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(segu-141): pagina /status mede sem exigir login (#992)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "scripts/migration/functions/deploy-all.sh",
+     "supabase/config.toml"
+    ]
+   },
    {
     "sha": "76714d6",
     "date": "2026-12-22",
@@ -501933,28 +501946,24 @@
      "supabase/functions/check-health-alerts/index.ts",
      "supabase/functions/check-health-alerts/notificacao_test.ts"
     ]
-   },
-   {
-    "sha": "c500afe",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "test(infra): testes de edge do mcp-server e do incoming-webhook ligados no CI (INFR-030) (#948)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/edge-test-harness.ts",
-     "supabase/functions/incoming-webhook/index_test.ts",
-     "supabase/functions/mcp-server/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    17
+    18
    ],
    [
     ".github/workflows/ci.yml",
-    6
+    5
+   ],
+   [
+    "scripts/migration/functions/deploy-all.sh",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "supabase/functions/zapp-messages-sync/mapear_test.ts",
@@ -501966,10 +501975,6 @@
    ],
    [
     "src/hooks/useTasks.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-server/index_test.ts",
     2
    ],
    [
@@ -501990,14 +501995,6 @@
    ],
    [
     "supabase/functions/evolution-webhook/messages.ts",
-    1
-   ],
-   [
-    "scripts/migration/functions/deploy-all.sh",
-    1
-   ],
-   [
-    "supabase/config.toml",
     1
    ],
    [
@@ -502026,6 +502023,10 @@
    ],
    [
     "supabase/functions/_shared/ai-gateway-budget_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/aiGatewayBudget.ts",
     1
    ]
   ]
