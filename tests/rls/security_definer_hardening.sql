@@ -99,13 +99,16 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
+  -- +1 em 2026-12-21 (A4-003): verify_mcp_connection(p_token) (20261221173000_corrige_criptografia_conexoes_e_auth_mcp),
+  --   autentica o token do MCP contra a tabela de conexoes; search_path travado e EXECUTE revogado de
+  --   public/anon/authenticated, concedido so a service_role (as edges chamam com o cliente admin).
+  RAISE NOTICE 'DEFINER total = % (baseline 206).', total;
 
-  IF total <> 205 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 206 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 206; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 206/206 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
