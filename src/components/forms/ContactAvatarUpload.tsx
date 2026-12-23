@@ -5,7 +5,7 @@ import { ImagePlus, Loader2, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
-import { validateFileUpload } from '@/lib/fileValidation';
+import { validateFileUpload, MIME_IMAGEM } from '@/lib/fileValidation';
 
 interface ContactAvatarUploadProps {
   avatarUrl?: string | null;
@@ -32,7 +32,7 @@ export function ContactAvatarUpload({ avatarUrl, onAvatarChange, contactId }: Co
       return;
     }
 
-    const validation = await validateFileUpload(file, { maxSizeMB: 2 });
+    const validation = await validateFileUpload(file, { maxSizeMB: 2, allowedMimeTypes: MIME_IMAGEM });
     if (!validation.valid) {
       toast.error(validation.error ?? 'Arquivo inválido');
       if (inputRef.current) inputRef.current.value = '';

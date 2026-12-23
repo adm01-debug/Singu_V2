@@ -16,7 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
-import { validateFileUpload } from '@/lib/fileValidation';
+import { validateFileUpload, MIME_IMAGEM } from '@/lib/fileValidation';
 
 type VisualResult = {
   id: string;
@@ -76,7 +76,7 @@ export function VisualSearchButton({
       return;
     }
 
-    const validation = await validateFileUpload(file, { maxSizeMB: MAX_IMAGE_SIZE_MB });
+    const validation = await validateFileUpload(file, { maxSizeMB: MAX_IMAGE_SIZE_MB, allowedMimeTypes: MIME_IMAGEM });
     if (!validation.valid) {
       toast.error(validation.error ?? "Arquivo inválido.");
       e.target.value = "";

@@ -1,4 +1,4 @@
-import { validateFileUpload } from "@/lib/fileValidation";
+import { validateFileUpload, MIME_DOCUMENTO } from "@/lib/fileValidation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -341,7 +341,7 @@ export function useUploadDocument(roomId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (file: File) => {
-      const validation = await validateFileUpload(file, { maxSizeMB: 50 });
+      const validation = await validateFileUpload(file, { maxSizeMB: 50, allowedMimeTypes: MIME_DOCUMENTO });
       if (!validation.valid) throw new Error(validation.error);
 
       if (!user) throw new Error("Não autenticado");
