@@ -55,11 +55,6 @@ function maisNova(local, remota) {
 // Mapeamento ferramenta → repo GitHub + URL do changelog
 const FERRAMENTAS = [
   {
-    chave: 'bun',
-    repo: 'oven-sh/bun',
-    changelog: 'https://github.com/oven-sh/bun/releases',
-  },
-  {
     chave: 'deno',
     repo: 'denoland/deno',
     changelog: 'https://github.com/denoland/deno/releases',
