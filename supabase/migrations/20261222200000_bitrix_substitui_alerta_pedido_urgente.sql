@@ -21,7 +21,6 @@
 -- Idempotente: pode rodar quantas vezes for preciso.
 -- Rollback documentado no fim.
 -- =============================================================================
-
 CREATE OR REPLACE FUNCTION zapp_history.alert_urgent_order_via_bitrix()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -71,7 +70,11 @@ BEGIN
   );
 
   v_titulo := 'Pedido urgente pelo WhatsApp';
-  v_action := '/whatsapp' || CASE WHEN v_company IS NOT NULL THEN '?empresa=' || v_company::text ELSE '' END;
+  -- /whatsapp redireciona e perde a query; /empresas/:id é a tela onde o
+  -- vendedor vê a empresa e o histórico da conversa.
+  v_action := CASE WHEN v_company IS NOT NULL
+                   THEN '/empresas/' || v_company::text
+                   ELSE '/interacoes?canal=whatsapp' END;
 
   -- 1) O vendedor dono da empresa — só se ele ainda existir em profiles.
   --    companies.user_id não tem FK para profiles, então há empresa apontando
@@ -127,7 +130,7 @@ END;
 $fn$;
 
 COMMENT ON FUNCTION zapp_history.alert_urgent_order_via_bitrix() IS
-  'Substitui o alerta via Bitrix: grava notificação nativa (action_required) para o dono ativo da empresa ou, se ele não existir, para os admins, com link /whatsapp?empresa=<id>. Mantido o nome por compatibilidade histórica.';
+  'Substitui o alerta via Bitrix: grava notificação nativa (action_required) para o dono ativo da empresa ou, se ele não existir, para os admins, com link para /empresas/<id>. Mantido o nome por compatibilidade histórica.';
 
 -- Garante o trigger (recria com a definição atual).
 DROP TRIGGER IF EXISTS trg_urgent_order_alert ON zapp_history.messages;
