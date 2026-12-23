@@ -11,6 +11,7 @@ import { validate } from "../_shared/validate.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import webpush from "npm:web-push@3.6.7";
 import { buildPayload, deliver, readVapidConfig, registrarNoPainelInterno, type PushPayload, type NotificationInsertClient } from "../_shared/push.ts";
+import { decidirEntregaPush, type PreferenciasDeEntrega } from "../_shared/preferencias-de-entrega.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -68,6 +69,21 @@ Deno.serve(async (req) => {
       if (payload.userId && payload.userId !== authResult) {
         return jsonError('Cannot send notifications to other users', 403, req);
       }
+    }
+
+    // FRON-016: a tela de configuracoes salva `notification_preferences`; sem
+    // consultar aqui o usuario recebia push de canal desligado, fora do horario
+    // permitido e no fim de semana.
+    const { data: preferencias, error: erroPreferencias } = await supabaseClient
+      .from('notification_preferences')
+      .select('enabled_channels, min_urgency_push, quiet_hours_start, quiet_hours_end, weekend_silence')
+      .eq('user_id', targetUserId)
+      .maybeSingle();
+    if (erroPreferencias) console.error('notification_preferences lookup error:', erroPreferencias.message);
+
+    const decisao = decidirEntregaPush((preferencias ?? null) as PreferenciasDeEntrega | null, payload.type ?? 'info');
+    if (!decisao.entregar) {
+      return jsonOk({ success: true, message: 'Silenciado pelas preferencias do usuario', sent: 0, motivo: decisao.motivo }, req);
     }
 
     const { data: subscriptions, error } = await supabaseClient
