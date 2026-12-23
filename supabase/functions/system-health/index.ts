@@ -221,6 +221,7 @@ Deno.serve(async (req) => {
       ? "degraded"
       : "healthy";
 
+
   const response = {
     status: overallStatus,
     timestamp: new Date().toISOString(),
@@ -242,7 +243,9 @@ Deno.serve(async (req) => {
   if (snapshotError) console.warn("Falha ao persistir snapshot de saúde", snapshotError.message);
 
   return new Response(JSON.stringify(response), {
-    status: overallStatus === "healthy" ? 200 : 503,
+    // degraded = 200: o serviço responde, está apenas lento. Quem diferencia
+    // lento de fora do ar é o campo `status` do corpo (contrato do RUNBOOK).
+    status: overallStatus === "unhealthy" ? 503 : 200,
     headers: { ...cors, "Content-Type": "application/json" },
   });
 });
