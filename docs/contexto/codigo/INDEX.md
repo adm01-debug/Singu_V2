@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ddbfe756470814682927bdf62d578a752500393` (2026-12-22T21:03:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76714d6e83252ad4e20872525f33012a32dc9c12` (2026-12-23T00:14:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5082 |
 | arquivos_codigo | 3094 |
-| linhas_codigo | 536547 |
+| linhas_codigo | 536548 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -540,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36882 nós · 59682 arestas · 3830 comunidades · grafo do commit `3ddbfe75`
+- 36882 nós · 59682 arestas · 3830 comunidades · grafo do commit `76714d6e`
 - comunidades maiores: @tanstack/react-query (841), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_hooks (456), react (367), Iniciado e parado no meio (360) (360), ref_types (352), functions/_shared/auth.ts (349), framer-motion (318), react-router-dom (310), ref_lib (308), date-fns (306)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -550,17 +550,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (24)
 - scripts/automation.config.json (16)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (15)
-- docs/qa/security-definer-audit.md (14)
-- tests/rls/security_definer_hardening.sql (14)
+- docs/qa/security-definer-audit.md (13)
+- tests/rls/security_definer_hardening.sql (13)
 - docs/RUNBOOK.md (11)
-- tests/rls/functions_authenticated_allowlist.sql (11)
+- tests/rls/functions_authenticated_allowlist.sql (10)
 - scripts/orphan-modules-baseline.json (9)
 - src/app/AppRoutes.tsx (9)
 - src/app/lazyPages.tsx (9)
 - src/integrations/supabase/types.ts (9)
-- docs/qa/functions-authenticated-allowlist.md (8)
 - package.json (8)
 - src/components/layout/AppSidebar.tsx (8)
+- src/pages/AdminAuditTrail.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -685,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `76714d6` fix: cursor do zapp-messages-sync manda o fuso como Z (#995)
 - 2026-12-22 `3ddbfe7` fix(revops): mostra erro e botao de tentar novamente nas abas (#994)
 - 2026-12-22 `8d9d825` ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)
 - 2026-12-22 `4f82ce0` fix(edge): evita interacao duplicada em reenvio simultaneo da Evolution (EDGE-053) (#964)
@@ -699,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `707e937` fix(seguranca): busca do MCP sem filtro montado com texto e escape ilike completo (#969)
 - 2026-12-22 `5cd128e` feat(tarefas): botao para adiar a tarefa em 1, 3 ou 7 dias (#983)
 - 2026-12-22 `73e7351` fix(bi): rentabilidade por contato mostra os negocios reais (#982)
-- 2026-12-22 `b7082bd` fix(ci): roda o teste do score abm no passo deno (#979)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

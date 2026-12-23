@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ddbfe756470814682927bdf62d578a752500393",
+  "commit": "76714d6e83252ad4e20872525f33012a32dc9c12",
   "branch": "main",
-  "data_commit": "2026-12-22T21:03:57-03:00",
+  "data_commit": "2026-12-23T00:14:39Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "76714d6",
+    "data": "2026-12-23",
+    "assunto": "fix: cursor do zapp-messages-sync manda o fuso como Z (#995)"
+   },
    {
     "sha": "3ddbfe7",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "8fe7d0d",
     "data": "2026-12-22",
     "assunto": "fix(fron-010): complemento de contatos da busca global sem filtro invalido (#974)"
-   },
-   {
-    "sha": "439eb56",
-    "data": "2026-12-22",
-    "assunto": "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
@@ -244,10 +244,6 @@
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 8
    },
    {
     "arquivo": "package.json",
@@ -268,6 +264,10 @@
    {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 7
    },
    {
     "arquivo": "package-lock.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5082,
   "arquivos_codigo": 3094,
-  "linhas_codigo": 536547,
+  "linhas_codigo": 536548,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "supabase/functions": {
    "arquivos": 275,
-   "linhas": 44543
+   "linhas": 44544
   },
   "tailwind.config.ts": {
    "arquivos": 1,
