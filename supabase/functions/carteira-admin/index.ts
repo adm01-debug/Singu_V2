@@ -3,6 +3,9 @@ import { guardBody, handleCorsAndMethod, jsonError, jsonOk, withAuth } from "../
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { AcaoSchema, type Acao } from "../_shared/carteira-admin-schema.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("carteira-admin", "carteira-admin");
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20 });
 
@@ -66,7 +69,7 @@ Deno.serve(async (req) => {
       return jsonError("Nenhum cliente foi transferido: confira se o vendedor de origem tem carteira", 422, req);
     }
     if (r.status === "error" || r.success === false) return jsonError(r.message ?? "Operação recusada", 422, req);
-    console.info(`carteira-admin: ${parsed.data.acao} por ${userId}`);
+    log.info(`carteira-admin: ${parsed.data.acao} por ${userId}`);
     return jsonOk({ acao: parsed.data.acao, resultado: data }, req);
   } catch (e) {
     console.error("carteira-admin erro:", e instanceof Error ? e.message : String(e));

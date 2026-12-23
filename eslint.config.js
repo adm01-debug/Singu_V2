@@ -164,7 +164,13 @@ export default tseslint.config(
   // como texto solto no Logflare. `tracing.ts` e a propria implementacao do logger.
   {
     files: ["supabase/functions/**/*.ts"],
-    ignores: ["supabase/functions/_shared/tracing.ts"],
+    ignores: [
+      "supabase/functions/_shared/tracing.ts",
+      // console em teste e saida do runner (skip/relatorio), nao log de producao.
+      "supabase/functions/**/*_test.ts",
+      "supabase/functions/**/*.test.ts",
+      "supabase/functions/_shared/edge-test-harness.ts",
+    ],
     rules: { "no-console": ["error", { allow: ["warn", "error"] }] },
   },
   // Ratchet do limite de 400 linhas por arquivo (regra do .lovable/memory/index.md,
