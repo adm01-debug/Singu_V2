@@ -12,6 +12,12 @@ test.describe('Contato: painel de Princípios de Carnegie', () => {
   });
 
   test('aparece na aba Comportamental e o "Ver Todos" abre a aba Carnegie', async ({ page }) => {
+    // Registro das chamadas reais ao backend durante a jornada, no log do CI.
+    const chamadas: string[] = [];
+    page.on('response', (r) => {
+      const url = new URL(r.url());
+      if (/\/(functions|rest|auth)\/v1\//.test(url.pathname)) chamadas.push(`${r.request().method()} ${r.status()} ${url.host}${url.pathname}`);
+    });
     await requireContactRows(page);
     await page.locator('tbody tr').first().getByRole('link').first().click();
     await expect(page).toHaveURL(/\/contatos\/[0-9a-f-]{36}/);
@@ -23,5 +29,7 @@ test.describe('Contato: painel de Princípios de Carnegie', () => {
     await page.getByRole('link', { name: /Ver Todos/ }).click();
     await expect(page).toHaveURL(/\/insights\?tab=carnegie/);
     await expect(page.getByRole('tab', { name: 'Carnegie' })).toHaveAttribute('aria-selected', 'true');
+    const linhas = chamadas.map((c) => '[carnegie]   ' + c).join('\n');
+    process.stdout.write(`[carnegie] ${test.info().project.name} ${page.url()} — ${chamadas.length} chamadas:\n${linhas}\n`);
   });
 });
