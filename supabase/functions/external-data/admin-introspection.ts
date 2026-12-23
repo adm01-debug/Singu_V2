@@ -17,7 +17,7 @@ type Ctx = {
 export async function handleIntrospectionOperation(operation: string, ctx: Ctx): Promise<Response | undefined> {
   // ─── WHOAMI (debug — exposes only the external DB host, never keys) ───
   if (operation === 'whoami') {
-    if (!isSvc) return jsonError('Service role required', 403, req);
+    if (!ctx.isSvc) return ctx.jsonError('Service role required', 403, ctx.req);
     const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL') || '';
     let host = '';
     let ref = '';
@@ -29,12 +29,12 @@ export async function handleIntrospectionOperation(operation: string, ctx: Ctx):
       host = 'INVALID_URL';
     }
     const hasKey = !!Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
-    return jsonOk({ host, ref, hasServiceRoleKey: hasKey }, req);
+    return ctx.jsonOk({ host, ref, hasServiceRoleKey: hasKey }, ctx.req);
   }
 
   // ─── LIST TABLES (schema discovery) ───
   if (operation === 'list_tables') {
-    if (!isSvc) return jsonError('Service role required', 403, req);
+    if (!ctx.isSvc) return ctx.jsonError('Service role required', 403, ctx.req);
     const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL')!;
     const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY')!;
     const resp = await fetchAPI(`${extUrl}/rest/v1/`, {
@@ -46,13 +46,13 @@ export async function handleIntrospectionOperation(operation: string, ctx: Ctx):
       : swagger?.paths
         ? Object.keys(swagger.paths).map((p: string) => p.replace('/', ''))
         : [];
-    return jsonOk({ tables: tableNames }, req);
+    return ctx.jsonOk({ tables: tableNames }, ctx.req);
   }
 
   // ─── FULL SCHEMA INTROSPECTION ───
   if (operation === 'schema') {
-    if (!isSvc && !await hasAdminRole(userId)) {
-      return jsonError('Admin role required', 403, req);
+    if (!ctx.isSvc && !await ctx.hasAdminRole(ctx.userId)) {
+      return ctx.jsonError('Admin role required', 403, ctx.req);
     }
     const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL')!;
     const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY')!;
@@ -93,9 +93,8 @@ export async function handleIntrospectionOperation(operation: string, ctx: Ctx):
       }
     } catch { /* ignore */ }
 
-    return jsonOk({ tableCount: Object.keys(tables).length, tables, functions }, req);
+    return ctx.jsonOk({ tableCount: Object.keys(tables).length, tables, functions }, ctx.req);
   }
-
 
   return undefined;
 }

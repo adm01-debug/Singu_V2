@@ -13,7 +13,6 @@ import {
   MAX_QUERY_FILTERS,
   parseQueryOrder,
 } from "../_shared/tenant-guard.ts";
-import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { isAllowedSelectProjection } from "../_shared/select-projection.ts";
 import { buildSearchFilter, buildUnaccentSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
 import { recordQueryTelemetry } from "../_shared/query-telemetry.ts";
@@ -80,10 +79,8 @@ Deno.serve(async (req) => {
 
     log.info("request_received", { method: req.method, action: operation, table });
 
-    const introspeccao = await handleIntrospectionOperation(operation, {
-      req, isSvc, userId, jsonOk, jsonError, hasAdminRole,
-    });
-    if (introspeccao) return introspeccao;
+    const respostaIntro = await handleIntrospectionOperation(operation, { req, isSvc, userId, jsonOk, jsonError, hasAdminRole });
+    if (respostaIntro) return respostaIntro;
 
     // INFR-159: detector de schema drift do banco externo (alimenta /admin/schema-drift).
     if (operation === 'schema_drift_scan') {
