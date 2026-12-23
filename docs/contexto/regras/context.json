@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ba14589add6595e5b10baff4a95bdcfa1729be74",
+  "sha": "230ede78e783694d155a8bfc5d8c42e9acfb7758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-23 12:23 UTC",
+  "generated_at": "2026-12-23 13:10 UTC",
   "files_total": 5192,
   "code_files": 4654,
-  "code_lines": 652631
+  "code_lines": 652634
  },
  "version": "1.3.2",
- "facts_hash": "654de77137c174a2",
+ "facts_hash": "cdfa876296bfb6e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205578,7 +205578,7 @@
   {
    "module": "src/components",
    "files": 1243,
-   "lines": 176134,
+   "lines": 176137,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -429537,7 +429537,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 359,
+   "lines": 362,
    "exports": [
     "function AppLayout"
    ],
@@ -501598,10 +501598,20 @@
   }
  },
  "git": {
-  "sha": "ba14589add6595e5b10baff4a95bdcfa1729be74",
+  "sha": "230ede78e783694d155a8bfc5d8c42e9acfb7758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "230ede7",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix: cabeçalho do celular fica em cima do conteúdo, e não ao lado (#1000)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/layout/AppLayout.tsx"
+    ]
+   },
    {
     "sha": "ba14589",
     "date": "2026-12-23",
@@ -501946,27 +501956,20 @@
      "src/components/search/GlobalSearch.tsx",
      "src/components/search/__tests__/GlobalSearch.contatosExternos.test.tsx"
     ]
-   },
-   {
-    "sha": "439eb56",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "src/lib/reports/reportEngine.test.ts",
-     "src/lib/reports/reportEngine.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    16
+    15
    ],
    [
     ".github/workflows/ci.yml",
     5
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
    ],
    [
     "supabase/functions/_shared/ai-gateway-budget_test.ts",
@@ -502001,6 +502004,10 @@
     2
    ],
    [
+    "src/components/layout/AppLayout.tsx",
+    1
+   ],
+   [
     "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
     1
    ],
@@ -502021,10 +502028,6 @@
     1
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    1
-   ],
-   [
     "supabase/functions/zapp-messages-sync/mapear.ts",
     1
    ],
@@ -502034,10 +502037,6 @@
    ],
    [
     "src/pages/__tests__/RevOps.erro.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261217210000_cron_sync_product_catalog.sql",
     1
    ]
   ]

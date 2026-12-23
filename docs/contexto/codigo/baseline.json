@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba14589add6595e5b10baff4a95bdcfa1729be74",
+  "commit": "230ede78e783694d155a8bfc5d8c42e9acfb7758",
   "branch": "main",
-  "data_commit": "2026-12-23T08:33:16-03:00",
+  "data_commit": "2026-12-23T09:55:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "230ede7",
+    "data": "2026-12-23",
+    "assunto": "fix: cabeçalho do celular fica em cima do conteúdo, e não ao lado (#1000)"
+   },
    {
     "sha": "ba14589",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "7617e1d",
     "data": "2026-12-22",
     "assunto": "docs(auditoria): registra o fechamento conferido da BANC-021 no ledger (#965)"
-   },
-   {
-    "sha": "ff1b508",
-    "data": "2026-12-22",
-    "assunto": "feat(cadastro): funil de entrada classifica quem chega pelo Zapp e Hello (#931)"
    }
   ],
   "arquivos_mudados_7d": 421,
@@ -192,7 +192,7 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/triggers",
+    "pasta": "src/components/layout",
     "mudancas": 40
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5086,
   "arquivos_codigo": 3094,
-  "linhas_codigo": 536570,
+  "linhas_codigo": 536573,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "src/components": {
    "arquivos": 1243,
-   "linhas": 176134
+   "linhas": 176137
   },
   "src/config": {
    "arquivos": 1,

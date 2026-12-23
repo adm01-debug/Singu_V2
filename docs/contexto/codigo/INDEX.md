@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ba14589add6595e5b10baff4a95bdcfa1729be74` (2026-12-23T08:33:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `230ede78e783694d155a8bfc5d8c42e9acfb7758` (2026-12-23T09:55:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5086 |
 | arquivos_codigo | 3094 |
-| linhas_codigo | 536570 |
+| linhas_codigo | 536573 |
 | rotas | 161 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -540,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 37136 nós · 59959 arestas · 3855 comunidades · grafo do commit `ba14589a`
+- 37136 nós · 59959 arestas · 3855 comunidades · grafo do commit `230ede78`
 - comunidades maiores: Implementado OK (729) (730), ref_hooks (687), @tanstack/react-query (659), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_lib (444), react (389), ref_types (370), Iniciado e parado no meio (360) (360), framer-motion (326), date-fns (289), ref_components (280), functions/_shared/auth.ts (269)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -685,6 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `230ede7` fix: cabeçalho do celular fica em cima do conteúdo, e não ao lado (#1000)
 - 2026-12-23 `ba14589` fix(seguranca): webhook do Bitrix sai do codigo e passa a vir de env (#998)
 - 2026-12-23 `51f1229` fix(ia): teto diario le o Bearer sem regex e o teste usa servidor RPC real (#996)
 - 2026-12-23 `560c94b` chore: auditoria de design e plano de refinamento em 150 etapas (#997)
@@ -699,7 +700,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `33d218e` fix: score de conta ABM, icones do PWA, busca da auditoria e preferencias de entrega (#991)
 - 2026-12-22 `a2287f3` fix(auditoria): busca de texto vai ao servidor em vez de filtrar 400 linhas (#980)
 - 2026-12-22 `f401c9c` fix(seguranca): politica de IP e pais vale no servidor e mostra os bloqueios (#984)
-- 2026-12-22 `cb39f8c` fix(e2e): bloquear Service Worker nos projetos Playwright e2e (#985)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
