@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { guardBody, scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { guardBody, scopedCorsHeaders, jsonError } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
@@ -30,7 +31,7 @@ Deno.serve(async (req) => {
   }
 
   // 🔒 Cron secret validation
-  const guard = await requireCronSecretOrAuth(req);
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 32 * 1024);
@@ -47,7 +48,15 @@ Deno.serve(async (req) => {
       checkAll: { type: 'boolean' },
     });
     if (!vts.ok) return new Response(JSON.stringify({ error: vts.error }), { status: 400, headers: { ...scopedCorsHeaders(req), 'Content-Type': 'application/json' } });
-    const { userId, checkAll = false } = vts.data as { userId?: string; checkAll?: boolean };
+    const { userId: bodyUserId, checkAll = false } = vts.data as { userId?: string; checkAll?: boolean };
+
+    // O cliente abaixo e service_role (ignora RLS): chamada por JWT le apenas os
+    // proprios dados — o userId do corpo e ignorado e a varredura da base inteira
+    // fica so para o agendador (x-cron-secret), que nao tem userId.
+    if (guard.userId && checkAll) {
+      return jsonError('Apenas o agendador pode varrer todos os usuarios', 403, req);
+    }
+    const userId = guard.userId ?? bodyUserId;
 
     // Get all users or specific user
     let usersQuery = supabaseClient.from('profiles').select('id');
