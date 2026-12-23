@@ -134,7 +134,7 @@ Deno.test("aiGatewayBudget cai para a assinatura antiga quando _user_id ainda na
 Deno.test("userIdFromAuthHeader extrai o sub uuid de um JWT de usuario", () => {
   const uid = "22222222-2222-4222-8222-222222222222";
   const enc = (o: unknown) =>
-    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").split("=").join("");
   const jwt = `${enc({ alg: "HS256" })}.${enc({ sub: uid, role: "authenticated" })}.assinatura`;
   assertEquals(userIdFromAuthHeader(`Bearer ${jwt}`), uid);
   assertEquals(userIdFromAuthHeader(`bearer ${jwt}`), uid);
@@ -142,7 +142,7 @@ Deno.test("userIdFromAuthHeader extrai o sub uuid de um JWT de usuario", () => {
 
 Deno.test("userIdFromAuthHeader ignora service_role, anon, chave opaca e token invalido", () => {
   const enc = (o: unknown) =>
-    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").split("=").join("");
   const jwt = (payload: unknown) => `${enc({ alg: "HS256" })}.${enc(payload)}.x`;
   const uid = "22222222-2222-4222-8222-222222222222";
   assertEquals(userIdFromAuthHeader(`Bearer ${jwt({ sub: uid, role: "service_role" })}`), null);
