@@ -145,7 +145,7 @@ async function flushErrorBuffer(keepalive = false): Promise<void> {
     }));
     if (rows.length === 0) return;
 
-    await fetch(`${supabaseUrl}/rest/v1/error_logs`, {
+    const response = await fetch(`${supabaseUrl}/rest/v1/error_logs`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -156,6 +156,12 @@ async function flushErrorBuffer(keepalive = false): Promise<void> {
       body: JSON.stringify(rows),
       keepalive,
     });
+    // fetch só rejeita em falha de rede: um 4xx/5xx (RLS, token vencido, coluna nova)
+    // passava silenciosamente e o erro some do painel. Devolve ao buffer e registra.
+    if (!response.ok) {
+      errorBuffer.push(...batch.errors);
+      logger.warn(`Error reporting falhou (HTTP ${response.status}); ${batch.errors.length} erro(s) devolvido(s) à fila`);
+    }
   } catch {
     // Never throw from error reporter — silently discard on network failure
   }
