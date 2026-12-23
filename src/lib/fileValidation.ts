@@ -7,7 +7,12 @@
 /** Imagens aceitas em avatar/logo (buckets públicos) e na busca visual. */
 export const MIME_IMAGEM = ['image/png', 'image/jpeg', 'image/webp'] as const;
 
-/** Documentos e anexos de interação (buckets privados). */
+/**
+ * Documentos e anexos de interação (buckets privados `documents` e
+ * `interaction-attachments`). Precisa bater com allowed_mime_types dos dois
+ * buckets (supabase/migrations/20261223184000_hardening_buckets_mime.sql),
+ * senão o front aceita um arquivo que o Storage recusa com erro cru.
+ */
 export const MIME_DOCUMENTO = [
   'application/pdf',
   'application/msword',
@@ -16,10 +21,16 @@ export const MIME_DOCUMENTO = [
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'application/vnd.ms-powerpoint',
   'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/zip',
+  'application/x-zip-compressed',
   'text/csv',
   'text/plain',
+  'image/gif',
   ...MIME_IMAGEM,
 ] as const;
+
+/** Lista pronta para o atributo `accept` de um `<input type="file">`. */
+export const ACCEPT_DOCUMENTO = MIME_DOCUMENTO.join(',');
 
 const ASSINATURA_OLE = ['D0CF11E0'];
 const ASSINATURA_ZIP = ['504B0304', '504B0506', '504B0708'];
@@ -31,6 +42,7 @@ const ASSINATURAS: Record<string, string[]> = {
   'image/gif': ['47494638'],
   'application/pdf': ['25504446'],
   'application/zip': ASSINATURA_ZIP,
+  'application/x-zip-compressed': ASSINATURA_ZIP,
   'application/msword': ASSINATURA_OLE,
   'application/vnd.ms-excel': ASSINATURA_OLE,
   'application/vnd.ms-powerpoint': ASSINATURA_OLE,
@@ -43,12 +55,19 @@ const ASSINATURAS: Record<string, string[]> = {
 /** Texto puro não tem assinatura binária; vale o MIME declarado. */
 const SEM_ASSINATURA = new Set(['text/csv', 'text/plain']);
 
+/**
+ * 'RIFF' sozinho também é WAV e AVI: um .wav renomeado passaria como webp e
+ * iria para bucket público. O webp real tem 'WEBP' nos bytes 8-11.
+ */
+const WEBP_MARCA_HEX = '57454250';
+const WEBP_MARCA_INICIO = 16;
+
 async function lerAssinatura(file: File): Promise<string> {
   const buffer = await new Promise<ArrayBuffer>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as ArrayBuffer);
     reader.onerror = reject;
-    reader.readAsArrayBuffer(file.slice(0, 8));
+    reader.readAsArrayBuffer(file.slice(0, 12));
   });
 
   return Array.from(new Uint8Array(buffer))
@@ -82,6 +101,13 @@ export async function validateFileUpload(
 
   const header = await lerAssinatura(file);
   if (!assinaturas.some(assinatura => header.startsWith(assinatura))) {
+    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${file.type}. ${formatos}` };
+  }
+
+  if (
+    file.type === 'image/webp' &&
+    header.slice(WEBP_MARCA_INICIO, WEBP_MARCA_INICIO + WEBP_MARCA_HEX.length) !== WEBP_MARCA_HEX
+  ) {
     return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${file.type}. ${formatos}` };
   }
 
