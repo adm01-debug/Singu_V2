@@ -2,7 +2,7 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 209 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21)
+## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22)
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 
@@ -18,6 +18,10 @@ Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 O +1 de 2026-12-22 é `form_submissions_inscreve_nurturing()` (`20261222110000_mark044_formulario_nutricao`):
 trigger `AFTER INSERT` em `form_submissions` que inscreve o contato no fluxo de nutrição do formulário;
 `search_path = public, pg_temp`; `EXECUTE` revogado de `PUBLIC`, `anon` e `authenticated` (só o trigger executa).
+
+O +1 de 2026-12-22 é `check_ai_gateway_budget(text, uuid)` (`20261222120000_ai_gateway_budget_por_usuario`, IA_I-107): cobra o
+teto diário de IA por usuário de forma atômica. `search_path` travado e `EXECUTE` só para `service_role` (as edges
+chamam pelo cliente admin; usuário comum não dispara a cobrança).
 
 O +1 de 2026-12-22 é `landing_page_submissions_touchpoint()` (`20261221230000_atribuicao_touchpoint_landing_page`, MARK-063):
 trigger `AFTER INSERT` que grava o touchpoint da submissão de landing page. `search_path = public` travado e `EXECUTE`
