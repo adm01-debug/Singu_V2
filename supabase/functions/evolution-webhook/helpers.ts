@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { tracedLogger } from "../_shared/tracing.ts";
 
-const log = tracedLogger("evolution-webhook-helpers.ts", "evolution-webhook-helpers.ts");
+const log = tracedLogger("evolution-webhook", "helpers");
 
 export type SupabaseAdminClient = SupabaseClient;
 

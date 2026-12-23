@@ -3,7 +3,7 @@ import { readEventData, connectionUpdateData, contactsUpsertData, presenceUpdate
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { tracedLogger } from "../_shared/tracing.ts";
 
-const log = tracedLogger("evolution-webhook-events.ts", "evolution-webhook-events.ts");
+const log = tracedLogger("evolution-webhook", "events");
 
 // ========================
 // CONNECTION.UPDATE - Mudança de estado da conexão da instância
