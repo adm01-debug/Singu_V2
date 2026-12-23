@@ -11,6 +11,13 @@
 --   * anon e authenticated nao executam a funcao de trigger.
 BEGIN;
 
+-- Fixture: o trigger gate_dominio_signup recusa e-mail fora da lista (fail-closed).
+INSERT INTO public.config_regras_negocio (chave, valor)
+VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'example.test')
+ON CONFLICT (chave) DO UPDATE
+  SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'example.test'),
+      updated_at = now();
+
 DO $teste$
 DECLARE
   v_dono uuid;

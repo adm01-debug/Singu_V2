@@ -107,13 +107,13 @@ BEGIN
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
 
-  IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 210; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 208 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
