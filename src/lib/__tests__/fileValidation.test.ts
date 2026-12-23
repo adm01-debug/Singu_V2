@@ -113,4 +113,22 @@ describe('allowlist de documento', () => {
   it('expoe a lista pronta para o accept do input de arquivo', () => {
     expect(ACCEPT_DOCUMENTO.split(',')).toEqual([...MIME_DOCUMENTO]);
   });
+
+  it('aceita arquivo legitimo quando o navegador nao informa o tipo', async () => {
+    const zip = new File([new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0, 0, 0, 0, 0, 0, 0, 0])], 'anexos.zip');
+    expect(zip.type).toBe('');
+    await expect(validateFileUpload(zip, { maxSizeMB: 50, allowedMimeTypes: MIME_DOCUMENTO })).resolves.toEqual({ valid: true });
+  });
+
+  it('sem tipo e sem extensao conhecida continua recusado', async () => {
+    const estranho = new File(['qualquer coisa'], 'anexo.xyz');
+    const r = await validateFileUpload(estranho, { maxSizeMB: 50, allowedMimeTypes: MIME_DOCUMENTO });
+    expect(r.valid).toBe(false);
+  });
+
+  it('extensao nao salva conteudo mentiroso: html renomeado para .png e recusado', async () => {
+    const falso = new File(['<script>alert(1)</script>'], 'foto.png');
+    const r = await validateFileUpload(falso, { maxSizeMB: 50, allowedMimeTypes: MIME_DOCUMENTO });
+    expect(r.valid).toBe(false);
+  });
 });

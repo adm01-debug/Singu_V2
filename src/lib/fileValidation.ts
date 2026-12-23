@@ -52,6 +52,35 @@ const ASSINATURAS: Record<string, string[]> = {
   'audio/webm': ['1A45DFA3'],
 };
 
+/**
+ * O navegador deixa file.type vazio em casos legítimos (zip e csv em parte dos
+ * sistemas). Recusar por isso barraria arquivo do cliente, então o tipo é
+ * deduzido da extensão — a conferência de assinatura abaixo continua valendo.
+ */
+const MIME_POR_EXTENSAO: Record<string, string> = {
+  pdf: 'application/pdf',
+  zip: 'application/zip',
+  csv: 'text/csv',
+  txt: 'text/plain',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+};
+
+function tipoDeclarado(file: File): string {
+  if (file.type) return file.type;
+  const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+  return MIME_POR_EXTENSAO[ext] ?? '';
+}
+
 /** Texto puro não tem assinatura binária; vale o MIME declarado. */
 const SEM_ASSINATURA = new Set(['text/csv', 'text/plain']);
 
@@ -80,35 +109,36 @@ export async function validateFileUpload(
   file: File,
   options: { maxSizeMB: number; allowedMimeTypes: readonly string[] },
 ): Promise<{ valid: boolean; error?: string }> {
+  const tipo = tipoDeclarado(file);
   const formatos = `Formatos aceitos: ${options.allowedMimeTypes.join(', ')}.`;
 
   if (file.size > options.maxSizeMB * 1024 * 1024) {
     return { valid: false, error: `Arquivo muito grande (máximo ${options.maxSizeMB}MB)` };
   }
 
-  if (!options.allowedMimeTypes.includes(file.type)) {
-    return { valid: false, error: `Tipo de arquivo não permitido (${file.type || 'desconhecido'}). ${formatos}` };
+  if (!options.allowedMimeTypes.includes(tipo)) {
+    return { valid: false, error: `Tipo de arquivo não permitido (${tipo || 'desconhecido'}). ${formatos}` };
   }
 
-  if (SEM_ASSINATURA.has(file.type)) {
+  if (SEM_ASSINATURA.has(tipo)) {
     return { valid: true };
   }
 
-  const assinaturas = ASSINATURAS[file.type];
+  const assinaturas = ASSINATURAS[tipo];
   if (!assinaturas) {
     return { valid: false, error: `Não foi possível conferir o conteúdo deste arquivo. ${formatos}` };
   }
 
   const header = await lerAssinatura(file);
   if (!assinaturas.some(assinatura => header.startsWith(assinatura))) {
-    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${file.type}. ${formatos}` };
+    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${tipo}. ${formatos}` };
   }
 
   if (
-    file.type === 'image/webp' &&
+    tipo === 'image/webp' &&
     header.slice(WEBP_MARCA_INICIO, WEBP_MARCA_INICIO + WEBP_MARCA_HEX.length) !== WEBP_MARCA_HEX
   ) {
-    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${file.type}. ${formatos}` };
+    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${tipo}. ${formatos}` };
   }
 
   return { valid: true };
