@@ -7,6 +7,9 @@ import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
 
 
 const MAX_BATCH = 5;
+const FALHA_GENERICA = "falha ao reprocessar o contato";
+const FALHA_REGISTRO = "falha ao registrar o erro na fila";
+const FALHA_ALERTA = "falha ao verificar a taxa de erro";
 
 interface ClaimedContact {
   contact_id: string;
@@ -76,8 +79,10 @@ Deno.serve(async (req) => {
           AI_TIMEOUT_MS + 15_000,
         );
         if (!response.ok) {
-          const detail = (await response.text()).slice(0, 200);
-          throw new Error(`[${response.status}] ${detail}`);
+          // O corpo da resposta upstream fica só no log; não volta na resposta HTTP.
+          console.error("[auto-regen-behavioral-profiles] generate-behavioral-profile falhou",
+            requestId, item.contact_id, response.status, (await response.text()).slice(0, 200));
+          throw new Error(`generate-behavioral-profile respondeu ${response.status}`);
         }
         const receipt = await response.json() as { profile?: { contact_id?: string; user_id?: string } };
         if (receipt?.profile?.contact_id !== item.contact_id || receipt.profile.user_id !== item.user_id) {
@@ -85,12 +90,20 @@ Deno.serve(async (req) => {
         }
         processed += 1;
       } catch (err) {
+        // O texto cru do erro vai para o log e para a fila (acesso interno);
+        // a resposta HTTP leva só uma mensagem genérica em PT-BR.
         const msg = err instanceof Error ? err.message : String(err);
-        failures.push({ contactId: item.contact_id, error: msg });
+        console.error("[auto-regen-behavioral-profiles] falha ao reprocessar",
+          requestId, item.contact_id, msg);
+        failures.push({ contactId: item.contact_id, error: FALHA_GENERICA });
         const { error: writeError } = await admin.from('behavioral_profile_regen_queue')
           .update({ last_error: msg.slice(0, 500) })
           .eq('contact_id', item.contact_id).eq('claim_token', item.claim_token);
-        if (writeError) failures.push({ contactId: item.contact_id, error: writeError.message });
+        if (writeError) {
+          console.error("[auto-regen-behavioral-profiles] falha ao registrar o erro na fila",
+            requestId, item.contact_id, writeError.message);
+          failures.push({ contactId: item.contact_id, error: FALHA_REGISTRO });
+        }
       }
     }
     await Promise.all(claimed.map(processClaim));
@@ -177,6 +190,6 @@ async function maybeRaiseErrorRateAlert(admin: SupabaseClient, requestId: string
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[auto-regen-behavioral-profiles] alert check failed", requestId, msg);
-    return { raised: false, error: msg };
+    return { raised: false, error: FALHA_ALERTA };
   }
 }
