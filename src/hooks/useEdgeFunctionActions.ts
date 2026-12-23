@@ -61,7 +61,7 @@ export function useEdgeFunctionActions() {
     // A edge devolve persisted=false quando o conteudo foi coletado mas nao gravou:
     // o toast de sucesso antigo mentia nesse caso (EDGE-079).
     if (data.persisted) toast.success('🌐 Dados coletados do site e salvos no contato');
-    else toast.warning(`Site lido, mas não foi salvo${data.persistError ? `: ${data.persistError}` : ''}`);
+    else toast.warning('Site lido, mas não foi salvo' + (data.persistError ? `: ${data.persistError}` : ''));
     return data;
   }, [invoke]);
 
