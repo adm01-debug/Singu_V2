@@ -54,8 +54,16 @@ export function useEdgeFunctionActions() {
   const enrichLinkedIn = useCallback((contactId: string, linkedinUrl: string) =>
     invoke('enrichlayer-linkedin', { contactId, linkedinUrl }, '💼 LinkedIn enriquecido'), [invoke]);
 
-  const firecrawlScrape = useCallback((url: string, entityId: string, entityType: string) =>
-    invoke('firecrawl-scrape', { url, entityId, entityType }, '🌐 Dados coletados do site'), [invoke]);
+  const firecrawlScrape = useCallback(async (url: string, entityId: string, entityType: string) => {
+    const data = await invoke('firecrawl-scrape', { url, entityId, entityType }) as
+      { persisted?: boolean; persistError?: string } | null;
+    if (!data) return null;
+    // A edge devolve persisted=false quando o conteudo foi coletado mas nao gravou:
+    // o toast de sucesso antigo mentia nesse caso (EDGE-079).
+    if (data.persisted) toast.success('🌐 Dados coletados do site e salvos no contato');
+    else toast.warning('Site lido, mas não foi salvo' + (data.persistError ? `: ${data.persistError}` : ''));
+    return data;
+  }, [invoke]);
 
   return {
     loading,
