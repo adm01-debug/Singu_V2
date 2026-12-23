@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { AlertTriangle, CheckCircle2, Clock, Database, Shield } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Database, RefreshCw, Shield } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -84,6 +86,33 @@ export default function AdminSchemaDrift() {
   const [tab, setTab] = useState('unresolved');
   const { data: allAlerts = [], isLoading } = useSchemaDriftAlerts(false);
   const resolveMutation = useResolveDriftAlert();
+  const queryClient = useQueryClient();
+  const [scanning, setScanning] = useState(false);
+
+  // O cron diario grava os achados; este botao permite verificar na hora.
+  const handleScan = async () => {
+    setScanning(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('external-data', {
+        body: { action: 'schema_drift_scan' },
+      });
+      if (error) throw error;
+      const resultado = data as { inserted?: number; findings?: number; persistError?: string } | null;
+      if (resultado?.persistError) {
+        toast.error(`Verificacao rodou, mas nao gravou: ${resultado.persistError}`);
+      } else if (resultado?.inserted) {
+        toast.success(`${resultado.inserted} nova(s) divergencia(s) encontrada(s).`);
+      } else {
+        toast.success('Schema conferido: nenhuma divergencia nova.');
+      }
+      await queryClient.invalidateQueries({ queryKey: ['schema-drift-alerts'] });
+      await queryClient.invalidateQueries({ queryKey: ['schema-drift-count'] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Falha ao verificar o schema');
+    } finally {
+      setScanning(false);
+    }
+  };
 
   const unresolvedAlerts = allAlerts.filter(a => !a.resolved);
   const resolvedAlerts = allAlerts.filter(a => a.resolved);
@@ -106,13 +135,20 @@ export default function AdminSchemaDrift() {
 
   return (
     <div className="p-6 space-y-6 max-w-5xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Database className="h-6 w-6" /> Schema Drift Monitor
-        </h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Monitora inconsistências entre o schema esperado e o banco externo.
-        </p>
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <Database className="h-6 w-6" /> Schema Drift Monitor
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Monitora inconsistências entre o schema esperado e o banco externo.
+            A verificação automática roda todo dia às 03:23 (Brasília).
+          </p>
+        </div>
+        <Button size="sm" onClick={handleScan} disabled={scanning}>
+          <RefreshCw className={`h-4 w-4 mr-1 ${scanning ? 'animate-spin' : ''}`} />
+          {scanning ? 'Verificando...' : 'Verificar agora'}
+        </Button>
       </div>
 
       <StatsCards alerts={allAlerts} />
