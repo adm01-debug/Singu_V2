@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (278)",
+   "co-localizado (__tests__) (279)",
    "co-localizado (*.test) (180)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(revops): mostra erro e botao de tentar novamente nas abas (#994)",
    "ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)",
    "fix(edge): evita interacao duplicada em reenvio simultaneo da Evolution (EDGE-053) (#964)",
    "feat(edge): fila de reprocessamento (DLQ) do webhook da Evolution (EDGE-190) (#988)",
-   "feat(ia): teto diario de IA por usuario em todas as edges de IA (IA_I-107) (#989)",
-   "feat(marketing): atribuicao multi-touch sem UUID digitado (MARK-063) (#990)"
+   "feat(ia): teto diario de IA por usuario em todas as edges de IA (IA_I-107) (#989)"
   ]
  },
  "pr_template": null,

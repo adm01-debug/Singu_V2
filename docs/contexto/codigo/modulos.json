@@ -17468,7 +17468,7 @@
    "modulo": "pages",
    "arquivos": 148,
    "testes": 12,
-   "linhas": 30104,
+   "linhas": 30119,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",
@@ -19627,7 +19627,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 4,
+   "testes": 5,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d9d825a05c3c61d1f4ad0d6f01cf1c5c0c7f3cc",
+  "commit": "3ddbfe756470814682927bdf62d578a752500393",
   "branch": "main",
-  "data_commit": "2026-12-22T20:27:03-03:00",
+  "data_commit": "2026-12-22T21:03:57-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ddbfe7",
+    "data": "2026-12-22",
+    "assunto": "fix(revops): mostra erro e botao de tentar novamente nas abas (#994)"
+   },
    {
     "sha": "8d9d825",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "439eb56",
     "data": "2026-12-22",
     "assunto": "fix(fnc-022): relatorio customizado filtra no servidor e pagina a exportacao (#973)"
-   },
-   {
-    "sha": "baa478c",
-    "data": "2026-12-22",
-    "assunto": "fix(fnc-025): valor ganho do periodo passa a ser calculado (#971)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5081,
-  "arquivos_codigo": 3093,
-  "linhas_codigo": 536488,
+  "arquivos_total": 5082,
+  "arquivos_codigo": 3094,
+  "linhas_codigo": 536547,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 597,
   "migrations": 1335,
   "cron_jobs": 68,
-  "testes": 533,
+  "testes": 534,
   "workflows": 14,
   "scripts": 354,
   "docs_md": 198
@@ -727,8 +727,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 212,
-   "linhas": 39427
+   "arquivos": 213,
+   "linhas": 39486
   },
   "src/store": {
    "arquivos": 1,

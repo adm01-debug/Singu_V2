@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 533,
+ "total": 534,
  "por_tipo": {
   "contrato": 64,
   "e2e": 14,
   "pytest": 25,
-  "unit": 427
+  "unit": 428
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 278
+   "arquivos": 279
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4281,6 +4281,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/RevOps.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/pages/RevOps.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/RolePermissionsPage.editor.test.tsx",
    "tipo": "unit",
    "linhas": 112,
@@ -5311,6 +5320,7 @@
   "src/pages/PermissionsPage.tsx": 1,
   "src/pages/Pipeline.tsx": 1,
   "src/pages/PublicSurvey.tsx": 1,
+  "src/pages/RevOps.tsx": 1,
   "src/pages/RolePermissionsPage.tsx": 1,
   "src/pages/contatos/ContatosContent.tsx": 1,
   "src/pages/mapa/MapMarkerCluster.tsx": 1,
@@ -5466,7 +5476,6 @@
    "src/pages/RelatoriosAgendados.tsx",
    "src/pages/ReportBuilder.tsx",
    "src/pages/ResetPassword.tsx",
-   "src/pages/RevOps.tsx",
    "src/pages/Rodizio.tsx",
    "src/pages/RodizioAcoes.tsx",
    "src/pages/RolesPage.tsx",
