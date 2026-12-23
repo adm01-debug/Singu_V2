@@ -54,7 +54,7 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
     // handler subir e, enquanto ele nao escuta, quem atende e este fake. Nao e o destino
     // externo — contar aqui tornava o teste um flake conforme a velocidade do runner.
     if (url.pathname === "/" && request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*" } });
+      return new Response(null, { status: 204 });
     }
     outsideRequests++;
     return new Response("Destino externo não deve ser acessado", { status: 500 });
