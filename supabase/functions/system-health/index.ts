@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { httpStatusForHealth } from "../_shared/health-http.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5 });
 
@@ -221,6 +222,7 @@ Deno.serve(async (req) => {
       ? "degraded"
       : "healthy";
 
+
   const response = {
     status: overallStatus,
     timestamp: new Date().toISOString(),
@@ -242,7 +244,9 @@ Deno.serve(async (req) => {
   if (snapshotError) console.warn("Falha ao persistir snapshot de saúde", snapshotError.message);
 
   return new Response(JSON.stringify(response), {
-    status: overallStatus === "healthy" ? 200 : 503,
+    // degraded = 200: o serviço responde, está apenas lento. Quem diferencia
+    // lento de fora do ar é o campo `status` do corpo (contrato do RUNBOOK).
+    status: httpStatusForHealth(overallStatus),
     headers: { ...cors, "Content-Type": "application/json" },
   });
 });
