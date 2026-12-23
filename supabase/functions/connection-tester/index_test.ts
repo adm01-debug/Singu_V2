@@ -33,6 +33,11 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
         && url.searchParams.get("id") === `eq.${ownedId}`;
       return Response.json(found ? [{ id: ownedId }] : []);
     }
+    // Infra do proprio Supabase (withAuth consulta a politica de acesso antes de
+    // autorizar), nao destino externo: sem esta rota o GET caia no contador de SSRF.
+    if (url.pathname === "/rest/v1/access_security_settings" && request.method === "GET") {
+      return Response.json([]);
+    }
     if (url.pathname.startsWith("/rest/v1/") && ["PATCH", "POST"].includes(request.method)) {
       const body = await request.json();
       if (delayAudit && url.pathname.endsWith("connection_test_logs")) {
