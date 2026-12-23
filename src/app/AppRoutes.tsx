@@ -21,7 +21,6 @@ import {
   NetworkPageSkeleton,
 } from '@/components/skeletons/PageSkeletons';
 import { AppLayout } from '@/components/layout/AppLayout';
-import Index from '@/pages/Index';
 import * as P from './lazyPages';
 
 /** FX-1: redireciona o deep link legado `/ficha-360/<id>` para `/contatos/<id>/ficha-360`, mantendo filtros. */
@@ -225,7 +224,7 @@ export const AppRoutes = () => {
         <Route path="/admin/insight-feedback" element={<Admin><P.AdminInsightFeedback /></Admin>} />
         <Route path="/admin/behavioral-regen-audit" element={<Admin><P.AdminBehavioralRegenAudit /></Admin>} />
         {/* __MOVED_START__ */}
-      <Route path="/" element={<Protected><Index /></Protected>} />
+      <Route path="/" element={<Protected><P.Index /></Protected>} />
       {/* __MOVED_END__ */}
         <Route path="/grupos-economicos" element={<Protected><P.GruposEconomicos /></Protected>} />
         <Route path="/inbox" element={<Protected><P.Inbox /></Protected>} />
