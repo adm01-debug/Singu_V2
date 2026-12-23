@@ -70,7 +70,7 @@ Escolhidas por quantas telas melhoram, peso da tarefa e esforço. Podem ser feit
 * Aceite: `grep -c 'min-h-screen flex w-full bg-background' src/components/layout/AppLayout.tsx` deve retornar 0 (hoje 1); em 375×812, `main#main-content` tem 375 px de largura em /, /contatos e /pipeline (hoje de 42 a 86 px)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR 1000
 
 #### E002 — Pôr o sino dentro do cabeçalho e centralizar a busca, sem faixa vazia à direita
 
