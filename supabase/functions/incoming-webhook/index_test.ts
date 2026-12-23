@@ -93,7 +93,10 @@ function fixture(options: FixtureOptions = {}) {
     const method = req.method;
     if (url.pathname.startsWith("/rest/v1/rpc/")) {
       rpcs.push(String(table));
-      if (table === "has_role") return Response.json(options.hasRole === true);
+      // has_role e SECURITY INVOKER: sob service_role (sem claim `sub`) o banco devolve
+      // false para qualquer alvo. Quem responde sobre o alvo e has_role_interno.
+      if (table === "has_role") return Response.json(false);
+      if (table === "has_role_interno") return Response.json(options.hasRole === true);
       if (table === "increment_webhook_quota") {
         return Response.json(
           options.quota ?? { exceeded: false, overage_blocked: false },
@@ -491,7 +494,7 @@ Deno.test("incoming-webhook admin replay grava com chave própria sem exigir ass
     );
     assertEquals(response.status, 200);
     assertEquals((await response.json()).success, true);
-    assertEquals(f.rpcs.includes("has_role"), true);
+    assertEquals(f.rpcs.includes("has_role_interno"), true);
     assertEquals(f.written.length, 1);
     assertEquals(f.written[0].user_id, owner);
     assertEquals(f.nonces.length, 1);

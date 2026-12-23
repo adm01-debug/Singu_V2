@@ -15,7 +15,10 @@ async function withRetry(scenario: Scenario, test: (response: Response, operatio
     const body = req.method === 'GET' || req.method === 'DELETE' ? {} : await req.json();
     operations.push({ table, method: req.method, body, query: url.searchParams });
     if (url.pathname === '/auth/v1/user') return json({ id: owner });
-    if (table === 'has_role') return json(scenario !== 'nao-admin');
+    // has_role e SECURITY INVOKER: sob service_role (sem claim `sub`) o banco devolve
+    // false para qualquer alvo. Quem responde sobre o alvo e has_role_interno.
+    if (table === 'has_role') return json(false);
+    if (table === 'has_role_interno') return json(scenario !== 'nao-admin');
     if (table === 'claim_behavioral_profile_retry') {
       if (scenario === 'pausa') return json({ code: 'P0001', message: 'Reserva vigente' }, 400);
       return json({ contact_id: contact, user_id: owner, claim_token: token, attempts: 2 });
