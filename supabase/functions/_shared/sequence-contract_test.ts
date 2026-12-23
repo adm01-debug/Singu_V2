@@ -22,8 +22,15 @@ const pendingReservations: Partial<Record<Scenario, unknown[]>> = { 'reserva-rej
  */
 const state: { nextActionAt: string | null; claimActive: boolean } = { nextActionAt: null, claimActive: false };
 
+// A reserva por contato existe enquanto o envio esta em andamento; nas rejeicoes
+// conhecidas (42501) ela nunca chegou a ser gravada.
+function mockReservationRead(scenario: Scenario): Response {
+  if (scenario.startsWith('reserva-rejeitada-')) return json(pendingReservations[scenario] ?? []);
+  return json([{ contact_id: contact }]);
+}
+
 function mockRead(table: string, scenario: Scenario, query: URLSearchParams): Response {
-  if (table === 'sequence_email_reservations') return json(pendingReservations[scenario] ?? []);
+  if (table === 'sequence_email_reservations') return mockReservationRead(scenario);
   const currentStep = scenario.startsWith('progresso-nulo') ? null : 0;
   if (table === 'sequence_enrollments') return json([{
     id: enrollment, sequence_id: sequence, contact_id: contact, user_id: owner,
@@ -292,17 +299,17 @@ Deno.test('Sequências: confirmação precede log, evento e avanço canônico', 
   assertEquals(result.stats.completed, 1);
   const writes = operations.filter(operation => operation.method !== 'GET' && !isClaim(operation));
   assertEquals(writes.map(operation => operation.table), [
-    'reserve_sequence_email_send', 'send-transactional-email',
+    'reserve_sequence_email_send', 'send-transactional-email', 'attribution_touchpoints',
     'complete_sequence_email_delivery', 'release_sequence_email_send',
   ]);
-  assertEquals(writes[2].body.p_message_id, 'provedor-123');
-  assertEquals(writes[2].body.p_current_step, 0);
-  assertEquals(writes[2].body.p_user_id, owner);
-  assertEquals(writes[2].body.p_step_id, step);
-  assertEquals(writes[2].body.p_next_action_at, null);
-  assertEquals(writes[2].body.p_subject, 'Olá Pessoa');
+  assertEquals(writes[3].body.p_message_id, 'provedor-123');
+  assertEquals(writes[3].body.p_current_step, 0);
+  assertEquals(writes[3].body.p_user_id, owner);
+  assertEquals(writes[3].body.p_step_id, step);
+  assertEquals(writes[3].body.p_next_action_at, null);
+  assertEquals(writes[3].body.p_subject, 'Olá Pessoa');
   assertEquals(writes[1].body.idempotencyKey, `seq-${enrollment}-step-1`);
-  assertEquals(writes[3].body.p_token, writes[0].body.p_token);
+  assertEquals(writes[4].body.p_token, writes[0].body.p_token);
 }));
 
 Deno.test('Sequências: progresso nulo usa a primeira etapa após normalização', () => withProcessor('progresso-nulo', async (call, operations) => {
@@ -436,4 +443,23 @@ Deno.test('Sequências: arquivamento após preload bloqueia o disparo e pausa a 
   const revalidation = operations.find(operation => operation.table === 'contacts' && operation.query.get('id') === `eq.${contact}`);
   assertEquals(revalidation?.query.get('user_id'), `eq.${owner}`);
   assertEquals(revalidation?.query.get('deleted_at'), 'is.null');
+}));
+
+// MARK-063: a entrega confirmada pelo provedor precisa entrar na atribuicao como
+// ponto de contato da sequencia, uma vez so e depois de a reserva existir.
+Deno.test('Sequências: e-mail confirmado grava o touchpoint da sequência para o contato reservado', () => withProcessor('confirmado', async (call, operations) => {
+  const result = await (await call()).json();
+  assertEquals(result.stats.sent, 1);
+  const touchpoints = operations.filter(operation => operation.table === 'attribution_touchpoints' && operation.method === 'POST');
+  assertEquals(touchpoints.length, 1);
+  const body = touchpoints[0].body as { user_id: string; contact_id: string; touchpoint_type: string; metadata: Record<string, unknown> };
+  assertEquals(body.user_id, owner);
+  assertEquals(body.contact_id, contact);
+  assertEquals(body.touchpoint_type, 'sequence');
+  assertEquals(body.metadata.enrollment_id, enrollment);
+  assertEquals(body.metadata.step_order, 1);
+  // O registro acontece antes da confirmacao atomica do envio.
+  const touchpointIndex = operations.indexOf(touchpoints[0]);
+  const confirmationIndex = operations.findIndex(operation => operation.table === 'complete_sequence_email_delivery');
+  assert(touchpointIndex >= 0 && confirmationIndex > touchpointIndex, 'O touchpoint deve ser gravado antes do avanco');
 }));

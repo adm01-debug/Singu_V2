@@ -5,6 +5,15 @@ import { createClient, FunctionsHttpError, type SupabaseClient } from 'npm:@supa
 import { scopedCorsHeaders, requireCronSecret, withAuthOrServiceRole, isServiceRoleCaller } from "../_shared/auth.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 
+interface Sequence {
+  id: string;
+  user_id: string;
+  status: string;
+  name: string | null;
+  pause_on_reply: boolean;
+  pause_on_meeting: boolean;
+}
+
 interface Step {
   id: string;
   sequence_id: string;
@@ -148,7 +157,7 @@ Deno.serve(async (req) => {
       { data: sendLogRows, error: sendLogError },
       { data: contactRows, error: contactError },
     ] = await Promise.all([
-      supabase.from('sequences').select('id, user_id, status, pause_on_reply, pause_on_meeting').in('id', sequenceIds),
+      supabase.from('sequences').select('id, user_id, status, name, pause_on_reply, pause_on_meeting').in('id', sequenceIds),
       supabase.from('sequence_steps').select('*').in('sequence_id', sequenceIds).order('step_order'),
       supabase.from('sequence_events').select('enrollment_id').in('enrollment_id', enrollmentIds).eq('event_type', 'replied'),
       fetchSendLogs(supabase, enrollmentIds),
@@ -160,7 +169,7 @@ Deno.serve(async (req) => {
 
     // Build in-memory lookup structures
     const sequenceMap = new Map(
-      (sequenceRows ?? []).map((s: { id: string; user_id: string; status: string; pause_on_reply: boolean; pause_on_meeting: boolean }) => [s.id, s])
+      (sequenceRows ?? []).map((s: Sequence) => [s.id, s])
     );
 
     const stepsBySeqId = new Map<string, Step[]>();
@@ -295,7 +304,9 @@ Deno.serve(async (req) => {
 
     // Envio de email e atualização da inscrição dependem da confirmação do provedor.
     const emailResults = await Promise.allSettled(
-      emailJobs.map((job) => sendEmailStep(supabase, job.enr, job.step, job.contact, job.nextAction, job.log))
+      emailJobs.map((job) =>
+        sendEmailStep(supabase, job.enr, job.step, job.contact, job.nextAction, job.log, sequenceMap.get(job.enr.sequence_id) ?? null)
+      )
     );
     for (const [index, result] of emailResults.entries()) {
       if (result.status === 'fulfilled' && result.value.sent) stats.sent++;
@@ -394,6 +405,7 @@ async function sendEmailStep(
   contact: Contact | null,
   nextAction: string | null,
   confirmedLog?: SendLogEntry,
+  sequence?: Sequence | null,
 ): Promise<EmailResult> {
   let accepted = !!confirmedLog?.message_id?.trim();
   let newlySent = false;
@@ -472,6 +484,7 @@ async function sendEmailStep(
     accepted = true;
     newlySent = true;
 
+    await recordSequenceTouchpoint(supabase, enr, step, sequence);
     const committed = await completeEmailDelivery(supabase, enr, step, nextAction, delivery.messageId, trackingToken, subject);
     if (!committed) {
       // Reserva ja consumida por outra execucao: o e-mail saiu, mas esta inscricao
@@ -525,6 +538,50 @@ async function sendEmailStep(
       }).abortSignal(AbortSignal.timeout(5_000));
       if (error) console.error('Reserva de envio mantida até revisão:', error);
     }
+  }
+}
+
+/**
+ * MARK-063: o e-mail da sequencia precisa virar ponto de contato na atribuicao.
+ * Roda apos a confirmacao do provedor e antes do avanco da inscricao; e melhor
+ * esforco, porque a falta do touchpoint nao pode bloquear o envio ja aceito.
+ * A reserva por contato garante que a entrega concorrente nao repita o registro.
+ */
+async function recordSequenceTouchpoint(
+  supabase: SupabaseClient,
+  enr: Enrollment,
+  step: Step,
+  sequence?: Sequence | null,
+) {
+  const log = (error: unknown) =>
+    console.error(`Touchpoint da sequencia nao registrado (enrollment ${enr.id}, etapa ${step.step_order}):`, error);
+  try {
+    if (!sequence) return;
+    const { data: reservation, error: reservationError } = await supabase
+      .from('sequence_email_reservations')
+      .select('contact_id')
+      .eq('enrollment_id', enr.id)
+      .maybeSingle();
+    if (reservationError) return log(reservationError);
+    if (!reservation) return;
+    const { error } = await supabase.from('attribution_touchpoints').insert({
+      user_id: enr.user_id,
+      contact_id: enr.contact_id,
+      touchpoint_type: 'sequence',
+      source: sequence.name ?? 'sequence',
+      medium: 'email',
+      metadata: {
+        sequence_id: sequence.id,
+        sequence_name: sequence.name,
+        enrollment_id: enr.id,
+        step_id: step.id,
+        step_order: step.step_order,
+        subject: step.subject,
+      },
+    });
+    if (error) log(error);
+  } catch (e) {
+    log(e);
   }
 }
 
