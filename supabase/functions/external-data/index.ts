@@ -17,6 +17,7 @@ import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { isAllowedSelectProjection } from "../_shared/select-projection.ts";
 import { buildSearchFilter, buildUnaccentSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
 import { recordQueryTelemetry } from "../_shared/query-telemetry.ts";
+import { diffSchema, persistDrift, readExternalSchema } from "./schema-drift.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 100, message: "Rate limit exceeded for external data. Please wait." });
 
@@ -157,6 +158,36 @@ Deno.serve(async (req) => {
       } catch { /* ignore */ }
 
       return jsonOk({ tableCount: Object.keys(tables).length, tables, functions }, req);
+    }
+
+    // ─── SCHEMA DRIFT SCAN (INFR-159) ───
+    // Compara o schema real do banco externo com ALLOWED_TABLES/ALLOWED_RPCS e
+    // grava as divergências em schema_drift_alerts, alimentando /admin/schema-drift.
+    if (operation === 'schema_drift_scan') {
+      if (!isSvc && !await hasAdminRole(userId)) {
+        return jsonError('Admin role required', 403, req);
+      }
+      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL');
+      const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
+      if (!extUrl || !extKey) return jsonError('External database credentials not configured', 500, req);
+
+      const real = await readExternalSchema(extUrl, extKey);
+      const findings = diffSchema(real);
+      const persist = body.dryRun === true
+        ? { inserted: 0, skipped: 0 }
+        : await persistDrift(findings);
+
+      log.info("schema_drift_scan", {
+        tables: real.tables.size, rpcs: real.rpcs.size, findings: findings.length, inserted: persist.inserted,
+      });
+      return jsonOk({
+        tablesChecked: real.tables.size,
+        rpcsChecked: real.rpcs.size,
+        findings: findings.length,
+        inserted: persist.inserted,
+        skipped: persist.skipped,
+        persistError: 'error' in persist ? persist.error : undefined,
+      }, req);
     }
 
     // ─── DISTINCT VALUES (single column) ───
