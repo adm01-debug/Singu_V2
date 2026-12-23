@@ -161,7 +161,7 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen flex w-full bg-background">
+    <div className="min-h-screen flex w-full flex-col md:flex-row bg-background">
       <SkipToContent />
       <RouteProgressBar />
       <SwipeBackIndicator />
@@ -304,7 +304,10 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
         <QuickAddButton className="relative z-10" />
       </div>
 
-      <NotificationCenter />
+      {/* No celular o sino fica no MobileHeader */}
+      <div className="hidden md:block">
+        <NotificationCenter />
+      </div>
       <UpdateAvailable
         onUpdate={async () => {
           navigator.serviceWorker.controller?.postMessage({ type: 'SKIP_WAITING' });
