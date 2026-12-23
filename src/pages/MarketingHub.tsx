@@ -13,7 +13,7 @@ import { useLeadMagnets } from '@/hooks/useLeadMagnets';
 import { useNurturingWorkflows } from '@/hooks/useNurturingWorkflows';
 import { useNurturingExecutions, useRunNurturing } from '@/hooks/useNurturingExecutions';
 import { useMQLCriteria, useMQLClassifications, useHandoffMQL } from '@/hooks/useMQL';
- import { useAttribution, useServerAttribution, type AttributionModel } from '@/hooks/useAttribution';
+ import { useAttribution, useServerAttribution, useDealsForAttribution, type AttributionModel } from '@/hooks/useAttribution';
   import { useMarketingFunnel, useMarketingBehavioralInsights, useMarketingCampaignStats } from '@/hooks/useMarketingInsights';
  import { AttributionBreakdownChart } from '@/components/marketing/AttributionBreakdownChart';
  import { MarketingStats } from '@/components/crm/marketing/components/MarketingStats';
@@ -53,6 +53,7 @@ export default function MarketingHub() {
    const [attSubmitted, setAttSubmitted] = useState('');
    const { data: attribution } = useAttribution(attSubmitted || undefined, attModel, attValue);
    const serverAttribution = useServerAttribution();
+   const { data: dealsParaAtribuicao = [], isLoading: carregandoDeals } = useDealsForAttribution();
     const { data: funnel = [] } = useMarketingFunnel();
     const { data: behaviorInsights } = useMarketingBehavioralInsights();
     const { data: campaignStats = [] } = useMarketingCampaignStats();
@@ -564,8 +565,29 @@ export default function MarketingHub() {
             <CardContent className="space-y-3">
               <div className="grid md:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs">Deal ID</Label>
-                  <Input placeholder="UUID/string do deal" value={attDealId} onChange={(e) => setAttDealId(e.target.value)} />
+                  <Label className="text-xs">Negócio</Label>
+                  <Select
+                    value={attDealId || undefined}
+                    onValueChange={(v) => { setAttDealId(v); setAttSubmitted(''); serverAttribution.reset(); }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder={carregandoDeals ? 'Carregando negócios…' : 'Selecione um negócio'} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {dealsParaAtribuicao.map((deal) => (
+                        <SelectItem key={deal.id} value={deal.id}>
+                          {deal.titulo}
+                          {deal.contact_name ? ` · ${deal.contact_name}` : ''}
+                          {deal.status ? ` · ${deal.status}` : ''}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {!carregandoDeals && dealsParaAtribuicao.length === 0 && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Nenhum negócio encontrado. Crie um no <Link to="/pipeline" className="underline">Pipeline</Link>.
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1">
                   <Label className="text-xs">Modelo</Label>
@@ -612,7 +634,7 @@ export default function MarketingHub() {
               )}
               {!attDealId && (
                 <p className="text-xs text-muted-foreground italic">
-                  Informe o ID do deal para calcular a alocação por touchpoint. Touchpoints são registrados automaticamente em forms, magnets e sequences.
+                  Selecione o negócio para calcular a alocação por touchpoint. Pontos de contato são registrados automaticamente em formulários e materiais ricos; envios de sequência entram após a próxima execução do processador.
                 </p>
               )}
             </CardContent>

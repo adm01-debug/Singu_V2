@@ -100,6 +100,9 @@ verify_jwt = false
 [functions.dual-write-proxy]
 verify_jwt = false
 
+[functions.process-evolution-dlq]
+verify_jwt = false
+
 [functions.process-webhook-dlq]
 verify_jwt = false
 
