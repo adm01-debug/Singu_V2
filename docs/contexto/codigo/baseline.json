@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
+  "commit": "51f1229af0ad6b29d695e17e88de428648e3233b",
   "branch": "main",
-  "data_commit": "2026-12-23T02:16:03-03:00",
+  "data_commit": "2026-12-23T08:05:57-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "51f1229",
+    "data": "2026-12-23",
+    "assunto": "fix(ia): teto diario le o Bearer sem regex e o teste usa servidor RPC real (#996)"
+   },
    {
     "sha": "560c94b",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "d63a13a",
     "data": "2026-12-22",
     "assunto": "fix(seguranca): policy de service_role em cada particao de ai_gateway_metrics (SEGU-034) (#966)"
-   },
-   {
-    "sha": "08d69d9",
-    "data": "2026-12-22",
-    "assunto": "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 420,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 173
+    "mudancas": 176
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -270,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 6
-   },
-   {
     "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5086,
   "arquivos_codigo": 3094,
-  "linhas_codigo": 536548,
+  "linhas_codigo": 536565,
   "rotas": 161,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "supabase/functions": {
    "arquivos": 275,
-   "linhas": 44544
+   "linhas": 44561
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
+  "sha": "51f1229af0ad6b29d695e17e88de428648e3233b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-23 06:18 UTC",
+  "generated_at": "2026-12-23 11:06 UTC",
   "files_total": 5192,
   "code_files": 4654,
-  "code_lines": 652609
+  "code_lines": 652626
  },
  "version": "1.3.2",
- "facts_hash": "cd8232d36695558e",
+ "facts_hash": "813c3e64bbc09be8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -207067,7 +207067,7 @@
   {
    "module": "supabase/functions",
    "files": 275,
-   "lines": 44544,
+   "lines": 44561,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -479147,7 +479147,7 @@
   },
   "supabase/functions/_shared/ai-gateway-budget_test.ts": {
    "path": "supabase/functions/_shared/ai-gateway-budget_test.ts",
-   "lines": 138,
+   "lines": 154,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -479190,7 +479190,7 @@
   },
   "supabase/functions/_shared/aiGatewayBudget.ts": {
    "path": "supabase/functions/_shared/aiGatewayBudget.ts",
-   "lines": 124,
+   "lines": 125,
    "exports": [
     "interface AiBudgetDecision",
     "function userIdFromAuthHeader",
@@ -501589,10 +501589,22 @@
   }
  },
  "git": {
-  "sha": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
+  "sha": "51f1229af0ad6b29d695e17e88de428648e3233b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "51f1229",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ia): teto diario le o Bearer sem regex e o teste usa servidor RPC real (#996)",
+    "files": [
+     "deno.lock",
+     "supabase/functions/_shared/ai-gateway-budget_test.ts",
+     "supabase/functions/_shared/aiGatewayBudget.ts",
+     "supabase/functions/_shared/fetch-utils_test.ts"
+    ]
+   },
    {
     "sha": "560c94b",
     "date": "2026-12-23",
@@ -501937,27 +501949,28 @@
      "docs/auditoria/atualizacao-2026-12-14/itens.csv",
      "src/hooks/useForecasting.ts"
     ]
-   },
-   {
-    "sha": "74912f5",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(segu-068): editor liga/desliga da matriz papel x permissao (#970)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "src/pages/RolePermissionsPage.tsx",
-     "src/pages/__tests__/RolePermissionsPage.editor.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    18
+    17
    ],
    [
     ".github/workflows/ci.yml",
     5
+   ],
+   [
+    "supabase/functions/_shared/ai-gateway-budget_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/aiGatewayBudget.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/fetch-utils_test.ts",
+    2
    ],
    [
     "scripts/migration/functions/deploy-all.sh",
@@ -501978,6 +501991,10 @@
    [
     "src/hooks/useTasks.ts",
     2
+   ],
+   [
+    "deno.lock",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
@@ -502013,22 +502030,6 @@
    ],
    [
     "supabase/functions/evolution-webhook/messages.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/evolution-dlq-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-webhook/dispatch.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-webhook/dlq.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-webhook/index.ts",
     1
    ]
   ]

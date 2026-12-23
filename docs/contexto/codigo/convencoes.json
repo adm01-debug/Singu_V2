@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ia): teto diario le o Bearer sem regex e o teste usa servidor RPC real (#996)",
    "chore: auditoria de design e plano de refinamento em 150 etapas (#997)",
    "fix(segu-141): pagina /status mede sem exigir login (#992)",
    "fix: cursor do zapp-messages-sync manda o fuso como Z (#995)",
-   "fix(revops): mostra erro e botao de tentar novamente nas abas (#994)",
-   "ci(cron): agenda a replica diaria do catalogo de produtos do ERP (#993)"
+   "fix(revops): mostra erro e botao de tentar novamente nas abas (#994)"
   ]
  },
  "pr_template": null,

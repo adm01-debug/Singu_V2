@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-23)
 
 ## Corpus Check
-- 5145 files · ~4,549,392 words
+- 5145 files · ~4,549,450 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
 ## Summary
-- 37136 nodes · 59960 edges · 3855 communities (1722 shown, 2133 thin omitted)
+- 37136 nodes · 59959 edges · 3855 communities (1722 shown, 2133 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2175 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `560c94b1`
+- Built from commit: `51f1229a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3222,7 +3222,7 @@ Nodes (43): decimal, fcntl, psycopg_rows, excluded_sql(), get_columns(), get_con
 
 ### Community 39 - "fetch-utils.ts"
 Cohesion: 0.02
-Nodes (122): Revisão 2026-12-22 (INFR-094), Branches com o conteúdo já incorporado (nada exclusivo — só falta podar), O que continua existindo fora do `main` e por quê, Prova de branches — 22/12/2026, Regra para o futuro, A. Dado fictício apresentado como métrica, Achados, Arquivos que inspecionei (+114 more)
+Nodes (120): Revisão 2026-12-22 (INFR-094), Branches com o conteúdo já incorporado (nada exclusivo — só falta podar), O que continua existindo fora do `main` e por quê, Prova de branches — 22/12/2026, Regra para o futuro, A. Dado fictício apresentado como métrica, Achados, Arquivos que inspecionei (+112 more)
 
 ### Community 40 - "CompanyForm.tsx"
 Cohesion: 0.06
@@ -9954,7 +9954,7 @@ Nodes (3): fakeDb(), execute(), query()
 
 ## Knowledge Gaps
 - **11198 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+11193 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 19743 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 19745 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2133 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
