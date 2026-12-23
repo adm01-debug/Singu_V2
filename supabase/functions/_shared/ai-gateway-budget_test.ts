@@ -69,12 +69,9 @@ Deno.test("aiGatewayBudget falha aberto quando a RPC responde erro", OPTS, async
   });
 });
 async function comRpcAsync(resposta: (req: Request) => Promise<Response>, run: () => Promise<void>) {
-  const server = Deno.serve({ port: 0, hostname: "127.0.0.1", onListen() {} }, async req => {
-    const url = new URL(req.url);
-    if (url.pathname.endsWith("/rpc/check_ai_gateway_budget")) return resposta(req);
-    await req.body?.cancel();
-    return Response.json([]);
-  });
+  // Servidor RPC real; a resposta do teste pode ser assincrona.
+  const server = Deno.serve({ port: 0, hostname: "127.0.0.1", onListen() {} }, req =>
+    req.url.endsWith("/rpc/check_ai_gateway_budget") ? resposta(req) : Response.json([]));
   const urlAntes = Deno.env.get("SUPABASE_URL");
   const keyAntes = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   Deno.env.set("SUPABASE_URL", `http://127.0.0.1:${server.addr.port}`);
@@ -137,7 +134,7 @@ Deno.test("aiGatewayBudget cai para a assinatura antiga quando _user_id ainda na
 Deno.test("userIdFromAuthHeader extrai o sub uuid de um JWT de usuario", () => {
   const uid = "22222222-2222-4222-8222-222222222222";
   const enc = (o: unknown) =>
-    btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").replace(/=+$/, "");
   const jwt = `${enc({ alg: "HS256" })}.${enc({ sub: uid, role: "authenticated" })}.assinatura`;
   assertEquals(userIdFromAuthHeader(`Bearer ${jwt}`), uid);
   assertEquals(userIdFromAuthHeader(`bearer ${jwt}`), uid);
@@ -145,7 +142,7 @@ Deno.test("userIdFromAuthHeader extrai o sub uuid de um JWT de usuario", () => {
 
 Deno.test("userIdFromAuthHeader ignora service_role, anon, chave opaca e token invalido", () => {
   const enc = (o: unknown) =>
-    btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    btoa(JSON.stringify(o)).split("+").join("-").split("/").join("_").replace(/=+$/, "");
   const jwt = (payload: unknown) => `${enc({ alg: "HS256" })}.${enc(payload)}.x`;
   const uid = "22222222-2222-4222-8222-222222222222";
   assertEquals(userIdFromAuthHeader(`Bearer ${jwt({ sub: uid, role: "service_role" })}`), null);
