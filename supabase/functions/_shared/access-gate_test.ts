@@ -89,3 +89,31 @@ Deno.test("IP dentro da lista passa mesmo com a restricao ligada", comAmbiente("
     assertEquals(await assertAccessAllowed("usuario-ip-liberado", request({ "x-forwarded-for": "198.51.100.7" })), null);
   } finally { servidor.restaurar(); }
 }));
+
+// SEGU-063 (segunda metade): a politica tem de valer no `withAuth`, nao so no
+// `withAuthOrServiceRole`. Antes dessa correcao, 39 edge que usavam `withAuth`
+// atendiam usuario bloqueado, porque so a variante OrServiceRole chamava
+// assertAccessAllowed no caminho de escrita.
+Deno.test("withAuth recusa usuario bloqueado por IP mesmo sem service role", comAmbiente("withAuth recusa usuario bloqueado", async () => {
+  const modulo = await import("./auth.ts");
+  const servidor = comServidor({
+    rest: (url) => url.includes("ip_whitelist")
+      ? [{ ip_address: "198.51.100.7" }]
+      : [{ enable_ip_restriction: true, enable_geo_blocking: false }],
+  });
+  const originalAuth = modulo.authenticateRequest;
+  try {
+    // authenticateRequest e trocado para nao depender de JWT real.
+    Object.defineProperty(modulo, "authenticateRequest", {
+      value: async () => "usuario-bloqueado",
+      configurable: true,
+    });
+    const resultado = await modulo.withAuth(request({ "x-forwarded-for": "203.0.113.9" }));
+    assertNotEquals(resultado, "usuario-bloqueado");
+    assertEquals(typeof resultado, "object");
+    assertEquals((resultado as Response).status, 403);
+  } finally {
+    Object.defineProperty(modulo, "authenticateRequest", { value: originalAuth, configurable: true });
+    servidor.restaurar();
+  }
+}));
