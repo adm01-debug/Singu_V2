@@ -190,13 +190,18 @@ export function handleCorsAndMethod(req: Request): Response | null {
 /**
  * withAuth — Runs authenticateRequest and returns 401 on failure.
  * Returns the user ID on success, or a Response to send on failure.
+ * SEGU-063: aplica a politica de IP/pais da conta. Antes so a variante
+ * withAuthOrServiceRole chamava assertAccessAllowed, entao as edge que usavam
+ * withAuth (39) atendiam usuario bloqueado.
  */
 export async function withAuth(req: Request): Promise<string | Response> {
+  let userId: string;
   try {
-    return await authenticateRequest(req);
+    userId = await authenticateRequest(req);
   } catch {
     return jsonError("Unauthorized", 401, req);
   }
+  return (await assertAccessAllowed(userId, req)) ?? userId;
 }
 
 // ─── Sentinel value for service-role callers ───
