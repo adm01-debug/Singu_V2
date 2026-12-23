@@ -1,0 +1,59 @@
+name: Full audit diario
+
+# INFR-160 — a bateria de guards/audits de scripts/migration/verify (full-audit.sh, ~60
+# scripts SQL) existia e nunca rodava agendada: o CI so executa invalid-indexes-guard.sql
+# e rls-coverage.sql. Sem isso, um guard FATAL (xid wraparound, slot de replicacao preso,
+# indice corrompido, transacao longa) so apareceria quando o banco ja estivesse sofrendo.
+#
+# So leitura: nenhum arquivo das listas FATAL/WARN altera o banco.
+# 08:07 UTC = 05:07 em Brasilia, antes do horario comercial.
+
+on:
+  schedule:
+    - cron: '7 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-audit-diario
+  cancel-in-progress: false
+
+jobs:
+  full-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir que todo guard esta classificado
+        run: bash scripts/migration/verify/full-audit.sh --verificar-lista
+
+      - name: Rodar a bateria FATAL + WARN contra producao
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+          PGPORT: ${{ secrets.PGPORT }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+          PGSSLMODE: require
+          PGCONNECT_TIMEOUT: '15'
+        run: |
+          export DEST_DB_URL="postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}?sslmode=require"
+          # Mesma tolerancia do ci.yml: com varios jobs paralelos o pooler recusa conexao.
+          for attempt in 1 2 3; do
+            if bash scripts/migration/verify/full-audit.sh 2>&1 | tee /tmp/full-audit.out; then
+              exit 0
+            fi
+            rc=${PIPESTATUS[0]}
+            # 3 = nao conectou no destino; so nesse caso vale repetir.
+            if [ "$rc" = "3" ] && [ "$attempt" -lt 3 ]; then
+              echo "::warning::full-audit sem conexao com o banco — retentativa $((attempt + 1))"
+              sleep 15
+            else
+              echo "=== FAIL: guard FATAL falhou (codigo $rc) ==="
+              grep -E '^=== (FAIL|WARN-FAIL)|FATAL:|ERROR:' /tmp/full-audit.out | head -40
+              exit 1
+            fi
+          done
