@@ -1,6 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { guardBody, scopedCorsHeaders, jsonError } from "../_shared/auth.ts";
-import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
+import { guardBody, scopedCorsHeaders, jsonError, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
@@ -30,8 +29,8 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: scopedCorsHeaders(req) });
   }
 
-  // 🔒 Cron secret validation
-  const guard = await requireCronSecretOrAdmin(req);
+  // 🔒 Cron secret ou JWT: a tela de Configuracoes chama por usuario comum.
+  const guard = await requireCronSecretOrAuth(req);
   if (guard instanceof Response) return guard;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 32 * 1024);

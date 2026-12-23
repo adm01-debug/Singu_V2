@@ -46,18 +46,29 @@ Deno.serve(async (req) => {
   const { contactId, queueId } = vsi.data as { contactId: string; queueId: string };
 
   // O cliente service_role ignora RLS: sem esta checagem qualquer usuario logado
-  // leria as interacoes de qualquer contato e mexeria na fila alheia. Chamada do
-  // agendador (x-cron-secret) nao tem userId e segue sem restricao.
+  // leria as interacoes de qualquer contato e mexeria na fila alheia. Quem decide
+  // o que o chamador enxerga e a RLS — a conferencia roda com a chave anon e o
+  // Authorization do request, entao dono, carteira (contacts_carteira_select),
+  // gestor e admin continuam passando. Chamada do agendador (x-cron-secret) nao
+  // tem userId e segue com service_role.
   if (guard.userId) {
+    const comoChamador = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      {
+        global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      },
+    );
     const [owner, queue] = await Promise.all([
-      supabase.from('contacts').select('user_id').eq('id', contactId).maybeSingle(),
-      supabase.from('social_sync_queue').select('contact_id').eq('id', queueId).maybeSingle(),
+      comoChamador.from('contacts').select('id').eq('id', contactId).maybeSingle(),
+      comoChamador.from('social_sync_queue').select('contact_id').eq('id', queueId).maybeSingle(),
     ]);
     if (owner.error || queue.error) {
       console.error('sync-social-interests posse:', owner.error?.message ?? queue.error?.message);
       return jsonError(CLIENT_ERROR, 500, req);
     }
-    if (owner.data?.user_id !== guard.userId || queue.data?.contact_id !== contactId) {
+    if (!owner.data || queue.data?.contact_id !== contactId) {
       return jsonError(FORBIDDEN_ERROR, 403, req);
     }
   }

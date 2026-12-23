@@ -1,6 +1,8 @@
 /**
  * A edge roda com service_role (ignora RLS) e aceitava userId do corpo e
  * checkAll=true de qualquer JWT: um vendedor via template e contact_id de todos.
+ * O contrato agora: o vendedor comum continua vendo o PROPRIO (a tela de
+ * Configuracoes depende disso) e so o agendador varre a base inteira.
  *
  * Roda com:
  *   deno test --allow-net --allow-env --allow-run --allow-read \
@@ -12,11 +14,10 @@ import { withHandler } from "../_shared/edge-test-harness.ts";
 const DONO = "11111111-1111-4111-8111-111111111111";
 const OUTRO_USUARIO = "22222222-2222-4222-8222-222222222222";
 
-/** Backend falso: usuario e admin (has_role = true) e nenhuma tabela tem linha. */
+/** Backend falso: usuario comum (sem papel admin) e nenhuma tabela tem linha. */
 function backend(consultas: string[]) {
   return (req: Request) => {
     const url = new URL(req.url);
-    if (url.pathname === "/rest/v1/rpc/has_role") return Response.json(true);
     consultas.push(`${url.pathname}${url.search}`);
     return Response.json([]);
   };
@@ -33,7 +34,7 @@ Deno.test("recusa com 403 a varredura de todos os usuarios pedida por JWT", asyn
   });
 });
 
-Deno.test("ignora o userId do corpo e consulta apenas o usuario do JWT", async () => {
+Deno.test("usuario comum ve o proprio: ignora o userId do corpo e usa o do JWT", async () => {
   const consultas: string[] = [];
   await withHandler("template-success-notifications", backend(consultas), async (submit) => {
     const resposta = await submit({ userId: OUTRO_USUARIO }, { Authorization: "Bearer sessao" });
