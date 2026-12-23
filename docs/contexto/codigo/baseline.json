@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16693251c270bf2f9b5b91375f36b17320aa350c",
+  "commit": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
   "branch": "main",
-  "data_commit": "2026-12-23T00:36:24Z",
+  "data_commit": "2026-12-23T02:16:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "560c94b",
+    "data": "2026-12-23",
+    "assunto": "chore: auditoria de design e plano de refinamento em 150 etapas (#997)"
+   },
    {
     "sha": "1669325",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "08d69d9",
     "data": "2026-12-22",
     "assunto": "fix(ci): executa isolamento_test do mcp-server no CI e o tira da allowlist (#967)"
-   },
-   {
-    "sha": "8d73063",
-    "data": "2026-12-22",
-    "assunto": "fix(a1-005): widget do painel que falha aparece como falha (#976)"
    }
   ],
-  "arquivos_mudados_7d": 456,
+  "arquivos_mudados_7d": 460,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5082,
+  "arquivos_total": 5086,
   "arquivos_codigo": 3094,
   "linhas_codigo": 536548,
   "rotas": 161,
@@ -327,7 +327,7 @@
   "testes": 534,
   "workflows": 14,
   "scripts": 354,
-  "docs_md": 198
+  "docs_md": 202
  },
  "por_pasta": {
   "commitlint.config.cjs": {

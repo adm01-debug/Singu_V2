@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "16693251c270bf2f9b5b91375f36b17320aa350c",
+  "sha": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-23 00:38 UTC",
-  "files_total": 5188,
+  "generated_at": "2026-12-23 06:18 UTC",
+  "files_total": 5192,
   "code_files": 4654,
   "code_lines": 652609
  },
@@ -501589,10 +501589,22 @@
   }
  },
  "git": {
-  "sha": "16693251c270bf2f9b5b91375f36b17320aa350c",
+  "sha": "560c94b1b08ef59af5cdbb706a85b07156919fc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "560c94b",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore: auditoria de design e plano de refinamento em 150 etapas (#997)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "1669325",
     "date": "2026-12-22",
@@ -501936,16 +501948,6 @@
      "src/pages/RolePermissionsPage.tsx",
      "src/pages/__tests__/RolePermissionsPage.editor.test.tsx"
     ]
-   },
-   {
-    "sha": "6cffa81",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): e-mail do alerta de saude usa o endereco do perfil (A3-009) (#956)",
-    "files": [
-     "supabase/functions/check-health-alerts/index.ts",
-     "supabase/functions/check-health-alerts/notificacao_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -501976,6 +501978,22 @@
    [
     "src/hooks/useTasks.ts",
     2
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/BRIEFING.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PADRAO-ALVO.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    1
    ],
    [
     "supabase/functions/zapp-messages-sync/mapear.ts",
@@ -502011,22 +502029,6 @@
    ],
    [
     "supabase/functions/evolution-webhook/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-evolution-dlq/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261222120000_fila_ingestao_evolution_dlq.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-gateway-budget_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/aiGatewayBudget.ts",
     1
    ]
   ]
