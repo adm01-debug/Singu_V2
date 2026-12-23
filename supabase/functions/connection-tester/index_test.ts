@@ -45,6 +45,12 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
       }
       return new Response(null, { status: 204 });
     }
+    // OPTIONS na raiz: o laco de readiness abaixo sonda http://127.0.0.1:8000/ antes do
+    // handler subir e, enquanto ele nao escuta, quem atende e este fake. Nao e o destino
+    // externo — contar aqui tornava o teste um flake conforme a velocidade do runner.
+    if (url.pathname === "/" && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*" } });
+    }
     outsideRequests++;
     return new Response("Destino externo não deve ser acessado", { status: 500 });
   });
