@@ -1,6 +1,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { fetchScrape } from "../_shared/fetch-utils.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("social-events-detector", "social-events-detector");
 
 interface ScrapeResult {
   contactId: string;
@@ -107,7 +110,7 @@ Deno.serve(async (req) => {
 
     for (const schedule of pendingSchedules) {
       try {
-        console.log(`Processing ${schedule.platform} for contact ${schedule.contact_id}`);
+        log.info(`Processing ${schedule.platform} for contact ${schedule.contact_id}`);
 
         // Fazer scraping
         const scrapeResponse = await fetchScrape('https://api.firecrawl.dev/v1/scrape', {

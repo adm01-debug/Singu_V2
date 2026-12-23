@@ -3,6 +3,9 @@ import { guardBody, handleCorsAndMethod, jsonError, jsonOk, withAuth } from "../
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { AcaoSistemaSchema, type AcaoSistema } from "../_shared/sistema-admin-schema.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("sistema-admin", "sistema-admin");
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -68,7 +71,7 @@ Deno.serve(async (req) => {
     if (r && typeof r === "object" && !Array.isArray(r) && (typeof r.error === "string" || r.success === false)) {
       return jsonError(r.error ?? r.message ?? "Rotina recusada", 422, req);
     }
-    console.info(`sistema-admin: ${parsed.data.acao} por ${userId} em ${Math.round(performance.now() - t0)}ms`);
+    log.info(`sistema-admin: ${parsed.data.acao} por ${userId} em ${Math.round(performance.now() - t0)}ms`);
     return jsonOk({ acao: parsed.data.acao, resultado: data }, req);
   } catch (e) {
     console.error("sistema-admin erro:", e instanceof Error ? e.message : String(e));
