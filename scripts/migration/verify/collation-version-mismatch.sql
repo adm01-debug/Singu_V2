@@ -6,6 +6,10 @@
 -- Variaveis: nenhuma
 -- Saida    : 0 = ok; 3 = condicao ruim (RAISE EXCEPTION sob ON_ERROR_STOP).
 -- Requer   : PG15+ (pg_database_collation_actual_version).
+-- EXCECAO  : registrada em full-audit-aceites.txt. O glibc do host muda quando o
+--            Supabase atualiza o servidor; o provedor nao expoe ALTER DATABASE ...
+--            REFRESH COLLATION VERSION nem REINDEX de sistema. Quando o drift sai de
+--            postgres/template1 (bases de usuario), remover o aceite e tratar na hora.
 \set ON_ERROR_STOP on
 \pset pager off
 \echo '== collation-version-mismatch =='

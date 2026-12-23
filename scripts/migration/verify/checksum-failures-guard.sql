@@ -7,6 +7,9 @@
 -- Variaveis: nenhuma
 -- Saida    : 0 = ok; 3 = condicao ruim (RAISE EXCEPTION sob ON_ERROR_STOP).
 -- Requer   : config de cluster (initdb --data-checksums) — lado "ok" so em sandbox Docker.
+-- EXCECAO  : registrada em full-audit-aceites.txt. Supabase entrega o cluster com
+--            data_checksums=off e nao da acesso a pg_checksums/restart. O guard segue
+--            valioso pelo 2o teste (checksum_failures > 0), que continua falhando sempre.
 \set ON_ERROR_STOP on
 \pset pager off
 \echo '== checksum-failures-guard =='
