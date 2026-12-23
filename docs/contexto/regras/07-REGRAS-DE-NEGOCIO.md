@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51f1229af0` · branch `main` · 2026-12-23 11:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba14589add` · branch `main` · 2026-12-23 12:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6156,6 +6156,7 @@ _nenhum item encontrado_
 | Mensagem | Arquivo |
 |---|---|
 | SUPABASE_ACCESS_TOKEN obrigatório; forneça pelo ambiente seguro | `tmp_view_check.js` |
+| BITRIX_WEBHOOK_URL ausente: configure a env da edge antes de extrair empresas. | `docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts` |
 | No active bitrix24 session: ${error?.message} | `docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts` |
 | No session for ${provider}: ${error?.message} | `docs/arquivo/functions-prod-only/bling-proxy/index.ts` |
 | Token pendente para ${s.label} | `docs/arquivo/functions-prod-only/bling-proxy/index.ts` |
@@ -6454,8 +6455,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1110 linhas — lista completa em `context.json` | |
+| … +1111 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
