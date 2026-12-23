@@ -11,10 +11,17 @@ import { ALLOWED_RPCS, ALLOWED_TABLES } from "./tables.ts";
  * divergencias na tabela, de onde a tela as le.
  */
 
-const mainClient = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-);
+// Criado sob demanda: modulo importado em teste nao pode exigir env no topo.
+let mainClientCache: unknown = null;
+function mainClient(): DriftStore {
+  if (!mainClientCache) {
+    mainClientCache = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+  }
+  return mainClientCache as DriftStore;
+}
 
 /** Forma minima do client usada aqui, para permitir dublê nos testes. */
 export interface DriftStore {
@@ -116,7 +123,7 @@ export function diffSchema(real: ExternalSchema): DriftFinding[] {
  */
 export async function persistDrift(
   findings: DriftFinding[],
-  client: DriftStore = mainClient as unknown as DriftStore,
+  client: DriftStore = mainClient(),
 ): Promise<{ inserted: number; skipped: number; error?: string }> {
   if (findings.length === 0) return { inserted: 0, skipped: 0 };
 
