@@ -218,4 +218,5 @@ if [[ "$FAILED" -gt 0 ]]; then
   log "AUDIT FAILED: $FAILED check(s) fatal(is), $WARNED warn(s) com saida != 0, $ACEITOS aceito(s)"
   exit 1
 fi
-log "OK Audit completo (SQL): 0 fatal, $WARNED warn(s) com saida != 0. Rode pitr-window-verifier.sh, connection-pool-exhaustion-canary.sh e timeline-divergence-guard.sh separadamente."
+log "OK Audit completo (SQL): 0 fatal, $WARNED warn(s) com saida != 0, $ACEITOS aceito(s) documentado(s) em full-audit-aceites.txt. Rode pitr-window-verifier.sh, connection-pool-exhaustion-canary.sh e timeline-divergence-guard.sh separadamente."
+[[ ${#ACEITES_OBSOLETOS[@]} -eq 0 ]] || log "LIMPEZA: ${#ACEITES_OBSOLETOS[@]} aceite(s) obsoleto(s): ${ACEITES_OBSOLETOS[*]}"
