@@ -99,10 +99,13 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 207).', total;
+  -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
+  --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado,
+  --   EXECUTE revogado de PUBLIC/anon/authenticated.
+  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
 
-  IF total <> 207 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 207; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 208 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
   RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
