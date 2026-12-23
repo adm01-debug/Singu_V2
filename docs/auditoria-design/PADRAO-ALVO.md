@@ -32,10 +32,12 @@ Tamanho fixo: não cresce com a largura da tela. Família única de interface: I
 | `text-h4` | 14 / 20 px | 600 | 0 | subtítulo dentro de card, rótulo de grupo |
 | `text-h3` | 16 / 24 px | 600 | 0 | título de card e de modal |
 | `text-h2` | 18 / 24 px | 600 | -0,01em | título de seção |
-| `text-h1` | 24 / 32 px | 600 | -0,02em | título de página (um por tela) e número de card |
+| `text-h1` | 24 / 32 px | 600 | -0,02em | título de página (um por tela) e número de card largo; no cartão de indicador do kit (`StatCard`) o número usa `text-h2`, para o valor caber inteiro |
 | `text-metric` | 30 / 36 px | 600 | -0,02em | número de destaque, no máximo um bloco por tela |
 
 Só em vitrine (login, landing pública, proposta pública, boas-vindas): `text-display` 36 / 44 px, peso 700.
+
+`text-caption` e `text-eyebrow` não são papéis novos: ficam como apelidos de `text-small` com peso 500, só para o componente Typography que já os usa. Tela nova não usa.
 
 Regras:
 
@@ -43,6 +45,7 @@ Regras:
 * Número em coluna ou em indicador: `tabular-nums`; em tabela, alinhado à direita.
 * Maiúsculas só em sigla. Rótulo de seção usa `text-small` com peso 500, sem `uppercase` e sem tracking largo.
 * Linha de leitura de 50 a 75 caracteres: `max-w-prose` em parágrafo.
+* Altura de linha de título entre 1,33 e 1,5, acima do piso de 1,1 a 1,3. Justificativa: 14/20, 16/24 e 24/32 são os valores que o Tailwind já aplica nesses tamanhos (menor mudança), todos caem na grade de 4 px, e em título de 14 e 16 px uma linha de 1,3 daria 18 e 21 px, fora da grade. Só `text-metric` (30/36 = 1,2) e `text-display` (36/44 = 1,22) ficam no piso.
 * Pesos permitidos: 400, 500, 600 e 700 (700 só em vitrine).
 
 ## 3. Espaço
@@ -75,7 +78,7 @@ Exceção justificada: **2 px e 6 px** (`0.5` e `1.5`) seguem válidos só *dent
 * Botão só de ícone é quadrado com a mesma altura (`icon-sm` 32, `icon` 36).
 * Em ponteiro de toque (`pointer: coarse`) todo controle tem ao menos 44×44 px. No computador, alvo mínimo de 24×24 px.
 * Altura nunca é sobrescrita na tela (`className="h-7"`): escolhe-se o `size`.
-* Hierarquia: `default` (primária, uma por tela) · `outline` (secundária) · `ghost` (terciária) · `destructive`. As variantes `gradient*`, `premium` e `glass` viram `default` ou `outline`.
+* Hierarquia: `default` (primária, uma por tela) · `outline` (secundária) · `ghost` (terciária) · `destructive` · `link` (ação dentro de texto). As outras 9 saem (E068): `gradient`, `gradient-success`, `gradient-warning`, `premium`, `success`, `warning` e `info` viram `default`; `secondary` e `glass` viram `outline`.
 
 ## 5. Forma
 
@@ -91,7 +94,7 @@ Exceção justificada: **2 px e 6 px** (`0.5` e `1.5`) seguem válidos só *dent
 
 ## 7. Ícones
 
-`lucide-react`, espessura 2. Ao lado de texto: 16 px (`h-4 w-4`); com título de página ou item de menu: 20 px (`h-5 w-5`); solto como ação: 16 a 20 px, teto 24. Estado vazio: 32 px. Emoji não faz papel de ícone.
+`lucide-react`, espessura 2. Ao lado de texto: 16 px (`h-4 w-4`); exceção justificada: dentro de selo (Badge), 12 px fixados pelo próprio componente, porque o selo tem 20 px de altura e texto de 12 px; com título de página ou item de menu: 20 px (`h-5 w-5`); solto como ação: 16 a 20 px, teto 24. Estado vazio: 32 px. Emoji não faz papel de ícone.
 
 ## 8. Regras por tipo de tela
 
@@ -100,13 +103,13 @@ Exceção justificada: **2 px e 6 px** (`0.5` e `1.5`) seguem válidos só *dent
 | Lista/tabela | linha de 40 px (32 no modo compacto que já existe), cabeçalho fixo, número à direita, truncar com tooltip, uma paginação (`PaginationBar`), ≥ 8 linhas visíveis em 1366×768, filtros numa linha só acima da tabela |
 | Formulário | rótulo sempre visível, obrigatório com `*`, erro abaixo do campo dizendo como corrigir, grade de até 2 colunas, máscara pt-BR |
 | Detalhe | nome, status e dado-chave no topo; ações à direita; o resto em blocos |
-| Painel | número que exige ação primeiro; cards da fileira com a mesma altura; até 5 indicadores por fileira |
+| Painel | número que exige ação primeiro; cards da fileira com a mesma altura; até 5 indicadores por fileira (6 só quando o conjunto tem exatamente 6: a partir de 1536 px em cartão, ou a partir de 1024 px na faixa compacta de Empresas) |
 | Conversa | lista com linha de 56 a 64 px, mensagem 16/24 no celular e 14/20 no computador, campo de resposta fixo embaixo |
 | Configuração | cada opção com uma linha de explicação e o estado salvo visível |
 
 Toda busca de dados tem carregando (`Skeleton`), vazio (`EmptyState` com próxima ação) e erro (`ErrorState` com "Tentar de novo"). Toda ação confirma sucesso ou falha por aviso (`sonner`). Ação destrutiva usa `AlertDialog` citando o nome do item.
 
-**Trabalho x vitrine.** Vitrine: `/auth`, `/reset-password`, `/lp/:slug`, `/f/:slug`, `/survey/*`, `/nps/*`, assinatura e proposta públicas, 404. Todo o resto é trabalho.
+**Trabalho x vitrine.** Vitrine: `/auth`, `/reset-password`, `/sso/callback`, `/survey/:token`, `/lp/:slug`, `/f/:slug`, `/lm/:slug`, `/dr/:token` (proposta pública), `/signature/:token` (assinatura), 404 e as boas-vindas em `/onboarding` (na cobertura, o tipo dela é formulário). Todo o resto é trabalho.
 
 ### Texto e formato
 
@@ -192,7 +195,7 @@ Contagens do inventário (2.071 arquivos em `src/`, sem testes).
 | `text-2xl` | 338 | `text-h1` |
 | `text-3xl` | 37 | `text-metric` se for número; `text-h1` se for título |
 | `text-4xl` `text-5xl` `text-7xl` | 10 · 2 · 1 | `text-metric` em trabalho; `text-display` em vitrine |
-| `fontSize` em estilo inline e em gráfico (7 a 11) | 152 + 36 | 12 |
+| `fontSize` de 8 a 11 px em estilo inline e em gráfico | 137 | 12 |
 | `font-black` | 17 | `font-semibold` |
 | `font-bold` em tela de trabalho | 1.020 | `font-semibold` |
 | `tracking-wider/widest/tighter/[0.2em]` | 145 | remove |
@@ -201,10 +204,12 @@ Contagens do inventário (2.071 arquivos em `src/`, sem testes).
 
 | Hoje | Usos | Vira |
 |---|---|---|
-| `1.5` (6 px) fora do kit | 1.381 no total | `2` em gap e margem; fica em selo e chip |
+| `1.5` (6 px) fora do kit | 1.381 no total | `2` em gap e margem; fica em selo e chip. Sem etapa própria no plano (a E063 não cobre `1.5` nem `0.5`): troca-se quando a tela for editada por outra etapa |
 | `0.5` (2 px) fora do kit | 704 no total | `1` em margem; fica em selo e chip |
 | `2.5` · `3.5` | 168 · 6 | `3` · `4` |
-| `5` · `7` · `9` · `11` · `14` | 108 · 5 · 36 · — · — | `4` · `6` · `8` · `12` · `12` |
+| `5` · `7` · `9` · `11` · `14` | 108 · 5 · 36 · 0 · 4 | `4` · `6` · `8` · `12` · `12` |
+| `10` · `20` · `24` | 51 · 5 · 5 | `8` · `16` · `16`; `pl-10` de campo com ícone dentro vira `pl-8`, com o ícone em `left-2` |
+| `[1px]` · `[1.5px]` · `[2px]` · `[3px]` · `[18px]` · `[30%]` | 4 · 1 · 5 · 2 · 1 · 1 | até 3 px vira `0.5` dentro de selo e chip e `1` no resto; `[18px]` vira `4`; `[30%]` fica, por ser proporção |
 
 ## Forma, camada e movimento
 
@@ -215,9 +220,11 @@ Contagens do inventário (2.071 arquivos em `src/`, sem testes).
 | `rounded-sm` (110), 8 px | `rounded-sm`, 4 px (muda no config) |
 | `rounded-xl` (160), `2xl` (55), `3xl` (6), `[2rem]`, `[28px]`, `[24px]` | `rounded-lg` (12 px) |
 | `shadow-[…]`, `shadow-glow`, `shadow-soft/medium/strong` | uma das 3 sombras ou nenhuma |
-| `z-50` · `z-[60]` · `z-[100]` · `z-[1000]` · `z-[9999]` | nome da escala conforme o papel |
+| `z-[1]` (3) | `z-10` |
+| `z-20` (7) · `z-30` (4) · `z-40` (7) · `z-50` · `z-[60]` · `z-[100]` · `z-[1000]` · `z-[9999]` | nome da escala conforme o papel |
 | `duration-300/500/700/1000` | `duration-200` ou `duration-250` |
 | `hover:scale-*` (44) | hover de cor |
+| `ease-linear` (4) · `ease-out` (4) · `ease-in-out` (1) e as outras 7 `cubic-bezier` em CSS e código | curva padrão `cubic-bezier(0.4, 0, 0.2, 1)`, ou seja, sem classe `ease-*`; giro e barra de progresso contínuos seguem lineares |
 
 ## Cor
 
@@ -239,7 +246,7 @@ Contagens do inventário (2.071 arquivos em `src/`, sem testes).
 | `<Button className="h-7">` · `h-8` · `h-6` · `h-5` | 88 · 58 · 45 · 7 | `size="sm"` (32); em linha de tabela com ícone, `size="icon-sm"` |
 | `<Button className="h-9">` · `h-11` | 22 · 5 | `size="default"` · `size="lg"` |
 | `<CardContent className="p-3/p-4/p-5/p-6/p-8…">` | 251 | sem classe (16 px vem do kit) |
-| largura de modal: 18 valores | 110 | `sm` 400 · `md` 512 (padrão) · `lg` 672 · `xl` 896 |
+| largura de modal: 16 valores | 105 | `sm` 400 · `md` 512 (padrão) · `lg` 672 · `xl` 896. Sem etapa própria no plano: vale para janela nova e para a que for editada por outra etapa |
 
 ## 11. Quando uma tela está aprovada
 

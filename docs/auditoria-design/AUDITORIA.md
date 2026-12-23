@@ -21,10 +21,10 @@ As notas são julgamento meu, apoiado no número ao lado.
 | Cor e contraste | 4 | 92,6% das cores vêm do tema, mas 157 de 159 telas têm texto abaixo do contraste mínimo |
 | Componentes base | 6 | um kit só (1.852 botões, 1.521 cards), porém 586 botões com altura própria e 14 variantes onde 5 bastam |
 | Espaçamento, cantos, sombra e camadas | 7 | dentro do padrão: espaço 87,6%, cantos 73,8%, sombra 76,8%, camadas 39,7% |
-| Estados e retorno | 4 | 42 arquivos apagam no primeiro clique sem confirmar; 11 listas e o Painel mostram vazio ou zero quando a busca falha |
+| Estados e retorno | 4 | 42 arquivos apagam no primeiro clique sem confirmar; o Painel, 9 telas de gestão, o Calendário, Tarefas, Inbox e 11 listas mostram vazio ou zero quando a busca falha |
 | Navegação | 5 | em 13 de 39 passos das tarefas frequentes não se enxerga onde clicar; 6 de 118 conjuntos de abas guardam a aba aberta |
 | Acessibilidade | 4 | 73 botões só com ícone sem nome; contorno de foco com 1,20:1 no tema claro (mínimo 3:1) |
-| Textos e formatos | 5 | 31,8% das datas no formato padrão, 32 formatos diferentes; 36 das 100 telas do menu com mais de um nome |
+| Textos e formatos | 5 | 16,9% das datas no formato padrão, 42 formatos diferentes; 36 das 100 telas do menu com mais de um nome |
 
 ### Os 10 piores problemas
 
@@ -128,7 +128,7 @@ Atenção: as tarefas 1, 2 e 4 passam por rotas que hoje só o papel admin abre 
 | `/minha-carteira` | quem está saindo | proteger | sim no topo; a tabela pode ir para longe (E097) |
 | `/empresas` | a empresa buscada | abrir a ficha | não: resumo antes da busca (E087) |
 | `/empresas/:id` | de quem é e última compra | editar ou abrir contato | não: faixa de 224 px (E090) |
-| `/contatos` | o contato buscado | abrir a ficha | não: dois cabeçalhos e duplicados antes (E086, 02) |
+| `/contatos` | o contato buscado | abrir a ficha | não: dois cabeçalhos e duplicados antes (E086) |
 | `/contatos/:id` | telefone e WhatsApp | ligar ou chamar | não: canais no fim do bloco (E089) |
 | `/interacoes` | última conversa | registrar conversa | não: indicadores e mapa antes (E094) |
 | `/inbox` | o mais urgente | concluir ou abrir | em parte: prioridade é um número (E093) |
@@ -141,10 +141,27 @@ Atenção: as tarefas 1, 2 e 4 passam por rotas que hoje só o papel admin abre 
 | `/rodizio` | se está ligado e a onda | aprovar e aplicar | não: termo técnico (E099) |
 | `/carteira` | carteira por vendedor | comparar | em parte: cards altos antes (ver E064) |
 | `/admin/roles` | a pessoa | atribuir papel | em parte: dois blocos de contagem antes |
+| `/cadastro` | os dados da empresa | cadastrar empresa (src/pages/cadastro/EmpresaForm.tsx:98) | em parte: o botão fica ~135 px abaixo da tela em 1366 (B041) |
+| `/carteira-lote` | as empresas marcadas | ação em lote | não: "Ação em lote" fica abaixo da tela (B040) |
+| `/aprovacoes-follow-up` | texto e destinatário | aprovar (src/pages/AprovacoesFollowUp.tsx:142) | sim; cabem 3 por tela (E105) |
+| `/metas` | a meta do mês | acompanhar | não: quatro zeros disputam com a meta (B038) |
+| `/admin` | saúde do sistema | abrir a ferramenta (src/pages/AdminDashboard.tsx:287) | não: 5 botões azuis de senha chamam mais atenção (E042, E043, B014) |
+| `/admin/role-permissions` | qual papel e qual permissão | ligar a chave (src/pages/RolePermissionsPage.tsx:185) | em parte: a coluna do mesmo papel muda 31 px entre módulos (B110) |
+| `/admin/error-logs` | o erro mais recente | filtrar por gravidade (src/pages/admin/ErrorLogs.tsx:98) | não: 2 de 48 erros visíveis e "Limpar Banco" em vermelho (B125) |
+| `/rodizio-acoes` | se está ligado | ligar ou desligar (src/components/rodizio-acoes/ChaveGeralRodizioCard.tsx:33) | em parte: situação e botão são dois azuis iguais (B039) |
 
 ### Tipo das 159 rotas
 
-painel: 40 · lista/tabela: 40 · configuração: 26 · formulário: 20 · detalhe: 11 · vitrine: 10 · catálogo: 9 · conversa: 3. Frequentes: 26. A lista completa está na seção 6 (Cobertura). "Frequente" é inferido das tarefas acima.
+painel: 40 · lista/tabela: 40 · configuração: 26 · formulário: 20 · detalhe: 11 · vitrine: 10 · catálogo: 9 · conversa: 3. Frequentes: 27. A lista completa está na seção 6 (Cobertura). "Frequente" é inferido das tarefas acima; `/clientes` e `/contatos/:id/ficha-360` entraram por julgamento, porque são consulta de carteira e de contato, embora não apareçam no passo a passo.
+
+### Reconhecimento técnico
+
+- **Stack.** Vite 6.4.6, React 18.3, TypeScript 5.9 e Tailwind 3.4.19 (`package.json`).
+- **Biblioteca de UI.** shadcn/ui sobre Radix (`components.json`, `src/components/ui`), variantes com `class-variance-authority`, movimento com `framer-motion` 12, gráfico com `recharts` 2, ícone com `lucide-react` 0.577 e aviso com `sonner` 1.7.
+- **Tokens.** Variáveis CSS em `src/index.css` (170 nomes, claro em `:root` e escuro em `.dark`) e classes em `tailwind.config.ts`.
+- **Fontes.** Google Fonts, pedidas em `index.html:24` e de novo em `src/index.css:1`.
+- **Rotas.** 159, listadas na seção 6; o registro fica em `src/app/AppRoutes.tsx`.
+- **Componentes.** Os compartilhados estão na tabela "Componentes compartilhados" da seção 6. Feitos à mão: 335 controles em HTML cru fora do kit (286 `button`, 24 `table`, 19 `input`, 5 `select`, 1 `textarea`).
 
 ### Como produtos maduros resolvem o mesmo problema
 
@@ -168,16 +185,16 @@ Contagem feita por script em `src/`, sem testes. "Usos" = ocorrências no códig
 | Tamanho de texto, no código | 79,0% (8.292 de 10.493) | 2.091 usos de 7 a 11 px, 95 de 20 px, 12 de 36 px ou mais e outros avulsos |
 | Tamanho de texto, no que se vê | 79,9% dos caracteres das 159 telas | 19,9% com menos de 12 px |
 | Peso da letra (400 a 600) | 71,0% (2.542 de 3.579) | 1.020 `font-bold` e 17 `font-black` |
-| Título de página em 24 px | 63,5% (101 de 159 telas) | 24 telas sem título visível, 10 com 30 px, 14 com 16 px, 1 com 36 e 1 com 72 |
+| Título de página em 24 px | 63,5% (101 de 159 telas) | 24 telas sem título visível, 10 com 30 px, 14 com 16 px, 6 com 20, 2 com 18, 1 com 36 e 1 com 72 |
 | Cor por token, em classes | 92,6% (16.711 de 18.040) | 1.145 cores cruas, 64 branco/preto, 120 arbitrárias; mais 254 hex e 158 hsl soltos |
 | Espaçamento na escala | 87,6% (17.526 de 20.013) | 98,0% se contar 2 e 6 px, que valem dentro de controles pequenos |
 | Cantos | 73,8% (2.062 de 2.793) | 33 valores diferentes |
 | Sombra | 76,8% (195 de 254) | 36 valores diferentes |
 | Camadas (z-index) | 39,7% (46 de 116) | 11 valores numéricos, de 0 a 9999 |
 | Ícones em 16 ou 20 px | 55,7% (2.810 de 5.048 entre 10 e 24 px) | 1.446 de 12 px, 559 de 14 px |
-| Duração de animação | 46,3% (38 de 82) | 6 durações em classe e 32 em código |
+| Duração de animação | 46,3% (38 de 82) | 6 durações em classe e 22 em código |
 | Largura máxima de página | uma só no alvo | 47 larguras diferentes |
-| Data em pt-BR no formato padrão | 31,8% (62 de 195) | 32 formatos |
+| Data em pt-BR no formato padrão | 16,9% (33 de 195) | 42 formatos |
 | Tabela com 8 linhas ou mais em 1366×768 | 5,4% (2 de 37) | nenhuma com cabeçalho fixo |
 | Tela sem falha de contraste | 1,3% (2 de 159) | 4.301 textos no escuro e 9.074 no claro |
 
@@ -187,7 +204,7 @@ Contagem feita por script em `src/`, sem testes. "Usos" = ocorrências no códig
 | Item | Usos | Distintos | Mais usados | Arquivos que mais concentram |
 |---|---:|---:|---|---|
 | Tamanho de texto | 10.493 | 17 | `text-xs` 4256, `text-sm` 2967, `text-[10px]` 1531, `text-base` 362, `text-[11px]` 346, `text-2xl` 338 | `components/contact-detail/data-tab/CadencePreferencesCard.tsx` (76); `pages/RelatorioContato.tsx` (69); `pages/MarketingHub.tsx` (47) |
-| Tamanho de texto em `style` | 152 | 26 | `11` 37, `10` 26, `11` 20, `12` 17, `10` 12, `12` 11 | `components/analytics/ReportsTab.tsx` (11); `components/nlp/nlp-evolution/NLPEvolutionCharts.tsx` (9); `components/admin/telemetry/TelemetryCharts.tsx` (7) |
+| Tamanho de texto em `style` | 152 | 15 | `11` 60, `10` 41, `12` 34, `9` 3, `14` 3, `0.75rem` 2 | `components/analytics/ReportsTab.tsx` (11); `components/nlp/nlp-evolution/NLPEvolutionCharts.tsx` (9); `components/admin/telemetry/TelemetryCharts.tsx` (7) |
 | Altura de linha | 171 | 7 | `leading-relaxed` 102, `leading-tight` 35, `leading-none` 17, `leading-snug` 12, `leading-4` 2, `leading-normal` 2 | `components/contact-detail/behavioral-tab/PersonalityFrameworkInsights.tsx` (5); `components/crm/RelationshipKPIsDashboard.tsx` (4); `components/interactions/insights/ThemeExamplesDrawer.tsx` (4) |
 | Peso | 3.579 | 5 | `font-medium` 1891, `font-bold` 1020, `font-semibold` 575, `font-normal` 76, `font-black` 17 | `pages/RelatorioContato.tsx` (57); `components/nlp/copywriting/CopywritingAnalyzerTab.tsx` (25); `components/contact-detail/behavioral-tab/PersonalitySubTab.tsx` (23) |
 | Espaço entre letras | 278 | 7 | `tracking-wider` 84, `tracking-wide` 67, `tracking-tight` 63, `tracking-widest` 38, `tracking-tighter` 22, `tracking-normal` 3 | `components/contact-detail/SocialIntelligencePanel.tsx` (10); `components/nlp/copywriting/CopywritingAiGeneratorTab.tsx` (6); `components/interactions/insights/SentimentChartTooltip.tsx` (6) |
@@ -197,24 +214,24 @@ Contagem feita por script em `src/`, sem testes. "Usos" = ocorrências no códig
 | Espaçamento | 20.013 | 218 | `gap-2` 2947, `gap-1` 1120, `gap-3` 896, `space-y-2` 847, `p-3` 685, `space-y-4` 675 | `pages/RelatorioContato.tsx` (160); `pages/MarketingHub.tsx` (115); `components/nlp/CopywritingSalesTools.tsx` (107) |
 | Canto | 2.793 | 33 | `rounded-lg` 1026, `rounded-full` 493, `rounded` 450, `rounded-md` 422, `rounded-xl` 160, `rounded-sm` 110 | `components/skeletons/EntitySkeletons.tsx` (40); `components/skeletons/PageSpecificSkeletons.tsx` (30); `pages/DesignSystem.tsx` (30) |
 | Sombra | 254 | 36 | `shadow-sm` 99, `shadow-md` 62, `shadow-none` 24, `shadow-lg` 10, `shadow-glow` 8, `shadow-soft` 7 | `components/ui/card.tsx` (10); `components/feedback/PageLoadingFallback.tsx` (8); `pages/RelatorioContato.tsx` (6) |
-| Borda com largura própria | 240 | 23 | `border-2` 73, `border-0` 41, `border-l-2` 33, `border-l-4` 21, `border-b-2` 19, `border-4` 13 | `pages/RelatorioContato.tsx` (11); `components/automation/ActionConfigForm.tsx` (8); `components/analytics/ApproachRecommendationPanel.tsx` (5) |
+| Borda com largura própria | 219 | 14 | `border-2` 73, `border-0` 41, `border-l-2` 33, `border-l-4` 21, `border-b-2` 19, `border-4` 13 | `pages/RelatorioContato.tsx` (11); `components/automation/ActionConfigForm.tsx` (8); `components/analytics/ApproachRecommendationPanel.tsx` (5) |
 | Opacidade | 393 | 15 | `opacity-50` 104, `opacity-100` 75, `opacity-0` 64, `opacity-60` 36, `opacity-70` 31, `opacity-80` 16 | `components/ui/sidebar/sidebar-menu.tsx` (8); `components/ui/calendar.tsx` (6); `components/views/SavedViewsBar.tsx` (6) |
 | z-index | 116 | 11 | `z-10` 43, `z-50` 41, `z-20` 7, `z-40` 7, `z-[100]` 5, `z-30` 4 | `components/layout/MobileBottomNav.tsx` (5); `components/pwa/NotificationAndMisc.tsx` (4); `components/layout/AppLayout.tsx` (4) |
 | Duração em classe | 82 | 6 | `duration-200` 30, `duration-300` 21, `duration-500` 18, `duration-150` 8, `duration-700` 4, `duration-1000` 1 | `components/layout/AppSidebar.tsx` (4); `components/dashboard/YourDaySection.tsx` (4); `pages/crm/CopywritingEnterprise.tsx` (4) |
-| Duração em código | 197 | 32 | `0.4` 26, `0.5` 24, `0.3` 24, `0.2` 24, `2` 13, `0.6` 10 | `components/lux/LuxButton.tsx` (11); `components/interactions/CanaisQuickFilter.tsx` (10); `pages/Ficha360.tsx` (7) |
+| Duração de animação em código (sem os 37 tempos de aviso na tela) | 160 | 22 | `0.4` 26, `0.5` 24, `0.3` 24, `0.2` 24, `2` 13, `0.6` 10 | `components/lux/LuxButton.tsx` (11); `components/interactions/CanaisQuickFilter.tsx` (10); `pages/Ficha360.tsx` (7) |
 | Ponto de quebra | 1.622 | 4 | `md` 704, `sm` 523, `lg` 346, `xl` 49 | `pages/Parceiros.tsx` (27); `components/contact-card/ContactCardWithContext.tsx` (25); `pages/EmpresaDetalhe.tsx` (25) |
 | Largura máxima | 450 | 47 | `max-w-md` 67, `max-w-xs` 47, `max-w-2xl` 46, `max-w-lg` 42, `max-w-7xl` 24, `max-w-[200px]` 23 | `components/neuromarketing/NeuroEnrichedTriggers.tsx` (9); `pages/MarketingHub.tsx` (7); `components/interactions/InfiniteScrollSentinel.tsx` (6) |
 | Altura escrita na tela | 1.454 | 7 | `h-8` 582, `h-7` 341, `h-10` 192, `h-12` 148, `h-9` 139, `h-11` 31 | `components/skeletons/PageSpecificSkeletons.tsx` (31); `components/contact-detail/data-tab/CadencePreferencesCard.tsx` (18); `components/ficha-360/DadosPessoaisCard.tsx` (16) |
 | Botão com altura própria | 225 | 6 | `7` 88, `8` 58, `6` 45, `9` 22, `5` 7, `11` 5 | `components/ficha-360/DadosPessoaisCard.tsx` (7); `components/dashboard/StrategicNextStepsCard.tsx` (7); `pages/LandingPages.tsx` (7) |
 | Card com padding próprio | 251 | 9 | `p-4` 111, `p-3` 51, `p-6` 41, `p-0` 17, `p-8` 14, `p-5` 12 | `components/skeletons/PageSpecificSkeletons.tsx` (7); `pages/NPS.tsx` (7); `pages/CustomerSuccess.tsx` (6) |
-| Largura de janela | 110 | 18 | `max-w-lg` 24, `max-w-2xl` 20, `w-full` 15, `max-w-md` 12, `sm:max-w-md` 10, `max-w-3xl` 7 | `pages/Interacoes.tsx` (3); `pages/LandingPages.tsx` (3); `pages/Documentos.tsx` (2) |
+| Largura de janela | 105 | 16 | `max-w-lg` 24, `max-w-2xl` 20, `w-full` 15, `max-w-md` 12, `sm:max-w-md` 10, `max-w-3xl` 7 | `pages/Interacoes.tsx` (3); `pages/LandingPages.tsx` (3); `pages/Documentos.tsx` (2) |
 | Tamanho de ícone | 6.008 | 29 | `4` 2333, `3` 1446, `3.5` 559, `5` 477, `6` 154, `8` 144 | `components/skeletons/PageSpecificSkeletons.tsx` (81); `components/skeletons/EntitySkeletons.tsx` (72); `components/ficha-360/DadosPessoaisCard.tsx` (40) |
-| Espessura de ícone | 122 | 16 | `2` 41, `2` 26, `1.5` 10, `3` 10, `1.5` 10, `0.5` 5 | `components/ui/empty-state.tsx` (40); `components/interactions/insights/SentimentTrendChart.tsx` (13); `components/analytics/ReportsTab.tsx` (5) |
+| Espessura de ícone | 122 | 12 | `2` 67, `1.5` 20, `3` 13, `0.5` 5, `2.5` 4, `1` 4 | `components/ui/empty-state.tsx` (40); `components/interactions/insights/SentimentTrendChart.tsx` (13); `components/analytics/ReportsTab.tsx` (5) |
 | `style` inline | 199 | 1 | não se aplica | `components/interactions/insights/SentimentDistributionChart.tsx` (6); `components/ui/swipeable-list-item.tsx` (5); `components/interactions/insights/SentimentTrendChart.tsx` (5) |
 | `!important` | 11 | 1 | não se aplica | `index.css` (7); `pages/DocsPage.tsx` (2); `pages/RelatorioContato.tsx` (2) |
 | HTML cru no lugar do kit | 335 | 5 | `button` 286, `table` 24, `input` 19, `select` 5, `textarea` 1 | `components/interactions/insights/ObjectionsSpotlight.tsx` (10); `components/search/GlobalSearch.tsx` (9); `components/intelligence/AskTab.tsx` (6) |
 | Maiúsculas forçadas | 481 | 1 | `uppercase` 481 | `components/contact-detail/behavioral-tab/PersonalitySubTab.tsx` (16); `components/crm/CadenceRulesConfig.tsx` (13); `components/crm/RelationshipKPIsDashboard.tsx` (12) |
-| Formato de data | 195 | 32 | `dd` 23, `dd/MM/yyyy` 22, `dd/MM/yy` 20, `dd/MM HH:mm` 18, `yyyy-MM-dd` 18, `dd/MM` 15 | `components/dashboard/ImportantDatesCalendar.tsx` (6); `pages/calendario/CalendarioContent.tsx` (5); `components/interactions/UnifiedCommunicationHistory.tsx` (4) |
+| Formato de data | 195 | 42 | `dd/MM/yyyy` 22, `dd/MM/yy` 20, `dd/MM HH:mm` 18, `yyyy-MM-dd` 18, `dd/MM` 15, `dd/MM/yyyy 'às' HH:mm` 11 | `components/dashboard/ImportantDatesCalendar.tsx` (6); `pages/calendario/CalendarioContent.tsx` (5); `components/interactions/UnifiedCommunicationHistory.tsx` (4) |
 | R$ montado à mão | 63 | 3 | `R$ {` 35, `R$ $` 26, `R$$` 2 | `components/team/TeamDashboardPanel.tsx` (4); `components/crm/commercial/PurchaseHistoryElite.tsx` (3); `components/forecasting/QuotaProgressBar.tsx` (3) |
 | Emoji como ícone | 424 | 102 | `💡` 27, `🎉` 22, `⚠` 21, `✓` 20, `✅` 18, `🎯` 17 | `components/neuromarketing/PainClaimGainBuilder.tsx` (18); `pages/tarefas/CreateTaskDialog.tsx` (12); `pages/AdminKnowledgeExport.tsx` (10) |
 
@@ -224,10 +241,16 @@ Correção de leitura: a linha "Botão com altura própria" lê uma linha por ve
 
 - **Fontes.** Três famílias, todas usadas: Inter (texto), Space Grotesk (títulos), JetBrains Mono (código). O Google Fonts é pedido duas vezes, em `index.html:24` e `src/index.css:1`; a segunda ainda traz o peso 300, que ninguém usa (E056). `font-display: swap` presente. Reserva: `system-ui, sans-serif` (`tailwind.config.ts:16`).
 - **Ícones.** Uma só biblioteca, `lucide-react` (1.142 imports). O problema é tamanho, não mistura (E062).
-- **Alturas vistas em 1366 px.** Botão: 36 px (3.108), 24 (1.070), 28 (844), 40 (559), 32 (480), 44 (440), 23 (436) e mais 9 medidas. Campo: 40 px (604), 28 (79), 32 (36).
-- **Menu lateral** com 256 px. **Janelas** com 18 classes de largura (B025).
+- **Alturas vistas em 1366 px.** Botão: 36 px (3.108), 24 (1.070), 28 (844), 40 (559), 32 (480), 44 (440), 23 (436) e mais 28 medidas. Campo: 40 px (604), 28 (79), 32 (36), 36 (3) e 24 (1).
+- **Menu lateral** com 256 px. **Janelas** com 16 classes de largura (B025).
 - **Componentes repetidos.** Dois `AccessibleChart` com o mesmo nome (`src/components/charts/AccessibleChart.tsx:55` e `src/components/ui/accessible-chart.tsx:35`); dois sistemas de aviso na tela (33 arquivos no antigo, 401 no novo); 9 usos de `LoadingButton` contra 220 botões com giro feito à mão; 11 paginações próprias (E079).
 - **Imagens.** 11 `<img>`, todas com texto alternativo.
+- **Logo e avatar.** O logo do menu é um quadro de 32 px com ícone de 16 px (`src/components/layout/AppSidebar.tsx:107`). Os avatares do kit têm altura própria em 8 medidas, de 20 a 64 px; 40 e 32 px são as mais usadas.
+- **Ícone maior que 1,5 vez o texto ao lado, em 1366 px.** 27 pontos em 4 telas: `/` (11), `/contatos/:id/ficha-360` (7), `/intelligence` (6) e `/contatos/:id` (3).
+- **Padding e largura de página.** `container` aparece 96 vezes em 65 arquivos, e 86 contêineres de página têm largura própria (E061).
+- **Famílias em classe.** `font-mono` 181, `font-heading` 4, `font-sans` 2, `font-serif` 1. **`tabular-nums`:** 351 usos em 128 arquivos.
+- **Curvas de animação.** Em classe: `ease-linear` 4, `ease-out` 4, `ease-in-out` 1. Em `cubic-bezier`: 8 curvas diferentes em 16 trechos. A padrão do Tailwind, `cubic-bezier(0.4, 0, 0.2, 1)`, é a do PADRAO-ALVO.
+- **Tokens órfãos.** 39 das 170 variáveis de `src/index.css` não são lidas por nada: famílias `--text-*`, `--tracking-*`, `--z-*`, `--radius-*` e outras (B195). O inverso também existe: `--chart-1` em diante é usada no código e não está definida.
 - **Botão só com ícone:** 73 sem nome para leitor de tela (E133).
 - **Campos:** 166 sem rótulo ligado e 374 só com texto de exemplo; em boa parte o rótulo existe na tela, só não está ligado ao campo (E132).
 - **Cartão ou linha clicável sem teclado:** 12 (E134). **`outline` removido:** 87 usos; parte tem outro contorno no lugar (E050).
@@ -248,6 +271,20 @@ Correção de leitura: a linha "Botão com altura própria" lê uma linha por ve
 | título fora de ordem | 110 | 109 |
 | link sem nome | 70 | 4 |
 | tela sem título principal | 24 | 24 |
+| atributo ARIA proibido no elemento | 169 | 2 |
+| atributo ARIA não permitido no papel | 50 | 2 |
+| área de rolagem sem acesso pelo teclado | 31 | 19 |
+| cabeçalho de tabela vazio | 21 | 5 |
+| link de pular sem destino | 14 | 14 |
+| tela sem região principal | 13 | 13 |
+| svg com papel de imagem sem nome | 13 | 3 |
+| campo ARIA sem nome | 10 | 6 |
+| valor de atributo ARIA inválido | 9 | 8 |
+| regiões repetidas sem nome próprio | 6 | 6 |
+| região principal dentro de outra | 3 | 3 |
+| duas regiões principais | 3 | 3 |
+| seletor sem nome | 2 | 1 |
+| controle dentro de controle | 1 | 1 |
 
 
 ### Contraste dos pares de cor (WCAG)
@@ -335,7 +372,7 @@ Calculado por script a partir dos tokens de `src/index.css`. Mínimo 4,5:1 para 
 
 ### Os 30 maiores textos do sistema
 
-Classe do Tailwind e onde está. `text-7xl` = 72 px, `text-5xl` = 48, `text-4xl` = 36, `text-3xl` = 30. São 50 usos de 30 px ou mais; os 20 que faltam aqui têm todos 30 px e entram na mesma etapa (E058).
+Classe do Tailwind e onde está. `text-7xl` = 72 px, `text-5xl` = 48, `text-4xl` = 36, `text-3xl` = 30. São 50 usos de 30 px ou mais; os 20 que faltam aqui têm todos 30 px. Dezenove são de tela de trabalho e entram na E058: `src/components/contact-detail/MeetingMode.tsx:171`, `src/components/company-detail/CompanyProfileCard.tsx:82`, `src/components/company-detail/CompanyInsightsTab.tsx:126`, `src/components/company-detail/CompanyHealthScoreWidget.tsx:37`, `src/components/lead-scoring/LeadScoreCard.tsx:40`, `src/components/analytics/DISCAnalyticsPanel.tsx:115`, `src/components/analytics/rfm/RFMSubComponents.tsx:212` e `:260`, `src/components/analytics/DataHealthWidget.tsx:93`, `src/pages/admin/ComponentGallery.tsx:36`, `src/pages/admin/ErrorBudget.tsx:45`, `:59` e `:95`, `src/pages/crm/CopywritingEnterprise.tsx:19`, `src/pages/AdminConexoes.tsx:40`, `src/pages/SmsMarketing.tsx:58`, `src/pages/AdminConexoesLogs.tsx:158`, `src/pages/RelatorioContato.tsx:283` e `src/pages/NPS.tsx:63`. O vigésimo, `src/pages/auth/AuthBranding.tsx:62`, é do login (vitrine) e fica.
 
 | # | px | arquivo:linha | onde aparece |
 |---|---:|---|---|
@@ -676,7 +713,7 @@ Defeitos que valem para todas as telas internas e não se repetem linha a linha:
 | `/` | rola 312 px de lado, cards de 671 px (`src/components/dashboard/tabs/OverviewTab.tsx:109`); saudação cobre a barra inferior por 5 s | fileira de 5 colunas de 191 px com 85 estouros (`OverviewTab.tsx:109`); 10 listas cortadas sem rolar (`src/components/ui/scroll-area.tsx:11`); página de 9057 px | mesma fileira, 30 textos cortados | extremo: igual, com mais nomes cortados / vazio: ok, indicadores zerados e guia presentes | cartão de boas-vindas de 281 px × quem procurar hoje, ilegível | 3 |
 | `/grupos-economicos` | tabela em y=1230, depois de 4 cartões (src/pages/GruposEconomicos.tsx:156) | coluna Grupo com ~90 px, linha de 121 px, 1 grupo visível (src/pages/GruposEconomicos.tsx:256) | ok, 7 linhas de 69 px | extremo: linha de 277 px, números +35 a +56 px; vazio: ok | quatro totais × grupo com oportunidade | 5 |
 | `/inbox` | tempo de 0 de 44 itens visível, conteúdo de 534 px em 309 (`src/pages/Inbox.tsx:192`) | tempo escondido em 44 de 44 itens; filtros colados no cabeçalho; detalhe quase vazio (E093) | igual | extremo: rola 220 px, detalhe sai da tela (`src/pages/Inbox.tsx:189`) / vazio: orientação com 2 ações, ok | "TAREFA VENCIDA" em todas as linhas × há quanto tempo e o que fazer | 5 |
-| `/pipeline` | rola 200 px (`src/pages/Pipeline.tsx:462`); busca com 95 px; valores +42 e +36 px fora do cartão (E092); aviso sobre a barra inferior | quadro começa em y≈480 (E092); 44 de 44 nomes cortados sem dica (`Pipeline.tsx:64`); ticket médio +19 px (`Pipeline.tsx:250`) | 8 colunas pedem 1844 px em 1572: "Ganho" cortada e a última fora; rolagem do quadro funciona | extremo: valores +62 a +77 px fora do cartão / vazio: "Arraste deals para cá", ok | cartões e previsão indisponível × o quadro | 5 |
+| `/pipeline` | rola 200 px (`src/pages/Pipeline.tsx:462`); busca com 95 px; valores +42 e +36 px fora do cartão (E092); aviso sobre a barra inferior | quadro começa em y≈456 (E092); 44 de 44 nomes cortados sem dica (`Pipeline.tsx:64`); ticket médio +19 px (`Pipeline.tsx:250`) | 8 colunas pedem 1844 px em 1572: "Ganho" cortada e a última fora; rolagem do quadro funciona | extremo: valores +62 a +77 px fora do cartão / vazio: "Arraste deals para cá", ok | cartões e previsão indisponível × o quadro | 5 |
 | `/notificacoes` | rola 28 de lado; "Aniversários" +18 e "Esfriando" +4 (`src/components/smart-reminders/SmartRemindersPanel.tsx:96`) | configuração antes da lista (y≈390), 2 itens inteiros visíveis (`src/pages/Notificacoes.tsx:145`) | mesma ordem | 63.810 em 1366 e 239.167 em 375 / vazio sem orientação (`src/components/notificacoes-eventos/NotificacoesListaCard.tsx:103`) | dois botões azuis × notificação não lida | 5 |
 | `/intelligence` | página rola 101 px pela barra do mapa (src/components/intel/SectionFrame.tsx:31); mapa indisponível | painel lateral cortado, 122 px (src/pages/Intelligence.tsx:257); nomes sobrepostos (src/components/network/NetworkVisualization.tsx:124) | nomes sobrepostos; painel ok | extremo: faixa branca ilegível no topo do mapa; vazio: mapa com 1 ponto, sem orientação (coberto por B138) | caixas brancas de nomes × quem se liga a quem | 3 |
 | `/intelligence/auditoria` | data quebra dentro do selo; ~350 px por registro | ~305 px por registro, 1 e meio visível, 16897 px (src/pages/RecommendationAudit.tsx:114) | mesmo ritmo, 2 registros e meio | extremo: 34919 px, avatar 40 → 22 px em 375; vazio: ok, diz que não há registro | cabeçalhos repetidos × motivo da sugestão | 5 |
@@ -780,7 +817,7 @@ Em toda tela com o cabeçalho interno, os três selos fixos (src/components/layo
 | 1. Mostrar o estado do sistema | falha | aviso de sucesso antes de gravar (`src/pages/Inbox.tsx:150`); "0" enquanto carrega | E120, B144 |
 | 2. Falar a língua de quem usa | falha | "Deal", "Commit", "DRY_RUN", "Hardened"; valores crus do banco | E142, E143, E099, E147 |
 | 3. Controle e liberdade | parcial | voltar perde a posição, a aba e o filtro | E126, E127, E128 |
-| 4. Consistência | falha | 36 das 100 telas do menu com mais de um nome; 32 formatos de data | E129, E068 |
+| 4. Consistência | falha | 36 das 100 telas do menu com mais de um nome; 42 formatos de data | E129, B177, E068 |
 | 5. Prevenir erro | falha | 42 arquivos apagam no primeiro clique | E117, E118 |
 | 6. Reconhecer em vez de lembrar | parcial | prioridade como número solto; campos só com texto de exemplo | E093, E132 |
 | 7. Rapidez para quem tem prática | falha | Ctrl+K sem cursor; atalhos que capturam Enter e Ctrl+A | E009, E007 |
@@ -802,7 +839,7 @@ Linhas entre parênteses são de `src/components/ui/<arquivo>`, salvo quando o n
 | `select.tsx` (gatilho) | **falta** | usa `focus:ring` (20), acende no clique | **falta** | tem (20) | **falta** | **falta** | altura 40 fixa, campo é 44/40 |
 | `select.tsx` (item) | não se aplica | `focus:bg-accent` (108) | não se aplica | tem (108) | não se aplica | não se aplica | realce saturado |
 | `searchable-select.tsx` | tem (193, 214, 238) | só global (index.css:1003) | só global (index.css:984) | tem (156) | tem (34, 156) | tem (93, 102, 104) | o mais completo do kit |
-| `masked-input.tsx` | herda do Input | herda |: | herda | não se aplica | **falta** | telefone, CPF e CNPJ sem retorno de inválido |
+| `masked-input.tsx` | herda do Input | herda | não se aplica | herda | não se aplica | **falta** | telefone, CPF e CNPJ sem retorno de inválido |
 | `tag-input.tsx` | só no X (85) | X (85); caixa por `focus-within` | só global (index.css:984) | tem (69) | não se aplica | **falta** | X com alvo de 16 px |
 | `checkbox.tsx` | **falta** | tem (14) | **falta** | tem (14) | não se aplica | **falta** | canto de 8 px em caixa de 16: vira círculo; sem desenho de "parcial" |
 | `radio-group.tsx` | **falta** | tem (23) | **falta** | tem (23) | não se aplica | **falta** | alvo de 16 px |
@@ -836,7 +873,7 @@ Linhas entre parênteses são de `src/components/ui/<arquivo>`, salvo quando o n
 
 **Faltas por estado** (em 38 linhas): hover 9 · focus-visible 4 · active 14 · disabled 4 · loading 9 · erro 10.
 
-Etapas que cobrem: campo E069 · botão E066 e E068 · foco e clique E050 e B019 · menus E074 · fechar B026 · confirmação E116 · card E065. Sem etapa neste tema: carregando no Button (220 giros à mão) e no Switch, foco por teclado em linha de tabela e StatCard clicáveis; pertencem à onda 7/8.
+Etapas que cobrem: campo E069 · botão E066 e E068 · foco e clique E050 e B019 · menus E074 · fechar B026 · confirmação E116 · card E065. Em outra onda: carregando nos botões de gravar (B141) e linha de tabela clicável pelo teclado (E134). Sem etapa: carregando no Switch e teclado no StatCard clicável, que hoje nenhuma tela usa com clique.
 
 
 ### Achados por tela
@@ -860,7 +897,7 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/empresas` | E006, E007, E009, E015, E016, E022, E023, E024, E086, E087, E088, E116, E117, E124, E126, E131, E135, E137, E139 | B032, B036, B135, B137, B140, B144, B157, B164, B165, B167, B178, B198 |
 | `/empresas/lixeira` | E129 | B051, B059, B147, B183 |
 | `/empresas/:id` | E005, E017, E023, E024, E090, E097, E117, E125, E127, E131, E136, E141, E142, E145, E146, E147 | B036, B136, B140, B141, B158, B165, B172, B173, B177, B196 |
-| `/empresas/:companyId/analytics` | só as etapas gerais | B050 |
+| `/empresas/:companyId/analytics` | E124, E130 | B050 |
 | `/contatos` | E004, E006, E007, E009, E015, E024, E086, E087, E088, E116, E124, E126, E131, E135, E137, E139 | B032, B137, B140, B144, B145, B148, B153, B154, B155, B156, B157, B164, B165, B198 |
 | `/contatos/:id` | E003, E005, E006, E018, E024, E089, E116, E117, E125, E127, E131, E132, E134, E135, E137, E139, E141, E142, E145, E146, E147 | B021, B134, B136, B143, B159, B163, B172, B173, B174, B177, B178, B179, B180 |
 | `/contatos/:id/ficha-360` | E012, E091, E136, E138, E141 | B021, B147, B165, B180 |
@@ -868,7 +905,7 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/insights` | E031, E123 | B045, B152, B174 |
 | `/nlp-analytics` | E044 | B046 |
 | `/analytics` | E107, E124, E125, E129, E141, E142, E145, E146 | B059, B136, B152, B173, B176, B179, B180, B196 |
-| `/inteligencia-ramos` | E020 | B049 |
+| `/inteligencia-ramos` | E020, E124 | B049 |
 | `/funil-vendas` | E020, E032, E124 | B048 |
 | `/configuracoes` | E118, E127 | B008, B052, B164 |
 | `/calendario` | E088, E101, E123 | B152 |
@@ -878,10 +915,10 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/cadastro` | E005, E127, E136 | B031, B041, B044, B149 |
 | `/whatsapp/importar` | E125 | B044 |
 | `/historico` | E003, E108, E124 | B135, B149, B177 |
-| `/perfis-comportamentais` | E003 | B061, B156 |
+| `/perfis-comportamentais` | E003, E124 | B061, B156 |
 | `/notificacoes/configuracoes` | E034 | B062 |
 | `/intelligence/relacionamento/auditoria` | E035 | B063, B216 |
-| `/biblioteca-relatorios` | E036 | B064, B146 |
+| `/biblioteca-relatorios` | E036, E124 | B064, B146 |
 | `/novidades-produtos` | só as etapas gerais | B065 |
 | `/tarefas-vendas` | E005, E102, E116, E127 | B141, B146 |
 | `/meu-dia` | E005, E098, E116, E127, E129 | B141 |
@@ -912,16 +949,16 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/deal-rooms/:id` | E005, E118, E122, E139, E147 | B011, B078, B080, B151, B161, B168 |
 | `/playbooks` | E005, E123, E129 | B081, B135, B142 |
 | `/playbooks/new` | E130 | B006 |
-| `/playbooks/battle-cards/new` | só as etapas gerais | B006 |
-| `/playbooks/battle-cards/:id/edit` | só as etapas gerais | B006 |
+| `/playbooks/battle-cards/new` | E130 | B006 |
+| `/playbooks/battle-cards/:id/edit` | E122, E130 | B006 |
 | `/playbooks/battle-cards/:id` | E122 | B011, B021 |
-| `/playbooks/:id/edit` | só as etapas gerais | B006 |
+| `/playbooks/:id/edit` | E122, E130 | B006 |
 | `/playbooks/:id` | E116, E122 | B011, B147, B151 |
 | `/tarefas` | E005, E008, E096, E116, E119, E120, E127, E128, E129, E134 | B032, B033, B043, B162, B177, B179, B191, B212 |
 | `/minha-carteira` | E005, E097, E125, E129 | — |
 | `/fila-ic` | só as etapas gerais | — |
 | `/comissoes` | E020, E112 | — |
-| `/sms-marketing` | E020, E118, E121, E139, E146, E147 | B082, B142 |
+| `/sms-marketing` | E020, E118, E121, E134, E139, E146, E147 | B082, B142 |
 | `/marketing` | E020, E038, E114, E118, E121, E139 | B176, B180 |
 | `/marketing/forms/:id` | E039, E139 | B083, B147 |
 | `/marketing/lead-magnets/:id` | E139 | B010, B078 |
@@ -961,7 +998,7 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/admin/insight-feedback` | só as etapas gerais | B208 |
 | `/admin/behavioral-regen-audit` | só as etapas gerais | B128, B194 |
 | `/` | E003, E004, E006, E007, E008, E009, E013, E085, E121, E127, E130, E137, E138, E141, E142, E146 | B030, B139, B148, B153, B154, B155, B157, B174, B178, B179 |
-| `/grupos-economicos` | E020, E115, E124 | — |
+| `/grupos-economicos` | E020, E115, E124, E133 | — |
 | `/inbox` | E014, E088, E093, E119, E120, E128, E129 | B144, B179 |
 | `/pipeline` | E006, E007, E019, E092, E116, E124, E128, E129, E134, E137, E138, E139, E142, E143 | B032, B033, B035, B145, B154, B170, B174, B177, B178, B191, B197 |
 | `/notificacoes` | E005 | B037, B140, B148, B182 |
@@ -973,7 +1010,7 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/metas` | só as etapas gerais | B038 |
 | `/performance` | E020 | B092 |
 | `/abm` | E020, E022, E121, E129, E137, E139, E146 | B093, B149, B161, B191, B198 |
-| `/abm/campanhas` | E138, E139 | — |
+| `/abm/campanhas` | E123, E138, E139 | — |
 | `/abm/:id` | E022, E116, E122, E138, E139 | B094, B147, B161, B172 |
 | `/intent` | E121, E129, E139 | B095, B135 |
 | `/intent/setup` | E118, E136 | B151 |
@@ -981,14 +1018,14 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/conversation-intelligence/setup` | E118, E138 | B012, B097 |
 | `/bi` | E005, E012, E130 | B150, B173, B176, B202 |
 | `/suporte` | E022, E118, E123, E130, E133, E134, E137 | B002, B004, B089, B135, B141, B142, B150, B162, B191, B204 |
-| `/report-builder` | E020, E118, E129, E130, E138, E142 | B098, B150, B162 |
+| `/report-builder` | E020, E118, E129, E130, E133, E135, E138, E142 | B098, B150, B162 |
 | `/relatorios-customizaveis` | E118, E133 | B099, B150 |
-| `/assistente` | E041, E130, E133, E135, E138 | B150, B163 |
+| `/assistente` | E041, E130, E133, E134, E135, E138 | B150, B163 |
 | `/nps` | E022, E118, E123, E130, E137 | B003, B100, B150, B191, B197 |
 | `/campanhas` | E118, E123, E127, E129, E134 | B089, B101, B102, B135, B142, B204 |
 | `/knowledge-base` | E118, E123, E129, E130 | B005, B089, B142, B150, B156, B185, B204 |
-| `/nurturing` | E012, E022, E118, E123, E129, E130 | B013, B089, B101, B103, B142, B150, B163 |
-| `/landing-pages` | E118, E123, E139 | B089, B101, B142, B156, B203 |
+| `/nurturing` | E012, E022, E118, E123, E129, E130, E133 | B013, B089, B101, B103, B142, B150, B163 |
+| `/landing-pages` | E118, E123, E133, E139 | B089, B101, B142, B156, B203 |
 | `/documentos` | E008, E021, E116, E123, E130, E133, E136 | B104, B135, B142, B156, B197 |
 | `/admin/telemetria` | só as etapas gerais | B027, B129 |
 | `/admin/readiness` | só as etapas gerais | B209 |
@@ -996,9 +1033,9 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 | `/carteira` | E103, E124, E144 | B142, B176 |
 | `/admin/automacoes` | só as etapas gerais | B131 |
 | `/admin/ia` | E005, E021 | — |
-| `/admin/workspaces` | E021 | B132 |
+| `/admin/workspaces` | E021, E124 | B132 |
 | `/admin/qualidade-cadastral` | E005, E021, E124, E145 | B210 |
-| `/eventos` | E021, E144 | B105 |
+| `/eventos` | E021, E124, E144 | B105 |
 | `/clientes` | E005, E006, E100, E126, E127, E128, E144 | B142, B162, B197 |
 | `/admin/field-mapping` | só as etapas gerais | B027 |
 | `/admin/observabilidade` | só as etapas gerais | B211 |
@@ -1008,6 +1045,8 @@ Etapas do plano (E) e itens do backlog (B) que citam a rota de forma direta. As 
 ## 6. Cobertura
 
 ### Rotas: 159 de 159
+
+Fora da contagem: `/whatsapp` e `/ficha-360/:id`, que só redirecionam. O "não encontrado" (`*`) aparece como `/rota-inexistente`.
 
 Vista = capturas abertas uma a uma (375, 1366 e 1920 px; dados cheios, extremos, vazios e com um item; tema claro e escuro), além da leitura do código.
 
@@ -1101,7 +1140,7 @@ Vista = capturas abertas uma a uma (375, 1366 e 1920 px; dados cheios, extremos,
 | `/admin` | src/pages/AdminDashboard.tsx | painel | S | sim | 3 |
 | `/admin/roles` | src/pages/RolesPage.tsx | configuração | S | sim | 5 |
 | `/admin/permissions` | src/pages/PermissionsPage.tsx | configuração | N | sim | 6 |
-| `/admin/role-permissions` | src/pages/RolePermissionsPage.tsx | configuração | N | sim | 5 |
+| `/admin/role-permissions` | src/pages/RolePermissionsPage.tsx | configuração | S | sim | 5 |
 | `/admin/seguranca` | src/pages/admin/AdminSegurancaPage.tsx | painel | N | sim | 4 |
 | `/admin/schema-drift` | src/pages/AdminSchemaDrift.tsx | painel | N | sim | 5 |
 | `/admin/carteira` | src/pages/AdminCarteira.tsx | formulário | N | sim | 5 |
@@ -1348,7 +1387,7 @@ Não são ajuste visual, então não entram no plano. Achados por leitura do có
 **Derrubam a tela ou não carregam**
 
 1. `/analytics` nunca sai do carregamento: `src/hooks/useActivityOverview.ts:85`. Reproduzido.
-2. `/suporte` cai inteira com chamado em situação que o banco aceita e a tela não conhece: `src/pages/Suporte.tsx:28`. Reproduzido.
+2. `/suporte` cai inteira com chamado em situação ou prioridade que o banco aceita e a tela não conhece (situação `cancelled`, `waiting_customer`, `waiting_internal`; prioridade `critical`): `src/pages/Suporte.tsx:35` e `:28`. Reproduzido.
 3. `/campanhas` cai inteira com campanha pausada ou com falha: `src/pages/Campanhas.tsx:23`. Reproduzido.
 4. Concluir um lembrete escalonado derruba a tela: `supabase/functions/smart-reminders/index.ts:278` emite um tipo que `src/components/smart-reminders/SmartRemindersPanel.tsx:37` não trata. Reproduzido.
 5. Material de marketing inexistente fica em "Carregando..." para sempre: `src/pages/MarketingMagnetDetail.tsx:39`.
@@ -1356,14 +1395,14 @@ Não são ajuste visual, então não entram no plano. Achados por leitura do có
 **Mostram número errado ou inventado**
 
 6. Indicadores do Painel zerados: a tela lê nomes de campo que o banco não devolve. `src/components/dashboard/widgets/ExecutiveKpisWidget.tsx:13`, `WeeklySummaryWidget.tsx:35`, `DailyInsightsWidget.tsx:15`, `ChurnRiskReportWidget.tsx:9`, na mesma pasta.
-7. Mesmo erro em `/intelligence` (`src/hooks/useInstantKpis.ts:5`), Metas (`src/components/gamification/GoalsDashboardWidget.tsx:17`), Ranking (`src/components/gamification/LeaderboardWidget.tsx:62`), Coorte do BI (`src/hooks/useReportsAnalytics.ts:116`), mapa de atividade de Conversas (`src/components/interactions/ActivityHeatmapChart.tsx:54`) e engajamento do contato (`src/components/contact-detail/EngagementScoreWidget.tsx:65`).
+7. Mesmo erro em `/intelligence` (`src/hooks/useInstantKpis.ts:5`), Metas (`src/components/gamification/GoalsDashboardWidget.tsx:24`), Ranking (`src/components/gamification/LeaderboardWidget.tsx:62`), Coorte do BI (`src/hooks/useReportsAnalytics.ts:116`), mapa de atividade de Conversas (`src/components/interactions/ActivityHeatmapChart.tsx:54`) e engajamento do contato (`src/components/contact-detail/EngagementScoreWidget.tsx:65`).
 8. "Propensão de Expansão" é 72 fixo para toda empresa: `src/pages/EmpresaDetalhe.tsx:295`.
 9. A ficha da empresa mostra análise pronta e fixa quando não há dado: `src/components/company-detail/CompanyExecutiveSummary.tsx:67`.
 10. Relatório do contato com notas DISC e perfis fixos: `src/pages/RelatorioContato.tsx:443`, `:475`.
 11. "Projeção de LTV" é sempre o gasto vezes 1,4: `src/components/crm/commercial/PurchaseHistoryElite.tsx:180`.
 12. Textos fixos vendidos como dado: `src/pages/NLPAnalytics.tsx:379`, `src/components/crm/marketing/components/MQLManager.tsx:154`, `src/components/crm/copywriting/PerformanceHistory.tsx:7`, `src/pages/auth/AuthBranding.tsx:115`.
 13. "Taxa Conversão" do Pipeline não é conversão: `src/pages/Pipeline.tsx:215`. "Tempo por Estágio" vem zerado do banco (função `get_stage_velocity`).
-14. A comparação com o período anterior em Relatórios usa o mesmo período: `src/pages/analytics/useAnalyticsPeriodo.ts:23`.
+14. A comparação com o período anterior em Relatórios usa o mesmo período quando se escolhe um período pronto (7, 30, 90 ou 365 dias); com intervalo escolhido à mão funciona: `src/pages/analytics/useAnalyticsPeriodo.ts:23`.
 15. Sem amostra, Error Budget diz "SAUDÁVEL" (`src/pages/admin/ErrorBudget.tsx:85`), e com a busca falhando Schema Drift diz que não há alerta (`src/pages/AdminSchemaDrift.tsx:85`).
 
 **Não fazem o que prometem**
