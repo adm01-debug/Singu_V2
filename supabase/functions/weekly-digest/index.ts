@@ -5,6 +5,9 @@ import { rateLimit } from "../_shared/rate-limit.ts";
 
 const userLimiter = rateLimit({ windowMs: 60_000, max: 3 });
 import { validate } from "../_shared/validate.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("weekly-digest", "weekly-digest");
 
 interface WeeklyDigestData {
   userId: string;
@@ -124,7 +127,7 @@ Deno.serve(async (req) => {
     const isCronJob = !authUserId && source === 'cron';
     const manualEmailKey = testEmailKey(authUserId, sendEmail);
 
-    console.log(`Starting weekly digest generation... Source: ${isCronJob ? 'cron' : 'manual'}`);
+    log.info(`Starting weekly digest generation... Source: ${isCronJob ? 'cron' : 'manual'}`);
 
     const now = new Date();
     // send_day/send_time são o horário de Brasília escolhido pelo usuário; o cron roda de hora em hora
@@ -146,7 +149,7 @@ Deno.serve(async (req) => {
       ? (reportSettings || []).filter(s => isDueNow(s, now, currentHour))
       : reportSettings || [];
 
-    console.log(`Found ${eligibleSettings.length} users eligible for report generation`);
+    log.info(`Found ${eligibleSettings.length} users eligible for report generation`);
 
     if (eligibleSettings.length === 0) {
       return new Response(
@@ -245,7 +248,7 @@ Deno.serve(async (req) => {
         // C09: os toggles de Configura??es ? Notifica??es gravam em profiles.preferences.notifications;
         // sem essa checagem o resumo semanal era enviado mesmo com o toggle desligado.
         if (!wantsWeeklyDigest(userId)) {
-          console.log(`[weekly-digest] usu?rio ${userId} desativou o Resumo Semanal ? pulando`);
+          log.info(`[weekly-digest] usu?rio ${userId} desativou o Resumo Semanal ? pulando`);
           continue;
         }
         const digestData = buildDigest(settings, ctx);
@@ -277,7 +280,7 @@ Deno.serve(async (req) => {
         : Promise.resolve(),
     ]);
 
-    console.log(`Generated ${digests.length} digests`);
+    log.info(`Generated ${digests.length} digests`);
 
     return new Response(
       JSON.stringify({
