@@ -143,6 +143,14 @@ verify_jwt = false
 [functions.sync-social-interests]
 verify_jwt = false
 
+# SEGU-141 / FRON-004: a pagina /status e publica e consulta esta funcao sem login.
+# O handler nao le dado sensivel: devolve classificacao generica por componente e
+# aplica rate limit por IP (rateLimit 5/min). Sem esta declaracao vale verify_jwt=true
+# e o visitante anonimo recebia 401 — a pagina dizia "todos operacionais" ou
+# "indisponivel" conforme o erro, sem nunca medir nada.
+[functions.system-health]
+verify_jwt = false
+
 [functions.template-success-notifications]
 verify_jwt = false
 
