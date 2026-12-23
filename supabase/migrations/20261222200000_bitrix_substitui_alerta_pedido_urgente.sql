@@ -73,15 +73,23 @@ BEGIN
   v_titulo := 'Pedido urgente pelo WhatsApp';
   v_action := '/whatsapp' || CASE WHEN v_company IS NOT NULL THEN '?empresa=' || v_company::text ELSE '' END;
 
-  -- 1) O vendedor dono da empresa.
+  -- 1) O vendedor dono da empresa — só se ele ainda existir em profiles.
+  --    companies.user_id não tem FK para profiles, então há empresa apontando
+  --    para usuário já apagado. Sem o JOIN, a notificação estourava FK e o
+  --    alerta sumia em silêncio.
   IF v_company IS NOT NULL THEN
-    SELECT user_id INTO v_dono FROM public.companies WHERE id = v_company;
+    SELECT c.user_id
+      INTO v_dono
+      FROM public.companies c
+      JOIN public.profiles pr ON pr.id = c.user_id
+     WHERE c.id = v_company
+       AND COALESCE(pr.is_active, true);
   END IF;
 
   IF v_dono IS NOT NULL THEN
     v_owners := ARRAY[v_dono];
   ELSE
-    -- 2) Sem dono: administradores, para o pedido não ficar sem resposta.
+    -- 2) Sem dono ativo: administradores, para o pedido não ficar sem resposta.
     SELECT COALESCE(array_agg(DISTINCT ur.user_id), '{}')
       INTO v_owners
       FROM public.user_roles ur
@@ -119,7 +127,7 @@ END;
 $fn$;
 
 COMMENT ON FUNCTION zapp_history.alert_urgent_order_via_bitrix() IS
-  'Substitui o alerta via Bitrix: grava notificação nativa para o dono da empresa (ou admin) com link para a conversa. Mantido o nome por compatibilidade histórica.';
+  'Substitui o alerta via Bitrix: grava notificação nativa (action_required) para o dono ativo da empresa ou, se ele não existir, para os admins, com link /whatsapp?empresa=<id>. Mantido o nome por compatibilidade histórica.';
 
 -- Garante o trigger (recria com a definição atual).
 DROP TRIGGER IF EXISTS trg_urgent_order_alert ON zapp_history.messages;
