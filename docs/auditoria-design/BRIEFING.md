@@ -137,7 +137,7 @@ E001 — Título no imperativo
 * Tipo: Ajuste
 * Problema: o que está errado, em uma frase
 * Usuário percebe: o que melhora para quem usa, em linguagem simples
-* Evidência: src/arquivo.tsx:42 (+ contagem)
+* Evidência: src/…/arquivo.tsx:42 (+ contagem)
 * Mudança: de → para, com o token do PADRAO-ALVO
 * Arquivos: lista ou padrão de busca
 * Aceite: verificação objetiva (comando que deve retornar 0 ocorrências, ou comportamento observável)
