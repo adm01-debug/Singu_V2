@@ -156,3 +156,28 @@ export async function persistDrift(
   }
   return { inserted: novos.length, skipped: findings.length - novos.length };
 }
+
+/**
+ * Executa o scan completo: le o schema real, compara e (opcionalmente) grava.
+ * Separado da rota para o index.ts nao crescer e para ser testavel.
+ */
+export async function runDriftScan(
+  extUrl: string,
+  extKey: string,
+  opts: { dryRun?: boolean; store?: DriftStore; fetchImpl?: typeof fetch } = {},
+): Promise<{ tablesChecked: number; rpcsChecked: number; findings: number; inserted: number; skipped: number; persistError?: string }> {
+  const real = await readExternalSchema(extUrl, extKey, opts.fetchImpl ?? fetch);
+  const findings = diffSchema(real);
+  const persist = opts.dryRun
+    ? { inserted: 0, skipped: 0 as number }
+    : await persistDrift(findings, opts.store ?? mainClient());
+
+  return {
+    tablesChecked: real.tables.size,
+    rpcsChecked: real.rpcs.size,
+    findings: findings.length,
+    inserted: persist.inserted,
+    skipped: persist.skipped,
+    persistError: "error" in persist ? persist.error : undefined,
+  };
+}

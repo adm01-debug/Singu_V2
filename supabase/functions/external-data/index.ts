@@ -17,7 +17,8 @@ import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { isAllowedSelectProjection } from "../_shared/select-projection.ts";
 import { buildSearchFilter, buildUnaccentSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
 import { recordQueryTelemetry } from "../_shared/query-telemetry.ts";
-import { diffSchema, persistDrift, readExternalSchema } from "./schema-drift.ts";
+import { runDriftScan } from "./schema-drift.ts";
+import { handleIntrospectionOperation } from "./admin-introspection.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 100, message: "Rate limit exceeded for external data. Please wait." });
 
@@ -79,115 +80,19 @@ Deno.serve(async (req) => {
 
     log.info("request_received", { method: req.method, action: operation, table });
 
-    // ─── WHOAMI (debug — exposes only the external DB host, never keys) ───
-    if (operation === 'whoami') {
-      if (!isSvc) return jsonError('Service role required', 403, req);
-      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL') || '';
-      let host = '';
-      let ref = '';
-      try {
-        const u = new URL(extUrl);
-        host = u.host;
-        ref = u.host.split('.')[0] || '';
-      } catch {
-        host = 'INVALID_URL';
-      }
-      const hasKey = !!Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
-      return jsonOk({ host, ref, hasServiceRoleKey: hasKey }, req);
-    }
+    const introspeccao = await handleIntrospectionOperation(operation, {
+      req, isSvc, userId, jsonOk, jsonError, hasAdminRole,
+    });
+    if (introspeccao) return introspeccao;
 
-    // ─── LIST TABLES (schema discovery) ───
-    if (operation === 'list_tables') {
-      if (!isSvc) return jsonError('Service role required', 403, req);
-      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL')!;
-      const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY')!;
-      const resp = await fetchAPI(`${extUrl}/rest/v1/`, {
-        headers: { 'apikey': extKey, 'Authorization': `Bearer ${extKey}` }
-      });
-      const swagger = await resp.json();
-      const tableNames = swagger?.definitions
-        ? Object.keys(swagger.definitions)
-        : swagger?.paths
-          ? Object.keys(swagger.paths).map((p: string) => p.replace('/', ''))
-          : [];
-      return jsonOk({ tables: tableNames }, req);
-    }
-
-    // ─── FULL SCHEMA INTROSPECTION ───
-    if (operation === 'schema') {
-      if (!isSvc && !await hasAdminRole(userId)) {
-        return jsonError('Admin role required', 403, req);
-      }
-      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL')!;
-      const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY')!;
-      const resp = await fetchAPI(`${extUrl}/rest/v1/`, {
-        headers: { 'apikey': extKey, 'Authorization': `Bearer ${extKey}` }
-      });
-      const swagger = await resp.json();
-
-      const tables: Record<string, { columns: { name: string; type: string; format: string; required: boolean; description?: string }[] }> = {};
-
-      if (swagger?.definitions) {
-        for (const [tableName, def] of Object.entries(swagger.definitions)) {
-          const d = def as Record<string, unknown>;
-          const props = (d.properties || {}) as Record<string, Record<string, unknown>>;
-          const required = (d.required || []) as string[];
-          const columns = Object.entries(props).map(([colName, colDef]) => ({
-            name: colName,
-            type: (colDef.type as string) || (colDef.anyOf ? 'nullable' : 'unknown'),
-            format: (colDef.format as string) || '',
-            required: required.includes(colName),
-            ...(colDef.description ? { description: colDef.description as string } : {}),
-            ...(colDef.default !== undefined ? { default: colDef.default } : {}),
-            ...(colDef.maxLength ? { maxLength: colDef.maxLength } : {}),
-            ...(colDef.enum ? { enum: colDef.enum } : {}),
-          }));
-          tables[tableName] = { columns };
-        }
-      }
-
-      let functions: string[] = [];
-      try {
-        const rpcResp = await fetchAPI(`${extUrl}/rest/v1/rpc/`, {
-          headers: { 'apikey': extKey, 'Authorization': `Bearer ${extKey}` }
-        });
-        if (rpcResp.ok) {
-          const rpcData = await rpcResp.json();
-          functions = Array.isArray(rpcData) ? rpcData : Object.keys(rpcData || {});
-        }
-      } catch { /* ignore */ }
-
-      return jsonOk({ tableCount: Object.keys(tables).length, tables, functions }, req);
-    }
-
-    // ─── SCHEMA DRIFT SCAN (INFR-159) ───
-    // Compara o schema real do banco externo com ALLOWED_TABLES/ALLOWED_RPCS e
-    // grava as divergências em schema_drift_alerts, alimentando /admin/schema-drift.
+    // INFR-159: detector de schema drift do banco externo (alimenta /admin/schema-drift).
     if (operation === 'schema_drift_scan') {
-      if (!isSvc && !await hasAdminRole(userId)) {
-        return jsonError('Admin role required', 403, req);
-      }
-      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL');
-      const extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
+      if (!isSvc && !await hasAdminRole(userId)) return jsonError('Admin role required', 403, req);
+      const extUrl = Deno.env.get('EXTERNAL_SUPABASE_URL'), extKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
       if (!extUrl || !extKey) return jsonError('External database credentials not configured', 500, req);
-
-      const real = await readExternalSchema(extUrl, extKey);
-      const findings = diffSchema(real);
-      const persist = body.dryRun === true
-        ? { inserted: 0, skipped: 0 }
-        : await persistDrift(findings);
-
-      log.info("schema_drift_scan", {
-        tables: real.tables.size, rpcs: real.rpcs.size, findings: findings.length, inserted: persist.inserted,
-      });
-      return jsonOk({
-        tablesChecked: real.tables.size,
-        rpcsChecked: real.rpcs.size,
-        findings: findings.length,
-        inserted: persist.inserted,
-        skipped: persist.skipped,
-        persistError: 'error' in persist ? persist.error : undefined,
-      }, req);
+      const resultado = await runDriftScan(extUrl, extKey, { dryRun: body.dryRun === true });
+      log.info("schema_drift_scan", resultado);
+      return jsonOk(resultado, req);
     }
 
     // ─── DISTINCT VALUES (single column) ───
