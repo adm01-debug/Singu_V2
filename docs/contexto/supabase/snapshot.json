@@ -200349,13 +200349,8 @@
       {
         "args": "_function_name text",
         "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/_shared/aiGatewayBudget.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211858,9 +211853,13 @@
             {
               "file": "supabase/migrations/20261205200000_captura_gera_contato.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221230000_atribuicao_touchpoint_landing_page.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -232414,7 +232413,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 132,
+          "code_total_files": 133,
           "cron": [],
           "db": [
             "public.ativar_cliente",

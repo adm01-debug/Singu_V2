@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 00:32 UTC
+
+- **functions** alterado (3): `public.check_ai_gateway_budget(_function_name text)`, `public.form_submissions_touchpoint_contact()`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-22 20:15 UTC
 
 - **functions** alterado (1): `public.reopen_task(p_task_id uuid)`
