@@ -1,6 +1,9 @@
 import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, connectionUpdateData, contactsUpsertData, presenceUpdateData, callData } from "./payload.ts";
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("evolution-webhook-events.ts", "evolution-webhook-events.ts");
 
 // ========================
 // CONNECTION.UPDATE - Mudança de estado da conexão da instância
@@ -101,7 +104,7 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
   const data = readEventData(payload, callData);
   const phoneNumber = data?.from?.replace('@s.whatsapp.net', '');
 
-  console.log(`Call from ${phoneNumber}, isVideo: ${data?.isVideo}`);
+  log.info(`Call from ${phoneNumber}, isVideo: ${data?.isVideo}`);
 
   // Busca o contato
   if (phoneNumber) {

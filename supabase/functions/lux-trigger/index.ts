@@ -3,6 +3,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { safeFetch } from "../_shared/safe-http.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("lux-trigger", "lux-trigger");
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10, message: "Rate limit exceeded for Lux Intelligence. Please wait." });
 
@@ -157,7 +160,7 @@ Deno.serve(async (req) => {
 
     const callbackUrl = `${supabaseUrl}/functions/v1/lux-webhook`;
 
-    console.log(`[lux-trigger] Calling webhook for ${entityType}/${entityId}, url=${webhookUrl}, timeout=${timeoutMs}ms, retries=${maxRetries}`);
+    log.info(`[lux-trigger] Calling webhook for ${entityType}/${entityId}, url=${webhookUrl}, timeout=${timeoutMs}ms, retries=${maxRetries}`);
 
     const result = await retryFetch(
       webhookUrl,
@@ -188,7 +191,7 @@ Deno.serve(async (req) => {
         .eq('id', luxRecord.id);
       if (updateErr) console.error('[lux-trigger] Failed to mark record as error:', updateErr.message);
     } else {
-      console.log(`[lux-trigger] Webhook triggered successfully (status=${result.status})`);
+      log.info(`[lux-trigger] Webhook triggered successfully (status=${result.status})`);
     }
 
     return new Response(JSON.stringify({ 

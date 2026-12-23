@@ -4,6 +4,9 @@ import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_s
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { fetchScrape } from "../_shared/fetch-utils.ts";
 import { z } from "npm:zod@3.23.8";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("social-profile-scraper", "social-profile-scraper");
 
 const bodySchema = z.object({
   contactId:  z.string().uuid(),
@@ -155,7 +158,7 @@ Deno.serve(async (req) => {
     }
     const { contactId, platform, profileUrl } = parsed.data;
 
-    console.log(`Scraping ${platform} profile: ${profileUrl}`);
+    log.info(`Scraping ${platform} profile: ${profileUrl}`);
 
     const scrapeResponse = await fetchScrape("https://api.firecrawl.dev/v1/scrape", {
       method: "POST",

@@ -1,4 +1,7 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("evolution-webhook-helpers.ts", "evolution-webhook-helpers.ts");
 
 export type SupabaseAdminClient = SupabaseClient;
 
@@ -85,7 +88,7 @@ export async function findContactByPhone(supabase: SupabaseAdminClient, phoneNum
       };
     }
   } else {
-    console.log('External DB credentials not configured, skipping external search');
+    log.info('External DB credentials not configured, skipping external search');
   }
 
   // 3. Se não houver correspondência, cria contato local
