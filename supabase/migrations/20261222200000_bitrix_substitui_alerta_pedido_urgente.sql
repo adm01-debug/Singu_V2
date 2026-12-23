@@ -116,6 +116,13 @@ $fn$;
 COMMENT ON FUNCTION public.alert_negative_whatsapp_via_bitrix() IS
   'Substitui o alerta via Bitrix: interacao de WhatsApp com sentimento negativo vira notificacao nativa (action_required) para o dono ativo da empresa ou, se ele nao existir, para os admins, com link para /empresas/<id>. Nome mantido por compatibilidade historica com o alerta que saia pelo Bitrix.';
 
+-- Funcao de gatilho: nao deve ser chamavel por anon nem authenticated.
+-- Sem REVOKE, o padrao do Postgres concede EXECUTE a PUBLIC e qualquer
+-- visitante nao autenticado poderia dispara-la. Mesmo padrao das demais
+-- funcoes de gatilho do projeto (handle_new_user, set_updated_at).
+REVOKE ALL ON FUNCTION public.alert_negative_whatsapp_via_bitrix() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.alert_negative_whatsapp_via_bitrix() TO postgres, service_role;
+
 DROP TRIGGER IF EXISTS trg_negative_whatsapp_alert ON public.interactions;
 CREATE TRIGGER trg_negative_whatsapp_alert
   AFTER INSERT OR UPDATE OF sentiment ON public.interactions

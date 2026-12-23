@@ -110,6 +110,9 @@ BEGIN
   -- +2 em 2026-12-22: has_permission(uuid, text) e has_permission(text)
   --   (20261222181000_segu067_has_permission, SEGU-067), usados em policies para nao exigir
   --   leitura direta das tabelas de permissao.
+  -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
+  --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado,
+  --   EXECUTE revogado de PUBLIC/anon/authenticated.
   -- Baseline conferido em 2026-12-24 aplicando todas as migrations pendentes em producao
   -- dentro de transacao com ROLLBACK: 203 atuais + 7 criadas = 210.
   RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
