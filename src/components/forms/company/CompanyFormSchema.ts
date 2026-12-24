@@ -72,6 +72,8 @@ export const companySchema = z.object({
   tipo_cooperativa: z.string().trim().max(100).optional().or(z.literal('')),
   numero_cooperativa: z.string().trim().max(50).optional().or(z.literal('')),
   employee_count: z.string().optional(),
+  // Vínculo legado do Bitrix: sem campo na tela, mas carregado e reenviado.
+  bitrix_company_id: z.coerce.number().optional().or(z.literal(0)),
   annual_revenue: z.string().trim().max(50).optional().or(z.literal('')),
   financial_health: z.string().optional(),
   cores_marca: z.string().trim().max(100).optional().refine(
@@ -82,7 +84,6 @@ export const companySchema = z.object({
   central_id: z.string().trim().max(50).optional().or(z.literal('')),
   singular_id: z.string().trim().max(50).optional().or(z.literal('')),
   confederacao_id: z.string().trim().max(50).optional().or(z.literal('')),
-  bitrix_company_id: z.coerce.number().optional().or(z.literal(0)),
   merge_notes: z.string().trim().max(2000).optional().or(z.literal('')),
   // Composite fields for unified creation
   phones: z.array(companyPhoneSchema).optional(),
