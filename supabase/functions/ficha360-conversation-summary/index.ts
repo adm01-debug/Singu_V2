@@ -220,7 +220,7 @@ Gere o resumo estruturado.`;
   try {
     summary = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
   } catch {
-    return jsonError("Não foi possível interpretar a resposta da IA.", 500, req);
+    return jsonError("Não foi possível interpretar a resposta da IA.", 502, req);
   }
 
   const model = "google/gemini-3-flash-preview";
