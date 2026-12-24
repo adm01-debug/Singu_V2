@@ -50,7 +50,27 @@ export async function requireContactRows(page: Page): Promise<void> {
   test.skip(!temLinhas, 'Usuário E2E sem contatos; a jornada exige massa de dados');
 }
 
+async function sementeJaExiste(page: Page): Promise<boolean> {
+  // A semente tem nome fixo, então basta procurá-la na própria tela: se o
+  // texto aparece na lista, ela já foi criada em alguma run anterior.
+  const busca = page.getByPlaceholder('Buscar...').first();
+  if (!(await busca.isVisible().catch(() => false))) return false;
+  await busca.fill('Contato E2E');
+  const achou = await page
+    .locator('tbody tr', { hasText: 'Contato E2E' })
+    .first()
+    .waitFor({ state: 'visible', timeout: 10_000 })
+    .then(() => true)
+    .catch(() => false);
+  await busca.fill('');
+  return achou;
+}
+
 async function criarContatoSemente(page: Page): Promise<void> {
+  // Sem esta guarda, cada run que não acha contato criava outro igual. Como o
+  // banco do teste é o de produção, os duplicados ficavam para sempre e
+  // estouravam o baseline de exposição RLS (contacts 6 -> 7 e subindo).
+  if (await sementeJaExiste(page).catch(() => false)) return;
   await page.getByRole('button', { name: 'Novo Contato' }).first().click();
   const dialogo = page.getByRole('dialog');
   await dialogo.getByLabel('Nome *', { exact: true }).fill('Contato E2E');
