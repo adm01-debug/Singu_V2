@@ -53,17 +53,31 @@ export async function requireContactRows(page: Page): Promise<void> {
 async function sementeJaExiste(page: Page): Promise<boolean> {
   // A semente tem nome fixo, então basta procurá-la na própria tela: se o
   // texto aparece na lista, ela já foi criada em alguma run anterior.
-  const busca = page.getByPlaceholder('Buscar...').first();
-  if (!(await busca.isVisible().catch(() => false))) return false;
-  await busca.fill('Contato E2E');
-  const achou = await page
+  // A busca é assíncrona no servidor: depois do fill a lista pode ainda mostrar
+  // as linhas antigas e, ao limpar, a linha da semente só aparece no fim. Por
+  // isso procura também sem busca e confirma pelo nome completo.
+  const procura = async () => {
+    const busca = page.getByPlaceholder('Buscar...').first();
+    if (await busca.isVisible().catch(() => false)) await busca.fill('Contato E2E');
+    const achou = await page
+      .locator('tbody tr', { hasText: 'Contato E2E' })
+      .first()
+      .waitFor({ state: 'visible', timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (await busca.isVisible().catch(() => false)) {
+      await busca.fill('');
+      await page.waitForLoadState('networkidle').catch(() => {});
+    }
+    return achou;
+  };
+  if (await procura()) return true;
+  // Segunda chance: o filtro pode não ter aplicado. Varre a lista atual.
+  return page
     .locator('tbody tr', { hasText: 'Contato E2E' })
     .first()
-    .waitFor({ state: 'visible', timeout: 10_000 })
-    .then(() => true)
+    .isVisible()
     .catch(() => false);
-  await busca.fill('');
-  return achou;
 }
 
 async function criarContatoSemente(page: Page): Promise<void> {
