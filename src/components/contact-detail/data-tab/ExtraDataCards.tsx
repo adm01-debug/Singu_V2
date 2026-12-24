@@ -1,4 +1,4 @@
-import { Database, ExternalLink, Calendar } from 'lucide-react';
+import { Database, Calendar, UserCheck } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { Contact } from '@/hooks/useContactDetail';
