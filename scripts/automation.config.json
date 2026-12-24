@@ -5855,7 +5855,8 @@
       "id": "promo-tarefas-vendor",
       "kind": "legacy",
       "files": [
-        "scripts/check-promo-tarefas.mjs"
+        "scripts/check-promo-tarefas.mjs",
+        "scripts/check-migrations.mjs"
       ],
       "manual": [
         "node",
