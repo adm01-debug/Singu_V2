@@ -95,17 +95,26 @@ BEGIN
   -- com EXECUTE para anon usa auth.uid() no corpo.
   -- +1 em 2026-12-16: fn_carteira_minhas_empresas() (20261216220000_carteira_visibilidade_do_vendedor),
   --   helper de RLS da carteira, search_path travado, EXECUTE so para authenticated/service_role.
+  -- +2 em 2026-12-21 (A4-002): carteira_materializar_empresas(p_limite) e carteira_sem_dono_resumo().
+  --   A primeira e service_role only (REVOKE de public/anon/authenticated) e cria a linha em customers
+  --   das empresas ativas que estao fora da carteira; a segunda e somente leitura, com search_path
+  --   travado e EXECUTE so para authenticated/service_role (checa has_role(admin) no corpo).
+  -- +1 em 2026-12-21 (A4-016): user_id_existente(), trava de user_id (SECURITY DEFINER porque
+  --   authenticated nao tem SELECT em auth.users; EXECUTE revogado de public/anon/authenticated).
   -- +1 em 2026-12-22: form_submissions_inscreve_nurturing() (20261222110000_mark044_formulario_nutricao),
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
+  -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
+  --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
+  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
 
-  IF total <> 205 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 208 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+
 END $$;
 
 ROLLBACK;
