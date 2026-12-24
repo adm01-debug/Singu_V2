@@ -222,7 +222,9 @@ Deno.test("cron SLA só invoca com reserva e exige recibo sem recriar a fila con
     missingReceipt = true;
     const failed = await (await run()).json();
     assertEquals(failed.processed, 0);
-    assertEquals(failed.failures[0].error, "Perfil persistido não confirmado");
+    assertEquals(failed.failures[0].contactId, contactId);
+    // A resposta HTTP não devolve mais o texto cru do erro (ele fica no log do servidor).
+    assertEquals(failed.failures[0].error, "falha ao reprocessar o contato");
     assertEquals(calls, 2);
     assertEquals(writes, ["PATCH"]);
   } finally {

@@ -61,7 +61,9 @@ Deno.serve(async (req: Request) => {
       user_metadata: meta,
     });
     if (updErr) {
-      return json({ error: "update_failed", detail: updErr.message }, 500);
+      // O detalhe do erro fica no log do servidor; o cliente recebe só o código.
+      console.error("[clear-must-reset-flag] update_failed", updErr.message);
+      return json({ error: "update_failed", mensagem: "Não foi possível concluir a operação. Tente novamente." }, 500);
     }
 
     // Marca completion no log (best-effort — não falha o request se der erro)
