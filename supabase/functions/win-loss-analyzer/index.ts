@@ -5,6 +5,7 @@ import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -188,7 +189,7 @@ Deno.serve(async (req) => {
 
     const aiJson = await aiResp.json();
     const toolCall = aiJson.choices?.[0]?.message?.tool_calls?.[0];
-    const args = toolCall ? JSON.parse(toolCall.function.arguments) : { insights: [] };
+    const args = toolCall ? parseToolArguments<{ insights?: unknown[] }>(toolCall.function.arguments) : { insights: [] };
     const insights = args.insights ?? [];
 
     // Persist (best-effort)

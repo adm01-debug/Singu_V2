@@ -2,6 +2,7 @@ import { z } from "npm:zod@3.23.8";
 import { withAuth, jsonError, jsonOk, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit exceeded for AI writing. Please wait." });
 
@@ -277,7 +278,7 @@ ${vakStyle ? `3. Conselho VAK: ${vakStyle.advice}` : ''}
       throw new Error("No tool call response received");
     }
 
-    const result = JSON.parse(toolCall.function.arguments);
+    const result = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
 
     return jsonOk(result, req);
   } catch (error) {

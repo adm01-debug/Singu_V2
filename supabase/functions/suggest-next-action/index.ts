@@ -3,6 +3,7 @@ import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
  const InputSchema = z.object({
    contactId: z.string().optional(),
@@ -201,7 +202,7 @@ Com base nestes dados, qual é a melhor próxima ação a ser tomada com este co
      
      if (toolCall?.function?.arguments) {
        try {
-         const parsedSuggestion: unknown = JSON.parse(toolCall.function.arguments);
+         const parsedSuggestion: unknown = parseToolArguments<unknown>(toolCall.function.arguments);
          const nextSuggestion = SuggestionSchema.parse(parsedSuggestion);
          suggestion = nextSuggestion;
          

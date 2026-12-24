@@ -3,6 +3,7 @@ import { handleCorsAndMethod, withAuth, jsonError, jsonOk, guardBody } from "../
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { z } from "npm:zod@3.23.8";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const bodySchema = z.object({
   interaction_id: z.string().uuid(),
@@ -253,7 +254,7 @@ ${interaction.content.slice(0, 12000)}`;
   if (!toolCall?.function?.arguments) return jsonError("IA não retornou estrutura esperada", 500, req);
 
   let analysis: Record<string, unknown>;
-  try { analysis = JSON.parse(toolCall.function.arguments); }
+  try { analysis = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments); }
   catch { return jsonError("Falha ao parsear resposta da IA", 500, req); }
 
   const { data: saved, error: saveErr } = await supabase
