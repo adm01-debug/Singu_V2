@@ -76,17 +76,21 @@ BEGIN
     NEW.raw_user_meta_data ->> 'last_name'
   );
 
-  -- Equipe operacional (rodizio, carteira, avaliacao de parceiros). O papel vem do profiles que
-  -- acabou de nascer e pode ter sido definido por trigger; na duvida, entra inativo.
+  -- Equipe operacional (rodizio, carteira, avaliacao de parceiros). O papel mora em user_roles
+  -- ('salesperson' | 'admin'); quem nao tem papel ainda entra inativo, para nao receber lead por engano.
   BEGIN
-    SELECT p.role, p.is_active INTO v_papel FROM public.profiles p WHERE p.id = NEW.id;
+    SELECT p.is_active,
+           EXISTS (SELECT 1 FROM public.user_roles r
+                    WHERE r.user_id = NEW.id AND r.role = 'salesperson') AS vende
+      INTO v_papel
+      FROM public.profiles p WHERE p.id = NEW.id;
 
     INSERT INTO public.users (name, email, is_active, is_vendedor, is_sdr)
     SELECT COALESCE(v_nome, split_part(NEW.email, '@', 1)),
            NEW.email,
-           COALESCE(v_papel.is_active, false),
-           lower(COALESCE(v_papel.role, '')) IN ('vendedor', 'closer', 'comercial'),
-           lower(COALESCE(v_papel.role, '')) IN ('sdr', 'pre-vendas', 'pre_vendas')
+           COALESCE(v_papel.is_active, false) AND COALESCE(v_papel.vende, false),
+           COALESCE(v_papel.vende, false),
+           false
      WHERE NOT EXISTS (
        SELECT 1 FROM public.users u WHERE lower(u.email) = lower(NEW.email)
      );
@@ -105,9 +109,12 @@ INSERT INTO public.users (name, email, is_active, is_vendedor, is_sdr)
 SELECT COALESCE(NULLIF(btrim(concat_ws(' ', p.first_name, p.last_name)), ''),
                 COALESCE(NULLIF(btrim(coalesce(p.full_name, '')), ''), split_part(p.email, '@', 1))),
        p.email,
-       COALESCE(p.is_active, false),
-       lower(COALESCE(p.role, '')) IN ('vendedor', 'closer', 'comercial'),
-       lower(COALESCE(p.role, '')) IN ('sdr', 'pre-vendas', 'pre_vendas')
+       COALESCE(p.is_active, false)
+         AND EXISTS (SELECT 1 FROM public.user_roles r
+                      WHERE r.user_id = p.id AND r.role = 'salesperson'),
+       EXISTS (SELECT 1 FROM public.user_roles r
+                WHERE r.user_id = p.id AND r.role = 'salesperson'),
+       false
   FROM public.profiles p
  WHERE p.email IS NOT NULL
    AND btrim(p.email) <> ''
