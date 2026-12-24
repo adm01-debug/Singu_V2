@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
 
   const parsed = EventoSchema.safeParse(payload);
   if (!parsed.success) {
-    log.error("payload_invalido", { issues: parsed.error.issues.map((i) => i.path.join(".")) });
+    log.error("payload_invalido", { campos: parsed.error.issues.map(function (i) { return i.path.join("/"); }) });
     return jsonError("Payload invalido", 422, req);
   }
   const ev = parsed.data;
