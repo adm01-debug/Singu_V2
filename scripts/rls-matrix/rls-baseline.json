@@ -52,7 +52,7 @@
     },
     "customer_ownership_history": {
       "anon": -1,
-      "authenticated_sem_role": 12
+      "authenticated_sem_role": 0
     },
     "disc_profile_config": {
       "anon": -1,
@@ -64,7 +64,7 @@
     },
     "contacts": {
       "anon": -1,
-      "authenticated_sem_role": 6
+      "authenticated_sem_role": 7
     },
     "interactions": {
       "anon": -1,
@@ -76,11 +76,11 @@
     },
     "proposals": {
       "anon": -1,
-      "authenticated_sem_role": 1
+      "authenticated_sem_role": 0
     },
     "company_rfm_scores": {
       "anon": -1,
-      "authenticated_sem_role": 1000
+      "authenticated_sem_role": 0
     },
     "sales_team_members": {
       "anon": -1,
@@ -88,7 +88,7 @@
     },
     "workspace_accounts": {
       "anon": -1,
-      "authenticated_sem_role": 29
+      "authenticated_sem_role": 0
     },
     "users": {
       "anon": -1,
@@ -166,5 +166,8 @@
       "anon": -1,
       "authenticated_sem_role": 0
     }
+  },
+  "observacoes": {
+    "exposicao_20261224": "2026-12-24: medido em producao NAO (job rls-baseline do run 51504574403, perfil authenticated_sem_role da conta de CI). contacts 6 -> 7 (a conta de CI ganhou 1 contato visivel; nao e mudanca de policy nesta PR). customer_ownership_history 12 -> 0, proposals 1 -> 0, company_rfm_scores 1000 -> 0, workspace_accounts 29 -> 0: REDUCAO de exposicao, que o guard trata como melhoria. Causa: o guard compara contra o baseline gravado e estas 4 tabelas tinham numeros de 2026-12-07 (herdados das policies *_read_authenticated USING true); hoje em producao o perfil sem papel ve 0 linhas. Nenhuma migration desta PR altera policy de SELECT nessas tabelas (conferido: 0 ocorrencias de CREATE/DROP POLICY em customer_ownership_history, proposals, company_rfm_scores, workspace_accounts nos 19 arquivos)."
   }
 }
