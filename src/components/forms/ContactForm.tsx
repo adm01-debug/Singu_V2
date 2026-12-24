@@ -10,7 +10,7 @@ import type { Contact } from '@/hooks/useContacts';
 import type { Company } from '@/hooks/useCompanies';
 import { ContactFormTabs } from './contact-form/ContactFormTabs';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { contactSchema, type ContactFormData } from './contact-form/contactFormSchema';
+import { ORIGENS_VALIDAS, contactSchema, type ContactFormData } from './contact-form/contactFormSchema';
 
 interface ContactFormProps {
   contact?: Contact | null;
@@ -96,7 +96,7 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      // `source` e o enum data_source no banco. Valor fora do enum derruba o INSERT
      // inteiro (invalid input value for enum data_source), entao um dado legado
      // importado nao pode voltar para o banco nem ser limpo ao abrir a edicao.
-     if (!ORIGENS_VALIDAS.includes(cleaned.source as ContactFormData['source'])) cleaned.source = null;
+     if (!(ORIGENS_VALIDAS as readonly string[]).includes(cleaned.source as string)) cleaned.source = null;
 
      const gravou = await onSubmit(cleaned);
      // Limpa o rascunho só quando o registro foi de fato persistido (PD-8.1):

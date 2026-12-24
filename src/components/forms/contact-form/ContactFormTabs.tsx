@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
  import { User, Briefcase, Tag, FileText, Heart, Palette, Target } from 'lucide-react';
  import { TagInput } from '@/components/ui/tag-input';
 import type { Company } from '@/hooks/useCompanies';
-import type { ContactFormData } from './contactFormSchema';
+import { ORIGENS_VALIDAS, type ContactFormData } from './contactFormSchema';
 
 const roleOptions = [
   { value: 'owner', label: 'Proprietário' }, { value: 'manager', label: 'Gerente' },
@@ -22,14 +22,14 @@ const roleOptions = [
 // Radix nao aceita SelectItem com value vazio: sentinela traduzida para ''.
 const SEM_ORIGEM = '__sem_origem__';
 
-const sourceOptions = [
-  { value: 'MANUAL', label: 'Manual' }, { value: 'CRM', label: 'CRM' },
-  { value: 'LINKEDIN', label: 'LinkedIn' }, { value: 'LEADCONTACT', label: 'LeadContact' },
-  { value: 'LUSHA', label: 'Lusha' }, { value: 'WHATSAPP', label: 'WhatsApp' },
-  { value: 'SPA_CLIENTE', label: 'Cliente (cadastro)' },
-  { value: 'SPA_FORNECEDOR', label: 'Fornecedor (cadastro)' },
-  { value: 'SPA_TRANSPORTADORA', label: 'Transportadora (cadastro)' },
-];
+const ROTULOS_ORIGEM: Record<(typeof ORIGENS_VALIDAS)[number], string> = {
+  MANUAL: 'Manual', CRM: 'CRM', LINKEDIN: 'LinkedIn', LEADCONTACT: 'LeadContact',
+  LUSHA: 'Lusha', WHATSAPP: 'WhatsApp', MERGED: 'Fusão de cadastros',
+  SPA_CLIENTE: 'Cliente (cadastro)', SPA_FORNECEDOR: 'Fornecedor (cadastro)',
+  SPA_TRANSPORTADORA: 'Transportadora (cadastro)',
+};
+// Derivado do enum do schema: opcao nova no banco nao pode ficar de fora da tela.
+const sourceOptions = ORIGENS_VALIDAS.map(value => ({ value, label: ROTULOS_ORIGEM[value] }));
 
 const relationshipStageOptions = [
   { value: 'unknown', label: 'Desconhecido' }, { value: 'prospect', label: 'Prospect' },
