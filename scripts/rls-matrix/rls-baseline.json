@@ -64,7 +64,7 @@
     },
     "contacts": {
       "anon": -1,
-      "authenticated_sem_role": 6
+      "authenticated_sem_role": 0
     },
     "interactions": {
       "anon": -1,
