@@ -61,8 +61,8 @@ CREATE POLICY product_dictionary_admin
   ON public.product_dictionary
   FOR ALL
   TO authenticated
-  USING (public.has_permission('admin.gerenciar'))
-  WITH CHECK (public.has_permission('admin.gerenciar'));
+  USING (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role))
+  WITH CHECK (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role));
 
 GRANT SELECT ON public.product_dictionary TO authenticated;
 GRANT ALL    ON public.product_dictionary TO service_role;
