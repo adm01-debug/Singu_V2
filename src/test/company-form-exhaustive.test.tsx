@@ -612,14 +612,11 @@ describe('CompanyForm — Array Field Submission', () => {
   });
 
   it('preserves bitrix_company_id on submit mesmo sem campo na tela', async () => {
-    renderForm(fullExternalCompany);
+    renderForm({ ...fullExternalCompany, id: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', cores_marca: 'verde, branco' });
     await userEvent.click(screen.getByText('Salvar Alterações'));
-    await new Promise(r => setTimeout(r, 1200));
-    const msgs = Array.from(document.querySelectorAll('[id$="-form-item-message"]')).map(e => (e as HTMLElement).textContent).filter(Boolean);
-    console.log('DBG_CALLS=' + mockSubmit.mock.calls.length + ' MSGS=' + JSON.stringify(msgs));
     await waitFor(() => {
-      const submitted = mockSubmit.mock.calls[0][0];
-      expect(submitted.bitrix_company_id).toBe(42);
+      const submitted = mockSubmit.mock.calls[0]?.[0];
+      expect(submitted?.bitrix_company_id).toBe(42);
     });
   });
 
