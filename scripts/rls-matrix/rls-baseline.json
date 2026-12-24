@@ -52,7 +52,7 @@
     },
     "customer_ownership_history": {
       "anon": -1,
-      "authenticated_sem_role": 12
+      "authenticated_sem_role": 0
     },
     "disc_profile_config": {
       "anon": -1,
@@ -76,11 +76,11 @@
     },
     "proposals": {
       "anon": -1,
-      "authenticated_sem_role": 1
+      "authenticated_sem_role": 0
     },
     "company_rfm_scores": {
       "anon": -1,
-      "authenticated_sem_role": 1000
+      "authenticated_sem_role": 0
     },
     "sales_team_members": {
       "anon": -1,
@@ -88,7 +88,7 @@
     },
     "workspace_accounts": {
       "anon": -1,
-      "authenticated_sem_role": 29
+      "authenticated_sem_role": 0
     },
     "users": {
       "anon": -1,
