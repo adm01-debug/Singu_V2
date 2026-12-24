@@ -170,7 +170,6 @@
     "docs/estado/04_REVOPS_VENDAS.md -> src/hooks/usePerformanceMetrics.ts:49-176 (arquivo tem 168 linhas)",
     "docs/estado/04_REVOPS_VENDAS.md -> supabase/functions/lead-routing/index.ts:237-240 (arquivo nao existe)",
     "docs/estado/04_REVOPS_VENDAS.md -> supabase/functions/lead-routing/index.ts:243 (arquivo nao existe)",
-    "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md -> supabase/functions/connection-tester/index.ts:295 (arquivo tem 205 linhas)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/bitrix24-webhook/index.ts (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/connection-tester/index.ts:197-208 (arquivo tem 205 linhas)",
     "docs/estado/06_INTEGRACOES.md -> supabase/functions/connection-tester/index.ts:227-249 (arquivo tem 205 linhas)",
