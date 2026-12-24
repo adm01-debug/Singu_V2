@@ -115,15 +115,18 @@ BEGIN
   --   leitura direta das tabelas de permissao.
   -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
   --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
-  -- Baseline medido em 2026-12-24 em producao aplicando todas as migrations pendentes
-  -- (main + #986 + #999) dentro de transacao com ROLLBACK: 203 existentes + 8 criadas = 211.
-  RAISE NOTICE 'DEFINER total = % (baseline 211).', total;
+  -- Baseline medido em 2026-12-24 num Postgres 17 descartavel que aplica o stub de plataforma e
+  -- TODAS as migrations do checkout, como scripts/ci/banco-descartavel.sh: 204 das migrations da
+  -- main + 1 desta branch (verify_mcp_connection) = 205. A main sozinha mede 205 neste mesmo replay;
+  -- o baseline 208 dela e historico de producao e e recalibrado na PR #999, que reune as migrations
+  -- ainda fora do ledger. Ver docs/qa/security-definer-audit.md.
+  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
 
-  IF total <> 211 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 211; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 205 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 211/211 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
