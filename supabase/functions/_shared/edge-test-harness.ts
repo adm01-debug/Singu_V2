@@ -2,6 +2,10 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const owner = "11111111-1111-4111-8111-111111111111";
 
+// Edges cujo teste declara as linhas de access_security_settings no proprio backend
+// para validar a politica de IP/pais; nelas o harness nao responde pela tabela.
+const OPT_IN_ACCESS_POLICY_BACKENDS = new Set<string>(["validate-access"]);
+
 export async function withHandler(
   name: string,
   backend: (req: Request) => Response | Promise<Response>,
@@ -18,6 +22,12 @@ export async function withHandler(
     if (path === "/rest/v1/rpc/rate_limit_hit") {
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Politica de IP/pais da conta (auth.ts -> regrasDoUsuario): withAuth passou a
+    // aplica-la, entao toda edge autenticada consulta access_security_settings.
+    // O backend falso nao tem a tabela: sem linha = nenhuma restricao ligada.
+    // O teste que exercita a propria politica de IP/pais serve esta rota no seu
+    // backend; nesse caso ele e declarado em OPT_IN_ACCESS_POLICY_BACKENDS.
+    if (path === "/rest/v1/access_security_settings" && !OPT_IN_ACCESS_POLICY_BACKENDS.has(name)) return Response.json([]);
     // Kill switch de integracao (integration-flags.ts): o backend falso nao tem a tabela,
     // e a leitura falhar com "relation does not exist" derrubava o handler no teste.
     // Flag ausente = integracao ligada (fail-open), entao responder vazio e o estado real.

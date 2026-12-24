@@ -52,7 +52,7 @@ BEGIN
   -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000),
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
   -- (20261209170000, que deixa uma unica assinatura) e +1 com
-  -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
+  -- tg_mprl_touch_updated_at (20261206270000, log de reset de senha). Producao medida
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
@@ -105,16 +105,34 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+  -- +1 em 2026-12-21 (A4-003): verify_mcp_connection(p_token) (20261221173000_corrige_criptografia_conexoes_e_auth_mcp),
+  --   autentica o token do MCP contra a tabela de conexoes; search_path travado e EXECUTE revogado de
+  --   public/anon/authenticated, concedido so a service_role (as edges chamam com o cliente admin).
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
+  -- +2 em 2026-12-22: has_permission(uuid, text) e has_permission(text)
+  --   (20261222181000_segu067_has_permission, SEGU-067), usados em policies para nao exigir
+  --   leitura direta das tabelas de permissao.
+  -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
+  --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
+  -- Baseline medido em 2026-12-24 no banco alvo do gate. tests/rls/run.sh NAO roda num banco vazio:
+  -- ele conecta na producao (PGHOST) e aplica em transacao as migrations que ainda nao estao no
+  -- ledger. Producao tem hoje 203 DEFINER; com as 20 migrations pendentes e o que esta branch cria,
+  -- a contagem vai a 209 — medido dos dois jeitos (run do CI e psql direto em producao com tudo
+  -- aplicado em transacao revertida).
+  -- ATENCAO: medir num replay limpo da 205 e engana — o replay nao aplica os CREATE ... IF NOT EXISTS
+  -- que so casam com o estado real de producao, entao la as funcoes que ja existem nao contam igual.
+  -- O numero deste bloco tem de ser contado com o mesmo comando:
+  --   select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  --   where n.nspname='public' and p.prokind='f' and p.prosecdef;
+  -- sobre producao JA com as migrations pendentes aplicadas. Ver docs/qa/security-definer-audit.md.
+  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
 
-  IF total <> 208 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 209 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
-
+  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
