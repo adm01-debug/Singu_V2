@@ -33,13 +33,6 @@ export function CompanyFormStructureTab({ form }: CompanyFormStructureTabProps) 
             <FormMessage />
           </FormItem>
         )} />
-        <FormField control={form.control} name="bitrix_company_id" render={({ field }) => (
-          <FormItem>
-            <FormLabel>ID Bitrix24</FormLabel>
-            <FormControl><Input type="number" placeholder="ID numérico" {...field} value={field.value ?? ''} /></FormControl>
-            <FormMessage />
-          </FormItem>
-        )} />
         <FormField control={form.control} name="cores_marca" render={({ field }) => (
           <FormItem>
             <FormLabel className="flex items-center gap-1.5">

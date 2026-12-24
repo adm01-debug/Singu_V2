@@ -234,7 +234,7 @@ describe('CompanyForm — Tab Navigation', () => {
     expect(screen.getByText('ID Central')).toBeInTheDocument();
     expect(screen.getByText('ID Singular')).toBeInTheDocument();
     expect(screen.getByText('ID Confederação')).toBeInTheDocument();
-    expect(screen.getByText('ID Bitrix24')).toBeInTheDocument();
+    expect(screen.queryByText('ID Bitrix24')).not.toBeInTheDocument();
   });
 
   it('switches to Fiscal tab and shows CNPJ Base field', async () => {
@@ -485,7 +485,9 @@ describe('CompanyForm — External Data Mapping', () => {
     expect(screen.getByDisplayValue('def-central-uuid')).toBeInTheDocument();
     expect(screen.getByDisplayValue('ghi-singular-uuid')).toBeInTheDocument();
     expect(screen.getByDisplayValue('jkl-confed-uuid')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('42')).toBeInTheDocument(); // bitrix_company_id
+    // bitrix_company_id nao tem campo na tela (vinculo legado, nao editavel);
+    // o valor e preservado no submit — ver 'preserves bitrix_company_id on submit'.
+    expect(screen.queryByLabelText(/Bitrix/i)).not.toBeInTheDocument();
   });
 
   it('populates tags_array as tag badges', () => {
@@ -606,6 +608,15 @@ describe('CompanyForm — Array Field Submission', () => {
     await waitFor(() => {
       const submitted = mockSubmit.mock.calls[0][0];
       expect(submitted.website).toBe('https://example.com');
+    });
+  });
+
+  it('preserves bitrix_company_id on submit mesmo sem campo na tela', async () => {
+    renderForm({ ...fullExternalCompany, id: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', cores_marca: 'verde, branco' });
+    await userEvent.click(screen.getByText('Salvar Alterações'));
+    await waitFor(() => {
+      const submitted = mockSubmit.mock.calls[0]?.[0];
+      expect(submitted?.bitrix_company_id).toBe(42);
     });
   });
 
