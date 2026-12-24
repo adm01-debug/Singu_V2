@@ -110,13 +110,20 @@ BEGIN
   --   public/anon/authenticated, concedido so a service_role (as edges chamam com o cliente admin).
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
+  -- +2 em 2026-12-22: has_permission(uuid, text) e has_permission(text)
+  --   (20261222181000_segu067_has_permission, SEGU-067), usados em policies para nao exigir
+  --   leitura direta das tabelas de permissao.
+  -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
+  --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
+  -- Baseline medido em 2026-12-24 em producao aplicando todas as migrations pendentes
+  -- (main + #986 + #999) dentro de transacao com ROLLBACK: 203 existentes + 8 criadas = 211.
+  RAISE NOTICE 'DEFINER total = % (baseline 211).', total;
 
-  IF total <> 208 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 211 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 211; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 211/211 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
