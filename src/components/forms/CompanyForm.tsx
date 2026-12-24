@@ -94,7 +94,7 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
       cores_marca: Array.isArray(company?.cores_marca) ? company.cores_marca.join(', ') : getCompanyField(c, 'cores_marca'),
       matriz_id: getCompanyField(c, 'matriz_id'),
       // Vínculo legado do Bitrix: preservado sem campo na tela (não editável pelo usuário).
-      bitrix_company_id: (c?.bitrix_company_id as number) ?? null,
+      bitrix_company_id: (c?.bitrix_company_id as number) ?? 0,
       central_id: getCompanyField(c, 'central_id'),
       singular_id: getCompanyField(c, 'singular_id'),
       confederacao_id: getCompanyField(c, 'confederacao_id'),

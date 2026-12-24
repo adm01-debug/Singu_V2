@@ -485,7 +485,9 @@ describe('CompanyForm — External Data Mapping', () => {
     expect(screen.getByDisplayValue('def-central-uuid')).toBeInTheDocument();
     expect(screen.getByDisplayValue('ghi-singular-uuid')).toBeInTheDocument();
     expect(screen.getByDisplayValue('jkl-confed-uuid')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('42')).toBeInTheDocument(); // bitrix_company_id
+    // bitrix_company_id nao tem campo na tela (vinculo legado, nao editavel);
+    // o valor e preservado no submit — ver 'preserves bitrix_company_id on submit'.
+    expect(screen.queryByLabelText(/Bitrix/i)).not.toBeInTheDocument();
   });
 
   it('populates tags_array as tag badges', () => {
