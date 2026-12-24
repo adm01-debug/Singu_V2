@@ -55,6 +55,19 @@ function fixture(options: FixtureOptions = {}) {
     const p = url.searchParams;
     if (url.pathname.startsWith("/rest/v1/rpc/")) {
       rpcs.push(table);
+      // O token e comparado dentro do banco (verify_mcp_connection), contra o
+      // segredo cifrado em connection_configs.encrypted_config.
+      if (table === "verify_mcp_connection") {
+        const body = await req.json() as Row;
+        if (!conn || conn.is_active !== true) return Response.json([]);
+        const config = conn.config as Row | undefined;
+        if (body.p_token !== TOKEN || config?.token !== TOKEN) return Response.json([]);
+        return Response.json([{
+          id: conn.id,
+          created_by: conn.created_by ?? null,
+          allowed_tools: config?.allowed_tools ?? null,
+        }]);
+      }
       return Response.json(false);
     }
     if (method === "GET" && table === "connection_configs") {

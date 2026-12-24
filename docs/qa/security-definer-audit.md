@@ -2,8 +2,7 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`)
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 verify_mcp_connection em 2026-12-26)
+## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26)
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 
@@ -23,6 +22,10 @@ trigger `AFTER INSERT` em `form_submissions` que inscreve o contato no fluxo de 
 O +1 de 2026-12-22 é `check_ai_gateway_budget(text, uuid)` (`20261222120000_ai_gateway_budget_por_usuario`, IA_I-107): cobra o
 teto diário de IA por usuário de forma atômica. `search_path` travado e `EXECUTE` só para `service_role` (as edges
 chamam pelo cliente admin; usuário comum não dispara a cobrança).
+
+O +1 de 2026-12-21 é `verify_mcp_connection(p_token)` (`20261221173000_corrige_criptografia_conexoes_e_auth_mcp`): autentica o token do MCP contra a
+tabela de conexões; `search_path` travado e `EXECUTE` revogado de `public`/`anon`/`authenticated`, concedido só a `service_role`
+(as edges chamam com o cliente admin).
 
 O +1 de 2026-12-22 é `landing_page_submissions_touchpoint()` (`20261221230000_atribuicao_touchpoint_landing_page`, MARK-063):
 trigger `AFTER INSERT` que grava o touchpoint da submissão de landing page. `search_path = public` travado e `EXECUTE`
