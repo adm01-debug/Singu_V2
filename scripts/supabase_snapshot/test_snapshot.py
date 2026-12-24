@@ -20,7 +20,7 @@ import unittest
 from unittest import mock
 
 
-class _FalhaDeConexao(Exception):
+class _FalhaDeConexao(OSError):
     """Falha de conexão do pooler (o `Error` do psycopg real)."""
 
 
