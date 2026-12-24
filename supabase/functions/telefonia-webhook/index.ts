@@ -39,7 +39,7 @@ const EventoSchema = z.object({
   sentiment: z.enum(["positive", "neutral", "negative"]).optional().nullable(),
   summary: z.string().max(10_000).optional().nullable(),
   user_id: z.string().uuid().optional().nullable(),
-  agent_extension: z.string().max(20).optional(),
+  agent_extension: z.string().max(20).optional()
 };
 
 function normalizaTelefone(bruto: string): string {
