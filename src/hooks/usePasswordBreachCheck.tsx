@@ -16,9 +16,13 @@ async function sha1(text: string): Promise<string> {
 export function usePasswordBreachCheck() {
   const [isChecking, setIsChecking] = useState(false);
   const [breachCount, setBreachCount] = useState<number | null>(null);
+  const [isUnavailable, setIsUnavailable] = useState(false);
 
-  const checkPassword = useCallback(async (password: string): Promise<number> => {
+  // Devolve o número de vazamentos, ou null quando a consulta não pôde ser feita
+  // (rede, CSP, timeout). null nunca significa "senha limpa".
+  const checkPassword = useCallback(async (password: string): Promise<number | null> => {
     setIsChecking(true);
+    setIsUnavailable(false);
     try {
       const hash = await sha1(password);
       const prefix = hash.slice(0, 5);
@@ -27,7 +31,7 @@ export function usePasswordBreachCheck() {
       const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
         signal: AbortSignal.timeout(5000),
       });
-      if (!res.ok) { setBreachCount(0); return 0; }
+      if (!res.ok) { setBreachCount(null); setIsUnavailable(true); return null; }
 
       const text = await res.text();
       const match = text.split('\n').find(line => line.startsWith(suffix));
@@ -36,14 +40,15 @@ export function usePasswordBreachCheck() {
       return count;
     } catch (err) {
       logger.warn('[HIBP] Check failed:', err);
-      setBreachCount(0);
-      return 0;
+      setBreachCount(null);
+      setIsUnavailable(true);
+      return null;
     } finally {
       setIsChecking(false);
     }
   }, []);
 
-  const reset = useCallback(() => setBreachCount(null), []);
+  const reset = useCallback(() => { setBreachCount(null); setIsUnavailable(false); }, []);
 
-  return { checkPassword, isChecking, breachCount, isBreached: (breachCount ?? 0) > 0, reset };
+  return { checkPassword, isChecking, breachCount, isBreached: (breachCount ?? 0) > 0, isUnavailable, reset };
 }
