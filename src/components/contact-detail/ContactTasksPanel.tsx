@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/feedback';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
@@ -53,7 +54,8 @@ interface ContactTasksPanelProps {
 }
 
 export function ContactTasksPanel({ contactId }: ContactTasksPanelProps) {
-  const { data: tasks = [], isLoading } = useContactTasks(contactId);
+  const { data, isLoading, isError, isPaused, refetch } = useContactTasks(contactId);
+  const tasks = data ?? [];
   const createTask = useCreateTask();
   const completeTask = useCompleteTask();
   const adiarTask = useAdiarTarefa();
@@ -198,6 +200,13 @@ export function ContactTasksPanel({ contactId }: ContactTasksPanelProps) {
             <div className="space-y-2">
               {[1, 2].map(i => <Skeleton key={i} className="h-14 w-full rounded-lg" />)}
             </div>
+          ) : !data && (isError || isPaused) ? (
+            <ErrorState
+              className="py-6"
+              title="Não foi possível carregar as tarefas"
+              retryLabel="Tentar de novo"
+              onRetry={() => void refetch()}
+            />
           ) : tasks.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <CheckSquare className="h-8 w-8 mx-auto mb-2 opacity-30" />

@@ -1740,7 +1740,7 @@ Escolhidas por quantas telas melhoram, peso da tarefa e esforço. Podem ser feit
 * Aceite: `grep -c 'return \[\] as Task\[\]' src/hooks/useTasks.ts` deve retornar 0 (hoje 5). Com o servidor respondendo erro 500, Tarefas e Inbox mostram a mensagem de erro com "Tentar de novo" depois das tentativas automáticas, e em nenhum momento aparecem "Nenhuma tarefa pendente" ou "Inbox Zero"
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR 1001
 
 #### E120 — Avisar "Tarefa concluída" só depois que a gravação der certo
 
@@ -1754,7 +1754,7 @@ Escolhidas por quantas telas melhoram, peso da tarefa e esforço. Podem ser feit
 * Aceite: `cat src/pages/Tarefas.tsx src/pages/Inbox.tsx | grep -cE 'completeTask\.mutate\([a-zA-Z]+\);'` deve retornar 0 (hoje 2). Com o servidor recusando a gravação, concluir uma tarefa mostra só "Erro ao concluir tarefa" e o item volta para a lista
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR 1001
 
 #### E121 — Mostrar falha, e não zero, no Painel e em 9 telas de gestão quando a busca não responde
 

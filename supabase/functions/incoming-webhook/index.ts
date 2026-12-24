@@ -39,7 +39,7 @@ async function isAdminReplay(req: Request, admin: SupabaseClient): Promise<boole
   );
   if (userError || !userData.user) return false;
 
-  const { data: hasAdminRole, error: roleError } = await admin.rpc("has_role", {
+  const { data: hasAdminRole, error: roleError } = await admin.rpc("has_role_interno", {
     _user_id: userData.user.id,
     _role: "admin",
   });

@@ -33,10 +33,48 @@ export async function requireContactRows(page: Page): Promise<void> {
   // (medido: 0 linhas aos 2,1s, 1 linha aos 2,4s). Contar na hora pulava a
   // jornada mesmo com massa de dados; espera a primeira linha antes de pular.
   const rows = page.locator('tbody tr');
-  const temLinhas = await rows
+  const esperaLinha = () =>
+    rows
+      .first()
+      .waitFor({ state: 'visible', timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
+  let temLinhas = await esperaLinha();
+  // E2E_SEED_CONTATO=1 (só no CI, aprovado pelo dono em 23/12): o usuário de
+  // teste sem nenhum contato ganha um, uma única vez, pela própria tela.
+  if (!temLinhas && process.env.E2E_SEED_CONTATO === '1') {
+    await criarContatoSemente(page);
+    await openContactsTable(page);
+    temLinhas = await esperaLinha();
+  }
+  test.skip(!temLinhas, 'Usuário E2E sem contatos; a jornada exige massa de dados');
+}
+
+async function sementeJaExiste(page: Page): Promise<boolean> {
+  // A semente tem nome fixo, então basta procurá-la na própria tela: se o
+  // texto aparece na lista, ela já foi criada em alguma run anterior.
+  const busca = page.getByPlaceholder('Buscar...').first();
+  if (!(await busca.isVisible().catch(() => false))) return false;
+  await busca.fill('Contato E2E');
+  const achou = await page
+    .locator('tbody tr', { hasText: 'Contato E2E' })
     .first()
-    .waitFor({ state: 'visible', timeout: 15_000 })
+    .waitFor({ state: 'visible', timeout: 10_000 })
     .then(() => true)
     .catch(() => false);
-  test.skip(!temLinhas, 'Usuário E2E sem contatos; a jornada exige massa de dados');
+  await busca.fill('');
+  return achou;
+}
+
+async function criarContatoSemente(page: Page): Promise<void> {
+  // Sem esta guarda, cada run que não acha contato criava outro igual. Como o
+  // banco do teste é o de produção, os duplicados ficavam para sempre e
+  // estouravam o baseline de exposição RLS (contacts 6 -> 7 e subindo).
+  if (await sementeJaExiste(page).catch(() => false)) return;
+  await page.getByRole('button', { name: 'Novo Contato' }).first().click();
+  const dialogo = page.getByRole('dialog');
+  await dialogo.getByLabel('Nome *', { exact: true }).fill('Contato E2E');
+  await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Jornada Logada');
+  await dialogo.getByRole('button', { name: 'Criar Contato' }).click();
+  await expect(dialogo).toBeHidden({ timeout: 15_000 });
 }

@@ -41,6 +41,9 @@ beforeEach(() => {
 });
 afterEach(() => queryClient.clear());
 
+/** O upload confere a assinatura do conteúdo: '%PDF-' é o que faz este arquivo passar. */
+const pdfDeTeste = () => new File(['%PDF-1.4 teste'], 'contrato.pdf', { type: 'application/pdf' });
+
 describe('Uploads privados compensam falhas posteriores', () => {
   it.each(['link', 'registro'] as const)('remove o mesmo objeto após falhar no %s', async stage => {
     const failure = new Error('Falha posterior ao upload');
@@ -51,7 +54,7 @@ describe('Uploads privados compensam falhas posteriores', () => {
       mocks.from.mockReturnValue(query);
     }
     const { result } = renderHook(() => useDocuments('company', 'empresa-1'), { wrapper });
-    await expect(result.current.upload.mutateAsync({ file: new File(['teste'], 'contrato.pdf'), docType: 'contract' })).rejects.toBe(failure);
+    await expect(result.current.upload.mutateAsync({ file: pdfDeTeste(), docType: 'contract' })).rejects.toBe(failure);
     expect(mocks.remove).toHaveBeenCalledWith([mocks.upload.mock.calls[0][0]]);
     expect(mocks.success).not.toHaveBeenCalled();
   });
@@ -61,7 +64,7 @@ describe('Uploads privados compensam falhas posteriores', () => {
     mocks.signedUrl.mockResolvedValue({ data: null, error: failure });
     mocks.remove.mockRejectedValue(new Error('Storage indisponível'));
     const { result } = renderHook(() => useDocuments('company', 'empresa-1'), { wrapper });
-    await expect(result.current.upload.mutateAsync({ file: new File(['teste'], 'contrato.pdf'), docType: 'contract' })).rejects.toBe(failure);
+    await expect(result.current.upload.mutateAsync({ file: pdfDeTeste(), docType: 'contract' })).rejects.toBe(failure);
     expect(mocks.warning).toHaveBeenCalledWith(expect.stringContaining('não pôde ser removido'));
   });
 });

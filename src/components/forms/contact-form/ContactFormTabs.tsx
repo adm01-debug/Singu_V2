@@ -8,13 +8,28 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
  import { User, Briefcase, Tag, FileText, Heart, Palette, Target } from 'lucide-react';
  import { TagInput } from '@/components/ui/tag-input';
 import type { Company } from '@/hooks/useCompanies';
-import type { ContactFormData } from './contactFormSchema';
+import { ORIGENS_VALIDAS, type ContactFormData } from './contactFormSchema';
 
 const roleOptions = [
   { value: 'owner', label: 'Proprietário' }, { value: 'manager', label: 'Gerente' },
   { value: 'buyer', label: 'Comprador' }, { value: 'decision_maker', label: 'Decisor' },
   { value: 'influencer', label: 'Influenciador' }, { value: 'contact', label: 'Contato' },
 ];
+
+// Espelha o enum data_source do banco: `source` e do tipo data_source, nao
+// texto livre. Enviar "" ou um rotulo fora da lista quebra o INSERT com
+// 'invalid input value for enum data_source' e o cadastro nao salva.
+// Radix nao aceita SelectItem com value vazio: sentinela traduzida para ''.
+const SEM_ORIGEM = '__sem_origem__';
+
+const ROTULOS_ORIGEM: Record<(typeof ORIGENS_VALIDAS)[number], string> = {
+  MANUAL: 'Manual', CRM: 'CRM', LINKEDIN: 'LinkedIn', LEADCONTACT: 'LeadContact',
+  LUSHA: 'Lusha', WHATSAPP: 'WhatsApp', MERGED: 'Fusão de cadastros',
+  SPA_CLIENTE: 'Cliente (cadastro)', SPA_FORNECEDOR: 'Fornecedor (cadastro)',
+  SPA_TRANSPORTADORA: 'Transportadora (cadastro)',
+};
+// Derivado do enum do schema: opcao nova no banco nao pode ficar de fora da tela.
+const sourceOptions = ORIGENS_VALIDAS.map(value => ({ value, label: ROTULOS_ORIGEM[value] }));
 
 const relationshipStageOptions = [
   { value: 'unknown', label: 'Desconhecido' }, { value: 'prospect', label: 'Prospect' },
@@ -66,7 +81,7 @@ export function ContactFormTabs({ form, companies, suggestedRoleTitle, contact }
           <FormField control={form.control} name="departamento" render={({ field }) => (<FormItem><FormLabel>Departamento</FormLabel><FormControl><Input enterKeyHint="next" placeholder="Ex: Comercial, TI, RH" autoComplete="organization" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>)} />
           <FormField control={form.control} name="role" render={({ field }) => (<FormItem><FormLabel>Tipo de Contato</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger></FormControl><SelectContent>{roleOptions.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>)} />
           <FormField control={form.control} name="relationship_stage" render={({ field }) => (<FormItem><FormLabel>Estágio do Relacionamento</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger></FormControl><SelectContent>{relationshipStageOptions.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>)} />
-          <FormField control={form.control} name="source" render={({ field }) => (<FormItem><FormLabel>Fonte / Origem</FormLabel><FormControl><Input enterKeyHint="next" placeholder="Ex: Marketing, Indicação, Evento" {...field} value={field.value ?? ''} /></FormControl><FormDescription>Como este contato chegou</FormDescription><FormMessage /></FormItem>)} />
+          <FormField control={form.control} name="source" render={({ field }) => (<FormItem><FormLabel>Fonte / Origem</FormLabel><Select onValueChange={(valor) => field.onChange(valor === SEM_ORIGEM ? '' : valor)} value={field.value || SEM_ORIGEM}><FormControl><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger></FormControl><SelectContent><SelectItem value={SEM_ORIGEM}>Não informado</SelectItem>{sourceOptions.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select><FormDescription>Como este contato chegou</FormDescription><FormMessage /></FormItem>)} />
         </div>
       </TabsContent>
 

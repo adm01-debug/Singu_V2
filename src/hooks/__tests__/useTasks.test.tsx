@@ -69,12 +69,18 @@ describe('consultas de tarefas', () => {
     expect(result.current.data).toEqual([{ id: 't2', title: 'B' }]);
   });
 
-  it('devolve lista vazia quando a queda para a tabela tambem falha', async () => {
+  it('avisa erro, e nao lista vazia, quando a queda para a tabela tambem falha', async () => {
     state.rpc.mockResolvedValue({ data: null, error: new Error('sem rpc') });
     state.query.mockResolvedValue({ data: null, error: new Error('sem tabela') });
     const { result } = renderHook(usePendingTasks, { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toEqual([]);
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data).toBeUndefined();
+  });
+
+  it('avisa erro quando a busca de tarefas atrasadas falha', async () => {
+    state.rpc.mockResolvedValue({ data: null, error: new Error('sem rpc') });
+    const { result } = renderHook(useOverdueTasks, { wrapper });
+    await waitFor(() => expect(result.current.isError).toBe(true));
   });
 
   it('monta titulo legivel nas tarefas atrasadas', async () => {

@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false },
   });
-  const { data: isAdmin, error: roleErr } = await adminClient.rpc("has_role", {
+  const { data: isAdmin, error: roleErr } = await adminClient.rpc("has_role_interno", {
     _user_id: authResult,
     _role: "admin",
   });

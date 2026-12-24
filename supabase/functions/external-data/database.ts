@@ -79,7 +79,7 @@ export async function hasAdminRole(userId: string): Promise<boolean> {
     Deno.env.get('SUPABASE_URL')!,
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   );
-  const { data, error } = await admin.rpc('has_role', {
+  const { data, error } = await admin.rpc('has_role_interno', {
     _user_id: userId,
     _role: 'admin',
   });

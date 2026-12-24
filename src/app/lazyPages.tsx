@@ -7,6 +7,7 @@ export const AdminObservability = lazy(() => import("@/pages/admin/Observability
  * Extraído de App.tsx na Rodada O (Ação 8) para manter App.tsx <400 linhas.
  */
 
+export const Index = lazy(() => import("@/pages/Index"));
 export const Analytics = lazy(() => import("@/pages/Analytics"));
 export const Empresas = lazy(() => import("@/pages/Empresas"));
 export const EmpresasLixeira = lazy(() => import("@/pages/EmpresasLixeira"));
