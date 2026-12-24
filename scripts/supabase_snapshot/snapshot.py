@@ -46,6 +46,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -999,12 +1000,29 @@ DB_SECTIONS: list[Callable] = [
 ]
 
 
+def conectar() -> Any:
+    """Abre a conexão com retentativa curta.
+
+    Com vários runs em paralelo o pooler de produção recusa conexão por ~15s
+    (`ECHECKOUTTIMEOUT` / `authentication did not complete`); é recusa temporária, não banco fora.
+    Sem isto o snapshot diário saía vermelho e a branch contexto deixava de ser republicada.
+    """
+    for attempt in range(1, CONNECT_ATTEMPTS + 1):
+        try:
+            # prepare_threshold=None: compatível com pooler em transaction mode (sem prepared statements).
+            return psycopg.connect(DB_URL, connect_timeout=30, application_name="supabase-snapshot",
+                                   prepare_threshold=None, autocommit=True)
+        except (getattr(psycopg, "Error", OSError), OSError) as error:
+            if attempt == CONNECT_ATTEMPTS:
+                raise
+            log(f"conexão recusada (tentativa {attempt}/{CONNECT_ATTEMPTS}): {error} — repetindo em {CONNECT_WAIT_S}s")
+            time.sleep(CONNECT_WAIT_S)
+
+
 def introspect_db(previous_db: dict | None) -> tuple[dict[str, Any], dict[str, Any]]:
     db: dict[str, Any] = {}
     stats: dict[str, Any] = {}
-    # prepare_threshold=None: compatível com pooler em transaction mode (sem prepared statements).
-    with psycopg.connect(DB_URL, connect_timeout=30, application_name="supabase-snapshot",
-                         prepare_threshold=None, autocommit=True) as conn:
+    with conectar() as conn:
         conn.execute("SET default_transaction_read_only = on")
         conn.execute("SET statement_timeout = '90s'")
         conn.execute("SET lock_timeout = '5s'")
