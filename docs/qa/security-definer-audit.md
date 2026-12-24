@@ -2,8 +2,12 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`)
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 verify_mcp_connection em 2026-12-26)
+## Baseline atual — 211 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +1 resumo do Fator X em 2026-12-24)
+
+O +1 de 2026-12-24 é `fator_x_resumo_institucional()` (`20261224190000_fator_x_resumo_institucional`): leitura para a
+aba Fatos do Fator X. DEFINER porque `anon` não lê `companies`, `customers` nem `config_regras_negocio`; devolve só 3
+totais e as 18 chaves fixas de `config_regras_negocio` (lista literal no corpo). `search_path = ''`, sem parâmetro, sem
+`auth.uid()`; `EXECUTE` para `anon`/`authenticated`/`service_role` por decisão do dono de expor esses totais à chave anon.
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 
@@ -339,6 +343,7 @@ Contrato verificado por `tests/rls/frontend_rpcs_authenticated.sql` (dono execut
 | `buyer_toggle_milestone(text, uuid, boolean, text)` | ✅ `public, pg_temp` | ❌ | `share_token` + `deal_rooms.user_id` | OK |
 | `submit_public_form(text, jsonb, jsonb, text, text)` | ✅ `public, pg_temp` | ❌ | `slug` + `forms.user_id` | OK |
 | `track_magnet_download(text, text, text, jsonb)` | ✅ `public, pg_temp` | ❌ | `slug` + `lead_magnets.user_id` | OK |
+| `fator_x_resumo_institucional()` | ✅ `''` | ❌ | nenhuma: sem parâmetro, só totais e lista fixa de chaves (decisão do dono, 2026-12-24) | OK |
 
 **Resultado**: nenhuma anomalia. Todas as funções expostas a `anon` derivam ownership do recurso público (token/slug) ou de parâmetro explícito, nunca de `auth.uid()` dentro do corpo DEFINER — padrão correto.
 
