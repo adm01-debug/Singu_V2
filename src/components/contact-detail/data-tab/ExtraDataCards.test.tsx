@@ -10,7 +10,7 @@ const contato = (extra: Record<string, unknown>) => extra as never;
 
 describe('cartao de responsavel do contato', () => {
   it('mostra o nome do responsavel quando o vinculo esta resolvido', () => {
-    render(<ContactOwnerCard contact={contato({ user_id: 'u1', assigned_by_name: 'Joana Prado' })} />);
+    render(<ContactOwnerCard contact={contato({ user_id: 'u1', assigned_by_id: 7, assigned_by_name: 'Joana Prado' })} />);
     expect(screen.getByText('Responsável pelo contato')).toBeVisible();
     expect(screen.getByText('Joana Prado')).toBeVisible();
   });
