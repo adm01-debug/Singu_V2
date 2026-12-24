@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/feedback';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAllTasks, useOverdueTasks, useCompleteTask, useReopenTask, Task } from '@/hooks/useTasks';
 import { useActionToast } from '@/hooks/useActionToast';
@@ -20,19 +21,24 @@ export default function Tarefas() {
   const [sortBy, setSortBy] = useState<'due_date' | 'priority' | 'created_at'>('due_date');
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 
-  const { data: allTasks, isLoading } = useAllTasks();
-  const { data: overdueTasks } = useOverdueTasks();
+  const todas = useAllTasks();
+  const atrasadas = useOverdueTasks();
+  const { data: allTasks } = todas;
+  const { data: overdueTasks } = atrasadas;
+  // Pausada = sem internet: também não há dado para mostrar.
+  const falhou = (q: typeof todas) => !q.data && (q.isError || q.isPaused);
   const completeTask = useCompleteTask();
   const reopenTask = useReopenTask();
   const { destructive } = useActionToast();
 
   const handleComplete = (id: string, title?: string) => {
-    completeTask.mutate(id);
-    destructive({
-      message: '✅ Tarefa concluída',
-      description: title,
-      onUndo: () => reopenTask.mutate(id),
-    });
+    completeTask.mutateAsync(id)
+      .then(() => destructive({
+        message: 'Tarefa concluída',
+        description: title,
+        onUndo: () => reopenTask.mutate(id),
+      }))
+      .catch(() => undefined); // o erro já é avisado por useCompleteTask
   };
 
   const categorizedTasks = useMemo(() => {
@@ -79,15 +85,15 @@ export default function Tarefas() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: 'Pendentes', value: stats.pending, icon: Clock, color: 'border-l-warning', iconColor: 'text-warning/30' },
-            { label: 'Atrasadas', value: stats.overdue, icon: AlertTriangle, color: 'border-l-destructive', iconColor: 'text-destructive/30' },
-            { label: 'Concluídas', value: stats.completed, icon: CheckCircle2, color: 'border-l-success', iconColor: 'text-success/30' },
-            { label: 'Total', value: stats.total, icon: CheckSquare, color: 'border-l-primary', iconColor: 'text-primary/30' },
+            { label: 'Pendentes', value: stats.pending, consulta: todas, icon: Clock, color: 'border-l-warning', iconColor: 'text-warning/30' },
+            { label: 'Atrasadas', value: stats.overdue, consulta: atrasadas, icon: AlertTriangle, color: 'border-l-destructive', iconColor: 'text-destructive/30' },
+            { label: 'Concluídas', value: stats.completed, consulta: todas, icon: CheckCircle2, color: 'border-l-success', iconColor: 'text-success/30' },
+            { label: 'Total', value: stats.total, consulta: todas, icon: CheckSquare, color: 'border-l-primary', iconColor: 'text-primary/30' },
           ].map(s => (
             <Card key={s.label} className={`border-l-4 ${s.color}`}>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
-                  <div><p className="text-[11px] text-muted-foreground uppercase tracking-wide">{s.label}</p><p className="text-2xl font-bold text-foreground">{isLoading ? '-' : s.value}</p></div>
+                  <div><p className="text-[11px] text-muted-foreground uppercase tracking-wide">{s.label}</p><p className="text-2xl font-bold text-foreground">{s.consulta.data ? s.value : '-'}</p></div>
                   <s.icon className={`h-8 w-8 ${s.iconColor}`} />
                 </div>
               </CardContent>
@@ -117,10 +123,12 @@ export default function Tarefas() {
             <TabsTrigger value="completed" className="gap-1.5"><CheckCircle2 className="h-3.5 w-3.5" />Concluídas</TabsTrigger>
           </TabsList>
 
-          {['pending', 'overdue', 'completed'].map(tab => (
+          {([['pending', todas], ['overdue', atrasadas], ['completed', todas]] as const).map(([tab, consulta]) => (
             <TabsContent key={tab} value={tab} className="mt-4">
-              {isLoading ? (
+              {consulta.isLoading ? (
                 <div className="space-y-3">{[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-20 rounded-lg" />)}</div>
+              ) : falhou(consulta) ? (
+                <ErrorState title="Não foi possível carregar as tarefas" retryLabel="Tentar de novo" onRetry={() => void consulta.refetch()} />
               ) : filteredTasks.length === 0 ? (
                 <Card><CardContent className="py-12 text-center"><CheckSquare className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" /><p className="text-sm text-muted-foreground">{searchTerm ? 'Nenhuma tarefa encontrada com esse termo' : tab === 'completed' ? 'Nenhuma tarefa concluída' : tab === 'overdue' ? 'Nenhuma tarefa atrasada! 🎉' : 'Nenhuma tarefa pendente'}</p></CardContent></Card>
               ) : (

@@ -11,11 +11,12 @@ import { RevOpsAlertList } from "@/components/revops/RevOpsAlertList";
 import { RevOpsPeriodSelector, getRange, type RevOpsPeriod } from "@/components/revops/RevOpsPeriodSelector";
 import { useRevOpsKPIs, useTriggerRevOpsSnapshot } from "@/hooks/useRevOps";
 import { RevOpsSnapshotHistory } from "@/components/revops/RevOpsSnapshotHistory";
+import { ErrorState } from "@/components/feedback/ErrorState";
 
 export default function RevOps() {
   const [period, setPeriod] = useState<RevOpsPeriod>("30d");
   const range = useMemo(() => getRange(period), [period]);
-  const { data: kpis, isLoading } = useRevOpsKPIs(range.start, range.end);
+  const { data: kpis, isLoading, isError, refetch } = useRevOpsKPIs(range.start, range.end);
   const { data: prevKpis } = useRevOpsKPIs(range.prevStart, range.prevEnd);
   const trigger = useTriggerRevOpsSnapshot();
 
@@ -56,7 +57,14 @@ export default function RevOps() {
         </TabsList>
 
         <TabsContent value="kpis" className="space-y-4">
-          {isLoading || !kpis ? (
+          {isError ? (
+            <ErrorState
+              type="server"
+              title="Não foi possível carregar os KPIs"
+              description="Os indicadores do período não vieram do servidor. Isso não apaga nenhum dado."
+              onRetry={() => void refetch()}
+            />
+          ) : isLoading || !kpis ? (
             <Skeleton className="h-32 w-full" />
           ) : (
             <KPIComparisonGrid kpis={kpis} prev={prevKpis} />
@@ -64,7 +72,14 @@ export default function RevOps() {
         </TabsContent>
 
         <TabsContent value="funnel">
-          {isLoading || !kpis ? (
+          {isError ? (
+            <ErrorState
+              type="server"
+              title="Não foi possível carregar o funil"
+              description="O funil depende dos KPIs do período, que não vieram do servidor."
+              onRetry={() => void refetch()}
+            />
+          ) : isLoading || !kpis ? (
             <Skeleton className="h-64 w-full" />
           ) : (
             <RevenueFunnelChart kpis={kpis} />

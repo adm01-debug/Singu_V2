@@ -58,7 +58,7 @@ export function usePendingTasks() {
         })) as Task[];
       } catch (e) {
         logger.warn('[Tasks] Fetch pending failed:', e);
-        return [] as Task[];
+        throw e;
       }
     },
     staleTime: 5 * 60 * 1000,
@@ -75,7 +75,7 @@ export function useOverdueTasks() {
         const { data, error } = await callExternalRpc<Task[]>('get_overdue_tasks', {});
         if (error) {
           logger.warn('[Tasks] get_overdue_tasks RPC failed:', error);
-          return [] as Task[];
+          throw error;
         }
         return (Array.isArray(data) ? data : []).map((t) => {
           const kind = t.task_type === 'reminder' ? 'Lembrete' : 'Follow-up';
@@ -89,7 +89,7 @@ export function useOverdueTasks() {
         }) as Task[];
       } catch (e) {
         logger.warn('[Tasks] Fetch overdue failed:', e);
-        return [] as Task[];
+        throw e;
       }
     },
     staleTime: 5 * 60 * 1000,
@@ -126,7 +126,7 @@ export function useAllTasks(statusFilter?: string) {
         return tasks;
       } catch (e) {
         logger.warn('[Tasks] Fetch all failed:', e);
-        return [] as Task[];
+        throw e;
       }
     },
     staleTime: 5 * 60 * 1000,
@@ -198,7 +198,7 @@ export function useContactTasks(contactId?: string) {
         return (Array.isArray(data) ? data : []) as Task[];
       } catch (e) {
         logger.warn('[Tasks] Fetch by contact failed:', e);
-        return [] as Task[];
+        throw e;
       }
     },
     staleTime: 60 * 1000,

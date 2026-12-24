@@ -2,7 +2,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 // bitrix-extract-companies v2-hardened
 // verify_jwt=false + x-cron-secret header (for scheduled extraction jobs)
-const B24_WEBHOOK = 'https://promobrindes.bitrix24.com.br/rest/1/qktexnqkkut3lji3/';
+// Webhook vem do ambiente (BITRIX_WEBHOOK_URL). Antes era uma constante com
+// o webhook de producao em texto claro, versionado no repo.
+const B24_WEBHOOK = Deno.env.get('BITRIX_WEBHOOK_URL') ?? '';
 const BATCH_SIZE = 50;
 const DELAY_MS = 600;
 function constantTimeEqual(a, b) {
@@ -55,6 +57,9 @@ async function fetchPage(titleFilter, start) {
       ID: 'ASC'
     }
   };
+  if (!B24_WEBHOOK) {
+    throw new Error('BITRIX_WEBHOOK_URL ausente: configure a env da edge antes de extrair empresas.');
+  }
   const resp = await fetch(`${B24_WEBHOOK}crm.company.list.json`, {
     method: 'POST',
     headers: {

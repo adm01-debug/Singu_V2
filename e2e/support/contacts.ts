@@ -29,8 +29,14 @@ export async function openContactsTable(page: Page): Promise<void> {
 }
 
 export async function requireContactRows(page: Page): Promise<void> {
-  // openContactsTable ja esperou a lista: aqui basta contar as linhas (a tabela
-  // so existe quando o layout e Tabela) e pular quando nao ha massa de dados.
+  // O campo de busca aparece antes da primeira página de contatos chegar
+  // (medido: 0 linhas aos 2,1s, 1 linha aos 2,4s). Contar na hora pulava a
+  // jornada mesmo com massa de dados; espera a primeira linha antes de pular.
   const rows = page.locator('tbody tr');
-  test.skip((await rows.count()) === 0, 'Usuário E2E sem contatos; a jornada exige massa de dados');
+  const temLinhas = await rows
+    .first()
+    .waitFor({ state: 'visible', timeout: 15_000 })
+    .then(() => true)
+    .catch(() => false);
+  test.skip(!temLinhas, 'Usuário E2E sem contatos; a jornada exige massa de dados');
 }

@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/feedback';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Mail, MessageSquare, Phone, CheckSquare, Bell,
   AlertTriangle, ArrowRight, Trophy, Filter,
@@ -60,9 +61,9 @@ function channelFromInteractionType(t: string | null): InboxItem['channel'] {
 
 function Inbox() {
   usePageTitle('Inbox');
-  const { interactions, loading: loadingInter } = useInteractions();
-  const { data: overdue = [], isLoading: loadingOverdue } = useOverdueTasks();
-  const { data: pending = [], isLoading: loadingPending } = usePendingTasks();
+  const { interactions, loading: loadingInter, error: erroInter, fetchInteractions } = useInteractions();
+  const { data: overdue = [], isLoading: loadingOverdue, isError: erroOverdue, isPaused: pausouOverdue, refetch: refetchOverdue } = useOverdueTasks();
+  const { data: pending = [], isLoading: loadingPending, isError: erroPending, isPaused: pausouPending, refetch: refetchPending } = usePendingTasks();
   const completeTask = useCompleteTask();
   const reopenTask = useReopenTask();
   const { destructive } = useActionToast();
@@ -147,20 +148,34 @@ function Inbox() {
   const selected = items.find((i) => i.id === selectedId) ?? items[0] ?? null;
 
   const handleCompleteTask = (taskId: string) => {
-    completeTask.mutate(taskId);
     setSelectedId(null);
-    destructive({
-      message: 'Tarefa concluída! 🎉',
-      onUndo: () => reopenTask.mutate(taskId),
-    });
+    completeTask.mutateAsync(taskId)
+      .then(() => destructive({
+        message: 'Tarefa concluída',
+        onUndo: () => reopenTask.mutate(taskId),
+      }))
+      .catch(() => undefined); // o erro já é avisado por useCompleteTask
   };
 
-  const isInboxZero = !loading && items.length === 0;
+  // Pausada = sem internet: a busca não terminou, então não dá para dizer que está em dia.
+  const falhou = !!erroInter || erroOverdue || erroPending || pausouOverdue || pausouPending;
+  const tentarDeNovo = () => {
+    if (erroInter) void fetchInteractions();
+    if (erroOverdue || pausouOverdue) void refetchOverdue();
+    if (erroPending || pausouPending) void refetchPending();
+  };
+  const semNada = !loading && items.length === 0;
+  const isInboxZero = semNada && !falhou;
+  const subtitulo = loading
+    ? 'Carregando…'
+    : semNada && falhou
+      ? 'Não foi possível carregar'
+      : `${items.length} item${items.length === 1 ? '' : 's'} pendente${items.length === 1 ? '' : 's'}`;
 
   return (
     <>
       <SEOHead title="Inbox" description="Caixa unificada de prioridades, follow-ups e tarefas" />
-      <Header title="Inbox" subtitle={loading ? 'Carregando…' : `${items.length} item${items.length === 1 ? '' : 's'} pendente${items.length === 1 ? '' : 's'}`} hideBack />
+      <Header title="Inbox" subtitle={subtitulo} hideBack />
 
       <div className="px-4 md:px-6 pb-6 space-y-3">
         {/* Filtros por canal */}
@@ -183,8 +198,19 @@ function Inbox() {
           ))}
         </div>
 
+        {!loading && falhou && !semNada && (
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <span>Parte das pendências não carregou.</span>
+            <Button type="button" variant="outline" size="sm" onClick={tentarDeNovo}>Tentar de novo</Button>
+          </div>
+        )}
+
         {isInboxZero ? (
           <InboxZero />
+        ) : semNada ? (
+          <Card>
+            <ErrorState title="Não foi possível carregar suas pendências" retryLabel="Tentar de novo" onRetry={tentarDeNovo} />
+          </Card>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,380px)_1fr] gap-3">
             {/* Lista */}

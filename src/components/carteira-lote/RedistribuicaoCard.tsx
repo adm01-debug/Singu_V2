@@ -9,6 +9,7 @@ import { InlineEmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ConfirmacaoDialog } from '@/components/carteira-lote/ConfirmacaoDialog';
+import { EmpresasSemDonoCard } from '@/components/carteira-lote/EmpresasSemDonoCard';
 import {
   FRASE_REDISTRIBUIR,
   LIMITE_DESTINOS_REDISTRIBUICAO,
@@ -155,6 +156,7 @@ function RedistribuirMinhaCarteira() {
 export function RedistribuicaoCard() {
   return (
     <div className="space-y-4">
+      <EmpresasSemDonoCard />
       <AnaliseRebalanceamento />
       <RedistribuirMinhaCarteira />
     </div>

@@ -11,6 +11,13 @@
 --   * anon e authenticated nao executam a funcao de trigger.
 BEGIN;
 
+-- Fixture: o trigger gate_dominio_signup recusa e-mail fora da lista (fail-closed).
+INSERT INTO public.config_regras_negocio (chave, valor)
+VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'example.test')
+ON CONFLICT (chave) DO UPDATE
+  SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'example.test'),
+      updated_at = now();
+
 DO $teste$
 DECLARE
   v_dono uuid;
@@ -38,12 +45,18 @@ DECLARE
   v_enc_antes int;
   v_enc_depois int;
 BEGIN
-  SELECT id INTO v_dono FROM public.profiles WHERE is_active IS TRUE ORDER BY created_at ASC NULLS LAST LIMIT 1;
-  SELECT id INTO v_outro FROM public.profiles WHERE id <> v_dono ORDER BY id LIMIT 1;
-  IF v_dono IS NULL OR v_outro IS NULL THEN
-    RAISE NOTICE 'SKIP: este banco nao tem dois perfis';
-    RETURN;
-  END IF;
+  -- A4-016: contacts/interactions/companies/deals recusam user_id de conta inexistente
+  -- (trigger user_id_existente). Os dois donos da prova nascem com conta em auth.users,
+  -- como nas demais provas (carteira_visibilidade_vendedor.sql).
+  v_dono := gen_random_uuid();
+  v_outro := gen_random_uuid();
+  INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+    (v_dono, 'mark044-dono-' || v_dono || '@example.test', '{}'::jsonb),
+    (v_outro, 'mark044-outro-' || v_outro || '@example.test', '{}'::jsonb);
+  INSERT INTO public.profiles (id, email, is_active)
+  VALUES (v_dono, 'mark044-dono-' || v_dono || '@example.test', true),
+         (v_outro, 'mark044-outro-' || v_outro || '@example.test', true)
+  ON CONFLICT (id) DO UPDATE SET is_active = true;
 
   INSERT INTO public.nurturing_workflows (user_id, name, trigger_type, is_active)
   VALUES (v_dono, 'Prova MARK-044', 'manual', true) RETURNING id INTO v_wf;
