@@ -24,9 +24,11 @@ export async function requireCronSecretOrAdmin(
 }
 
 /**
- * isAdmin — consulta public.has_role com service_role (a RPC é SECURITY DEFINER
- * e lê user_roles, que o próprio usuário não enxerga inteiro). Falha de rede ou
- * de RPC devolve false: na dúvida, nega.
+ * isAdmin — consulta public.has_role_interno com service_role. has_role é
+ * SECURITY INVOKER e só responde sobre o dono do JWT: sob service_role não há
+ * claim `sub`, auth.uid() é NULL e ela devolve false para qualquer alvo.
+ * has_role_interno é SECURITY DEFINER, tem o ramo para auth.uid() NULL e
+ * responde sobre o alvo. Falha de rede ou de RPC devolve false: na dúvida, nega.
  */
 export async function isAdmin(userId: string): Promise<boolean> {
   const url = Deno.env.get("SUPABASE_URL");
@@ -41,14 +43,14 @@ export async function isAdmin(userId: string): Promise<boolean> {
     const admin = createClient(url, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     });
-    const { data, error } = await admin.rpc("has_role", { _user_id: userId, _role: "admin" });
+    const { data, error } = await admin.rpc("has_role_interno", { _user_id: userId, _role: "admin" });
     if (error) {
-      console.error("admin-guard: has_role falhou:", error.message);
+      console.error("admin-guard: has_role_interno falhou:", error.message);
       return false;
     }
     return data === true;
   } catch (e) {
-    console.error("admin-guard: erro inesperado em has_role:", e instanceof Error ? e.message : String(e));
+    console.error("admin-guard: erro inesperado em has_role_interno:", e instanceof Error ? e.message : String(e));
     return false;
   }
 }

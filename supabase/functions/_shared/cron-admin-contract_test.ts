@@ -2,6 +2,29 @@ import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.t
 
 const USUARIO = "77777777-7777-4777-8777-777777777777";
 
+/** `sub` no token do chamador. A chave service_role nao e JWT de usuario: nao tem `sub`. */
+function temSub(req: Request): boolean {
+  const payload = (req.headers.get("authorization") ?? "").replace("Bearer ", "").split(".")[1];
+  if (!payload) return false;
+  try {
+    return typeof (JSON.parse(atob(payload)) as { sub?: unknown }).sub === "string";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * As duas RPCs de papel respondem como o banco responde de verdade (migration
+ * 20261204120000): `has_role` é SECURITY INVOKER e só fala sobre o dono do JWT — sem
+ * claim `sub` (service_role) auth.uid() é NULL e ela devolve false para qualquer alvo;
+ * `has_role_interno` é SECURITY DEFINER e responde sobre o alvo.
+ */
+function respostaDePapel(req: Request, pathname: string, administrador: boolean): Response | null {
+  if (pathname === "/rest/v1/rpc/has_role") return Response.json(temSub(req) && administrador);
+  if (pathname === "/rest/v1/rpc/has_role_interno") return Response.json(administrador);
+  return null;
+}
+
 async function startHandler(
   name: string,
   handler: (req: Request) => Response | Promise<Response>,
@@ -46,7 +69,8 @@ Deno.test("fila de validacao recusa JWT comum e aceita cron e admin", async () =
     const url = new URL(req.url);
     caminhos.push(url.pathname);
     if (url.pathname === "/auth/v1/user") return Response.json({ id: USUARIO });
-    if (url.pathname === "/rest/v1/rpc/has_role") return Response.json(administrador);
+    const papel = respostaDePapel(req, url.pathname, administrador);
+    if (papel) return papel;
     if (url.pathname === "/rest/v1/rpc/claim_validation_batch") return Response.json([]);
     return new Response(null, { status: 404 });
   });
@@ -75,7 +99,8 @@ Deno.test("smart-notify recusa JWT comum no lote e aceita cron", async () => {
     const url = new URL(req.url);
     caminhos.push(url.pathname);
     if (url.pathname === "/auth/v1/user") return Response.json({ id: USUARIO });
-    if (url.pathname === "/rest/v1/rpc/has_role") return Response.json(administrador);
+    const papel = respostaDePapel(req, url.pathname, administrador);
+    if (papel) return papel;
     return new Response("[]", { status: 200, headers: { "Content-Type": "application/json", "Content-Range": "0-0/0" } });
   });
   try {
