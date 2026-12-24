@@ -93,6 +93,11 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      cleaned.interests_array = data.interests_array;
      cleaned.hobbies = data.hobbies;
      
+     // `source` e o enum data_source no banco. Valor fora do enum derruba o INSERT
+     // inteiro (invalid input value for enum data_source), entao um dado legado
+     // importado nao pode voltar para o banco nem ser limpo ao abrir a edicao.
+     if (!ORIGENS_VALIDAS.includes(cleaned.source as ContactFormData['source'])) cleaned.source = null;
+
      const gravou = await onSubmit(cleaned);
      // Limpa o rascunho só quando o registro foi de fato persistido (PD-8.1):
      // falha mantém o conteúdo para a próxima abertura do formulário.
