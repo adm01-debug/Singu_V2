@@ -40,7 +40,7 @@ const EventoSchema = z.object({
   summary: z.string().max(10_000).optional().nullable(),
   user_id: z.string().uuid().optional().nullable(),
   agent_extension: z.string().max(20).optional()
-};
+});
 
 function normalizaTelefone(bruto: string): string {
   let d = bruto.replace(/\D/g, "");
