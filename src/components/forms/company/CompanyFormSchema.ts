@@ -82,7 +82,6 @@ export const companySchema = z.object({
   central_id: z.string().trim().max(50).optional().or(z.literal('')),
   singular_id: z.string().trim().max(50).optional().or(z.literal('')),
   confederacao_id: z.string().trim().max(50).optional().or(z.literal('')),
-  bitrix_company_id: z.coerce.number().optional().or(z.literal(0)),
   merge_notes: z.string().trim().max(2000).optional().or(z.literal('')),
   // Composite fields for unified creation
   phones: z.array(companyPhoneSchema).optional(),

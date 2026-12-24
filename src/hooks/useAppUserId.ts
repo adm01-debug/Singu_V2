@@ -3,37 +3,61 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 
 /**
- * Resolve o `users.id` (inteiro, tabela sincronizada com o Bitrix) do usuário
- * autenticado no Supabase Auth (uuid), pela ponte `profiles.bitrix_user_id`.
+ * Resolve o `users.id` (inteiro) do usuário autenticado no Supabase Auth (uuid).
  *
  * As RPCs do rodízio (`rodizio_bloquear_cliente`, `rodizio_aprovar_bloqueio`,
  * `rodizio_reverter_execucao`, etc.) esperam um `*_id` inteiro referenciando
  * `users.id` — não o uuid do `auth.users`.
  *
- * Não resolver por e-mail em `users`: (1) `users` só tem policy de SELECT para
- * admin, então para os demais a query volta vazia e o hook devolveria null sem
- * erro; (2) o e-mail do Bitrix nem sempre é o e-mail de login (comercial02@ é o
- * Henrique, `users.id` 17, com e-mail diferente) — a ponte acerta esse caso.
+ * A resolução é pelo e-mail do login, que é a fonte da verdade da equipe
+ * (`users` é a lista de colaboradores internos). A coluna legada
+ * `profiles.bitrix_user_id` só é consultada como fallback, para o caso em que o
+ * e-mail do app diverge do e-mail cadastrado em `users` (ex.: `comercial02@`
+ * é o Henrique, cadastrado como `henrique.silva@`). Assim o sistema continua
+ * funcionando se a coluna legada for removida, e continua acertando o caso
+ * divergente enquanto ela existir.
  *
- * Quem ainda não tem a ponte preenchida devolve null, e aí os parâmetros
- * `*_por_id` vão como null: a maioria das RPCs tem `default null`;
- * `rodizio_bloquear_cliente` exige `p_solicitado_por_id` e falha com mensagem
- * clara para o usuário.
+ * `users` tem SELECT liberado para `authenticated` (26 linhas de equipe), então
+ * a busca por e-mail funciona para qualquer usuário logado; `profiles` tem
+ * SELECT do próprio registro. Um e-mail ambíguo (case-insensitive) prefere o
+ * registro ativo.
  */
 export function useAppUserId() {
   const { user } = useAuth();
+  const email = user?.email ?? null;
 
   return useQuery({
-    queryKey: ['app-user-id', user?.id],
+    queryKey: ['app-user-id', user?.id, email],
     queryFn: async (): Promise<number | null> => {
       if (!user?.id) return null;
+
+      if (email) {
+        const { data: porEmail } = await supabase
+          .from('users')
+          .select('id')
+          .ilike('email', email)
+          .eq('is_active', true)
+          .limit(1)
+          .maybeSingle();
+        if (porEmail && typeof porEmail.id === 'number') return porEmail.id;
+
+        // e-mail inativo ainda identifica a pessoa (histórico de carteira)
+        const { data: inativo } = await supabase
+          .from('users')
+          .select('id')
+          .ilike('email', email)
+          .limit(1)
+          .maybeSingle();
+        if (inativo && typeof inativo.id === 'number') return inativo.id;
+      }
+
+      // Fallback legado: vínculo gravado na migração do Bitrix.
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', user.id)
         .maybeSingle();
       if (error) return null;
-      // types.ts ainda não tem bitrix_user_id (coluna criada no t209).
       const bitrixUserId = (data as Record<string, unknown> | null)?.bitrix_user_id;
       return typeof bitrixUserId === 'number' ? bitrixUserId : null;
     },

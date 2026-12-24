@@ -96,7 +96,6 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
       central_id: getCompanyField(c, 'central_id'),
       singular_id: getCompanyField(c, 'singular_id'),
       confederacao_id: getCompanyField(c, 'confederacao_id'),
-      bitrix_company_id: (c?.bitrix_company_id as number) ?? 0,
       merge_notes: getCompanyField(c, 'merge_notes'),
     },
   });
@@ -109,7 +108,7 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
     for (const [key, value] of Object.entries(data)) {
       if (value === '' || value === undefined) {
         cleaned[key] = null;
-      } else if ((key === 'capital_social' || key === 'bitrix_company_id') && (value === 0 || value === null)) {
+      } else if (key === 'capital_social' && (value === 0 || value === null)) {
         cleaned[key] = null;
       } else {
         cleaned[key] = value;
