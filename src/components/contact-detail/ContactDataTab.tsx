@@ -16,7 +16,7 @@ import { CadencePreferencesCard } from './data-tab/CadencePreferencesCard';
 import { TimeHeatmapCard } from './data-tab/TimeHeatmapCard';
 import { SocialMediaExternalCard } from './data-tab/SocialMediaExternalCard';
 import { ContactEnrichedCard } from './data-tab/ContactEnrichedCard';
-import { ExtraDataCard, BitrixIntegrationCard } from './data-tab/ExtraDataCards';
+import { ExtraDataCard, ContactOwnerCard } from './data-tab/ExtraDataCards';
 import { ConsentAuditCard } from './data-tab/ConsentAuditCard';
 import { CompartilharContatoCard } from './data-tab/CompartilharContatoCard';
 import { HistoricoDeAlteracoesCard } from './data-tab/HistoricoDeAlteracoesCard';
@@ -165,7 +165,7 @@ export function ContactDataTab({ contact }: Props) {
         <SocialMediaExternalCard contactId={contact.id} />
         <ContactEnrichedCard contactId={contact.id} />
         <ExtraDataCard contact={contact} />
-        <BitrixIntegrationCard contact={contact} />
+        <ContactOwnerCard contact={contact} />
         <ConsentAuditCard contactId={contact.id} />
         {/* Escritor de user_contacts_link: a tabela existia com RLS, CHECK e UNIQUE e nenhum
             byte de codigo. O cartao avisa que a liberacao em producao ainda esta pendente. */}
