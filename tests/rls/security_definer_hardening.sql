@@ -105,12 +105,19 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+<<<<<<< HEAD
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
 
   IF total <> 208 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+=======
+  RAISE NOTICE 'DEFINER total = % (baseline 207).', total;
+
+  IF total <> 207 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 207; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+>>>>>>> 2ad05e94c (fix(rls): declara has_permission nas allowlists de SECURITY DEFINER)
   END IF;
 
   RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
