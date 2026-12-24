@@ -130,5 +130,24 @@ SELECT COALESCE(NULLIF(btrim(concat_ws(' ', p.first_name, p.last_name)), ''),
    AND btrim(p.email) <> ''
    AND NOT EXISTS (SELECT 1 FROM public.users u WHERE lower(u.email) = lower(p.email));
 
+-- 3b. Quem entrou desde 2026-05-17 tem login no Auth e perfil, mas ha conta que nem o perfil tem
+-- (a criacao falhou e ninguem percebeu). Conferido em producao: 10 logins do Auth sem linha em
+-- public.users, entre eles cad01@ e comercial02/08/09@. Sem esta parte eles continuariam de fora do
+-- rodizio e da carteira. auth.users so e legivel daqui porque a migration roda como postgres.
+INSERT INTO public.users (name, email, is_active, is_vendedor, is_sdr)
+SELECT COALESCE(NULLIF(btrim(concat_ws(' ', a.raw_user_meta_data ->> 'first_name',
+                                          a.raw_user_meta_data ->> 'last_name')), ''),
+                split_part(a.email, '@', 1)),
+       a.email,
+       EXISTS (SELECT 1 FROM public.user_roles r
+                WHERE r.user_id = a.id AND r.role = 'salesperson'),
+       EXISTS (SELECT 1 FROM public.user_roles r
+                WHERE r.user_id = a.id AND r.role = 'salesperson'),
+       false
+  FROM auth.users a
+ WHERE a.email IS NOT NULL
+   AND btrim(a.email) <> ''
+   AND NOT EXISTS (SELECT 1 FROM public.users u WHERE lower(u.email) = lower(a.email));
+
 COMMENT ON COLUMN public.users.id IS
   'Identidade propria desde 20261224090000 (era o id do Bitrix24). Sequencia acima do maior id historico.';
