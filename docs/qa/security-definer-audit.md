@@ -2,7 +2,7 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 208 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22)
+## Baseline atual — 211 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +2 has_permission em 2026-12-22, +1 alerta de WhatsApp negativo em 2026-12-22, +1 verify_mcp_connection em 2026-12-21)
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 

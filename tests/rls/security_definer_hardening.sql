@@ -114,14 +114,14 @@ BEGIN
   --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado,
   --   EXECUTE revogado de PUBLIC/anon/authenticated.
   -- Baseline conferido em 2026-12-24 aplicando todas as migrations pendentes em producao
-  -- dentro de transacao com ROLLBACK: 203 atuais + 7 criadas = 210.
-  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
+  -- dentro de transacao com ROLLBACK: 203 atuais + 8 criadas = 211 (conferido com todas as migrations de main + #986 + #999).
+  RAISE NOTICE 'DEFINER total = % (baseline 211).', total;
 
-  IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 210; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 211 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 211; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 211/211 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
