@@ -1,0 +1,4608 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "pasta": "supabase/functions",
+ "total": 122,
+ "verify_jwt_false": [
+  "auto-rebatch-behavioral",
+  "auto-regen-behavioral-profiles",
+  "automation-runner",
+  "check-health-alerts",
+  "check-notifications",
+  "client-notifications",
+  "coop003-executor",
+  "coop004-pacs-report",
+  "cs-health-recalc",
+  "deal-room-buyer-view",
+  "dual-write-proxy",
+  "eventos-despachante",
+  "eventos-inbox",
+  "evolution-webhook",
+  "forecast-snapshot-cron",
+  "form-submit-handler",
+  "generate-behavioral-profile",
+  "get-signature",
+  "incoming-webhook",
+  "intent-pixel-snippet",
+  "intent-tracker",
+  "lead-score-cron",
+  "lux-webhook",
+  "mcp-server",
+  "mql-evaluator",
+  "nurturing-runner",
+  "process-behavioral-regen-queue",
+  "process-evolution-dlq",
+  "process-webhook-dlq",
+  "relatorios-agendados",
+  "retry-behavioral-profile",
+  "revops-snapshot-builder",
+  "send-sms-campaign",
+  "send-survey",
+  "sequence-processor",
+  "sequence-track",
+  "smart-notify",
+  "social-events-detector",
+  "submit-signature",
+  "sync-product-catalog",
+  "sync-social-interests",
+  "system-health",
+  "template-success-notifications",
+  "validation-queue-worker",
+  "weekly-digest",
+  "zapp-messages-sync"
+ ],
+ "shared": [
+  "supabase/functions/_shared/abm-scoring.ts",
+  "supabase/functions/_shared/abm-scoring_test.ts",
+  "supabase/functions/_shared/access-gate_test.ts",
+  "supabase/functions/_shared/admin-guard.ts",
+  "supabase/functions/_shared/admin-guard_test.ts",
+  "supabase/functions/_shared/ai-gateway-budget_test.ts",
+  "supabase/functions/_shared/ai-tool-json.ts",
+  "supabase/functions/_shared/ai-tool-json_test.ts",
+  "supabase/functions/_shared/aiGatewayBudget.ts",
+  "supabase/functions/_shared/aiGatewayLogger.ts",
+  "supabase/functions/_shared/auth.ts",
+  "supabase/functions/_shared/auth_test.ts",
+  "supabase/functions/_shared/automation-runner.ts",
+  "supabase/functions/_shared/automation-runner_test.ts",
+  "supabase/functions/_shared/automation.ts",
+  "supabase/functions/_shared/automation_test.ts",
+  "supabase/functions/_shared/behavioral-generation-mock.ts",
+  "supabase/functions/_shared/behavioral-retry-contract_test.ts",
+  "supabase/functions/_shared/best-effort-write.ts",
+  "supabase/functions/_shared/best-effort-write_test.ts",
+  "supabase/functions/_shared/carteira-admin-schema.ts",
+  "supabase/functions/_shared/carteira-admin-schema_test.ts",
+  "supabase/functions/_shared/consent-log.ts",
+  "supabase/functions/_shared/consent-log_test.ts",
+  "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
+  "supabase/functions/_shared/cron-admin-contract_test.ts",
+  "supabase/functions/_shared/edge-test-harness.ts",
+  "supabase/functions/_shared/edge-types-contract_test.ts",
+  "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
+  "supabase/functions/_shared/email-verify.ts",
+  "supabase/functions/_shared/email-verify_test.ts",
+  "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
+  "supabase/functions/_shared/evolution-dlq-contract_test.ts",
+  "supabase/functions/_shared/evolution-ownership-contract_test.ts",
+  "supabase/functions/_shared/fetch-utils.ts",
+  "supabase/functions/_shared/fetch-utils_test.ts",
+  "supabase/functions/_shared/insert-payload_test.ts",
+  "supabase/functions/_shared/integration-flags.ts",
+  "supabase/functions/_shared/integration-flags_test.ts",
+  "supabase/functions/_shared/lead-score-contract.ts",
+  "supabase/functions/_shared/lead-score-cron-contract_test.ts",
+  "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
+  "supabase/functions/_shared/nlp/perfil-nlp.ts",
+  "supabase/functions/_shared/notification-delivery.ts",
+  "supabase/functions/_shared/notification-delivery_test.ts",
+  "supabase/functions/_shared/pagination.ts",
+  "supabase/functions/_shared/pagination_test.ts",
+  "supabase/functions/_shared/preferencias-de-entrega.ts",
+  "supabase/functions/_shared/preferencias-de-entrega_test.ts",
+  "supabase/functions/_shared/promo-tarefas/api.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+  "supabase/functions/_shared/promo-tarefas/banco.ts",
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.ts",
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+  "supabase/functions/_shared/promo-tarefas/envelope.ts",
+  "supabase/functions/_shared/promo-tarefas/eventos.ts",
+  "supabase/functions/_shared/promo-tarefas/http.ts",
+  "supabase/functions/_shared/promo-tarefas/inbox.ts",
+  "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+  "supabase/functions/_shared/push.ts",
+  "supabase/functions/_shared/push_test.ts",
+  "supabase/functions/_shared/query-telemetry.ts",
+  "supabase/functions/_shared/queue-claim.test.ts",
+  "supabase/functions/_shared/queue-claim.ts",
+  "supabase/functions/_shared/rate-limit.ts",
+  "supabase/functions/_shared/rate-limit_test.ts",
+  "supabase/functions/_shared/resend.ts",
+  "supabase/functions/_shared/safe-http.ts",
+  "supabase/functions/_shared/safe-http_test.ts",
+  "supabase/functions/_shared/sdk-runtime-contract_test.ts",
+  "supabase/functions/_shared/search-filter-unaccent_test.ts",
+  "supabase/functions/_shared/search-filter.ts",
+  "supabase/functions/_shared/select-projection.ts",
+  "supabase/functions/_shared/select-projection_test.ts",
+  "supabase/functions/_shared/sequence-contract_test.ts",
+  "supabase/functions/_shared/sistema-admin-schema.ts",
+  "supabase/functions/_shared/sistema-admin-schema_test.ts",
+  "supabase/functions/_shared/system-health-contract_test.ts",
+  "supabase/functions/_shared/tenant-guard.ts",
+  "supabase/functions/_shared/tenant-guard_test.ts",
+  "supabase/functions/_shared/tracing.ts",
+  "supabase/functions/_shared/upsert-parcial.ts",
+  "supabase/functions/_shared/upsert-parcial_test.ts",
+  "supabase/functions/_shared/validate.ts",
+  "supabase/functions/_shared/validate_test.ts",
+  "supabase/functions/_shared/validation-contract_test.ts",
+  "supabase/functions/_shared/validation-lease-contract_test.ts",
+  "supabase/functions/_shared/validation-owner.ts",
+  "supabase/functions/_shared/version-guard.ts",
+  "supabase/functions/_shared/version-guard_test.ts",
+  "supabase/functions/_shared/webhook-dlq-contract_test.ts",
+  "supabase/functions/_shared/webhook-signature.ts",
+  "supabase/functions/_shared/webhook-signature_test.ts",
+  "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+  "supabase/functions/_shared/whatsapp-channel.ts",
+  "supabase/functions/_shared/whatsapp-channel_test.ts",
+  "supabase/functions/_shared/write-error.ts",
+  "supabase/functions/_shared/write-error_test.ts"
+ ],
+ "edges": [
+  {
+   "nome": "abm-account-scorer",
+   "entrada": "supabase/functions/abm-account-scorer/index.ts",
+   "arquivos": 2,
+   "linhas": 260,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "abm_accounts",
+    "abm_buying_committee",
+    "deals",
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "tracing.ts",
+    "upsert-parcial.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useABM.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "abm-whitespace-analyzer",
+   "entrada": "supabase/functions/abm-whitespace-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 188,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "abm_accounts",
+    "abm_buying_committee",
+    "abm_whitespace_opportunities"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useABM.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ai-assistant",
+   "entrada": "supabase/functions/ai-assistant/index.ts",
+   "arquivos": 1,
+   "linhas": 207,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "ai_chat_messages",
+    "ai_chat_threads",
+    "companies",
+    "contacts"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAiAssistant.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ai-email-refine",
+   "entrada": "supabase/functions/ai-email-refine/index.ts",
+   "arquivos": 1,
+   "linhas": 110,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEmailRefine.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ai-suggest-mapping",
+   "entrada": "supabase/functions/ai-suggest-mapping/index.ts",
+   "arquivos": 1,
+   "linhas": 169,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/conexoes/IncomingWebhookFormDialog.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ai-writing-assistant",
+   "entrada": "supabase/functions/ai-writing-assistant/index.ts",
+   "arquivos": 1,
+   "linhas": 329,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/nlp/copywriting/CopywritingAiGeneratorTab.tsx",
+    "src/hooks/useAIWritingAssistant.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ask-crm",
+   "entrada": "supabase/functions/ask-crm/index.ts",
+   "arquivos": 3,
+   "linhas": 437,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "user_roles"
+   ],
+   "rpcs": [
+    "execute_readonly_query"
+   ],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "aiGatewayBudget.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAskCrm.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "attribution-calculator",
+   "entrada": "supabase/functions/attribution-calculator/index.ts",
+   "arquivos": 1,
+   "linhas": 63,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [
+    "compute_attribution"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "tracing.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "audit-analytics",
+   "entrada": "supabase/functions/audit-analytics/index.ts",
+   "arquivos": 1,
+   "linhas": 85,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "audit_log"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "pagination.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAuditAnalytics.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "auto-rebatch-behavioral",
+   "entrada": "supabase/functions/auto-rebatch-behavioral/index.ts",
+   "arquivos": 1,
+   "linhas": 174,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_insight_feedback",
+    "contact_analytical_profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "generate-behavioral-profile"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "auto-regen-behavioral-profiles",
+   "entrada": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
+   "arquivos": 1,
+   "linhas": 195,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_profile_regen_queue",
+    "system_alerts"
+   ],
+   "rpcs": [
+    "claim_behavioral_profile_sla_batch"
+   ],
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "generate-behavioral-profile"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "automation-runner",
+   "entrada": "supabase/functions/automation-runner/index.ts",
+   "arquivos": 1,
+   "linhas": 264,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "automation_rules",
+    "contacts",
+    "tasks"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "automation-runner.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAutomationRules.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "bulk-revalidate",
+   "entrada": "supabase/functions/bulk-revalidate/index.ts",
+   "arquivos": 1,
+   "linhas": 206,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "validation_queue"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBulkRevalidate.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "carteira-admin",
+   "entrada": "supabase/functions/carteira-admin/index.ts",
+   "arquivos": 1,
+   "linhas": 79,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "carteira-admin-schema.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useCarteiraAdmin.ts",
+    "src/hooks/useRodizioOndas.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "check-health-alerts",
+   "entrada": "supabase/functions/check-health-alerts/index.ts",
+   "arquivos": 4,
+   "linhas": 868,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST"
+   ],
+   "tabelas": [
+    "contacts",
+    "health_alert_settings",
+    "health_alerts",
+    "interactions",
+    "notifications",
+    "profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-push-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "edge-test-harness.ts",
+    "pagination.ts",
+    "resend.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useHealthAlerts.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "check-notifications",
+   "entrada": "supabase/functions/check-notifications/index.ts",
+   "arquivos": 1,
+   "linhas": 227,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_relatives",
+    "contacts",
+    "insights",
+    "interactions",
+    "life_events"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-push-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "clear-must-reset-flag",
+   "entrada": "supabase/functions/clear-must-reset-flag/index.ts",
+   "arquivos": 1,
+   "linhas": 88,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "migration_password_reset_log"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [
+    "src/pages/ResetPassword.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "client-notifications",
+   "entrada": "supabase/functions/client-notifications/index.ts",
+   "arquivos": 1,
+   "linhas": 271,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alerts",
+    "contacts",
+    "interactions",
+    "life_events",
+    "purchase_history"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "comissoes-gestao",
+   "entrada": "supabase/functions/comissoes-gestao/index.ts",
+   "arquivos": 1,
+   "linhas": 132,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "commissions",
+    "deals",
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useComissoesGestao.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "connection-anomaly-detector",
+   "entrada": "supabase/functions/connection-anomaly-detector/index.ts",
+   "arquivos": 1,
+   "linhas": 206,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "connection_anomalies",
+    "incoming_webhook_logs",
+    "incoming_webhooks"
+   ],
+   "rpcs": [],
+   "env": [
+    "CRON_SECRET",
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useConnectionAnomalies.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "connection-introspect",
+   "entrada": "supabase/functions/connection-introspect/index.ts",
+   "arquivos": 1,
+   "linhas": 147,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "connection_configs",
+    "information_schema.columns",
+    "information_schema.tables"
+   ],
+   "rpcs": [
+    "has_role_interno"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/conexoes/SchemaDiscoveryCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "connection-tester",
+   "entrada": "supabase/functions/connection-tester/index.ts",
+   "arquivos": 2,
+   "linhas": 349,
+   "verify_jwt": true,
+   "metodos": [
+    "GET"
+   ],
+   "tabelas": [
+    "connection_configs",
+    "connection_test_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "HOME",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts",
+    "safe-http.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useConnections.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "conversation-analyzer",
+   "entrada": "supabase/functions/conversation-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 366,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "conversation_analyses",
+    "conversation_topics_catalog",
+    "interactions",
+    "reframing_analysis",
+    "suggested_life_events"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/useConversationIntel.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "conversation-coaching-digest",
+   "entrada": "supabase/functions/conversation-coaching-digest/index.ts",
+   "arquivos": 1,
+   "linhas": 93,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "conversation_analyses"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useConversationIntel.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "conversational-search",
+   "entrada": "supabase/functions/conversational-search/index.ts",
+   "arquivos": 1,
+   "linhas": 249,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "conversational_search_cache"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useConversationalSearch.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "coop003-executor",
+   "entrada": "supabase/functions/coop003-executor/index.ts",
+   "arquivos": 1,
+   "linhas": 71,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "coop003_exec"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "coop004-pacs-report",
+   "entrada": "supabase/functions/coop004-pacs-report/index.ts",
+   "arquivos": 1,
+   "linhas": 64,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "companies"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "crm-automation-monitor",
+   "entrada": "supabase/functions/crm-automation-monitor/index.ts",
+   "arquivos": 1,
+   "linhas": 85,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "contacts",
+    "crm_automation_logs"
+   ],
+   "rpcs": [
+    "calculate_relationship_metrics_for_contact"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "evolution-webhook"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "cs-health-recalc",
+   "entrada": "supabase/functions/cs-health-recalc/index.ts",
+   "arquivos": 1,
+   "linhas": 123,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alerts",
+    "cs_accounts",
+    "cs_health_signals"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "upsert-parcial.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "deal-room-buyer-view",
+   "entrada": "supabase/functions/deal-room-buyer-view/index.ts",
+   "arquivos": 1,
+   "linhas": 42,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "record_buyer_view"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDealRooms.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "deal-room-health",
+   "entrada": "supabase/functions/deal-room-health/index.ts",
+   "arquivos": 1,
+   "linhas": 105,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "deal_room_milestones",
+    "deal_room_stakeholders",
+    "deal_rooms"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDealRooms.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "deal-room-share",
+   "entrada": "supabase/functions/deal-room-share/index.ts",
+   "arquivos": 1,
+   "linhas": 63,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "deal_rooms"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDealRooms.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "demand-forecast",
+   "entrada": "supabase/functions/demand-forecast/index.ts",
+   "arquivos": 1,
+   "linhas": 137,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "ai-tool-json.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBIAdvanced.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "detect-churn-risk",
+   "entrada": "supabase/functions/detect-churn-risk/index.ts",
+   "arquivos": 1,
+   "linhas": 199,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "churn_risk_scores",
+    "contacts",
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useChurnRisk.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "detect-new-device",
+   "entrada": "supabase/functions/detect-new-device/index.ts",
+   "arquivos": 1,
+   "linhas": 91,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "device_login_notifications",
+    "user_known_devices"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "disc-analyzer",
+   "entrada": "supabase/functions/disc-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 320,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "disc_analysis_history",
+    "disc_communication_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/useDISCAutoAnalysis.ts",
+    "src/hooks/useInteractions.ts"
+   ],
+   "chamada_por_edges": [
+    "evolution-webhook",
+    "zapp-messages-sync"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "dual-write-proxy",
+   "entrada": "supabase/functions/dual-write-proxy/index.ts",
+   "arquivos": 1,
+   "linhas": 97,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "feature_flags"
+   ],
+   "rpcs": [],
+   "env": [
+    "DUAL_WRITE_TABLES",
+    "LEGACY_SERVICE_ROLE_KEY",
+    "LEGACY_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "elevenlabs-scribe-token",
+   "entrada": "supabase/functions/elevenlabs-scribe-token/index.ts",
+   "arquivos": 1,
+   "linhas": 50,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "ELEVENLABS_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.elevenlabs.io"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useVoiceAgent.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "elevenlabs-tts",
+   "entrada": "supabase/functions/elevenlabs-tts/index.ts",
+   "arquivos": 1,
+   "linhas": 90,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "ELEVENLABS_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.elevenlabs.io"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/VoiceAITestPanel.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "email-finder",
+   "entrada": "supabase/functions/email-finder/index.ts",
+   "arquivos": 1,
+   "linhas": 98,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "email_finder_results"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "email-verify.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEnrichmentSuite.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "email-pipeline-health",
+   "entrada": "supabase/functions/email-pipeline-health/index.ts",
+   "arquivos": 1,
+   "linhas": 154,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "EXTERNAL_SUPABASE_ANON_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_DB_URL",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "external-data"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEmailPipelineHealth.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "email-thread-summary",
+   "entrada": "supabase/functions/email-thread-summary/index.ts",
+   "arquivos": 1,
+   "linhas": 216,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "email_thread_summaries",
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEmailThreadSummary.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "email-verifier",
+   "entrada": "supabase/functions/email-verifier/index.ts",
+   "arquivos": 1,
+   "linhas": 70,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "email_verifications"
+   ],
+   "rpcs": [
+    "complete_validation_queue_item"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "email-verify.ts",
+    "rate-limit.ts",
+    "validation-owner.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "enrich-contacts",
+   "entrada": "supabase/functions/enrich-contacts/index.ts",
+   "arquivos": 1,
+   "linhas": 196,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "env": [
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "enrichlayer-linkedin",
+   "entrada": "supabase/functions/enrichlayer-linkedin/index.ts",
+   "arquivos": 1,
+   "linhas": 188,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "social_profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "ENRICHLAYER_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "enrichlayer.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "integration-flags.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEnrichSocialProfiles.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "error-budget",
+   "entrada": "supabase/functions/error-budget/index.ts",
+   "arquivos": 1,
+   "linhas": 199,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "system_alerts",
+    "system_health_snapshots"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useErrorBudget.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "eventos-despachante",
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 26,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "eventos-inbox",
+   "entrada": "supabase/functions/eventos-inbox/index.ts",
+   "arquivos": 1,
+   "linhas": 34,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_EVENTOS_CONTRATO",
+    "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "envelope.ts",
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/barramento/RotasBarramento.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "evolution-api",
+   "entrada": "supabase/functions/evolution-api/index.ts",
+   "arquivos": 1,
+   "linhas": 432,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [
+    "has_role_interno"
+   ],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "integration-flags.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "send-survey"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "evolution-webhook",
+   "entrada": "supabase/functions/evolution-webhook/index.ts",
+   "arquivos": 7,
+   "linhas": 905,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "call_logs",
+    "contacts",
+    "evolution_webhook_dlq",
+    "interactions",
+    "whatsapp_ingestion_logs",
+    "whatsapp_instances",
+    "whatsapp_messages"
+   ],
+   "rpcs": [],
+   "env": [
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "crm-automation-monitor",
+    "disc-analyzer",
+    "nlp-analyzer",
+    "social-behavior-analyzer",
+    "voice-to-text"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "consent-log.ts",
+    "integration-flags.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "external-data",
+   "entrada": "supabase/functions/external-data/index.ts",
+   "arquivos": 10,
+   "linhas": 1621,
+   "verify_jwt": true,
+   "metodos": [
+    "DELETE",
+    "GET",
+    "PATCH",
+    "POST"
+   ],
+   "tabelas": [
+    "external_data_audit_log",
+    "query_telemetry"
+   ],
+   "rpcs": [
+    "has_role_interno",
+    "soft_delete_company"
+   ],
+   "env": [
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TEST_USER_JWT",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "edge-test-harness.ts",
+    "fetch-utils.ts",
+    "query-telemetry.ts",
+    "rate-limit.ts",
+    "search-filter.ts",
+    "select-projection.ts",
+    "tenant-guard.ts",
+    "tracing.ts",
+    "version-guard.ts",
+    "write-error.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/externalData.ts",
+    "src/pages/AdminFieldMapping.tsx",
+    "src/pages/DocsPage.tsx"
+   ],
+   "chamada_por_edges": [
+    "email-pipeline-health"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "ficha360-conversation-summary",
+   "entrada": "supabase/functions/ficha360-conversation-summary/index.ts",
+   "arquivos": 1,
+   "linhas": 250,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "ficha360_conversation_summaries"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useFicha360ConversationSummary.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "firecrawl-scrape",
+   "entrada": "supabase/functions/firecrawl-scrape/index.ts",
+   "arquivos": 1,
+   "linhas": 78,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "FIRECRAWL_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.firecrawl.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "integration-flags.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "forecast-analyzer",
+   "entrada": "supabase/functions/forecast-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 193,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "deal_forecasts",
+    "forecast_quota_settings"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useForecasting.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "forecast-narrative",
+   "entrada": "supabase/functions/forecast-narrative/index.ts",
+   "arquivos": 1,
+   "linhas": 82,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "deal_forecasts",
+    "forecast_periods"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useForecasting.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "forecast-snapshot-cron",
+   "entrada": "supabase/functions/forecast-snapshot-cron/index.ts",
+   "arquivos": 1,
+   "linhas": 72,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "deal_forecasts",
+    "forecast_periods",
+    "forecast_snapshots"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "form-submit-handler",
+   "entrada": "supabase/functions/form-submit-handler/index.ts",
+   "arquivos": 1,
+   "linhas": 77,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "submit_public_form"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/PublicForm.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "generate-behavioral-profile",
+   "entrada": "supabase/functions/generate-behavioral-profile/index.ts",
+   "arquivos": 1,
+   "linhas": 278,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_insight_feedback",
+    "call_logs",
+    "contacts",
+    "interactions",
+    "whatsapp_messages"
+   ],
+   "rpcs": [
+    "save_behavioral_profile_if_fresh"
+   ],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBehavioralProfile.ts"
+   ],
+   "chamada_por_edges": [
+    "auto-rebatch-behavioral",
+    "auto-regen-behavioral-profiles",
+    "process-behavioral-regen-queue",
+    "retry-behavioral-profile"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "generate-insights",
+   "entrada": "supabase/functions/generate-insights/index.ts",
+   "arquivos": 1,
+   "linhas": 221,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "insights"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/Insights.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "generate-offer-suggestions",
+   "entrada": "supabase/functions/generate-offer-suggestions/index.ts",
+   "arquivos": 2,
+   "linhas": 559,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "contact_analytical_profiles",
+    "contacts",
+    "interactions",
+    "offer_suggestions",
+    "products",
+    "purchase_history",
+    "social_behavior_analysis",
+    "social_insights"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSocialIntelligence.ts"
+   ],
+   "chamada_por_edges": [
+    "sync-social-interests"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "get-signature",
+   "entrada": "supabase/functions/get-signature/index.ts",
+   "arquivos": 1,
+   "linhas": 107,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "document_signatures",
+    "document_views"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "health",
+   "entrada": "supabase/functions/health/index.ts",
+   "arquivos": 2,
+   "linhas": 149,
+   "verify_jwt": true,
+   "metodos": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "companies",
+    "profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/AdminDashboard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "health-aggregate",
+   "entrada": "supabase/functions/health-aggregate/index.ts",
+   "arquivos": 1,
+   "linhas": 229,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alerts",
+    "companies",
+    "connection_configs",
+    "connection_test_logs",
+    "email_logs",
+    "incoming_webhook_logs",
+    "profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "ELEVENLABS_API_KEY",
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.elevenlabs.io"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "incoming-webhook",
+   "entrada": "supabase/functions/incoming-webhook/index.ts",
+   "arquivos": 2,
+   "linhas": 947,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "incoming_webhook_dlq",
+    "incoming_webhook_logs",
+    "incoming_webhook_nonces",
+    "incoming_webhooks"
+   ],
+   "rpcs": [
+    "has_role_interno",
+    "increment_webhook_quota"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "app.exemplo.com",
+    "outro.exemplo.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "edge-test-harness.ts",
+    "rate-limit.ts",
+    "tracing.ts",
+    "webhook-signature.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/conexoes/WebhookReplayButton.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "intent-aggregator",
+   "entrada": "supabase/functions/intent-aggregator/index.ts",
+   "arquivos": 1,
+   "linhas": 212,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "intent_scores",
+    "intent_signals"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useIntent.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "intent-pixel-snippet",
+   "entrada": "supabase/functions/intent-pixel-snippet/index.ts",
+   "arquivos": 3,
+   "linhas": 88,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "intent-tracker"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/intent/PixelSetupCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "intent-tracker",
+   "entrada": "supabase/functions/intent-tracker/index.ts",
+   "arquivos": 1,
+   "linhas": 166,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "contacts",
+    "intent_signals",
+    "intent_tracking_pixels"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "intent-pixel-snippet"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "lead-score-cron",
+   "entrada": "supabase/functions/lead-score-cron/index.ts",
+   "arquivos": 1,
+   "linhas": 81,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "interactions",
+    "lead_score_recompute_queue"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lead-scorer"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "lead-score-threshold-runner",
+   "entrada": "supabase/functions/lead-score-threshold-runner/index.ts",
+   "arquivos": 1,
+   "linhas": 316,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "alerts",
+    "contacts",
+    "lead_score_threshold_automations",
+    "lead_score_threshold_log",
+    "tasks"
+   ],
+   "rpcs": [
+    "enroll_lead_score_contact"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "safe-http.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "lead-scorer"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "lead-scorer",
+   "entrada": "supabase/functions/lead-scorer/index.ts",
+   "arquivos": 1,
+   "linhas": 489,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "contacts",
+    "intent_signals",
+    "interactions",
+    "lead_score_config",
+    "lead_score_recompute_queue",
+    "lead_score_rules",
+    "lead_score_thresholds",
+    "lead_scores"
+   ],
+   "rpcs": [
+    "seed_lead_score_defaults"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lead-score-threshold-runner"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "lead-score-contract.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useLeadScoring.ts"
+   ],
+   "chamada_por_edges": [
+    "lead-score-cron"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "lux-trigger",
+   "entrada": "supabase/functions/lux-trigger/index.ts",
+   "arquivos": 1,
+   "linhas": 209,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "lux_intelligence",
+    "lux_webhook_config"
+   ],
+   "rpcs": [],
+   "env": [
+    "LUX_WEBHOOK_SECRET",
+    "N8N_LUX_WEBHOOK_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lux-webhook"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "safe-http.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useLuxIntelligence.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "lux-webhook",
+   "entrada": "supabase/functions/lux-webhook/index.ts",
+   "arquivos": 1,
+   "linhas": 144,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "lux_intelligence"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "lux-trigger"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "mcp-server",
+   "entrada": "supabase/functions/mcp-server/index.ts",
+   "arquivos": 3,
+   "linhas": 1366,
+   "verify_jwt": false,
+   "metodos": [
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST"
+   ],
+   "tabelas": [
+    "companies",
+    "connection_configs",
+    "contacts",
+    "deals",
+    "intent_scores",
+    "interactions",
+    "mcp_tool_calls"
+   ],
+   "rpcs": [],
+   "env": [
+    "HOME",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "edge-test-harness.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "meeting-summary",
+   "entrada": "supabase/functions/meeting-summary/index.ts",
+   "arquivos": 1,
+   "linhas": 244,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "interactions",
+    "meeting_summaries"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useMeetingSummary.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "mql-evaluator",
+   "entrada": "supabase/functions/mql-evaluator/index.ts",
+   "arquivos": 1,
+   "linhas": 131,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "lead_scores",
+    "mql_classifications",
+    "mql_criteria"
+   ],
+   "rpcs": [
+    "evaluate_mql"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "next-best-action",
+   "entrada": "supabase/functions/next-best-action/index.ts",
+   "arquivos": 1,
+   "linhas": 176,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "contact_analytical_profiles",
+    "contact_next_actions",
+    "contacts",
+    "interactions",
+    "neuro_behavioral_history",
+    "whatsapp_messages"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useNextBestAction.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "nlp-analyzer",
+   "entrada": "supabase/functions/nlp-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 329,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "emotional_states_history",
+    "interactions",
+    "metaprogram_analysis",
+    "vak_analysis_history"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "perfil-nlp.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/useNLPAutoAnalysis.ts"
+   ],
+   "chamada_por_edges": [
+    "evolution-webhook",
+    "whatsapp-import"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "nurturing-runner",
+   "entrada": "supabase/functions/nurturing-runner/index.ts",
+   "arquivos": 2,
+   "linhas": 545,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_phones",
+    "contacts",
+    "interactions",
+    "nurturing_executions",
+    "nurturing_workflows",
+    "tasks"
+   ],
+   "rpcs": [
+    "increment_workflow_completed"
+   ],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "best-effort-write.ts",
+    "integration-flags.ts",
+    "queue-claim.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useNurturingExecutions.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "objection-context-summary",
+   "entrada": "supabase/functions/objection-context-summary/index.ts",
+   "arquivos": 1,
+   "linhas": 224,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "objection-handler",
+   "entrada": "supabase/functions/objection-handler/index.ts",
+   "arquivos": 1,
+   "linhas": 196,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_behavior",
+    "contact_objection_scripts",
+    "contact_personality",
+    "contacts",
+    "crm_objection_intelligence"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "ai-tool-json.ts",
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/nlp/copywriting/CopywritingObjectionTab.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "phone-validator",
+   "entrada": "supabase/functions/phone-validator/index.ts",
+   "arquivos": 1,
+   "linhas": 115,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "phone_validations"
+   ],
+   "rpcs": [
+    "complete_validation_queue_item"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validation-owner.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "playbook-generator",
+   "entrada": "supabase/functions/playbook-generator/index.ts",
+   "arquivos": 1,
+   "linhas": 159,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "sales_playbooks"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "ai-tool-json.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/usePlaybooks.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "playbook-recommender",
+   "entrada": "supabase/functions/playbook-recommender/index.ts",
+   "arquivos": 1,
+   "linhas": 141,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "battle_cards",
+    "sales_playbooks"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/usePlaybooks.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "process-behavioral-regen-queue",
+   "entrada": "supabase/functions/process-behavioral-regen-queue/index.ts",
+   "arquivos": 1,
+   "linhas": 115,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_profile_regen_queue"
+   ],
+   "rpcs": [
+    "claim_regen_batch"
+   ],
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "generate-behavioral-profile"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "process-evolution-dlq",
+   "entrada": "supabase/functions/process-evolution-dlq/index.ts",
+   "arquivos": 1,
+   "linhas": 162,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "evolution_webhook_dlq"
+   ],
+   "rpcs": [
+    "claim_evolution_webhook_dlq_batch"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "process-webhook-dlq",
+   "entrada": "supabase/functions/process-webhook-dlq/index.ts",
+   "arquivos": 3,
+   "linhas": 266,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "incoming_webhook_dlq",
+    "incoming_webhooks"
+   ],
+   "rpcs": [
+    "claim_webhook_dlq_batch"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWebhookDlq.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "relatorios-agendados",
+   "entrada": "supabase/functions/relatorios-agendados/index.ts",
+   "arquivos": 1,
+   "linhas": 120,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "custom_reports"
+   ],
+   "rpcs": [
+    "run_custom_report"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "retry-behavioral-profile",
+   "entrada": "supabase/functions/retry-behavioral-profile/index.ts",
+   "arquivos": 1,
+   "linhas": 135,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_profile_regen_queue"
+   ],
+   "rpcs": [
+    "claim_behavioral_profile_retry",
+    "has_role_interno"
+   ],
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "generate-behavioral-profile"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/admin/BehavioralRegenAudit.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "revops-snapshot-builder",
+   "entrada": "supabase/functions/revops-snapshot-builder/index.ts",
+   "arquivos": 1,
+   "linhas": 196,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "deal_forecasts",
+    "mql_classifications",
+    "revops_alerts",
+    "revops_snapshots"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "pagination.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useRevOps.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "rfm-analyzer",
+   "entrada": "supabase/functions/rfm-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 340,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "interactions",
+    "purchase_history"
+   ],
+   "rpcs": [
+    "persist_rfm_analysis"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "semantic-search",
+   "entrada": "supabase/functions/semantic-search/index.ts",
+   "arquivos": 1,
+   "linhas": 238,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "semantic_search_cache"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSemanticSearch.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-push-notification",
+   "entrada": "supabase/functions/send-push-notification/index.ts",
+   "arquivos": 1,
+   "linhas": 148,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "notification_preferences",
+    "notifications",
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "preferencias-de-entrega.ts",
+    "push.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "check-health-alerts",
+    "check-notifications",
+    "template-success-notifications"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-signature-email",
+   "entrada": "supabase/functions/send-signature-email/index.ts",
+   "arquivos": 1,
+   "linhas": 116,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "document_signatures"
+   ],
+   "rpcs": [],
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "singu-v2.vercel.app"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDocumentTemplates.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-sms-campaign",
+   "entrada": "supabase/functions/send-sms-campaign/index.ts",
+   "arquivos": 3,
+   "linhas": 406,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "sms_campaign_recipients",
+    "sms_campaigns",
+    "sms_opt_outs"
+   ],
+   "rpcs": [],
+   "env": [
+    "LOVABLE_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TWILIO_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "connector-gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "upsert-parcial.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSmsCampaigns.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-survey",
+   "entrada": "supabase/functions/send-survey/index.ts",
+   "arquivos": 1,
+   "linhas": 198,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "contacts",
+    "csat_surveys",
+    "whatsapp_instances"
+   ],
+   "rpcs": [],
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "evolution-api"
+   ],
+   "hosts_externos": [
+    "singu-v2.vercel.app"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-transactional-email",
+   "entrada": "supabase/functions/send-transactional-email/index.ts",
+   "arquivos": 1,
+   "linhas": 91,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY",
+    "RESEND_FROM",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "sequence-track"
+   ],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "sequence-processor",
+   "entrada": "supabase/functions/sequence-processor/index.ts",
+   "arquivos": 1,
+   "linhas": 646,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "attribution_touchpoints",
+    "contacts",
+    "sequence_email_reservations",
+    "sequence_enrollments",
+    "sequence_events",
+    "sequence_send_log",
+    "sequence_steps",
+    "sequences"
+   ],
+   "rpcs": [
+    "complete_sequence_email_delivery",
+    "release_sequence_email_send",
+    "reserve_sequence_email_send"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "queue-claim.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSequenceProcessor.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sequence-track",
+   "entrada": "supabase/functions/sequence-track/index.ts",
+   "arquivos": 1,
+   "linhas": 99,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "sequence_events",
+    "sequence_send_log"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "send-transactional-email"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sistema-admin",
+   "entrada": "supabase/functions/sistema-admin/index.ts",
+   "arquivos": 1,
+   "linhas": 78,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "rate-limit.ts",
+    "sistema-admin-schema.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "smart-notify",
+   "entrada": "supabase/functions/smart-notify/index.ts",
+   "arquivos": 3,
+   "linhas": 573,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST",
+    "PUT"
+   ],
+   "tabelas": [
+    "contact_automation_settings",
+    "contact_next_actions",
+    "notification_logs",
+    "profiles",
+    "smart_notifications",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "edge.example.test",
+    "function.example.test",
+    "provider.example.test",
+    "supabase.example.test"
+   ],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "notification-delivery.ts",
+    "whatsapp-channel.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSmartNotifications.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "smart-reminders",
+   "entrada": "supabase/functions/smart-reminders/index.ts",
+   "arquivos": 1,
+   "linhas": 387,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_automation_settings",
+    "contact_next_actions",
+    "contacts",
+    "interactions",
+    "life_events"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSmartReminders.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "social-behavior-analyzer",
+   "entrada": "supabase/functions/social-behavior-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 176,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_analytical_profiles",
+    "contacts",
+    "interactions",
+    "social_behavior_analysis",
+    "social_profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "evolution-webhook"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "social-events-detector",
+   "entrada": "supabase/functions/social-events-detector/index.ts",
+   "arquivos": 1,
+   "linhas": 392,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "notifications",
+    "social_life_events",
+    "social_profiles",
+    "social_scraping_schedule"
+   ],
+   "rpcs": [],
+   "env": [
+    "FIRECRAWL_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.firecrawl.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEnrichSocialProfiles.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "social-profile-scraper",
+   "entrada": "supabase/functions/social-profile-scraper/index.ts",
+   "arquivos": 1,
+   "linhas": 292,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "social_life_events",
+    "social_profiles",
+    "social_scraping_schedule",
+    "suggested_rapport_intel"
+   ],
+   "rpcs": [],
+   "env": [
+    "FIRECRAWL_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.firecrawl.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/ficha-360/DadosPessoaisCard.tsx",
+    "src/hooks/useEnrichSocialProfiles.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "submit-signature",
+   "entrada": "supabase/functions/submit-signature/index.ts",
+   "arquivos": 1,
+   "linhas": 124,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "document_signatures"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "suggest-next-action",
+   "entrada": "supabase/functions/suggest-next-action/index.ts",
+   "arquivos": 1,
+   "linhas": 253,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contact_predictive_roadmap",
+    "contacts",
+    "interactions"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "sync-product-catalog",
+   "entrada": "supabase/functions/sync-product-catalog/index.ts",
+   "arquivos": 1,
+   "linhas": 210,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "products"
+   ],
+   "rpcs": [],
+   "env": [
+    "ERP_SUPABASE_SERVICE_ROLE_KEY",
+    "ERP_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sync-social-interests",
+   "entrada": "supabase/functions/sync-social-interests/index.ts",
+   "arquivos": 3,
+   "linhas": 362,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "interactions",
+    "psychographic_audit_log",
+    "social_behavior_analysis",
+    "social_sync_queue"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "generate-offer-suggestions"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "edge-test-harness.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/commercial/useSocialSync.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "system-health",
+   "entrada": "supabase/functions/system-health/index.ts",
+   "arquivos": 1,
+   "linhas": 249,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alerts",
+    "companies",
+    "connection_configs",
+    "connection_test_logs",
+    "email_logs",
+    "incoming_webhook_logs",
+    "profiles",
+    "system_health_snapshots"
+   ],
+   "rpcs": [],
+   "env": [
+    "ELEVENLABS_API_KEY",
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.elevenlabs.io"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SystemHealthWidget.tsx",
+    "src/pages/StatusPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "template-success-notifications",
+   "entrada": "supabase/functions/template-success-notifications/index.ts",
+   "arquivos": 2,
+   "linhas": 303,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alerts",
+    "contacts",
+    "favorite_templates",
+    "profiles",
+    "push_subscriptions",
+    "trigger_usage_history"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-push-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "edge-test-harness.ts",
+    "fetch-utils.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useTemplateNotifications.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "territory-optimization",
+   "entrada": "supabase/functions/territory-optimization/index.ts",
+   "arquivos": 1,
+   "linhas": 358,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "sales_team_members"
+   ],
+   "rpcs": [
+    "get_territories",
+    "get_territory_performance"
+   ],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useTerritoryOptimization.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "validate-access",
+   "entrada": "supabase/functions/validate-access/index.ts",
+   "arquivos": 3,
+   "linhas": 259,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "access_blocked_log",
+    "access_security_settings",
+    "geo_allowed_countries",
+    "ip_whitelist"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "validation-queue-worker",
+   "entrada": "supabase/functions/validation-queue-worker/index.ts",
+   "arquivos": 1,
+   "linhas": 119,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "validation_queue"
+   ],
+   "rpcs": [
+    "claim_validation_batch"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useValidationQueue.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "visual-search",
+   "entrada": "supabase/functions/visual-search/index.ts",
+   "arquivos": 1,
+   "linhas": 207,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "search_products_semantic"
+   ],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "ai-tool-json.ts",
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/search/VisualSearchButton.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "voice-agent",
+   "entrada": "supabase/functions/voice-agent/index.ts",
+   "arquivos": 1,
+   "linhas": 191,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/VoiceAITestPanel.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "voice-ai-health",
+   "entrada": "supabase/functions/voice-ai-health/index.ts",
+   "arquivos": 1,
+   "linhas": 166,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "ELEVENLABS_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev",
+    "api.elevenlabs.io"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useVoiceAIHealth.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "voice-to-text",
+   "entrada": "supabase/functions/voice-to-text/index.ts",
+   "arquivos": 1,
+   "linhas": 160,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "interactions",
+    "whatsapp_messages"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/VoiceAITestPanel.tsx",
+    "src/components/voice/VoiceInput.tsx"
+   ],
+   "chamada_por_edges": [
+    "evolution-webhook"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "weekly-digest",
+   "entrada": "supabase/functions/weekly-digest/index.ts",
+   "arquivos": 1,
+   "linhas": 412,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "interactions",
+    "profiles",
+    "weekly_report_settings",
+    "weekly_reports"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts",
+    "resend.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWeeklyReport.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "whatsapp-import",
+   "entrada": "supabase/functions/whatsapp-import/index.ts",
+   "arquivos": 2,
+   "linhas": 293,
+   "verify_jwt": true,
+   "metodos": [
+    "GET",
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "whatsapp_ingestion_logs",
+    "whatsapp_messages",
+    "whatsapp_transcriptions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "nlp-analyzer"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "edge-test-harness.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "win-loss-analyzer",
+   "entrada": "supabase/functions/win-loss-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 220,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "win_loss_insights",
+    "win_loss_records"
+   ],
+   "rpcs": [],
+   "env": [
+    "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "best-effort-write.ts",
+    "fetch-utils.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWinLoss.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "win-loss-record-deal",
+   "entrada": "supabase/functions/win-loss-record-deal/index.ts",
+   "arquivos": 1,
+   "linhas": 98,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "win_loss_records"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWinLoss.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "zapp-messages-sync",
+   "entrada": "supabase/functions/zapp-messages-sync/index.ts",
+   "arquivos": 4,
+   "linhas": 387,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "messages",
+    "whatsapp_sync_cursor"
+   ],
+   "rpcs": [
+    "ingest_zapp_whatsapp_messages",
+    "triagem_pendentes",
+    "triagem_registrar",
+    "zapp_disc_concluir",
+    "zapp_disc_pendentes"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_WEB_SERVICE_ROLE_KEY",
+    "ZAPP_WEB_SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "disc-analyzer"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  }
+ ],
+ "chamadas_sem_pasta": [
+  "external-send-message",
+  "qualquer"
+ ]
+}

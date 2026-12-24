@@ -1,0 +1,391 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "nos": 2568,
+ "arestas": 11221,
+ "hubs": [
+  {
+   "arquivo": "src/components/ui/card.tsx",
+   "importado_por": 746
+  },
+  {
+   "arquivo": "src/components/ui/button.tsx",
+   "importado_por": 723
+  },
+  {
+   "arquivo": "src/components/ui/badge.tsx",
+   "importado_por": 663
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 441
+  },
+  {
+   "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 432
+  },
+  {
+   "arquivo": "src/lib/utils.ts",
+   "importado_por": 424
+  },
+  {
+   "arquivo": "src/components/ui/input.tsx",
+   "importado_por": 315
+  },
+  {
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 306
+  },
+  {
+   "arquivo": "src/components/ui/label.tsx",
+   "importado_por": 252
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 223
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 221
+  },
+  {
+   "arquivo": "src/lib/errorMessages.ts",
+   "importado_por": 156
+  },
+  {
+   "arquivo": "src/lib/externalData.ts",
+   "importado_por": 154
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 152
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 143
+  },
+  {
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 127
+  },
+  {
+   "arquivo": "src/types/index.ts",
+   "importado_por": 123
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 118
+  },
+  {
+   "arquivo": "src/components/ui/progress.tsx",
+   "importado_por": 116
+  },
+  {
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 115
+  },
+  {
+   "arquivo": "supabase/functions/_shared/rate-limit.ts",
+   "importado_por": 93
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 91
+  },
+  {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 82
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 70
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 58
+  },
+  {
+   "arquivo": "supabase/functions/_shared/fetch-utils.ts",
+   "importado_por": 57
+  },
+  {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 45
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 44
+  },
+  {
+   "arquivo": "src/hooks/useContacts.ts",
+   "importado_por": 44
+  },
+  {
+   "arquivo": "supabase/functions/_shared/validate.ts",
+   "importado_por": 41
+  },
+  {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 38
+  },
+  {
+   "arquivo": "src/components/ui/separator.tsx",
+   "importado_por": 38
+  },
+  {
+   "arquivo": "src/types/vak.ts",
+   "importado_por": 37
+  },
+  {
+   "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 36
+  },
+  {
+   "arquivo": "src/components/ui/popover.tsx",
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/lib/erroDeRegra.ts",
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/components/ui/external-data-card.tsx",
+   "importado_por": 33
+  },
+  {
+   "arquivo": "src/hooks/use-toast.ts",
+   "importado_por": 33
+  },
+  {
+   "arquivo": "supabase/functions/_shared/best-effort-write.ts",
+   "importado_por": 32
+  },
+  {
+   "arquivo": "src/hooks/useIsAdmin.ts",
+   "importado_por": 31
+  }
+ ],
+ "ciclos": {
+  "total": 5,
+  "maiores": [
+   {
+    "tamanho": 12,
+    "arquivos": [
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/navigation/PrefetchLink.tsx",
+     "src/pages/Analytics.tsx",
+     "src/pages/Calendario.tsx",
+     "src/pages/Configuracoes.tsx",
+     "src/pages/Contatos.tsx",
+     "src/pages/Empresas.tsx",
+     "src/pages/Insights.tsx",
+     "src/pages/Interacoes.tsx",
+     "src/pages/NLPAnalytics.tsx",
+     "src/pages/Network.tsx"
+    ]
+   },
+   {
+    "tamanho": 3,
+    "arquivos": [
+     "src/components/contacts/EvidenceDrillDownSheet.tsx",
+     "src/components/contacts/InsightFeedbackControls.tsx",
+     "src/hooks/useInsightFeedback.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/onboarding/OnboardingWizard.tsx",
+     "src/components/onboarding/steps/CompletionStep.tsx"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/hooks/usePipeline.ts",
+     "src/lib/dealClosing.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/pages/mapa/MapMarkerCluster.tsx",
+     "src/pages/mapa/companyPopup.ts"
+    ]
+   }
+  ]
+ },
+ "orfaos": [
+  "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+  "docs/arquivo/functions-prod-only/ai-compliance/index.ts",
+  "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts",
+  "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+  "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/context-optimizer/index.ts",
+  "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+  "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts",
+  "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+  "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
+  "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+  "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
+  "docs/arquivo/functions-prod-only/hf-toolbox/index.ts",
+  "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+  "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+  "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
+  "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts",
+  "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+  "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+  "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+  "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+  "docs/arquivo/functions-prod-only/sentence-similarity/index.ts",
+  "docs/arquivo/functions-prod-only/smart-model-router/index.ts",
+  "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+  "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+  "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+  "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
+  "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
+  "public/sw-push.js",
+  "supabase/functions/abm-account-scorer/desfecho-negocio_test.ts",
+  "supabase/functions/ask-crm/sql-guard_test.ts",
+  "supabase/functions/check-health-alerts/health_test.ts",
+  "supabase/functions/check-health-alerts/notificacao_test.ts",
+  "supabase/functions/connection-tester/index_test.ts",
+  "supabase/functions/external-data/actor-writes_test.ts",
+  "supabase/functions/external-data/cloudflare-fallback_test.ts",
+  "supabase/functions/external-data/optimistic-locking_test.ts",
+  "supabase/functions/external-data/telemetry_test.ts",
+  "supabase/functions/health/probe_test.ts",
+  "supabase/functions/incoming-webhook/index_test.ts",
+  "supabase/functions/intent-pixel-snippet/snippet_test.ts",
+  "supabase/functions/mcp-server/index_test.ts",
+  "supabase/functions/mcp-server/isolamento_test.ts",
+  "supabase/functions/nurturing-runner/pausa_test.ts",
+  "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
+  "supabase/functions/send-sms-campaign/recipients_test.ts",
+  "supabase/functions/smart-notify/notification_state_test.ts",
+  "supabase/functions/smart-notify/provider_config_test.ts",
+  "supabase/functions/sync-social-interests/posse_test.ts",
+  "supabase/functions/template-success-notifications/posse_test.ts",
+  "supabase/functions/validate-access/politica_test.ts",
+  "supabase/functions/whatsapp-import/nlp_trigger_test.ts",
+  "supabase/functions/zapp-messages-sync/mapear_test.ts",
+  "tmp_view_check.js"
+ ],
+ "modulos_mais_acoplados": [
+  {
+   "modulo": "hooks",
+   "depende_de": 17,
+   "importado_por": 135
+  },
+  {
+   "modulo": "components/ui",
+   "depende_de": 6,
+   "importado_por": 143
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 132,
+   "importado_por": 3
+  },
+  {
+   "modulo": "lib",
+   "depende_de": 7,
+   "importado_por": 111
+  },
+  {
+   "modulo": "integrations/supabase",
+   "depende_de": 1,
+   "importado_por": 43
+  },
+  {
+   "modulo": "components/contact-detail",
+   "depende_de": 25,
+   "importado_por": 4
+  },
+  {
+   "modulo": "types",
+   "depende_de": 0,
+   "importado_por": 29
+  },
+  {
+   "modulo": "components/dashboard",
+   "depende_de": 13,
+   "importado_por": 11
+  },
+  {
+   "modulo": "components/layout",
+   "depende_de": 18,
+   "importado_por": 3
+  },
+  {
+   "modulo": "app",
+   "depende_de": 20,
+   "importado_por": 0
+  },
+  {
+   "modulo": "components/admin",
+   "depende_de": 9,
+   "importado_por": 8
+  },
+  {
+   "modulo": "components/feedback",
+   "depende_de": 3,
+   "importado_por": 13
+  },
+  {
+   "modulo": "data",
+   "depende_de": 3,
+   "importado_por": 13
+  },
+  {
+   "modulo": "components/company-detail",
+   "depende_de": 13,
+   "importado_por": 2
+  },
+  {
+   "modulo": "pages/contatos",
+   "depende_de": 13,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/analytics",
+   "depende_de": 8,
+   "importado_por": 5
+  },
+  {
+   "modulo": "domain",
+   "depende_de": 3,
+   "importado_por": 10
+  },
+  {
+   "modulo": "pages/empresas",
+   "depende_de": 12,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/interactions",
+   "depende_de": 9,
+   "importado_por": 3
+  },
+  {
+   "modulo": "components/triggers",
+   "depende_de": 7,
+   "importado_por": 5
+  }
+ ],
+ "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
+}

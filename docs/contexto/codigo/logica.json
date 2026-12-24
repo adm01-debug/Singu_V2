@@ -1,0 +1,7091 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 223,
+ "por_camada": {
+  "config": 1,
+  "data": 47,
+  "domain": 9,
+  "integrations": 3,
+  "lib": 102,
+  "python": 56,
+  "store": 1,
+  "stores": 4
+ },
+ "arquivos": [
+  {
+   "arquivo": "scripts/_pgdocs_catalogo.py",
+   "camada": "python",
+   "exports": [
+    "_ascii",
+    "_ascii_preservando",
+    "cardinalidade",
+    "carregar_catalogo",
+    "chave_entidade",
+    "fatiar",
+    "fk_obrigatoria",
+    "fk_unica",
+    "legenda_adaptados",
+    "mermaid_palavra",
+    "mermaid_rotulo",
+    "tabelas",
+    "NomesMermaid"
+   ],
+   "linhas": 202,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "re",
+    "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/_pgdocs.py",
+   "camada": "python",
+   "exports": [
+    "_ambiente_da_url",
+    "_data_iso",
+    "_inteiro_positivo",
+    "_limpar_erro",
+    "_marcas",
+    "_secao_existente",
+    "ambiente_psql",
+    "bloco_codigo",
+    "consultar_json",
+    "criar_parser",
+    "destino_de",
+    "executar",
+    "executar_psql",
+    "linha_gerado",
+    "md_codigo",
+    "md_texto",
+    "montar_documento",
+    "publicar",
+    "ErroBanco",
+    "ErroUso"
+   ],
+   "linhas": 333,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "difflib",
+    "errno",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/_pgteste.py",
+   "camada": "python",
+   "exports": [
+    "_ambiente",
+    "criar_banco",
+    "motivo_indisponivel",
+    "psql",
+    "remover_banco",
+    "rodar"
+   ],
+   "linhas": 116,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "PGHOST"
+   ],
+   "externos": [
+    "__future__",
+    "os",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "sys",
+    "time"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/_sqlseguro.py",
+   "camada": "python",
+   "exports": [
+    "_ler",
+    "carregar",
+    "dividir",
+    "validar_leitura",
+    "Comando",
+    "SqlInvalido"
+   ],
+   "linhas": 189,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "dataclasses",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/atividades_bitrix_mapa.py",
+   "camada": "python",
+   "exports": [
+    "_arruma_espacos",
+    "_int",
+    "anexos",
+    "assunto",
+    "candidatos",
+    "comunicacoes",
+    "data",
+    "data_interacao",
+    "direcao",
+    "duracao_segundos",
+    "leads_da_atividade",
+    "texto_simples",
+    "tipo_canal",
+    "vincular",
+    "_Texto"
+   ],
+   "linhas": 251,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "datetime",
+    "html",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/bitrix_leitura.py",
+   "camada": "python",
+   "exports": [
+    "_com_cache",
+    "listar",
+    "listar_itens"
+   ],
+   "linhas": 62,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "importar_ficha_pessoal_bitrix",
+    "json",
+    "pathlib",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/bitrix_spas_ficha.py",
+   "camada": "python",
+   "exports": [
+    "a_preencher_empresa",
+    "bitrix_id",
+    "cnpj",
+    "data_br",
+    "dinheiro",
+    "endereco",
+    "falhou",
+    "ficha",
+    "fone_normalizado",
+    "limpo",
+    "rotulo_sem_codigo",
+    "so_digitos",
+    "unico"
+   ],
+   "linhas": 164,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "datetime",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_gravacao.py",
+   "camada": "python",
+   "exports": [
+    "_emails",
+    "_fones",
+    "_so_vazio",
+    "criar_contato",
+    "criar_empresa",
+    "data_contato",
+    "preencher_empresa",
+    "vincular_contato",
+    "vincular_empresa"
+   ],
+   "linhas": 125,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "psycopg"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_plano.py",
+   "camada": "python",
+   "exports": [
+    "carregar_singu",
+    "ler",
+    "ler_apagados",
+    "nova_empresa",
+    "planejar_contatos",
+    "planejar_empresas",
+    "valor_fiscal",
+    "Plano"
+   ],
+   "linhas": 322,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "cadastro_bitrix_regras",
+    "collections",
+    "datetime",
+    "importar_ficha_pessoal_bitrix",
+    "json",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_regras.py",
+   "camada": "python",
+   "exports": [
+    "_dv",
+    "celular",
+    "classifica_contato",
+    "classifica_empresa",
+    "cnpj_da_empresa",
+    "cnpj_valido",
+    "comparavel",
+    "cpf_valido",
+    "digitos",
+    "divergencia",
+    "email",
+    "email_generico",
+    "formata_cnpj",
+    "inteiro",
+    "meios_contato",
+    "multicampo",
+    "nome_contato",
+    "requisito_principal",
+    "resolve_duplicata",
+    "telefone",
+    "texto"
+   ],
+   "linhas": 205,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "re",
+    "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/gravar_ligar_leads.py",
+   "camada": "python",
+   "exports": [
+    "_vivo",
+    "aplicar_plano",
+    "criar_contato",
+    "ligar_lead"
+   ],
+   "linhas": 132,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "datetime",
+    "gravar_empresas_novas",
+    "json",
+    "pathlib",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/ia_leads_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "_lead_cols",
+    "atividades_por_lead",
+    "carregar",
+    "conectar",
+    "contar_atividades",
+    "contar_tokens",
+    "log",
+    "main",
+    "prefixo_em_cache",
+    "receita_cnpjs",
+    "relatorio",
+    "saidas",
+    "simular",
+    "tokens_cache"
+   ],
+   "linhas": 450,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "anthropic",
+    "argparse",
+    "atividades_bitrix_mapa",
+    "collections",
+    "contextlib",
+    "conversas_empresas",
+    "criar_empresas_conversas",
+    "empresas_novas",
+    "google",
+    "ia_conversas",
+    "ia_leads_regras",
+    "importar_atividades_bitrix",
+    "json",
+    "ligar_leads_bitrix",
+    "ligar_leads_receita",
+    "ligar_leads_regras",
+    "os",
+    "pathlib",
+    "psycopg",
+    "random",
+    "receita_conversas",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/ia_leads_regras.py",
+   "camada": "python",
+   "exports": [
+    "_corta",
+    "cnpj_citado",
+    "decidir",
+    "dominio_citado",
+    "email_sistema",
+    "nome_confere_receita",
+    "nome_valido",
+    "norm_txt",
+    "pode_criar_contato",
+    "repetidos",
+    "segunda_pista",
+    "texto_lead",
+    "trecho_atividade",
+    "Ctx",
+    "Decisao"
+   ],
+   "linhas": 301,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "atividades_bitrix_mapa",
+    "collections",
+    "conversas_empresas",
+    "conversas_texto",
+    "dataclasses",
+    "empresas_novas",
+    "ligar_leads_regras",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_atividades_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "_baixar_faixa",
+    "_baixar_simples",
+    "_gz_linhas",
+    "_tabela",
+    "baixar",
+    "gravar",
+    "leads_singu",
+    "ler_cache",
+    "main",
+    "mapas_singu",
+    "montar",
+    "relatorio"
+   ],
+   "linhas": 394,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "atividades_bitrix_mapa",
+    "collections",
+    "csv",
+    "datetime",
+    "gzip",
+    "importar_ficha_pessoal_bitrix",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys",
+    "threading",
+    "time"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_cadastro_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "_conta",
+    "aplicar",
+    "main",
+    "relatorio",
+    "tabela"
+   ],
+   "linhas": 205,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "cadastro_bitrix_gravacao",
+    "cadastro_bitrix_plano",
+    "cadastro_bitrix_regras",
+    "collections",
+    "csv",
+    "datetime",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "b24",
+    "b24_mcp",
+    "colunas_existentes",
+    "ler_bitrix",
+    "limpa",
+    "main",
+    "nao_vazio",
+    "propor",
+    "sem_acento",
+    "signo_canonico",
+    "titulo",
+    "valores",
+    "vazio_no_singu"
+   ],
+   "linhas": 410,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "datetime",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys",
+    "time",
+    "unicodedata",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_leads_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "a_preencher",
+    "inteiro",
+    "main",
+    "origem_singu",
+    "primeiro_multi",
+    "propor",
+    "status_singu",
+    "texto",
+    "unico"
+   ],
+   "linhas": 287,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bitrix_leitura",
+    "collections",
+    "csv",
+    "datetime",
+    "html",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "etapas",
+    "main",
+    "rotulos"
+   ],
+   "linhas": 274,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bitrix_leitura",
+    "bitrix_spas_ficha",
+    "collections",
+    "csv",
+    "datetime",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "_lead_cols",
+    "atividades",
+    "carregar",
+    "contatos_a_criar",
+    "escrever",
+    "ler_bitrix",
+    "main",
+    "relatorio",
+    "saidas",
+    "simular"
+   ],
+   "linhas": 323,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "atividades_bitrix_mapa",
+    "collections",
+    "criar_empresas_conversas",
+    "csv",
+    "google",
+    "gravar_conversas",
+    "gravar_ligar_leads",
+    "importar_atividades_bitrix",
+    "json",
+    "ligar_leads_receita",
+    "ligar_leads_regras",
+    "os",
+    "pathlib",
+    "psycopg",
+    "random",
+    "re",
+    "receita_conversas",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_receita.py",
+   "camada": "python",
+   "exports": [
+    "detalhes",
+    "g_nome",
+    "grupos_dos_leads",
+    "pista_nao_cliente",
+    "resolver"
+   ],
+   "linhas": 130,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_texto",
+    "criar_empresas_conversas",
+    "empresas_novas",
+    "ligar_leads_regras",
+    "pathlib",
+    "receita_conversas",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_regras.py",
+   "camada": "python",
+   "exports": [
+    "_decidir",
+    "achar_contato",
+    "achar_empresa",
+    "chave_contato",
+    "email_robo",
+    "montar_lead",
+    "nome_para_contato",
+    "pode_criar_contato",
+    "primeiro_nome",
+    "vincular",
+    "Lead",
+    "Referencia",
+    "Vinculo"
+   ],
+   "linhas": 292,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_empresas",
+    "conversas_texto",
+    "dataclasses",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/candidatos_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_conf_ia",
+    "amostra",
+    "escrever_csv",
+    "escrever_relatorio",
+    "ler_candidatos",
+    "montar_candidatos"
+   ],
+   "linhas": 126,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_consolida",
+    "csv",
+    "pathlib",
+    "random"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_consolida.py",
+   "camada": "python",
+   "exports": [
+    "_compativel",
+    "_palavras_cargo",
+    "chave_nome",
+    "comparar",
+    "consolidar_campo",
+    "consolidar_pessoa",
+    "Evidencia"
+   ],
+   "linhas": 153,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_texto",
+    "dataclasses"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_empresas.py",
+   "camada": "python",
+   "exports": [
+    "dominio_util",
+    "norm_empresa",
+    "sem_cidade_numero",
+    "IndiceEmpresas"
+   ],
+   "linhas": 194,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_texto",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_texto.py",
+   "camada": "python",
+   "exports": [
+    "_limpar_empresa",
+    "achar_cnpjs",
+    "achar_telefones",
+    "autoapresentacoes",
+    "bloco_assinatura",
+    "cabecalhos_remetente",
+    "chave_tel",
+    "cnpj_valido",
+    "detectar_cargo",
+    "dominio",
+    "eh_celular",
+    "html_para_texto",
+    "ler_assinatura",
+    "nome_de_pessoa",
+    "normalizar_br",
+    "normalizar_email",
+    "prova",
+    "sem_acento",
+    "separar_citacao",
+    "separar_nome_perfil",
+    "tirar_rodape_legal"
+   ],
+   "linhas": 372,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "html",
+    "re",
+    "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/criar_empresas_conversas.py",
+   "camada": "python",
+   "exports": [
+    "escrever",
+    "ler_fora",
+    "main",
+    "receita_do_estab",
+    "relatorio",
+    "simular",
+    "singu_por_cnpj"
+   ],
+   "linhas": 303,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "anthropic",
+    "argparse",
+    "collections",
+    "csv",
+    "empresas_novas",
+    "google",
+    "gravar_empresas_novas",
+    "ia_conversas",
+    "ia_whaticket",
+    "json",
+    "os",
+    "papel_conversas",
+    "pathlib",
+    "psycopg",
+    "random",
+    "receita_conversas",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/empresas_novas.py",
+   "camada": "python",
+   "exports": [
+    "_ativa",
+    "_escolher_estab",
+    "agrupar",
+    "chave_grupo",
+    "combinar_papel",
+    "compativel",
+    "contem",
+    "decidir_cnpj",
+    "motivo_fora",
+    "norm_receita",
+    "papel_por_cnae",
+    "papel_por_nome",
+    "tipo_atuacao_cnae",
+    "token_chave",
+    "tokens_sig",
+    "uf_do_tel",
+    "Contato",
+    "Decisao",
+    "Grupo"
+   ],
+   "linhas": 311,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_empresas",
+    "conversas_texto",
+    "dataclasses",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/extrair_conversas.py",
+   "camada": "python",
+   "exports": [
+    "_contagem",
+    "cruzar_whaticket",
+    "escrever_csv",
+    "etapa_ia",
+    "main",
+    "modo_whaticket",
+    "montar_linhas",
+    "Extrator"
+   ],
+   "linhas": 490,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "ANTHROPIC_API_KEY",
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "anthropic",
+    "argparse",
+    "candidatos_whaticket",
+    "collections",
+    "conversas_consolida",
+    "conversas_empresas",
+    "conversas_texto",
+    "csv",
+    "fonte_whaticket",
+    "fontes_conversas",
+    "gravar_conversas",
+    "ia_conversas",
+    "ia_whaticket",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "relatorio_conversas",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/fonte_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_guardar",
+    "_ler",
+    "baixar_whaticket",
+    "historico",
+    "listar_tickets",
+    "saudacoes_atendente",
+    "Cliente"
+   ],
+   "linhas": 205,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "externos": [
+    "__future__",
+    "concurrent",
+    "gzip",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "sys",
+    "threading",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/fontes_conversas.py",
+   "camada": "python",
+   "exports": [
+    "_b24_uma",
+    "_cadastro_bitrix",
+    "_ler_jsonl_gz",
+    "_limpar_bbcode",
+    "_pessoa_com",
+    "_sessoes_chat",
+    "baixar_chats",
+    "chave_im",
+    "compactar_historico",
+    "FonteBitrixAtividades",
+    "FonteWhaticket",
+    "FonteZapp",
+    "Mensagem"
+   ],
+   "linhas": 358,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "ZAPP_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "concurrent",
+    "conversas_texto",
+    "dataclasses",
+    "glob",
+    "gzip",
+    "importar_ficha_pessoal_bitrix",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/gravar_conversas.py",
+   "camada": "python",
+   "exports": [
+    "aplicar",
+    "aplicar_candidatos",
+    "carregar_singu",
+    "parametros"
+   ],
+   "linhas": 142,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "conversas_texto",
+    "datetime",
+    "json"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/gravar_empresas_novas.py",
+   "camada": "python",
+   "exports": [
+    "_rastro",
+    "aplicar_plano",
+    "criar",
+    "fmt_cnpj",
+    "ligar_contatos",
+    "ligar_papel_existente",
+    "nome_crm"
+   ],
+   "linhas": 156,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "datetime",
+    "gravar_conversas",
+    "json"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/ia_conversas.py",
+   "camada": "python",
+   "exports": [
+    "chave_caso",
+    "custo_estimado",
+    "custo_real",
+    "requisicao",
+    "EtapaIA",
+    "TetoExcedido"
+   ],
+   "linhas": 164,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "hashlib",
+    "json",
+    "pathlib",
+    "sys",
+    "time"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/ia_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_linha",
+    "carregar_alvos",
+    "cnpjs_cliente",
+    "dificeis",
+    "etapa_whaticket",
+    "montar_trecho",
+    "nome_valido",
+    "registrar",
+    "ArquivoWhaticket"
+   ],
+   "linhas": 250,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "anthropic",
+    "collections",
+    "conversas_texto",
+    "csv",
+    "gzip",
+    "ia_conversas",
+    "json",
+    "pathlib",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/papel_conversas.py",
+   "camada": "python",
+   "exports": [
+    "caso_papel",
+    "cnpjs_citados",
+    "ids_por_contato"
+   ],
+   "linhas": 97,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "conversas_texto",
+    "ia_conversas",
+    "ia_whaticket",
+    "json",
+    "pathlib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/receita_conversas.py",
+   "camada": "python",
+   "exports": [
+    "fone_sql",
+    "norm_sql",
+    "regime",
+    "Receita"
+   ],
+   "linhas": 256,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "empresas_novas",
+    "google",
+    "hashlib",
+    "json",
+    "pathlib",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/conversas/relatorio_conversas.py",
+   "camada": "python",
+   "exports": [
+    "_tabela",
+    "escrever_relatorio"
+   ],
+   "linhas": 134,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "datetime",
+    "pathlib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/diag-sb-inventory.py",
+   "camada": "python",
+   "exports": [
+    "get"
+   ],
+   "linhas": 47,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SB_PAT",
+    "SB_REF"
+   ],
+   "externos": [
+    "json",
+    "os",
+    "sys",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/generate_data_dictionary.py",
+   "camada": "python",
+   "exports": [
+    "principal",
+    "renderizar"
+   ],
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "_pgdocs_catalogo",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/generate_er_diagram.py",
+   "camada": "python",
+   "exports": [
+    "pares_relacionados",
+    "principal",
+    "renderizar"
+   ],
+   "linhas": 99,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "_pgdocs_catalogo",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/generate_real_dict.py",
+   "camada": "python",
+   "exports": [
+    "padrao_da_coluna",
+    "principal",
+    "renderizar"
+   ],
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "_pgdocs_catalogo",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/generate_real_er.py",
+   "camada": "python",
+   "exports": [
+    "_bloco_entidade",
+    "colunas_chave",
+    "principal",
+    "renderizar"
+   ],
+   "linhas": 120,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "_pgdocs_catalogo",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/receita/preencher_receita_bigquery.py",
+   "camada": "python",
+   "exports": [
+    "consultar_receita",
+    "data_base_mais_recente",
+    "divergencias",
+    "gravar",
+    "main",
+    "montar_preenchimento"
+   ],
+   "linhas": 265,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "datetime",
+    "google",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/receita/renomear_pa_padrao.py",
+   "camada": "python",
+   "exports": [
+    "analisar",
+    "aplicar",
+    "carregar_planilhas",
+    "como_dict",
+    "escolher",
+    "extra_com_registro",
+    "fontes_cidade",
+    "fora_de_credito",
+    "gravar_csv",
+    "grupo_a",
+    "grupo_b",
+    "inteiro",
+    "limpar_singular",
+    "main",
+    "nome_final",
+    "norm",
+    "relatorio",
+    "reverter",
+    "sistema_coop",
+    "uf_do_cep",
+    "Base"
+   ],
+   "linhas": 558,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "datetime",
+    "json",
+    "openpyxl",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys",
+    "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "camada": "python",
+   "exports": [
+    "analyze_code_file",
+    "balanced",
+    "detect_stack",
+    "dir_tree",
+    "extract_html_constraints",
+    "extract_zod",
+    "files_cell",
+    "git",
+    "header",
+    "is_app_code",
+    "is_archived_sql",
+    "is_test_file",
+    "llm_synthesis",
+    "log",
+    "main",
+    "md_table",
+    "op_from_chain",
+    "read_text",
+    "redact",
+    "rel",
+    "render_access",
+    "render_architecture",
+    "render_changes",
+    "render_database",
+    "render_database_pointer",
+    "render_dataflow",
+    "render_features",
+    "render_glossary",
+    "render_index",
+    "render_integrations",
+    "render_modules",
+    "render_overview",
+    "render_rules",
+    "squash",
+    "stable_hash",
+    "strip_sql_comments",
+    "trunc",
+    "upsert_pointer",
+    "walk_repo",
+    "write_atomic"
+   ],
+   "linhas": 2266,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "AI_CONTEXT_INDEX",
+    "AI_CONTEXT_MODEL",
+    "AI_CONTEXT_PROFILE",
+    "AI_CONTEXT_SCHEMA_SNAPSHOT",
+    "ANTHROPIC_API_KEY"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "datetime",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "subprocess",
+    "sys",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/regras_negocio/indice.py",
+   "camada": "python",
+   "exports": [
+    "entry_file",
+    "git",
+    "main",
+    "parse_dt",
+    "producer_health",
+    "read_manifest"
+   ],
+   "linhas": 259,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "datetime",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "subprocess",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/run_explain_analyze.py",
+   "camada": "python",
+   "exports": [
+    "_descricao",
+    "_nos",
+    "arvore",
+    "consultas_centrais",
+    "explicar",
+    "principal",
+    "secao_consulta",
+    "top_consultas"
+   ],
+   "linhas": 220,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "_pgdocs",
+    "_sqlseguro",
+    "csv",
+    "io",
+    "json",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "camada": "python",
+   "exports": [
+    "_redact_literal",
+    "api",
+    "api_section",
+    "approx",
+    "banner",
+    "build_function_callers",
+    "callers_status_table",
+    "code",
+    "collect_and_render",
+    "diff_fingerprints",
+    "dumps",
+    "env_int",
+    "excluded_sql",
+    "fingerprints",
+    "get_columns",
+    "get_constraints",
+    "get_cron",
+    "get_cron_runs",
+    "get_db_stats",
+    "get_extensions",
+    "get_foreign",
+    "get_functions",
+    "get_grants",
+    "get_index_stats",
+    "get_indexes",
+    "get_lints",
+    "get_migrations",
+    "get_policies",
+    "get_queues",
+    "get_realtime",
+    "get_roles",
+    "get_schemas",
+    "get_sequences",
+    "get_server",
+    "get_storage",
+    "get_table_stats",
+    "get_tables",
+    "get_triggers",
+    "get_types",
+    "get_vault",
+    "get_views",
+    "get_webhooks",
+    "group",
+    "has_ext",
+    "has_table",
+    "human_bytes",
+    "introspect_api",
+    "introspect_db",
+    "is_caller_source",
+    "jsonable",
+    "lock_output_directory",
+    "log",
+    "main",
+    "mask_secrets",
+    "md_cell",
+    "md_table",
+    "prepare_output_directory",
+    "q",
+    "record_error",
+    "redact",
+    "redact_settings",
+    "render_readme",
+    "render_relationships",
+    "render_simple",
+    "render_stats",
+    "render_tables",
+    "run_gen_types",
+    "run_pg_dump",
+    "rx_name_keys",
+    "scan_code_files",
+    "scrub",
+    "scrub_value",
+    "section",
+    "sha",
+    "slug",
+    "sql_without_routine_declarations",
+    "update_changelog",
+    "uslug",
+    "valid_previous_snapshot",
+    "write"
+   ],
+   "linhas": 1917,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "CODE_SCAN_DIRS",
+    "GEN_TYPES",
+    "PGDUMP",
+    "PGDUMP_SCHEMAS",
+    "PGPASSWORD",
+    "REPO_ROOT",
+    "SNAPSHOT_DIR",
+    "SNAPSHOT_EXCLUDE_SCHEMAS",
+    "SNAPSHOT_INCLUDE_SCHEMAS",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_URL",
+    "SUPABASE_PROJECT_REF",
+    "SUPABASE_SNAPSHOT_PUBLICACAO"
+   ],
+   "externos": [
+    "__future__",
+    "datetime",
+    "decimal",
+    "fcntl",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "typing",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/baixar_conversas_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_ids_gravados",
+    "estimar",
+    "main",
+    "Arquivo",
+    "Estado"
+   ],
+   "linhas": 426,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "concurrent",
+    "gzip",
+    "json",
+    "midia_whaticket",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "whaticket_api",
+    "whaticket_timeline"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/fontes_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_b24_mcp",
+    "_listar",
+    "_tuplas",
+    "b24",
+    "cargo_bitrix",
+    "carregar_backup_staging",
+    "carregar_bitrix",
+    "indexar_bitrix"
+   ],
+   "linhas": 179,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "json",
+    "pathlib",
+    "re",
+    "sys",
+    "time",
+    "urllib",
+    "whaticket_lib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/gravar_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "completar_contato",
+    "criar_contato",
+    "incluir_telefone",
+    "separar_primeiro"
+   ],
+   "linhas": 98,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "json"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/importar_contatos_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "aceita",
+    "carregar_singu",
+    "classificar",
+    "descobrir",
+    "empresa_de_ids",
+    "escrever",
+    "homonimo",
+    "main",
+    "vivo"
+   ],
+   "linhas": 361,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "datetime",
+    "fontes_whaticket",
+    "gravar_whaticket",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys",
+    "whaticket_lib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/midia_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_agora",
+    "_expirada",
+    "_sha",
+    "_vivo",
+    "Midia"
+   ],
+   "linhas": 257,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "concurrent",
+    "csv",
+    "datetime",
+    "gzip",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "shutil",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "urllib",
+    "whaticket_api",
+    "whaticket_timeline"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_api.py",
+   "camada": "python",
+   "exports": [
+    "baixar_arquivo",
+    "extensao",
+    "requisitar",
+    "Api",
+    "Limitador",
+    "SoLeitura"
+   ],
+   "linhas": 147,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "externos": [
+    "__future__",
+    "hashlib",
+    "json",
+    "os",
+    "threading",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_lib.py",
+   "camada": "python",
+   "exports": [
+    "casar_empresa",
+    "chave",
+    "confianca_nome",
+    "consolidar",
+    "dominio_email",
+    "dominio_site",
+    "eh_cargo",
+    "eh_cidade_uf",
+    "limpar_nome_pessoa",
+    "melhor",
+    "nome_indexavel",
+    "nome_invalido",
+    "norm_empresa",
+    "normalizar_br",
+    "sem_acento",
+    "separar_nome",
+    "ultima_mensagem"
+   ],
+   "linhas": 276,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "re",
+    "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_timeline.py",
+   "camada": "python",
+   "exports": [
+    "cabecalho",
+    "digitos",
+    "escrever_contato",
+    "escrever_indice",
+    "hora_local",
+    "linha_md",
+    "normalizar",
+    "pasta_contato",
+    "sanitizar"
+   ],
+   "linhas": 126,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "csv",
+    "datetime",
+    "json",
+    "pathlib",
+    "re",
+    "unicodedata",
+    "zoneinfo"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/config/channelPersistence.config.ts",
+   "camada": "config",
+   "exports": [
+    "CHANNEL_PERSISTENCE_KEY",
+    "CHANNEL_PERSISTENCE_TTL_DAYS",
+    "CHANNEL_PERSISTENCE_TTL_MS",
+    "CHANNEL_PERSISTENCE_VALID_VALUES"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/analyticsData.ts",
+   "camada": "data",
+   "exports": [
+    "AtividadeDiaSemana",
+    "EixoEngajamento",
+    "EngajamentoCanal",
+    "FatiaSentimento",
+    "LinhaExportacao",
+    "MetricasPeriodo",
+    "PeriodComparison",
+    "PontoEvolucao",
+    "calcChange",
+    "getSentimentColors",
+    "periodOptions",
+    "toAnalyticsExportRows",
+    "toEngagementByChannel",
+    "toEngagementRadar",
+    "toMetricsStats",
+    "toRelationshipEvolution",
+    "toSentimentDistribution",
+    "toWeekdayActivity"
+   ],
+   "export_default": null,
+   "linhas": 234,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/analytics",
+    "components/dashboard",
+    "pages",
+    "pages/analytics"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/anchorTrackingData.ts",
+   "camada": "data",
+   "exports": [
+    "AnchorSuggestion",
+    "COMMON_NEGATIVE_ANCHORS",
+    "COMMON_POSITIVE_ANCHORS"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/nlp"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieAppreciation.ts",
+   "camada": "data",
+   "exports": [
+    "APPRECIATION_TEMPLATES"
+   ],
+   "export_default": null,
+   "linhas": 154,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/carnegie"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieCriticismDetector.ts",
+   "camada": "data",
+   "exports": [
+    "CRITICAL_PATTERNS",
+    "CRITICISM_PRINCIPLES",
+    "POSITIVE_ALTERNATIVES",
+    "calculateCriticismScore",
+    "detectCriticalLanguage",
+    "getCriticismTone",
+    "rewriteWithoutCriticism"
+   ],
+   "export_default": null,
+   "linhas": 334,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieEagerWant.ts",
+   "camada": "data",
+   "exports": [
+    "ALL_EAGER_WANT_KEYWORDS",
+    "EAGER_WANTS",
+    "detectEagerWants",
+    "generateEagerWantScript",
+    "getEagerWantByCategory",
+    "getEagerWantsByDISC",
+    "getTechniquesForWant"
+   ],
+   "export_default": null,
+   "linhas": 416,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieEmpathyTemplates.ts",
+   "camada": "data",
+   "exports": [
+    "EMPATHY_DETECTION",
+    "EMPATHY_PHRASES",
+    "EMPATHY_TEMPLATES",
+    "analyzeEmpathyInText",
+    "getEmpathyForSituation",
+    "getEmpathyTemplateForDISC",
+    "getEmpathyTemplatesByType"
+   ],
+   "export_default": null,
+   "linhas": 315,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieEncouragement.ts",
+   "camada": "data",
+   "exports": [
+    "CONFIDENCE_BOOSTERS",
+    "DISCOURAGEMENT_PATTERNS",
+    "ENCOURAGEMENT_TEMPLATES",
+    "MINIMIZATION_PHRASES",
+    "calculateEncouragementScore",
+    "detectDiscouragement",
+    "generateEncouragementScript",
+    "getEncouragementForContext"
+   ],
+   "export_default": null,
+   "linhas": 326,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieFaceSaving.ts",
+   "camada": "data",
+   "exports": [
+    "FACE_SAVING_DETECTION",
+    "FACE_SAVING_TECHNIQUES",
+    "detectFaceSavingScenario",
+    "getTechniqueForDISC",
+    "getTechniqueForScenario"
+   ],
+   "export_default": null,
+   "linhas": 521,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieGenuineInterest.ts",
+   "camada": "data",
+   "exports": [
+    "GENUINE_INTEREST_PATTERNS",
+    "INTEREST_INDICATORS",
+    "INTEREST_SCORING",
+    "INTEREST_SUGGESTIONS",
+    "INTEREST_TECHNIQUES",
+    "calculateInterestScore",
+    "countInterestIndicators",
+    "getInterestLevel",
+    "getInterestSuggestions"
+   ],
+   "export_default": null,
+   "linhas": 273,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieIdentityLabels.ts",
+   "camada": "data",
+   "exports": [
+    "IDENTITY_DETECTION_PATTERNS",
+    "IDENTITY_LABELS",
+    "IDENTITY_REINFORCEMENT_SCRIPTS",
+    "getTopLabelsForContact"
+   ],
+   "export_default": null,
+   "linhas": 480,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieNobleCauses.ts",
+   "camada": "data",
+   "exports": [
+    "NOBLE_CAUSES",
+    "NOBLE_CAUSE_INTENSIFIERS",
+    "NOBLE_CAUSE_KEYWORDS",
+    "getNobleCausesByCategory",
+    "getNobleCausesByDISC",
+    "getRandomTemplate"
+   ],
+   "export_default": null,
+   "linhas": 438,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieOwnershipTransfer.ts",
+   "camada": "data",
+   "exports": [
+    "OWNERSHIP_BY_DISC",
+    "OWNERSHIP_LANGUAGE",
+    "OWNERSHIP_TECHNIQUES",
+    "analyzeOwnershipLanguage",
+    "getOwnershipTechnique",
+    "getTechniquesForDISC"
+   ],
+   "export_default": null,
+   "linhas": 322,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieProgressCelebration.ts",
+   "camada": "data",
+   "exports": [
+    "CELEBRATION_BY_DISC",
+    "CELEBRATION_INTENSITY_GUIDELINES",
+    "PROGRESS_CELEBRATIONS",
+    "PROGRESS_DETECTION_PATTERNS",
+    "detectProgressType",
+    "getCelebrationForDISC",
+    "getCelebrationTemplate"
+   ],
+   "export_default": null,
+   "linhas": 456,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieQuestionInfluence.ts",
+   "camada": "data",
+   "exports": [
+    "ORDER_PATTERNS",
+    "ORDER_TO_QUESTION",
+    "QUESTION_BY_DISC",
+    "QUESTION_TYPES",
+    "analyzeQuestionInfluence",
+    "countQuestionsVsOrders",
+    "detectOrders",
+    "getQuestionAlternative",
+    "suggestQuestions"
+   ],
+   "export_default": null,
+   "linhas": 339,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieStorytelling.ts",
+   "camada": "data",
+   "exports": [
+    "STORY_BY_DISC",
+    "STORY_ELEMENTS",
+    "STORY_TEMPLATES",
+    "analyzeStorytellingInText",
+    "generateStoryOutline",
+    "getStoriesForDISC",
+    "getStoryTemplateByType"
+   ],
+   "export_default": null,
+   "linhas": 389,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieTalkRatio.ts",
+   "camada": "data",
+   "exports": [
+    "IDEAL_TALK_RATIOS",
+    "INTERRUPTION_INDICATORS",
+    "LISTENING_INDICATORS",
+    "QUESTION_PATTERNS",
+    "SILENCE_TECHNIQUES",
+    "TALK_RATIO_QUALITY",
+    "TALK_RATIO_RECOMMENDATIONS",
+    "calculateQuality",
+    "getIdealRatio",
+    "getRecommendations"
+   ],
+   "export_default": null,
+   "linhas": 411,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieVulnerability.ts",
+   "camada": "data",
+   "exports": [
+    "VULNERABILITY_GUIDELINES",
+    "VULNERABILITY_TEMPLATES"
+   ],
+   "export_default": null,
+   "linhas": 474,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/carnegie"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieWarmth.ts",
+   "camada": "data",
+   "exports": [
+    "WARMTH_BY_DISC",
+    "WARMTH_LEVELS",
+    "WARMTH_PATTERNS",
+    "WARMTH_TEMPLATES",
+    "calculateWarmthScore",
+    "detectColdIndicators",
+    "detectWarmthIndicators",
+    "getWarmthLevel",
+    "getWarmthSuggestions"
+   ],
+   "export_default": null,
+   "linhas": 434,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/carnegieYesLadder.ts",
+   "camada": "data",
+   "exports": [
+    "UNIVERSAL_YES_QUESTIONS",
+    "YES_LADDER_TEMPLATES",
+    "YES_MOMENTUM_PRINCIPLES",
+    "calculateYesReadiness",
+    "countYesOpportunities",
+    "suggestYesQuestions"
+   ],
+   "export_default": null,
+   "linhas": 291,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/carnegie",
+    "lib"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/cognitiveBiasesData.ts",
+   "camada": "data",
+   "exports": [
+    "BIAS_CATEGORY_INFO",
+    "COGNITIVE_BIAS_INFO"
+   ],
+   "export_default": null,
+   "linhas": 590,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/analytics",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/communicationTrainingData.ts",
+   "camada": "data",
+   "exports": [
+    "DISC_TRAINING",
+    "SalespersonProfile",
+    "TrainingScenario",
+    "TrainingTip",
+    "VAK_TRAINING",
+    "generateScenarios"
+   ],
+   "export_default": null,
+   "linhas": 268,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/triggers"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/copywritingAdvancedData.ts",
+   "camada": "data",
+   "exports": [
+    "CHANNEL_LIMITS",
+    "EMOJI_CONTEXTS",
+    "FOUR_PS_TEMPLATES",
+    "PAS_TEMPLATES",
+    "READABILITY_LEVELS",
+    "STORYTELLING_TEMPLATES",
+    "TRIGGER_DETECTION_WORDS"
+   ],
+   "export_default": null,
+   "linhas": 397,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/copywritingData.ts",
+   "camada": "data",
+   "exports": [
+    "AIDA_TEMPLATES",
+    "CTA_TEMPLATES",
+    "DEFAULT_SEGMENTS",
+    "FAB_TEMPLATES",
+    "HEADLINE_FORMULAS",
+    "PERSUASIVE_CONNECTORS",
+    "POWER_WORDS_CATEGORIES",
+    "TRANSITION_WORDS"
+   ],
+   "export_default": null,
+   "linhas": 628,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/discAdvancedData.ts",
+   "camada": "data",
+   "exports": [
+    "BlendProfileInfo",
+    "CompatibilityInfo",
+    "DISCProfileInfo",
+    "DISC_BLEND_PROFILES",
+    "DISC_COMPATIBILITY_MATRIX",
+    "DISC_DETECTION_PATTERNS",
+    "DISC_PROFILES",
+    "DetectionPattern",
+    "calculateBlendCode",
+    "getBlendProfile",
+    "getCompatibility",
+    "getProfileInfo"
+   ],
+   "export_default": null,
+   "linhas": 843,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 10,
+   "usado_por_modulos": [
+    "components/analytics",
+    "components/disc",
+    "components/nlp",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/discTemplatesData.ts",
+   "camada": "data",
+   "exports": [
+    "DISCTemplate",
+    "DISC_TEMPLATES"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/disc"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/emotionalIntelligenceData.ts",
+   "camada": "data",
+   "exports": [
+    "EQ_KEYWORDS",
+    "EQ_PILLAR_INFO",
+    "EQ_SALES_STRATEGIES",
+    "generatePillarInsights",
+    "getEQLevel"
+   ],
+   "export_default": null,
+   "linhas": 325,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/exporterConfigs.ts",
+   "camada": "data",
+   "exports": [
+    "ColumnConfig",
+    "EntityType",
+    "buildSelectExpression",
+    "entityConfigs",
+    "extractColumnValue"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/data-export"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/metaprogramTemplates.ts",
+   "camada": "data",
+   "exports": [
+    "METAPROGRAM_TEMPLATES",
+    "MetaprogramTemplate",
+    "getAdaptedMessage"
+   ],
+   "export_default": null,
+   "linhas": 207,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/triggers"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/neuroEducation.ts",
+   "camada": "data",
+   "exports": [
+    "BRAIN_EDUCATION",
+    "CHEMICAL_EDUCATION",
+    "STIMULUS_EDUCATION"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/neuromarketing"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/neuromarketingData.ts",
+   "camada": "data",
+   "exports": [
+    "BIAS_BRAIN_MAPPING",
+    "BRAIN_SYSTEM_INFO",
+    "DISC_BRAIN_CORRELATION",
+    "NEUROCHEMICAL_INFO",
+    "PAIN_KEYWORDS",
+    "PRIMAL_STIMULUS_INFO",
+    "TRIGGER_BRAIN_MAPPING"
+   ],
+   "export_default": null,
+   "linhas": 557,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/neuromarketing",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/neuroObjectionData.ts",
+   "camada": "data",
+   "exports": [
+    "OBJECTION_TEMPLATES",
+    "ObjectionTemplate"
+   ],
+   "export_default": null,
+   "linhas": 63,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/neuromarketing"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/neuroScriptSections.ts",
+   "camada": "data",
+   "exports": [
+    "ScriptSection",
+    "generateScriptSections"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/neuromarketing"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/neuroTrainingQuestions.ts",
+   "camada": "data",
+   "exports": [
+    "TRAINING_QUESTIONS",
+    "TrainingQuestion"
+   ],
+   "export_default": null,
+   "linhas": 114,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/neuromarketing"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/nlpAdvancedData.ts",
+   "camada": "data",
+   "exports": [
+    "EMOTIONAL_STATE_INFO",
+    "EMOTIONAL_STATE_KEYWORDS",
+    "OBJECTION_PATTERNS",
+    "POWER_WORDS",
+    "RAPPORT_TEMPLATES",
+    "SALES_STAGE_INFO",
+    "VALUE_CATEGORY_INFO"
+   ],
+   "export_default": null,
+   "linhas": 653,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "components/nlp",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/nlpAnalyticsConstants.ts",
+   "camada": "data",
+   "exports": [
+    "CHART_COLORS",
+    "discColors",
+    "emotionColors",
+    "periodOptions",
+    "vakColors"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/analytics",
+    "components/interactions"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/nlpTrainingScenarios.ts",
+   "camada": "data",
+   "exports": [
+    "TRAINING_SCENARIOS",
+    "TrainingScenario"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/nlp"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/persuasionTemplates.ts",
+   "camada": "data",
+   "exports": [
+    "DISC_TRIGGER_PRIORITY",
+    "PERSUASION_TEMPLATES",
+    "STAGE_TRIGGER_PRIORITY"
+   ],
+   "export_default": null,
+   "linhas": 532,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/sleightOfMouth.ts",
+   "camada": "data",
+   "exports": [
+    "SLEIGHT_OF_MOUTH_PATTERNS",
+    "SLEIGHT_TEMPLATES",
+    "SleightOfMouthPattern",
+    "SleightPattern",
+    "SleightTemplate"
+   ],
+   "export_default": null,
+   "linhas": 596,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/nlp",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/stateElicitationData.ts",
+   "camada": "data",
+   "exports": [
+    "EMOTIONAL_STATES_DATA",
+    "EmotionalStateData"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/nlp"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggerBundles.ts",
+   "camada": "data",
+   "exports": [
+    "TRIGGER_BUNDLES",
+    "TriggerBundle",
+    "getBundleById",
+    "getBundleByScenario",
+    "getBundlesForProfile",
+    "getRecommendedBundle"
+   ],
+   "export_default": null,
+   "linhas": 500,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/triggers",
+    "lib"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggerConflictsMatrix.ts",
+   "camada": "data",
+   "exports": [
+    "COMPLETE_TRIGGER_CONFLICTS",
+    "COMPLETE_TRIGGER_SYNERGIES",
+    "checkConflict",
+    "checkSynergy",
+    "getConflictSeverity",
+    "getConflictsForTrigger",
+    "getRecommendedCombos",
+    "getSynergiesForTrigger"
+   ],
+   "export_default": null,
+   "linhas": 606,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggersAdvancedData.ts",
+   "camada": "data",
+   "exports": [
+    "ADVANCED_MENTAL_TRIGGERS",
+    "ALL_TRIGGER_IDS",
+    "INTENSITY_LEVELS",
+    "NEUROCHEMICAL_TIMING",
+    "TRIGGER_CONFLICTS",
+    "TRIGGER_FALLBACKS",
+    "TRIGGER_SYNERGIES",
+    "VALIDATED_TRIGGER_CHAINS"
+   ],
+   "export_default": null,
+   "linhas": 691,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggersAdvancedRelations.ts",
+   "camada": "data",
+   "exports": [
+    "ALL_TRIGGER_IDS",
+    "INTENSITY_LEVELS",
+    "NEUROCHEMICAL_TIMING",
+    "TRIGGER_CONFLICTS",
+    "TRIGGER_FALLBACKS",
+    "TRIGGER_SYNERGIES",
+    "VALIDATED_TRIGGER_CHAINS"
+   ],
+   "export_default": null,
+   "linhas": 408,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "data"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggersExtendedData.ts",
+   "camada": "data",
+   "exports": [
+    "EXTENDED_MENTAL_TRIGGERS",
+    "EXTENDED_TRIGGER_CONFLICTS",
+    "EXTENDED_TRIGGER_FALLBACKS",
+    "EXTENDED_TRIGGER_SYNERGIES",
+    "ExtendedTriggerType"
+   ],
+   "export_default": null,
+   "linhas": 529,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggerTemplatesMetaprograms.ts",
+   "camada": "data",
+   "exports": [
+    "METAPROGRAM_TRIGGER_TEMPLATES",
+    "MetaprogramTriggerTemplate",
+    "MetaprogramType",
+    "adaptTemplateToMetaprogram",
+    "detectMetaprogramFromText",
+    "getMetaprogramKeywords",
+    "getMetaprogramTemplatesForTrigger"
+   ],
+   "export_default": null,
+   "linhas": 203,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/triggers",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/triggerTemplatesVAK.ts",
+   "camada": "data",
+   "exports": [
+    "VAKTriggerTemplate",
+    "VAK_TRIGGER_TEMPLATES",
+    "getVAKTemplatesForTrigger"
+   ],
+   "export_default": null,
+   "linhas": 149,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/data/vakTemplates.ts",
+   "camada": "data",
+   "exports": [
+    "VAKAdaptedTemplate",
+    "VAKTemplateVariation",
+    "VAK_ADAPTED_TEMPLATES"
+   ],
+   "export_default": null,
+   "linhas": 530,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/triggers"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/churnRisk.ts",
+   "camada": "domain",
+   "exports": [
+    "ProntidaoFactorContribution",
+    "ProntidaoTrendPoint",
+    "TrendDirection",
+    "classifyTrend",
+    "computeProntidaoTrend",
+    "computeTrendSlope"
+   ],
+   "export_default": null,
+   "linhas": 225,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/demoEntities.ts",
+   "camada": "domain",
+   "exports": [
+    "DEMO_CONTACT"
+   ],
+   "export_default": null,
+   "linhas": 105,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "decision_maker"
+   ],
+   "usado_por": 14,
+   "usado_por_modulos": [
+    "components/nlp",
+    "components/triggers"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/forecastSimulation.ts",
+   "camada": "domain",
+   "exports": [
+    "SIMULATION_PRESETS",
+    "SimulationPreset",
+    "SimulationResult",
+    "applySimulation",
+    "hasActiveOverrides"
+   ],
+   "export_default": null,
+   "linhas": 150,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/leadScoring.ts",
+   "camada": "domain",
+   "exports": [
+    "DEFAULT_PRONTIDAO_WEIGHTS",
+    "ProntidaoBreakdown",
+    "ProntidaoFactor",
+    "ProntidaoLevel",
+    "ProntidaoResult",
+    "ProntidaoStatus",
+    "ProntidaoWeights",
+    "computeProntidaoScore"
+   ],
+   "export_default": null,
+   "linhas": 205,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "components/settings",
+    "domain",
+    "hooks",
+    "lib",
+    "stores"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/nextStepLogic.ts",
+   "camada": "domain",
+   "exports": [
+    "ComputeProximosPassosInput",
+    "FeedbackHint",
+    "PassoFeedbackOutcomeHint",
+    "ProximoPasso",
+    "ProximoPassoChannel",
+    "ProximoPassoPriority",
+    "computeProximosPassos"
+   ],
+   "export_default": null,
+   "linhas": 271,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/relationshipStages.ts",
+   "camada": "domain",
+   "exports": [
+    "CLOSING_STAGE_WEIGHTS",
+    "CONVERTED_STAGES",
+    "OPPORTUNITY_STAGES",
+    "closingScoreWeight",
+    "isConvertedStage",
+    "isOpportunityStage"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/nlp",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/relatoriosCatalogo.ts",
+   "camada": "domain",
+   "exports": [
+    "DOMINIOS",
+    "Dominio",
+    "ParamKind",
+    "RELATORIOS",
+    "RELATORIOS_CURADOS",
+    "Relatorio",
+    "RelatorioParam",
+    "montarArgs",
+    "relatoriosDoDominio",
+    "valorPadrao"
+   ],
+   "export_default": null,
+   "linhas": 242,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/relatorios",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/supplierScore.ts",
+   "camada": "domain",
+   "exports": [
+    "SUPPLIER_BLOCK_BELOW",
+    "SUPPLIER_SCORE_BANDS",
+    "SUPPLIER_SCORE_CONFIG_KEYS",
+    "SUPPLIER_SCORE_WEIGHTS",
+    "SupplierScoreBandCode",
+    "SupplierScoreComponent",
+    "SupplierScoreInput",
+    "SupplierScoreResult",
+    "calculateSupplierScore",
+    "supplierScoreBand"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/domain/validationSchemas.ts",
+   "camada": "domain",
+   "exports": [
+    "CompanyFormData",
+    "ContactFormData",
+    "InteractionFormData",
+    "SENHA_MINIMO_CARACTERES",
+    "cnpjSchema",
+    "companyFormSchema",
+    "contactFormSchema",
+    "emailSchema",
+    "interactionFormSchema",
+    "passwordSchema",
+    "phoneSchema",
+    "urlSchema",
+    "uuidSchema"
+   ],
+   "export_default": null,
+   "linhas": 150,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 3,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/security",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/lovable/index.ts",
+   "camada": "integrations",
+   "exports": [
+    "lovable"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@lovable.dev/cloud-auth-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "camada": "integrations",
+   "exports": [
+    "supabase"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 439,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/analytics",
+    "components/auth",
+    "components/company-detail",
+    "components/contact-detail",
+    "components/contacts",
+    "components/crm",
+    "components/dashboard",
+    "components/data-export",
+    "components/disc",
+    "components/enrichment",
+    "components/ficha-360",
+    "components/forms",
+    "components/interactions",
+    "components/lead-score",
+    "components/nlp",
+    "components/onboarding",
+    "components/pipeline",
+    "components/search",
+    "components/security",
+    "components/session",
+    "components/triggers",
+    "components/ui",
+    "components/voice",
+    "components/whatsapp",
+    "hooks",
+    "hooks/commercial",
+    "hooks/voice",
+    "integrations/lovable",
+    "lib",
+    "lib/reports",
+    "pages",
+    "pages/admin",
+    "pages/automacoes",
+    "pages/mapa",
+    "pages/tarefas"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "camada": "integrations",
+   "exports": [
+    "CompositeTypes",
+    "Constants",
+    "Database",
+    "Enums",
+    "Json",
+    "Tables",
+    "TablesInsert",
+    "TablesUpdate"
+   ],
+   "export_default": null,
+   "linhas": 70260,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 141,
+   "usado_por_modulos": [
+    "components/company-detail",
+    "components/contact-detail",
+    "components/crm",
+    "components/dashboard",
+    "components/forms",
+    "components/nlp",
+    "components/quick-add",
+    "components/stakeholders",
+    "components/triggers",
+    "components/ui",
+    "hooks",
+    "hooks/dashboard",
+    "integrations/supabase",
+    "lib",
+    "lib/reports",
+    "pages",
+    "pages/calendario",
+    "pages/empresa-detalhe",
+    "pages/insights",
+    "pages/relatorio"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/admin-audit-trail.ts",
+   "camada": "lib",
+   "exports": [
+    "AuditEntry",
+    "LOTE_IDS",
+    "buscarIdsPorTexto",
+    "carregarEntradasAuditoria",
+    "carregarPorIds"
+   ],
+   "export_default": null,
+   "linhas": 257,
+   "tabelas": [
+    "audit_log",
+    "contact_relatives_audit",
+    "sync_log"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/assinaturaDocumento.ts",
+   "camada": "lib",
+   "exports": [
+    "EntradaEnvioAssinatura",
+    "PayloadEnvioAssinatura",
+    "envioConfirmado",
+    "linkAssinatura",
+    "montarPayloadEnvio"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/baixarArquivo.ts",
+   "camada": "lib",
+   "exports": [
+    "baixarArquivo"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/behavioralAlertStats.ts",
+   "camada": "lib",
+   "exports": [
+    "AlertRowLike",
+    "AlertStats",
+    "computeAlertStats",
+    "formatMtta"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/brazilianStates.ts",
+   "camada": "lib",
+   "exports": [
+    "BRAZILIAN_STATES",
+    "getRegion"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/territories",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/canaisInteracao.ts",
+   "camada": "lib",
+   "exports": [
+    "FICHA360_CHANNELS",
+    "FICHA360_CHANNELS_SET",
+    "INTERACTION_CHANNELS",
+    "INTERACTION_CHANNELS_SET",
+    "findIgnoredCanais",
+    "normalizeCanaisArray",
+    "normalizeChannelToken",
+    "parseCanaisFromString"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/carnegieMessageReview.ts",
+   "camada": "lib",
+   "exports": [
+    "PerfilDisc",
+    "RevisaoMensagem",
+    "revisarMensagemCarnegie"
+   ],
+   "export_default": null,
+   "linhas": 166,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/carnegie"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/carteiraRpc.ts",
+   "camada": "lib",
+   "exports": [
+    "CarteiraRpc",
+    "callCarteiraRpc"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/carteiraTextos.ts",
+   "camada": "lib",
+   "exports": [
+    "SeloTexto",
+    "TomSelo",
+    "VEREDITO_TEXTO",
+    "dias",
+    "formatarDataBr",
+    "mensagemErroCarteira",
+    "seloSaida",
+    "selosSituacao"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/carteira",
+    "components/lead-routing",
+    "components/rodizio-acoes",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/celebrate.ts",
+   "camada": "lib",
+   "exports": [
+    "celebrate"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/dashboard"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/channelCountsCache.ts",
+   "camada": "lib",
+   "exports": [
+    "getChannelCountsCached"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/channelPersistence.ts",
+   "camada": "lib",
+   "exports": [
+    "readAppliedCanais",
+    "writeAppliedCanais"
+   ],
+   "export_default": null,
+   "linhas": 55,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/chartExport.ts",
+   "camada": "lib",
+   "exports": [
+    "exportSvgContainerAsPng",
+    "slugifyFilename"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/analytics"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/chunkLoadError.ts",
+   "camada": "lib",
+   "exports": [
+    "ehErroDeChunk",
+    "recarregarPagina",
+    "recarregarUmaVezPorChunk"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/feedback"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/circuitBreaker.ts",
+   "camada": "lib",
+   "exports": [
+    "CircuitBreaker",
+    "CircuitOpenError",
+    "CircuitState",
+    "getCircuitBreaker"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ui",
+    "hooks",
+    "lib",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/civilDate.ts",
+   "camada": "lib",
+   "exports": [
+    "formatCivilDate",
+    "parseCivilDate"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/computeIsolatedFilterCounts.ts",
+   "camada": "lib",
+   "exports": [
+    "IsolatedFilterCount",
+    "IsolatedFilterKey",
+    "computeIsolatedFilterCounts",
+    "pickMostReducingFilters"
+   ],
+   "export_default": null,
+   "linhas": 161,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/interactions",
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/concurrentEditToast.ts",
+   "camada": "lib",
+   "exports": [
+    "ConcurrentEditToastOptions",
+    "showConcurrentEditToast"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query",
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contact-utils.ts",
+   "camada": "lib",
+   "exports": [
+    "DEFAULT_VAK_PROFILE",
+    "ExtendedBehavior",
+    "MetaprogramProfile",
+    "getContactBehavior",
+    "getDISCConfidence",
+    "getDISCProfile",
+    "getDominantVAK",
+    "getMetaprogramProfile",
+    "getVAKProfile"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 20,
+   "usado_por_modulos": [
+    "components/analytics",
+    "components/carnegie",
+    "components/disc",
+    "components/nlp",
+    "components/triggers",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contactBehaviorAudit.ts",
+   "camada": "lib",
+   "exports": [
+    "BehavioralAuditLog",
+    "fetchContactBehaviorAudit"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [
+    "crm_relationship_audit_logs",
+    "metaprogram_analysis",
+    "vak_analysis_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contactCanonicalFields.ts",
+   "camada": "lib",
+   "exports": [
+    "canonicalInterestsPatch"
+   ],
+   "export_default": null,
+   "linhas": 11,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/contact-detail"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/countByChannel.ts",
+   "camada": "lib",
+   "exports": [
+    "countByChannel"
+   ],
+   "export_default": null,
+   "linhas": 24,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/crossRefInsights.ts",
+   "camada": "lib",
+   "exports": [
+    "CrossRefInsight",
+    "InsightEvent",
+    "InsightTemporalDay",
+    "buildCrossRefInsights"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/intel",
+    "components/intelligence"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/deal-risk-constants.ts",
+   "camada": "lib",
+   "exports": [
+    "DEAL_ENGAGEMENT_GAP_DAYS",
+    "DEAL_RISK_ATTENTION_THRESHOLD",
+    "DEAL_RISK_HIGH_THRESHOLD",
+    "DEAL_RISK_LOOKBACK_DAYS",
+    "DealRiskLevel",
+    "STAGE_BENCHMARK_DAYS",
+    "clamp",
+    "levelFromScore",
+    "sentimentValue"
+   ],
+   "export_default": null,
+   "linhas": 29,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/dealClosing.ts",
+   "camada": "lib",
+   "exports": [
+    "DealOutcome",
+    "colunaDeFechamento",
+    "montarPayloadDeFechamento"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/pipeline",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/emailBuilderRenderer.ts",
+   "camada": "lib",
+   "exports": [
+    "renderBlocksToHtml",
+    "renderBlocksToText"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "presentation"
+   ],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/email-builder",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/entityDiff.ts",
+   "camada": "lib",
+   "exports": [
+    "DiffRow",
+    "DiffStatus",
+    "computeMetadataDiff"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/intel"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/erroDeRegra.ts",
+   "camada": "lib",
+   "exports": [
+    "ErroDeRegra"
+   ],
+   "export_default": null,
+   "linhas": 8,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 28,
+   "usado_por_modulos": [
+    "components/avaliacao-parceiros",
+    "components/modelos-webhooks",
+    "hooks"
+   ],
+   "coberto_por_testes": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/errorLogSink.ts",
+   "camada": "lib",
+   "exports": [
+    "persistErrorToDatabase"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/errorMessages.ts",
+   "camada": "lib",
+   "exports": [
+    "parseAiError",
+    "parseApiError"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 155,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/auth",
+    "components/bulk-actions",
+    "components/contact-detail",
+    "components/contacts",
+    "components/crm",
+    "components/customer-success",
+    "components/dashboard",
+    "components/data-export",
+    "components/deal-rooms",
+    "components/enrichment",
+    "components/enroll",
+    "components/ficha-360",
+    "components/insights",
+    "components/interactions",
+    "components/lead-routing",
+    "components/lead-score",
+    "components/lead-scoring",
+    "components/onboarding",
+    "components/pipeline",
+    "components/reports",
+    "components/search",
+    "components/security",
+    "components/sequences",
+    "components/session",
+    "components/settings",
+    "components/win-loss",
+    "hooks",
+    "hooks/commercial",
+    "pages",
+    "pages/admin",
+    "pages/cadastro"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/errorReporting.ts",
+   "camada": "lib",
+   "exports": [
+    "captureError",
+    "clearUserContext",
+    "initGlobalErrorHandlers",
+    "resetGlobalErrorHandlersForTests"
+   ],
+   "export_default": null,
+   "linhas": 248,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "VITE_APP_VERSION",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/feedback",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/export-utils.ts",
+   "camada": "lib",
+   "exports": [
+    "exportToCSV"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/crm",
+    "components/relatorios",
+    "hooks",
+    "pages/analytics",
+    "pages/contatos"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/externalData.ts",
+   "camada": "lib",
+   "exports": [
+    "CircuitOpenError",
+    "ConcurrentEditError",
+    "callExternalRpc",
+    "deleteExternalData",
+    "insertExternalData",
+    "queryExternalData",
+    "updateExternalData",
+    "updateExternalDataWithVersion"
+   ],
+   "export_default": null,
+   "linhas": 340,
+   "tabelas": [
+    "activities"
+   ],
+   "rpcs": [],
+   "edges": [
+    "external-data"
+   ],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 126,
+   "usado_por_modulos": [
+    "components/contact-detail",
+    "components/contacts",
+    "components/dashboard",
+    "components/enroll",
+    "components/intelligence",
+    "components/pipeline",
+    "components/search",
+    "components/sequences",
+    "hooks",
+    "pages",
+    "pages/cadastro"
+   ],
+   "coberto_por_testes": 28,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/familyInfo.ts",
+   "camada": "lib",
+   "exports": [
+    "FamiliaLegada",
+    "ParenteResumo",
+    "conjugeEFilhos",
+    "formatFamilyInfo",
+    "lerEdicaoFicha360",
+    "modeloFamiliaFicha360",
+    "parseFamilyInfo"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/contact-detail",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ficha360Formatters.ts",
+   "camada": "lib",
+   "exports": [
+    "periodLabelShort"
+   ],
+   "export_default": null,
+   "linhas": 9,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/fileValidation.ts",
+   "camada": "lib",
+   "exports": [
+    "ACCEPT_DOCUMENTO",
+    "MIME_DOCUMENTO",
+    "MIME_IMAGEM",
+    "validateFileUpload"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/documents",
+    "components/forms",
+    "components/search",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/filterProximosPassos.ts",
+   "camada": "lib",
+   "exports": [
+    "filterAndSortPassos",
+    "scorePasso"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/forecastPipeline.ts",
+   "camada": "lib",
+   "exports": [
+    "CategoriaForecast",
+    "LinhaDealForecast",
+    "NegocioDoPipeline",
+    "PeriodoForecast",
+    "categoriaPorProbabilidade",
+    "montarForecastsDoPeriodo",
+    "negocioAberto",
+    "negociosDoPeriodo",
+    "somarGanhosDoPeriodo"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/formatters.ts",
+   "camada": "lib",
+   "exports": [
+    "formatCapitalSocial",
+    "formatCnpj",
+    "formatContactName",
+    "getContactInitials",
+    "getRelationshipScoreColor",
+    "getScoreColor",
+    "pluralize",
+    "toTitleCase"
+   ],
+   "export_default": null,
+   "linhas": 246,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 18,
+   "usado_por_modulos": [
+    "components/companies",
+    "components/company-card",
+    "components/company-detail",
+    "components/contact-card",
+    "components/contact-detail",
+    "components/contacts",
+    "components/dashboard",
+    "components/recently-viewed",
+    "components/search",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/fuzzyDedup.ts",
+   "camada": "lib",
+   "exports": [
+    "DedupRecord",
+    "DuplicatePair",
+    "detectDuplicates",
+    "digitsOnly",
+    "normalize",
+    "similarity"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "fast-levenshtein"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/graphPath.ts",
+   "camada": "lib",
+   "exports": [
+    "GraphPathLink",
+    "GraphPathNode",
+    "pathLinkKeys",
+    "shortestPath"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/network"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/graphSnapshot.ts",
+   "camada": "lib",
+   "exports": [
+    "snapshotGraphCanvas"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/intelligence"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/groupInteractions.ts",
+   "camada": "lib",
+   "exports": [
+    "GroupMode",
+    "GroupableInteraction",
+    "LocalTimelineEvent",
+    "LocalTimelineGroup",
+    "groupInteractions"
+   ],
+   "export_default": null,
+   "linhas": 147,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/haptics.ts",
+   "camada": "lib",
+   "exports": [
+    "hapticHeavy",
+    "hapticSuccess"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/helloWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildHelloChamadaUrl",
+    "helloBaseUrl",
+    "normalizarTelefoneHello"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/contact-card",
+    "components/contact-detail",
+    "components/context-menu"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/insights/excerptWindow.ts",
+   "camada": "lib",
+   "exports": [
+    "DEFAULT_EXCERPT_PRESET",
+    "EXCERPT_PRESET_STORAGE_KEY",
+    "EXCERPT_WINDOW_PRESETS",
+    "ExcerptWindowPreset",
+    "FALLBACK_WINDOW_RATIO",
+    "getExcerptWindow",
+    "getFallbackWindow",
+    "isExcerptWindowPreset"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/interactions"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/insights/extractExcerpts.ts",
+   "camada": "lib",
+   "exports": [
+    "Excerpt",
+    "ExtractOptions",
+    "MatchMode",
+    "extractExcerpts"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/interactions",
+    "lib/insights"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/insights/pickTopPassages.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_TOTAL_CAP",
+    "PickOptions",
+    "pickTopPassages"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/interactions"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/intelExport.ts",
+   "camada": "lib",
+   "exports": [
+    "downloadCsv"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/intelligence"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/intelExportUniversal.ts",
+   "camada": "lib",
+   "exports": [
+    "IntelExportFormat",
+    "intelExportUniversal"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/intel",
+    "components/intelligence"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/intelHealth.ts",
+   "camada": "lib",
+   "exports": [
+    "INTEL_NOTES_PREFIX",
+    "INTEL_STORAGE_KEYS",
+    "INTEL_TELEMETRY_KEY",
+    "IntelStorageStat",
+    "formatBytes",
+    "inspectIntelStorage",
+    "resetIntelState"
+   ],
+   "export_default": null,
+   "linhas": 123,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/intel"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/intelSnapshot.ts",
+   "camada": "lib",
+   "exports": [
+    "BASE_STORAGE_KEY",
+    "IntelSnapshotPayload",
+    "RecentSnapshot",
+    "buildShareUrl",
+    "decodeSnapshot",
+    "encodeSnapshot",
+    "pushRecentSnapshot",
+    "readRecentSnapshots"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/intel",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/interactionTags.ts",
+   "camada": "lib",
+   "exports": [
+    "ALL_TAGS",
+    "InteractionTag",
+    "TAG_DICTIONARY",
+    "countByTag",
+    "interactionMatchesTags",
+    "sanitizeTags"
+   ],
+   "export_default": null,
+   "linhas": 134,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ipMasking.ts",
+   "camada": "lib",
+   "exports": [
+    "maskIP",
+    "maskIPv6"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/security"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/jaccard.ts",
+   "camada": "lib",
+   "exports": [
+    "JaccardResult",
+    "jaccardIndex"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/intelligence"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/keyboardShortcutRegistry.ts",
+   "camada": "lib",
+   "exports": [
+    "ScopedShortcut",
+    "atalhosDaPagina",
+    "getRegisteredShortcuts",
+    "registerShortcut",
+    "subscribeShortcuts",
+    "useScopedShortcut"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/interactions",
+    "components/keyboard",
+    "hooks",
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
+   "camada": "lib",
+   "exports": [
+    "ErrorSink",
+    "generateRequestId",
+    "getLogContext",
+    "isPreviewLocal",
+    "logger",
+    "setErrorSink",
+    "setLogUser",
+    "setRequestId"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "PROD"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 221,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/analytics",
+    "components/auth",
+    "components/company-detail",
+    "components/contact-detail",
+    "components/crm",
+    "components/dashboard",
+    "components/data-export",
+    "components/disc",
+    "components/feedback",
+    "components/ficha-360",
+    "components/forms",
+    "components/layout",
+    "components/lead-routing",
+    "components/nlp",
+    "components/onboarding",
+    "components/pipeline",
+    "components/search",
+    "components/security",
+    "components/session",
+    "components/settings",
+    "components/triggers",
+    "components/voice",
+    "hooks",
+    "hooks/commercial",
+    "hooks/voice",
+    "lib",
+    "pages",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/marketingInvestimento.ts",
+   "camada": "lib",
+   "exports": [
+    "InvestimentoAgregado",
+    "LinhaRoi",
+    "StatCampanha",
+    "agregarInvestimento"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/mfaEvents.ts",
+   "camada": "lib",
+   "exports": [
+    "MFA_STATUS_CHANGED_EVENT",
+    "MFA_VERIFIED_EVENT"
+   ],
+   "export_default": null,
+   "linhas": 3,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/navigationLabels.ts",
+   "camada": "lib",
+   "exports": [
+    "getNavigationDescription",
+    "getReadableLabel",
+    "getSectionFallback"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/layout",
+    "components/navigation"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/preserveScroll.ts",
+   "camada": "lib",
+   "exports": [
+    "PreserveScrollHandle",
+    "preserveScroll"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/proactiveIntelligence.ts",
+   "camada": "lib",
+   "exports": [
+    "ActionCategory",
+    "ActionPriority",
+    "ApproachScript",
+    "DISC_APPROACH_STYLE",
+    "IntelligenceInsight",
+    "NEURO_BRAIN_HOOKS",
+    "NextBestAction",
+    "ProactiveIntelligenceResult",
+    "VAK_LANGUAGE"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/prontidaoTrendMilestones.ts",
+   "camada": "lib",
+   "exports": [
+    "MilestoneKind",
+    "TrendMilestone",
+    "computeTrendMilestones",
+    "groupMilestonesByWeek"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/prontidaoWeightsHealth.ts",
+   "camada": "lib",
+   "exports": [
+    "WeightsHealth",
+    "WeightsHealthInfo",
+    "evaluateWeightsHealth"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "components/settings"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/providerGuard.ts",
+   "camada": "lib",
+   "exports": [
+    "PROVIDER_ORDER",
+    "ProviderDependency",
+    "assertProviderOrder",
+    "isProviderOrderError",
+    "validateProviderOrder"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "app",
+    "components/feedback"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/proximoPassoDefaults.ts",
+   "camada": "lib",
+   "exports": [
+    "BestTimeHint",
+    "PassoDefaults",
+    "computePassoDefaults",
+    "priorityToTaskPriority"
+   ],
+   "export_default": null,
+   "linhas": 183,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pushNotifications.ts",
+   "camada": "lib",
+   "exports": [
+    "ensureCurrentPushSubscription",
+    "getSubscriptionStatus",
+    "isPushSupported",
+    "registerServiceWorker",
+    "subscribeToPush",
+    "unsubscribeFromPush"
+   ],
+   "export_default": null,
+   "linhas": 213,
+   "tabelas": [
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "PROD",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/settings",
+    "components/triggers",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/queryErrorReporter.ts",
+   "camada": "lib",
+   "exports": [
+    "attachQueryErrorReporter"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "app"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rateLimiter.ts",
+   "camada": "lib",
+   "exports": [
+    "checkRateLimit",
+    "formatRetryTime",
+    "getRemainingAttempts",
+    "recordFailedAttempt",
+    "recordSuccessfulAttempt"
+   ],
+   "export_default": null,
+   "linhas": 134,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/recentItems.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_RECENT_ITEMS",
+    "RecentEntityItem",
+    "RecentEntityType",
+    "addRecentItem",
+    "getRecentItems",
+    "recentItemsKey"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/layout",
+    "components/search"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/relacionamentoDb.ts",
+   "camada": "lib",
+   "exports": [
+    "FiltroIgual",
+    "OpcoesLeitura",
+    "RpcRelacionamento",
+    "TabelaRelacionamento",
+    "atualizarRelacionamento",
+    "chamarRpcRelacionamento",
+    "inserirRelacionamento",
+    "lerRelacionamento",
+    "removerRelacionamento"
+   ],
+   "export_default": null,
+   "linhas": 166,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 11,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/relationshipKpis.ts",
+   "camada": "lib",
+   "exports": [
+    "ResumoTaxaDeRetorno",
+    "resumoTaxaDeRetorno"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/crm"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/reports/reportEngine.ts",
+   "camada": "lib",
+   "exports": [
+    "AggregationFn",
+    "ENTITIES",
+    "EntityDef",
+    "EntityKey",
+    "FieldType",
+    "FilterOperator",
+    "FiltroQuery",
+    "PAGINA_RELATORIO",
+    "ReportAggregation",
+    "ReportConfig",
+    "ReportField",
+    "ReportFilter",
+    "ReportResult",
+    "aggregate",
+    "aplicarFiltroNoServidor",
+    "applyFilters",
+    "downloadCsv",
+    "escaparValorPostgrest",
+    "exportToCsv",
+    "getValue",
+    "runReport"
+   ],
+   "export_default": null,
+   "linhas": 355,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/relatorios-agendados",
+    "components/reports",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/requestId.ts",
+   "camada": "lib",
+   "exports": [
+    "TRACE_HEADER_NAME",
+    "newTraceId"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/resilientFetch.ts",
+   "camada": "lib",
+   "exports": [
+    "resilientFetch"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rodizioRpc.ts",
+   "camada": "lib",
+   "exports": [
+    "CarteiraRpc",
+    "RodizioRpc",
+    "callRodizioRpc"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 8,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lead-routing",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/roleAssignment.ts",
+   "camada": "lib",
+   "exports": [
+    "APP_ROLES",
+    "AppRole",
+    "ROLES_WITHOUT_PERMISSIONS",
+    "ROLE_LABELS",
+    "RoleAssignment",
+    "canRemoveRole",
+    "describeRoleError",
+    "hasPermissionsMapped",
+    "isAppRole",
+    "rolesOfUser",
+    "usersWithoutRole"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/routePermissions.ts",
+   "camada": "lib",
+   "exports": [
+    "ADMIN_ONLY_ROUTES",
+    "ROUTE_PERMISSIONS",
+    "canAccessRoute"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/command",
+    "components/layout"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rpcChurn.ts",
+   "camada": "lib",
+   "exports": [
+    "CHURN_WINDOW_VALUES",
+    "ChurnCsvRow",
+    "ChurnWindow",
+    "DEFAULT_CHURN_WINDOW",
+    "churnToCsv",
+    "parseChurnWindow"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rpcPlanDiff.ts",
+   "camada": "lib",
+   "exports": [
+    "PlanDiffRow",
+    "PlanNode",
+    "PlanNodeStatus",
+    "diffPlans",
+    "flattenPlan",
+    "hasScanRegression",
+    "summarizeDiff"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sanitize.ts",
+   "camada": "lib",
+   "exports": [
+    "sanitizeDocumentHtml",
+    "sanitizeHtml",
+    "sanitizeText",
+    "sanitizeUrl"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "dompurify"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/playbooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/scriptGenerator.ts",
+   "camada": "lib",
+   "exports": [
+    "GeneratedScript",
+    "MeetingInviteContext",
+    "ScriptChannel",
+    "ScriptContext",
+    "SentimentTone",
+    "buildEmailSubject",
+    "generateMeetingInvite",
+    "generateScripts"
+   ],
+   "export_default": null,
+   "linhas": 414,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/searchPrefixes.ts",
+   "camada": "lib",
+   "exports": [
+    "ParsedSearchQuery",
+    "SEARCH_PREFIXES",
+    "SearchPrefixDefinition",
+    "SearchScope",
+    "parseSearchQuery",
+    "suggestPrefixes",
+    "suggestTerms"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/search"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/searchPresetTransport.ts",
+   "camada": "lib",
+   "exports": [
+    "ExportablePreset",
+    "PRESET_KIND",
+    "PRESET_VERSION",
+    "ParseResult",
+    "PresetBundle",
+    "base64UrlToBundle",
+    "buildBundle",
+    "bundleToBase64Url",
+    "dedupeNameAgainst",
+    "downloadBundleAsFile",
+    "findSimilarPresetName",
+    "normalizePresetName",
+    "parseBundle"
+   ],
+   "export_default": null,
+   "linhas": 211,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/interactions",
+    "components/search",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/searchUrlSync.ts",
+   "camada": "lib",
+   "exports": [
+    "withSearchTerm"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/search"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/secretRotation.ts",
+   "camada": "lib",
+   "exports": [
+    "SecretHealthStatus",
+    "daysSince",
+    "generateSecureSecret",
+    "getSecretHealth",
+    "hashForAudit"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/socialPlatform.ts",
+   "camada": "lib",
+   "exports": [
+    "SocialScrapePlatform",
+    "parseSocialProfileUrl"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sorting-utils.ts",
+   "camada": "lib",
+   "exports": [
+    "compareDates",
+    "compareValues",
+    "getSortValue",
+    "sortArray"
+   ],
+   "export_default": null,
+   "linhas": 105,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "pages",
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sortInteractions.ts",
+   "camada": "lib",
+   "exports": [
+    "SortKey",
+    "sortInteractions"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/interactions",
+    "hooks",
+    "lib",
+    "pages",
+    "pages/interacoes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sso.ts",
+   "camada": "lib",
+   "exports": [
+    "dominioDoEmail",
+    "ssoHabilitado"
+   ],
+   "export_default": null,
+   "linhas": 9,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SSO_ENABLED"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/auth",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/storageUrls.ts",
+   "camada": "lib",
+   "exports": [
+    "TTL_URL_ASSINADA",
+    "assinarUrls",
+    "caminhoNoBucket",
+    "urlCurta"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/suggestPresetName.ts",
+   "camada": "lib",
+   "exports": [
+    "formatDateRange",
+    "formatToday",
+    "suggestGenericPresetName",
+    "suggestInteracoesPresetName"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/interactions",
+    "components/search"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/supabaseInvoke.ts",
+   "camada": "lib",
+   "exports": [
+    "InvokeResult",
+    "InvokeWithTraceOptions",
+    "invokeWithTrace"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/systemHealth.ts",
+   "camada": "lib",
+   "exports": [
+    "ComponentCheck",
+    "HealthResponse",
+    "resolveHealthResponse"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tab-utils.ts",
+   "camada": "lib",
+   "exports": [
+    "PeriodFilter",
+    "createTabHandler"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "data",
+    "pages",
+    "pages/analytics"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/trackScoreChange.ts",
+   "camada": "lib",
+   "exports": [
+    "trackScoreChange"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [
+    "score_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/triggerPlaybook.ts",
+   "camada": "lib",
+   "exports": [
+    "PassoDoRoteiro",
+    "PerfilDisc",
+    "PerfilDoCliente",
+    "PerfilVak",
+    "RoteiroDeGatilhos",
+    "montarRoteiro",
+    "nomeDoGatilho"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/triggers"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/utils.ts",
+   "camada": "lib",
+   "exports": [
+    "areUuidsEqual",
+    "cn",
+    "safehref"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "clsx",
+    "tailwind-merge"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 424,
+   "usado_por_modulos": [
+    "components/abm",
+    "components/admin",
+    "components/agenda-documentos",
+    "components/ai",
+    "components/analytics",
+    "components/ask-crm",
+    "components/bi",
+    "components/briefing",
+    "components/carnegie",
+    "components/carteira",
+    "components/celebrations",
+    "components/charts",
+    "components/command",
+    "components/companies",
+    "components/company-card",
+    "components/company-detail",
+    "components/contact-card",
+    "components/contact-detail",
+    "components/contacts",
+    "components/conversation-intel",
+    "components/crm",
+    "components/customer-success",
+    "components/dashboard",
+    "components/data-export",
+    "components/docs",
+    "components/enrichment",
+    "components/favorites",
+    "components/features",
+    "components/feedback",
+    "components/ficha-360",
+    "components/filters",
+    "components/forecasting",
+    "components/forms",
+    "components/gamification",
+    "components/help",
+    "components/import",
+    "components/inline-edit",
+    "components/intel",
+    "components/intelligence",
+    "components/intent",
+    "components/interactions",
+    "components/layout",
+    "components/lux",
+    "components/meeting-summary",
+    "components/micro-interactions",
+    "components/navigation",
+    "components/network",
+    "components/neuromarketing",
+    "components/nlp",
+    "components/notificacoes-eventos",
+    "components/notifications",
+    "components/nps",
+    "components/onboarding",
+    "components/pipeline",
+    "components/proactive-intelligence",
+    "components/quick-actions",
+    "components/quick-add",
+    "components/revops",
+    "components/search",
+    "components/security",
+    "components/skeletons",
+    "components/smart-reminders",
+    "components/stakeholders",
+    "components/support",
+    "components/territory-optimization",
+    "components/triggers",
+    "components/ui",
+    "components/views",
+    "components/voice",
+    "components/whatsapp",
+    "components/win-loss",
+    "hooks",
+    "pages",
+    "pages/admin",
+    "pages/cadastro",
+    "pages/calendario",
+    "pages/empresas",
+    "pages/insights",
+    "pages/interacoes",
+    "pages/tarefas"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ux-messages.ts",
+   "camada": "lib",
+   "exports": [
+    "errorMessages",
+    "getErrorMessage",
+    "getGreeting",
+    "getRandomMessage",
+    "greetingMessages"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/feedback"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uxSignals.ts",
+   "camada": "lib",
+   "exports": [
+    "UX_SIGNAL_LEVEL",
+    "registrarSinalUx",
+    "resumirTermoBusca",
+    "seletorEstavel"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/search",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/vendas/xp.ts",
+   "camada": "lib",
+   "exports": [
+    "CANAIS",
+    "CANAL_LABEL",
+    "CATEGORIA_LABEL",
+    "Canal",
+    "DESEMPENHO_MIGRATION",
+    "ESTAGIO_LABEL",
+    "LinhaCategoria",
+    "LinhaDesfecho",
+    "LinhaEstagio",
+    "LinhaExtratoXp",
+    "LinhaPergunta",
+    "META_MAXIMA",
+    "NIVEL_MAXIMO",
+    "ORIGEM_XP_LABEL",
+    "PainelDesempenho",
+    "SOM_LABEL",
+    "SONS",
+    "Som",
+    "XP_POR_CANAL",
+    "canaisEmFalta",
+    "descreverErroDesempenho",
+    "diasNoEstagio",
+    "faltaProximoNivel",
+    "limiarDoNivel",
+    "nivelDoXp",
+    "percentualDaMeta",
+    "progressoDoNivel",
+    "validarMetas",
+    "validarMotivoDesfecho",
+    "validarPergunta",
+    "validarPreferencias",
+    "xpPotencialDoDia"
+   ],
+   "export_default": null,
+   "linhas": 239,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/vendas",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/zappWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildZappConversaUrl",
+    "normalizarTelefoneZapp",
+    "zappBaseUrl"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/contact-card",
+    "components/contact-detail",
+    "components/context-menu"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/store/emailComposerStore.ts",
+   "camada": "store",
+   "exports": [
+    "useEmailComposerStore"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zustand"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ai"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/stores/useCustomSimulationPresetsStore.ts",
+   "camada": "stores",
+   "exports": [
+    "CustomSimulationPreset",
+    "useCustomSimulationPresetsStore"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zustand"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/stores/useProntidaoTargetStore.ts",
+   "camada": "stores",
+   "exports": [
+    "PRONTIDAO_TARGET_DEFAULT",
+    "useProntidaoTargetStore"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zustand"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ficha-360"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/stores/useProntidaoWeightsStore.ts",
+   "camada": "stores",
+   "exports": [
+    "useEffectiveProntidaoWeights",
+    "useProntidaoWeightsStore"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zustand"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "components/settings",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/stores/useSimulationStore.ts",
+   "camada": "stores",
+   "exports": [
+    "EMPTY_OVERRIDES",
+    "SimulationOverrides",
+    "SimulationSentiment",
+    "useSimulationStore"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zustand"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/ficha-360",
+    "domain",
+    "hooks",
+    "pages",
+    "stores"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  }
+ ]
+}
