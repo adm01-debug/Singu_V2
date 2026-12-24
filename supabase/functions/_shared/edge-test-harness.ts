@@ -18,6 +18,10 @@ export async function withHandler(
     if (path === "/rest/v1/rpc/rate_limit_hit") {
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Politica de IP/pais da conta (auth.ts -> regrasDoUsuario): withAuth passou a
+    // aplica-la, entao toda edge autenticada consulta access_security_settings.
+    // O backend falso nao tem a tabela: sem linha = nenhuma restricao ligada.
+    if (path === "/rest/v1/access_security_settings") return Response.json([]);
     // Kill switch de integracao (integration-flags.ts): o backend falso nao tem a tabela,
     // e a leitura falhar com "relation does not exist" derrubava o handler no teste.
     // Flag ausente = integracao ligada (fail-open), entao responder vazio e o estado real.
