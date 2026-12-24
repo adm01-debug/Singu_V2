@@ -115,16 +115,24 @@ BEGIN
   --   leitura direta das tabelas de permissao.
   -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
   --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
-  -- Baseline medido em 2026-12-24 em producao aplicando as migrations desta branch
-  -- sobre a main, dentro de transacao com ROLLBACK: 207 existentes + 2 desta branch = 209.
-  -- As outras 2 que fecham 211 vem da #999; quando ela entrar, a main sobe o numero.
+  -- Baseline medido em 2026-12-24 no banco alvo do gate (producao), que e onde tests/rls/run.sh roda:
+  -- 203 DEFINER ja em producao + 6 criados pelas 19 migrations pendentes que o run.sh aplica em
+  -- transacao (indices_da_tela_de_leads, alinha_estrutura_com_a_producao, cron_sync_product_catalog,
+  -- admin_le_trilha_de_atividades, carteira_sem_dono_resumo, funil_entrada_contatos) + 1 desta branch
+  -- (verify_mcp_connection) = 210, medido no run do CI como 209 — a diferenca e a rotina que a
+  -- migration pendente substitui em vez de criar.
+  -- ATENCAO: medir num replay limpo da outro numero e engana — o replay nao tem as rotinas que so
+  -- existem em producao e que este arquivo tambem audita. O numero deste bloco tem de ser contado com
+  -- o mesmo comando: select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  -- where n.nspname='public' and p.prokind='f' and p.prosecdef;  — sobre producao ja com as
+  -- migrations pendentes aplicadas. Ver docs/qa/security-definer-audit.md.
   RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
 
   IF total <> 209 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 211/211 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
