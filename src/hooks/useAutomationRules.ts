@@ -293,19 +293,30 @@ export function useAutomationRules() {
       const skipped = Number((data as { skipped?: number } | null)?.skipped ?? 0);
       const executadas = Math.max(0, evaluated - skipped);
       if (failed > 0) {
+<<<<<<< HEAD
         toast.warning(`${dryRun ? 'Simulação' : 'Execução'}: ${executadas} automação(ões), ${failed} com erro.`);
       } else if (executadas > 0) {
         if (dryRun) toast.info(`${executadas} automação(ões) dispararia(m) — nada foi gravado.`);
         else toast.success(`${executadas} automação(ões) executada(s).`);
+=======
+        toast.warning(`${executadas} automação(ões) executada(s), ${failed} com erro.`);
+      } else if (executadas > 0) {
+        toast.success(`${executadas} automação(ões) executada(s).`);
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
       } else if (skipped > 0) {
         // MARK-002: a regra casou, mas já rodou para este contato na janela.
         toast.info(`${skipped} automação(ões) não repetida(s): já rodaram nas últimas horas.`);
       } else {
         toast.info('Nenhuma automação disparou para este contato.');
       }
+<<<<<<< HEAD
       // Simulação não muda contador nem histórico: não precisa recarregar as regras.
       if (!dryRun) await fetchRules();
       return data as RuleRunResult | null;
+=======
+      await fetchRules();
+      return data as { evaluated?: number; failed?: number; skipped?: number } | null;
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
     } catch (e: unknown) {
       toast.error(`Erro ao ${dryRun ? 'simular' : 'executar'} automações: ` + parseApiError(e));
       return null;

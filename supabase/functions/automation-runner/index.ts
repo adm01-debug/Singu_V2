@@ -116,6 +116,7 @@ Deno.serve(async (req) => {
         success: s.success,
         error: s.error,
         skipped: s.skipped ?? false,
+<<<<<<< HEAD
         outcomes: s.outcomes.map((o) => ({
           type: o.type,
           ok: o.ok,
@@ -123,6 +124,8 @@ Deno.serve(async (req) => {
           simulated: o.simulated ?? false,
           effect: o.effect,
         })),
+=======
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
       })),
     }, req);
   } catch (error) {
@@ -150,6 +153,7 @@ async function sweep(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
   supabase: any,
   requested?: string[],
+<<<<<<< HEAD
 ): Promise<{
   users: number;
   usuarios_varridos: number;
@@ -159,6 +163,9 @@ async function sweep(
   failed: number;
   esgotou_tempo: boolean;
 }> {
+=======
+): Promise<{ users: number; contacts: number; triggered: number; skipped: number; failed: number }> {
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
   const tipos = (requested?.length ? requested : SWEEP_TRIGGERS)
     .filter((t) => SWEEP_TRIGGERS.includes(t));
 
@@ -235,6 +242,7 @@ async function sweep(
     }
   }
 
+<<<<<<< HEAD
   return {
     users: userIds.length,
     usuarios_varridos: usuariosVarridos,
@@ -244,6 +252,9 @@ async function sweep(
     failed,
     esgotou_tempo: esgotouTempo,
   };
+=======
+  return { users: userIds.length, contacts: contactsScanned, triggered, skipped, failed };
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
 }
 
 // deno-lint-ignore no-explicit-any

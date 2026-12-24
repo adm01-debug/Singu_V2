@@ -408,6 +408,7 @@ Deno.test("runAutomationRules nao pula outra regra nem outro contato", async () 
   assertEquals(res.map((r) => r.skipped ?? false), [false, false]);
   assertEquals(insere(ops, "alerts").length, 2);
 });
+<<<<<<< HEAD
 
 // ---------- MARK-005: gatilhos com estado extra + ações novas ----------
 
@@ -637,3 +638,5 @@ Deno.test("MARK-001: dryRun reconhece inscrição existente em sequência ativa"
   assertEquals(res[0].outcomes[0].effect, "contato já inscrito nesta sequência");
   assertEquals(ops.filter((o) => o.kind === "insert" || o.kind === "update").length, 0);
 });
+=======
+>>>>>>> origin/claude/feat-automacao-idempotencia-141214-1700
