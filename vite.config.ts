@@ -111,6 +111,8 @@ export default defineConfig(({ mode }) => ({
           // Heavy UI libs — loaded on demand via lazy routes
           "vendor-charts": ["recharts"],
           "vendor-motion": ["framer-motion"],
+          // Utilitários de classe usados por toda a UI — fora de vendor-charts
+          "vendor-ui": ["clsx", "tailwind-merge"],
           // UI primitives shared across pages
           "vendor-radix": [
             "@radix-ui/react-dialog",
