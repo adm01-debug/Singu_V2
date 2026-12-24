@@ -873,5 +873,29 @@ for _auth_error in (False, True):
                 db_stats_case("exercise_recovery", _auth_error, _empty))
 
 
+
+class SnapshotConnectRetryTests(SnapshotFixture):
+    """O pooler de produção recusa conexão por ~15s quando vários runs disputam; repetir é inócuo."""
+
+    def test_recusa_temporaria_do_pooler_e_repetida_ate_conectar(self):
+        conn = object()
+        recusas = [OSError("authentication did not complete within 15000ms"),
+                   OSError("ECHECKOUTTIMEOUT: unable to check out connection")]
+        # Usa as constantes reais do módulo: o padrão precisa tolerar a recusa do pooler.
+        with mock.patch.object(self.snapshot.psycopg, "connect", side_effect=recusas + [conn]) as connect, \
+             mock.patch.object(self.snapshot, "CONNECT_WAIT_S", 0):
+            self.assertIs(self.snapshot.conectar(), conn)
+        self.assertEqual(connect.call_count, 3)
+
+    def test_desiste_depois_das_tentativas_e_propaga_o_erro(self):
+        erro = OSError("authentication did not complete within 15000ms")
+        with mock.patch.object(self.snapshot.psycopg, "connect", side_effect=erro) as connect, \
+             mock.patch.object(self.snapshot, "CONNECT_ATTEMPTS", 2), \
+             mock.patch.object(self.snapshot, "CONNECT_WAIT_S", 0):
+            with self.assertRaises(OSError):
+                self.snapshot.conectar()
+        self.assertEqual(connect.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
