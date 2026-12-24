@@ -189,7 +189,7 @@ Deno.serve(async (req) => {
 
     const aiJson = await aiResp.json();
     const toolCall = aiJson.choices?.[0]?.message?.tool_calls?.[0];
-    const args = toolCall ? parseToolArguments<{ insights?: unknown[] }>(toolCall.function.arguments) : { insights: [] };
+    const args = toolCall ? parseToolArguments<{ insights?: { insight_type: string; title: string; description: string; severity: string }[] }>(toolCall.function.arguments) : { insights: [] };
     const insights = args.insights ?? [];
 
     // Persist (best-effort)
