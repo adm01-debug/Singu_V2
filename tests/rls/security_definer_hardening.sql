@@ -115,12 +115,13 @@ BEGIN
   --   leitura direta das tabelas de permissao.
   -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
   --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
-  -- Baseline medido em 2026-12-24 em producao aplicando todas as migrations pendentes
-  -- (main + #986 + #999) dentro de transacao com ROLLBACK: 203 existentes + 8 criadas = 211.
-  RAISE NOTICE 'DEFINER total = % (baseline 211).', total;
+  -- Baseline medido em 2026-12-24 em producao aplicando as migrations desta branch
+  -- sobre a main, dentro de transacao com ROLLBACK: 207 existentes + 2 desta branch = 209.
+  -- As outras 2 que fecham 211 vem da #999; quando ela entrar, a main sobe o numero.
+  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
 
-  IF total <> 211 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 211; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 209 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
   RAISE NOTICE 'OK - 211/211 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
