@@ -86,7 +86,7 @@ BEGIN
       FROM public.profiles p WHERE p.id = NEW.id;
 
     INSERT INTO public.users (name, email, is_active, is_vendedor, is_sdr)
-    SELECT COALESCE(v_nome, split_part(NEW.email, '@', 1)),
+    SELECT COALESCE(v_nome, NULLIF(split_part(NEW.email, '@', 1), ''), NEW.email, 'Novo usuário'),
            NEW.email,
            COALESCE(v_papel.is_active, false) AND COALESCE(v_papel.vende, false),
            COALESCE(v_papel.vende, false),
@@ -106,8 +106,10 @@ $function$;
 
 -- 3. Backfill das pessoas que ja existem ------------------------------------------------------------
 INSERT INTO public.users (name, email, is_active, is_vendedor, is_sdr)
+-- users.name e NOT NULL: cai sempre para a parte local do e-mail, que nunca e vazia aqui.
 SELECT COALESCE(NULLIF(btrim(concat_ws(' ', p.first_name, p.last_name)), ''),
-                COALESCE(NULLIF(btrim(coalesce(p.full_name, '')), ''), split_part(p.email, '@', 1))),
+                NULLIF(btrim(coalesce(p.full_name, '')), ''),
+                split_part(p.email, '@', 1)),
        p.email,
        COALESCE(p.is_active, false)
          AND EXISTS (SELECT 1 FROM public.user_roles r
