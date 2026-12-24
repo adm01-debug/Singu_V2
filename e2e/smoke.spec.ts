@@ -21,6 +21,26 @@ const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
 const PASS = process.env.E2E_USER_PASS;
 
+// Contato semente do smoke: o E2E roda contra o banco de produção, então o
+// cadastro precisa ser idempotente — um registro por nome, reaproveitado
+// entre execuções.
+const SMOKE_NOME = 'Smoke Test';
+
+async function irParaContatoSmoke(page: import('@playwright/test').Page): Promise<boolean> {
+  const busca = page.getByPlaceholder(/buscar/i).first();
+  if (!(await busca.isVisible().catch(() => false))) return false;
+  await busca.fill(SMOKE_NOME);
+  await page.waitForTimeout(1_000);
+  const existe = await page
+    .locator('tbody tr')
+    .filter({ hasText: SMOKE_NOME })
+    .first()
+    .isVisible()
+    .catch(() => false);
+  await busca.fill('');
+  return existe;
+}
+
 test.describe('SINGU Smoke Tests', () => {
   test.skip(!EMAIL || !PASS, 'E2E_USER_EMAIL/E2E_USER_PASS não definidos');
   requireWritableEnvironment();
@@ -31,12 +51,19 @@ test.describe('SINGU Smoke Tests', () => {
 
   test('jornada A: dashboard → criar contato', async ({ page }) => {
     await page.goto(`${BASE}/contatos`);
+    // Nome determinístico: a CI roda contra o banco de produção e cada execução
+    // com timestamp deixava um contato novo, estourando o rls-baseline.
+    // Se o contato Smoke já existir, o fluxo de criação é pulado.
+    const jaExiste = await irParaContatoSmoke(page);
+    if (jaExiste) {
+      await expect(page.getByText(SMOKE_NOME, { exact: false }).first()).toBeVisible();
+      return;
+    }
     await page.getByRole('button', { name: /novo contato/i }).click();
-    const ts = Date.now();
-    await page.getByLabel(/nome/i).first().fill(`Smoke ${ts}`);
+    await page.getByLabel(/nome/i).first().fill(SMOKE_NOME);
     await page.getByLabel(/sobrenome/i).fill('Test');
     await page.getByRole('button', { name: /salvar|criar/i }).click();
-    await expect(page.getByText(`Smoke ${ts}`)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(SMOKE_NOME)).toBeVisible({ timeout: 10_000 });
   });
 
   test('jornada B: pipeline → mover deal', async ({ page }) => {
