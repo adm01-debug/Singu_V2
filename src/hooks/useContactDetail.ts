@@ -117,12 +117,12 @@ export function useContactDetail(contactId: string | undefined) {
 
       // 4. Resolve o nome do responsável (coluna assigned_by_id é legada e numérica;
       //    o vínculo vivo é contacts.user_id -> users_public.name)
-      const ownerId = (contactData as unknown as Record<string, unknown>).user_id as string | null;
+      const ownerId = (contactData as unknown as Record<string, unknown>).user_id as string | number | null;
       if (ownerId && !((contactData as unknown as Record<string, unknown>).assigned_by_name)) {
         const { data: owner } = await supabase
           .from('users_public')
           .select('id, name')
-          .eq('id', ownerId)
+          .eq('id', String(ownerId))
           .maybeSingle();
         if (owner?.name) {
           (contactData as unknown as Record<string, unknown>).assigned_by_name = owner.name;
