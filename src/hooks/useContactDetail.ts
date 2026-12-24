@@ -122,7 +122,7 @@ export function useContactDetail(contactId: string | undefined) {
         const { data: owner } = await supabase
           .from('users_public')
           .select('id, name')
-          .eq('id', String(ownerId))
+          .eq('id', Number(ownerId))
           .maybeSingle();
         if (owner?.name) {
           (contactData as unknown as Record<string, unknown>).assigned_by_name = owner.name;
