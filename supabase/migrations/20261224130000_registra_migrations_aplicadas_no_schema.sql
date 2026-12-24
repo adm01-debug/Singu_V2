@@ -17,6 +17,12 @@
 --   * as RPCs importar_apelidos_bitrix e sync_bitrix_company continuavam
 --     expostas sem nenhum chamador (0 dependencias em pg_depend).
 --
+-- Nota: tres arquivos nasceram com o mesmo version 20261222120000. O ledger tem
+-- PRIMARY KEY (version), entao so um deles poderia ser registrado e o db push
+-- pularia os outros dois para sempre. Os dois foram renomeados nesta mesma PR
+-- (20261222120100_banc083..., 20261222120200_fila_ingestao...); o conteudo dos
+-- arquivos nao mudou.
+--
 -- Esta migration so registra no ledger o que ja esta no repositorio e sera
 -- aplicado pelo caminho normal (supabase db push) na mesma execucao: sem ela o
 -- push reaplicaria 19 arquivos historicos e o schema divergiria do ledger de
@@ -47,8 +53,8 @@ INSERT INTO supabase_migrations.schema_migrations (version, name, created_by) VA
   ('20261222050000', 'connection_type_sem_bitrix24',                    'reconciliacao 24/12/2026'),
   ('20261222110000', 'mark044_formulario_nutricao',                     'reconciliacao 24/12/2026'),
   ('20261222120000', 'ai_gateway_budget_por_usuario',                   'reconciliacao 24/12/2026'),
-  ('20261222120000', 'banc083_alerts_type_check_automation',            'reconciliacao 24/12/2026'),
-  ('20261222120000', 'fila_ingestao_evolution_dlq',                     'reconciliacao 24/12/2026'),
+  ('20261222120100', 'banc083_alerts_type_check_automation',            'reconciliacao 24/12/2026'),
+  ('20261222120200', 'fila_ingestao_evolution_dlq',                     'reconciliacao 24/12/2026'),
   ('20261222150000', 'segu034_policies_particoes_ia',                   'reconciliacao 24/12/2026'),
   ('20261223184000', 'hardening_buckets_mime',                          'reconciliacao 24/12/2026')
 ON CONFLICT (version) DO NOTHING;
