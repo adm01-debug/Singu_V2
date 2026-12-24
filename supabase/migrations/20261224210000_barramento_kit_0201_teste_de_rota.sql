@@ -26,7 +26,18 @@
 --      igual ao da 20261207015300; o gatilho chama com PERFORM e nao muda.
 --   4. Postura do Singu: `authenticated` segue sem executar `eventos_publicar` (os
 --      gatilhos que publicam sao SECURITY DEFINER).
---   5. Conferencia.
+--   5. Painel: o kit 0.20.1 traz `eventos_destino_salvar` e `eventos_destino_ativar`
+--      com os MESMOS argumentos das duas funcoes do painel do Singu (20261209123000),
+--      so para service_role. O CREATE OR REPLACE do kit troca o corpo e tira o acesso
+--      do admin. As do painel voltam, com o corpo de antes, como
+--      `eventos_painel_destino_salvar` e `eventos_painel_destino_ativar` (mesmo
+--      caminho que o `eventos_painel_reenfileirar` tomou na 20261213231500).
+--   6. Entrada: o kit cria um gatilho chamado `trg_evento_inbox_processar` e antes
+--      apaga o que tiver esse nome — que no Singu e o gatilho que aplica compras,
+--      orcamentos e ligacoes recebidos (20261217090000). Ele volta com nome proprio,
+--      `trg_evento_inbox_singu_aplicar`, na mesma funcao. O do kit fica: sem o modulo
+--      de tarefas ele nao faz nada, e nao mexe em evento ja processado.
+--   7. Conferencia.
 --
 -- O cron nao muda: a edge nova continua aceitando o segredo da variavel de ambiente
 -- que o Singu ja usa.
@@ -1125,7 +1136,129 @@ REVOKE ALL ON FUNCTION public.eventos_publicar(text, text, jsonb, jsonb, text, i
 GRANT EXECUTE ON FUNCTION public.eventos_publicar(text, text, jsonb, jsonb, text, int) TO service_role;
 
 -- -----------------------------------------------------------------------------
--- 5. Conferencia: falha a transacao se faltar peca.
+-- 5. Painel: as duas funcoes de destino do admin, com nome proprio.
+--    Corpo identico ao da 20261209123000 (so o nome muda).
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.eventos_painel_destino_salvar(
+  p_nome text,
+  p_url text,
+  p_tipos text[],
+  p_segredo_env text,
+  p_ativo boolean DEFAULT true,
+  p_max_tentativas integer DEFAULT 8
+)
+RETURNS text
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $fn$
+DECLARE
+  v_tipo text;
+BEGIN
+  IF NOT public.has_role_interno(auth.uid(), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501';
+  END IF;
+
+  IF p_nome IS NULL OR btrim(p_nome) = '' THEN
+    RAISE EXCEPTION 'barramento: destino sem nome' USING ERRCODE = '22023';
+  END IF;
+  -- Regra 5: entrega assinada em claro expõe o envelope na rede.
+  IF p_url IS NULL OR NOT (
+       p_url ~ '^https://'
+       OR p_url ~ '^http://localhost(:[0-9]+)?(/|$)'
+       OR p_url ~ '^http://127\.0\.0\.1(:[0-9]+)?(/|$)'
+     ) THEN
+    RAISE EXCEPTION 'barramento: a URL do destino precisa ser https (http só em localhost): %',
+      COALESCE(p_url, '(vazia)') USING ERRCODE = '22023';
+  END IF;
+  IF p_tipos IS NULL OR cardinality(p_tipos) = 0 THEN
+    RAISE EXCEPTION 'barramento: destino sem nenhum tipo assinado (use ''*'' para todos)'
+      USING ERRCODE = '22023';
+  END IF;
+  FOREACH v_tipo IN ARRAY p_tipos LOOP
+    IF v_tipo <> '*' AND v_tipo !~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$' THEN
+      RAISE EXCEPTION 'barramento: tipo de evento inválido (%); use dominio.fato ou ''*''', v_tipo
+        USING ERRCODE = '22023';
+    END IF;
+  END LOOP;
+  -- Regra 3: só o NOME da variável, e com o prefixo que a edge aceita ler.
+  IF p_segredo_env IS NULL OR p_segredo_env !~ '^PROMO_EVENTOS_[A-Z0-9_]+$' THEN
+    RAISE EXCEPTION 'barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: %',
+      COALESCE(p_segredo_env, '(vazio)') USING ERRCODE = '22023';
+  END IF;
+  IF COALESCE(p_max_tentativas, 8) NOT BETWEEN 1 AND 20 THEN
+    RAISE EXCEPTION 'barramento: max_tentativas fora de 1..20 (%)', p_max_tentativas
+      USING ERRCODE = '22023';
+  END IF;
+
+  INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env, ativo, max_tentativas)
+  VALUES (btrim(p_nome), p_url, p_tipos, p_segredo_env,
+          COALESCE(p_ativo, true), COALESCE(p_max_tentativas, 8))
+  ON CONFLICT (nome) DO UPDATE
+    SET url = EXCLUDED.url,
+        tipos = EXCLUDED.tipos,
+        segredo_env = EXCLUDED.segredo_env,
+        ativo = EXCLUDED.ativo,
+        max_tentativas = EXCLUDED.max_tentativas;
+  RETURN btrim(p_nome);
+END
+$fn$;
+
+-- -----------------------------------------------------------------------------
+-- 7. Ligar/desligar um destino (regra 4: é isto, e não DELETE).
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.eventos_painel_destino_ativar(
+  p_nome text,
+  p_ativo boolean
+)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $fn$
+DECLARE
+  v_ativo boolean;
+BEGIN
+  IF NOT public.has_role_interno(auth.uid(), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501';
+  END IF;
+  IF p_ativo IS NULL THEN
+    RAISE EXCEPTION 'barramento: ativo não pode ser nulo' USING ERRCODE = '22023';
+  END IF;
+
+  UPDATE public.evento_destinos d
+     SET ativo = p_ativo
+   WHERE d.nome = p_nome
+  RETURNING d.ativo INTO v_ativo;
+
+  IF v_ativo IS NULL THEN
+    RAISE EXCEPTION 'barramento: destino % não existe', COALESCE(p_nome, '(vazio)')
+      USING ERRCODE = '22023';
+  END IF;
+  RETURN v_ativo;
+END
+$fn$;
+
+REVOKE ALL ON FUNCTION public.eventos_painel_destino_salvar(text, text, text[], text, boolean, integer) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.eventos_painel_destino_ativar(text, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.eventos_painel_destino_salvar(text, text, text[], text, boolean, integer) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.eventos_painel_destino_ativar(text, boolean) TO authenticated, service_role;
+
+COMMENT ON FUNCTION public.eventos_painel_destino_salvar(text, text, text[], text, boolean, integer) IS
+  'Painel do barramento (admin): cadastra/altera um destino. Era eventos_destino_salvar ate o kit 0.20.1 usar esse nome.';
+COMMENT ON FUNCTION public.eventos_painel_destino_ativar(text, boolean) IS
+  'Painel do barramento (admin): liga/desliga um destino. Era eventos_destino_ativar ate o kit 0.20.1 usar esse nome.';
+
+-- -----------------------------------------------------------------------------
+-- 6. Entrada: o gatilho do Singu volta com nome que o kit nao usa.
+-- -----------------------------------------------------------------------------
+DROP TRIGGER IF EXISTS trg_evento_inbox_singu_aplicar ON public.evento_inbox;
+CREATE TRIGGER trg_evento_inbox_singu_aplicar
+  BEFORE INSERT ON public.evento_inbox
+  FOR EACH ROW EXECUTE FUNCTION public.trg_evento_inbox_processar();
+
+-- -----------------------------------------------------------------------------
+-- 7. Conferencia: falha a transacao se faltar peca.
 -- -----------------------------------------------------------------------------
 DO $$
 BEGIN
@@ -1135,6 +1268,14 @@ BEGIN
      OR to_regprocedure('public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb, text)') IS NULL
      OR to_regprocedure('public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb)') IS NOT NULL
      OR to_regprocedure('public.eventos_painel_reenfileirar(uuid, text)') IS NULL
+     OR NOT has_function_privilege('authenticated', 'public.eventos_painel_destino_salvar(text, text, text[], text, boolean, integer)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.eventos_painel_destino_ativar(text, boolean)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.eventos_destino_salvar(text, text, text[], text, boolean, integer)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.eventos_destino_ativar(text, boolean)', 'EXECUTE')
+     OR (to_regprocedure('public.trg_evento_inbox_processar()') IS NOT NULL
+         AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_trigger t
+                     WHERE t.tgrelid = 'public.evento_inbox'::regclass AND t.tgname = 'trg_evento_inbox_singu_aplicar'
+                       AND t.tgfoid = 'public.trg_evento_inbox_processar()'::regprocedure AND (t.tgtype & 2) = 2))
      OR pg_catalog.format_type((SELECT prorettype FROM pg_catalog.pg_proc
           WHERE oid = 'public.fn_chave_pix_publicar_evento(public.pix_accounts, text)'::regprocedure), NULL) <> 'text'
      OR has_function_privilege('authenticated', 'public.eventos_publicar(text, text, jsonb, jsonb, text, integer)', 'EXECUTE')
@@ -1149,6 +1290,13 @@ END $$;
 -- o kit 0.15.5 convive com elas; o que precisa voltar e a edge e a assinatura de
 -- eventos_receber, que a edge 0.15.5 chama com 6 nomes — a de 7 argumentos atende,
 -- entao nao ha o que desfazer no banco para a edge antiga funcionar.)
+--
+-- Para voltar o painel e a entrada aos nomes antigos:
+-- DROP TRIGGER IF EXISTS trg_evento_inbox_singu_aplicar ON public.evento_inbox;
+-- DROP TRIGGER IF EXISTS trg_evento_inbox_processar ON public.evento_inbox;
+--   (e recriar o gatilho e as duas funcoes de destino a partir da 20261217090000 e da 20261209123000)
+-- DROP FUNCTION IF EXISTS public.eventos_painel_destino_salvar(text, text, text[], text, boolean, integer);
+-- DROP FUNCTION IF EXISTS public.eventos_painel_destino_ativar(text, boolean);
 --
 -- Para voltar o produtor de chave PIX ao retorno uuid:
 -- DROP FUNCTION IF EXISTS public.fn_chave_pix_publicar_evento(public.pix_accounts, text);

@@ -144,15 +144,16 @@ INSERT INTO _definer_auth(sig) VALUES
 -- has_role_interno(auth.uid(),'admin') na primeira linha (SECURITY DEFINER, mas só
 -- servem o painel de operação; revogadas de anon). O reenfileirar do painel passou a
 -- eventos_painel_reenfileirar em 20261213231500: o kit 0.15.5 usa eventos_reenfileirar para o RPC
--- de service_role, que authenticated NÃO executa.
+-- de service_role, que authenticated NÃO executa. O mesmo com salvar/ativar destino em
+-- 20261224210000: o kit 0.20.1 usa eventos_destino_salvar/ativar; os do painel ganharam o prefixo.
 INSERT INTO _definer_auth(sig) VALUES
   ('eventos_painel_resumo()'),
   ('eventos_painel_destinos()'),
   ('eventos_painel_fila(p_status text, p_limite integer)'),
   ('eventos_painel_entrada(p_pendentes boolean, p_limite integer)'),
   ('eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)'),
-  ('eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
-  ('eventos_destino_ativar(p_nome text, p_ativo boolean)');
+  ('eventos_painel_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
+  ('eventos_painel_destino_ativar(p_nome text, p_ativo boolean)');
 
 -- Desempenho do vendedor (migration 20261209174600): as 8 tabelas do SalesPro saíram do schema
 -- `_dormant` e a escrita delas não passa por `authenticated` (só SELECT). Estas RPCs checam
