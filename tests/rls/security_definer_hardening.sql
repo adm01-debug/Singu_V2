@@ -115,18 +115,24 @@ BEGIN
   --   leitura direta das tabelas de permissao.
   -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
   --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado.
-  -- Baseline medido em 2026-12-24 num Postgres 17 descartavel que aplica o stub de plataforma e
-  -- TODAS as migrations do checkout, como scripts/ci/banco-descartavel.sh: 204 das migrations da
-  -- main + 1 desta branch (verify_mcp_connection) = 205. A main sozinha mede 205 neste mesmo replay;
-  -- o baseline 208 dela e historico de producao e e recalibrado na PR #999, que reune as migrations
-  -- ainda fora do ledger. Ver docs/qa/security-definer-audit.md.
-  RAISE NOTICE 'DEFINER total = % (baseline 205).', total;
+  -- Baseline medido em 2026-12-24 no banco alvo do gate. tests/rls/run.sh NAO roda num banco vazio:
+  -- ele conecta na producao (PGHOST) e aplica em transacao as migrations que ainda nao estao no
+  -- ledger. Producao tem hoje 203 DEFINER; com as 20 migrations pendentes e o que esta branch cria,
+  -- a contagem vai a 209 — medido dos dois jeitos (run do CI e psql direto em producao com tudo
+  -- aplicado em transacao revertida).
+  -- ATENCAO: medir num replay limpo da 205 e engana — o replay nao aplica os CREATE ... IF NOT EXISTS
+  -- que so casam com o estado real de producao, entao la as funcoes que ja existem nao contam igual.
+  -- O numero deste bloco tem de ser contado com o mesmo comando:
+  --   select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  --   where n.nspname='public' and p.prokind='f' and p.prosecdef;
+  -- sobre producao JA com as migrations pendentes aplicadas. Ver docs/qa/security-definer-audit.md.
+  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
 
-  IF total <> 205 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 205; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 209 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 205/205 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
