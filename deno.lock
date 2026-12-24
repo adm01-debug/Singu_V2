@@ -38,6 +38,7 @@
     "npm:framer-motion@^12.43.0": "12.43.0_react@18.3.1_react-dom@18.3.1__react@18.3.1",
     "npm:fuse.js@^7.4.2": "7.5.0",
     "npm:globals@^15.15.0": "15.15.0",
+    "npm:ipaddr.js@2.5.0": "2.5.0",
     "npm:jspdf-autotable@^5.0.9": "5.0.9_jspdf@4.2.1",
     "npm:jspdf@^4.2.1": "4.2.1",
     "npm:leaflet.markercluster@^1.5.3": "1.5.3_leaflet@1.9.4",
@@ -4370,6 +4371,9 @@
     },
     "jsonpointer@5.0.1": {
       "integrity": "sha512-p/nXbhSEcu3pZRdkW1OfJhpsVtW1gd4Wa1fnQc9YLiTfAjn0312eMKimbdIQzuZl9aa9xUGaRlP9T/CJE/ditQ=="
+    },
+    "ipaddr.js@2.5.0": {
+      "integrity": "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w=="
     },
     "jspdf-autotable@5.0.9_jspdf@4.2.1": {
       "integrity": "sha512-wIOG2ggjG6Y7qvqjgFACZZeu+oHxoxrhwCn1lTMxjPhojLVVvu2U2yS2srVCYl0CXe6pqiG/jQMIIS0CFn1ssw==",
