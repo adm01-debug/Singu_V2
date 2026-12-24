@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useDocuments, DocumentType } from '@/hooks/useDocuments';
+import { ACCEPT_DOCUMENTO } from '@/lib/fileValidation';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -67,7 +68,7 @@ export function DocumentsPanel({ entityType, entityId }: Props) {
                 ))}
               </SelectContent>
             </Select>
-            <input ref={fileRef} type="file" className="hidden" onChange={handleFileSelect} />
+            <input ref={fileRef} type="file" accept={ACCEPT_DOCUMENTO} className="hidden" onChange={handleFileSelect} />
             <Button size="sm" variant="outline" onClick={() => fileRef.current?.click()} disabled={upload.isPending} className="h-7 text-xs">
               <Upload className="h-3 w-3 mr-1" /> Upload
             </Button>
