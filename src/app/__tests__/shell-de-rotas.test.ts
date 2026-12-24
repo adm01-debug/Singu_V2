@@ -28,7 +28,6 @@ const SEM_SHELL_PROPOSITAL = new Set([
 ]);
 
 function paginaDaRota(elemento: string, mapaLazy: Record<string, string>): string | null {
-  if (elemento.includes('<Index ')) return 'src/pages/Index.tsx';
   // FX-1: alias legado que s? redireciona para a rota can?nica (que tem shell).
   if (elemento.includes('<Ficha360LegacyRedirect')) return 'src/pages/Ficha360.tsx';
   const exports = [...elemento.matchAll(/<P\.(\w+)/g)].map((m) => m[1]);

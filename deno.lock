@@ -4372,6 +4372,9 @@
     "jsonpointer@5.0.1": {
       "integrity": "sha512-p/nXbhSEcu3pZRdkW1OfJhpsVtW1gd4Wa1fnQc9YLiTfAjn0312eMKimbdIQzuZl9aa9xUGaRlP9T/CJE/ditQ=="
     },
+    "ipaddr.js@2.5.0": {
+      "integrity": "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w=="
+    },
     "jspdf-autotable@5.0.9_jspdf@4.2.1": {
       "integrity": "sha512-wIOG2ggjG6Y7qvqjgFACZZeu+oHxoxrhwCn1lTMxjPhojLVVvu2U2yS2srVCYl0CXe6pqiG/jQMIIS0CFn1ssw==",
       "dependencies": [
@@ -6590,9 +6593,5 @@
         "postcss-selector-parser@^6.0.10": "6.1.5"
       }
     }
-    "npm:ipaddr.js@2.5.0": {
-      "integrity": "sha512-1YqQfT0HqJx8HkG3fWvJwK3GZ5hBcYkD0lH7fQz8sM0=",
-      "dependencies": []
-    },
   }
 }

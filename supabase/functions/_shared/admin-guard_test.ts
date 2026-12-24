@@ -10,14 +10,32 @@ import { requireCronSecretOrAdmin } from "./admin-guard.ts";
 
 const USUARIO = "11111111-1111-4111-8111-111111111111";
 
-/** Sobe um Supabase de mentira: /auth/v1/user devolve o usuário, /rest/v1/rpc/has_role o papel. */
+/** `sub` no token do chamador. A chave service_role nao e JWT de usuario: nao tem `sub`. */
+function temSub(req: Request): boolean {
+  const payload = (req.headers.get("authorization") ?? "").replace("Bearer ", "").split(".")[1];
+  if (!payload) return false;
+  try {
+    return typeof (JSON.parse(atob(payload)) as { sub?: unknown }).sub === "string";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sobe um Supabase de mentira: /auth/v1/user devolve o usuário e as duas RPCs de papel
+ * respondem como o banco responde de verdade (migration 20261204120000):
+ * `has_role` é SECURITY INVOKER e só fala sobre o dono do JWT — sem claim `sub`
+ * (service_role) auth.uid() é NULL e ela devolve false para qualquer alvo;
+ * `has_role_interno` é SECURITY DEFINER e responde sobre o alvo.
+ */
 function supabaseFalso(ehAdmin: boolean) {
   const chamadas: string[] = [];
   const server = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: () => {} }, (req) => {
     const { pathname } = new URL(req.url);
     chamadas.push(pathname);
     if (pathname === "/auth/v1/user") return Response.json({ id: USUARIO });
-    if (pathname === "/rest/v1/rpc/has_role") return Response.json(ehAdmin);
+    if (pathname === "/rest/v1/rpc/has_role") return Response.json(temSub(req) && ehAdmin);
+    if (pathname === "/rest/v1/rpc/has_role_interno") return Response.json(ehAdmin);
     return new Response("not found", { status: 404 });
   });
   return { server, chamadas, base: `http://127.0.0.1:${server.addr.port}` };
@@ -66,9 +84,10 @@ Deno.test("x-cron-secret válido passa sem userId (execução agendada)", async 
 });
 
 Deno.test("JWT de admin passa e devolve o userId", async () => {
-  await comAmbiente(true, async () => {
+  await comAmbiente(true, async ({ chamadas }) => {
     const r = await requireCronSecretOrAdmin(pedido({ Authorization: "Bearer jwt-do-admin" }));
     assertEquals(r, { ok: true, userId: USUARIO });
+    assertEquals(chamadas.includes("/rest/v1/rpc/has_role_interno"), true);
   });
 });
 

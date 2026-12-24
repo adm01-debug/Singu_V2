@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
     const admin = createClient(supabaseUrl, serviceKey);
-    const { data: roleCheck } = await admin.rpc("has_role", { _user_id: userId, _role: "admin" });
+    const { data: roleCheck } = await admin.rpc("has_role_interno", { _user_id: userId, _role: "admin" });
     if (!roleCheck) {
       return new Response(JSON.stringify({ error: "Apenas admins" }), {
         status: 403, headers: { ...cors, "Content-Type": "application/json" },

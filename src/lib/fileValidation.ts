@@ -1,49 +1,145 @@
 /**
- * Validação de magic bytes para garantir a integridade dos arquivos enviados.
+ * Validação de upload: o tipo MIME precisa estar na allowlist do chamador e o
+ * conteúdo real do arquivo (magic bytes) precisa bater com o tipo declarado.
+ * Falha fechada: tipo fora da lista, ou sem assinatura conhecida, é recusado.
  */
-async function validateFileMagicBytes(file: File): Promise<boolean> {
-  // More compatible way to read first bytes
+
+/** Imagens aceitas em avatar/logo (buckets públicos) e na busca visual. */
+export const MIME_IMAGEM = ['image/png', 'image/jpeg', 'image/webp'] as const;
+
+/**
+ * Documentos e anexos de interação (buckets privados `documents` e
+ * `interaction-attachments`). Precisa bater com allowed_mime_types dos dois
+ * buckets (supabase/migrations/20261223184000_hardening_buckets_mime.sql),
+ * senão o front aceita um arquivo que o Storage recusa com erro cru.
+ */
+export const MIME_DOCUMENTO = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/zip',
+  'application/x-zip-compressed',
+  'text/csv',
+  'text/plain',
+  'image/gif',
+  ...MIME_IMAGEM,
+] as const;
+
+/** Lista pronta para o atributo `accept` de um `<input type="file">`. */
+export const ACCEPT_DOCUMENTO = MIME_DOCUMENTO.join(',');
+
+const ASSINATURA_OLE = ['D0CF11E0'];
+const ASSINATURA_ZIP = ['504B0304', '504B0506', '504B0708'];
+
+const ASSINATURAS: Record<string, string[]> = {
+  'image/png': ['89504E47'],
+  'image/jpeg': ['FFD8FF'],
+  'image/webp': ['52494646'],
+  'image/gif': ['47494638'],
+  'application/pdf': ['25504446'],
+  'application/zip': ASSINATURA_ZIP,
+  'application/x-zip-compressed': ASSINATURA_ZIP,
+  'application/msword': ASSINATURA_OLE,
+  'application/vnd.ms-excel': ASSINATURA_OLE,
+  'application/vnd.ms-powerpoint': ASSINATURA_OLE,
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ASSINATURA_ZIP,
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ASSINATURA_ZIP,
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation': ASSINATURA_ZIP,
+  'audio/webm': ['1A45DFA3'],
+};
+
+/**
+ * O navegador deixa file.type vazio em casos legítimos (zip e csv em parte dos
+ * sistemas). Recusar por isso barraria arquivo do cliente, então o tipo é
+ * deduzido da extensão — a conferência de assinatura abaixo continua valendo.
+ */
+const MIME_POR_EXTENSAO: Record<string, string> = {
+  pdf: 'application/pdf',
+  zip: 'application/zip',
+  csv: 'text/csv',
+  txt: 'text/plain',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+};
+
+function tipoDeclarado(file: File): string {
+  if (file.type) return file.type;
+  const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+  return MIME_POR_EXTENSAO[ext] ?? '';
+}
+
+/** Texto puro não tem assinatura binária; vale o MIME declarado. */
+const SEM_ASSINATURA = new Set(['text/csv', 'text/plain']);
+
+/**
+ * 'RIFF' sozinho também é WAV e AVI: um .wav renomeado passaria como webp e
+ * iria para bucket público. O webp real tem 'WEBP' nos bytes 8-11.
+ */
+const WEBP_MARCA_HEX = '57454250';
+const WEBP_MARCA_INICIO = 16;
+
+async function lerAssinatura(file: File): Promise<string> {
   const buffer = await new Promise<ArrayBuffer>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as ArrayBuffer);
     reader.onerror = reject;
-    reader.readAsArrayBuffer(file.slice(0, 8)); // Read first 8 bytes
+    reader.readAsArrayBuffer(file.slice(0, 12));
   });
-  
-  const view = new Uint8Array(buffer);
-  const header = Array.from(view).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-  
-  // Exemplos de headers:
-  // PNG: 89504E47
-  // PDF: 25504446
-  // Headers mapping
-  const magicNumbers: Record<string, string[]> = {
-    'image/png': ['89504E47'],
-    'application/pdf': ['25504446'],
-    'image/jpeg': ['FFD8FFE0', 'FFD8FFE1', 'FFD8FFE2', 'FFD8FFDB'],
-    'image/gif': ['47494638'],
-    'application/zip': ['504B0304', '504B0506', '504B0708'],
-  };
 
-  const fileType = file.type;
-  if (!magicNumbers[fileType]) {
-    // If we don't have the magic number for this type, we allow it but log a warning in dev
-    if (import.meta.env.DEV) console.warn(`Magic bytes validation skipped for unknown type: ${fileType}`);
-    return true; 
+  return Array.from(new Uint8Array(buffer))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+}
+
+export async function validateFileUpload(
+  file: File,
+  options: { maxSizeMB: number; allowedMimeTypes: readonly string[] },
+): Promise<{ valid: boolean; error?: string }> {
+  const tipo = tipoDeclarado(file);
+  const formatos = `Formatos aceitos: ${options.allowedMimeTypes.join(', ')}.`;
+
+  if (file.size > options.maxSizeMB * 1024 * 1024) {
+    return { valid: false, error: `Arquivo muito grande (máximo ${options.maxSizeMB}MB)` };
   }
 
-  return magicNumbers[fileType].some(m => header.startsWith(m));
+  if (!options.allowedMimeTypes.includes(tipo)) {
+    return { valid: false, error: `Tipo de arquivo não permitido (${tipo || 'desconhecido'}). ${formatos}` };
+  }
+
+  if (SEM_ASSINATURA.has(tipo)) {
+    return { valid: true };
+  }
+
+  const assinaturas = ASSINATURAS[tipo];
+  if (!assinaturas) {
+    return { valid: false, error: `Não foi possível conferir o conteúdo deste arquivo. ${formatos}` };
+  }
+
+  const header = await lerAssinatura(file);
+  if (!assinaturas.some(assinatura => header.startsWith(assinatura))) {
+    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${tipo}. ${formatos}` };
+  }
+
+  if (
+    tipo === 'image/webp' &&
+    header.slice(WEBP_MARCA_INICIO, WEBP_MARCA_INICIO + WEBP_MARCA_HEX.length) !== WEBP_MARCA_HEX
+  ) {
+    return { valid: false, error: `O conteúdo do arquivo não corresponde ao tipo ${tipo}. ${formatos}` };
+  }
+
+  return { valid: true };
 }
- 
- export async function validateFileUpload(file: File, options?: { maxSizeMB: number }): Promise<{ valid: boolean; error?: string }> {
-   if (options?.maxSizeMB && file.size > options.maxSizeMB * 1024 * 1024) {
-     return { valid: false, error: `Arquivo muito grande (máximo ${options.maxSizeMB}MB)` };
-   }
-   
-   const magicValid = await validateFileMagicBytes(file);
-   if (!magicValid) {
-     return { valid: false, error: "Arquivo corrompido ou formato inválido (magic bytes mismatch)" };
-   }
-   
-   return { valid: true };
- }

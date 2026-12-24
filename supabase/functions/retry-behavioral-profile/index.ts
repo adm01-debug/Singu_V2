@@ -1,6 +1,6 @@
 // Proxy service-role para retry manual de reanálise comportamental por admin.
 // - Verifica o JWT do chamador
-// - Valida que o usuário tem role 'admin' via has_role RPC
+// - Valida que o usuário tem role 'admin' via has_role_interno RPC
 // - Invoca generate-behavioral-profile com x-internal-key (bypass RLS)
 // - Atualiza a fila com o resultado (sucesso ou erro)
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
       auth: { persistSession: false },
     });
-    const { data: isAdmin, error: roleErr } = await admin.rpc("has_role", {
+    const { data: isAdmin, error: roleErr } = await admin.rpc("has_role_interno", {
       _user_id: callerId,
       _role: "admin",
     });

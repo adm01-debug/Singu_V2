@@ -45,9 +45,11 @@ export default function ResetPassword() {
     setIsLoading(true);
     try {
       // Confere a base pública de senhas vazadas (k-anonymity: só 5 chars do SHA-1
-      // saem da máquina). Falha de rede devolve 0 e nunca barra o usuário.
+      // saem da máquina). Se a consulta não rodar, o aviso vai junto da mensagem
+      // de sucesso, em vez de dar a senha por boa em silêncio ou empilhar dois toasts.
       const breaches = await checkPassword(password);
-      if (breaches > 0) {
+      const checagemIndisponivel = breaches === null;
+      if (breaches !== null && breaches > 0) {
         toast.error(
           'Esta senha já apareceu em vazamentos públicos. Escolha outra para proteger sua conta.'
         );
@@ -68,7 +70,11 @@ export default function ResetPassword() {
       }
 
       setDone(true);
-      toast.success('Senha alterada com sucesso!');
+      toast.success(
+        checagemIndisponivel
+          ? 'Senha alterada com sucesso! Não foi possível verificar se ela já apareceu em vazamentos públicos.'
+          : 'Senha alterada com sucesso!'
+      );
       setTimeout(() => navigate('/auth', { replace: true }), 2000);
     } catch {
       toast.error('Erro ao redefinir senha. Tente novamente.');

@@ -33,10 +33,28 @@ export async function requireContactRows(page: Page): Promise<void> {
   // (medido: 0 linhas aos 2,1s, 1 linha aos 2,4s). Contar na hora pulava a
   // jornada mesmo com massa de dados; espera a primeira linha antes de pular.
   const rows = page.locator('tbody tr');
-  const temLinhas = await rows
-    .first()
-    .waitFor({ state: 'visible', timeout: 15_000 })
-    .then(() => true)
-    .catch(() => false);
+  const esperaLinha = () =>
+    rows
+      .first()
+      .waitFor({ state: 'visible', timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
+  let temLinhas = await esperaLinha();
+  // E2E_SEED_CONTATO=1 (só no CI, aprovado pelo dono em 23/12): o usuário de
+  // teste sem nenhum contato ganha um, uma única vez, pela própria tela.
+  if (!temLinhas && process.env.E2E_SEED_CONTATO === '1') {
+    await criarContatoSemente(page);
+    await openContactsTable(page);
+    temLinhas = await esperaLinha();
+  }
   test.skip(!temLinhas, 'Usuário E2E sem contatos; a jornada exige massa de dados');
+}
+
+async function criarContatoSemente(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Novo Contato' }).first().click();
+  const dialogo = page.getByRole('dialog');
+  await dialogo.getByLabel('Nome *', { exact: true }).fill('Contato E2E');
+  await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Jornada Logada');
+  await dialogo.getByRole('button', { name: 'Criar Contato' }).click();
+  await expect(dialogo).toBeHidden({ timeout: 15_000 });
 }
