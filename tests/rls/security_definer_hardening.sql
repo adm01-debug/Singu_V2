@@ -52,7 +52,7 @@ BEGIN
   -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000),
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
   -- (20261209170000, que deixa uma unica assinatura) e +1 com
-  -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
+  -- tg_mprl_touch_updated_at (20261206270000, log de reset de senha). Producao medida
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
