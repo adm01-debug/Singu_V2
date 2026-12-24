@@ -155,7 +155,7 @@ Regras:
 
     const aiResult = await aiResp.json();
     const tool = aiResult.choices?.[0]?.message?.tool_calls?.[0];
-    const cats = tool ? parseToolArguments<Record<string, unknown>>(tool.function.arguments).categorizations : [];
+    const cats = tool ? parseToolArguments<{ categorizations?: { deal_id: string }[] }>(tool.function.arguments).categorizations ?? [] : [];
     const catMap = new Map(cats.map((c: { deal_id: string }) => [c.deal_id, c]));
 
     const upserts = enriched.map(d => {
