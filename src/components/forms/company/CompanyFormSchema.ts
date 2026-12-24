@@ -72,6 +72,8 @@ export const companySchema = z.object({
   tipo_cooperativa: z.string().trim().max(100).optional().or(z.literal('')),
   numero_cooperativa: z.string().trim().max(50).optional().or(z.literal('')),
   employee_count: z.string().optional(),
+  // Vínculo legado do Bitrix: sem campo na tela, mas carregado e reenviado.
+  bitrix_company_id: z.coerce.number().optional().or(z.literal(0)),
   annual_revenue: z.string().trim().max(50).optional().or(z.literal('')),
   financial_health: z.string().optional(),
   cores_marca: z.string().trim().max(100).optional().refine(

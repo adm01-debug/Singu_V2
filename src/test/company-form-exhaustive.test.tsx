@@ -234,7 +234,7 @@ describe('CompanyForm — Tab Navigation', () => {
     expect(screen.getByText('ID Central')).toBeInTheDocument();
     expect(screen.getByText('ID Singular')).toBeInTheDocument();
     expect(screen.getByText('ID Confederação')).toBeInTheDocument();
-    expect(screen.getByText('ID Bitrix24')).toBeInTheDocument();
+    expect(screen.queryByText('ID Bitrix24')).not.toBeInTheDocument();
   });
 
   it('switches to Fiscal tab and shows CNPJ Base field', async () => {
@@ -608,6 +608,15 @@ describe('CompanyForm — Array Field Submission', () => {
     await waitFor(() => {
       const submitted = mockSubmit.mock.calls[0][0];
       expect(submitted.website).toBe('https://example.com');
+    });
+  });
+
+  it('preserves bitrix_company_id on submit mesmo sem campo na tela', async () => {
+    renderForm(fullExternalCompany);
+    await userEvent.click(screen.getByText('Salvar Alterações'));
+    await waitFor(() => {
+      const submitted = mockSubmit.mock.calls[0][0];
+      expect(submitted.bitrix_company_id).toBe(42);
     });
   });
 
