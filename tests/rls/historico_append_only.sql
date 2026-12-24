@@ -1,5 +1,8 @@
 -- Contrato SEGU-163: historico e append-only.
 -- Um representante pode GRAVAR e LER o proprio historico; nao pode reescrever nem apagar.
+-- vak_analysis_history fica de fora do append-only: a tela valida a analise (UPDATE em
+-- src/hooks/useNLPAnalysisValidation.ts:14-18) e apaga antes de recalcular
+-- (src/hooks/useVAKAnalysis.ts:93).
 -- Roda em transacao revertida (tests/rls/run.sh aplica as migrations pendentes antes).
 BEGIN;
 
@@ -11,7 +14,7 @@ BEGIN
     INTO sobrando
   FROM pg_policies
   WHERE schemaname = 'public'
-    AND tablename IN ('activities', 'weekly_reports', 'disc_analysis_history', 'vak_analysis_history')
+    AND tablename IN ('activities', 'weekly_reports', 'disc_analysis_history')
     AND cmd = 'UPDATE';
   IF sobrando IS NOT NULL THEN
     RAISE EXCEPTION 'Historico aceita UPDATE: %', sobrando;
@@ -36,7 +39,8 @@ END;
 $delete$;
 
 -- A tela apaga as analises VAK do contato antes de recalcular
--- (src/hooks/useVAKAnalysis.ts:135): o DELETE dessa tabela precisa continuar existindo.
+-- (src/hooks/useVAKAnalysis.ts:93): o DELETE dessa tabela precisa continuar existindo.
+-- E valida a analise, o que exige UPDATE: nenhuma policy de UPDATE de vak pode sair.
 DO $vak$
 BEGIN
   IF NOT EXISTS (
