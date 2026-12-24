@@ -112,13 +112,19 @@ BEGIN
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
   --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
   --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
+  -- +8 em 2026-12-24 (20261224210000_barramento_kit_0201_teste_de_rota): kit de eventos 0.20.1 traz
+  --   evento_inbox_processar, evento_inbox_ao_receber, eventos_cron_valido, eventos_segredo_destino,
+  --   eventos_republicar_sem_destino e eventos_rota_testar (+6, todas com search_path travado e EXECUTE so
+  --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
+  --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
+  --   eventos_destino_salvar/ativar para as versoes de service_role.
+  RAISE NOTICE 'DEFINER total = % (baseline 218).', total;
 
-  IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 218 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 218; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 218/218 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
