@@ -444,20 +444,21 @@ jobs:
           fi
           git commit --quiet -m "chore(contexto): $novos fonte(s) regerada(s) @ main ${HEAD_MAIN:0:7} [skip ci]"
           # Dois runs (push em main + agendamento) podem publicar ao mesmo tempo: o segundo era
-          # rejeitado com "fetch first" e o run inteiro ficava vermelho. Rebase no topo da branch
-          # remota e reenvia; o trabalho deste run é o último, então o resultado é o mais novo.
+          # rejeitado com "fetch first" e o run inteiro ficava vermelho. A branch `contexto` é escrita
+          # só por este workflow, e o checkout é raso (sem merge base para rebase) — então reenvia
+          # por cima com lease: se outro run publicou depois do nosso fetch, a lease recusa e tenta de novo.
           for tentativa in 1 2 3; do
-            if git push --quiet "$REMOTE" "HEAD:refs/heads/$CONTEXTO_BRANCH" 2>/tmp/push.err; then
+            if git push --quiet --force-with-lease="refs/heads/$CONTEXTO_BRANCH" \
+                 "$REMOTE" "HEAD:refs/heads/$CONTEXTO_BRANCH" 2>/tmp/push.err; then
               echo "Publicado em $CONTEXTO_BRANCH: $(git rev-parse --short HEAD) (fontes novas: $novos)"
               exit 0
             fi
             cat /tmp/push.err
-            if ! grep -qE 'rejected|fetch first|non-fast-forward' /tmp/push.err; then
+            if ! grep -qE 'rejected|fetch first|non-fast-forward|stale info' /tmp/push.err; then
               echo "::error::Falha ao publicar em $CONTEXTO_BRANCH"; exit 1
             fi
-            echo "Outro run publicou antes (tentativa $tentativa/3) — rebaseando e reenviando."
-            git fetch --quiet "$REMOTE" "refs/heads/$CONTEXTO_BRANCH"
-            git rebase --quiet FETCH_HEAD
+            echo "Outro run publicou antes (tentativa $tentativa/3) — buscando o topo e reenviando."
+            git fetch --quiet --depth 1 "$REMOTE" "refs/heads/$CONTEXTO_BRANCH"
             sleep $((tentativa * 5))
           done
           echo "::error::Não foi possível publicar em $CONTEXTO_BRANCH após 3 tentativas"; exit 1
