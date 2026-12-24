@@ -6,7 +6,17 @@ const foreignId = "22222222-2222-4222-8222-222222222222";
 const contactId = "33333333-3333-4333-8333-333333333333";
 
 async function startHandler(name: string, handler: (req: Request) => Response | Promise<Response>, mockAI = false) {
-  const api = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: () => {} }, handler);
+  // Infra do proprio Supabase, nao chamada do handler: withAuth aplica a politica
+  // de IP/pais (access_security_settings) e o limiter usa rate_limit_hit. Sem
+  // resposta, o guard "Operacao inesperada" dos backends falsos derrubava o caso.
+  const api = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: () => {} }, (req) => {
+    const path = new URL(req.url).pathname;
+    if (path === "/rest/v1/access_security_settings") return Response.json([]);
+    if (path === "/rest/v1/rpc/rate_limit_hit") {
+      return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
+    }
+    return handler(req);
+  });
   const child = new Deno.Command(Deno.execPath(), {
     args: ["run", "--node-modules-dir=none", "--allow-net", "--allow-env",
       mockAI ? "supabase/functions/_shared/behavioral-generation-mock.ts" : `supabase/functions/${name}/index.ts`],
