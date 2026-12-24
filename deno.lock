@@ -5,7 +5,7 @@
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:@commitlint/cli@^21.3.0": "21.3.0_typescript@5.9.3",
     "npm:@commitlint/config-conventional@^21.0.1": "21.3.0",
-    "npm:@elevenlabs/react@^1.26.6": "1.26.6_react@18.3.1_@types+dom-mediacapture-record@1.0.22",
+    "npm:@elevenlabs/react@^1.26.6": "1.26.8_react@18.3.1_@types+dom-mediacapture-record@1.0.22",
     "npm:@eslint/js@^9.39.5": "9.39.5",
     "npm:@hookform/resolvers@^5.9.2": "5.9.2_react-hook-form@7.94.0__@types+react@18.3.32__react@18.3.1_zod@4.6.7_@types+react@18.3.32_react@18.3.1",
     "npm:@lovable.dev/cloud-auth-js@^1.3.0": "1.3.0_react@18.3.1",
@@ -94,7 +94,7 @@
     "npm:react-window@^2.5.6": "2.5.7_@types+react@18.3.32_react@18.3.1_react-dom@18.3.1__react@18.3.1",
     "npm:react@^18.3.1": "18.3.1",
     "npm:recharts@^2.15.4": "2.15.4_react@18.3.1_react-dom@18.3.1__react@18.3.1",
-    "npm:serialize-javascript@^7.1.5": "7.1.5",
+    "npm:serialize-javascript@^7.1.5": "7.1.6",
     "npm:sonner@^1.7.4": "1.7.4_react@18.3.1_react-dom@18.3.1__react@18.3.1",
     "npm:tailwind-merge@^2.6.2": "2.6.2",
     "npm:tailwindcss-animate@^1.0.7": "1.0.7_tailwindcss@3.4.19",
@@ -938,8 +938,8 @@
     "@bcoe/v8-coverage@1.0.2": {
       "integrity": "sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA=="
     },
-    "@bramus/specificity@2.4.5": {
-      "integrity": "sha512-TWjoxMCb5z1j19ZAVlGIkRkoq22F9F1+s+sTcJcw3GN+sEj/ZhWD+PPyol0feaRGZyajOA22FTCv95Ow26i6iA==",
+    "@bramus/specificity@2.4.6": {
+      "integrity": "sha512-ehaDN0FslKvgpagkz74OxIHfQoqsHTAUkU2UdJsk9b3nyMgmXAc0pVm5gtyHX+0ltpbrKFEBsFiXIuSairsttA==",
       "dependencies": [
         "css-tree"
       ],
@@ -1126,15 +1126,15 @@
     "@csstools/css-tokenizer@4.0.3": {
       "integrity": "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="
     },
-    "@elevenlabs/client@1.44.0_@types+dom-mediacapture-record@1.0.22": {
-      "integrity": "sha512-FYdNmUDBnrFvHboOud3Rp0muyDyuTG5V5JjGZpnHr0+mCwudr/qLJZtPl0ugagmiaG8sP20UWulmL55lcb5Alw==",
+    "@elevenlabs/client@1.45.0_@types+dom-mediacapture-record@1.0.22": {
+      "integrity": "sha512-uKa8LuHrowHs3Gue/dbxetdzis/qyj0gllozI6O9lFBYMa3OWMQtaZBuxvN562FxTkY3TUJO9cr+UP1WKWgYcw==",
       "dependencies": [
         "@elevenlabs/types",
         "livekit-client"
       ]
     },
-    "@elevenlabs/react@1.26.6_react@18.3.1_@types+dom-mediacapture-record@1.0.22": {
-      "integrity": "sha512-UiTAJpjUCKhO9sST06dXMk3VgWClWkN1OSdy0A+BjGMp/tX2zXxnJ4txX7zA42MjlZDisrZRvuEYzn5CSPX2VA==",
+    "@elevenlabs/react@1.26.8_react@18.3.1_@types+dom-mediacapture-record@1.0.22": {
+      "integrity": "sha512-zpbxsW5JIJXwCo/J8WvgiFZnltnnLaln6aCBRZmVR18tsDnrt51uOJRR7+Ygfewpwm+Wbj+egQlplPhgr+JoXQ==",
       "dependencies": [
         "@elevenlabs/client",
         "react"
@@ -3794,8 +3794,8 @@
       ],
       "bin": true
     },
-    "electron-to-chromium@1.5.513": {
-      "integrity": "sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA=="
+    "electron-to-chromium@1.5.514": {
+      "integrity": "sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw=="
     },
     "elegant-spinner@1.0.1": {
       "integrity": "sha512-B+ZM+RXvRqQaAmkMlO/oSe5nMUOaUnyfGYCEHoR8wrXsZR2mA0XVibsxV1bvTwxdRWah1PkQqso2EzhILGHtEQ=="
@@ -6035,8 +6035,8 @@
       "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "bin": true
     },
-    "serialize-javascript@7.1.5": {
-      "integrity": "sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw=="
+    "serialize-javascript@7.1.6": {
+      "integrity": "sha512-ig+UqQwIFgDLXrhdgJBMEvLQ7SwEDlIy7gOdt/7hhqzivcYAbh/VuAtImD0RjEr5UMO2/elTYnurrdMvZOWhRA=="
     },
     "serve-handler@6.1.8": {
       "integrity": "sha512-CYwNp8vJjDHTSQq52gHRVNkNOl89b5Q4HOHuQzbvodSyN+Y7ZgXy1pJI1PUKbSKK7NYgoPvI33EjkIxNa7kDmA==",
