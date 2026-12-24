@@ -124,7 +124,7 @@ Nenhuma funcionalidade nova deve ser construída sobre esses campos. O desligame
 |---|---|---|---|
 | `evolution-webhook` | ✅ Sim | Segredo compartilhado no header `apikey`, comparação timing-safe | `evolution-webhook/index.ts:20` → `_shared/auth.ts:333-348` |
 | `lux-webhook` | ✅ Sim | Segredo no header `x-lux-secret`, timing-safe | `lux-webhook/index.ts:18` |
-| `mcp-server` | ✅ Sim | Token `x-mcp-token` resolvido em `connection_configs` | `mcp-server/index.ts:139` |
+| `mcp-server` | ✅ Sim | Token `x-mcp-token` validado por `verify_mcp_connection` contra `connection_configs.encrypted_config` | `mcp-server/index.ts:209` |
 | `incoming-webhook` | 🟨 **Condicional** | Token obrigatório (`:92`) + HMAC SHA-256 com anti-replay **apenas se `require_signature` = true** (`:114-144`) | `incoming-webhook/index.ts:92,114,125` |
 | `intent-tracker` | ❌ **Não** | Só `pixel_key` no corpo — chave pública, embutida no HTML do site do cliente | `intent-tracker/index.ts:26,70`; `src/components/intent/PixelSetupCard.tsx:24` |
 | `form-submit-handler` | ❌ **Não** (por desenho) | Público. Rate limit 5/min/IP + `slug` resolvido via RPC `submit_public_form` | `form-submit-handler/index.ts:5,45-52` |
