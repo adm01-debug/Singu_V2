@@ -3,6 +3,7 @@ import { handleCorsAndMethod, withAuth, jsonError, jsonOk, guardBody } from "../
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20 });
 
@@ -137,7 +138,7 @@ Por favor, gere:
     if (!toolCall?.function?.arguments) throw new Error("AI did not return a tool call");
     let result: Record<string, unknown>;
     try {
-      result = JSON.parse(toolCall.function.arguments);
+      result = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
     } catch {
       throw new Error(`AI returned malformed JSON in tool call arguments: ${String(toolCall.function.arguments).slice(0, 120)}`);
     }
