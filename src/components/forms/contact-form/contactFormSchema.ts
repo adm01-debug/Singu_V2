@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
 /** Schema do formulário de contato — compartilhado entre o form e as abas (FRON-125). */
+// Espelha o enum `data_source` do banco. `contacts.source` e desse tipo e nao tem
+// default: qualquer valor fora desta lista quebra o INSERT.
+export const ORIGENS_VALIDAS = ['CRM', 'SPA_CLIENTE', 'SPA_FORNECEDOR', 'SPA_TRANSPORTADORA', 'MERGED', 'MANUAL', 'LINKEDIN', 'LUSHA', 'LEADCONTACT', 'WHATSAPP'] as const;
+
 export const contactSchema = z.object({
   first_name: z.string().trim().min(1, 'Nome é obrigatório').max(50),
   last_name: z.string().trim().min(1, 'Sobrenome é obrigatório').max(50),
@@ -14,7 +18,12 @@ export const contactSchema = z.object({
   role_title: z.string().trim().max(100).optional(),
   cargo: z.string().trim().max(100).optional().or(z.literal('')),
   departamento: z.string().trim().max(100).optional().or(z.literal('')),
-  source: z.string().trim().max(100).optional().or(z.literal('')),
+  // `source` e o enum data_source no banco: texto livre nunca chegou a salvar
+  // ('' e 'Marketing' quebravam o INSERT). Vazio vira ausencia do campo.
+  source: z
+    .enum(ORIGENS_VALIDAS)
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
   relationship_stage: z.string().optional(),
   email: z.string().trim().email('Email inválido').optional().or(z.literal('')),
   phone: z.string().trim().max(20).optional(),

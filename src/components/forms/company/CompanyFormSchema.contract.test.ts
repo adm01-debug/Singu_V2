@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { companyBrandColorsSchema, companySchema } from './CompanyFormSchema';
+import { CORES_MARCA_EXEMPLO, companyBrandColorsSchema, companySchema } from './CompanyFormSchema';
 import { prepareCompanyWrite } from '@/hooks/useCompanies';
 
 describe('cores da marca no formulário canônico', () => {
@@ -12,5 +12,10 @@ describe('cores da marca no formulário canônico', () => {
   it('permite limpar as cores e rejeita valores fora do enum antes do envio', () => {
     expect(companyBrandColorsSchema.parse('')).toEqual([]);
     expect(companySchema.safeParse({ nome_crm: 'Empresa', cores_marca: '#00ff00' }).success).toBe(false);
+  });
+
+  it('o exemplo mostrado na tela precisa ser aceito pela validação', () => {
+    const exemplo = CORES_MARCA_EXEMPLO.replace(/^Ex:\s*/i, '');
+    expect(companySchema.safeParse({ nome_crm: 'Empresa', cores_marca: exemplo }).success).toBe(true);
   });
 });

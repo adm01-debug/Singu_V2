@@ -5,6 +5,11 @@ export const companyBrandColorsSchema = z.string()
   .transform(value => value.split(/[,;]+/).map(color => color.trim().toLowerCase().replace(/\s+/g, '_')).filter(Boolean))
   .pipe(z.array(z.enum(Constants.public.Enums.cor_grupo)));
 
+// O placeholder antigo ("Ex: #0066CC, #FF6600") ensinava hex, que o enum
+// `cor_grupo` rejeita — o formulario parecia aceitar e nenhum submit passava.
+// Este exemplo e validado no teste de contrato para nunca divergir do enum.
+export const CORES_MARCA_EXEMPLO = 'Ex: azul, branco, verde';
+
 export const companyPhoneSchema = z.object({
   id: z.string().uuid().optional(),
   tipo: z.enum(['fixo', 'celular', 'whatsapp', 'outros']).default('fixo'),
