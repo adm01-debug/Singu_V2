@@ -105,6 +105,9 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+  -- +1 em 2026-12-21 (A4-003): verify_mcp_connection(p_token) (20261221173000_corrige_criptografia_conexoes_e_auth_mcp),
+  --   autentica o token do MCP contra a tabela de conexoes; search_path travado e EXECUTE revogado de
+  --   public/anon/authenticated, concedido so a service_role (as edges chamam com o cliente admin).
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
@@ -114,7 +117,6 @@ BEGIN
   END IF;
 
   RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
-
 END $$;
 
 ROLLBACK;
