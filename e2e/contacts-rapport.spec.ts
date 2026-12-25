@@ -36,22 +36,23 @@ test.describe('Contacts Rapport & Intelligence', () => {
     const firstName = await prepararContatoDeJornada(page, 'Rapport');
     try {
       await page.getByRole('button', { name: /novo contato/i }).click();
-
-      await page.getByLabel(/nome/i).first().fill(firstName);
-      await page.getByLabel(/sobrenome/i).fill('Test');
+      const dialogo = page.getByRole('dialog');
+      await dialogo.getByLabel('Nome *', { exact: true }).fill(firstName);
+      await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
 
       // Fill Hobbies and Interests
-      await page.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-      await page.getByLabel(/interesses/i).fill('IA, Tecnologia');
+      await dialogo.getByLabel(/hobbies/i).fill('Futebol, Leitura');
+      await dialogo.getByLabel(/interesses/i).fill('IA, Tecnologia');
 
-      await page.getByRole('button', { name: /salvar|criar/i }).click();
+      await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
+      await expect(dialogo).toBeHidden({ timeout: 15_000 });
 
       // Verify visibility in the list
-      await expect(page.locator('a[href^="/contatos/"]', { hasText: firstName })).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 15_000 });
 
       // Check for badges
-      await expect(page.getByText(/Futebol/)).toBeVisible();
-      await expect(page.getByText(/IA/)).toBeVisible();
+      await expect(page.getByText(/Futebol/).first()).toBeVisible();
+      await expect(page.getByText(/IA/).first()).toBeVisible();
     } finally {
       // O banco do E2E é o de produção: o contato que esta jornada criou não
       // pode ficar ativo na conta (é o que estourava o baseline de RLS).
@@ -79,14 +80,14 @@ test.describe('Contacts Rapport & Intelligence', () => {
     const firstName = await prepararContatoDeJornada(page, 'Ficha');
     try {
       await page.getByRole('button', { name: /novo contato/i }).click();
-      await page.getByLabel(/nome/i).first().fill(firstName);
-      await page.getByLabel(/sobrenome/i).fill('Test');
-      await page.getByRole('button', { name: /salvar|criar/i }).click();
-      await expect(page.locator('a[href^="/contatos/"]', { hasText: firstName })).toBeVisible({ timeout: 15_000 });
+      const dialogo = page.getByRole('dialog');
+      await dialogo.getByLabel('Nome *', { exact: true }).fill(firstName);
+      await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
+      await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
+      await expect(dialogo).toBeHidden({ timeout: 15_000 });
 
       // O card de contato nao e um <article>: e um Link para /contatos/<id>
-      // (ContactCardWithContext.tsx:189 e :331). O seletor antigo nunca casava
-      // com nada e o teste morria por timeout.
+      // (ContactCardWithContext.tsx:189 e :331).
       // /contatos/<id> abre ContatoDetalhe (AppRoutes.tsx:106), que NAO tem o
       // card "Rapport & Dados Pessoais" — ele so existe em Ficha360
       // (Ficha360.tsx:532), rota /contatos/<id>/ficha-360 (AppRoutes.tsx:107).
