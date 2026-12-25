@@ -76,6 +76,17 @@ describe('splitRapportUpdates', () => {
   it('não mexe em âncoras quando o campo não veio', () => {
     expect(splitRapportUpdates({ birthday: null }).anchors).toBeNull();
   });
+
+  it('descarta upcoming_events, derivado da view e inexistente em contacts', () => {
+    // O card enviava a lista de eventos da Agenda; `contacts` não tem essa
+    // coluna, então o PostgREST recusava o UPDATE inteiro e a edição de
+    // rapport (aniversário, cônjuge, hobbies) falhava em produção.
+    const { contactUpdates } = splitRapportUpdates({
+      birthday: '1990-01-01', upcoming_events: ['Aniversário em 12/03'],
+    });
+    expect(contactUpdates).not.toHaveProperty('upcoming_events');
+    expect(contactUpdates).toMatchObject({ birthday: '1990-01-01' });
+  });
 });
 
 describe('normalizeRapportIntel', () => {
