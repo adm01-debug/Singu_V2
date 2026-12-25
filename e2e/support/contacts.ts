@@ -171,12 +171,12 @@ function credenciaisPostgrest(): { apikey: string; supabaseUrl: string; headers:
  * nunca pode reprovar a jornada que está testando.
  */
 export async function arquivarContatoDeJornada(id: string): Promise<boolean> {
-  const { accessToken, supabaseUrl } = readSessionToken();
-  if (!accessToken || !supabaseUrl || !id) return false;
+  const cred = credenciaisPostgrest();
+  if (!cred || !id) return false;
   try {
-    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=eq.${id}`, {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?id=eq.${id}`, {
       method: 'PATCH',
-      headers: cabecalhos(accessToken),
+      headers: { ...cred.headers, Prefer: 'return=representation' },
       body: JSON.stringify({ deleted_at: new Date().toISOString() }),
     });
     return resposta.ok;
@@ -195,8 +195,9 @@ export async function arquivarContatoDeJornada(id: string): Promise<boolean> {
 export async function limparResiduosDeJornada(): Promise<number> {
   if (higiene.feita) return 0;
   higiene.feita = true;
-  const { accessToken, userId, supabaseUrl } = readSessionToken();
-  if (!accessToken || !userId || !supabaseUrl) return 0;
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return 0;
   try {
     const query = new URLSearchParams({
       select: 'id,first_name,last_name',
@@ -204,9 +205,7 @@ export async function limparResiduosDeJornada(): Promise<number> {
       deleted_at: 'is.null',
       limit: '500',
     });
-    const lista = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
-      headers: { apikey: accessToken, Authorization: `Bearer ${accessToken}` },
-    });
+    const lista = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?${query}`, { headers: cred.headers });
     if (!lista.ok) return 0;
     const contatos = (await lista.json()) as { id: string; first_name: string | null; last_name: string | null }[];
     const residuos = contatos.filter((c) => {
@@ -216,9 +215,9 @@ export async function limparResiduosDeJornada(): Promise<number> {
     });
     if (residuos.length === 0) return 0;
     const ids = residuos.map((c) => `"${c.id}"`).join(',');
-    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
       method: 'PATCH',
-      headers: cabecalhos(accessToken),
+      headers: { ...cred.headers, Prefer: 'return=representation' },
       body: JSON.stringify({ deleted_at: new Date().toISOString() }),
     });
     return resposta.ok ? residuos.length : 0;

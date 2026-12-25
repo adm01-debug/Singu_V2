@@ -14,10 +14,13 @@ const PASS = process.env.E2E_USER_PASS;
  */
 async function idDoContatoPorNome(nome: string): Promise<string | null> {
   const { accessToken, userId, supabaseUrl } = readSessionToken();
-  if (!accessToken || !userId || !supabaseUrl) return null;
+  // O gateway valida `apikey` contra a chave publicável; o JWT do usuário vai
+  // só no Authorization (é o que as policies de `contacts` leem).
+  const apikey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!accessToken || !userId || !supabaseUrl || !apikey) return null;
   const query = new URLSearchParams({ select: 'id', user_id: `eq.${userId}`, first_name: `eq.${nome}`, limit: '1' });
   const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
-    headers: { apikey: accessToken, Authorization: `Bearer ${accessToken}` },
+    headers: { apikey, Authorization: `Bearer ${accessToken}` },
   }).catch(() => null);
   if (!resposta?.ok) return null;
   const linhas = (await resposta.json()) as { id: string }[];
