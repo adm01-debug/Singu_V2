@@ -107,7 +107,7 @@ test.describe('Contacts Rapport & Intelligence', () => {
 
     // O campo "Nome do cônjuge" so existe com o card em modo edicao.
     await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
-    await page.getByRole('button', { name: /salvar/i }).first().click();
+    await page.getByRole('button', { name: /^Salvar$/i }).click();
     
     await expect(page.getByText('Maria Test')).toBeVisible();
     
