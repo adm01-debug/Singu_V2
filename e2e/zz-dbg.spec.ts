@@ -26,8 +26,8 @@ test('dbg CRUD rapport com captura', async ({ page }) => {
   await page.getByLabel(/nome/i).first().fill(firstName);
   await page.getByLabel(/sobrenome/i).fill('Test');
   await page.getByRole("tab", { name: /detalhes/i }).click();
-  await page.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-  await page.getByLabel(/interesses/i).fill('IA, Tecnologia');
+  await page.getByPlaceholder(/Futebol, Tênis, Viagens/).fill('Futebol, Leitura');
+  await page.getByPlaceholder(/Tecnologia, Inovação, Vinhos/).fill('IA, Tecnologia');
   await page.getByRole('button', { name: /salvar|criar/i }).click();
   await page.waitForTimeout(9000);
   process.stdout.write('\n[zz-dbg]\n' + ev.join('\n') + '\n[body] ' + (await page.locator('body').innerText()).slice(0,1200).replace(/\n+/g,'|') + '\n===fim===\n');
