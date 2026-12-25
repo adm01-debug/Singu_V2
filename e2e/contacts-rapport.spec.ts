@@ -69,17 +69,20 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // O card de contato nao e um <article>: e um <Card> (div) que envolve um
     // Link para /contatos/<id> (ContactCardWithContext.tsx:189 e :331). O
     // seletor antigo nunca casava com nada e o teste morria por timeout.
-    await page.locator('a[href^="/contatos/"]').first().click();
-    
+    const href = await page.locator('a[href^="/contatos/"]').first().getAttribute('href');
+    expect(href, 'card de contato sem href').toMatch(/^\/contatos\/[^/]+$/);
+
+    // /contatos/<id> abre ContatoDetalhe (AppRoutes.tsx:106), que NAO tem o
+    // card "Rapport & Dados Pessoais" — ele so existe em Ficha360
+    // (Ficha360.tsx:532), rota /contatos/<id>/ficha-360 (AppRoutes.tsx:107).
+    await page.goto(`${BASE}${href}/ficha-360`);
+
     // Wait for Ficha 360 to load
-    await expect(page.getByText(/Ficha 360/)).toBeVisible({ timeout: 15_000 });
-    
+    await expect(page.getByText(/Ficha 360/).first()).toBeVisible({ timeout: 15_000 });
+
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
     // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
     // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
-    // A Ficha 360 abre na aba "Resumo"; o card pessoal vive na aba "Dados"
-    // (Ficha360.tsx:532). Sem trocar de aba o card nem e montado.
-    await page.getByRole('tab', { name: /^Dados$/ }).click();
     // O contato da jornada nao tem dados pessoais, entao o card abre no estado
     // vazio. Ele expoe a acao "Adicionar dados" (DadosPessoaisCard.tsx) que
     // liga o modo de edicao; sem ela o campo do conjuge nem existe no DOM.
