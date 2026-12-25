@@ -19,6 +19,8 @@ on:
       - 'supabase/functions/_shared/push_test.ts'
       - 'supabase/functions/_shared/promo-tarefas/**'
       - 'supabase/promo-tarefas/**'
+      - 'supabase/functions/eventos-despachante/**'
+      - 'supabase/functions/eventos-inbox/**'
       - '.promo-tarefas.lock'
   push:
     branches: [main]
@@ -33,6 +35,8 @@ on:
       - 'supabase/functions/_shared/push_test.ts'
       - 'supabase/functions/_shared/promo-tarefas/**'
       - 'supabase/promo-tarefas/**'
+      - 'supabase/functions/eventos-despachante/**'
+      - 'supabase/functions/eventos-inbox/**'
       - '.promo-tarefas.lock'
   workflow_dispatch:
 
