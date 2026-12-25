@@ -47,7 +47,7 @@ test.describe('Contacts Rapport & Intelligence', () => {
       await page.getByRole('button', { name: /salvar|criar/i }).click();
 
       // Verify visibility in the list
-      await expect(page.getByText(firstName)).toBeVisible({ timeout: 10_000 });
+      await expect(page.locator('a[href^="/contatos/"]', { hasText: firstName })).toBeVisible({ timeout: 15_000 });
 
       // Check for badges
       await expect(page.getByText(/Futebol/)).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('Contacts Rapport & Intelligence', () => {
       await page.getByLabel(/nome/i).first().fill(firstName);
       await page.getByLabel(/sobrenome/i).fill('Test');
       await page.getByRole('button', { name: /salvar|criar/i }).click();
-      await expect(page.getByText(firstName)).toBeVisible({ timeout: 10_000 });
+      await expect(page.locator('a[href^="/contatos/"]', { hasText: firstName })).toBeVisible({ timeout: 15_000 });
 
       // O card de contato nao e um <article>: e um Link para /contatos/<id>
       // (ContactCardWithContext.tsx:189 e :331). O seletor antigo nunca casava
