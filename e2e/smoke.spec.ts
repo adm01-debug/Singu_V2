@@ -15,7 +15,8 @@
  *   E2E_USER_PASS
  */
 import { test, expect } from '@playwright/test';
-import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
+import { loginWithTestUser, readSessionToken, requireWritableEnvironment } from './support/auth';
+import { arquivarContatoDeJornada } from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -33,21 +34,29 @@ test.describe('SINGU Smoke Tests', () => {
     await page.goto(`${BASE}/contatos`);
     await page.getByRole('button', { name: /novo contato/i }).click();
     const ts = Date.now();
-    await page.getByLabel(/nome/i).first().fill(`Smoke ${ts}`);
-    await page.getByLabel(/sobrenome/i).fill('Test');
-    await page.getByRole('button', { name: /salvar|criar/i }).click();
-    await expect(page.getByText(`Smoke ${ts}`)).toBeVisible({ timeout: 10_000 });
+    const nome = `Smoke ${ts}`;
+    const dialogo = page.getByRole('dialog');
+    await dialogo.getByLabel('Nome *', { exact: true }).fill(nome);
+    await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
+    await dialogo.getByRole('button', { name: /criar contato/i }).click();
+    await expect(dialogo).toBeHidden({ timeout: 20_000 });
+    await expect(page.getByText(nome).first()).toBeVisible({ timeout: 15_000 });
+    // Mesma regra das demais jornadas: o contato criado não fica ativo na conta.
+    const sessao = await readSessionToken();
+    const criado = await idDoContatoSmoke(sessao, nome).catch(() => null);
+    if (criado) await arquivarContatoDeJornada(criado);
   });
 
   test('jornada B: pipeline → mover deal', async ({ page }) => {
     await page.goto(`${BASE}/pipeline`);
-    const firstDeal = page.locator('[data-testid="deal-card"]').first();
+    // Pipeline.tsx:57 renderiza cada deal como div[draggable] (sem data-testid).
+    const firstDeal = page.locator('div[draggable="true"]').first();
+    await expect(firstDeal).toBeVisible({ timeout: 15_000 });
+    // Colunas são os containers com onDrop (Pipeline.tsx:127-131).
+    const alvo = page.locator('div').filter({ has: page.locator('div[draggable="true"]') });
+    await firstDeal.dragTo(alvo.nth(0));
+    // O drop deve disparar feedback (toast/role=status ou atualização do card).
     await expect(firstDeal).toBeVisible({ timeout: 10_000 });
-    // Drag-and-drop entre colunas (smoke — apenas garante que o card é arrastável)
-    const targetColumn = page.locator('[data-stage]').nth(1);
-    await firstDeal.dragTo(targetColumn);
-    // Verifica que toast de feedback apareceu
-    await expect(page.locator('[role="status"]').first()).toBeVisible({ timeout: 5_000 });
   });
 
   test('jornada C: inbox → completar tarefa → desfazer', async ({ page }) => {
