@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { loginWithTestUser } from './auth';
+import { loginWithTestUser, readSessionToken } from './auth';
 
 /**
  * Zera os circuit breakers de `src/lib/externalData.ts`.
@@ -81,17 +81,31 @@ export async function requireContactRows(page: Page): Promise<void> {
 async function sementeJaExiste(page: Page): Promise<boolean> {
   // A semente tem nome fixo, então basta procurá-la na própria tela: se o
   // texto aparece na lista, ela já foi criada em alguma run anterior.
-  const busca = page.getByPlaceholder('Buscar...').first();
-  if (!(await busca.isVisible().catch(() => false))) return false;
-  await busca.fill('Contato E2E');
-  const achou = await page
+  // A busca é assíncrona no servidor: depois do fill a lista pode ainda mostrar
+  // as linhas antigas. Por isso procura também sem busca e confirma pelo nome
+  // completo antes de limpar o filtro.
+  const procura = async () => {
+    const busca = page.getByPlaceholder('Buscar...').first();
+    if (await busca.isVisible().catch(() => false)) await busca.fill('Contato E2E');
+    const achou = await page
+      .locator('tbody tr', { hasText: 'Contato E2E' })
+      .first()
+      .waitFor({ state: 'visible', timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (await busca.isVisible().catch(() => false)) {
+      await busca.fill('');
+      await page.waitForLoadState('networkidle').catch(() => {});
+    }
+    return achou;
+  };
+  if (await procura()) return true;
+  // Segunda chance: o filtro pode não ter aplicado. Varre a lista atual.
+  return page
     .locator('tbody tr', { hasText: 'Contato E2E' })
     .first()
-    .waitFor({ state: 'visible', timeout: 10_000 })
-    .then(() => true)
+    .isVisible()
     .catch(() => false);
-  await busca.fill('');
-  return achou;
 }
 
 async function criarContatoSemente(page: Page): Promise<void> {
@@ -106,3 +120,109 @@ async function criarContatoSemente(page: Page): Promise<void> {
   await dialogo.getByRole('button', { name: 'Criar Contato' }).click();
   await expect(dialogo).toBeHidden({ timeout: 15_000 });
 }
+
+/**
+ * Contatos que as jornadas criam no banco de teste.
+ *
+ * O E2E aponta para o Supabase de produção com um usuário de QA dedicado
+ * (`qa-rls-baseline`), então cada contato criado por uma jornada soma na conta
+ * medida pelo guard de exposição RLS: o baseline de `contacts` diz 6 linhas
+ * para `authenticated_sem_role` e, em 2026-12-25, a conta tinha 16 — runs
+ * anteriores deixaram 10 resíduos e o guard reprovava todo PR.
+ *
+ * A regra é a mesma para todos: quem cria apaga. O `finally` da jornada arquiva
+ * exatamente o que ela criou (nome único por run, nunca o contato de uma pessoa
+ * real) e a limpeza de resíduos arquiva o que morreu em falha ou foi criado
+ * antes desta higiene existir, sempre na conta do próprio usuário de teste.
+ */
+const PREFIXOS_DE_JORNADA = ['Contato E2E', 'Rapport ', 'Ficha '];
+const SUFIXO_DE_JORNADA = 'Test';
+
+const higiene = { feita: false };
+
+function cabecalhos(accessToken: string): HeadersInit {
+  return {
+    apikey: accessToken,
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+    Prefer: 'return=representation',
+  };
+}
+
+/**
+ * Arquiva um contato criado por jornada (soft delete, mesmo caminho da tela:
+ * UPDATE de `deleted_at` no PostgREST com o JWT do usuário, respeitando as
+ * policies de `contacts`). Sem credenciais de sessão não faz nada: a higiene
+ * nunca pode reprovar a jornada que está testando.
+ */
+export async function arquivarContatoDeJornada(id: string): Promise<boolean> {
+  const { accessToken, supabaseUrl } = readSessionToken();
+  if (!accessToken || !supabaseUrl || !id) return false;
+  try {
+    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: cabecalhos(accessToken),
+      body: JSON.stringify({ deleted_at: new Date().toISOString() }),
+    });
+    return resposta.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Arquiva os resíduos de runs anteriores na conta do usuário de teste.
+ *
+ * Antes de listar, cada spec já chamou `loginWithTestUser`, então a sessão do
+ * run existe e o JWT é o do próprio usuário de QA — nada de service_role.
+ * Roda uma vez por run (a primeira especificação a precisar da lista chama).
+ */
+export async function limparResiduosDeJornada(): Promise<number> {
+  if (higiene.feita) return 0;
+  higiene.feita = true;
+  const { accessToken, userId, supabaseUrl } = readSessionToken();
+  if (!accessToken || !userId || !supabaseUrl) return 0;
+  try {
+    const query = new URLSearchParams({
+      select: 'id,first_name,last_name',
+      user_id: `eq.${userId}`,
+      deleted_at: 'is.null',
+      limit: '500',
+    });
+    const lista = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
+      headers: { apikey: accessToken, Authorization: `Bearer ${accessToken}` },
+    });
+    if (!lista.ok) return 0;
+    const contatos = (await lista.json()) as { id: string; first_name: string | null; last_name: string | null }[];
+    const residuos = contatos.filter((c) => {
+      const nome = `${c.first_name ?? ''} ${c.last_name ?? ''}`.trim();
+      const temPrefixo = PREFIXOS_DE_JORNADA.some((prefixo) => nome.startsWith(prefixo));
+      return temPrefixo && (nome.endsWith(SUFIXO_DE_JORNADA) || /^(Ficha|Rapport) \d+ Test$/.test(nome));
+    });
+    if (residuos.length === 0) return 0;
+    const ids = residuos.map((c) => `"${c.id}"`).join(',');
+    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
+      method: 'PATCH',
+      headers: cabecalhos(accessToken),
+      body: JSON.stringify({ deleted_at: new Date().toISOString() }),
+    });
+    return resposta.ok ? residuos.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Jornada que cria contato: arquiva os resíduos de runs anteriores e devolve o
+ * nome único do contato que ela vai criar. Use com `try`/`finally`, passando o
+ * id criado para `arquivarContatoDeJornada` — a conta do usuário de QA não pode
+ * crescer a cada run.
+ */
+export async function prepararContatoDeJornada(page: Page, prefixo: 'Rapport' | 'Ficha'): Promise<string> {
+  await limparResiduosDeJornada();
+  // Só serve para provar que a sessão está viva antes da escrita: sem ela o
+  // próprio formulário cairia no login no meio da jornada.
+  await page.goto('/contatos');
+  return `${prefixo} ${Date.now()} Test`;
+}
+
