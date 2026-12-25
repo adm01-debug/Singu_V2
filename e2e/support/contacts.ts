@@ -61,13 +61,16 @@ export async function requireContactRows(page: Page): Promise<void> {
   // (medido: 0 linhas aos 2,1s, 1 linha aos 2,4s). Contar na hora pulava a
   // jornada mesmo com massa de dados; espera a primeira linha antes de pular.
   const rows = page.locator('tbody tr');
-  const esperaLinha = () =>
+  const esperaLinha = (timeout = 15_000) =>
     rows
       .first()
-      .waitFor({ state: 'visible', timeout: 15_000 })
+      .waitFor({ state: 'visible', timeout })
       .then(() => true)
       .catch(() => false);
-  let temLinhas = await esperaLinha();
+  // A conta do usuário de QA é higienizada a cada run (ver limparResiduosDeJornada):
+  // ficar sem contatos é o estado normal, não uma falha. Espera pouco aqui para
+  // não gastar 15s antes de semear.
+  let temLinhas = await esperaLinha(5_000);
   // E2E_SEED_CONTATO=1 (só no CI, aprovado pelo dono em 23/12): o usuário de
   // teste sem nenhum contato ganha um, uma única vez, pela própria tela.
   if (!temLinhas && process.env.E2E_SEED_CONTATO === '1') {
