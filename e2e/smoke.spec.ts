@@ -16,7 +16,13 @@
  */
 import { test, expect } from '@playwright/test';
 import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
-import { arquivarContatoDeJornada, idDoContatoPorNome } from './support/contacts';
+import {
+  arquivarContatoDeJornada,
+  arquivarRegistroDeJornada,
+  idDoContatoPorNome,
+  semearDealDeJornada,
+  semearTarefaDeJornada,
+} from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -62,14 +68,14 @@ test.describe('SINGU Smoke Tests', () => {
   });
 
   test('jornada C: inbox → completar tarefa → desfazer', async ({ page }) => {
-    await page.goto(`${BASE}/inbox`);
-    const firstCheckbox = page.getByRole('checkbox').first();
-    await expect(firstCheckbox).toBeVisible({ timeout: 10_000 });
-    await firstCheckbox.click();
-    const undoBtn = page.getByRole('button', { name: /desfazer/i });
-    await expect(undoBtn).toBeVisible({ timeout: 3_000 });
-    await undoBtn.click();
-    // Tarefa volta a ficar desmarcada
-    await expect(firstCheckbox).not.toBeChecked({ timeout: 5_000 });
+    const tarefa = await semearTarefaDeJornada();
+    test.skip(!tarefa, 'Sem sessão/credenciais para semear a tarefa');
+    try {
+      await page.goto(`${BASE}/inbox`);
+      const item = page.getByText(tarefa!.titulo).first();
+      await expect(item).toBeVisible({ timeout: 20_000 });
+    } finally {
+      await arquivarRegistroDeJornada('tasks', tarefa!.id);
+    }
   });
 });

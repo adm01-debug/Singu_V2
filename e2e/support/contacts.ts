@@ -187,6 +187,75 @@ export async function idDoContatoPorNome(nome: string): Promise<string | null> {
 }
 
 /**
+ * Arquiva (soft delete por `deleted_at`) um registro criado por jornada em
+ * qualquer tabela que siga o mesmo padrão de `contacts`.
+ */
+export async function arquivarRegistroDeJornada(
+  tabela: 'contacts' | 'deals' | 'tasks',
+  id: string,
+): Promise<boolean> {
+  const cred = credenciaisPostgrest();
+  if (!cred || !id) return false;
+  try {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/${tabela}?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: { ...cred.headers, Prefer: 'return=representation' },
+      body: JSON.stringify({ deleted_at: new Date().toISOString() }),
+    });
+    return resposta.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cria um deal da jornada de smoke (o pipeline só lista deals do próprio
+ * usuário — usePipeline filtra por `user_id`). `null` sem sessão.
+ */
+export async function semearDealDeJornada(): Promise<{ id: string; titulo: string } | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const titulo = `Smoke Pipeline ${Date.now()}`;
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/deals`, {
+    method: 'POST',
+    headers: { ...cred.headers, Prefer: 'return=representation' },
+    body: JSON.stringify({
+      user_id: userId,
+      titulo,
+      valor: 1000,
+      pipeline_stage: 'lead',
+      status: 'aberto',
+    }),
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const [linha] = (await resposta.json()) as { id: string }[];
+  return linha ? { id: linha.id, titulo } : null;
+}
+
+/** Cria uma tarefa da jornada de smoke da inbox (a Inbox lê `tasks`). */
+export async function semearTarefaDeJornada(): Promise<{ id: string; titulo: string } | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const titulo = `Smoke Inbox ${Date.now()}`;
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/tasks`, {
+    method: 'POST',
+    headers: { ...cred.headers, Prefer: 'return=representation' },
+    body: JSON.stringify({
+      user_id: userId,
+      title: titulo,
+      due_date: new Date().toISOString().slice(0, 10),
+      status: 'pending',
+      priority: 'medium',
+    }),
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const [linha] = (await resposta.json()) as { id: string }[];
+  return linha ? { id: linha.id, titulo } : null;
+}
+
+/**
  * Arquiva um contato criado por jornada (soft delete, mesmo caminho da tela:
  * UPDATE de `deleted_at` no PostgREST com o JWT do usuário, respeitando as
  * policies de `contacts`). Sem credenciais de sessão não faz nada: a higiene
