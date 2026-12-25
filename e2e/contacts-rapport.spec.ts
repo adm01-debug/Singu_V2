@@ -54,8 +54,10 @@ test.describe('Contacts Rapport & Intelligence', () => {
   test('Ficha 360: Edição Inline de Família e Histórico', async ({ page }) => {
     requireWritableEnvironment();
     await page.goto(`${BASE}/contatos`);
-    // Click on the first contact
-    await page.locator('article').first().click();
+    // O card de contato nao e um <article>: e um <Card> (div) que envolve um
+    // Link para /contatos/<id> (ContactCardWithContext.tsx:189 e :331). O
+    // seletor antigo nunca casava com nada e o teste morria por timeout.
+    await page.locator('a[href^="/contatos/"]').first().click();
     
     // Wait for Ficha 360 to load
     await expect(page.getByText(/Ficha 360/)).toBeVisible({ timeout: 15_000 });
