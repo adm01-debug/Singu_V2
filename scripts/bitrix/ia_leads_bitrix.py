@@ -191,12 +191,13 @@ def simular(a) -> int:
     cont["sem sinal (só nome/telefone): não vai para a IA"] = len(linhas) - len(casos)
     cont["vai para a IA"] = len(casos)
 
-    import anthropic  # noqa: PLC0415
-    cli = anthropic.Anthropic()
+    from ia_copilot import cliente_ia  # noqa: PLC0415
+    cli = cliente_ia(a.ia_provedor)
     cpt, prefixo = contar_tokens(cli, casos)
     t_in = sum(len(t) + len(IR.INSTRUCAO) for t in casos.values()) / cpt
     est = (t_in * PRECO_LOTE[0] + len(casos) * SAIDA_POR_CASO * PRECO_LOTE[1]) / 1e6
-    info_ia = (f"IA {MODELO} (Batch API): {len(casos)} leads, ~{t_in / 1e6:.2f} M tokens de entrada medidos por count_tokens "
+    via = f"{cli.modelo_real} (portão do Copilot)" if getattr(cli, "um_nivel", False) else f"{MODELO} (Batch API)"
+    info_ia = (f"IA {via}: {len(casos)} leads, ~{t_in / 1e6:.2f} M tokens de entrada medidos por count_tokens "
                f"({cpt:.2f} caracteres/token; prefixo fixo {prefixo} tokens, em cache); estimativa sem cache US$ {est:.2f}; "
                f"teto US$ {a.teto_usd:.2f}")
     print(info_ia, file=sys.stderr, flush=True)
@@ -431,6 +432,8 @@ def main() -> int:
     ap.add_argument("--cache-atividades", type=Path, default=TMP / "bitrix-atividades/cache")
     ap.add_argument("--ia-executar", action="store_true", help="envia os lotes à IA (sem isto: só mede tokens e estima)")
     ap.add_argument("--teto-usd", type=float, default=5.0)
+    ap.add_argument("--ia-provedor", choices=["anthropic", "copilot"], default="anthropic",
+                    help="copilot: portão local do Copilot, só DeepSeek-V4.1-Flash (ia_copilot.py); conta tokens por caracteres")
     ap.add_argument("--pasta-ia", type=Path, help="cache das respostas e gasto (padrão: --saida/ia)")
     ap.add_argument("--sem-receita", action="store_true", help="não consulta a Receita (BigQuery)")
     ap.add_argument("--projeto-bq", default="cnpj-matching")

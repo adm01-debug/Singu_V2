@@ -20,10 +20,12 @@ import time
 from pathlib import Path
 
 MODELOS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5"}
-# US$ por milhão de tokens (tabela da API, 2026-11-03); Batch API cobra metade.
-PRECO = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
-SAIDA_ESPERADA = {"claude-haiku-5-5": 400, "claude-sonnet-5-5": 600}  # tokens, com o raciocínio em esforço baixo
-MAX_TOKENS = {"claude-haiku-5-5": 2048, "claude-sonnet-5-5": 4096}
+FLASH = "deepseek-ai/DeepSeek-V4.1-Flash"  # provedor "copilot" (ia_copilot.py): portão local, um modelo só
+# US$ por milhão de tokens (tabela da API, 2026-11-03); Batch API cobra metade. O Flash não tem Batch: preço do
+# portão (0,02 / 0,60) dobrado aqui porque custo_estimado/custo_real dividem por 2.
+PRECO = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), FLASH: (0.04, 1.20)}
+SAIDA_ESPERADA = {"claude-haiku-5-5": 400, "claude-sonnet-5-5": 600, FLASH: 400}  # tokens, com o raciocínio em esforço baixo
+MAX_TOKENS = {"claude-haiku-5-5": 2048, "claude-sonnet-5-5": 4096, FLASH: 2048}
 CHARS_POR_TOKEN = 3.0  # conservador para PT-BR
 INSTRUCAO = (
     "Abaixo está um trecho escrito por um cliente B2B (e-mail ou WhatsApp) para uma empresa de brindes. "
@@ -55,7 +57,8 @@ def requisicao(custom_id: str, modelo: str, trecho: str, instrucao: str = INSTRU
 def custo_estimado(modelo: str, trechos: list[str], instrucao: str = INSTRUCAO, saida: dict | None = None) -> float:
     pin, pout = PRECO[modelo]
     t_in = sum(len(t) + len(instrucao) + 300 for t in trechos) / CHARS_POR_TOKEN
-    return (t_in * pin + len(trechos) * (saida or SAIDA_ESPERADA)[modelo] * pout) / 1e6 / 2
+    tab = saida or SAIDA_ESPERADA
+    return (t_in * pin + len(trechos) * tab.get(modelo, tab.get(MODELOS["haiku"], 400)) * pout) / 1e6 / 2
 
 
 def custo_real(modelo: str, t_in: int, t_out: int) -> float:
@@ -88,12 +91,16 @@ class EtapaIA:
             for n, g in json.loads(self.arq_gasto.read_text()).items():
                 self.gasto[n].update({k: g.get(k, 0) for k in ("usd", "in", "out", "chars", "respostas")})
 
+    def _modelo(self, nivel: str) -> str:
+        """Modelo do nível; com o provedor copilot é sempre o Flash (o cliente diz qual em `modelo_real`)."""
+        return getattr(self.cli, "modelo_real", None) or MODELOS[nivel]
+
     def total_gasto(self) -> float:
         return sum(g["usd"] for g in self.gasto.values())
 
     def estimar(self, nivel: str, trechos: list[str]) -> float:
         """Custo do lote: medido (chars/token e saída por resposta dos lotes já pagos, com 15% de folga) ou tabela."""
-        modelo = MODELOS[nivel]
+        modelo = self._modelo(nivel)
         med = [g for g in self.gasto.values() if g["in"] and g["chars"] and g["respostas"]]
         if not med:
             return custo_estimado(modelo, trechos, self.instrucao, self.saida)
@@ -104,7 +111,7 @@ class EtapaIA:
         return (t_in * pin + len(trechos) * out * pout) / 1e6 / 2
 
     def _recolher(self, nivel: str, lote_id: str, chars_por_id: dict[str, int]) -> None:
-        modelo, g = MODELOS[nivel], self.gasto[nivel]
+        modelo, g = self._modelo(nivel), self.gasto[nivel]
         in0, out0 = g["in"], g["out"]
         with self.arq_cache.open("a", encoding="utf-8") as f:
             for r in self.cli.messages.batches.results(lote_id):
@@ -142,8 +149,11 @@ class EtapaIA:
         arq.write_text(json.dumps({**info, "recolhido": True}))
 
     def rodar(self, nivel: str, casos: dict[tuple, str]) -> dict[tuple, dict]:
-        """casos: pessoa -> trecho. Devolve pessoa -> resposta (dict do ESQUEMA)."""
-        modelo = MODELOS[nivel]
+        """casos: pessoa -> trecho. Devolve pessoa -> resposta (dict do ESQUEMA).
+        Provedor de um modelo só (copilot): o 2º nível não roda — repetir o mesmo modelo não acrescenta prova."""
+        if getattr(self.cli, "um_nivel", False) and nivel != "haiku":
+            return {}
+        modelo = self._modelo(nivel)
         ids = {chave_caso(p, t, modelo): p for p, t in casos.items()}
         chars = {i: len(casos[p]) + len(self.instrucao) + 300 for i, p in ids.items()}
         self._esperar_e_recolher(nivel, chars)  # lote de uma rodada interrompida
