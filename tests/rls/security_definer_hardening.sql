@@ -38,10 +38,32 @@ BEGIN
     IF r.anon_exec AND position('auth.uid()' in r.prosrc) > 0 THEN
       uses_authuid := uses_authuid || r.sig;
     END IF;
+
+    -- search_path travado nao basta: sem pg_temp na lista, o Postgres procura objetos
+    -- temporarios da sessao ANTES do schema public. Um chamador autenticado cria
+    -- pg_temp.<tabela> e a funcao, rodando com privilegio do dono, le a tabela dele —
+    -- sequestro de nome. A lista e a ordenada pelas migrations 20261225152000 e
+    -- 20261225175000; funcao nova nasce com pg_temp.
+    IF NOT EXISTS (
+      SELECT 1 FROM unnest(coalesce(r.proconfig, ARRAY[]::text[])) c
+      WHERE c ILIKE 'search_path=%'
+        AND c ILIKE '%pg_temp%'
+    ) THEN
+      sem_pg_temp := sem_pg_temp + 1;
+      IF NOT (r.sig = ANY (divida_pg_temp)) THEN
+        expostos_pg_temp := expostos_pg_temp || r.sig;
+      END IF;
+    END IF;
   END LOOP;
 
   IF array_length(bad_searchpath, 1) > 0 THEN
     RAISE EXCEPTION 'DEFINER sem search_path travado: %', bad_searchpath;
+  END IF;
+
+  -- Catraca: o debito medido em producao em 2026-12-25 e 130 funcoes. O numero so pode
+  -- cair; funcao nova que nascer sem pg_temp entra em expostos_pg_temp e reprova o teste.
+  IF sem_pg_temp > 130 THEN
+    RAISE EXCEPTION 'DEFINERs sem pg_temp no search_path subiram de 130 para %: %', sem_pg_temp, expostos_pg_temp;
   END IF;
 
   IF array_length(uses_authuid, 1) > 0 THEN
