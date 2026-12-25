@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: PR para main, push em main e execução manual.
+#   gatilho: PR para main e push em main que toquem scripts/, .github/, .husky/, package.json, lockfiles, graphify.local.json ou os arquivos de supabase/ que as suites leem; e execução manual.
 #   prova: Contratos estáticos e suites locais de automação em fixtures isoladas.
 #   falha: O job falha; nenhum patch, commit, publicação ou deploy é executado.
 #   avisa: O check fica vermelho no GitHub para o autor da PR e mantenedores.
@@ -8,8 +8,32 @@ name: Automação local
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/**'
+      - '.husky/**'
+      - 'package.json'
+      - '*lock*'
+      - 'graphify.local.json'
+      - 'supabase/tests/replay/**'
+      - 'supabase/functions/_shared/push_test.ts'
+      - 'supabase/functions/_shared/promo-tarefas/**'
+      - 'supabase/promo-tarefas/**'
+      - '.promo-tarefas.lock'
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/**'
+      - '.husky/**'
+      - 'package.json'
+      - '*lock*'
+      - 'graphify.local.json'
+      - 'supabase/tests/replay/**'
+      - 'supabase/functions/_shared/push_test.ts'
+      - 'supabase/functions/_shared/promo-tarefas/**'
+      - 'supabase/promo-tarefas/**'
+      - '.promo-tarefas.lock'
   workflow_dispatch:
 
 permissions:
