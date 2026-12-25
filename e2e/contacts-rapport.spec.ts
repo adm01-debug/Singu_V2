@@ -66,10 +66,27 @@ test.describe('Contacts Rapport & Intelligence', () => {
   test('Ficha 360: Edição Inline de Família e Histórico', async ({ page }) => {
     requireWritableEnvironment();
     await page.goto(`${BASE}/contatos`);
+
+    // O card "Rapport & Dados Pessoais" abre no estado vazio (`Adicionar dados`)
+    // apenas quando o contato ainda nao tem hobbies nem familia. Abrir o
+    // primeiro contato da lista deixava o teste dependente da massa de dados:
+    // o contato mais recente ja vinha com hobbies do teste de CRUD e o card
+    // entrava direto em modo leitura. Cria um contato novo e limpo.
+    const ts = Date.now();
+    const nome = `Ficha ${ts}`;
+    await page.getByRole('button', { name: /novo contato/i }).click();
+    const dialogo = page.getByRole('dialog');
+    await dialogo.getByLabel('Nome *', { exact: true }).fill(nome);
+    await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
+    await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
+    await expect(dialogo).toBeHidden({ timeout: 15_000 });
+
     // O card de contato nao e um <article>: e um <Card> (div) que envolve um
     // Link para /contatos/<id> (ContactCardWithContext.tsx:189 e :331). O
     // seletor antigo nunca casava com nada e o teste morria por timeout.
-    const href = await page.locator('a[href^="/contatos/"]').first().getAttribute('href');
+    const cardNovo = page.locator('a[href^="/contatos/"]', { hasText: nome }).first();
+    await expect(cardNovo).toBeVisible({ timeout: 15_000 });
+    const href = await cardNovo.getAttribute('href');
     expect(href, 'card de contato sem href').toMatch(/^\/contatos\/[^/]+$/);
 
     // /contatos/<id> abre ContatoDetalhe (AppRoutes.tsx:106), que NAO tem o
@@ -77,16 +94,13 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // (Ficha360.tsx:532), rota /contatos/<id>/ficha-360 (AppRoutes.tsx:107).
     await page.goto(`${BASE}${href}/ficha-360`);
 
-    // Wait for Ficha 360 to load. O PageHeader so imprime o titulo quando
-    // recebe `breadcrumbs` (PageHeader.tsx:64-97); nesta pagina ele nao e
-    // passado, entao "Ficha 360" nao existe como texto. A acao "Exportar PDF"
-    // e exclusiva desta rota (Ficha360.tsx:403) e serve de marcador.
+    // Sinal de prontidao da Ficha 360. O PageHeader so imprime o titulo quando
+    // recebe `breadcrumbs` (PageHeader.tsx:64-97); nesta pagina ele nao vem,
+    // entao "Ficha 360" nao existe como texto. A acao "Exportar PDF" e
+    // exclusiva desta rota (Ficha360.tsx:403).
     await expect(page.getByRole('button', { name: /Exportar PDF/i })).toBeVisible({ timeout: 15_000 });
 
-    // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
-    // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
-    // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
-    // O contato da jornada nao tem dados pessoais, entao o card abre no estado
+    // O contato novo nao tem dados pessoais, entao o card abre no estado
     // vazio. Ele expoe a acao "Adicionar dados" (DadosPessoaisCard.tsx) que
     // liga o modo de edicao; sem ela o campo do conjuge nem existe no DOM.
     await page.getByRole('button', { name: /Adicionar dados/i }).click();
