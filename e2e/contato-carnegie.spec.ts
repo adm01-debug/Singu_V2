@@ -5,6 +5,12 @@ import { openContactsTable, requireContactRows } from './support/contacts';
 // Jornada só de leitura: o painel de Carnegie da aba Comportamental do contato
 // (PR #784) e o atalho "Ver Todos" que abre a aba Carnegie de /insights.
 test.describe('Contato: painel de Princípios de Carnegie', () => {
+  // A jornada encadeia login, abertura da lista, (eventual) criacao da semente,
+  // clique na linha, aba Comportamental e navegacao para /insights?tab=carnegie.
+  // Cada etapa tem espera propria de 10-15s e o padrao global de CI (90s) nao
+  // cobre a soma quando o Supabase de producao esta lento.
+  test.describe.configure({ timeout: 180_000 });
+
   test.beforeEach(async ({ page }) => {
     requireTestCredentials();
     await loginWithTestUser(page);
