@@ -37,8 +37,9 @@ test.describe('Contacts Rapport & Intelligence', () => {
     
     await page.getByRole('button', { name: /salvar|criar/i }).click();
     
-    // Verify visibility in the list
-    await expect(page.getByText(firstName)).toBeVisible({ timeout: 10_000 });
+    // O nome aparece duas vezes no card (aria-label do link e o heading), e o
+    // strict mode do Playwright reprova por ambiguidade.
+    await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 10_000 });
     
     // Check for badges
     await expect(page.getByText(/Futebol/)).toBeVisible();
@@ -73,11 +74,12 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
     // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
     // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
+    // O Card (components/ui/card.tsx:39) e um div sem role; ancora no heading do
+    // card e sobe para o container com os botoes de acao.
     const cardPessoal = page
-      .locator('[data-slot="card"], .rounded-xl')
-      .filter({ hasText: 'Rapport & Dados Pessoais' })
-      .first();
-    await cardPessoal.getByRole('button', { name: 'Editar', exact: true }).click();
+      .getByRole('heading', { name: /Rapport & Dados Pessoais/i })
+      .locator('xpath=ancestor::div[.//button[@aria-label="Editar"]][1]');
+    await cardPessoal.getByRole('button', { name: 'Editar', exact: true }).first().click();
 
     // O campo "Nome do cônjuge" so existe com o card em modo edicao.
     await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
