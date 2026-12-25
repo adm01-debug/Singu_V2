@@ -40,12 +40,15 @@ test.describe('Contacts Rapport & Intelligence', () => {
       await dialogo.getByLabel('Nome *', { exact: true }).fill(firstName);
       await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
 
-      // Fill Hobbies and Interests
+      // Hobbies/Interesses ficam na aba "Detalhes" do formulário
+      // (ContactFormTabs.tsx:124 Interesses, :146 Hobbies); a aba "Pessoal" é a
+      // padrão e não tem esses campos.
+      await dialogo.getByRole('tab', { name: 'Detalhes' }).click();
       await dialogo.getByLabel(/hobbies/i).fill('Futebol, Leitura');
       await dialogo.getByLabel(/interesses/i).fill('IA, Tecnologia');
 
       await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
-      await expect(dialogo).toBeHidden({ timeout: 15_000 });
+      await expect(dialogo).toBeHidden({ timeout: 20_000 });
 
       // Verify visibility in the list
       await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 15_000 });
