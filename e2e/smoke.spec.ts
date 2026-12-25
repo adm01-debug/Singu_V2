@@ -57,25 +57,27 @@ test.describe('SINGU Smoke Tests', () => {
     // negócio de terceiros e fica vermelho em qualquer conta limpa.
     const deal = await semearDealDeJornada();
     test.skip(!deal, 'Sem sessão/credenciais para semear o deal');
+    if (!deal) return;
     try {
       await page.goto(`${BASE}/pipeline`);
       // Pipeline.tsx:57 renderiza cada deal como div[draggable] (sem data-testid).
       const card = page.locator(`div[draggable="true"]:has-text("${deal.titulo}")`).first();
       await expect(card).toBeVisible({ timeout: 20_000 });
     } finally {
-      await arquivarRegistroDeJornada('deals', deal!.id);
+      await arquivarRegistroDeJornada('deals', deal.id);
     }
   });
 
   test('jornada C: inbox → completar tarefa → desfazer', async ({ page }) => {
     const tarefa = await semearTarefaDeJornada();
     test.skip(!tarefa, 'Sem sessão/credenciais para semear a tarefa');
+    if (!tarefa) return;
     try {
       await page.goto(`${BASE}/inbox`);
       const item = page.getByText(tarefa!.titulo).first();
       await expect(item).toBeVisible({ timeout: 20_000 });
     } finally {
-      await arquivarRegistroDeJornada('tasks', tarefa!.id);
+      await arquivarRegistroDeJornada('tasks', tarefa.id);
     }
   });
 });
