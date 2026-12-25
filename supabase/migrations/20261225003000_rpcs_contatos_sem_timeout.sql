@@ -133,7 +133,9 @@ BEGIN
            WHEN make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int,
                           EXTRACT(MONTH FROM ct.birthday)::int,
                           EXTRACT(DAY FROM ct.birthday)::int) < CURRENT_DATE
-           THEN 365 ELSE 0
+           THEN (make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int + 1, 1, 1)
+                 - make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int, 1, 1))
+           ELSE 0
          END
      ) BETWEEN 0 AND v_dias
    ORDER BY EXTRACT(MONTH FROM ct.birthday),
