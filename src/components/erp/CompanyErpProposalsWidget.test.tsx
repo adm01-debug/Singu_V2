@@ -29,7 +29,7 @@ describe('Propostas ERP da empresa', () => {
     expect(vi.mocked(queryExternalData).mock.calls.map(([query]) => query.table))
       .toEqual(['proposals']);
     expect(vi.mocked(queryExternalData).mock.calls.every(([query]) =>
-      query.filters?.[0]?.column === 'cliente_id' && query.filters[0].value === 'empresa-do-usuario',
+      query.filters?.[0]?.column === 'company_id' && query.filters[0].value === 'empresa-do-usuario',
     )).toBe(true);
 
     vi.mocked(queryExternalData).mockResolvedValue({ data: [{ id: 'proposta', numero: 'ERP-001' }], count: 1, error: null });
