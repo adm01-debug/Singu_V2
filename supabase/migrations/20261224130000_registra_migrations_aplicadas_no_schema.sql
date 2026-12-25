@@ -28,6 +28,12 @@
 -- push reaplicaria 19 arquivos historicos e o schema divergiria do ledger de
 -- novo. ON CONFLICT DO NOTHING mantem idempotencia.
 
+-- Em producao o schema supabase_migrations ja existe (o CLI o cria no link); no
+-- banco descartavel do CI o SQL roda sobre um Postgres vazio, e sem esta linha a
+-- migration quebrava com "schema supabase_migrations does not exist" e derrubava
+-- o job build-and-test em qualquer PR.
+CREATE SCHEMA IF NOT EXISTS supabase_migrations;
+
 CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (
     version text PRIMARY KEY,
     statements text[],
