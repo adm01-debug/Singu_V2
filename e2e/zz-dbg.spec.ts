@@ -25,6 +25,7 @@ test('dbg CRUD rapport com captura', async ({ page }) => {
   const firstName = `Rapport ${ts}`;
   await page.getByLabel(/nome/i).first().fill(firstName);
   await page.getByLabel(/sobrenome/i).fill('Test');
+  await page.getByRole("tab", { name: /detalhes/i }).click();
   await page.getByLabel(/hobbies/i).fill('Futebol, Leitura');
   await page.getByLabel(/interesses/i).fill('IA, Tecnologia');
   await page.getByRole('button', { name: /salvar|criar/i }).click();
