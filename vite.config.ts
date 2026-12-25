@@ -10,11 +10,6 @@ const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "ut
 export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
-    // Canal de diagnostico para o E2E: o runner exporta VITE_E2E_HOOKS=1 antes
-    // de `vite build` (playwright.config webServer) para que o bundle exponha
-    // window.__SINGU_E2E__. Sem a variavel o bloco e eliminado por dead-code
-    // elimination e nada extra vai para o bundle de producao.
-    __E2E_HOOKS__: JSON.stringify(process.env.VITE_E2E_HOOKS === '1'),
   },
   server: {
     host: "::",

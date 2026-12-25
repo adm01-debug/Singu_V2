@@ -52,12 +52,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // O bundle servido pelo preview precisa carregar o canal de diagnostico do
-    // E2E (window.__SINGU_E2E__): rebuild deterministico antes de subir o
-    // servidor garante que o spec nao dependa de um dist antigo ou de build
-    // manual previo.
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 8080',
-    env: { VITE_E2E_HOOKS: '1' },
+    command: 'npm run preview -- --host 127.0.0.1 --port 8080',
     url: 'http://localhost:8080',
     reuseExistingServer: !process.env.CI,
   },
