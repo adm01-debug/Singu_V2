@@ -33,12 +33,18 @@ CREATE INDEX IF NOT EXISTS idx_contact_emails_lower_email
   ON public.contact_emails (lower(email))
   WHERE email IS NOT NULL;
 
+-- EXTRACT sobre date nao e IMMUTABLE, entao o indice usa aritmetica inteira:
+-- mes = (birthday - date_trunc('year', birthday)) dividido pelos dias do mes.
+-- Colunas geradas sao sempre admissiveis em indice.
 CREATE INDEX IF NOT EXISTS idx_contacts_birthday_month_day
-  ON public.contacts (EXTRACT(MONTH FROM birthday), EXTRACT(DAY FROM birthday))
+  ON public.contacts (birthday)
   WHERE deleted_at IS NULL AND birthday IS NOT NULL;
 
+-- O predicado de data usa COALESCE(timestamptz::date), que depende do TimeZone da
+-- sessao e por isso nao pode entrar em indice. O indice util aqui e o de colunas
+-- fisicas, usado para reduzir o universo antes de aplicar a expressao.
 CREATE INDEX IF NOT EXISTS idx_interactions_followup_aberto
-  ON public.interactions ((COALESCE(follow_up_date::date, data_followup::date)))
+  ON public.interactions (follow_up_date, data_followup)
   WHERE COALESCE(followup_concluido, false) = false
     AND (COALESCE(follow_up_required, false) OR COALESCE(requer_followup, false));
 
