@@ -21,7 +21,8 @@ set -uo pipefail
 NOME="${1:-singu-ci-descartavel}"
 # Fixa o binario, nao so a versao: a 17.6.1.100 tem defeito medido (funcao RETURNS TABLE
 # negada para authenticated cai com signal 11 em vez de 42501). Producao roda 17.6.1.159.
-# Diagnostico: docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md
+# A 17.12 corrige o mesmo defeito, mas 17.12.0.012 ainda nao foi ensaiada na matriz deste repo
+# (ver docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md) — fica como IMAGEM_DESCARTAVEL opt-in.
 IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.159}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"

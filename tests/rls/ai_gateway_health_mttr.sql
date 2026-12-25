@@ -34,6 +34,10 @@ BEGIN
   END;
   ASSERT _err ILIKE '%access_denied%', format('mensagem inesperada: %s', _err);
 END $$;
+-- SET LOCAL role dentro de bloco DO nao e desfeito ao sair do bloco: sem este RESET
+-- a sessao do gate segue como authenticated e TODAS as fixtures seguintes rodam
+-- com privilegio errado (a matriz parava na seguinte).
+RESET ROLE;
 \else
 \echo 'SKIP: public.get_ai_gateway_health(integer) ausente no banco alvo'
 \endif
