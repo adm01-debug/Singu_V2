@@ -140,14 +140,29 @@ const SUFIXO_DE_JORNADA = 'Test';
 
 const higiene = { feita: false };
 
-function cabecalhos(accessToken: string): HeadersInit {
+/**
+ * Credenciais do PostgREST para higiene nos contatos de jornada.
+ *
+ * O gateway do Supabase valida o header `apikey` contra a chave publicável do
+ * projeto: mandar o JWT do usuário nesse header devolve 401 "Invalid API key"
+ * (medido em 2026-12-25). O usuário vai só no `Authorization`, e é ele que as
+ * policies de `contacts` leem via `auth.uid()` — nada de service_role no CI.
+ */
+function credenciaisPostgrest(): { apikey: string; supabaseUrl: string; headers: Record<string, string> } | null {
+  const { accessToken, supabaseUrl } = readSessionToken();
+  const apikey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!accessToken || !supabaseUrl || !apikey) return null;
   return {
-    apikey: accessToken,
-    Authorization: `Bearer ${accessToken}`,
-    'Content-Type': 'application/json',
-    Prefer: 'return=representation',
+    apikey,
+    supabaseUrl,
+    headers: {
+      apikey,
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
   };
 }
+
 
 /**
  * Arquiva um contato criado por jornada (soft delete, mesmo caminho da tela:
