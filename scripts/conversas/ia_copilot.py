@@ -119,7 +119,8 @@ class ClienteCopilot:
         dados = json.dumps(corpo).encode()
         for n in range(self.tentativas):
             req = urllib.request.Request(f"{self.url}/chat/completions", data=dados, method="POST",
-                                         headers={"Authorization": f"Bearer {self._tok}", "Content-Type": "application/json"})
+                                         headers={"Authorization": f"Bearer {self._tok}", "Content-Type": "application/json",
+                                                  "Connection": "close"})  # sem isto a leitura espera o keep-alive
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     return json.load(r)
