@@ -30,6 +30,92 @@ Método padrão: **POST** (todas as funções rejeitam outros métodos).
 
 ---
 
+## ⚠️ Erro de contrato (payload recusado)
+
+Toda edge function que recusa um corpo de requisição por **contrato** devolve
+HTTP **422** com um envelope único — o mesmo formato tanto para quem valida com
+Zod quanto para quem usa o validador próprio (`supabase/functions/_shared/validate.ts`):
+
+```json
+{
+  "error": "VALIDATION_FAILED",
+  "code": "VALIDATION_FAILED",
+  "message": "Payload inválido: 2 campos recusados (slug, data).",
+  "fields": [
+    { "field": "slug", "code": "required", "message": "O campo 'slug' é obrigatório." },
+    { "field": "data", "code": "invalid_type", "message": "O campo 'data' deve ser um objeto." }
+  ]
+}
+```
+
+- `error` repete `code` de propósito: o frontend já reconhece erro estruturado
+  pelo campo `error` (mesma convenção de `CONCURRENT_EDIT`).
+- `fields` traz **todos** os campos recusados, nunca só o primeiro.
+- Campo aninhado usa ponto (`contato.email`); item de lista usa índice
+  (`itens.0.id`); erro na raiz do corpo usa `_body`.
+
+### Códigos por campo
+
+| `code` | Quando |
+|--------|--------|
+| `required` | campo obrigatório ausente (ou `null`) |
+| `empty` | texto/lista vazio onde se exige conteúdo |
+| `invalid_type` | tipo diferente do contrato |
+| `too_short` / `too_long` | tamanho fora do permitido |
+| `out_of_range` | número fora do intervalo |
+| `too_many_items` | lista acima do teto |
+| `invalid_format` | formato recusado (UUID, e-mail, regex) |
+| `invalid_enum` | valor fora da lista prevista |
+| `unknown_field` | campo não aceito pelo contrato |
+
+### Status por tipo de falha
+
+| Status | Significado |
+|--------|-------------|
+| `400` | corpo ilegível (`Invalid JSON body`) ou versão de contrato não suportada (`UNSUPPORTED_CONTRACT_VERSION`) |
+| `413` | corpo acima do teto de bytes (`guardBody`) |
+| **`422`** | **JSON válido, contrato recusado** — é o envelope acima |
+
+Trava de CI: `node scripts/check-edge-contracts.mjs` reprova edge function que lê
+corpo de requisição sem validar payload. Isenção exige motivo escrito em
+`scripts/edge-contracts-allowlist.json`.
+
+---
+
+## 🔀 Versionamento de contrato (webhooks)
+
+Webhooks são chamados por sistema de terceiro que não sobe junto com o nosso, por
+isso o contrato deles é versionado em vez de simplesmente apertado. Hoje vale para
+`lux-webhook` e `form-submit-handler`.
+
+O chamador escolhe a versão, nesta ordem de precedência:
+
+1. cabeçalho `x-contract-version: v2`
+2. query `?contract=v2` (ou `?v=2`)
+3. último segmento do caminho (`/lux-webhook/v2`)
+4. **padrão do endpoint** quando nada é declarado
+
+O padrão **nunca** é a versão mais nova: quem não pediu `v2` continua no `v1`.
+
+| Versão | Comportamento |
+|--------|---------------|
+| `v1` (padrão) | checagens herdadas, com os mesmos status e mensagens de antes (`400 {"error":"luxRecordId is required"}`, `400 {"error":"slug required (string ≤128 chars)"}`) |
+| `v2` | contrato completo (tipos, formato, enum, teto de lista); recusa em `422` com o envelope acima |
+
+Enquanto uma versão está em descontinuação, a resposta carrega:
+
+```
+Deprecation: true
+Sunset: <data, quando houver prazo fechado>
+Warning: 299 - "Contrato v1 sera descontinuado; migre para v2."
+X-Contract-Version: v1
+X-Contract-Successor: v2
+```
+
+Versão desconhecida devolve `400` com `code: "UNSUPPORTED_CONTRACT_VERSION"`.
+
+---
+
 ## 📡 Endpoints
 
 ### `health`
