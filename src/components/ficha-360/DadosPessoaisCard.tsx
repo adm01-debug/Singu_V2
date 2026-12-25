@@ -282,7 +282,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
                 </Button>
                 <Button
                   variant="ghost"
-                  size="icon" aria-label="Carregando"
+                  size="icon" aria-label={mutation.isPending ? 'Salvando' : 'Salvar'}
                   className="h-8 w-8 text-success"
                   onClick={handleSave}
                   disabled={mutation.isPending}
