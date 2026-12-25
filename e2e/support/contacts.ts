@@ -165,6 +165,28 @@ function credenciaisPostgrest(): { apikey: string; supabaseUrl: string; headers:
 
 
 /**
+ * Descobre o id de um contato do usuário de teste pelo nome exato.
+ * `null` quando a limpeza não pode ser feita; a jornada não reprova por isso.
+ */
+export async function idDoContatoPorNome(nome: string): Promise<string | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const query = new URLSearchParams({
+    select: 'id',
+    user_id: `eq.${userId}`,
+    first_name: `eq.${nome}`,
+    limit: '1',
+  });
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?${query}`, {
+    headers: cred.headers,
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const linhas = (await resposta.json()) as { id: string }[];
+  return linhas[0]?.id ?? null;
+}
+
+/**
  * Arquiva um contato criado por jornada (soft delete, mesmo caminho da tela:
  * UPDATE de `deleted_at` no PostgREST com o JWT do usuário, respeitando as
  * policies de `contacts`). Sem credenciais de sessão não faz nada: a higiene

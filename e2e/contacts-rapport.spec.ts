@@ -1,31 +1,14 @@
 import { test, expect } from '@playwright/test';
-import { loginWithTestUser, requireWritableEnvironment, readSessionToken } from './support/auth';
-import { arquivarContatoDeJornada, prepararContatoDeJornada } from './support/contacts';
+import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
+import {
+  arquivarContatoDeJornada,
+  idDoContatoPorNome,
+  prepararContatoDeJornada,
+} from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
 const PASS = process.env.E2E_USER_PASS;
-
-/**
- * Descobre o id do contato recém-criado pelo único caminho confiável do front:
- * a sessão do usuário + PostgREST com o nome exato (o formulário pode salvar e
- * deixar a lista em cache). `null` quando a limpeza não pode ser feita; a
- * jornada não reprova por isso.
- */
-async function idDoContatoPorNome(nome: string): Promise<string | null> {
-  const { accessToken, userId, supabaseUrl } = readSessionToken();
-  // O gateway valida `apikey` contra a chave publicável; o JWT do usuário vai
-  // só no Authorization (é o que as policies de `contacts` leem).
-  const apikey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-  if (!accessToken || !userId || !supabaseUrl || !apikey) return null;
-  const query = new URLSearchParams({ select: 'id', user_id: `eq.${userId}`, first_name: `eq.${nome}`, limit: '1' });
-  const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
-    headers: { apikey, Authorization: `Bearer ${accessToken}` },
-  }).catch(() => null);
-  if (!resposta?.ok) return null;
-  const linhas = (await resposta.json()) as { id: string }[];
-  return linhas[0]?.id ?? null;
-}
 
 test.describe('Contacts Rapport & Intelligence', () => {
   test.skip(!EMAIL || !PASS, 'E2E_USER_EMAIL/E2E_USER_PASS não definidos');

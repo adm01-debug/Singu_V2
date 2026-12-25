@@ -16,7 +16,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { loginWithTestUser, readSessionToken, requireWritableEnvironment } from './support/auth';
-import { arquivarContatoDeJornada } from './support/contacts';
+import { arquivarContatoDeJornada, idDoContatoPorNome } from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
