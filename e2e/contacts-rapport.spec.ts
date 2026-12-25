@@ -45,8 +45,8 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // aparece em todos os contatos criados por runs anteriores, e o strict
     // mode do Playwright reprova por ambiguidade.
     const cardNovo = page.locator('a[href^="/contatos/"]').filter({ hasText: firstName }).first();
-    await expect(cardNovo.getByText('Futebol')).toBeVisible();
-    await expect(cardNovo.getByText('IA')).toBeVisible();
+    await expect(cardNovo.getByText('Futebol').first()).toBeVisible();
+    await expect(cardNovo.getByText('IA').first()).toBeVisible();
   });
 
   test('Filtro por Hobbies e Interesses', async ({ page }) => {
