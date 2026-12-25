@@ -187,8 +187,12 @@ export async function idDoContatoPorNome(nome: string): Promise<string | null> {
 }
 
 /**
- * Arquiva (soft delete por `deleted_at`) um registro criado por jornada em
- * qualquer tabela que siga o mesmo padrão de `contacts`.
+ * Remove um registro criado por jornada de smoke.
+ *
+ * `contacts` usa soft delete (`deleted_at`) porque é assim que a tela arquiva
+ * e o baseline de RLS conta os ativos. `deals` e `tasks` não têm essa coluna
+ * (medido em 2026-12-25: `column deals.deleted_at does not exist`), e os
+ * registros semeados aqui são efêmeros do próprio teste — DELETE direto.
  */
 export async function arquivarRegistroDeJornada(
   tabela: 'contacts' | 'deals' | 'tasks',
@@ -196,11 +200,12 @@ export async function arquivarRegistroDeJornada(
 ): Promise<boolean> {
   const cred = credenciaisPostgrest();
   if (!cred || !id) return false;
+  const softDelete = tabela === 'contacts';
   try {
     const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/${tabela}?id=eq.${id}`, {
-      method: 'PATCH',
-      headers: { ...cred.headers, Prefer: 'return=representation' },
-      body: JSON.stringify({ deleted_at: new Date().toISOString() }),
+      method: softDelete ? 'PATCH' : 'DELETE',
+      headers: cred.headers,
+      body: softDelete ? JSON.stringify({ deleted_at: new Date().toISOString() }) : undefined,
     });
     return resposta.ok;
   } catch {
