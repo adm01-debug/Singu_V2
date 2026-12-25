@@ -137,6 +137,9 @@ done
     # Dez fixtures fazem \set ON_ERROR_STOP on, que vale para o resto da sessão: depois delas o primeiro
     # erro encerrava o psql e as fixtures seguintes nunca rodavam. Volta ao modo da matriz a cada fixture.
     echo "\\set ON_ERROR_STOP off"
+    # Fixture que muda de role e nao volta contamina todas as seguintes. Nao basta
+    # corrigir cada arquivo: o gate garante a pre-condicao por si.
+    echo 'RESET ROLE;'
     echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
   done
   echo 'ROLLBACK;'
