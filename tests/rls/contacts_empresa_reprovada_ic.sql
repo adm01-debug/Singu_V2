@@ -17,7 +17,9 @@ END $$;
 -- precisa passar. Se a funcao voltar invertida este bloco falha.
 DO $$
 DECLARE
-  _uid uuid := '2b7cf6cb-07fd-41ad-a616-a207e208e265';
+  -- Usuario de prova do banco alvo, nao um UUID fixo: o CI aplica as migrations num
+  -- PostgreSQL vazio, onde ids de producao nao existem.
+  _uid uuid := (SELECT id FROM auth.users ORDER BY created_at LIMIT 1);
 BEGIN
   PERFORM set_config('request.jwt.claims', json_build_object('sub', _uid, 'role', 'authenticated')::text, true);
   SET LOCAL ROLE authenticated;
