@@ -265,6 +265,8 @@ def main() -> int:
     ap.add_argument("--ia-executar", action="store_true",
                     help="roda a IA (Haiku em todos os casos sem resposta; Sonnet nos difíceis) via Message Batches; exige ANTHROPIC_API_KEY")
     ap.add_argument("--ia-teto-usd", type=float, default=15.0)
+    ap.add_argument("--ia-provedor", choices=["anthropic", "copilot"], default="anthropic",
+                    help="copilot: portão local do Copilot, só DeepSeek-V4.1-Flash, um nível só (ia_copilot.py)")
     ap.add_argument("--pasta-ia", type=Path, default=TMP / "extrator-conversas/ia")
     ap.add_argument("--aplicar", action="store_true", help="grava no Singu (só alta, só vazio)")
     ap.add_argument("--ia-alvo", choices=["whaticket-sem-empresa"], help="IA nos contatos do WhaTicket sem empresa/nome válido")
@@ -328,7 +330,11 @@ def main() -> int:
 
 def modo_whaticket(a, ex: Extrator, ind: IndiceEmpresas, singu: dict, alvos: list[dict]) -> int:
     arquivo = ArquivoWhaticket(a.arquivo_whaticket)
-    r = etapa_whaticket(ex, ind, alvos, arquivo, a)
+    cliente = None
+    if a.ia_executar:
+        from ia_copilot import cliente_ia
+        cliente = cliente_ia(a.ia_provedor)
+    r = etapa_whaticket(ex, ind, alvos, arquivo, a, cliente)
     linhas, cont = CW.montar_candidatos(alvos, ex.finalizar(), r["extra"], singu, ind)
     a.saida.mkdir(parents=True, exist_ok=True)
     os.chmod(a.saida, 0o700)
@@ -346,14 +352,11 @@ def _contagem(resultados) -> dict:
 
 def etapa_ia(ex: Extrator, resultados: dict, ind: IndiceEmpresas, a) -> dict:
     """Haiku em todos os casos sem empresa alta/média; Sonnet nos difíceis. Respostas viram evidência fraca."""
-    import anthropic
-
     from ia_conversas import EtapaIA, TetoExcedido, custo_estimado
+    from ia_copilot import cliente_ia
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("--ia-executar exige ANTHROPIC_API_KEY no ambiente")
     antes = _contagem(resultados)
-    etapa = EtapaIA(anthropic.Anthropic(), a.pasta_ia, a.ia_teto_usd)
+    etapa = EtapaIA(cliente_ia(a.ia_provedor), a.pasta_ia, a.ia_teto_usd)
     casos = {p: t for p, t in ex.trechos.items() if t.strip() and p in resultados
              and (resultados[p].get("empresa") or {}).get("conf") not in ("alta", "média")}
     info = {"casos_haiku": len(casos), "antes": antes}
