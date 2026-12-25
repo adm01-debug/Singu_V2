@@ -70,12 +70,18 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // Wait for Ficha 360 to load
     await expect(page.getByText(/Ficha 360/)).toBeVisible({ timeout: 15_000 });
     
-    // Find the family card and edit
-    const editBtn = page.locator('button').filter({ hasText: /edit/i }).first();
-    await editBtn.click();
-    
+    // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
+    // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
+    // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
+    const cardPessoal = page
+      .locator('[data-slot="card"], .rounded-xl')
+      .filter({ hasText: 'Rapport & Dados Pessoais' })
+      .first();
+    await cardPessoal.getByRole('button', { name: 'Editar', exact: true }).click();
+
+    // O campo "Nome do cônjuge" so existe com o card em modo edicao.
     await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
-    await page.getByRole('button', { name: /salvar/i }).first().click();
+    await cardPessoal.getByRole('button', { name: /salvar/i }).first().click();
     
     await expect(page.getByText('Maria Test')).toBeVisible();
     
