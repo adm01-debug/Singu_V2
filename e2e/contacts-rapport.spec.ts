@@ -77,6 +77,9 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
     // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
     // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
+    // A Ficha 360 abre na aba "Resumo"; o card pessoal vive na aba "Dados"
+    // (Ficha360.tsx:532). Sem trocar de aba o card nem e montado.
+    await page.getByRole('tab', { name: /^Dados$/ }).click();
     // O contato da jornada nao tem dados pessoais, entao o card abre no estado
     // vazio. Ele expoe a acao "Adicionar dados" (DadosPessoaisCard.tsx) que
     // liga o modo de edicao; sem ela o campo do conjuge nem existe no DOM.
