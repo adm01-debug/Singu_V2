@@ -1,28 +1,14 @@
 import { test, expect } from '@playwright/test';
-import { loginWithTestUser, requireWritableEnvironment, readSessionToken } from './support/auth';
-import { arquivarContatoDeJornada, prepararContatoDeJornada } from './support/contacts';
+import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
+import {
+  arquivarContatoDeJornada,
+  idDoContatoPorNome,
+  prepararContatoDeJornada,
+} from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
 const PASS = process.env.E2E_USER_PASS;
-
-/**
- * Descobre o id do contato recém-criado pelo único caminho confiável do front:
- * a sessão do usuário + PostgREST com o nome exato (o formulário pode salvar e
- * deixar a lista em cache). `null` quando a limpeza não pode ser feita; a
- * jornada não reprova por isso.
- */
-async function idDoContatoPorNome(nome: string): Promise<string | null> {
-  const { accessToken, userId, supabaseUrl } = readSessionToken();
-  if (!accessToken || !userId || !supabaseUrl) return null;
-  const query = new URLSearchParams({ select: 'id', user_id: `eq.${userId}`, first_name: `eq.${nome}`, limit: '1' });
-  const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
-    headers: { apikey: accessToken, Authorization: `Bearer ${accessToken}` },
-  }).catch(() => null);
-  if (!resposta?.ok) return null;
-  const linhas = (await resposta.json()) as { id: string }[];
-  return linhas[0]?.id ?? null;
-}
 
 test.describe('Contacts Rapport & Intelligence', () => {
   test.skip(!EMAIL || !PASS, 'E2E_USER_EMAIL/E2E_USER_PASS não definidos');
@@ -44,8 +30,17 @@ test.describe('Contacts Rapport & Intelligence', () => {
       // (ContactFormTabs.tsx:124 Interesses, :146 Hobbies); a aba "Pessoal" é a
       // padrão e não tem esses campos.
       await dialogo.getByRole('tab', { name: 'Detalhes' }).click();
-      await dialogo.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-      await dialogo.getByLabel(/interesses/i).fill('IA, Tecnologia');
+      // TagInput só converte texto em tag no Enter ou na vírgula (tag-input.tsx:37).
+      const hobbies = dialogo.getByLabel(/hobbies/i);
+      await hobbies.fill('Futebol');
+      await hobbies.press('Enter');
+      await hobbies.fill('Leitura');
+      await hobbies.press('Enter');
+      const interesses = dialogo.getByLabel(/interesses/i);
+      await interesses.fill('IA');
+      await interesses.press('Enter');
+      await interesses.fill('Tecnologia');
+      await interesses.press('Enter');
 
       await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
       await expect(dialogo).toBeHidden({ timeout: 20_000 });
@@ -53,9 +48,11 @@ test.describe('Contacts Rapport & Intelligence', () => {
       // Verify visibility in the list
       await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 15_000 });
 
-      // Check for badges
-      await expect(page.getByText(/Futebol/).first()).toBeVisible();
-      await expect(page.getByText(/IA/).first()).toBeVisible();
+      // Os badges de Hobbies/Interesses não ficam na listagem: são renderizados
+      // em ContactOverviewTab.tsx:241-255, dentro de /contatos/:id.
+      await page.getByRole('link', { name: new RegExp(firstName) }).first().click();
+      await expect(page.getByText(/Futebol/).first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(/^IA$/).first()).toBeVisible({ timeout: 15_000 });
     } finally {
       // O banco do E2E é o de produção: o contato que esta jornada criou não
       // pode ficar ativo na conta (é o que estourava o baseline de RLS).

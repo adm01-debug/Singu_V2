@@ -61,13 +61,16 @@ export async function requireContactRows(page: Page): Promise<void> {
   // (medido: 0 linhas aos 2,1s, 1 linha aos 2,4s). Contar na hora pulava a
   // jornada mesmo com massa de dados; espera a primeira linha antes de pular.
   const rows = page.locator('tbody tr');
-  const esperaLinha = () =>
+  const esperaLinha = (timeout = 15_000) =>
     rows
       .first()
-      .waitFor({ state: 'visible', timeout: 15_000 })
+      .waitFor({ state: 'visible', timeout })
       .then(() => true)
       .catch(() => false);
-  let temLinhas = await esperaLinha();
+  // A conta do usuário de QA é higienizada a cada run (ver limparResiduosDeJornada):
+  // ficar sem contatos é o estado normal, não uma falha. Espera pouco aqui para
+  // não gastar 15s antes de semear.
+  let temLinhas = await esperaLinha(5_000);
   // E2E_SEED_CONTATO=1 (só no CI, aprovado pelo dono em 23/12): o usuário de
   // teste sem nenhum contato ganha um, uma única vez, pela própria tela.
   if (!temLinhas && process.env.E2E_SEED_CONTATO === '1') {
@@ -140,13 +143,124 @@ const SUFIXO_DE_JORNADA = 'Test';
 
 const higiene = { feita: false };
 
-function cabecalhos(accessToken: string): HeadersInit {
+/**
+ * Credenciais do PostgREST para higiene nos contatos de jornada.
+ *
+ * O gateway do Supabase valida o header `apikey` contra a chave publicável do
+ * projeto: mandar o JWT do usuário nesse header devolve 401 "Invalid API key"
+ * (medido em 2026-12-25). O usuário vai só no `Authorization`, e é ele que as
+ * policies de `contacts` leem via `auth.uid()` — nada de service_role no CI.
+ */
+function credenciaisPostgrest(): { apikey: string; supabaseUrl: string; headers: Record<string, string> } | null {
+  const { accessToken, supabaseUrl } = readSessionToken();
+  const apikey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!accessToken || !supabaseUrl || !apikey) return null;
   return {
-    apikey: accessToken,
-    Authorization: `Bearer ${accessToken}`,
-    'Content-Type': 'application/json',
-    Prefer: 'return=representation',
+    apikey,
+    supabaseUrl,
+    headers: {
+      apikey,
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
   };
+}
+
+
+/**
+ * Descobre o id de um contato do usuário de teste pelo nome exato.
+ * `null` quando a limpeza não pode ser feita; a jornada não reprova por isso.
+ */
+export async function idDoContatoPorNome(nome: string): Promise<string | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const query = new URLSearchParams({
+    select: 'id',
+    user_id: `eq.${userId}`,
+    first_name: `eq.${nome}`,
+    limit: '1',
+  });
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?${query}`, {
+    headers: cred.headers,
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const linhas = (await resposta.json()) as { id: string }[];
+  return linhas[0]?.id ?? null;
+}
+
+/**
+ * Remove um registro criado por jornada de smoke.
+ *
+ * `contacts` usa soft delete (`deleted_at`) porque é assim que a tela arquiva
+ * e o baseline de RLS conta os ativos. `deals` e `tasks` não têm essa coluna
+ * (medido em 2026-12-25: `column deals.deleted_at does not exist`), e os
+ * registros semeados aqui são efêmeros do próprio teste — DELETE direto.
+ */
+export async function arquivarRegistroDeJornada(
+  tabela: 'contacts' | 'deals' | 'tasks',
+  id: string,
+): Promise<boolean> {
+  const cred = credenciaisPostgrest();
+  if (!cred || !id) return false;
+  const softDelete = tabela === 'contacts';
+  try {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/${tabela}?id=eq.${id}`, {
+      method: softDelete ? 'PATCH' : 'DELETE',
+      headers: cred.headers,
+      body: softDelete ? JSON.stringify({ deleted_at: new Date().toISOString() }) : undefined,
+    });
+    return resposta.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cria um deal da jornada de smoke (o pipeline só lista deals do próprio
+ * usuário — usePipeline filtra por `user_id`). `null` sem sessão.
+ */
+export async function semearDealDeJornada(): Promise<{ id: string; titulo: string } | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const titulo = `Smoke Pipeline ${Date.now()}`;
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/deals`, {
+    method: 'POST',
+    headers: { ...cred.headers, Prefer: 'return=representation' },
+    body: JSON.stringify({
+      user_id: userId,
+      titulo,
+      valor: 1000,
+      pipeline_stage: 'lead',
+      status: 'aberto',
+    }),
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const [linha] = (await resposta.json()) as { id: string }[];
+  return linha ? { id: linha.id, titulo } : null;
+}
+
+/** Cria uma tarefa da jornada de smoke da inbox (a Inbox lê `tasks`). */
+export async function semearTarefaDeJornada(): Promise<{ id: string; titulo: string } | null> {
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return null;
+  const titulo = `Smoke Inbox ${Date.now()}`;
+  const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/tasks`, {
+    method: 'POST',
+    headers: { ...cred.headers, Prefer: 'return=representation' },
+    body: JSON.stringify({
+      user_id: userId,
+      title: titulo,
+      due_date: new Date().toISOString().slice(0, 10),
+      status: 'pending',
+      priority: 'medium',
+    }),
+  }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const [linha] = (await resposta.json()) as { id: string }[];
+  return linha ? { id: linha.id, titulo } : null;
 }
 
 /**
@@ -156,12 +270,12 @@ function cabecalhos(accessToken: string): HeadersInit {
  * nunca pode reprovar a jornada que está testando.
  */
 export async function arquivarContatoDeJornada(id: string): Promise<boolean> {
-  const { accessToken, supabaseUrl } = readSessionToken();
-  if (!accessToken || !supabaseUrl || !id) return false;
+  const cred = credenciaisPostgrest();
+  if (!cred || !id) return false;
   try {
-    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=eq.${id}`, {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?id=eq.${id}`, {
       method: 'PATCH',
-      headers: cabecalhos(accessToken),
+      headers: { ...cred.headers, Prefer: 'return=representation' },
       body: JSON.stringify({ deleted_at: new Date().toISOString() }),
     });
     return resposta.ok;
@@ -180,8 +294,9 @@ export async function arquivarContatoDeJornada(id: string): Promise<boolean> {
 export async function limparResiduosDeJornada(): Promise<number> {
   if (higiene.feita) return 0;
   higiene.feita = true;
-  const { accessToken, userId, supabaseUrl } = readSessionToken();
-  if (!accessToken || !userId || !supabaseUrl) return 0;
+  const cred = credenciaisPostgrest();
+  const { userId } = readSessionToken();
+  if (!cred || !userId) return 0;
   try {
     const query = new URLSearchParams({
       select: 'id,first_name,last_name',
@@ -189,9 +304,7 @@ export async function limparResiduosDeJornada(): Promise<number> {
       deleted_at: 'is.null',
       limit: '500',
     });
-    const lista = await fetch(`${supabaseUrl}/rest/v1/contacts?${query}`, {
-      headers: { apikey: accessToken, Authorization: `Bearer ${accessToken}` },
-    });
+    const lista = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?${query}`, { headers: cred.headers });
     if (!lista.ok) return 0;
     const contatos = (await lista.json()) as { id: string; first_name: string | null; last_name: string | null }[];
     const residuos = contatos.filter((c) => {
@@ -201,9 +314,9 @@ export async function limparResiduosDeJornada(): Promise<number> {
     });
     if (residuos.length === 0) return 0;
     const ids = residuos.map((c) => `"${c.id}"`).join(',');
-    const resposta = await fetch(`${supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
+    const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
       method: 'PATCH',
-      headers: cabecalhos(accessToken),
+      headers: { ...cred.headers, Prefer: 'return=representation' },
       body: JSON.stringify({ deleted_at: new Date().toISOString() }),
     });
     return resposta.ok ? residuos.length : 0;

@@ -19,7 +19,13 @@ test.describe('Contato: painel de Princípios de Carnegie', () => {
       if (/\/(functions|rest|auth)\/v1\//.test(url.pathname)) chamadas.push(`${r.request().method()} ${r.status()} ${url.host}${url.pathname}`);
     });
     await requireContactRows(page);
-    await page.locator('tbody tr').first().getByRole('link').first().click();
+    // Fecha o modal de criação, se o seed de contato o deixou aberto: com ele
+    // aberto o clique na linha achava um botão de ação (o snapshot de falha
+    // mostrava o diálogo "Novo Contato" por cima da lista).
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click({ timeout: 5_000 }).catch(() => undefined);
+    await expect(page.getByRole('dialog')).toBeHidden({ timeout: 15_000 });
+    // `tbody tr` também contém botões de ação: só o link da linha navega.
+    await page.locator('tbody tr').first().locator('a[href^="/contatos/"]').first().click();
     await expect(page).toHaveURL(/\/contatos\/[0-9a-f-]{36}/);
 
     await page.getByRole('tab', { name: 'Comportamental' }).click();
