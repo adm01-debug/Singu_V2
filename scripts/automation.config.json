@@ -1149,7 +1149,9 @@
         "scripts/conversas/test_gravar_conversas.py",
         "scripts/conversas/candidatos_whaticket.py",
         "scripts/conversas/ia_whaticket.py",
-        "scripts/conversas/test_ia_whaticket.py"
+        "scripts/conversas/test_ia_whaticket.py",
+        "scripts/conversas/ia_copilot.py",
+        "scripts/conversas/test_ia_copilot.py"
       ],
       "manual": [
         "python3",
