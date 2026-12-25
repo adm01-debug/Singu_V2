@@ -22,7 +22,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     # Dependabot e forks: o token restrito não chama a API de comparação de dependências.
-    if: github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork
+    # Repositório privado nesta conta: a API responde 403 (só existe em repo público ou com GitHub Code
+    # Security). Quem barra CVE alta aqui é o `npm audit` do ci.yml; se o repo voltar a ser público, religa sozinho.
+    if: github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork && !github.event.repository.private
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

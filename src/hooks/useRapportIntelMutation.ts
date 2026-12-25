@@ -25,6 +25,9 @@ export function splitRapportUpdates(updates: Record<string, unknown>): {
 } {
   const { positive_anchors, upcoming_events: _derivedEvents, ...rest } = updates;
   const contactUpdates: Record<string, unknown> = { ...rest };
+  // `upcoming_events` é derivado de `life_events` pela view vw_singu_rapport_intel; `contacts`
+  // não tem essa coluna e mandá-la no UPDATE fazia a edição inteira falhar.
+  delete contactUpdates.upcoming_events;
   if (Array.isArray(rest.interests)) contactUpdates.interests_array = rest.interests;
   const anchors = Array.isArray(positive_anchors)
     ? [...new Set(positive_anchors.filter((a): a is string => typeof a === 'string').map(a => a.trim()).filter(Boolean))]
