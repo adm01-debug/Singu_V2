@@ -19,7 +19,12 @@
 set -uo pipefail
 
 NOME="${1:-singu-ci-descartavel}"
-IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.100}"
+# 17.6 segfaulta o backend quando um role nao-superuser chama qualquer funcao sem
+# EXECUTE (reproduzido em minima escala: CREATE FUNCTION + REVOKE EXECUTE + SET ROLE
+# authenticated). O sintoma no CI era a sessao do gate morrendo no meio e as fixtures
+# seguintes aparecendo como "NÃO EXECUTOU". Corrigido no 17.12, que devolve
+# "permission denied for function" como esperado.
+IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.12.0.012}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
