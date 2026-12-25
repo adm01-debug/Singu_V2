@@ -13,13 +13,17 @@ import { lerEdicaoFicha360 } from '@/lib/familyInfo';
  *   `vw_singu_rapport_intel` lê; `contacts` não tem essa coluna (o UPDATE inteiro falhava).
  * - `interests` → `interests_array`, a coluna que a view e o formulário usam
  *   (mantém `interests` espelhado, como `useContacts.ts` já faz).
+ * - `upcoming_events` → derivado da view a partir de `life_events` (ver
+ *   migration 20261207262000, vw_singu_rapport_intel); `contacts` não tem essa
+ *   coluna, então mandá-la no UPDATE fazia a edição inteira do card falhar com
+ *   "Could not find the 'upcoming_events' column of 'contacts'".
  */
 export function splitRapportUpdates(updates: Record<string, unknown>): {
   contactUpdates: Record<string, unknown>;
   anchors: string[] | null;
   familia: { conjuge: string; filhos: string[] } | null;
 } {
-  const { positive_anchors, ...rest } = updates;
+  const { positive_anchors, upcoming_events: _derivedEvents, ...rest } = updates;
   const contactUpdates: Record<string, unknown> = { ...rest };
   if (Array.isArray(rest.interests)) contactUpdates.interests_array = rest.interests;
   const anchors = Array.isArray(positive_anchors)
