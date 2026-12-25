@@ -56,9 +56,11 @@ test.describe('Contacts Rapport & Intelligence', () => {
       // Verify visibility in the list
       await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 15_000 });
 
-      // Check for badges
-      await expect(page.getByText(/Futebol/).first()).toBeVisible();
-      await expect(page.getByText(/IA/).first()).toBeVisible();
+      // Os badges de Hobbies/Interesses não ficam na listagem: são renderizados
+      // em ContactOverviewTab.tsx:241-255, dentro de /contatos/:id.
+      await page.getByRole('link', { name: new RegExp(firstName) }).first().click();
+      await expect(page.getByText(/Futebol/).first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(/^IA$/).first()).toBeVisible({ timeout: 15_000 });
     } finally {
       // O banco do E2E é o de produção: o contato que esta jornada criou não
       // pode ficar ativo na conta (é o que estourava o baseline de RLS).
