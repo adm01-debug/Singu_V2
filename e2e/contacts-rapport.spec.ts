@@ -41,9 +41,12 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // strict mode do Playwright reprova por ambiguidade.
     await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 10_000 });
     
-    // Check for badges
-    await expect(page.getByText(/Futebol/)).toBeVisible();
-    await expect(page.getByText(/IA/)).toBeVisible();
+    // Check for badges, restrito ao card do contato recem-criado: "Futebol"
+    // aparece em todos os contatos criados por runs anteriores, e o strict
+    // mode do Playwright reprova por ambiguidade.
+    const cardNovo = page.locator('a[href^="/contatos/"]').filter({ hasText: firstName }).first();
+    await expect(cardNovo.getByText('Futebol')).toBeVisible();
+    await expect(cardNovo.getByText('IA')).toBeVisible();
   });
 
   test('Filtro por Hobbies e Interesses', async ({ page }) => {
@@ -74,16 +77,14 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
     // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
     // casava com o botao "Editar" do cabecalho da pagina, que abre outra coisa.
-    // O Card (components/ui/card.tsx:39) e um div sem role; ancora no heading do
-    // card e sobe para o container com os botoes de acao.
-    const cardPessoal = page
-      .getByRole('heading', { name: /Rapport & Dados Pessoais/i })
-      .locator('xpath=ancestor::div[.//button[@aria-label="Editar"]][1]');
-    await cardPessoal.getByRole('button', { name: 'Editar', exact: true }).first().click();
+    // O contato da jornada nao tem dados pessoais, entao o card abre no estado
+    // vazio. Ele expoe a acao "Adicionar dados" (DadosPessoaisCard.tsx) que
+    // liga o modo de edicao; sem ela o campo do conjuge nem existe no DOM.
+    await page.getByRole('button', { name: /Adicionar dados/i }).click();
 
     // O campo "Nome do cônjuge" so existe com o card em modo edicao.
     await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
-    await cardPessoal.getByRole('button', { name: /salvar/i }).first().click();
+    await page.getByRole('button', { name: /salvar/i }).first().click();
     
     await expect(page.getByText('Maria Test')).toBeVisible();
     
