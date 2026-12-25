@@ -23,7 +23,8 @@ export function splitRapportUpdates(updates: Record<string, unknown>): {
   anchors: string[] | null;
   familia: { conjuge: string; filhos: string[] } | null;
 } {
-  const { positive_anchors, upcoming_events: _derivedEvents, ...rest } = updates;
+  const { positive_anchors, upcoming_events, ...rest } = updates;
+  void upcoming_events;
   const contactUpdates: Record<string, unknown> = { ...rest };
   if (Array.isArray(rest.interests)) contactUpdates.interests_array = rest.interests;
   const anchors = Array.isArray(positive_anchors)
