@@ -30,8 +30,17 @@ test.describe('Contacts Rapport & Intelligence', () => {
       // (ContactFormTabs.tsx:124 Interesses, :146 Hobbies); a aba "Pessoal" é a
       // padrão e não tem esses campos.
       await dialogo.getByRole('tab', { name: 'Detalhes' }).click();
-      await dialogo.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-      await dialogo.getByLabel(/interesses/i).fill('IA, Tecnologia');
+      // TagInput só converte texto em tag no Enter ou na vírgula (tag-input.tsx:37).
+      const hobbies = dialogo.getByLabel(/hobbies/i);
+      await hobbies.fill('Futebol');
+      await hobbies.press('Enter');
+      await hobbies.fill('Leitura');
+      await hobbies.press('Enter');
+      const interesses = dialogo.getByLabel(/interesses/i);
+      await interesses.fill('IA');
+      await interesses.press('Enter');
+      await interesses.fill('Tecnologia');
+      await interesses.press('Enter');
 
       await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
       await expect(dialogo).toBeHidden({ timeout: 20_000 });
