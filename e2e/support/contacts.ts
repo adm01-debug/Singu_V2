@@ -1,17 +1,45 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loginWithTestUser } from './auth';
 
+/**
+ * Zera os circuit breakers de `src/lib/externalData.ts`.
+ *
+ * Eles sao estado de modulo do bundle e sobrevivem de um spec para o outro no
+ * mesmo browser (`workers: 1` no CI). Quando um spec acumula 3 falhas 5xx do
+ * banco, o breaker passa a lancar `CircuitOpenError` por 30s e todos os specs
+ * seguintes falham sem nem chamar a rede — foi assim que
+ * `contato-carnegie.spec.ts` caiu depois de `contacts-rapport.spec.ts`.
+ *
+ * Sem o canal `window.__SINGU_E2E__` (build sem VITE_E2E_HOOKS=1) isto e no-op:
+ * o teste segue, apenas sem a protecao.
+ */
+export async function resetCircuitBreakers(page: Page): Promise<void> {
+  // addInitScript roda antes de qualquer script da pagina no proximo load, o
+  // que cobre a primeira navegacao (contexto ainda sem origem) e o reload que
+  // o RequireAuth provoca. O handler e removido logo depois de disparar para
+  // nao ressuscitar o breaker em recarregamentos posteriores do mesmo teste.
+  const handler = () => {
+    const hook = (window as unknown as { __SINGU_E2E__?: { resetExternalDataCircuitBreakers?: () => void } })
+      .__SINGU_E2E__;
+    hook?.resetExternalDataCircuitBreakers?.();
+  };
+  await page.addInitScript(handler).catch(() => undefined);
+  await page.evaluate(handler).catch(() => undefined);
+}
+
 export async function openContactsTable(page: Page): Promise<void> {
   // Sinal de prontidao da lista e o campo de busca da pagina: a tabela e o
   // EmptyState dependem do layout salvo e de haver (ou nao) massa de dados.
   // O snapshot de falha da run mostrou a pagina montada ("0 de 0 pessoas",
   // campo "Buscar...") sem nenhum dos dois — esperar por eles reprovava a
   // navegacao, nao a jornada.
+  await resetCircuitBreakers(page);
   const buscaVisivel = () =>
     page.getByPlaceholder('Buscar...').first().isVisible().catch(() => false);
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     await page.goto('/contatos?view=table');
+    await resetCircuitBreakers(page);
     try {
       await expect.poll(buscaVisivel, { timeout: 15_000 }).toBe(true);
       return;

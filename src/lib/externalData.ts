@@ -69,6 +69,19 @@ const canonicalDbBreaker = getCircuitBreaker('canonical-db', {
   resetTimeoutMs: 30_000,
 });
 
+/**
+ * Fecha os breakers e zera os contadores.
+ *
+ * Os breakers são estado de módulo: vivem enquanto o bundle estiver carregado.
+ * Em teste E2E (`workers: 1`) o mesmo browser executa vários specs em sequência,
+ * então falhas de um spec derrubariam os seguintes. Cada teste começa de estado
+ * limpo chamando isto.
+ */
+export function resetExternalDataCircuitBreakers(): void {
+  externalDbBreaker.reset();
+  canonicalDbBreaker.reset();
+}
+
 const isAbortError = (e: unknown) => e instanceof Error && e.name === 'AbortError';
 
 class ExternalDataClientError extends Error {}
