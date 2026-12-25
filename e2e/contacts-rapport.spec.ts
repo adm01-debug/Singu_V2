@@ -23,9 +23,17 @@ test.describe('Contacts Rapport & Intelligence', () => {
     await page.getByLabel(/nome/i).first().fill(firstName);
     await page.getByLabel(/sobrenome/i).fill('Test');
     
-    // Fill Hobbies and Interests
-    await page.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-    await page.getByLabel(/interesses/i).fill('IA, Tecnologia');
+    // Hobbies e Interesses ficam na aba "Detalhes" (ContactFormTabs.tsx:124 e
+    // :146); o formulario abre na aba "Pessoal", entao sem trocar de aba os
+    // campos nem existem no DOM.
+    const dialogo = page.getByRole('dialog');
+    await dialogo.getByRole('tab', { name: /detalhes/i }).click();
+    // TagInput (components/ui/tag-input.tsx): digitar e pressionar Enter
+    // transforma o texto em badge. Preencher o campo nao cria a tag.
+    await dialogo.getByLabel(/hobbies/i).fill('Futebol, Leitura');
+    await dialogo.getByLabel(/hobbies/i).press('Enter');
+    await dialogo.getByLabel(/interesses/i).fill('IA, Tecnologia');
+    await dialogo.getByLabel(/interesses/i).press('Enter');
     
     await page.getByRole('button', { name: /salvar|criar/i }).click();
     
