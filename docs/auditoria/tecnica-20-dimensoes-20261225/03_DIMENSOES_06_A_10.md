@@ -12,12 +12,12 @@ Escalas de prioridade, esforço e tipo: ver [00_LEIA_PRIMEIRO.md](00_LEIA_PRIMEI
 nem truncadas (gatilhos ativos, conferidos ao vivo), contatos e empresas têm trava otimista, as
 integrações usam chave de idempotência, e todas as chaves estrangeiras estão validadas. A nota fica
 abaixo da metade porque os fundamentos de um cadastro central falham: não há unicidade de CNPJ e já
-existem 505 CNPJs repetidos; a trilha de auditoria não diz quem alterou; 28 pontos do front gravam
+existem 433 CNPJs repetidos entre empresas ativas; a trilha de auditoria não diz quem alterou; 28 pontos do front gravam
 em várias tabelas sem transação; e a recuperação de desastre não tem cópia fora do provedor nem
 recuperação a um ponto no tempo provada.
 
 **Evidências.**
-- **CNPJ sem unicidade (ao vivo):** 59.842 empresas, 51.698 com CNPJ, 505 CNPJs repetidos somando 1.014 linhas. Os únicos índices únicos de `companies` são a chave primária e `bitrix_company_id`. `contacts` só tem a chave primária como única.
+- **CNPJ sem unicidade (ao vivo):** 59.842 empresas, 51.698 com CNPJ, 433 CNPJs repetidos entre empresas ativas (870 linhas); contando as excluídas logicamente são 505 (1.014 linhas). Os únicos índices únicos de `companies` são a chave primária e `bitrix_company_id`. `contacts` só tem a chave primária como única.
 - **Interações nunca apagadas (ao vivo):** gatilhos `bloqueia_exclusao` e `bloqueia_truncate` presentes e habilitados em `interactions`, `interactions_audit`, `whatsapp_messages` e `call_logs`; políticas de retenção dessas 4 tabelas inativas. Não existe teste de regressão para essa regra (contagem estática em `tests/rls`).
 - **Trava otimista:** coluna `version` só em `contacts` e `companies` (ao vivo). Em `contacts` há dois gatilhos incrementando a versão na mesma gravação (`tr_increment_contact_version` e `contacts_increment_version`), e a chegada de uma interação atualiza o contato e sobe a versão, o que pode devolver conflito a quem está editando.
 - **Auditoria sem autor:** os gatilhos de escrita gravam o dono do registro, não quem fez a alteração (`supabase/migrations/20261005230000_fix_contacts_companies_write_triggers.sql:20-41`). Quando o gestor altera a empresa de um vendedor, a trilha aponta o vendedor.
@@ -40,11 +40,11 @@ pela RLS · LGPD por titular.
 **Ações corretivas.**
 
 **[🔴 P0] [DATA INTEGRITY] DI-1 — CNPJ único em `companies`**
-- Impacto: o cadastro central para de aceitar a mesma empresa duas vezes; hoje 1.014 linhas disputam 505 CNPJs, o que divide histórico, carteira e métricas.
+- Impacto: o cadastro central para de aceitar a mesma empresa duas vezes; hoje 870 empresas ativas disputam 433 CNPJs, o que divide histórico, carteira e métricas.
 - Esforço: M (a mesclagem é a parte longa).
 - Tipo: migration + procedimento (mescla dado em produção: decisão do dono).
 - Arquivos: migration nova; fixture nova na pasta `tests/rls`; formulário de empresa.
-- Descrição técnica: listar os 505 grupos; mesclar com a função atômica de mesclagem que já existe, um lote por vez; depois criar o índice:
+- Descrição técnica: listar os 433 grupos ativos; mesclar com a função atômica de mesclagem que já existe, um lote por vez; depois criar o índice:
   ```sql
   CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS companies_cnpj_digitos_unico
     ON public.companies ((regexp_replace(cnpj, '\D', '', 'g')))
@@ -183,7 +183,7 @@ da produção é descrito por código; e a recuperação de desastre está pela 
 
 **Evidências.**
 - **Cabeçalhos em produção (ao vivo, resposta de `singu-v2.vercel.app`):** `strict-transport-security: max-age=63072000; includeSubDomains; preload`; CSP com `script-src 'self'` mais um hash, `object-src 'none'`, `frame-ancestors 'none'`; `x-frame-options: DENY`; `x-content-type-options: nosniff`; `referrer-policy` e `permissions-policy` restritivas.
-- **Segredos de servidor no projeto do site (Vercel, só nomes lidos):** `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWT_SECRET`, `POSTGRES_PASSWORD`, `POSTGRES_URL`, `POSTGRES_URL_NON_POOLING` e `POSTGRES_PRISMA_URL` estão cadastradas em produção e também para o preview da branch `claude/feat-carteira-visibilidade-261216-1135`, onde não estão marcadas como "sensitive". O projeto é um site estático em Vite, sem funções de servidor, e o Vite só expõe ao navegador variáveis `VITE_*`, então elas não vão para o bundle. Mas ficam disponíveis ao processo de build de qualquer branch, que executa código do repositório. São 63 variáveis; o conector cortou o nome de 21 delas (não verificadas).
+- **Segredos de servidor no projeto do site (Vercel, só nomes lidos):** `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWT_SECRET`, `POSTGRES_PASSWORD`, `POSTGRES_URL`, `POSTGRES_URL_NON_POOLING` e `POSTGRES_PRISMA_URL` estão cadastradas em produção e também para o preview da branch `claude/feat-carteira-visibilidade-261216-1135`, onde não estão marcadas como "sensitive". O projeto é um site estático em Vite, sem funções de servidor, e o Vite só expõe ao navegador variáveis `VITE_*`, então elas não vão para o bundle. Mas ficam disponíveis ao build de produção e ao dessa branch, que executam código do repositório e de dependências. São 63 variáveis; o conector cortou o nome de 21 delas (não verificadas).
 - **Um ambiente só:** não existe segundo projeto Supabase; os previews existem por PR; o CI lê e escreve na produção (ver CI-1). Para qual banco os previews apontam: NÃO VERIFICADO (nomes cortados pelo conector).
 - **Firewall da Vercel:** sem configuração própria; proteção por senha, SSO e lista de IP desligadas (esperado para um app público com login próprio).
 - **Produção como código:** `supabase/config.toml:1` declara 46 das 122 funções; não há seção de autenticação versionada; buckets e jobs vêm de migrations; não há Terraform nem compose.
@@ -202,7 +202,7 @@ ferramentas em versão fixa · alerta de custo antes do corte · recuperação d
 **Ações corretivas.**
 
 **[🔴 P0] [INFRAESTRUTURA] INF-1 — Tirar da Vercel os segredos que o site não usa, e trocar as chaves**
-- Impacto: um build de branch, um membro do time na Vercel ou um vazamento do projeto deixam de alcançar a chave que ignora toda a RLS e a senha do banco.
+- Impacto: uma dependência maliciosa no build, um membro do time na Vercel ou um vazamento do projeto deixam de alcançar a chave que ignora toda a RLS e a senha do banco.
 - Esforço: P.
 - Tipo: config (segredos: decisão do dono).
 - Arquivos: variáveis de ambiente do projeto `singu-v2` na Vercel; integração Supabase da Vercel.

@@ -16,7 +16,7 @@ serviço, a esteira de PR usa credencial administrativa da produção, a chave d
 banco estão no projeto do site, e as varreduras de segredo e de código do GitHub estão desligadas.
 
 **Evidências.**
-- **"Pergunte ao CRM" (lido no código; não explorado em produção):** o SQL devolvido pela IA é executado com a chave de serviço (`supabase/functions/ask-crm/index.ts:149-156`), por uma função `SECURITY DEFINER` que não passa pela RLS (`supabase/migrations/20261209170000_unifica_execute_readonly_query.sql:37-41`). A única barreira é um filtro de texto. Ele só recusa `OR` fora de parênteses (`supabase/functions/ask-crm/sql-guard.ts:65-91`) e só exige que apareça `user_id = '<id>'` depois de `WHERE`, `AND` ou `ON` (`supabase/functions/ask-crm/sql-guard.ts:94-97`, `supabase/functions/ask-crm/sql-guard.ts:131-139`). Uma condição do tipo `WHERE (1=1 AND user_id = '<id>' OR 1=1)` passa nas duas checagens e devolve as linhas de todos os usuários nas tabelas liberadas ao assistente; um `JOIN ... ON a.user_id = '<id>'` com a mesma tabela tem o mesmo efeito. Os testes do filtro cobrem `OR 1=1` solto e `UNION`, não essas formas (`supabase/functions/ask-crm/sql-guard_test.ts:36-58`). A mesma função já teve um incidente grave, corrigido 54 dias depois de detectado (`docs/incidents/2026-10-12-ask-crm-leitura-de-papeis.md:3-4`).
+- **"Pergunte ao CRM" (lido no código; não explorado em produção):** o SQL devolvido pela IA é executado com a chave de serviço (`supabase/functions/ask-crm/index.ts:149-156`), por uma função `SECURITY DEFINER` que não passa pela RLS (`supabase/migrations/20261209170000_unifica_execute_readonly_query.sql:37-41`). A única barreira é um filtro de texto. Ele só recusa `OR` fora de parênteses (`supabase/functions/ask-crm/sql-guard.ts:65-91`) e só exige que apareça `user_id = '<id>'` depois de `WHERE`, `AND` ou `ON` (`supabase/functions/ask-crm/sql-guard.ts:94-97`, `supabase/functions/ask-crm/sql-guard.ts:131-139`). Uma condição do tipo `WHERE (1=1 AND user_id = '<id>' OR 1=1)` passa nas duas checagens e devolveria as linhas de todos os usuários nas tabelas liberadas ao assistente (contatos, empresas, interações, negócios e tarefas). Também passam `NOT (1=2 AND user_id = '<id>')` e um `LEFT JOIN` cujo `ON` compara `companies.user_id`; com apelido de tabela o `JOIN` é recusado. As três formas foram executadas contra o filtro numa cópia local, sem tocar no banco. A função do banco tem filtros próprios (palavras proibidas, schemas do sistema, papéis), e nenhum deles confere o usuário. Os testes do filtro cobrem `OR 1=1` solto e `UNION`, não essas formas (`supabase/functions/ask-crm/sql-guard_test.ts:36-58`). A mesma função já teve um incidente grave, corrigido 54 dias depois de detectado (`docs/incidents/2026-10-12-ask-crm-leitura-de-papeis.md:3-4`).
 - **Varreduras do GitHub (ao vivo):** secret scanning desligado; code scanning não habilitado. A varredura de segredos do CI é um script próprio com escopo parcial (funções, `src` e scripts de migração); a configuração do gitleaks existe, mas nenhum job a executa.
 - **Credencial administrativa da produção em PR:** ver CI-1.
 - **Segredos de servidor no projeto do site:** ver INF-1.
@@ -30,7 +30,7 @@ banco estão no projeto do site, e as varreduras de segredo e de código do GitH
 - **Arquivos:** 3 buckets públicos; `whatsapp-audio` sem limite de tamanho nem lista de tipos; `documents` sem limite de tamanho (ao vivo). Link assinado com validade de 1 ano (`src/hooks/useWhatsAppImport.ts:72-81`); um envio sem a validação de conteúdo usada no resto (`src/hooks/useChavesPix.ts:158-160`).
 - **Páginas de incorporação:** o bloco `/embed` do `vercel.json` usa um valor inválido de `X-Frame-Options` e `frame-ancestors *` (`vercel.json:27`, `vercel.json:44`): qualquer site pode embutir essas páginas.
 - **Filtros montados com texto do usuário:** 16 usos de `.or()` com valor interpolado (contagem estática).
-- **Dependências:** 4 alertas do Dependabot (3 médios, 1 baixo, em dependência de desenvolvimento ou transitiva) (ao vivo); `npm audit` no CI só reprova de "alto" para cima.
+- **Dependências:** 4 alertas do Dependabot (3 médios, 1 baixo, em dependência de desenvolvimento ou transitiva) (ao vivo); `npm audit` no CI só reprova de "alto" para cima, e o Dependency Review deixou de rodar enquanto o repositório for privado (PR #1041, mergeada em 25/12).
 - **A favor:** HSTS, CSP e demais cabeçalhos conferidos na resposta de produção; CORS por lista (`supabase/functions/_shared/auth.ts:74-94`); SSRF (`supabase/functions/_shared/safe-http.ts:1`); 2 usos de HTML bruto, os dois passando pelo sanitizador (`src/lib/sanitize.ts:1`); validação de arquivo pelo conteúdo (`src/lib/fileValidation.ts:1`); 0 função privilegiada sem `search_path`; RLS em 100% das tabelas.
 
 **Gaps para 10/10.** Nenhuma leitura com chave de serviço guiada por texto · nenhum segredo fora de
@@ -47,7 +47,7 @@ devolvido · teste de segurança recorrente com registro.
 - Esforço: M (P para a contenção).
 - Tipo: código + migration (DDL em produção: precisa do ok do dono).
 - Arquivos: `supabase/functions/ask-crm/index.ts`; `supabase/functions/ask-crm/sql-guard.ts`; `supabase/functions/ask-crm/sql-guard_test.ts`; migration nova.
-- Descrição técnica: contenção imediata: desligar a função por chave, ou restringir a administradores, até a correção. Correção: criar o client com o token do usuário (não com a chave de serviço) e executar o SQL por uma função `SECURITY INVOKER`, em transação somente leitura e com tempo limite curto, para que a RLS decida o que cada um vê. O filtro de texto continua como segunda barreira, não como a única. Acrescentar ao teste do filtro as duas formas descritas nas evidências.
+- Descrição técnica: contenção imediata: desligar a função por chave, ou restringir a administradores, até a correção. Correção: criar o client com o token do usuário (não com a chave de serviço) e executar o SQL por uma função `SECURITY INVOKER`, em transação somente leitura e com tempo limite curto, para que a RLS decida o que cada um vê. O filtro de texto continua como segunda barreira, não como a única. Acrescentar ao teste do filtro as três formas descritas nas evidências.
 - Critério de aceite: com dois usuários de teste, uma consulta com `(... OR 1=1)` executada como A devolve só linhas de A; a função não cria client com a chave de serviço; os casos novos no teste do filtro passam.
 
 **[🔴 P0] [SEGURANÇA] SEG-2 — Ligar as varreduras de segredo e de código**
@@ -253,10 +253,10 @@ qualquer entrada.
 - CNPJ validado só por tamanho máximo (`src/components/forms/company/CompanyFormSchema.ts:60`); e-mail da empresa sem validação de formato (`src/components/forms/company/CompanyFormSchema.ts:53`); CPF só por tamanho (`src/components/forms/contact-form/contactFormSchema.ts:14`). O campo com máscara só filtra dígitos (`src/components/ui/masked-input.tsx:113`). Não existe validador de dígito verificador no repositório (contagem estática).
 - Esquemas rigorosos já escritos e não usados pelos formulários (`src/domain/validationSchemas.ts:38-147`).
 - 6 formulários usam validação por esquema integrada ao formulário (contagem estática).
-- Efeito no dado (ao vivo): 505 CNPJs repetidos; o banco não tem CHECK de formato para CNPJ.
+- Efeito no dado (ao vivo): 433 CNPJs repetidos entre empresas ativas; o banco não tem CHECK de formato para CNPJ.
 - Funções (leitura das 122): 45 validam com Zod, 40 com validador próprio, 37 sem validação; limite de corpo em 86; uma função limita o corpo a 64 KB e aceita imagem de até 5 MB, o que a torna inutilizável para o caso real.
 - Banco (ao vivo): 567 CHECKs; `deals.status` com valores em dois idiomas no mesmo CHECK.
-- Saída da IA: 11 funções ainda fazem leitura direta do JSON devolvido pelo modelo; a PR #1038, aberta, migra para leitura segura.
+- Saída da IA: 12 funções leem com `JSON.parse` direto o que o modelo devolve (contagem estática); a PR #1038, aberta, trata 11 delas.
 - Filtros com texto do usuário interpolado em 16 lugares (contagem estática).
 - A favor: sanitização de HTML (`src/lib/sanitize.ts:1`); validação de arquivo pelo conteúdo (`src/lib/fileValidation.ts:1`); política de senha (`src/domain/validationSchemas.ts:19-27`).
 
@@ -296,7 +296,7 @@ sempre validada.
 - Impacto: resposta inesperada do modelo não derruba a função; busca com caractere especial não muda o filtro.
 - Esforço: P (PR #1038 aberta cobre a primeira parte).
 - Tipo: código.
-- Arquivos: as 11 funções de IA; os 16 pontos com `.or()`.
+- Arquivos: as 12 funções de IA; os 16 pontos com `.or()`.
 - Descrição técnica: concluir a PR #1038; utilitário único que escapa o valor antes de montar o filtro.
 - Critério de aceite: nenhuma leitura direta de JSON do modelo; teste de busca com vírgula, parênteses e aspas.
 
@@ -314,7 +314,7 @@ nunca foi datada.
 **Evidências.**
 - Fluxo de trabalho claro: branch própria com carimbo, uma tarefa por PR (`AGENTS.md:65`); lista do que fica com o dono (`AGENTS.md:69`).
 - Autoaprovação até a produção: o agente autor mergeia a própria PR (`AGENTS.md:68`), o merge publica (`AGENTS.md:23`), a proteção da `main` exige 0 aprovações (ao vivo), e não há `CODEOWNERS` nem modelo de PR (contagem estática). Outro documento exige 1 aprovação (`CONTRIBUTING.md:49`).
-- Atividade (ao vivo): 25 PRs abertas e 74 branches; 4 commits na `main` em 24/12, todos com o CI vermelho.
+- Atividade (ao vivo): 25 PRs abertas e 74 branches; os 5 últimos envios à `main` com CI concluído estão vermelhos.
 - Incidentes: 1 análise registrada (`docs/incidents/2026-10-12-ask-crm-leitura-de-papeis.md:3-4`), que mostra 54 dias entre detectar e corrigir, contra a meta de 4 horas do manual (`docs/RUNBOOK.md:313-320`). Sem análise: o esgotamento de conexões de 09 e 10/12 (`scripts/ci/banco-descartavel.sh:4-6`) e a produção pausada pela Vercel em 14/12 (NOVO-07).
 - Papéis que não existem no time aparecem como responsáveis (exemplo em `docs/HOTFIX_PROCEDURE.md:12`).
 - Revisão de segurança trimestral com as datas em branco (`docs/RUNBOOK.md:479-490`).

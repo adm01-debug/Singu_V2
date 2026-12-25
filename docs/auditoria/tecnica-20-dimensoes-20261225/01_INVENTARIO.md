@@ -68,7 +68,7 @@ Fonte: catálogo do Postgres (`pg_class`, `pg_policies`, `pg_proc`, `pg_trigger`
 
 | Tabela | Linhas | Observação |
 |---|---:|---|
-| `companies` | 59.842 | 51.698 com CNPJ; 505 CNPJs repetidos (1.014 linhas) |
+| `companies` | 59.842 | 51.698 com CNPJ; 433 CNPJs repetidos entre ativas (870 linhas), 505 contando excluídas (1.014 linhas) |
 | `customers` | 48.623 | 13.501 sem vendedor |
 | `contacts` | 25.180 | |
 | `whatsapp_messages` | 82.182 | |
@@ -105,8 +105,8 @@ verificado. Papéis: 2 administradores e 11 vendedores.
 |---|---|---|
 | Ambientes | **1: produção.** Não há homologação. Previews da Vercel existem por PR. O CI usa o banco de produção | Vercel, `supabase/config.toml:1`, workflows |
 | Domínios do front | `singu.gift.app.br`, `singu-v2.vercel.app` e os aliases da Vercel | Vercel |
-| Último deploy do front | 25/12/2026 03h10 (commit `fd6c929`), estado READY; página servida com `last-modified` de 03h41, depois do merge `a0d432e` | Vercel e resposta HTTP |
-| Frequência de deploy | vários por dia (4 commits na `main` só em 24/12) | GitHub e Vercel |
+| Último deploy do front | 25/12/2026 03h40 (commit `a0d432e`), estado READY | Vercel e resposta HTTP |
+| Frequência de deploy | vários por dia (5 commits na `main` em 24/12) | GitHub e Vercel |
 | Último deploy de Edge Functions | 24/12 14h05, manual (`workflow_dispatch`) | Actions |
 | Última migration registrada | versão `20261223184000` | ledger |
 | Proteção de acesso da Vercel | senha, SSO e lista de IP desligados; firewall sem configuração própria; Web Analytics desligado | Vercel |
@@ -128,8 +128,9 @@ verificado. Papéis: 2 administradores e 11 vendedores.
 
 ## 9. Estado do CI no momento da auditoria
 
-- O workflow `CI` falhou nos 4 últimos envios à `main` de 24/12 (`95ff461`, `73f86a6`, `367c519`,
-  `f32fbc5`). No envio de `95ff461` o job `build-and-test` levou cerca de 38 minutos e falhou no
+- O workflow `CI` falhou em 5 envios seguidos à `main`: `f32fbc5`, `367c519`, `73f86a6`, `95ff461`
+  (24/12) e `fd6c929` (25/12). O último com sucesso foi `2d5d712` (24/12, 05h40). O de `a0d432e`
+  ainda rodava no fechamento. No envio de `95ff461` o job `build-and-test` levou cerca de 38 minutos e falhou no
   passo "Run RLS matrix tests"; antes disso passaram typecheck, ESLint, `npm audit`, build, E2E e
   testes unitários com cobertura. Com a falha, os passos seguintes (cobertura de RLS, tamanho do
   bundle, Lighthouse) não rodaram.

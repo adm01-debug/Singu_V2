@@ -31,7 +31,7 @@ Performance (8).
 | Mexer em CI, workflows e segredos | CI-1 a CI-7, INF-1, INF-3, SEG-2, OPE-1 | regra do repositório: fica com o dono |
 | Trocar a chave de serviço e a senha do banco | INF-1, CI-1 | segredos; exige atualizar funções e CI no mesmo momento |
 | Gastar: recuperação a um ponto no tempo, armazenamento externo de backup, projeto de homologação, licença de segurança do GitHub, Sentry | DI-5, INF-2, SEG-2, OBS-1 | custo recorrente |
-| Mesclar os 505 CNPJs repetidos e definir qual cadastro prevalece | DI-1 | altera dado de cliente |
+| Mesclar os 433 CNPJs repetidos entre empresas ativas e definir qual cadastro prevalece | DI-1 | altera dado de cliente |
 | Prazo de guarda da trilha de auditoria e destino do schema `_dormant` | BD-2, ARQ-4 | apaga ou move dado |
 | Segundo fator obrigatório só para administrador ou para todos | AUT-1 | muda a rotina dos 18 usuários |
 | Quem aprova o quê antes de ir para a produção | PROC-1, CI-3 | muda a regra de merge sem aprovação |
@@ -52,6 +52,9 @@ notas:
 
 E duas confirmaram com sobra: o perfil editável (26 de 26 colunas com `UPDATE` para o usuário) e os
 testes dentro da produção (os blocos das fixtures aparecem no `pg_stat_statements`).
+
+E uma mudou de forma na conferência: o `JOIN` com apelido de tabela, apontado na leitura como forma de
+burlar o filtro do "Pergunte ao CRM", é recusado; com o nome completo da tabela, passa.
 
 ## 4. Consultas usadas como evidência
 
@@ -87,6 +90,7 @@ SELECT policyname, cmd, qual, with_check FROM pg_policies
 SELECT count(*) AS grupos, sum(n) AS linhas FROM (
   SELECT regexp_replace(cnpj, '\D', '', 'g') AS d, count(*) AS n
     FROM public.companies WHERE cnpj IS NOT NULL AND btrim(cnpj) <> ''
+     AND deleted_at IS NULL -- sem esta linha: 505 grupos, 1.014 linhas
    GROUP BY 1 HAVING count(*) > 1) t;
 
 -- Gatilhos que impedem apagar interações

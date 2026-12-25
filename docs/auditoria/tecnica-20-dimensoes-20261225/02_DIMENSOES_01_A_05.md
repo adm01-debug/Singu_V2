@@ -19,7 +19,7 @@ desproporcional ao time, e as decisões registradas não descrevem o sistema atu
 
 **Evidências.**
 - 162 rotas em `src/app/AppRoutes.tsx`; 157 páginas carregadas sob demanda em `src/app/lazyPages.tsx:1` (contagem estática).
-- 1.076 chamadas `supabase.from(` em 351 arquivos; 195 delas em 104 arquivos de páginas e componentes. O client do banco (`src/integrations/supabase/client.ts:12-24`) é importado por 438 arquivos (contagem estática).
+- 1.076 chamadas `supabase.from(` em 351 arquivos; 195 delas em 104 arquivos de páginas e componentes. O client do banco (`src/integrations/supabase/client.ts:12-22`) é importado por 438 arquivos (contagem estática).
 - `.dependency-cruiser.cjs` só tem as regras de ciclo e de arquivo órfão; não há regra de camada.
 - `src/hooks` tem 549 arquivos soltos na raiz da pasta (contagem estática).
 - A mesma regra em três camadas, com fórmulas diferentes: lead score no navegador (`src/hooks/useLeadScore.ts:41`), na função (`supabase/functions/lead-scorer/index.ts:38`) e em gatilho SQL (`supabase/migrations/20261207310000_recupera_triggers_producao.sql:37`).
@@ -82,18 +82,18 @@ são limpos em todos os caminhos de saída.
 - Cadastro restrito por domínio: gatilho `trg_valida_dominio_signup` ativo em `auth.users`; os 18 usuários são de 1 domínio; único provedor de identidade é e-mail (ao vivo). A tela de cadastro continua aberta (`src/pages/Auth.tsx:101`).
 - Senha: mínimo de 12 caracteres (`src/domain/validationSchemas.ts:19-27`).
 - Segundo fator: 1 usuário com fator verificado entre 18, havendo 2 administradores (ao vivo). A exigência vale só para administrador e é feita no navegador (`src/hooks/useMFAGuard.ts:75-77`, `src/hooks/useMFAGuard.ts:91-102`); nenhuma policy ou função do servidor exige nível `aal2`.
-- Sessão em `localStorage`, sem `flowType: 'pkce'` (`src/integrations/supabase/client.ts:12-24`).
+- Sessão em `localStorage`, sem `flowType: 'pkce'` (`src/integrations/supabase/client.ts:12-22`).
 - Bloqueio de tentativas de login guardado em `localStorage` (`src/lib/rateLimiter.ts:12-19`); a tabela `login_attempts` teve 0 registros em 7 dias (ao vivo). Limites do próprio Supabase Auth: NÃO AUDITÁVEL (arquivo 7).
 - Troca obrigatória de senha: a marca fica em `user_metadata`, que o próprio usuário pode editar (`src/hooks/useAuth.tsx:282-305`), e a função que a remove não confere se a senha mudou (`supabase/functions/clear-must-reset-flag/index.ts:56-62`).
 - Cache: a limpeza do cache de consultas acontece em um caminho (`src/hooks/useAuth.tsx:332`), mas o evento `SIGNED_OUT` não limpa (`src/hooks/useAuth.tsx:142-148`); 368 chaves de consulta não levam o id do usuário (contagem estática; exemplo em `src/components/crm/RelationshipKPIsDashboard.tsx:84`).
 - O `window.fetch` global é substituído para tentar renovar a sessão em 401 (`src/hooks/useAuth.tsx:192-232`).
 - Passkey: o registro não tem verificação no servidor (`src/hooks/useWebAuthn.ts:41-66`).
-- 46 funções com `verify_jwt = false`; 8 são anônimas por desenho e `health-aggregate` não tem autenticação no código (leitura das 122 funções).
-- O servidor MCP procura o token em texto puro na configuração e limita por token (`supabase/functions/mcp-server/index.ts:223`, `supabase/functions/mcp-server/index.ts:228-234`). A PR #1037, aberta, trata disso.
+- 46 funções com `verify_jwt = false`; 9 são públicas por desenho, entre elas `health-aggregate`, que só tem limite de requisições (leitura das 122 funções).
+- **Servidor MCP com autenticação quebrada (risco latente):** ele compara o token recebido com o campo `token` da configuração (`supabase/functions/mcp-server/index.ts:228-234`), mas o gatilho da tabela troca esse campo por `***`. Com uma conexão ativa cadastrada, o texto `***` serviria de token. Hoje não há o que explorar: `connection_configs` tem 0 linhas, e o gatilho chama a cifragem sem o schema `extensions`, então cadastrar uma conexão tende a falhar (ao vivo; a falha na gravação é relatada pela PR #1037 e não foi reproduzida aqui). A PR #1037, aberta, corrige as duas coisas.
 
 **Gaps para 10/10.** Segundo fator obrigatório para papéis sensíveis e cobrado no servidor ·
 sessão com PKCE · bloqueio de tentativa no servidor · marcas de segurança fora do alcance do
-usuário · troca de usuário sem resíduo em cache · token de integração guardado como hash.
+usuário · troca de usuário sem resíduo em cache · token de integração conferido contra o segredo real.
 
 **Caminho.** 6,0 → 7,5 (AUT-1 e AUT-2) → 8,5 (AUT-3 e AUT-4) → 10 (AUT-5, AUT-6 e configuração do Auth conferida no painel).
 
@@ -139,13 +139,13 @@ usuário · troca de usuário sem resíduo em cache · token de integração gua
 - Descrição técnica: retirar a opção até existir verificação no servidor; o segundo fator por aplicativo já cobre a necessidade.
 - Critério de aceite: nenhuma tela oferece passkey sem verificação no servidor.
 
-**[🟠 P1] [AUTENTICAÇÃO] AUT-6 — Token do servidor MCP guardado como hash**
-- Impacto: quem lê a tabela de conexões não obtém um token válido.
+**[🟠 P1] [AUTENTICAÇÃO] AUT-6 — Token do servidor MCP conferido no banco**
+- Impacto: quando a primeira conexão for cadastrada, só o token verdadeiro abre o servidor MCP.
 - Esforço: P (já existe PR aberta).
 - Tipo: código + migration.
 - Arquivos: `supabase/functions/mcp-server/index.ts`.
-- Descrição técnica: concluir a PR #1037 (token validado no banco, com hash) e limitar por IP antes de procurar o token.
-- Critério de aceite: nenhuma coluna guarda token em texto puro; teste de isolamento verde.
+- Descrição técnica: concluir a PR #1037 (token comparado dentro do banco com o segredo cifrado; vazio e `***` recusados) e limitar por IP antes de procurar o token. Não cadastrar conexão do MCP antes disso.
+- Critério de aceite: chamada com `***` recebe 401; cadastrar conexão funciona; teste de isolamento verde.
 
 ---
 
@@ -315,13 +315,13 @@ aplicado por pipeline · nenhum teste dentro da produção.
 typecheck estrito, cobertura com piso, `deno check` nas 122 funções, auditoria de dependências,
 orçamento de bundle e guardas sobre a própria esteira. A nota cai por quatro motivos: a esteira de
 PR executa código não revisado com credencial administrativa do banco de produção; não há portão
-entre o merge e a produção; a `main` ficou vermelha em 4 envios seguidos e o site continuou sendo
+entre o merge e a produção; a `main` ficou vermelha em 5 envios seguidos e o site continuou sendo
 publicado; e a entrega de funções e de banco é manual, sem aprovação formal nem versão fixa.
 
 **Evidências.**
 - Gates do job `build-and-test` em `.github/workflows/ci.yml`: varredura de segredos (linhas 25-38), depcruise, `deno test` e `deno check` (109-137), typecheck (198-206), ESLint com `--max-warnings=0` (208-217), `npm audit` (219-220), build, Playwright (228-252), Vitest com cobertura (264-265), matriz de RLS (267-278), tamanho de bundle (290-291), Lighthouse (293-295).
 - **Teste dentro da produção:** a matriz de RLS abre uma transação no banco de produção, aplica nela as migrations pendentes da PR com espera de lock de 90 s e roda 81 fixtures (`tests/rls/run.sh:115-143`), com as credenciais `PG*` do repositório (`.github/workflows/ci.yml:267-278`). O próprio código registra o incidente de disputa de conexão e de lock (`scripts/ci/banco-descartavel.sh:4-6`, `tests/rls/run.sh:172-173`). O substituto em banco descartável existe, mas é só informativo (`continue-on-error: true` em `.github/workflows/ci.yml:306`).
-- **`main` vermelha:** o CI falhou nos 4 envios de 24/12, no passo da matriz de RLS, depois de cerca de 38 minutos (API do Actions). A Vercel publicou em produção mesmo assim: o deploy é disparado pelo merge, não pelo CI (`AGENTS.md:23`).
+- **`main` vermelha:** o CI falhou em 5 envios seguidos, de `f32fbc5` (24/12) a `fd6c929` (25/12). Em `73f86a6` a falha foi no E2E; em `95ff461` e `fd6c929`, na matriz de RLS (API do Actions). A Vercel publicou `73f86a6` e `fd6c929` em produção mesmo assim: o deploy é disparado pelo merge, não pelo CI (`AGENTS.md:23`).
 - Proteção da `main`: 1 check obrigatório, 0 aprovações (API). `AGENTS.md:68` manda o agente autor mergear a própria PR; `CONTRIBUTING.md:49` diz que toda PR precisa de 1 aprovação.
 - Deploy de funções: só manual, sem `environment`, sem `timeout`, com a CLI em `version: latest` (`.github/workflows/deploy-edge-functions.yml:90`). Última execução: 24/12 14h05.
 - Migrations: aplicadas à mão (`docs/RUNBOOK.md:110-114`); nenhum workflow aplica.
@@ -350,11 +350,11 @@ entrega.
 - Critério de aceite: busca por `secrets.PG` nos workflows só encontra jobs com condição de push, agenda ou disparo manual; matriz de RLS verde em 10 execuções seguidas no banco descartável; `pg_stat_statements` sem bloco `DO` de fixture novo em produção.
 
 **[🔴 P0] [CI/CD] CI-2 — `main` vermelha vira aviso, e a matriz de RLS volta a passar**
-- Impacto: o dono fica sabendo no mesmo dia que a esteira quebrou; hoje são 4 envios vermelhos em silêncio.
+- Impacto: o dono fica sabendo no mesmo dia que a esteira quebrou; hoje são 5 envios vermelhos em silêncio.
 - Esforço: P.
 - Tipo: config (CI: decisão do dono).
 - Arquivos: `.github/workflows/ci.yml`.
-- Descrição técnica: ler o resumo da falha do passo da matriz de RLS e corrigir a causa; passo final `if: failure() && github.ref == 'refs/heads/main'` que abre ou atualiza uma issue fixa e manda mensagem ao dono (e-mail pelo Resend ou WhatsApp pelo Zapp).
+- Descrição técnica: ler o resumo das falhas da matriz de RLS e do E2E e corrigir a causa; passo final `if: failure() && github.ref == 'refs/heads/main'` que abre ou atualiza uma issue fixa e manda mensagem ao dono (e-mail pelo Resend ou WhatsApp pelo Zapp).
 - Critério de aceite: falha proposital em branch de teste gera a issue e a mensagem; CI da `main` verde.
 
 **[🟠 P1] [CI/CD] CI-3 — Portão antes da produção**

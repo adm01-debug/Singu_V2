@@ -24,10 +24,10 @@ abertos em produção, e ninguém é avisado quando algo quebra.
    alterar qualquer coluna da própria linha, inclusive a que decide quais clientes ele enxerga.
    Detalhe em [Autorização, AZ-1](02_DIMENSOES_01_A_05.md).
 3. **Os testes de cada PR rodam dentro do banco de produção com credencial administrativa, e a
-   `main` ficou vermelha em 4 envios seguidos sem aviso a ninguém.** O deploy do site continua saindo
+   `main` ficou vermelha em 5 envios seguidos sem aviso a ninguém.** O deploy do site continua saindo
    mesmo com o CI vermelho. Detalhe em [CI/CD, CI-1 a CI-3](02_DIMENSOES_01_A_05.md).
 
-Logo atrás: 505 CNPJs duplicados no cadastro central (DI-1); nenhum aviso externo de queda e nenhum
+Logo atrás: 433 CNPJs repetidos entre empresas ativas do cadastro central (DI-1); nenhum aviso externo de queda e nenhum
 alerta entregue a uma pessoa (LOG-1); chave de serviço e senha do banco guardadas no projeto do site
 na Vercel, que não precisa delas (INF-1); varredura de segredos e de código desligadas no GitHub
 (SEG-2); só 1 dos 18 usuários com segundo fator verificado, havendo 2 administradores (AUT-1).
@@ -68,8 +68,8 @@ na ordem do roteiro. Nenhuma dimensão foi inventada para completar 22.
 
 - **Código:** repositório `adm01-debug/Singu_V2`, lido no commit `95ff461` (24/12/2026, 13h51 de
   Brasília). Durante a auditoria a `main` avançou até `a0d432e` (25/12, 03h40); a diferença são 4
-  arquivos de workflow e de documentação de CI, sem efeito nas citações de código. As 192 citações
-  `arquivo:linha` usadas como base foram conferidas por script (arquivo existe e tem a linha).
+  arquivos de workflow e de documentação de CI, sem efeito nas citações de código. As citações
+  `arquivo:linha` passaram pelo verificador do repositório (o arquivo existe e tem a linha).
 - **Banco:** produção, projeto Supabase `pgxfvjmuubtbowutlide`, lido em 25/12 entre 03h e 04h de
   Brasília pelo conector de banco, somente com `SELECT` em catálogo e contagens. As consultas estão
   no arquivo 7.

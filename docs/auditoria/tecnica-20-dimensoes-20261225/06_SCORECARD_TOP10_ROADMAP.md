@@ -59,7 +59,7 @@ Ordem: quanto risco de dado ou de segurança a ação fecha, dividido pelo traba
 | 4 | **CI-1 e CI-2** tirar a produção da esteira de PR e avisar quando a `main` quebra | uma PR não trava nem altera o banco real; o dono sabe no dia que o CI quebrou | M | sim: CI e segredos |
 | 5 | **LOG-1** sonda externa e alerta entregue ao dono | queda avisada em minutos | P | não |
 | 6 | **SEG-2** ligar as varreduras de segredo e de código do GitHub | segredo colado por engano é barrado no envio | P | sim: pode ter custo de licença |
-| 7 | **DI-1 e VAL-1** CNPJ único e com dígito validado | fim dos 505 cadastros repetidos e da entrada de novos | M | sim: mesclar dado e migration |
+| 7 | **DI-1 e VAL-1** CNPJ único e com dígito validado | fim dos 433 CNPJs repetidos entre ativas e da entrada de novos | M | sim: mesclar dado e migration |
 | 8 | **AUT-1** segundo fator de administrador cobrado no servidor | senha de administrador vazada não abre o sistema | M | sim: migration; decidir se vale para todos |
 | 9 | **BD-1** consultas lentas de empresas, contatos e tarefas | telas principais deixam de esperar de 1 a 2,5 s | M | sim: índice em produção |
 | 10 | **DI-5 e OPE-1** cópia externa, recuperação a um ponto no tempo e ensaio mensal | perda máxima de dado conhecida e provada | M | sim: custo |
@@ -97,7 +97,7 @@ Objetivo: tirar a produção do caminho dos testes, proteger o cadastro central 
 | SEG-1 (correção) | execução com o token do usuário e função `SECURITY INVOKER` |
 | CI-1, CI-3, CI-4, CI-5, CI-7 | CI fora da produção; portão antes do deploy; deploy de funções e migrations com aprovação |
 | DI-1, VAL-1 | mesclar duplicados; CNPJ único e validado |
-| AUT-1, AUT-3, AUT-4, AUT-6 | segundo fator no servidor; limpeza de cache; PKCE; token do MCP com hash |
+| AUT-1, AUT-3, AUT-4, AUT-6 | segundo fator no servidor; limpeza de cache; PKCE; token do MCP conferido no banco |
 | AZ-3, AZ-4 | revisar as 137 policies abertas; tarefas globais só por agendador ou administrador |
 | BD-1, BD-3 (duplicados), BD-4 | consultas lentas; índices duplicados; ledger igual ao repositório |
 | DI-5, OPE-1 | cópia externa, ponto no tempo e ensaio mensal |
@@ -129,9 +129,11 @@ Nota projetada ao fim da onda: cerca de 7,5.
 
 ### 🟢 Backlog (depois das 3 ondas)
 
-ARQ-1, ARQ-2, ARQ-3, ARQ-4 · AUT-5 · DI-6, DI-8 · DOC-2, DOC-3, DOC-4 · INF-4, INF-5 · LOG-4, LOG-5 ·
+ARQ-1, ARQ-2, ARQ-3, ARQ-4 · AUT-5 · CI-6 · DI-6, DI-8 · DOC-2, DOC-3, DOC-4 · INF-4, INF-5 · LOG-4, LOG-5 ·
 LN-4 · MAN-1, MAN-2, MAN-3, MAN-4 · OPE-4 · PERF-4 · QC-1, QC-2, QC-4 · SEG-7, SEG-8 · TST-5 ·
 TIP-2, TIP-3, TIP-4 · VAL-4 · PROC-4, PROC-5.
+
+AZ-2, BD-5 e PERF-1 não aparecem nas ondas porque são a mesma ação que SEG-1, DI-4 e BD-1.
 
 Chegar a 10 em qualquer dimensão pede, além das ações, prova no tempo: três meses de ensaio de
 restauração com evidência, um trimestre de metas medidas, `main` verde com entrega rastreável.
@@ -143,7 +145,7 @@ em tipagem, lint, RLS e cabeçalhos de segurança, e com as regras que o dono de
 implementadas no lugar certo. O que segura a nota na metade não é falta de recurso, é falta de
 fechamento: um caminho de leitura que ignora a proteção por usuário, um vínculo de carteira que o
 próprio vendedor pode trocar, testes que rodam dentro do banco real com credencial administrativa,
-uma esteira vermelha que não avisa ninguém, um cadastro central com 505 CNPJs repetidos e nenhuma
+uma esteira vermelha que não avisa ninguém, um cadastro central com 433 CNPJs repetidos e nenhuma
 sonda que diga quando o sistema caiu. Quase tudo isso se resolve com mudanças pequenas e bem
 delimitadas: a primeira onda cabe em 1 a 3 dias e fecha os riscos abertos. Com as três ondas
 concluídas, a estimativa é chegar perto de 7,5; passar disso depende de reduzir o tamanho do sistema
