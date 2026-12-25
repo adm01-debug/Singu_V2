@@ -1934,6 +1934,28 @@
       "reason": "Etapa de IA do ligar-leads: para os leads do Bitrix ainda sem contato e sem empresa, o Claude Haiku (Batch API, teto de custo) lê os dados e trechos das atividades e extrai empresa/CNPJ/domínio/pessoa; as regras conferem contra o texto e casam com o Singu (CNPJ, domínio, nome único com segunda pista), e a empresa nova só nasce por CNPJ da Receita. Só simulação: gera o plano.jsonl que o ligar_leads_bitrix.py --aplicar grava depois da conferência do dono. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-revisao-carregar-fila",
+      "kind": "legacy",
+      "files": [
+        "scripts/revisao/carregar_fila_revisao.py",
+        "scripts/revisao/test_carregar_fila_revisao.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/revisao/carregar_fila_revisao.py",
+        "--fonte",
+        "<ligar-leads|ia-leads|criar-empresas|candidatos-whaticket|jsonl>",
+        "--entrada",
+        "<pasta>",
+        "--saida",
+        "<pasta>"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Carrega na fila de revisão (public.fila_revisao) os casos duvidosos que as simulações de leads do Bitrix e das conversas do WhaTicket deixaram para revisão, com chave estável e INSERT idempotente. Simulação por padrão (escreve o SQL e o resumo); --aplicar grava no banco de FILA_REVISAO_DB_URL e recusa a produção sem --confirmo-producao e o ok do dono. Aprovar na tela não grava em contatos/empresas. O dispatcher não executa esta operação."
+    },
+    {
       "id": "manual-bitrix-importar-atividades",
       "kind": "legacy",
       "files": [
