@@ -1,4 +1,4 @@
-import { Database, Calendar, UserCheck } from 'lucide-react';
+import { Database, ExternalLink, Calendar } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { Contact } from '@/hooks/useContactDetail';
@@ -49,40 +49,44 @@ export function ExtraDataCard({ contact }: Props) {
   );
 }
 
-export function ContactOwnerCard({ contact }: Props) {
+export function BitrixIntegrationCard({ contact }: Props) {
   const raw = contact as Record<string, unknown>;
-  const ownerId = raw.assigned_by_id as number | null;
-  const ownerName = (raw.assigned_by_name as string | null) ?? null;
-  const legacyCreatedAt = raw.bitrix_created_at as string | null;
+  const bitrixId = raw.bitrix_contact_id as number | null;
+  const bitrixCreatedAt = raw.bitrix_created_at as string | null;
+  const assignedById = raw.assigned_by_id as number | null;
 
-  if (!ownerId && !legacyCreatedAt) return null;
+  if (!bitrixId && !assignedById) return null;
 
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-sm">
-          <UserCheck className="h-4 w-4 text-primary" />
-          Responsável
+          <ExternalLink className="h-4 w-4 text-primary" />
+          Vínculo legado (Bitrix24)
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">Responsável pelo contato</span>
-          {ownerName
-            ? <span className="text-foreground font-medium">{ownerName}</span>
-            : ownerId
-              ? <span className="text-muted-foreground">Não identificado</span>
-              : <Badge variant="secondary">Sem responsável</Badge>}
+          <span className="text-muted-foreground">Vínculo com o Bitrix</span>
+          {bitrixId
+            ? <Badge variant="outline" className="tabular-nums">ID {bitrixId}</Badge>
+            : <Badge variant="secondary">Sem vínculo legado</Badge>}
         </div>
-        {legacyCreatedAt && (
+        {bitrixCreatedAt && (
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground flex items-center gap-1">
               <Calendar className="h-3 w-3" />
-              Data de origem do cadastro
+              Criado no Bitrix
             </span>
             <span className="text-foreground tabular-nums">
-              {new Date(legacyCreatedAt).toLocaleDateString('pt-BR')}
+              {new Date(bitrixCreatedAt).toLocaleDateString('pt-BR')}
             </span>
+          </div>
+        )}
+        {assignedById && (
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-muted-foreground">Atribuído por (ID)</span>
+            <Badge variant="outline" className="tabular-nums">{assignedById}</Badge>
           </div>
         )}
       </CardContent>
