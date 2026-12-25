@@ -79,6 +79,11 @@ export async function requireContactRows(page: Page): Promise<void> {
 }
 
 async function sementeJaExiste(page: Page): Promise<boolean> {
+  // Lista vazia = semente não existe, sem precisar procurar. Sem este corte a
+  // função esperava 10s por uma linha que nunca vem (a semente é justamente o
+  // que falta) e, somado às demais esperas, estourava o timeout de 90s do spec
+  // contato-carnegie.spec.ts.
+  if (await page.locator('tbody tr').first().isVisible().catch(() => false) === false) return false;
   // A semente tem nome fixo, então basta procurá-la na própria tela: se o
   // texto aparece na lista, ela já foi criada em alguma run anterior.
   const busca = page.getByPlaceholder('Buscar...').first();
@@ -90,7 +95,10 @@ async function sementeJaExiste(page: Page): Promise<boolean> {
     .waitFor({ state: 'visible', timeout: 10_000 })
     .then(() => true)
     .catch(() => false);
-  await busca.fill('');
+  // Devolve a lista ao estado original: a semente e criada logo depois e o
+  // filtro "Contato E2E" poderia esconder o botao de novo contato em telas
+  // onde a busca fica visivel.
+  await busca.fill('').catch(() => undefined);
   return achou;
 }
 
