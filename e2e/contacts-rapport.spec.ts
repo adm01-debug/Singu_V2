@@ -81,6 +81,7 @@ test.describe('Contacts Rapport & Intelligence', () => {
     await page.waitForLoadState('networkidle');
     console.log('DBG url=', page.url());
     console.log('DBG h1=', await page.locator('h1,h2').allTextContents());
+    console.log('DBG main=', (await page.locator('main').first().innerText().catch(() => 'NO MAIN')).slice(0, 600));
     await expect(page.getByText(/Ficha 360/).first()).toBeVisible({ timeout: 15_000 });
 
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
