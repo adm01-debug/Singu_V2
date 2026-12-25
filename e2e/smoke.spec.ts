@@ -15,7 +15,7 @@
  *   E2E_USER_PASS
  */
 import { test, expect } from '@playwright/test';
-import { loginWithTestUser, readSessionToken, requireWritableEnvironment } from './support/auth';
+import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
 import { arquivarContatoDeJornada, idDoContatoPorNome } from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
@@ -42,8 +42,7 @@ test.describe('SINGU Smoke Tests', () => {
     await expect(dialogo).toBeHidden({ timeout: 20_000 });
     await expect(page.getByText(nome).first()).toBeVisible({ timeout: 15_000 });
     // Mesma regra das demais jornadas: o contato criado não fica ativo na conta.
-    const sessao = await readSessionToken();
-    const criado = await idDoContatoSmoke(sessao, nome).catch(() => null);
+    const criado = await idDoContatoPorNome(nome).catch(() => null);
     if (criado) await arquivarContatoDeJornada(criado);
   });
 
