@@ -26,7 +26,7 @@ export interface CnpjDuplicado {
 }
 
 /** Contagem de contatos com e sem vinculo com o Bitrix (view do banco). */
-export interface VinculoBitrix {
+export interface CoberturaVinculoLegado {
   total: number | null;
   com_vinculo: number | null;
   sem_vinculo: number | null;
@@ -100,16 +100,17 @@ export function useEmpresasIncompletas(limite = 300) {
   });
 }
 
-/** Le a view v_bitrix_coverage. A view pode nao existir em ambientes antigos:
- *  nesse caso o erro e exposto na aba em vez de virar "nenhum resultado". */
-export function useVinculoBitrix() {
+/** Le a view v_cobertura_vinculo_legado (substituta propria da v_bitrix_coverage).
+ *  A view pode nao existir em ambientes antigos: nesse caso o erro e exposto na aba
+ *  em vez de virar "nenhum resultado". */
+export function useCoberturaVinculoLegado() {
   return useQuery({
-    queryKey: ['qualidade-cadastral-vinculo-bitrix'],
+    queryKey: ['qualidade-cadastral-vinculo-legado'],
     // A view nao esta na tipagem gerada do Supabase e o builder nao aceita o nome
     // dinamico: a consulta passa pelo mesmo caminho externo das demais telas.
     queryFn: async () => {
-      const { data, error } = await queryExternalData<VinculoBitrix>({
-        table: 'v_bitrix_coverage',
+      const { data, error } = await queryExternalData<CoberturaVinculoLegado>({
+        table: 'v_cobertura_vinculo_legado',
         select: 'total,com_vinculo,sem_vinculo',
         auditAccess: false,
       });
