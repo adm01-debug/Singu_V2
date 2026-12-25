@@ -278,7 +278,7 @@ jobs:
 
       - name: Banco descartavel (stub + todas as migrations, sem rede)
         env:
-          IMAGEM_DESCARTAVEL: supabase/postgres:17.6.1.171
+          IMAGEM_DESCARTAVEL: supabase/postgres:17.12.0.012
         run: bash scripts/ci/banco-descartavel.sh singu-ci-descartavel
 
       - name: Matriz RLS no banco descartavel
