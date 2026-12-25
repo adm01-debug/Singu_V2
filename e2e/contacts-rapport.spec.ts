@@ -77,12 +77,11 @@ test.describe('Contacts Rapport & Intelligence', () => {
     // (Ficha360.tsx:532), rota /contatos/<id>/ficha-360 (AppRoutes.tsx:107).
     await page.goto(`${BASE}${href}/ficha-360`);
 
-    // Wait for Ficha 360 to load
-    await page.waitForLoadState('networkidle');
-    console.log('DBG url=', page.url());
-    console.log('DBG h1=', await page.locator('h1,h2').allTextContents());
-    console.log('DBG main=', (await page.locator('main').first().innerText().catch(() => 'NO MAIN')).slice(0, 600));
-    await expect(page.getByText(/Ficha 360/).first()).toBeVisible({ timeout: 15_000 });
+    // Wait for Ficha 360 to load. O PageHeader so imprime o titulo quando
+    // recebe `breadcrumbs` (PageHeader.tsx:64-97); nesta pagina ele nao e
+    // passado, entao "Ficha 360" nao existe como texto. A acao "Exportar PDF"
+    // e exclusiva desta rota (Ficha360.tsx:403) e serve de marcador.
+    await expect(page.getByRole('button', { name: /Exportar PDF/i })).toBeVisible({ timeout: 15_000 });
 
     // O botao de edicao do card "Rapport & Dados Pessoais" e um icone com
     // aria-label="Editar" (DadosPessoaisCard.tsx:262-263). O filtro por texto
