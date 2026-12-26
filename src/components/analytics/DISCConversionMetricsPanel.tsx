@@ -1,6 +1,6 @@
 import { BarChart3, Trophy } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { useDISCConversionMetrics } from '@/hooks/useDISCConversionMetrics';
@@ -17,13 +17,22 @@ const DISC_COLORS: Record<string, string> = {
 };
 
 export function DISCConversionMetricsPanel() {
-  const { metrics, loading, bestProfile, overallConversionRate } = useDISCConversionMetrics();
+  const { metrics, loading, isError, bestProfile, overallConversionRate, refetch } = useDISCConversionMetrics();
   const { runRFMAnalyzer, loading: actionLoading } = useEdgeFunctionActions();
 
-  if (loading) return null;
+  if (loading) return <Skeleton className="h-40 rounded-lg" />;
 
-  // A tabela disc_conversion_metrics nunca é escrita por ninguém: sem dado
-  // agregado a tela precisa dizer onde o DISC aparece de verdade.
+  if (isError) {
+    return (
+      <Card>
+        <CardContent className="space-y-2 py-4 text-center">
+          <p className="text-sm text-muted-foreground">Não foi possível calcular a conversão por perfil DISC.</p>
+          <Button variant="outline" size="sm" onClick={() => refetch()}>Tentar novamente</Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   if (metrics.length === 0) {
     return (
       <DISCSemDados
@@ -47,51 +56,45 @@ export function DISCConversionMetricsPanel() {
         </div>
       </CardHeader>
       <CardContent>
-        {metrics.length > 0 ? (
-          <div className="space-y-3">
-            {/* Overall */}
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Taxa geral de conversão</span>
-              <span className="font-bold text-foreground">{overallConversionRate}%</span>
-            </div>
-
-            {/* Best profile */}
-            {bestProfile && (
-              <div className="flex items-center gap-2 rounded-lg border bg-success/5 p-2">
-                <Trophy className="h-4 w-4 text-success" />
-                <span className="text-xs text-foreground">
-                  Melhor perfil: <strong className={DISC_COLORS[bestProfile.disc_profile]}>{bestProfile.disc_profile}</strong>
-                  {bestProfile.blend_profile && ` (${bestProfile.blend_profile})`}
-                  — {Number(bestProfile.conversion_rate || 0).toFixed(0)}% conversão
-                </span>
-              </div>
-            )}
-
-            {/* Per-profile breakdown */}
-            <div className="space-y-2">
-              {metrics.map(m => (
-                <div key={m.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className={cn('font-bold', DISC_COLORS[m.disc_profile])}>{m.disc_profile}</span>
-                      {m.blend_profile && <Badge variant="outline" className="text-[9px]">{m.blend_profile}</Badge>}
-                      <span className="text-muted-foreground">{m.total_contacts} contatos</span>
-                    </div>
-                    <span className="font-medium text-foreground">{Number(m.conversion_rate || 0).toFixed(0)}%</span>
-                  </div>
-                  <Progress value={Number(m.conversion_rate || 0)} className="h-1.5" />
-                  <div className="flex gap-3 text-[10px] text-muted-foreground">
-                    <span>✅ {m.converted_count} convertidos</span>
-                    <span>❌ {m.lost_count} perdidos</span>
-                    {m.average_sales_cycle_days && <span>⏱ {m.average_sales_cycle_days}d ciclo</span>}
-                  </div>
-                </div>
-              ))}
-            </div>
+        <div className="space-y-3">
+          {/* Overall */}
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">Taxa geral de conversão</span>
+            <span className="font-bold text-foreground">{overallConversionRate}%</span>
           </div>
-        ) : (
-          <p className="text-xs text-muted-foreground italic">Nenhum dado de conversão DISC</p>
-        )}
+
+          {/* Best profile */}
+          {bestProfile && (
+            <div className="flex items-center gap-2 rounded-lg border bg-success/5 p-2">
+              <Trophy className="h-4 w-4 text-success" />
+              <span className="text-xs text-foreground">
+                Melhor perfil: <strong className={DISC_COLORS[bestProfile.disc_profile]}>{bestProfile.disc_profile}</strong>
+                {' '}— {bestProfile.conversion_rate.toFixed(0)}% conversão
+              </span>
+            </div>
+          )}
+
+          {/* Per-profile breakdown */}
+          <div className="space-y-2">
+            {metrics.map(m => (
+              <div key={m.disc_profile} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-1.5">
+                    <span className={cn('font-bold', DISC_COLORS[m.disc_profile])}>{m.disc_profile}</span>
+                    <span className="text-muted-foreground">{m.total_contacts} contatos</span>
+                  </div>
+                  <span className="font-medium text-foreground">{m.conversion_rate.toFixed(0)}%</span>
+                </div>
+                <Progress value={m.conversion_rate} className="h-1.5" />
+                <div className="flex gap-3 text-[10px] text-muted-foreground">
+                  <span>✅ {m.converted_count} convertidos</span>
+                  <span>❌ {m.lost_count} perdidos</span>
+                  {m.average_sales_cycle_days !== null && <span>⏱ {m.average_sales_cycle_days}d ciclo</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </CardContent>
     </Card>
   );
