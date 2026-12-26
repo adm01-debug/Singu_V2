@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { isPreviewLocal } from "@/lib/logger";
+import { sanitizarUrl } from "@/lib/urlSegura";
 
 /**
  * Sinais de atrito de UX (rage click e busca sem resultado) gravados em error_logs.
@@ -59,7 +60,7 @@ export async function registrarSinalUx(
       severity: "info",
       message: `[UX] ${sinal}`,
       user_id: userId,
-      url: typeof window !== "undefined" ? window.location.pathname : null,
+      url: typeof window !== "undefined" ? sanitizarUrl(window.location.pathname) : null,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
       context: { sinal, ...dados, resolvido: false },
     }]);
