@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { useKeyboardShortcutsEnhanced } from './useKeyboardShortcutsEnhanced';
+import { useShortcutHandler } from './useShortcutHandler';
 
 /**
  * Ctrl/⌘+B sozinho é o atalho do sidebar (SIDEBAR_KEYBOARD_SHORTCUT,
@@ -58,5 +59,39 @@ describe('Contrato dos atalhos de criação rápida', () => {
     const empresa = result.current.shortcuts.find((s) => s.description === 'Nova empresa');
     expect(empresa).toBeDefined();
     expect(result.current.formatShortcut(empresa!)).toContain('⇧');
+  });
+});
+
+describe('Atalhos de lista não engolem a tecla quando ninguém trata', () => {
+  function ctrlA(alvo: EventTarget = window) {
+    const evento = new KeyboardEvent('keydown', { key: 'a', ctrlKey: true, bubbles: true, cancelable: true });
+    alvo.dispatchEvent(evento);
+    return evento;
+  }
+
+  it('sem lista na tela, Ctrl+A segue com o comportamento do navegador', () => {
+    renderHook(() => useKeyboardShortcutsEnhanced(), { wrapper });
+    expect(ctrlA().defaultPrevented).toBe(false);
+  });
+
+  it('com uma lista ouvindo, Ctrl+A seleciona os itens', () => {
+    const selecionar = vi.fn();
+    renderHook(() => { useKeyboardShortcutsEnhanced(); useShortcutHandler('select-all', selecionar); }, { wrapper });
+    expect(ctrlA().defaultPrevented).toBe(true);
+    expect(selecionar).toHaveBeenCalledTimes(1);
+  });
+
+  it('dentro de um campo de texto, Ctrl+A seleciona o texto', () => {
+    const selecionar = vi.fn();
+    renderHook(() => { useKeyboardShortcutsEnhanced(); useShortcutHandler('select-all', selecionar); }, { wrapper });
+    const campo = document.body.appendChild(document.createElement('input'));
+    expect(ctrlA(campo).defaultPrevented).toBe(false);
+    expect(selecionar).not.toHaveBeenCalled();
+    campo.remove();
+  });
+
+  it('quem devolve false não bloqueia a tecla', () => {
+    renderHook(() => { useKeyboardShortcutsEnhanced(); useShortcutHandler('select-all', () => false); }, { wrapper });
+    expect(ctrlA().defaultPrevented).toBe(false);
   });
 });
