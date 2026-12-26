@@ -8,7 +8,8 @@
 # Detecta: JWT literal (anon/service_role), token pessoal Supabase (sbp_),
 # chave sb_secret_, URL de Postgres com senha, atribuição literal de *_KEY /
 # service_role, AWS access key, bloco de chave privada, chaves Stripe/GitHub/
-# Slack e segredo de webhook (whsec_). Varre todo arquivo de texto (exceto
+# Slack, segredo de webhook (whsec_) e URL de webhook com token no caminho
+# (Bitrix24 e /rest|webhook|hooks/). Varre todo arquivo de texto (exceto
 # node_modules/.git). O valor achado é MASCARADO na saída.
 # Arquivos de teste (*_test.ts, *.test.ts, tests/) não são publicados e ficam
 # fora por padrão; LEAK_SCAN_INCLUDE_TESTS=1 os inclui.
@@ -46,6 +47,9 @@ PATTERNS=(
   'webhook-secret|whsec_[A-Za-z0-9]{24,}'
   'github-token|gh[pousr]_[A-Za-z0-9]{36,}'
   'slack-token|xox[baprs]-[A-Za-z0-9-]{10,}'
+  # credencial embutida na propria URL (webhooks de integracao)
+  'bitrix-webhook|bitrix24\.(com|com\.br|ru)/rest/[0-9]+/[A-Za-z0-9]{8,}'
+  'url-com-token|https://[A-Za-z0-9.-]+/(rest|webhook|hooks)/[A-Za-z0-9_/-]*[A-Za-z0-9]{16,}'
 )
 
 # Match literal que na documentacao e so placeholder (env.example, template de
