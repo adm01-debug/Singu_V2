@@ -1,7 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { requireWebhookSecret, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { integrationEnabled } from "../_shared/integration-flags.ts";
 
 import { jsonResponse, resolveInstanceOwner } from "./helpers.ts";
 import { dispatchEvent, EVENTOS_CONHECIDOS } from "./dispatch.ts";
@@ -22,12 +21,6 @@ Deno.serve(async (req) => {
   // Reject requests that don't carry the shared Evolution API secret
   const authCheck = await requireWebhookSecret(req, 'EVOLUTION_API_SECRET', 'apikey');
   if (authCheck) return authCheck;
-
-  // Kill switch: `integration.evolution` = false recusa eventos da Evolution sem gravar
-  // nada (503 para o provedor reenviar quando a integracao voltar).
-  if (!(await integrationEnabled("evolution"))) {
-    return jsonResponse({ error: "Integracao Evolution desligada por feature flag" }, 503);
-  }
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 5 * 1024 * 1024); // 5 MB — WhatsApp media payloads
   if (bodyError) return bodyError;
