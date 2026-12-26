@@ -153,7 +153,7 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
 
   return (
       <Form {...form}>
-        <form data-shortcut-save onSubmit={form.handleSubmit(handleSubmit)} className="flex flex-col max-h-[calc(90vh-2rem)]">
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="flex flex-col max-h-[calc(90vh-2rem)]">
         <div className="pb-4 mb-1 shrink-0 border-b border-border">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
