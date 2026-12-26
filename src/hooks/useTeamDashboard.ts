@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
+import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
+import { chamarRpcRelacionamento } from '@/lib/relacionamentoDb';
 import { useAuth } from './useAuth';
 
 export interface DealRow {
@@ -42,13 +44,46 @@ export function somarValor(lista: ReadonlyArray<Pick<DealRow, 'valor'>>): number
 export interface TeamMemberStats {
   id: string;
   name: string;
-  role: string;
-  contacts_count: number;
   interactions_this_month: number;
   deals_count: number;
   pipeline_value: number;
   won_deals_value: number;
-  is_on_vacation: boolean;
+}
+
+/**
+ * O que a RLS atual deixa cada papel ver:
+ * - `gestor` (papel manager): negócios e interações de todo mundo (policies `*_gestor_select`);
+ * - `admin-sem-gestor`: admin lê perfis e papéis, mas não a atividade dos outros;
+ * - `nenhum`: só os próprios dados, então não há painel de time.
+ */
+export type AcessoPainel = 'gestor' | 'admin-sem-gestor' | 'nenhum';
+
+export interface PainelDoTime {
+  acesso: AcessoPainel;
+  members: TeamMemberStats[];
+}
+
+const PAGINA = 1000;
+
+const colegasSchema = z.array(z.object({ id: z.string(), nome: z.string() }));
+
+/** O PostgREST corta cada resposta em 1000 linhas: sem paginar, o total sai menor sem erro. */
+async function lerTudo<T>(
+  pagina: (de: number, ate: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+): Promise<T[]> {
+  const linhas: T[] = [];
+  for (let de = 0; ; de += PAGINA) {
+    const { data, error } = await pagina(de, de + PAGINA - 1);
+    if (error) throw error;
+    linhas.push(...(data ?? []));
+    if ((data?.length ?? 0) < PAGINA) return linhas;
+  }
+}
+
+async function temPapel(userId: string, papel: 'admin' | 'manager'): Promise<boolean> {
+  const { data, error } = await supabase.rpc('has_role', { _user_id: userId, _role: papel });
+  if (error) throw error;
+  return !!data;
 }
 
 export function useTeamDashboard() {
@@ -56,76 +91,62 @@ export function useTeamDashboard() {
   return useQuery({
     queryKey: ['team-dashboard', user?.id],
     enabled: !!user,
-    queryFn: async () => {
-      if (!user) return { members: [] as TeamMemberStats[], isManager: false };
+    queryFn: async (): Promise<PainelDoTime> => {
+      if (!user) return { acesso: 'nenhum', members: [] };
 
-      const { data: allMembers } = await supabase
-        .from('sales_team_members')
-        .select('id, name, role, user_id, manager_id, vacation_end')
-        .order('name')
-        .limit(200);
+      const [isAdmin, isGestor] = await Promise.all([temPapel(user.id, 'admin'), temPapel(user.id, 'manager')]);
+      if (!isGestor) return { acesso: isAdmin ? 'admin-sem-gestor' : 'nenhum', members: [] };
 
-      if (!allMembers?.length) return { members: [] as TeamMemberStats[], isManager: false };
+      // A equipe são os perfis ativos. `profiles` só mostra o próprio perfil a quem não é admin,
+      // por isso os colegas vêm da RPC `fn_listar_colegas` (id e nome, sem o próprio chamador).
+      const [colegas, eu, papeis] = await Promise.all([
+        chamarRpcRelacionamento('fn_listar_colegas'),
+        supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
+        // Só admin lê os papéis dos outros.
+        isAdmin ? supabase.from('user_roles').select('user_id').limit(PAGINA) : Promise.resolve(null),
+      ]);
+      if (eu.error) throw eu.error;
+      if (papeis?.error) throw papeis.error;
 
-      const currentMember = allMembers.find(m => m.user_id === user.id);
-      if (!currentMember) return { members: [] as TeamMemberStats[], isManager: false };
+      const equipe = [...colegasSchema.parse(colegas ?? []), { id: user.id, nome: eu.data?.full_name || 'Sem nome' }]
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      const uids = equipe.map((m) => m.id);
 
-      // Check reports
-      let teamMembers = allMembers.filter(m => m.manager_id === currentMember.id || m.user_id === user.id);
-
-      if (teamMembers.length <= 1) {
-        // Check if admin
-        const { data: isAdmin } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
-        if (!isAdmin) return { members: [] as TeamMemberStats[], isManager: false };
-        teamMembers = allMembers;
-      }
-
-      // Enrich with counts — 3 batched queries total instead of 3N individual queries
       const monthAgo = new Date(); monthAgo.setMonth(monthAgo.getMonth() - 1);
-      const uids = teamMembers.map(m => m.user_id).filter((id): id is string => Boolean(id));
-
-      const [{ data: allContacts }, { data: allInteractions }, { data: allDeals }] = await Promise.all([
-        uids.length > 0 ? supabase.from('contacts').select('user_id').in('user_id', uids).limit(50000) : Promise.resolve({ data: [] }),
-        uids.length > 0 ? supabase.from('interactions').select('user_id').in('user_id', uids).gte('created_at', monthAgo.toISOString()).limit(50000) : Promise.resolve({ data: [] }),
-        // public.deals existe e está nos tipos gerados: as colunas são `valor` e `status`
-        // (text, com CHECK em aberto|negociando|proposta|ganho|perdido|arquivado). O `as never`
-        // antigo apagava a checagem de tipo e a query pedia `value, stage`, que não existem — o
-        // PostgREST devolvia 400 e o painel do time mostrava 0 negócios e R$ 0 para todo mundo.
-        uids.length > 0 ? supabase.from('deals').select('user_id, valor, status').in('user_id', uids).limit(5000) : Promise.resolve({ data: [] }),
+      const [interacoes, deals] = await Promise.all([
+        lerTudo<{ user_id: string | null }>((de, ate) => supabase.from('interactions').select('user_id')
+          .in('user_id', uids).gte('created_at', monthAgo.toISOString()).order('id').range(de, ate)),
+        lerTudo<DealRow>((de, ate) => supabase.from('deals').select('user_id, valor, status')
+          .in('user_id', uids).order('id').range(de, ate)),
       ]);
 
-      const contactCountMap = new Map<string, number>();
-      for (const r of allContacts || []) contactCountMap.set(r.user_id, (contactCountMap.get(r.user_id) || 0) + 1);
-
       const interactionCountMap = new Map<string, number>();
-      for (const r of allInteractions || []) interactionCountMap.set(r.user_id ?? '', (interactionCountMap.get(r.user_id ?? '') || 0) + 1);
+      for (const r of interacoes) interactionCountMap.set(r.user_id ?? '', (interactionCountMap.get(r.user_id ?? '') || 0) + 1);
 
       const dealsByUid = new Map<string, DealRow[]>();
-      for (const d of (allDeals as DealRow[] | null) ?? []) {
+      for (const d of deals) {
         const list = dealsByUid.get(d.user_id) || [];
         list.push(d);
         dealsByUid.set(d.user_id, list);
       }
 
-      const enriched = teamMembers.map((m) => {
-        const uid = m.user_id;
-        const isOnVacation = !!(m.vacation_end && new Date(m.vacation_end) > new Date());
-        if (!uid) {
-          return { id: m.id, name: m.name, role: m.role || 'vendedor', contacts_count: 0, interactions_this_month: 0, deals_count: 0, pipeline_value: 0, won_deals_value: 0, is_on_vacation: isOnVacation };
-        }
-        const dealList = dealsByUid.get(uid) || [];
-        return {
-          id: m.id, name: m.name, role: m.role || 'vendedor',
-          contacts_count: contactCountMap.get(uid) || 0,
-          interactions_this_month: interactionCountMap.get(uid) || 0,
-          deals_count: dealList.length,
-          pipeline_value: somarValor(dealList.filter(emAberto)),
-          won_deals_value: somarValor(dealList.filter(ganho)),
-          is_on_vacation: isOnVacation,
-        };
-      });
+      // Com os papéis em mãos, conta sem papel e sem nenhuma atividade não faz parte do time.
+      const comPapel = papeis ? new Set((papeis.data ?? []).map((p) => p.user_id)) : null;
+      const members = equipe
+        .filter((m) => !comPapel || comPapel.has(m.id) || interactionCountMap.has(m.id) || dealsByUid.has(m.id))
+        .map((m) => {
+          const dealList = dealsByUid.get(m.id) || [];
+          return {
+            id: m.id,
+            name: m.nome,
+            interactions_this_month: interactionCountMap.get(m.id) || 0,
+            deals_count: dealList.length,
+            pipeline_value: somarValor(dealList.filter(emAberto)),
+            won_deals_value: somarValor(dealList.filter(ganho)),
+          };
+        });
 
-      return { members: enriched, isManager: true };
+      return { acesso: 'gestor', members };
     },
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: false,

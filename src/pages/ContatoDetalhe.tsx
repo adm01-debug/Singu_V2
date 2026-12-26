@@ -10,6 +10,7 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { CarnegieQuickAccess } from '@/components/carnegie/CarnegieQuickAccess';
 import type { Contact as ContatoDominio } from '@/types';
+import { PersonalProfileSection } from '@/components/contact-detail/data-tab/PersonalProfileSection';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { formatContactName } from '@/lib/formatters';
 import { PageHeader } from '@/components/navigation/PageHeader';
@@ -352,6 +353,7 @@ const ContatoDetalhe = () => {
           <TabsContent value="dados">
             <DashboardErrorBoundary sectionName="Dados">
               <div className="space-y-4">
+                <PersonalProfileSection contact={contact} onSaveProfile={updateContact} />
                 <ContactDataTab contact={contact} />
                 <PeopleIntelTimeline contactId={contact.id} />
                 <CustomFieldsDisplay entityType="contact" entityId={contact.id} />

@@ -240,6 +240,31 @@ class MidiaCompleta(unittest.TestCase):
             self.assertTrue((Path(d) / "relatorio_midia.md").exists())
             self.assertEqual(md.descobrir(), 0)  # rodar de novo não duplica
 
+    def test_expirada_sem_rede_e_vizinhas_numa_chamada(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as destino:
+            M, abrir = self.montar(d)
+            pedidos = []
+
+            def abrir_contando(metodo, url, headers=None, timeout=120):
+                pedidos.append(url)
+                return abrir(metodo, url, headers, timeout)
+            md = M.Midia(Path(d), Path(destino), abrir=abrir_contando, paralelo=1)
+            md.descobrir()
+            md.sql("update anexos set status = 'expirada', url = 'https://gcs/ok1?Expires=1' where msg_id = 'ok1'")
+            md.baixar_pendentes()
+            self.assertFalse([u for u in pedidos if "Expires=1" in u])  # URL vencida não vai para a rede
+            chamadas = []
+
+            class ApiFalsa:
+                def get(self, caminho, params):
+                    chamadas.append(params["aroundMessageId"])
+                    return {"messages": [{"id": "ok1", "mediaUrl": "https://gcs/ok1?Expires=9999999999"},
+                                         {"id": "venc", "mediaUrl": "https://gcs/venc-novo?Expires=9999999999"}]}
+            self.assertEqual(md.renovar(ApiFalsa()), 2)
+            self.assertEqual(len(chamadas), 1)  # as duas renovadas pela mesma resposta
+            md.baixar_pendentes()
+            self.assertEqual(md.sql("select msg_id from anexos where status = 'ok' order by 1"), [('ok1',), ('venc',)])
+
     def test_para_sem_espaco(self):
         with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as destino:
             M, abrir = self.montar(d)

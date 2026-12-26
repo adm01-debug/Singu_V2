@@ -168,6 +168,13 @@ def planejar_empresas(p: Plano, emps, reqs_por_emp, s, args) -> dict[int, str]:
         for col, (rq, uf, pos) in CAMPOS_FISCAIS.items():
             novo, origem = valor_fiscal(e, principal, col, rq, uf)
             res = R.divergencia(r[pos], novo, col)
+            if col == "cnpj" and res == "preenche":
+                # Em 08-09/12 este preenchimento repetiu 213 CNPJs que já estavam em outra ficha viva.
+                if idx_cnpj.get(R.digitos(novo), set()) - {sid}:
+                    res = "não preenche: CNPJ já em outra empresa"
+                    p.anota("empresa", sid, bid, col, res, "fiscal")
+                else:
+                    idx_cnpj[R.digitos(novo)].add(sid)
             p.cont["fiscal:campos"][f"{col}|{res}"] += 1
             if res == "preenche":
                 p.cont["fiscal:origem"][f"{col}|{origem}"] += 1

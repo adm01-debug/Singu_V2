@@ -51,7 +51,8 @@
       "kind": "legacy",
       "files": [
         "scripts/ci/banco-descartavel.sh",
-        "scripts/ci/psql-descartavel/psql"
+        "scripts/ci/psql-descartavel/psql",
+        "scripts/ci/cobertura-rls-descartavel.sh"
       ],
       "manual": [
         "bash",
@@ -60,7 +61,7 @@
       "triggers": [
         "manual"
       ],
-      "reason": "job rls-descartavel do ci.yml monta o PostgreSQL efemero sem rede e roda a matriz RLS nele; dispatcher local nao faz parte do motor de automacao"
+      "reason": "job rls-descartavel do ci.yml monta o PostgreSQL efemero sem rede e roda a matriz RLS e a cobertura de RLS nele; dispatcher local nao faz parte do motor de automacao"
     },
     {
       "id": "core",
