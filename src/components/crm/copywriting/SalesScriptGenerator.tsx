@@ -4,7 +4,7 @@
  import { Label } from '@/components/ui/label';
  import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
  import { Badge } from '@/components/ui/badge';
- import { Wand2, UserCheck, ShieldAlert, Zap, Copy as CopyIcon, Check } from 'lucide-react';
+ import { Wand2, UserCheck, ShieldAlert, Copy as CopyIcon, Check } from 'lucide-react';
  import { toast } from 'sonner';
  
  export const SalesScriptGenerator = () => {
@@ -14,13 +14,10 @@
    const [trigger, setTrigger] = useState('none');
    const [objectionType, setObjectionType] = useState('price');
    const [channel, setChannel] = useState('whatsapp');
-   const [isGenerating, setIsGenerating] = useState(false);
    const [script, setScript] = useState('');
    const [copied, setCopied] = useState(false);
  
    const generateScript = () => {
-     setIsGenerating(true);
-       setTimeout(() => {
          let content = "";
          const vakPrefix = {
            visual: "Veja bem",
@@ -43,8 +40,8 @@
            if (stage === 'objection') {
              const objectionScripts = {
                price: `\n\n[TRATAMENTO DE OBJEÇÃO - PREÇO]: Entendo perfeitamente sua preocupação com o investimento. No entanto, se olharmos para o custo de inação, ${vakPrefix} que o prejuízo pode ser maior que o aporte inicial.`,
-               time: `\n\n[TRATAMENTO DE OBJEÇÃO - TEMPO]: Comprendo que sua agenda está lotada. Justamente por isso, nossa solução foi desenhada para automatizar tarefas que hoje consomem 40% do seu dia. ${vakPrefix} o tempo que você recuperará.`,
-               trust: `\n\n[TRATAMENTO DE OBJEÇÃO - CONFIANÇA]: É natural ter cautela com novas tecnologias. ${vakPrefix}: temos mais de 500 clientes enterprise e 98% de retenção. Nossa implementação é acompanhada por especialistas.`,
+               time: `\n\n[TRATAMENTO DE OBJEÇÃO - TEMPO]: Comprendo que sua agenda está lotada. Justamente por isso, nossa solução foi desenhada para automatizar tarefas que hoje consomem [X]% do seu dia. ${vakPrefix} o tempo que você recuperará.`,
+               trust: `\n\n[TRATAMENTO DE OBJEÇÃO - CONFIANÇA]: É natural ter cautela com novas tecnologias. ${vakPrefix}: temos [N] clientes e [X]% de retenção. Nossa implementação é acompanhada por especialistas.`,
                authority: `\n\n[TRATAMENTO DE OBJEÇÃO - AUTORIDADE]: Entendo que precise validar com outros decisores. ${vakPrefix}: preparei este sumário executivo com foco em ROI para facilitar essa apresentação interna.`
              };
              content += objectionScripts[objectionType as keyof typeof objectionScripts] || objectionScripts.price;
@@ -57,8 +54,6 @@
           }
        
        setScript(content);
-       setIsGenerating(false);
-     }, 800);
    };
  
    const handleCopy = async () => {
@@ -169,23 +164,14 @@
                     <SelectItem value="none">Nenhum</SelectItem>
                     <SelectItem value="novelty">Novidade</SelectItem>
                     <SelectItem value="exclusivity">Exclusividade</SelectItem>
-                    <SelectItem value="authority">Autoridade</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
  
-           <Button 
-             className="w-full gap-2 mt-4" 
-             onClick={generateScript}
-             disabled={isGenerating}
-           >
-             {isGenerating ? (
-               <Zap className="w-4 h-4 animate-pulse" />
-             ) : (
-               <Wand2 className="w-4 h-4" />
-             )}
-             Gerar Script de Alta Conversão
+           <Button className="w-full gap-2 mt-4" onClick={generateScript}>
+             <Wand2 className="w-4 h-4" />
+             Montar script
            </Button>
          </CardContent>
        </Card>
@@ -199,7 +185,7 @@
            )}
          </div>
          <CardHeader>
-           <CardTitle className="text-lg">Script Gerado</CardTitle>
+           <CardTitle className="text-lg">Modelo de script</CardTitle>
          </CardHeader>
          <CardContent>
            {script ? (
@@ -208,17 +194,13 @@
                  {script}
                </div>
                <div className="flex flex-wrap gap-2">
-                 <Badge variant="outline" className="text-blue-600 bg-blue-50 border-blue-200">
-                   <ShieldAlert className="w-3 h-3 mr-1" /> Gatilho: Autoridade
-                 </Badge>
-                 <Badge variant="outline" className="text-amber-600 bg-amber-50 border-amber-200">
-                   <Zap className="w-3 h-3 mr-1" /> Gatilho: Reciprocidade
-                 </Badge>
+                 {trigger !== 'none' && (
+                   <Badge variant="outline">
+                     <ShieldAlert className="w-3 h-3 mr-1" /> Gatilho: {trigger === 'novelty' ? 'Novidade' : 'Exclusividade'}
+                   </Badge>
+                 )}
                   <Badge variant="outline" className="text-purple-600 bg-purple-50 border-purple-200">
                     <UserCheck className="w-3 h-3 mr-1" /> Ajuste VAK: {vakPreference}
-                  </Badge>
-                  <Badge variant="outline" className="text-green-600 bg-green-50 border-green-200">
-                    <Check className="w-3 h-3 mr-1" /> Carnegie: Ativo
                   </Badge>
                 </div>
                 <div className="mt-4 p-3 bg-indigo-50 border border-indigo-100 rounded text-[11px] text-indigo-800 italic">
