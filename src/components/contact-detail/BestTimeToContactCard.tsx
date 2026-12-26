@@ -1,6 +1,7 @@
 import { Clock, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useContactTimeAnalysis } from '@/hooks/useContactTimeAnalysis';
 import { cn } from '@/lib/utils';
 
@@ -9,9 +10,9 @@ interface Props {
 }
 
 export function BestTimeToContactCard({ contactId }: Props) {
-  const { bestTimes, heatmapData, loading } = useContactTimeAnalysis(contactId);
+  const { bestTimes, heatmapData, loading, isError } = useContactTimeAnalysis(contactId);
 
-  if (loading) return null;
+  if (loading) return <Skeleton className="h-40 rounded-lg" />;
 
   return (
     <Card>
@@ -67,7 +68,9 @@ export function BestTimeToContactCard({ contactId }: Props) {
             </div>
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground italic">Sem dados de horário suficientes</p>
+          <p className="text-xs text-muted-foreground italic">
+            {isError ? 'Não foi possível carregar os horários de contato' : 'Sem dados de horário suficientes'}
+          </p>
         )}
       </CardContent>
     </Card>
