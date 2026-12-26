@@ -371,6 +371,8 @@ BEGIN
       v_faltam := v_faltam || jsonb_build_object('tabela', 'customers', 'coluna', 'vendedor_id', 'quantos', 1);
     END IF;
   END IF;
+  -- A pontuação é calculada na gravação e conta conversas e negócios: recalcula com cada coisa já no lugar.
+  UPDATE public.companies SET updated_at = now() WHERE id IN (f.empresa_fica_id, f.empresa_arquivada_id);
   UPDATE public.empresa_fusoes SET desfeita_em = now(), desfeita_por = auth.uid() WHERE id = f.id;
   RETURN jsonb_build_object('status', 'success', 'fusao_id', f.id, 'campos_devolvidos', (SELECT count(*) FROM jsonb_object_keys(v_volta)),
     'nao_devolvidos', v_faltam);

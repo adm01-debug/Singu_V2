@@ -576,6 +576,14 @@ BEGIN
 END;
 $function$;
 
+-- ── 8. sugestão de rapport só para contato que se enxerga ──
+-- A regra de dono da linha deixava qualquer usuário incluir sugestão, em nome próprio, para contato de outra
+-- carteira. Ler e alterar as próprias continua igual.
+DROP POLICY IF EXISTS "Users can manage their suggested rapport" ON public.suggested_rapport_intel;
+CREATE POLICY "Users can manage their suggested rapport" ON public.suggested_rapport_intel FOR ALL TO authenticated
+  USING ((SELECT auth.uid()) = user_id)
+  WITH CHECK ((SELECT auth.uid()) = user_id AND EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = suggested_rapport_intel.contact_id));
+
 RESET lock_timeout;
 
 -- DOWN MIGRATION (rollback manual; os papéis e vínculos gravados ficam nas tabelas)
@@ -590,6 +598,7 @@ RESET lock_timeout;
 -- validate_entity_relationship: recriar a partir da 20260712215719 (INVOKER, confere as duas pontas em toda alteração e
 --   desmarca o principal anterior).
 -- trg_normalizar_telefone_contact: recriar a partir da 20260306192439.
+-- "Users can manage their suggested rapport" (suggested_rapport_intel): recriar com WITH CHECK ((SELECT auth.uid()) = user_id).
 -- Regras de entity_relationships que esta migration retirou (texto de produção em 26/12/2026):
 --   DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;
 --   DROP POLICY IF EXISTS entity_relationships_criar ON public.entity_relationships;

@@ -42,112 +42,133 @@ SET LOCAL ROLE authenticated;
 INSERT INTO public.entity_relationships(id, from_type, from_id, to_type, to_id, role, created_by)
 VALUES (pg_temp.id('vinculo'), 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono'));
 RESET ROLE;
-SAVEPOINT inicio;
+-- Cada bloco se desfaz no fim (PV002): um caso não contamina o outro.
 
 -- A
 DO $a$
-DECLARE l jsonb; n integer; barrado boolean := false;
+DECLARE l jsonb; n integer; barrado boolean; autor text;
 BEGIN
-  PERFORM pg_temp.entrar('vendedor');
-  EXECUTE 'SET LOCAL ROLE authenticated';
-  SELECT count(*) INTO n FROM public.contacts WHERE id = pg_temp.id('contato');
-  IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo abriu a linha inteira do contato'; END IF;
-  SELECT (SELECT count(*) FROM public.suggested_rapport_intel WHERE contact_id = pg_temp.id('contato')) + (SELECT count(*) FROM public.cadastro_triagem WHERE contact_id = pg_temp.id('contato'))
-       + (SELECT count(*) FROM public.contact_phones WHERE contact_id = pg_temp.id('contato')) + (SELECT count(*) FROM public.contact_emails WHERE contact_id = pg_temp.id('contato')) INTO n;
-  IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo abriu % linha(s) de tabelas ligadas ao contato', n; END IF;
-  UPDATE public.suggested_rapport_intel SET value = 'trocado' WHERE contact_id = pg_temp.id('contato');
-  GET DIAGNOSTICS n = ROW_COUNT;
-  IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo deixou alterar a sugestão de rapport'; END IF;
   BEGIN
-    INSERT INTO public.suggested_rapport_intel(contact_id, user_id, type, value, source, status) VALUES (pg_temp.id('contato'), pg_temp.id('dono'), 'hobby', 'b', 'c', 'pending');
-  EXCEPTION WHEN insufficient_privilege THEN barrado := true;
+    PERFORM pg_temp.entrar('vendedor');
+    EXECUTE 'SET LOCAL ROLE authenticated';
+    SELECT count(*) INTO n FROM public.contacts WHERE id = pg_temp.id('contato');
+    IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo abriu a linha inteira do contato'; END IF;
+    SELECT (SELECT count(*) FROM public.suggested_rapport_intel WHERE contact_id = pg_temp.id('contato')) + (SELECT count(*) FROM public.cadastro_triagem WHERE contact_id = pg_temp.id('contato'))
+         + (SELECT count(*) FROM public.contact_phones WHERE contact_id = pg_temp.id('contato')) + (SELECT count(*) FROM public.contact_emails WHERE contact_id = pg_temp.id('contato')) INTO n;
+    IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo abriu % linha(s) de tabelas ligadas ao contato', n; END IF;
+    UPDATE public.suggested_rapport_intel SET value = 'trocado' WHERE contact_id = pg_temp.id('contato');
+    GET DIAGNOSTICS n = ROW_COUNT;
+    IF n <> 0 THEN RAISE EXCEPTION 'A: o vínculo deixou alterar a sugestão de rapport'; END IF;
+    FOREACH autor IN ARRAY ARRAY['dono', 'vendedor'] LOOP
+      barrado := false;
+      BEGIN
+        INSERT INTO public.suggested_rapport_intel(contact_id, user_id, type, value, source, status) VALUES (pg_temp.id('contato'), pg_temp.id(autor), 'hobby', 'b', 'c', 'pending');
+      EXCEPTION WHEN insufficient_privilege THEN barrado := true;
+      END;
+      IF NOT barrado THEN RAISE EXCEPTION 'A: incluiu sugestão de rapport, em nome de %, para contato que não enxerga', autor; END IF;
+    END LOOP;
+    SELECT count(*), max(to_jsonb(x)::text)::jsonb INTO n, l FROM public.empresa_contatos_vinculados(pg_temp.id('segunda')) x;
+    EXECUTE 'RESET ROLE';
+    IF n <> 1 OR l->>'nome' <> 'Ana Prova' OR l->>'cargo' <> 'Compradora' OR l->>'empresa' <> 'Prova Vinculo Principal'
+       OR l->>'telefone' <> '1433330000' OR l->>'email' <> 'ana@empresa.invalid' OR (l->>'abre_ficha')::boolean THEN
+      RAISE EXCEPTION 'A: campos comerciais errados: %', l;
+    END IF;
+    IF l::text ~ '11122233344|1980|pessoal|filhos|14988880000|gmail' OR (SELECT count(*) FROM jsonb_object_keys(l)) <> 10 THEN RAISE EXCEPTION 'A: saiu dado pessoal: %', l; END IF;
+    -- quem enxerga o contato continua podendo sugerir
+    PERFORM pg_temp.entrar('dono');
+    EXECUTE 'SET LOCAL ROLE authenticated';
+    INSERT INTO public.suggested_rapport_intel(contact_id, user_id, type, value, source, status) VALUES (pg_temp.id('contato'), pg_temp.id('dono'), 'hobby', 'xadrez', 'x', 'pending');
+    EXECUTE 'RESET ROLE';
+    -- quem não enxerga a segunda empresa não recebe nada
+    PERFORM pg_temp.entrar('convidado');
+    EXECUTE 'SET LOCAL ROLE authenticated';
+    SELECT count(*) INTO n FROM public.empresa_contatos_vinculados(pg_temp.id('segunda'));
+    EXECUTE 'RESET ROLE';
+    IF n <> 0 THEN RAISE EXCEPTION 'A: vendedor de outra carteira recebeu o contato'; END IF;
+    IF has_function_privilege('anon', 'public.empresa_contatos_vinculados(uuid)', 'EXECUTE') THEN RAISE EXCEPTION 'A: anon executa a função'; END IF;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
   END;
-  IF NOT barrado THEN RAISE EXCEPTION 'A: o vínculo deixou incluir sugestão de rapport'; END IF;
-  SELECT count(*), max(to_jsonb(x)::text)::jsonb INTO n, l FROM public.empresa_contatos_vinculados(pg_temp.id('segunda')) x;
-  EXECUTE 'RESET ROLE';
-  IF n <> 1 OR l->>'nome' <> 'Ana Prova' OR l->>'cargo' <> 'Compradora' OR l->>'empresa' <> 'Prova Vinculo Principal'
-     OR l->>'telefone' <> '1433330000' OR l->>'email' <> 'ana@empresa.invalid' OR (l->>'abre_ficha')::boolean THEN
-    RAISE EXCEPTION 'A: campos comerciais errados: %', l;
-  END IF;
-  IF l::text ~ '11122233344|1980|pessoal|filhos|14988880000|gmail' OR (SELECT count(*) FROM jsonb_object_keys(l)) <> 10 THEN RAISE EXCEPTION 'A: saiu dado pessoal: %', l; END IF;
-  -- quem não enxerga a segunda empresa não recebe nada
-  PERFORM pg_temp.entrar('convidado');
-  EXECUTE 'SET LOCAL ROLE authenticated';
-  SELECT count(*) INTO n FROM public.empresa_contatos_vinculados(pg_temp.id('segunda'));
-  EXECUTE 'RESET ROLE';
-  IF n <> 0 THEN RAISE EXCEPTION 'A: vendedor de outra carteira recebeu o contato'; END IF;
-  IF has_function_privilege('anon', 'public.empresa_contatos_vinculados(uuid)', 'EXECUTE') THEN RAISE EXCEPTION 'A: anon executa a função'; END IF;
 END $a$;
-ROLLBACK TO inicio;
 
 -- B
 DO $b$
 DECLARE q record; barrado boolean;
 BEGIN
-  INSERT INTO public.user_contacts_link(user_id, contact_id, permission, shared_by) VALUES (pg_temp.id('convidado'), pg_temp.id('contato'), 'view', pg_temp.id('dono'));
-  FOR q IN SELECT * FROM (VALUES ('vendedor', 'terceira'), ('vendedor', 'segunda'), ('convidado', 'do_convidado')) v(quem, empresa) LOOP
-    barrado := false;
-    PERFORM pg_temp.entrar(q.quem);
-    EXECUTE 'SET LOCAL ROLE authenticated';
-    BEGIN
-      INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
-      VALUES ('contact', md5('vinculo-contato')::uuid, 'company', md5('vinculo-' || q.empresa)::uuid, 'buyer', md5('vinculo-' || q.quem)::uuid);
-    EXCEPTION WHEN insufficient_privilege OR raise_exception THEN barrado := true;
-    END;
-    EXECUTE 'RESET ROLE';
-    IF NOT barrado THEN RAISE EXCEPTION 'B: % criou vínculo próprio sem acesso próprio ao contato', q.quem; END IF;
-  END LOOP;
+  BEGIN
+    INSERT INTO public.user_contacts_link(user_id, contact_id, permission, shared_by) VALUES (pg_temp.id('convidado'), pg_temp.id('contato'), 'view', pg_temp.id('dono'));
+    FOR q IN SELECT * FROM (VALUES ('vendedor', 'terceira'), ('vendedor', 'segunda'), ('convidado', 'do_convidado')) v(quem, empresa) LOOP
+      barrado := false;
+      PERFORM pg_temp.entrar(q.quem);
+      EXECUTE 'SET LOCAL ROLE authenticated';
+      BEGIN
+        INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
+        VALUES ('contact', md5('vinculo-contato')::uuid, 'company', md5('vinculo-' || q.empresa)::uuid, 'buyer', md5('vinculo-' || q.quem)::uuid);
+      EXCEPTION WHEN insufficient_privilege OR raise_exception THEN barrado := true;
+      END;
+      EXECUTE 'RESET ROLE';
+      IF NOT barrado THEN RAISE EXCEPTION 'B: % criou vínculo próprio sem acesso próprio ao contato', q.quem; END IF;
+    END LOOP;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
+  END;
 END $b$;
-ROLLBACK TO inicio;
 
 -- C (encerram: o dono, mesmo sem enxergar a outra empresa; e o admin, que não lê contacts)
 DO $c$
 DECLARE quem text; n integer;
 BEGIN
-  INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
-  VALUES ('contact', pg_temp.id('contato'), 'company', pg_temp.id('terceira'), 'buyer', pg_temp.id('admin'));
-  FOREACH quem IN ARRAY ARRAY['dono', 'admin'] LOOP
-    PERFORM pg_temp.entrar(quem);
-    EXECUTE 'SET LOCAL ROLE authenticated';
-    SELECT count(*) INTO n FROM public.contato_empresas(md5('vinculo-contato')::uuid) WHERE vinculo_id IS NOT NULL;
-    IF n <> 2 THEN RAISE EXCEPTION 'C: % enxerga % de 2 vínculos do contato', quem, n; END IF;
-    BEGIN
-      UPDATE public.entity_relationships SET ended_at = current_date WHERE from_id = md5('vinculo-contato')::uuid AND ended_at IS NULL;
-      GET DIAGNOSTICS n = ROW_COUNT;
-      EXECUTE 'RESET ROLE';
-      IF n <> 2 THEN RAISE EXCEPTION 'C: % encerrou % de 2 vínculos', quem, n; END IF;
-      PERFORM pg_temp.entrar('vendedor');
+  BEGIN
+    INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
+    VALUES ('contact', pg_temp.id('contato'), 'company', pg_temp.id('terceira'), 'buyer', pg_temp.id('admin'));
+    FOREACH quem IN ARRAY ARRAY['dono', 'admin'] LOOP
+      PERFORM pg_temp.entrar(quem);
       EXECUTE 'SET LOCAL ROLE authenticated';
-      SELECT (SELECT count(*) FROM public.empresa_contatos_vinculados(md5('vinculo-segunda')::uuid)) + (SELECT count(*) FROM public.empresa_contatos_vinculados(md5('vinculo-terceira')::uuid))
-           + (SELECT count(*) FROM public.contacts WHERE id = md5('vinculo-contato')::uuid) INTO n;
+      SELECT count(*) INTO n FROM public.contato_empresas(md5('vinculo-contato')::uuid) WHERE vinculo_id IS NOT NULL;
+      IF n <> 2 THEN RAISE EXCEPTION 'C: % enxerga % de 2 vínculos do contato', quem, n; END IF;
+      BEGIN
+        UPDATE public.entity_relationships SET ended_at = current_date WHERE from_id = md5('vinculo-contato')::uuid AND ended_at IS NULL;
+        GET DIAGNOSTICS n = ROW_COUNT;
+        EXECUTE 'RESET ROLE';
+        IF n <> 2 THEN RAISE EXCEPTION 'C: % encerrou % de 2 vínculos', quem, n; END IF;
+        PERFORM pg_temp.entrar('vendedor');
+        EXECUTE 'SET LOCAL ROLE authenticated';
+        SELECT (SELECT count(*) FROM public.empresa_contatos_vinculados(md5('vinculo-segunda')::uuid)) + (SELECT count(*) FROM public.empresa_contatos_vinculados(md5('vinculo-terceira')::uuid))
+             + (SELECT count(*) FROM public.contacts WHERE id = md5('vinculo-contato')::uuid) INTO n;
+        EXECUTE 'RESET ROLE';
+        IF n <> 0 THEN RAISE EXCEPTION 'C: encerrado por %, o acesso continuou', quem; END IF;
+        RAISE EXCEPTION USING ERRCODE = 'PV001', MESSAGE = 'desfaz a rodada';
+      EXCEPTION WHEN SQLSTATE 'PV001' THEN NULL;
+      END;
       EXECUTE 'RESET ROLE';
-      IF n <> 0 THEN RAISE EXCEPTION 'C: encerrado por %, o acesso continuou', quem; END IF;
-      RAISE EXCEPTION USING ERRCODE = 'PV001', MESSAGE = 'desfaz a rodada';
-    EXCEPTION WHEN SQLSTATE 'PV001' THEN NULL;
-    END;
-    EXECUTE 'RESET ROLE';
-  END LOOP;
+    END LOOP;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
+  END;
 END $c$;
-ROLLBACK TO inicio;
 
 -- D
 DO $d$
 DECLARE n integer; barrado boolean := false;
 BEGIN
-  UPDATE public.entity_relationships SET ended_at = current_date WHERE id = pg_temp.id('vinculo');
-  PERFORM pg_temp.entrar('dono');
-  EXECUTE 'SET LOCAL ROLE authenticated';
   BEGIN
-    UPDATE public.entity_relationships SET ended_at = NULL WHERE id = pg_temp.id('vinculo');
-  EXCEPTION WHEN insufficient_privilege THEN barrado := true;
+    UPDATE public.entity_relationships SET ended_at = current_date WHERE id = pg_temp.id('vinculo');
+    PERFORM pg_temp.entrar('dono');
+    EXECUTE 'SET LOCAL ROLE authenticated';
+    BEGIN
+      UPDATE public.entity_relationships SET ended_at = NULL WHERE id = pg_temp.id('vinculo');
+    EXCEPTION WHEN insufficient_privilege THEN barrado := true;
+    END;
+    IF NOT barrado THEN RAISE EXCEPTION 'D: vínculo encerrado foi reaberto por quem o criou'; END IF;
+    -- religar é abrir outro, com acesso próprio
+    INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
+    VALUES ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono'));
+    GET DIAGNOSTICS n = ROW_COUNT;
+    EXECUTE 'RESET ROLE';
+    IF n <> 1 THEN RAISE EXCEPTION 'D: o dono não conseguiu abrir vínculo novo'; END IF;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
   END;
-  IF NOT barrado THEN RAISE EXCEPTION 'D: vínculo encerrado foi reaberto por quem o criou'; END IF;
-  -- religar é abrir outro, com acesso próprio
-  INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by)
-  VALUES ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono'));
-  GET DIAGNOSTICS n = ROW_COUNT;
-  EXECUTE 'RESET ROLE';
-  IF n <> 1 THEN RAISE EXCEPTION 'D: o dono não conseguiu abrir vínculo novo'; END IF;
 END $d$;
 SELECT 'vinculo_acesso_ao_contato: OK' AS result;
 ROLLBACK;
