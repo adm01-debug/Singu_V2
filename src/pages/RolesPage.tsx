@@ -99,6 +99,7 @@ export default function RolesPage() {
     void queryClient.invalidateQueries({ queryKey: ['all-user-roles'] });
     void queryClient.invalidateQueries({ queryKey: ['user-roles'] });
     void queryClient.invalidateQueries({ queryKey: ['user-permissions'] });
+    void queryClient.invalidateQueries({ queryKey: ['team-dashboard'] });
   };
 
   const atribuir = useMutation({

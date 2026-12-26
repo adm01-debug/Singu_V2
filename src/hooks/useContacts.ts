@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react';
+import { aoAtualizarContato } from '@/lib/automationTriggers';
 import { useInfiniteQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -303,6 +304,7 @@ export function useContacts(
 
       const normalized = normalizeExternalContact(data);
       if (normalized) {
+        aoAtualizarContato(id, targetContact, cleanUpdates);
         await queryClient.cancelQueries({ queryKey, exact: true });
         if (!queryClient.getQueryData<InfiniteData<Page>>(queryKey)?.pages.length) {
           await queryClient.invalidateQueries({ queryKey, exact: true });
