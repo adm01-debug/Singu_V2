@@ -179,11 +179,11 @@ describe('Redistribuição das páginas carregadas após criação', () => {
     expect(result.current.hasMore).toBe(true);
   });
 
-  it.each([0, 1, 49])('encerra fetchAll após página final de %i registros com total desatualizado', async size => {
-    const first = Array.from({ length: 50 }, (_, i) => ({ ...old, id: `contato-${i}` }));
+  it.each([0, 1, 499])('encerra fetchAll após página final de %i registros com total desatualizado', async size => {
+    const first = Array.from({ length: 500 }, (_, i) => ({ ...old, id: `contato-${i}` }));
     const last = Array.from({ length: size }, (_, i) => ({ ...old, id: `final-${i}` }));
-    state.query.mockImplementation(({ range }) => Promise.resolve(range.from === 0 ? response(first, 200)
-      : range.from === 50 ? response(last, undefined)
+    state.query.mockImplementation(({ range }) => Promise.resolve(range.from === 0 ? response(first, 2000)
+      : range.from === 500 ? response(last, undefined)
       : { data: null, error: new Error('Consulta além do fim real') }));
     const { result } = renderHook(() => useContacts(undefined, { fetchAll: true }), { wrapper });
     await waitFor(() => expect(state.query.mock.calls.length).toBeGreaterThanOrEqual(2));
@@ -192,7 +192,7 @@ describe('Redistribuição das páginas carregadas após criação', () => {
     expect(result.current.loading).toBe(false);
     expect(result.current.error).toBeNull();
     await act(async () => { await result.current.loadMore(); });
-    expect(state.query.mock.calls.map(([query]) => query.range.from)).toEqual([0, 50]);
+    expect(state.query.mock.calls.map(([query]) => query.range.from)).toEqual([0, 500]);
   });
 
   it.each([49, 51, 99, 100, 101])('preserva contagem e offsets num total inicial de %i contatos', async total => {

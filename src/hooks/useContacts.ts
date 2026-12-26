@@ -7,6 +7,7 @@ import { useActivityLogger } from '@/hooks/useActivityLogger';
 import { trackScoreChange } from '@/lib/trackScoreChange';
 import { queryExternalData, insertExternalData, updateExternalDataWithVersion, deleteExternalData, ConcurrentEditError } from '@/lib/externalData';
 import { showConcurrentEditToast } from '@/lib/concurrentEditToast';
+import { FETCH_ALL_PAGE_SIZE, PAGE_SIZE, vencerOutrasListas } from '@/hooks/contactsCache';
 import { z } from 'zod';
 import { Constants, type Json, type Tables, type TablesInsert, type TablesUpdate } from '@/integrations/supabase/types';
 import { logger } from "@/lib/logger";
@@ -99,8 +100,6 @@ export function prepareContactWrite(input: ContactUpdate): Record<string, unknow
   );
 }
 
-const PAGE_SIZE = 50;
-
 /** Lean select for listing — excludes heavy JSON blobs (behavior, life_events, extra_data) */
 const CONTACT_LISTING_SELECT = [
    'id', 'first_name', 'last_name', 'full_name', 'nome_tratamento', 'apelido', 'version',
@@ -120,7 +119,7 @@ const CONTACT_LISTING_SELECT = [
 /** Colunas da busca: o sufixo `_unaccent` e a marca de busca normalizada do proxy. */
 const COLUNAS_BUSCA = ['full_name_unaccent', 'first_name_unaccent', 'last_name_unaccent', 'email_unaccent', 'role_title_unaccent'];
 
-async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
+async function fetchContactsPage(pageSize: number, companyId?: string, page = 0, busca?: string) {
   const filters: NonNullable<Parameters<typeof queryExternalData>[0]['filters']> = [
     { type: 'is', column: 'deleted_at', value: null },
     ...(companyId ? [{ type: 'eq' as const, column: 'company_id', value: companyId }] : []),
@@ -135,7 +134,7 @@ async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
     // vale tambem dentro de uma empresa.
     ...(busca ? { search: { term: busca, columns: COLUNAS_BUSCA, matchAllTerms: true, unaccent: true } } : {}),
     order: { column: 'updated_at', ascending: false },
-    range: { from: page * PAGE_SIZE, to: (page + 1) * PAGE_SIZE - 1 },
+    range: { from: page * pageSize, to: (page + 1) * pageSize - 1 },
     filters,
     countMethod: isFirstPage ? 'exact' : undefined,
   });
@@ -144,7 +143,7 @@ async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
   return {
     items: (data || []).map(normalizeExternalContact),
     totalCount: isFirstPage ? count : null,
-    endReached: (data?.length ?? 0) < PAGE_SIZE,
+    endReached: (data?.length ?? 0) < pageSize,
   };
 }
 
@@ -158,10 +157,13 @@ export function useContacts(
   const queryClient = useQueryClient();
 
   const busca = (options?.searchTerm ?? '').trim();
+  const fetchAll = options?.fetchAll ?? false;
+  const pageSize = fetchAll ? FETCH_ALL_PAGE_SIZE : PAGE_SIZE;
   const queryKey = useMemo(
     // PD-10.1: o termo entra na chave para cada busca ter seu proprio cache.
-    () => ['contacts', companyId ?? '__all__', user?.id, ...(busca ? [busca] : [])],
-    [companyId, user?.id, busca],
+    // O fetchAll tem chave propria: paginas de 500 e de 50 nao podem dividir cache.
+    () => ['contacts', companyId ?? '__all__', user?.id, ...(busca ? [busca] : []), ...(fetchAll ? [{ pageSize }] : [])],
+    [companyId, user?.id, busca, fetchAll, pageSize],
   );
   const externalEnabled = options?.enabled ?? true;
 
@@ -178,7 +180,7 @@ export function useContacts(
     error: queryError,
   } = useInfiniteQuery({
     queryKey,
-    queryFn: ({ pageParam = 0 }) => fetchContactsPage(companyId, pageParam as number, busca || undefined),
+    queryFn: ({ pageParam = 0 }) => fetchContactsPage(pageSize, companyId, pageParam as number, busca || undefined),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) => {
       if (lastPage.endReached || lastPage.items.length === 0) return undefined;
@@ -187,7 +189,7 @@ export function useContacts(
       if (total != null) {
         return loaded < total ? allPages.length : undefined;
       }
-      return lastPage.items.length === PAGE_SIZE ? allPages.length : undefined;
+      return lastPage.items.length === pageSize ? allPages.length : undefined;
     },
     enabled: !!user && externalEnabled,
     staleTime: 60 * 1000,
@@ -195,7 +197,6 @@ export function useContacts(
   });
 
   const contacts = useMemo(() => data?.pages.flatMap(p => p.items) ?? [], [data]);
-  const fetchAll = options?.fetchAll ?? false;
   useEffect(() => {
     if (!externalEnabled || !fetchAll || !hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
     void fetchNextPage();
@@ -262,11 +263,12 @@ export function useContacts(
             return bTime - aTime;
           });
           return { ...prev, pages: prev.pages.map((page, index) => ({
-            ...page, items: items.slice(index * PAGE_SIZE, (index + 1) * PAGE_SIZE),
-            endReached: page.endReached && items.length <= prev.pages.length * PAGE_SIZE,
+            ...page, items: items.slice(index * pageSize, (index + 1) * pageSize),
+            endReached: page.endReached && items.length <= prev.pages.length * pageSize,
             totalCount: page.totalCount == null ? null : page.totalCount + 1,
           })) };
         });
+        await vencerOutrasListas(queryClient, queryKey);
         toast({ title: 'Contato criado', description: `${normalized.first_name} ${normalized.last_name} foi adicionado com sucesso.` });
         logActivity({ type: 'created', entityType: 'contact', entityId: normalized.id, entityName: `${normalized.first_name} ${normalized.last_name}`.trim(), description: 'Contato criado' });
         return normalized;
@@ -319,6 +321,7 @@ export function useContacts(
             ),
           };
         });
+        await vencerOutrasListas(queryClient, queryKey);
         logActivity({ type: 'updated', entityType: 'contact', entityId: id, entityName: `${normalized.first_name} ${normalized.last_name}`.trim(), description: 'Contato atualizado' });
         await queryClient.invalidateQueries({ queryKey: ['contact', user.id, id], exact: true });
 
@@ -368,6 +371,7 @@ export function useContacts(
         ...prev, contact: null, company: null, interactions: [], insights: [], alerts: [],
       } : prev);
       await queryClient.invalidateQueries({ queryKey: detailKey, exact: true, refetchType: 'none' });
+      await vencerOutrasListas(queryClient, queryKey);
       return true;
     } catch (error) {
       const msg = error instanceof Error ? error.message : 'Erro desconhecido';

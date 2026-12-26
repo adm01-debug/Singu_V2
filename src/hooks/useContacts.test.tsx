@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useContacts } from './useContacts';
 import * as externalData from '@/lib/externalData';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -74,7 +74,7 @@ describe('useContacts CRUD & Pagination', () => {
   });
 
   it('should fetch every page when the consumer requires the full dataset', async () => {
-    const firstPage = Array.from({ length: 50 }, (_, i) => ({
+    const firstPage = Array.from({ length: 500 }, (_, i) => ({
       id: `id-${i}`,
       user_id: 'test-user-id',
       version: 1,
@@ -83,16 +83,16 @@ describe('useContacts CRUD & Pagination', () => {
       updated_at: new Date().toISOString(),
     }));
     const secondPage = Array.from({ length: 30 }, (_, i) => ({
-      id: `id-${i + 50}`,
+      id: `id-${i + 500}`,
       user_id: 'test-user-id',
       version: 1,
-      first_name: `User ${i + 50}`,
+      first_name: `User ${i + 500}`,
       last_name: 'Test',
       updated_at: new Date().toISOString(),
     }));
 
     vi.mocked(externalData.queryExternalData)
-      .mockResolvedValueOnce({ data: firstPage, count: 80, error: null })
+      .mockResolvedValueOnce({ data: firstPage, count: 530, error: null })
       .mockResolvedValueOnce({ data: secondPage, count: null, error: null });
 
     const { result } = renderHook(
@@ -102,15 +102,19 @@ describe('useContacts CRUD & Pagination', () => {
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.contacts).toHaveLength(80);
+    expect(result.current.contacts).toHaveLength(530);
+    expect(externalData.queryExternalData).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ range: { from: 0, to: 499 } }),
+    );
     expect(externalData.queryExternalData).toHaveBeenNthCalledWith(
       2,
-      expect.objectContaining({ range: { from: 50, to: 99 } }),
+      expect.objectContaining({ range: { from: 500, to: 999 } }),
     );
   });
 
   it('should stop the full-dataset loading state when a later page fails', async () => {
-    const firstPage = Array.from({ length: 50 }, (_, i) => ({
+    const firstPage = Array.from({ length: 500 }, (_, i) => ({
       id: `id-${i}`,
       user_id: 'test-user-id',
       version: 1,
@@ -120,7 +124,7 @@ describe('useContacts CRUD & Pagination', () => {
     }));
 
     vi.mocked(externalData.queryExternalData)
-      .mockResolvedValueOnce({ data: firstPage, count: 100, error: null })
+      .mockResolvedValueOnce({ data: firstPage, count: 1000, error: null })
       .mockResolvedValueOnce({
         data: null,
         count: null,
@@ -135,7 +139,7 @@ describe('useContacts CRUD & Pagination', () => {
     await waitFor(() => expect(result.current.error).toBeTruthy());
 
     expect(result.current.loading).toBe(false);
-    expect(result.current.contacts).toHaveLength(50);
+    expect(result.current.contacts).toHaveLength(500);
     expect(result.current.hasMore).toBe(true);
   });
 
@@ -149,7 +153,7 @@ describe('useContacts CRUD & Pagination', () => {
       updated_at: new Date().toISOString(),
     }));
     queryClient.setQueryData(
-      ['contacts', '__all__', 'test-user-id'],
+      ['contacts', '__all__', 'test-user-id', { pageSize: 500 }],
       {
         pages: [{ items: firstPage, totalCount: 100 }],
         pageParams: [0],
@@ -165,6 +169,40 @@ describe('useContacts CRUD & Pagination', () => {
 
     expect(result.current.contacts).toHaveLength(50);
     expect(externalData.queryExternalData).not.toHaveBeenCalled();
+  });
+
+  it('não mistura no cache as páginas do fetchAll com as da listagem', async () => {
+    const rows = Array.from({ length: 120 }, (_, i) => ({
+      id: `id-${i}`, user_id: 'test-user-id', version: 1, first_name: `User ${i}`, last_name: 'Test',
+    }));
+    vi.mocked(externalData.queryExternalData).mockImplementation(async ({ range }) => (
+      { data: rows.slice(range?.from, (range?.to ?? 0) + 1), count: rows.length, error: null }
+    ));
+
+    const lista = renderHook(() => useContacts(), { wrapper });
+    await waitFor(() => expect(lista.result.current.contacts).toHaveLength(50));
+    const completa = renderHook(() => useContacts(undefined, { fetchAll: true }), { wrapper });
+    await waitFor(() => expect(completa.result.current.contacts).toHaveLength(120));
+
+    expect(lista.result.current.contacts).toHaveLength(50);
+    expect(vi.mocked(externalData.queryExternalData).mock.calls.map(([query]) => query.range))
+      .toEqual([{ from: 0, to: 49 }, { from: 0, to: 499 }]);
+  });
+
+  it('vence a lista completa depois que a listagem grava um contato', async () => {
+    const chaveCompleta = ['contacts', '__all__', 'test-user-id', { pageSize: 500 }];
+    queryClient.setQueryData(chaveCompleta, { pages: [{ items: [], totalCount: 0 }], pageParams: [0] });
+    vi.mocked(externalData.queryExternalData).mockResolvedValue({ data: [], count: 0, error: null });
+    vi.mocked(externalData.insertExternalData).mockResolvedValue({
+      data: { id: 'new-id', user_id: 'test-user-id', version: 1, first_name: 'John' },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useContacts(), { wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => { await result.current.createContact({ first_name: 'John' }); });
+
+    expect(queryClient.getQueryState(chaveCompleta)?.isInvalidated).toBe(true);
   });
 
   it('should create a contact with mapped hobbies and interests', async () => {
