@@ -29,4 +29,10 @@ test('diag 403 criação de contato', async ({ page }) => {
   console.log('=== RESPOSTAS ===\n' + respostas.join('\n'));
   const visivel = await page.locator('[role="dialog"][data-state="open"]').count();
   console.log('=== DIALOGO ABERTO:', visivel);
+  const erros = await page.locator('[role="dialog"] [role="alert"], [role="dialog"] .text-destructive, [role="dialog"] [id$="-form-item-message"]').allInnerTexts();
+  console.log('=== ERROS NO FORM:', JSON.stringify(erros));
+  const abas = await page.locator('[role="dialog"] [role="tab"]').allInnerTexts();
+  console.log('=== ABAS:', JSON.stringify(abas));
+  const inputs = await page.locator('[role="dialog"] input').evaluateAll((els) => els.map((e) => ({ n: e.getAttribute('name'), id: e.id, v: (e as HTMLInputElement).value?.slice(0,20), tipo: e.type })));
+  console.log('=== INPUTS:', JSON.stringify(inputs));
 });
