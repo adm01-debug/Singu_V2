@@ -8,7 +8,7 @@ import { QuickAddButton } from '@/components/quick-add/QuickAddButton';
 import { SlowQueryIndicator } from '@/components/feedback/SlowQueryIndicator';
 import { AIEmailComposerTrigger } from '@/components/ai/AIEmailComposerTrigger';
 import { NotificationCenter } from '@/components/notifications/NotificationCenter';
-import { generateRequestId, setRequestId } from '@/lib/logger';
+import { useTraceDaRota } from '@/hooks/useTraceDaRota';
 
 // Heavy global chrome — lazy + deferred to idle to avoid blocking route transitions
 const AskCrmChat = lazy(() => import('@/components/ask-crm/AskCrmChat').then(m => ({ default: m.AskCrmChat })));
@@ -119,11 +119,7 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
     return () => window.removeEventListener('close-all-modals', fechar);
   }, []);
 
-  // Track Request ID per route change for correlation
-  useEffect(() => {
-    const rid = generateRequestId();
-    setRequestId(rid);
-  }, [location.pathname]);
+  useTraceDaRota(location.pathname);
 
   // Defer heavy chrome until browser is idle to keep route transitions snappy
   useEffect(() => {

@@ -135,6 +135,7 @@ const AnchorTrackingSystem: React.FC<AnchorTrackingSystemProps> = ({
         <p className="text-sm text-muted-foreground">
           Rastreie âncoras emocionais de {activeContact.firstName} - o que ativa estados positivos e negativos
         </p>
+        <p className="text-xs text-warning">Rascunho: o que você adicionar aqui não é gravado e some ao sair da tela.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Add Anchor Button */}
@@ -194,7 +195,7 @@ const AnchorTrackingSystem: React.FC<AnchorTrackingSystemProps> = ({
                 onChange={(e) => setNewAnchor(prev => ({ ...prev, context: e.target.value }))}
               />
               <Button size="sm" onClick={addAnchor} className="w-full">
-                Salvar Âncora
+                Adicionar à sessão
               </Button>
             </motion.div>
           )}

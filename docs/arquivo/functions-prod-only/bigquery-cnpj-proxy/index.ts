@@ -33,34 +33,7 @@ function requireWebhookSecret(req, headerName, envKey) {
   return null;
 }
 const SA_EMAIL = 'claude-ai@cnpj-matching.iam.gserviceaccount.com';
-const SA_KEY = `-----BEGIN PRIVATE KEY-----
-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDGOv3mNIyai3kS
-aQlz1NXDoeLcavQPXT8uYWEOAygEgN0NGi2Pr4SMuTnGpLmJgw8ALNQRsIjGm20Y
-RvsFgeR0v5VYk5pe7rjNIUQCFrOXe5wWKTHrQWXreXN9RBvcs+d5CcXuRH8fGws3
-b7t29XdpAi0QR7FCWL7MwNjpW/YGazzc0if/WMqDSz1FGrnoPOv5+1YQtwFZkquD
-ybOc0kI6H8puARwKW4Qfbn4ykrSbmTGG8ipDK1eZ6ePiNHcfXBq5sk+Ou7CAxXSG
-gQPcbEaCvLy+wF52otfthlU9gGsMxoo9He2ILwX9WhObaSXlODtEQqeJMN4WA45Q
-6D96N7DHAgMBAAECggEAXHRuMDzpKTmM5fvMd1RYwS5Tl3dgznuwuKqdcEIjm3oY
-34AKqP31ZgcL/eydRpg0WmIOJRP/rxYV22FbubVb/uHOP6pUMRvJYI8333uEFs6F
-vcZH7JArf5i9NzsZfaYA+3CF+vvCiJj98cSwnCqfn3/u0a2GbMnkb64wXSLRjCsL
-cXui01IZpBvEaiO0XdgQ4n42xz2c96OOKJNVncPY8K/fphOdDr4eOlYcxwnYxveZ
-miCEU/YOBrAvKTgcOUfSrfyC0F4UJUfuWHIdgJwym5wukOblIgYg3hu6ToP9kInq
-pKCWMNFTTK8pp70T9YgVJnBRYjTNxTIQwREykjGXMQKBgQD9pm1EvblZp5CA9FoQ
-RRhpqM1C30Pt2SEaLZ6kzk35AjkvkHfmH4xc+t/TX5HHBCt6g8cUvhi+ghNnyMQM
-+tZzHLiLx6CBvXLvP1TPhi3lxV7MN1lapVvC9LaMTJuZM8phtN5empTDmn6z91iq
-4XwACwh0hUjMTv6i9Cpi+gfPFwKBgQDIESDIR73TipVDzTG5LmOSf1n9/eSO4xHP
-0HmoRdAp1ygMzC4vDyS47hLqJdD+iTvRtNR9PyL9BQI3j9dKqUj7Jy1XPqq/+z86
-Mg8lra3LmJj0LPR3nhyKhRHtuysyGWCza/NngLVUw/JQh1gLeAQVrn4i1HwTa0Dz
-/vglslC50QKBgQCaCw3HNpWvTiVjO4LK6LuHx51I5IDDnR8OX/A91JDkDiaerVUz
-q6s5+J4gJ6VHwU+KaydngH9Ui3ivie0OmPPOGv403bqrsFtx0vt1wN508aW9zkt0
-0oHk52tJz2ib5Skep5J4z9ZS6KvULf5qYOBGwmyTHzLz6XGZk0F+tKwzZwKBgEAy
-Jse9JW8Mh8rCu9LEzNSEIrc6Ua17tQpuxaq2BA546HP6zFLzVAA2/EC/s6kJFfW7
-RXeO28Y+ZjC36ggd+7oDHyxggl+p2ebtiyi26w5qP6ISDruXM2dLPa5/oWOo+vt3
-hxnOFeFGIqmuVBUSBJWEcRrx/YIppyTjynImHnsRAoGBAKGaxSxRsJ4ggdDyxXih
-TRKeEdo5Diwd2dq84P8Ldn7BgXHvthOcY2a8hxFTMqnlZzovx+Th+hv6p2I16qYs
-XJMUItcqKKLk4hwgWJWiJgg3F8H0G039WEjNUiCcsMR0w+oNpLBRzjReySrYHRar
-Fxpsti5KH23YFaMwgjiB3qBs
------END PRIVATE KEY-----`;
+const SA_KEY = Deno.env.get('GCP_SA_PRIVATE_KEY') ?? '';
 const PROJECT = 'cnpj-matching';
 const DATASET = 'cnpj_matching';
 let cachedToken = null;

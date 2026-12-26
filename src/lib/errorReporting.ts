@@ -4,6 +4,8 @@
  */
 import { isPreviewLocal, logger, setErrorSink } from '@/lib/logger';
 import { persistErrorToDatabase } from '@/lib/errorLogSink';
+import { sanitizarUrl, semTokenPublico } from '@/lib/urlSegura';
+import { currentTraceId } from '@/lib/requestId';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 
@@ -16,6 +18,7 @@ interface ErrorReport {
   url: string;
   userAgent: string;
   userId?: string;
+  traceId: string;
   metadata?: Record<string, unknown>;
   severity: 'low' | 'medium' | 'high' | 'critical';
   fingerprint: string;
@@ -75,10 +78,11 @@ function createErrorReport(
     stack: error.stack,
     componentStack,
     timestamp: new Date().toISOString(),
-    url: window.location.href,
+    url: sanitizarUrl(window.location.href),
     userAgent: navigator.userAgent,
     userId: reportingSession?.user.id ?? (() => { try { return localStorage.getItem('userId') ?? undefined; } catch { return undefined; } })(),
-    metadata,
+    traceId: currentTraceId(),
+    metadata: semTokenPublico(metadata, window.location.pathname),
     severity: determineSeverity(error),
     fingerprint: generateFingerprint(error),
   };
@@ -135,6 +139,7 @@ async function flushErrorBuffer(keepalive = false): Promise<void> {
         componentStack: e.componentStack?.slice(0, 2000),
         fingerprint: e.fingerprint,
         sessionId: batch.sessionId,
+        traceId: e.traceId,
         appVersion: batch.appVersion,
         ...e.metadata,
       },
@@ -206,7 +211,7 @@ export function initGlobalErrorHandlers(): void {
       event.error || new Error(event.message),
       undefined,
       {
-        filename: event.filename,
+        filename: event.filename && sanitizarUrl(event.filename),
         lineno: event.lineno,
         colno: event.colno,
       }

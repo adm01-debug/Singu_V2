@@ -7,7 +7,7 @@ import {
   jsonOk,
   guardBody,
 } from "../_shared/auth.ts";
-import { fetchAPI } from "../_shared/fetch-utils.ts";
+import { fetchAPI, withRetry } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { integrationEnabled } from "../_shared/integration-flags.ts";
 
@@ -409,11 +409,9 @@ Deno.serve(async (req) => {
 
     // Evolution API call logged;
 
-    const response = await fetchAPI(`${baseUrl}${endpoint}`, {
-      method,
-      headers,
-      body,
-    });
+    // Só GET é retentado: repetir um envio (POST) duplicaria a mensagem para o cliente.
+    const chamar = () => fetchAPI(`${baseUrl}${endpoint}`, { method, headers, body });
+    const response = await (method === 'GET' ? withRetry(chamar) : chamar());
 
     const data = await response.json();
 
