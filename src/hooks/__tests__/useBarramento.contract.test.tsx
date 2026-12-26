@@ -135,7 +135,7 @@ describe('useBarramento — escritas', () => {
       nome: 'finance', url: 'https://x.supabase.co/functions/v1/eventos-inbox',
       tipos: ['empresa.criada'], segredo_env: 'PROMO_EVENTOS_FINANCE',
     });
-    expect(rpc).toHaveBeenCalledWith('eventos_destino_salvar', {
+    expect(rpc).toHaveBeenCalledWith('eventos_painel_destino_salvar', {
       p_nome: 'finance',
       p_url: 'https://x.supabase.co/functions/v1/eventos-inbox',
       p_tipos: ['empresa.criada'],
@@ -145,12 +145,12 @@ describe('useBarramento — escritas', () => {
     });
   });
 
-  it('ativar destino chama eventos_destino_ativar (nunca um DELETE)', async () => {
+  it('ativar destino chama eventos_painel_destino_ativar (nunca um DELETE)', async () => {
     rpc.mockResolvedValue({ data: false, error: null });
     const { result } = renderHook(() => useAtivarDestino(), { wrapper: envolver() });
 
     await result.current.mutateAsync({ nome: 'finance', ativo: false });
-    expect(rpc).toHaveBeenCalledWith('eventos_destino_ativar', {
+    expect(rpc).toHaveBeenCalledWith('eventos_painel_destino_ativar', {
       p_nome: 'finance', p_ativo: false,
     });
     expect(from).not.toHaveBeenCalled();

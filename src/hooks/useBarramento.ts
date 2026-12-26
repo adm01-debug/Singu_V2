@@ -200,7 +200,7 @@ export function useSalvarDestino() {
 
   return useMutation({
     mutationFn: async (destino: DestinoParaSalvar) => {
-      const { data, error } = await supabase.rpc('eventos_destino_salvar', {
+      const { data, error } = await supabase.rpc('eventos_painel_destino_salvar', {
         p_nome: destino.nome,
         p_url: destino.url,
         p_tipos: destino.tipos,
@@ -220,7 +220,7 @@ export function useAtivarDestino() {
 
   return useMutation({
     mutationFn: async ({ nome, ativo }: { nome: string; ativo: boolean }) => {
-      const { data, error } = await supabase.rpc('eventos_destino_ativar', {
+      const { data, error } = await supabase.rpc('eventos_painel_destino_ativar', {
         p_nome: nome,
         p_ativo: ativo,
       });
