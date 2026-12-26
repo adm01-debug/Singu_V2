@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
     const deps: Deps = {
       db: createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } }),
       enviar: sendResendEmail,
-      appUrl: Deno.env.get("APP_URL") || "https://singu-v2.vercel.app",
+      appUrl: new URL(Deno.env.get("APP_PUBLIC_URL") || "https://singu-v2.vercel.app").origin,
       descadastroUrl: `${supabaseUrl}/functions/v1/sequence-track`,
     };
     const limite = limiteDaExecucao(Deno.env.get("EMAIL_CAMPAIGNS_BATCH_LIMIT"));

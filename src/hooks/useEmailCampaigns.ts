@@ -151,17 +151,26 @@ export function useEmailCampaigns() {
       // O PostgREST corta a resposta em 1.000 linhas: sem paginar, a repetição reinseriria
       // destinatários e bateria no índice único.
       const existingIds = new Set<string | null>();
+      const emails = new Set<string>();
+      let jaPreparados = 0;
       for (let offset = 0; ; offset += PAGE) {
         const { data: page, error: existingError } = await supabase.from('campaign_recipients')
-          .select('contact_id').eq('user_id', user.id).eq('campaign_id', campaignId)
+          .select('contact_id, email').eq('user_id', user.id).eq('campaign_id', campaignId)
           .range(offset, offset + PAGE - 1);
         if (existingError) throw existingError;
-        (page ?? []).forEach(r => existingIds.add(r.contact_id));
+        (page ?? []).forEach(r => { existingIds.add(r.contact_id); if (r.email) emails.add(r.email.toLowerCase()); });
+        jaPreparados += page?.length ?? 0;
         if (!page || page.length < PAGE) break;
       }
 
+      // Índice único (campaign_id, email): dois contatos com o mesmo e-mail derrubariam o lote.
       const toInsert = noSegmento
-        .filter(c => !existingIds.has(c.id))
+        .filter(c => {
+          const email = c.email!.toLowerCase();
+          if (existingIds.has(c.id) || emails.has(email)) return false;
+          emails.add(email);
+          return true;
+        })
         .map(c => ({
           campaign_id: campaignId,
           user_id: user.id,
@@ -178,12 +187,13 @@ export function useEmailCampaigns() {
         if (insError) throw insError;
       }
 
+      const total = jaPreparados + toInsert.length;
       const { error: updError } = await supabase.from('email_campaigns').update({
-        total_recipients: noSegmento.length,
+        total_recipients: total,
       }).eq('user_id', user.id).eq('id', campaignId);
       if (updError) throw updError;
 
-      return { recipientsCount: noSegmento.length, newlyAdded: toInsert.length, deliveryConfirmed: false };
+      return { recipientsCount: total, newlyAdded: toInsert.length, deliveryConfirmed: false };
     },
     onSuccess: ({ recipientsCount, newlyAdded }) => {
       qc.invalidateQueries({ queryKey: key });

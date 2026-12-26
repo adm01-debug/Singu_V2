@@ -27,6 +27,23 @@ Deno.test("cron ativado sem campanha em envio não faz nada", async () => {
   }, false, () => ({ RESEND_API_KEY: "chave-teste", EMAIL_CAMPAIGNS_ENABLED: "true" }));
 });
 
+Deno.test("usuário não dispara campanha de outro dono", async () => {
+  const escritas: string[] = [];
+  await withHandler("send-email-campaign", (req) => {
+    const url = new URL(req.url);
+    if (req.method !== "GET") escritas.push(`${req.method} ${url.pathname}`);
+    if (url.pathname.endsWith("/email_campaigns")) {
+      assertEquals(url.searchParams.get("user_id"), "eq.11111111-1111-4111-8111-111111111111");
+    }
+    return Response.json([]);
+  }, async (submit) => {
+    const resposta = await submit({ campaignId: recipient }, { Authorization: "Bearer jwt-teste" });
+    assertEquals(resposta.status, 404);
+    await resposta.body?.cancel();
+  }, false, () => ({ RESEND_API_KEY: "chave-teste", EMAIL_CAMPAIGNS_ENABLED: "true" }));
+  assertEquals(escritas, []);
+});
+
 Deno.test("descadastro one-click revoga o consentimento e marca o destinatário", async () => {
   const gravacoes: { caminho: string; metodo: string; corpo: Record<string, unknown> }[] = [];
   await withHandler("sequence-track", async (req) => {

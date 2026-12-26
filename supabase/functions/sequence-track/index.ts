@@ -28,7 +28,8 @@ Deno.serve(async (req) => {
 
   if (action === 'unsubscribe') {
     const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-    return await responderDescadastro(req, db, Deno.env.get('APP_URL') || 'https://singu-v2.vercel.app');
+    const appUrl = new URL(Deno.env.get('APP_PUBLIC_URL') || 'https://singu-v2.vercel.app').origin;
+    return await responderDescadastro(req, db, appUrl);
   }
 
   if (!token || !action) {

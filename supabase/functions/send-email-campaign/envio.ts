@@ -94,7 +94,8 @@ type Consentimento = { contact_id: string; status: string; metadata: { email?: s
 /**
  * Devolve o motivo para NÃO enviar, ou null. A última decisão de consentimento
  * `marketing_email` (link, ficha do contato) vale; sem decisão, um descadastro ou
- * bounce/reclamação anterior do mesmo endereço também suprime.
+ * bounce/reclamação anterior do mesmo endereço também suprime. A revogação vale para qualquer
+ * cadastro com o mesmo e-mail; a autorização, só para o próprio contato do destinatário.
  */
 async function carregarSupressao(db: SupabaseClient, dono: string, lote: Destinatario[]): Promise<(d: Destinatario) => string | null> {
   const ids = lote.flatMap((d) => d.contact_id ? [d.contact_id] : []);
@@ -104,11 +105,17 @@ async function carregarSupressao(db: SupabaseClient, dono: string, lote: Destina
   if (contatos.error) throw new Error(contatos.error.message);
   const porId = new Map((contatos.data as { id: string; user_id: string; email: string | null; deleted_at: string | null }[]).map((c) => [c.id, c]));
 
+  // Cadastros com o mesmo e-mail: a revogação feita na ficha de um deles vale para o endereço.
+  const irmaos = await db.from("contacts").select("id, email").in("email", emails);
+  if (irmaos.error) throw new Error(irmaos.error.message);
+  const emailDe = new Map((irmaos.data as { id: string; email: string }[]).map((c) => [c.id, c.email.toLowerCase()]));
+
   const consentimentos = async (coluna: string, valores: string[]) =>
     await fetchAllPages<Consentimento>((de, ate) =>
       db.from("crm_consent_audit_logs").select("contact_id, status, metadata, created_at")
         .eq("consent_type", "marketing_email").in(coluna, valores).order("created_at", { ascending: false }).range(de, ate));
-  const decisoes = [...await consentimentos("contact_id", ids), ...await consentimentos("metadata->>email", emails)]
+  const todos = [...new Set([...ids, ...emailDe.keys()])];
+  const decisoes = [...await consentimentos("contact_id", todos), ...await consentimentos("metadata->>email", emails)]
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   const historico = await fetchAllPages<{ email: string; status: string }>((de, ate) =>
@@ -124,7 +131,8 @@ async function carregarSupressao(db: SupabaseClient, dono: string, lote: Destina
     if (contato.deleted_at) return "contato arquivado";
     const marcas = historico.filter((h) => h.email.toLowerCase() === email).map((h) => h.status);
     if (marcas.includes("bounced") || marcas.includes("complained")) return "endereço com devolução ou reclamação anterior";
-    const decisao = decisoes.find((c) => c.contact_id === d.contact_id || c.metadata?.email === email);
+    const decisao = decisoes.find((c) =>
+      c.contact_id === d.contact_id || (c.status === "revoked" && (c.metadata?.email === email || emailDe.get(c.contact_id) === email)));
     if (decisao) return decisao.status === "revoked" ? "consentimento revogado" : null;
     return marcas.includes("unsubscribed") ? "descadastrado" : null;
   };
@@ -172,9 +180,13 @@ async function enviarUm(deps: Deps, campanha: Campanha, d: Destinatario, supress
     r.sent++;
     return { parar: false };
   }
-  // 401/403 (chave ou domínio) e 429 não são culpa do destinatário: devolve sem gastar tentativa.
+  // 401/403 (chave ou domínio) e 429 não são culpa do destinatário: devolve como estava, sem
+  // gastar tentativa nem abrir a janela de 23 h (nada saiu, então não há o que duplicar).
   if (envio.status === 401 || envio.status === 403 || envio.status === 429) {
-    await gravar(deps.db, d.id, { metadata: { tentativas: anteriores, primeira_tentativa: primeira } });
+    const anterior = { ...d.metadata };
+    delete anterior.claim;
+    delete anterior.claim_at;
+    await gravar(deps.db, d.id, { metadata: anterior });
     r.error = envio.error;
     return { parar: true };
   }

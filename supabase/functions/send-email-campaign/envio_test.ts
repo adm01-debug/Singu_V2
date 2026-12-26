@@ -129,7 +129,31 @@ Deno.test("recusa da conta interrompe o lote sem queimar destinatários", async 
   deps.enviar = () => { chamadas++; return Promise.resolve({ ok: false, status: 401, error: "Resend 401" }); };
   const r = await processarCampanha(deps, campanha, 50);
   assertEquals([chamadas, r.error, r.pending, r.status], [1, "Resend 401", 3, "sending"]);
-  assertEquals(destino()[0].metadata, { tentativas: 0, primeira_tentativa: AGORA.toISOString() });
+  assertEquals(destino()[0].metadata, {});
+});
+
+Deno.test("recusa do provedor por mais de um dia não queima o destinatário", async () => {
+  const { deps, destino } = cenario(1);
+  const enviar = deps.enviar;
+  deps.enviar = () => Promise.resolve({ ok: false, status: 429, error: "Resend 429" });
+  await processarCampanha(deps, campanha, 50);
+  deps.enviar = enviar;
+  deps.agora = () => new Date("2026-12-28T12:00:00.000Z");
+  const r = await processarCampanha(deps, campanha, 50);
+  assertEquals([r.sent, destino()[0].status], [1, "sent"]);
+});
+
+Deno.test("revogação em outro cadastro do mesmo e-mail vale; autorização alheia não", async () => {
+  const { deps, enviados, destino, tabelas } = cenario(2);
+  tabelas.contacts.push({ id: "irmao", user_id: DONO, email: "p0@exemplo.com", deleted_at: null });
+  tabelas.crm_consent_audit_logs.push(
+    { contact_id: "irmao", consent_type: "marketing_email", status: "revoked", metadata: {}, created_at: "2026-12-01" },
+    { contact_id: "ct1", consent_type: "marketing_email", status: "revoked", metadata: {}, created_at: "2026-11-01" },
+    { contact_id: "alheio", consent_type: "marketing_email", status: "granted", metadata: { email: "p1@exemplo.com" }, created_at: "2026-12-01" },
+  );
+  const r = await processarCampanha(deps, campanha, 50);
+  assertEquals([enviados.length, r.suppressed], [0, 2]);
+  assertEquals(destino().map((d) => d.bounce_reason), Array(2).fill("Não enviado: consentimento revogado"));
 });
 
 Deno.test("reserva abandonada é retomada; passada a janela do provedor, não reenvia", async () => {
