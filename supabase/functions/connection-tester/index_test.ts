@@ -27,6 +27,8 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
       }
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Politica de IP/pais da conta (SEGU-063), consultada pela withAuth: sem linha, nada muda.
+    if (url.pathname === "/rest/v1/access_security_settings") return Response.json([]);
     if (url.pathname === "/rest/v1/connection_configs" && request.method === "GET") {
       reads.push(url.search);
       const found = url.searchParams.get("created_by") === `eq.${userId}`
