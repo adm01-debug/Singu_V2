@@ -49,12 +49,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE EXECUTE
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO authenticated;
 SQL
 
-# Em produção o esquema do ledger já existe (o CLI o cria); há migration que grava nele.
-echo "== esquema do ledger"
-"${ADMIN[@]}" <<'SQL' > /tmp/descartavel-ledger.log 2>&1 || { cat /tmp/descartavel-ledger.log >&2; exit 1; }
-CREATE SCHEMA IF NOT EXISTS supabase_migrations;
-SQL
-
 echo "== migrations"
 total=0; falhas=(); versoes=()
 while IFS= read -r m; do
@@ -99,6 +93,7 @@ SQL
 
 echo "== ledger e usuários de prova"
 {
+  echo "CREATE SCHEMA IF NOT EXISTS supabase_migrations;"
   echo "CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (version text PRIMARY KEY, statements text[], name text);"
   printf "INSERT INTO supabase_migrations.schema_migrations(version) VALUES %s ON CONFLICT DO NOTHING;\n" \
     "$(printf "('%s')," "${versoes[@]}" | sed 's/,$//')"
