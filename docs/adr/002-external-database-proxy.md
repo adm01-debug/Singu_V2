@@ -18,3 +18,21 @@ Create a single Edge Function (`external-data`) that acts as an authenticated pr
 - **Positive:** Service-role key never leaves the server; table allowlist enforces access control; centralized query logging.
 - **Negative:** Adds latency (~50-100ms) per request; single point of failure for external data.
 - **Mitigation:** Circuit breaker pattern (ADR 003), retry with backoff, 15s statement timeout.
+
+## Emenda 2026-12-26 — exceções ao proxy
+
+O `external-data` **não** é o único acesso ao banco externo. As funções abaixo criam cliente próprio com
+`EXTERNAL_SUPABASE_SERVICE_ROLE_KEY`, **sem** a allowlist de tabelas, os filtros e a telemetria do proxy
+(e sem RLS, por ser service_role). Esta emenda registra o que existe no código; não é uma revisão de segurança.
+
+| Arquivo (em `supabase/functions/`) | O que lê no banco externo |
+|---|---|
+| `enrich-contacts/index.ts` | `contacts` por telefone, **sem filtro de `user_id`** na consulta externa |
+| `evolution-webhook/helpers.ts` | `contacts` por telefone, filtrado por `user_id` |
+| `territory-optimization/index.ts` | RPCs `get_territories` e `get_territory_performance` |
+| `health/index.ts` | `companies` (teste de conexão) |
+| `health-aggregate/index.ts` | `companies` (teste de conexão) e `email_logs` (data do último e-mail) |
+| `system-health/index.ts` | `companies` (teste de conexão) e `email_logs` (data do último e-mail) |
+
+`scripts/check-edge-imports.mjs` (roda no CI) falha se a chave aparecer em código de edge function fora de
+`external-data/` e desta lista. Arquivo novo na lista exige emendar este ADR na mesma PR.

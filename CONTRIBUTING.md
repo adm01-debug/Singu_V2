@@ -1,3 +1,9 @@
+# Guia de Contribuição — SINGU CRM
+
+> **Em caso de conflito, o [AGENTS.md](AGENTS.md) vence.**
+
+Obrigado por contribuir! Este documento define o processo de desenvolvimento, revisão e entrega do SINGU CRM.
+
 ## 📦 Migrations de Banco de Dados
 
 Seguimos o padrão Supabase/Postgres. Toda migration deve ser idempotente e incluir scripts de rollback comentados.
@@ -16,10 +22,6 @@ CREATE TABLE IF NOT EXISTS ...
 2. Mutações críticas devem ser encapsuladas em funções `SECURITY DEFINER`.
 3. Sempre habilitar RLS para novas tabelas.
 
-# Guia de Contribuição — SINGU CRM
-
-Obrigado por contribuir! Este documento define o processo de desenvolvimento, revisão e entrega do SINGU CRM.
-
 ---
 
 ## 🌳 Git Flow — Trunk-Based Development
@@ -29,27 +31,30 @@ Utilizamos **trunk-based development** com branch principal `main` sempre deploy
 ### Branches
 
 - `main` — branch de produção. Sempre verde (CI passa 100%).
-- `feat/<slug>` — novas features (ex: `feat/abm-account-scoring`).
-- `fix/<slug>` — correções de bug (ex: `fix/rls-mcp-tool-calls`).
-- `chore/<slug>` — manutenção (ex: `chore/bump-deps`).
-- `docs/<slug>` — apenas documentação.
+- `claude/<tipo>-<slug>-<AAMMDD-HHMM>` — toda branch de trabalho, criada a partir da `main` atualizada,
+  com `<tipo>` = `fix`, `feat`, `chore` ou `infra` (ex: `claude/fix-rls-mcp-tool-calls-261226-1430`).
+  Sem o carimbo de data e hora o nome não é aceito.
 
 ### Regras
 
 1. **Branches curtas** — máximo 3 dias de vida. PRs grandes são quebrados.
 2. **PR obrigatório** — nenhum commit direto em `main`.
-3. **Rebase sobre merge** — mantém histórico linear.
+3. **Rebase em caso de conflito** — `--force-with-lease` só na própria branch; nunca force-push em `main`.
 4. **Squash merge** — 1 PR = 1 commit em `main`.
 
 ## 🛡️ Proteção de Branch (Branch Protection Rules)
 
-Para garantir a integridade da branch `main`, as seguintes regras são aplicadas via GitHub:
+Regras da branch `main` (proteção do GitHub medida em 25/12/2026, ver
+`docs/auditoria/tecnica-20-dimensoes-20261225/01_INVENTARIO.md`, mais o processo do `AGENTS.md`):
 
 1. **Requisição de Pull Request:** É proibido fazer push direto para `main`.
-2. **Aprovações Obrigatórias:** Todo PR deve ter pelo menos **1 aprovação** de um revisor.
-3. **Status Checks Obrigatórios:** O workflow de CI deve passar 100% (Lint, Typecheck, Testes, Build, Lighthouse).
-4. **Histórico Linear:** Apenas merges de squash ou rebase são permitidos.
-5. **Branches Desatualizadas:** Devem ser rebasadas antes do merge.
+2. **Aprovação:** o GitHub não exige aprovação. PR própria pronta (CI verde, sem conflito, escopo comum:
+   front, edge function, config) é mergeada pelo autor. Ficam **abertas, aguardando o dono**: DDL/migration
+   em produção; CI/workflows, segredos, Dockerfile, stack/Swarm, Traefik; deleção de dado, arquitetura ou custo;
+   conflito com PR alheia.
+3. **Status Checks:** o check obrigatório no GitHub é o `build-and-test`. Antes do merge, a CI inteira deve
+   estar verde, incluindo `Varredura de segredos no código` e `Matriz e cobertura RLS no banco descartavel`.
+4. **Squash merge:** apague a branch depois.
 
 ---
 
@@ -97,8 +102,8 @@ security(auth): restringe INSERT em login_attempts a service_role
 
 ### Quem revisa
 
-- Todo PR precisa de **pelo menos 1 aprovação** de um reviewer designado (não o autor).
-- PRs que tocam `supabase/migrations/`, `src/hooks/useAuth.tsx` ou `_shared/auth.ts` exigem **revisor sênior**.
+- Aprovação só é necessária nos casos que ficam abertos para o dono (item 2 de "Proteção de Branch").
+- Quando houver revisão, use o checklist abaixo.
 
 ### Checklist do revisor
 
@@ -135,8 +140,8 @@ Antes de abrir o PR, certifique-se de que:
 
 Para correções urgentes em produção:
 
-1. Branch `hotfix/<slug>` a partir de `main`.
-2. PR com label `hotfix` → aprovação acelerada (1h SLA).
+1. Branch `claude/fix-<slug>-<AAMMDD-HHMM>` a partir de `main`.
+2. PR com label `hotfix`; vale a mesma regra de aprovação acima (SLA de 1h quando depender do dono).
 3. Após merge: cherry-pick para branches de longa duração se existirem.
 4. Post-mortem obrigatório em `docs/incidents/` se foi incidente de produção.
 

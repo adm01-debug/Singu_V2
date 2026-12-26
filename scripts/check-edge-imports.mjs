@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Lint guard: bloqueia imports `https://esm.sh/...` em edge functions.
+ * Lint guard: bloqueia imports `https://esm.sh/...` em edge functions e o uso da chave service_role
+ * do banco externo fora de `external-data/` e das exceções do ADR 002.
  *
  * Motivo: `esm.sh` ocasionalmente retorna 502/503 e quebra o boot da função.
  * Padrão preferido: `npm:pacote@versao` (resolvido nativamente pelo bundler Supabase).
@@ -12,10 +13,11 @@
  * Pega toda forma de import: `import x from`, `export ... from`, `import "..."` (efeito colateral),
  * `import("...")` dinâmico, `http://`, subdomínios (`cdn.esm.sh`) e import maps
  * (`deno.json`, `deno.jsonc`, `import_map.json`). Linha que é só comentário não conta.
- * Limite conhecido: URL montada em tempo de execução (`import(base + nome)`) não é resolvida.
+ * Limite conhecido: URL montada em tempo de execução (`import(base + nome)`) não é resolvida; o mesmo
+ * vale para o nome da chave externa montado por concatenação.
  */
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const CODIGO = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
@@ -23,6 +25,19 @@ const IMPORT_MAP = /^(deno\.jsonc?|import_map\.json)$/;
 const ESM_SH = /^https?:\/\/(?:[a-z0-9-]+\.)*esm\.sh(?:[/:?#]|$)/i;
 // Especificador de módulo: depois de `from`, de `import` (efeito colateral) ou de `import(`.
 const ESPECIFICADOR = /\bfrom\s*(["'])([^"'\n]+)\1|\bimport\s*(["'])([^"'\n]+)\3|\bimport\s*\(\s*(["'`])([^"'`\n]+)\5/g;
+
+const CHAVE_EXTERNA = "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY";
+const TESTE = /[._]test\.(ts|tsx|js|jsx|mjs|cjs)$/;
+const PROXY_EXTERNO = "supabase/functions/external-data/";
+// Exceções nominais ao proxy `external-data`. Incluir arquivo aqui exige emendar o ADR 002 na mesma PR.
+export const EXCECOES_CHAVE_EXTERNA = new Set([
+  "supabase/functions/enrich-contacts/index.ts",
+  "supabase/functions/evolution-webhook/helpers.ts",
+  "supabase/functions/health/index.ts",
+  "supabase/functions/health-aggregate/index.ts",
+  "supabase/functions/system-health/index.ts",
+  "supabase/functions/territory-optimization/index.ts",
+]);
 
 /** Apaga (mantendo a contagem de linhas) as linhas que são só comentário. */
 function semLinhasDeComentario(texto) {
@@ -54,6 +69,11 @@ export function acharImportsEsmSh(conteudo) {
   return achados;
 }
 
+/** Linhas (fora comentário) que citam a chave service_role do banco externo. */
+export function acharChaveExterna(conteudo) {
+  return semLinhasDeComentario(conteudo).split("\n").flatMap((linha, i) => (linha.includes(CHAVE_EXTERNA) ? [i + 1] : []));
+}
+
 /** Entradas de esm.sh num import map (deno.json / import_map.json): qualquer string que seja URL do esm.sh. */
 export function acharEsmShEmImportMap(conteudo) {
   const achados = [];
@@ -80,7 +100,8 @@ function listarArquivos(dir, acc = []) {
 export function main(argv) {
   if (argv.includes("--help") || argv.includes("-h")) {
     console.log("Uso: node scripts/check-edge-imports.mjs [--root <raiz-do-repo>]\n"
-      + "Falha (exit 1) se alguma edge function importar de esm.sh (use npm:pacote@versao). Exit 2 = uso/ambiente inválido.");
+      + "Falha (exit 1) se alguma edge function importar de esm.sh (use npm:pacote@versao) ou usar a chave service_role\n"
+      + "do banco externo fora de external-data/ e das exceções do ADR 002. Exit 2 = uso/ambiente inválido.");
     return 0;
   }
   const iRoot = argv.indexOf("--root");
@@ -93,20 +114,30 @@ export function main(argv) {
   }
   const arquivos = listarArquivos(funcoes);
   const violacoes = [];
+  const foraDoProxy = [];
   for (const arquivo of arquivos) {
     const conteudo = readFileSync(arquivo, "utf8");
+    const caminho = relative(raiz, arquivo).split(sep).join("/");
+    if (CODIGO.test(arquivo) && !TESTE.test(arquivo) && !caminho.startsWith(PROXY_EXTERNO) && !EXCECOES_CHAVE_EXTERNA.has(caminho)) {
+      const linhas = acharChaveExterna(conteudo);
+      if (linhas.length) foraDoProxy.push({ arquivo: caminho, linhas });
+    }
     const achados = CODIGO.test(arquivo) ? acharImportsEsmSh(conteudo) : acharEsmShEmImportMap(conteudo);
     if (achados.length) violacoes.push({ arquivo: relative(raiz, arquivo), achados });
   }
 
-  if (violacoes.length === 0) {
-    console.log(`✅ check-edge-imports: nenhum import esm.sh encontrado (${arquivos.length} arquivo(s) verificados)`);
+  if (violacoes.length === 0 && foraDoProxy.length === 0) {
+    console.log(`✅ check-edge-imports: nenhum import esm.sh nem chave externa fora do proxy (${arquivos.length} arquivo(s) verificados)`);
     return 0;
   }
-  console.error("❌ check-edge-imports: imports esm.sh detectados (use npm: ao invés):");
+  if (violacoes.length) console.error("❌ check-edge-imports: imports esm.sh detectados (use npm: ao invés):");
   for (const v of violacoes) {
     console.error(`  - ${v.arquivo}:${v.achados.map((a) => a.linha).join(",")} (${v.achados.length} ocorrência(s))`);
   }
+  if (foraDoProxy.length) {
+    console.error(`❌ check-edge-imports: ${CHAVE_EXTERNA} fora de ${PROXY_EXTERNO} e das exceções do ADR 002 (use o proxy external-data):`);
+  }
+  for (const f of foraDoProxy) console.error(`  - ${f.arquivo}:${f.linhas.join(",")}`);
   return 1;
 }
 

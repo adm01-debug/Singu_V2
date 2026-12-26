@@ -63,7 +63,7 @@ UI Component → useQuery/useMutation → Supabase Client → Banco Local (com R
 ```
 UI Component → useQuery → Edge Function 'external-data' → Banco Externo (RPC)
 ```
-O proxy `external-data` é o único ponto de acesso ao banco externo. Ele valida tabelas, aplica filtros e roteia RPCs.
+O proxy `external-data` é o caminho padrão de acesso ao banco externo: valida tabelas, aplica filtros e roteia RPCs. Algumas funções de enriquecimento, território, webhook e saúde acessam o banco externo direto com service_role; a lista nominal está no [ADR 002](docs/adr/002-external-database-proxy.md).
 
 ### 3. Análises Automáticas
 ```

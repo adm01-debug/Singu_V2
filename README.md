@@ -1,11 +1,12 @@
-
- ## 📄 Documentação Estratégica
- - [Estratégia de UX e Navegação](docs/ux_improvement_strategy.md) - Guia completo de melhorias de interface e fluxos.
 # SINGU CRM
 
 > **Sistema de Inteligência Relacional** — CRM enterprise com módulos avançados de análise comportamental, PNL, neuromarketing e automação de relacionamento.
 
 ---
+
+## 📄 Documentação Estratégica
+
+- [Estratégia de UX e Navegação](docs/ux_improvement_strategy.md) - Guia completo de melhorias de interface e fluxos.
 
 ## 🤖 Agentes de IA
 
@@ -46,14 +47,14 @@ SINGU é um CRM construído para equipes que tratam relacionamento como ativo es
 - **Mapas**: Leaflet + react-leaflet
 - **Animação**: Framer Motion
 - **Voz**: ElevenLabs
-- **Integrações**: Bitrix24, Evolution API (WhatsApp), Firecrawl, EnrichLayer (LinkedIn)
+- **Integrações**: Evolution API (WhatsApp), Firecrawl, EnrichLayer (LinkedIn). O Bitrix24 foi descomissionado em 12/2026.
 
 ## 🚀 Como rodar localmente
 
 ```bash
 # 1. Clone o repo
-git clone https://github.com/adm01-debug/singu.git
-cd singu
+git clone https://github.com/adm01-debug/Singu_V2.git
+cd Singu_V2
 
 # 2. Instale dependências (escolha um — npm OU bun, não os dois)
 npm install
@@ -78,6 +79,10 @@ npm run dev
 | `npm run build:dev` | Build em modo development (mais rápido, menos otimizado) |
 | `npm run lint` | Roda ESLint |
 | `npm run preview` | Preview do build de produção |
+| `npm run typecheck` | Checagem de tipos (app e config do Vite) |
+| `npm test` | Testes de unidade (Vitest) |
+| `npm run test:e2e` | Testes de ponta a ponta (Playwright; faz o build antes) |
+| `npm run check:edge-imports` | Barra imports `esm.sh` e a chave do banco externo fora das exceções do [ADR 002](docs/adr/002-external-database-proxy.md) |
 
  ## 📋 Auditoria Enterprise
 
@@ -91,7 +96,7 @@ npm run dev
  ## 🗂️ Estrutura do projeto
 
 ```
-singu/
+Singu_V2/
 ├── src/
 │   ├── App.tsx                  # Roteamento principal + providers
 │   ├── main.tsx                 # Bootstrap React
@@ -106,7 +111,7 @@ singu/
 │   └── types/                   # TypeScript types compartilhados
 ├── supabase/
 │   ├── config.toml              # Configuração das edge functions
-│   ├── functions/               # 116 Edge Functions (Deno)
+│   ├── functions/               # Edge Functions (Deno); lista medida em inventario/estado/edges.json
 │   │   ├── _shared/             # Helpers compartilhados (auth, CORS)
 │   │   └── health/              # Health check endpoint (SRE)
 │   └── migrations/              # migrations SQL versionadas (uma por mudança de schema)
@@ -117,16 +122,7 @@ singu/
 
 ## 🏗️ Arquitetura
 
-Decisões técnicas fundamentais estão documentadas em [ADRs](docs/adr/README.md):
-
-| ADR | Decisão |
-|-----|---------|
-| 001 | Feature-Sliced Design |
-| 002 | Proxy de banco externo via Edge Functions |
-| 003 | Circuit Breaker para APIs externas |
-| 004 | Estratégia de Autenticação/Autorização |
-| 005 | AI via Lovable Gateway (sem API key do usuário) |
-| 006 | Políticas de Realtime escopadas |
+Decisões técnicas fundamentais estão registradas nos ADRs; o índice completo, com o status de cada um, é [docs/adr/README.md](docs/adr/README.md).
 
 ## 🔐 Segurança
 
@@ -152,7 +148,7 @@ Decisões técnicas fundamentais estão documentadas em [ADRs](docs/adr/README.m
 ## 🧪 Testes
 
 ```bash
-npm test               # 7.281 testes automatizados (suite de unidade)
+npm test               # testes de unidade (Vitest)
 npm run test -- --coverage  # Com relatório de cobertura
 ```
 

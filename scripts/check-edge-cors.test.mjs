@@ -119,6 +119,31 @@ test("check-edge-imports: ignores deno.land/std imports", () => {
   assert.equal(code, 0);
 });
 
+const USA_CHAVE_EXTERNA = 'const k = Deno.env.get("EXTERNAL_SUPABASE_SERVICE_ROLE_KEY");\n';
+
+test("check-edge-imports: falha com a chave do banco externo em função fora das exceções", () => {
+  const { code, stderr } = runInSandbox("scripts/check-edge-imports.mjs", {
+    "supabase/functions/foo/index.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/_shared/atalho.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/enrich-contacts/outro.ts": USA_CHAVE_EXTERNA,
+  });
+  assert.equal(code, 1);
+  assert.match(stderr, /foo\/index\.ts:1/);
+  assert.match(stderr, /_shared\/atalho\.ts:1/);
+  assert.match(stderr, /enrich-contacts\/outro\.ts:1/);
+});
+
+test("check-edge-imports: aceita a chave externa no proxy, nas exceções do ADR 002, em teste e em comentário", () => {
+  const { code, stderr } = runInSandbox("scripts/check-edge-imports.mjs", {
+    "supabase/functions/external-data/database.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/enrich-contacts/index.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/evolution-webhook/helpers.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/_shared/x-contract_test.ts": USA_CHAVE_EXTERNA,
+    "supabase/functions/foo/index.ts": "// não usar EXTERNAL_SUPABASE_SERVICE_ROLE_KEY aqui\n",
+  });
+  assert.equal(code, 0, stderr);
+});
+
 // ─── Formas de burlar o guard de CORS (todas têm de falhar) ──────────────────
 
 const CORS_BURLAS = {
