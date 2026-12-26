@@ -4,8 +4,13 @@
  * O SQL roda via execute_readonly_query (SECURITY DEFINER, service_role), ou seja
  * SEM RLS: o unico isolamento entre usuarios e o predicado user_id exigido aqui.
  * Por isso nao basta "existir o predicado" — a consulta nao pode ter forma capaz
- * de alargar o conjunto de linhas alem desse predicado.
+ * de alargar o conjunto de linhas alem desse predicado. A forma aceita esta em
+ * sql-estrutura.ts.
  */
+
+import { analisarConsulta, filtraPorUsuario } from "./sql-estrutura.ts";
+
+export { temOrNoNivelPrincipal } from "./sql-estrutura.ts";
 
 export type ResultadoGuard = { ok: true } | { ok: false; motivo: string; status: 400 | 403 };
 
@@ -34,10 +39,6 @@ export const TABELAS_PERMITIDAS = [
 const TABELAS_DE_INTEGRACAO_BASE: readonly string[] = TABELAS_PERMITIDAS.slice(5);
 export const TABELAS_DE_INTEGRACAO: readonly string[] = TABELAS_DE_INTEGRACAO_BASE;
 
-function escaparRegex(texto: string): string {
-  return texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 /**
  * Nomes de tabela citados na consulta (depois de FROM/JOIN e nas colunas qualificadas
  * `tabela.coluna`). O guard precisa disso para barrar tabela fora da allowlist: o SQL
@@ -56,49 +57,17 @@ export function tabelasCitadas(sql: string): string[] {
   return [...nomes];
 }
 
-/** Conta ocorrencias do token SELECT fora de literais. */
-function contarSelects(sql: string): number {
-  return (sql.match(/\bselect\b/gi) ?? []).length;
-}
-
-/** Existe um OR fora de parenteses? Um OR no nivel do WHERE alarga o filtro de usuario. */
-export function temOrNoNivelPrincipal(sql: string): boolean {
-  let profundidade = 0;
-  let dentroDeLiteral = false;
-  for (let i = 0; i < sql.length; i += 1) {
-    const c = sql[i];
-    if (c === "'") {
-      dentroDeLiteral = !dentroDeLiteral;
-      continue;
-    }
-    if (dentroDeLiteral) continue;
-    if (c === "(") profundidade += 1;
-    else if (c === ")") profundidade -= 1;
-    else if (profundidade === 0 && (c === "o" || c === "O")) {
-      const anterior = i === 0 ? " " : sql[i - 1];
-      const proximo = sql[i + 1] ?? " ";
-      const seguinte = sql[i + 2] ?? " ";
-      if (
-        (proximo === "r" || proximo === "R") &&
-        /[\s(]/.test(anterior) &&
-        /[\s(]/.test(seguinte)
-      ) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-/** Monta o regex do predicado user_id = '<id>' ligado por WHERE/AND/ON. */
-export function predicadoDoUsuario(userId: string): RegExp {
-  const escapado = userId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:where|and|on)\\s+(?:[\\w.]+\\.)?user_id\\s*=\\s*'${escapado}'`, "i");
-}
+const MOTIVOS = {
+  forma: "Consulta inválida: formato de consulta não permitido.",
+  subconsulta: "Consulta inválida: subconsultas não são permitidas.",
+  funcao: "Consulta não permitida: função fora do escopo do assistente.",
+  or: "Consulta inválida: OR fora de parênteses não é permitido.",
+} as const;
+const FORA_DO_ESCOPO = "Consulta não permitida: tabela fora do escopo do assistente.";
 
 export function validarSqlGerado(
   sqlBruto: string,
-  opcoes: { userId: string; exigirFiltroDeUsuario: boolean },
+  opcoes: { userId: string },
 ): ResultadoGuard {
   const sql = sqlBruto.trim();
 
@@ -120,21 +89,26 @@ export function validarSqlGerado(
   if (OPERADORES_DE_CONJUNTO.test(sql)) {
     return { ok: false, motivo: "Consulta inválida: UNION/INTERSECT/EXCEPT não são permitidos.", status: 403 };
   }
-  for (const tabela of tabelasCitadas(sql)) {
-    if (!(TABELAS_PERMITIDAS as readonly string[]).includes(tabela)) {
-      return { ok: false, motivo: "Consulta não permitida: tabela fora do escopo do assistente.", status: 403 };
-    }
+  const permitidas: readonly string[] = TABELAS_PERMITIDAS;
+  if (tabelasCitadas(sql).some((tabela) => !permitidas.includes(tabela))) {
+    return { ok: false, motivo: FORA_DO_ESCOPO, status: 403 };
   }
 
-  if (!opcoes.exigirFiltroDeUsuario) return { ok: true };
+  const analise = analisarConsulta(sql);
+  if (!analise.ok) {
+    return { ok: false, motivo: MOTIVOS[analise.falha], status: 403 };
+  }
+  const { tabelas } = analise;
+  if (tabelas.some((tabela) => !permitidas.includes(tabela.nome))) {
+    return { ok: false, motivo: FORA_DO_ESCOPO, status: 403 };
+  }
 
-  if (contarSelects(sql) > 1) {
-    return { ok: false, motivo: "Consulta inválida: subconsultas não são permitidas.", status: 403 };
-  }
-  if (temOrNoNivelPrincipal(sql)) {
-    return { ok: false, motivo: "Consulta inválida: OR fora de parênteses não é permitido.", status: 403 };
-  }
-  if (!predicadoDoUsuario(opcoes.userId).test(sql)) {
+  // Toda tabela de CRM citada precisa do seu filtro, mesmo ao lado de uma de integracao.
+  const semFiltro = tabelas.some((tabela) =>
+    !TABELAS_DE_INTEGRACAO.includes(tabela.nome) &&
+    !filtraPorUsuario(tabela, opcoes.userId, tabelas.length === 1)
+  );
+  if (semFiltro) {
     return { ok: false, motivo: "Consulta deve filtrar por usuário autenticado.", status: 403 };
   }
 
