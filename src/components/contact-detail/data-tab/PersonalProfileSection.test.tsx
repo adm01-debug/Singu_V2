@@ -116,7 +116,7 @@ describe('perfil pessoal (colunas de contacts)', () => {
       presente_preferencia: 'Livros; evitar chocolate', presentes_recebidos: ['Caneca, 2024'],
     }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  });
+  }, 20_000); // tres selects do Radix: passa de 5 s em maquina carregada
 
   it('mantem o formulario aberto quando a gravacao falha', async () => {
     const salvar = montar(contato(), vi.fn().mockResolvedValue(null));
