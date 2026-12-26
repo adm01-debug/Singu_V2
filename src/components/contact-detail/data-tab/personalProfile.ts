@@ -1,10 +1,13 @@
 import type { Json } from '@/integrations/supabase/types';
+import { BRAZILIAN_STATES } from '@/lib/brazilianStates';
 
 /** Mesma lista do CHECK contacts_signo_valido. */
 export const SIGNOS = [
   'Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem',
   'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes',
 ] as const;
+
+export const OPCOES_UF = BRAZILIAN_STATES.map(({ uf }) => ({ valor: uf as string, rotulo: uf as string }));
 
 /** Select do Radix nao aceita valor vazio. */
 export const NAO_INFORMADO = 'nao_informado';

@@ -7,8 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import type { Contact } from '@/hooks/useContactDetail';
 import type { TablesUpdate } from '@/integrations/supabase/types';
-import { Campo, Linha, OPCOES_UF, SelectOpcional } from './PersonalProfileFields';
-import { SIGNOS, lerPets, linhasParaLista, textoOuNulo } from './personalProfile';
+import { Campo, Linha, SelectOpcional } from './PersonalProfileFields';
+import { OPCOES_UF, SIGNOS, lerPets, linhasParaLista, textoOuNulo } from './personalProfile';
 
 export type PersonalProfileUpdate = Pick<TablesUpdate<'contacts'>,
   | 'time_futebol' | 'signo' | 'naturalidade_cidade' | 'naturalidade_uf' | 'tem_filhos' | 'pets'

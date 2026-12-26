@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BRAZILIAN_STATES } from '@/lib/brazilianStates';
 import { NAO_INFORMADO } from './personalProfile';
 
 export function Campo({ id, rotulo, children }: { id: string; rotulo: string; children: ReactNode }) {
@@ -29,8 +28,6 @@ export function SelectOpcional({ id, valor, onChange, opcoes }: {
     </Select>
   );
 }
-
-export const OPCOES_UF = BRAZILIAN_STATES.map(({ uf }) => ({ valor: uf as string, rotulo: uf as string }));
 
 export function Linha({ rotulo, valor }: { rotulo: string; valor: string | null | undefined }) {
   if (!valor) return null;

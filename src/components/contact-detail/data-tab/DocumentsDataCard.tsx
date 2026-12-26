@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import type { ContactSensitivePersonalData, SensitivePersonalDataUpdate } from '@/hooks/useContactPersonalData';
 import { ConsentedDataCard, ConsentedForm, type Consentimento } from './ConsentedDataCard';
-import { Campo, Linha, OPCOES_UF, SelectOpcional } from './PersonalProfileFields';
-import { formatarDataSemFuso, textoOuNulo } from './personalProfile';
+import { Campo, Linha, SelectOpcional } from './PersonalProfileFields';
+import { OPCOES_UF, formatarDataSemFuso, textoOuNulo } from './personalProfile';
 
 interface Props {
   data: ContactSensitivePersonalData | null;
