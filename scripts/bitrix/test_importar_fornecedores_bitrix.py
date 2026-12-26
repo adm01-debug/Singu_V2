@@ -206,6 +206,12 @@ class Gravacao(unittest.TestCase):
         out = self.carga([item(self.b, "Parecida", 1, fone="11955550001"), item(self.b + 1, "Outra Ficha", 1, D)])
         self.assertIn("| ligar | mesmo CNPJ | 1 |", out)
 
+    def test_mudanca_posterior_na_empresa_nao_encerra_o_papel(self):
+        self.carga([item(self.b, "Grava Bem", 3, B), item(self.b + 1, "Leva Já", 2, C)], (), "--aplicar")
+        self.c.execute("update public.companies set nome_crm = nome_crm || ' X', is_customer = true where bitrix_company_id between %s and %s", (self.b, self.b + 1))
+        e = dict(self.q("select bitrix_company_id, id from public.companies where bitrix_company_id between %s and %s", self.b, self.b + 1))
+        self.assertEqual([self.papeis(e[self.b + n]) for n in range(2)], [{("prestador", None), ("cliente", None)}, {("transportadora", None), ("cliente", None)}])
+
     def test_desfazer_respeita_o_que_alguem_mudou_depois(self):
         emp = self.cliente("Outro Cliente", C)
         self.carga([item(self.b, "X", 1, C, razao="Razão da Carga Ltda", fantasia="Fantasia da Carga")], (), "--aplicar")
