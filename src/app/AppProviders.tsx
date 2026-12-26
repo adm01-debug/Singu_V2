@@ -1,3 +1,5 @@
+// Antes do BrowserRouter montar: o aviso de alterações não salvas escuta o "voltar" primeiro.
+import '@/hooks/useUnsavedChangesGuard';
 import { assertProviderOrder } from '@/lib/providerGuard';
 import { ProviderErrorBoundary } from '@/components/feedback/ProviderErrorBoundary';
 import { HelmetProvider } from 'react-helmet-async';

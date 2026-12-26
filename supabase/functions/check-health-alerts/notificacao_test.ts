@@ -187,3 +187,24 @@ Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferê
 Deno.test('e-mail de alerta crítico sai mesmo com urgência mínima crítica', async () => {
   assertEquals(await rodarComPreferencias(['email'], 'critical'), { sino: 1, tentativasDeEmail: 1 });
 });
+
+/** A resposta traz nomes de clientes: quem chama logado só pode processar a própria conta. */
+Deno.test('chamada de usuário processa só a própria conta; o cron processa todas', async () => {
+  const filtros: Array<string | null> = [];
+
+  await withHandler('check-health-alerts', (req) => {
+    const url = new URL(req.url);
+    if (url.pathname === '/rest/v1/health_alert_settings') {
+      filtros.push(url.searchParams.get('user_id'));
+      return Response.json([]);
+    }
+    return Response.json([]);
+  }, async (submit) => {
+    const doUsuario = await submit({}, { Authorization: 'Bearer token-teste' });
+    assertEquals(doUsuario.status, 200, await doUsuario.clone().text());
+    const doCron = await submit({}, { 'x-cron-secret': 'cron-teste' });
+    assertEquals(doCron.status, 200, await doCron.clone().text());
+
+    assertEquals(filtros, [`eq.${usuario}`, null]);
+  });
+});

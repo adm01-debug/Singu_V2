@@ -212,9 +212,11 @@ Deno.serve(async (req) => {
 
     log.info("check_started");
 
-    const { data: allSettings, error: settingsError } = await supabase
-      .from("health_alert_settings")
-      .select("*");
+    // Chamada de usuário (botão "Verificar agora") vale só para a própria conta: a resposta traz
+    // nomes de clientes. A varredura de todas as contas é só do cron.
+    let consulta = supabase.from("health_alert_settings").select("*");
+    if (guard.userId) consulta = consulta.eq("user_id", guard.userId);
+    const { data: allSettings, error: settingsError } = await consulta;
 
     if (settingsError) {
       log.error("fetch_settings_failed", { error: settingsError.message });
