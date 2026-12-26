@@ -7,11 +7,11 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { ArrowRight, Star, Trash2 } from 'lucide-react';
+import { ArrowRight, Star, X } from 'lucide-react';
 import { queryExternalData } from '@/lib/externalData';
 import {
   useEntityRelationships,
-  useDeleteEntityRelationship,
+  useEndEntityRelationship,
   ROLE_LABELS,
   type EntityRelationship,
   type EntityType,
@@ -59,7 +59,7 @@ function labelFor(type: EntityType, id: string, labels?: Map<string, string>) {
 
 export function RelationshipList() {
   const { data: relationships, isLoading } = useEntityRelationships();
-  const del = useDeleteEntityRelationship();
+  const encerrar = useEndEntityRelationship();
   const [pending, setPending] = useState<EntityRelationship | null>(null);
 
   const ids = useMemo(() => {
@@ -99,10 +99,10 @@ export function RelationshipList() {
             )}
             <Button
               size="icon" variant="ghost" className="ml-auto shrink-0"
-              aria-label="Remover vínculo"
+              aria-label="Encerrar vínculo"
               onClick={() => setPending(r)}
             >
-              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+              <X className="h-3.5 w-3.5" />
             </Button>
           </li>
         ))}
@@ -111,7 +111,7 @@ export function RelationshipList() {
       <AlertDialog open={!!pending} onOpenChange={(o) => { if (!o) setPending(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remover vínculo?</AlertDialogTitle>
+            <AlertDialogTitle>Encerrar vínculo?</AlertDialogTitle>
             <AlertDialogDescription>
               {pending && `${labelFor(pending.from_type, pending.from_id, labels)} → ${labelFor(pending.to_type, pending.to_id, labels)} (${ROLE_LABELS[pending.role]})`}
             </AlertDialogDescription>
@@ -119,12 +119,12 @@ export function RelationshipList() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              disabled={del.isPending}
+              disabled={encerrar.isPending}
               onClick={() => {
-                if (pending) del.mutate(pending.id, { onSuccess: () => setPending(null) });
+                if (pending) encerrar.mutate(pending.id, { onSuccess: () => setPending(null) });
               }}
             >
-              Remover
+              Encerrar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

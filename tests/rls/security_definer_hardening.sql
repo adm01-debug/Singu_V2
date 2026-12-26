@@ -118,13 +118,16 @@ BEGIN
   --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
   --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
   --   eventos_destino_salvar/ativar para as versoes de service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 218).', total;
+  -- +4 em 2026-12-26: fn_contatos_vinculados_carteira() (20261226200000, policy de contacts, escopada por auth.uid());
+  --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
+  --   empresa_fusao_desfazer(uuid) (20261226210500; EXECUTE so para service_role). Todas com search_path travado.
+  RAISE NOTICE 'DEFINER total = % (baseline 222).', total;
 
-  IF total <> 218 THEN
+  IF total <> 222 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 218/218 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 222/222 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 

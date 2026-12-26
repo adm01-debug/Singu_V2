@@ -5,7 +5,19 @@ const NOMES_TIPO: Record<string, string> = {
   empresa_conversa_whaticket: 'Empresa citada no WhaTicket',
   contato_whaticket_empresa: 'Contato do WhaTicket sem empresa',
   pa_nome_padrao: 'Nome de PA',
+  cnpj_repetido: 'CNPJ repetido',
+  empresa_sem_cnpj_repetida: 'Sem CNPJ, parece repetida',
 };
+
+/** Tipos em que aprovar já muda o cadastro (migration 20261226210500); nos demais, só registra a decisão. */
+const AVISO_AO_APROVAR: Record<string, string> = {
+  cnpj_repetido: 'Aprovar arquiva a repetida e leva contatos e conversas para a que fica. Recusar exige o motivo.',
+  empresa_sem_cnpj_repetida: 'Aprovar arquiva a sem CNPJ e leva contatos e conversas para a que tem CNPJ. Recusar exige o motivo.',
+};
+
+export function avisoAoAprovar(tipo: string): string | null {
+  return AVISO_AO_APROVAR[tipo] ?? null;
+}
 
 export function nomeDoTipo(tipo: string): string {
   if (NOMES_TIPO[tipo]) return NOMES_TIPO[tipo];
