@@ -3,6 +3,7 @@ import { z } from "npm:zod@3.23.8";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { scopedCorsHeaders } from "../_shared/auth.ts";
+import { mapearLinha, recusarColunas } from "../_shared/colunas-webhook.ts";
 import {
   detectSignatureProvider,
   isValidIdempotencyKey,
@@ -272,6 +273,18 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Recusa antes do nonce e da cota: nada é gravado e o integrador pode
+  // reenviar com a mesma chave depois de corrigir o mapeamento.
+  const finalRow = mapearLinha(webhook.field_mapping, payload);
+  const recusa = await recusarColunas(admin, webhook.target_entity, finalRow, {
+    webhook_id: webhook.id,
+    payload,
+    source_ip: sourceIp,
+    user_agent: userAgent,
+    latency_ms: Date.now() - t0,
+  }, cors);
+  if (recusa) return recusa;
+
   const { error: cleanupError } = await admin
     .from("incoming_webhook_nonces")
     .delete()
@@ -336,17 +349,6 @@ Deno.serve(async (req) => {
       });
     }
   }
-
-  // Mapear payload
-  const mapping = (webhook.field_mapping ?? {}) as Record<string, string>;
-  const mapped: Record<string, unknown> = {};
-  for (const [target, path] of Object.entries(mapping)) {
-    const parts = path.split(".");
-    let v: unknown = payload;
-    for (const p of parts) v = (v as Record<string, unknown> | null)?.[p];
-    if (v !== undefined) mapped[target] = v;
-  }
-  const finalRow = Object.keys(mapped).length ? mapped : payload;
 
   const tableMap: Record<string, string> = {
     contact: "contacts",

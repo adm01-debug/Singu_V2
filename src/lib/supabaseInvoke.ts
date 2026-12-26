@@ -5,10 +5,10 @@
  * Uso:
  *   const { data, error } = await invokeWithTrace('ask-crm', { body: { question } });
  *
- * Reusa trace ID se fornecido, senão gera novo via `newTraceId()`.
+ * Reusa trace ID se fornecido, senão o da rota atual via `currentTraceId()`.
  */
 import { supabase } from "@/integrations/supabase/client";
-import { newTraceId, TRACE_HEADER_NAME } from "@/lib/requestId";
+import { currentTraceId, TRACE_HEADER_NAME } from "@/lib/requestId";
 import { logger } from "@/lib/logger";
 
 export interface InvokeWithTraceOptions {
@@ -27,7 +27,7 @@ export async function invokeWithTrace<T = unknown>(
   fnName: string,
   options: InvokeWithTraceOptions = {},
 ): Promise<InvokeResult<T>> {
-  const traceId = options.traceId || newTraceId();
+  const traceId = options.traceId || currentTraceId();
   const headers = {
     ...(options.headers || {}),
     [TRACE_HEADER_NAME]: traceId,

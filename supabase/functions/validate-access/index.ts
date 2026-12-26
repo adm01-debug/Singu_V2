@@ -1,5 +1,5 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
-import { jsonError, jsonOk, handleCorsAndMethod, withAuth, guardBody } from "../_shared/auth.ts";
+import { jsonError, jsonOk, handleCorsAndMethod, authenticateRequest, guardBody } from "../_shared/auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { z } from "npm:zod@3.23.8";
@@ -18,9 +18,14 @@ Deno.serve(async (req) => {
   const corsOrMethod = handleCorsAndMethod(req);
   if (corsOrMethod) return corsOrMethod;
 
-  const authResult = await withAuth(req);
-  if (authResult instanceof Response) return authResult;
-  const userId = authResult;
+  // authenticateRequest e nao withAuth: a withAuth ja aplica a politica e responderia 403,
+  // que o navegador trata como indisponibilidade (fail-open) em vez de encerrar a sessao.
+  let userId: string;
+  try {
+    userId = await authenticateRequest(req);
+  } catch {
+    return jsonError("Unauthorized", 401, req);
+  }
 
   const rl = await limiter.checkAsync(userId, req);
   if (rl) return rl;

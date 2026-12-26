@@ -4,6 +4,8 @@
  * A conferencia agora e uma leitura com o JWT do chamador — quem diz se o contato
  * aparece e a RLS, que tambem libera carteira, gestor e admin.
  *
+ * Os casos "detector:" ao fim cobrem o mesmo contrato no social-events-detector.
+ *
  * Roda com:
  *   deno test --allow-net --allow-env --allow-run --allow-read \
  *     supabase/functions/sync-social-interests/posse_test.ts
@@ -89,4 +91,66 @@ Deno.test("recusa a fila que aponta para outro contato", async () => {
     assertEquals(corpo.error, "Contato ou fila de outro usuario");
     assertEquals(escritas, []);
   });
+});
+
+// A15: social-events-detector usa o mesmo tipo de conferencia. O lote global (service_role,
+// credito do Firecrawl) e do agendador e do admin; usuario comum so o contato que a RLS mostra.
+function detector(leituras: string[], opcoes: { admin?: boolean; visivel?: boolean } = {}) {
+  return (req: Request) => {
+    const url = new URL(req.url);
+    if (url.pathname === "/rest/v1/access_security_settings") return Response.json([]);
+    if (url.pathname === "/rest/v1/rpc/has_role_interno") return Response.json(opcoes.admin === true);
+    leituras.push(`${url.pathname}${url.search}`);
+    if (url.pathname === "/rest/v1/contacts") {
+      return Response.json(leituraDoChamador(req) && opcoes.visivel ? [{ id: CONTATO }] : []);
+    }
+    return Response.json([]);
+  };
+}
+
+const comFirecrawl = () => ({ FIRECRAWL_API_KEY: "firecrawl-teste" });
+const agenda = (leituras: string[]) => leituras.filter((l) => l.includes("social_scraping_schedule"));
+
+Deno.test("detector: usuario comum sem contactId recebe 400 e nao le a agenda", async () => {
+  const leituras: string[] = [];
+  await withHandler("social-events-detector", detector(leituras), async (submit) => {
+    const resposta = await submit({}, { Authorization: "Bearer sessao" });
+    await resposta.body?.cancel();
+    assertEquals(resposta.status, 400);
+    assertEquals(leituras, []);
+  }, false, comFirecrawl);
+});
+
+Deno.test("detector: contato que a RLS nao mostra recebe 403 e nao le a agenda", async () => {
+  const leituras: string[] = [];
+  await withHandler("social-events-detector", detector(leituras), async (submit) => {
+    const resposta = await submit({ contactId: CONTATO }, { Authorization: "Bearer sessao" });
+    await resposta.body?.cancel();
+    assertEquals(resposta.status, 403);
+    assertEquals(agenda(leituras), []);
+  }, false, comFirecrawl);
+});
+
+Deno.test("detector: usuario comum com contato visivel processa so a agenda dele", async () => {
+  const leituras: string[] = [];
+  await withHandler("social-events-detector", detector(leituras, { visivel: true }), async (submit) => {
+    const resposta = await submit({ contactId: CONTATO }, { Authorization: "Bearer sessao" });
+    assertEquals(resposta.status, 200);
+    assertEquals((await resposta.json()).processed, 0);
+    assertEquals(agenda(leituras).length, 1);
+    assertEquals(new URL(`http://x${agenda(leituras)[0]}`).searchParams.get("contact_id"), `eq.${CONTATO}`);
+  }, false, comFirecrawl);
+});
+
+Deno.test("detector: agendador e admin seguem no lote global", async () => {
+  for (const headers of [{ "x-cron-secret": "cron-teste" }, { Authorization: "Bearer sessao" }] as Record<string, string>[]) {
+    const leituras: string[] = [];
+    await withHandler("social-events-detector", detector(leituras, { admin: true }), async (submit) => {
+      const resposta = await submit({}, headers);
+      await resposta.body?.cancel();
+      assertEquals(resposta.status, 200);
+      assertEquals(agenda(leituras).length, 1);
+      assertEquals(new URL(`http://x${agenda(leituras)[0]}`).searchParams.has("contact_id"), false);
+    }, false, comFirecrawl);
+  }
 });

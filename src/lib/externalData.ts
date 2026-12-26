@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from "@/lib/logger";
+import { currentTraceId, TRACE_HEADER_NAME } from '@/lib/requestId';
 import { getCircuitBreaker, CircuitOpenError } from "@/lib/circuitBreaker";
 import { z } from 'zod';
 
@@ -111,6 +112,8 @@ async function callExternalData(body: Record<string, unknown>, signal?: AbortSig
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${accessToken}`,
         'apikey': ANON_KEY,
+        // Só na edge: a RPC via REST fica sem o header.
+        ...(canonicalRpc ? {} : { [TRACE_HEADER_NAME]: currentTraceId() }),
       },
       body: JSON.stringify(canonicalRpc ? canonicalRpc.params : body),
       signal,

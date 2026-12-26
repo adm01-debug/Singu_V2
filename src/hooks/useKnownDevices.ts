@@ -45,12 +45,16 @@ export function useKnownDevices(habilitado = true) {
         .update({ is_revoked: true, revoked_at: new Date().toISOString() })
         .eq('id', id);
       if (error) throw error;
+      // is_revoked é só a marca na lista; quem derruba o acesso é o encerramento das sessões.
+      // O Auth não encerra por aparelho: saem todas, menos a atual.
+      const { error: erroSaida } = await supabase.auth.signOut({ scope: 'others' });
+      if (erroSaida) {
+        throw new Error('Dispositivo marcado como revogado, mas as sessões não foram encerradas. Use "Encerrar outras sessões".');
+      }
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: key });
-      toast.success('Dispositivo revogado.');
-    },
+    onSuccess: () => toast.success('Dispositivo revogado e outras sessões encerradas.'),
     onError: (e: Error) => toast.error(parseApiError(e)),
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
 
   const encerrarOutrasSessoes = useMutation({

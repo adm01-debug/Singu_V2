@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
+import { camposRecusados } from "../_shared/colunas-webhook.ts";
 import { classificarDestino, MOTIVO_PAYLOAD_INVALIDO, payloadInvalido } from "./destino.ts";
 
 
@@ -132,6 +133,14 @@ Deno.serve(async (req) => {
     }
     if (payloadVazio) {
       failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: MOTIVO_PAYLOAD_INVALIDO });
+      results.push({ id: row.id, status: "failed" });
+      continue;
+    }
+
+    // Mesma regra do incoming-webhook. Reprocessar nao muda o resultado.
+    const recusados = camposRecusados(webhook.target_entity, finalRow);
+    if (recusados.length) {
+      failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: `Campos recusados: ${recusados.join(", ")}` });
       results.push({ id: row.id, status: "failed" });
       continue;
     }
