@@ -44,28 +44,31 @@ Deno.serve(async (req) => {
     // Check if device is known
     const { data: existing } = await supabase
       .from("user_known_devices")
-      .select("id, is_trusted")
+      .select("id, is_trusted, login_count")
       .eq("user_id", userId)
       .eq("device_fingerprint", fingerprint)
       .maybeSingle();
 
     if (existing) {
       // Update last used (best-effort, does not affect response)
+      const agora = new Date().toISOString();
+      // A tela de dispositivos mostra last_seen_at e login_count.
       await bestEffortWrite(supabase
         .from("user_known_devices")
-        .update({ last_used_at: new Date().toISOString() })
+        .update({ last_used_at: agora, last_seen_at: agora, login_count: (existing.login_count ?? 0) + 1 })
         .eq("id", existing.id), "user_known_devices update error:");
 
       return jsonOk({ is_new: false, is_trusted: existing.is_trusted }, req);
     }
 
     // Register new device
+    const nomeDoAparelho = device_name ?? `${browser} em ${os}`;
     const { data: newDevice } = await supabase
       .from("user_known_devices")
       .insert({
         user_id: userId,
         device_fingerprint: fingerprint,
-        device_name: device_name ?? `${browser} em ${os}`,
+        device_name: nomeDoAparelho,
         browser,
         os,
         is_trusted: false,
@@ -75,12 +78,33 @@ Deno.serve(async (req) => {
 
     // Create notification (best-effort)
     if (newDevice) {
+      // Sem linha de preferência vale o padrão da tela: avisar.
+      const { data: preferencia } = await supabase
+        .from("access_security_settings")
+        .select("notify_new_device")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const avisar = preferencia?.notify_new_device !== false;
+
       await bestEffortWrite(supabase.from("device_login_notifications").insert({
         user_id: userId,
         device_id: newDevice.id,
+        event_type: "new_device",
+        channel: avisar ? "in_app" : null,
         ip_address,
         location: location ?? null,
       }), "device_login_notifications insert error:");
+
+      if (avisar) {
+        await bestEffortWrite(supabase.from("notifications").insert({
+          user_id: userId,
+          // notifications_type_check só aceita info|warning|success|error|action_required.
+          type: "warning",
+          title: "Novo dispositivo acessou sua conta",
+          message: `${nomeDoAparelho} entrou na sua conta. Se não foi você, troque a senha e encerre as outras sessões em Configurações › Segurança.`,
+          action_url: "/configuracoes",
+        }), "notifications insert error:");
+      }
     }
 
     return jsonOk({ is_new: true, is_trusted: false }, req);
