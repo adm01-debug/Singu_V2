@@ -109,6 +109,9 @@ BEGIN
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
   --   escrita da fila de revisao; checa admin/gestor/IC no corpo, search_path travado, sem EXECUTE para anon.
+  -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
+  --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
+  --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
 
   IF total <> 209 THEN
