@@ -38,25 +38,53 @@ const TOOLS = [
 
 type Admin = SupabaseClient;
 
+/**
+ * Escapa um valor para operando ilike: a barra invertida sai primeiro, porque as regras
+ * seguintes se enxergam em sequência e precisam continuar válidas.
+ */
+function escaparIlike(valor: string): string {
+  let saida = valor.slice(0, 200).split(String.fromCharCode(0)).join("");
+  for (const [de, para] of [["\\", "\\\\"], ["%", "\\%"], ["_", "\\_"], ["*", "\\*"]] as const) {
+    saida = saida.split(de).join(para);
+  }
+  return saida;
+}
+
+/**
+ * Busca contatos por nome, sobrenome ou e-mail sem montar `.or()` com texto do usuário
+ * (vírgula e parêntese viram sintaxe): três ilike parametrizados + união local.
+ */
+async function buscarContatos(admin: Admin, ownerUserId: string, termo: string, limit: number) {
+  const padrao = `%${escaparIlike(termo)}%`;
+  const consultas = ["first_name", "last_name", "email"].map((campo) =>
+    admin.from("contacts")
+      .select("id,first_name,last_name,email,phone")
+      .eq("user_id", ownerUserId)
+      .ilike(campo, padrao)
+      .limit(limit)
+  );
+  const respostas = await Promise.all(consultas);
+  const vistos = new Set<string>();
+  const data: Array<{ id: string } & Record<string, unknown>> = [];
+  for (const resposta of respostas) {
+    for (const linha of resposta.data ?? []) {
+      if (vistos.has(linha.id) || data.length >= limit) continue;
+      vistos.add(linha.id);
+      data.push(linha);
+    }
+  }
+  return data;
+}
+
 async function callTool(name: string, args: Record<string, unknown>, admin: Admin, ownerUserId: string) {
   const limit = Math.min(Number(args.limit ?? 10), 100);
 
   if (name === "search_contacts") {
-    // Escape ilike wildcards AND every PostgREST .or() token separator/operator to prevent query manipulation
-    const q = String(args.query ?? "").slice(0, 200)
-      .replace(/%/g, "\\%").replace(/_/g, "\\_")
-      .replace(/[(),.*:"'\\]/g, "");
-    const { data } = await admin.from("contacts")
-      .select("id,first_name,last_name,email,phone")
-      .eq("user_id", ownerUserId)
-      .or(`first_name.ilike.%${q}%,last_name.ilike.%${q}%,email.ilike.%${q}%`)
-      .limit(limit);
-    return { content: [{ type: "text", text: JSON.stringify(data ?? [], null, 2) }] };
+    const data = await buscarContatos(admin, ownerUserId, String(args.query ?? ""), limit);
+    return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
   }
   if (name === "search_companies") {
-    const q = String(args.query ?? "").slice(0, 200)
-      .replace(/%/g, "\\%").replace(/_/g, "\\_")
-      .replace(/[(),.*:"'\\]/g, "");
+    const q = escaparIlike(String(args.query ?? ""));
     const { data } = await admin.from("companies")
       .select("id,nome_crm,cnpj,industry")
       .eq("user_id", ownerUserId)
