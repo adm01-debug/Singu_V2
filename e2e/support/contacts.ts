@@ -115,7 +115,15 @@ async function criarContatoSemente(page: Page): Promise<void> {
   // O app engole a falha de gravação em um toast destrutivo e mantém o
   // diálogo aberto; sem ler o toast o teste só diz "esperava hidden" e
   // esconde o motivo (403, timeout, validação).
-  const falha = page.locator('[data-sonner-toast][data-type="error"], [data-sonner-toast].destructive').first();
+  // O projeto convive com dois toasters (sonner e o radix de use-toast). O
+  // useContacts usa o radix, por isso o seletor precisa cobrir os dois: com
+  // apenas [data-sonner-toast] o helper nunca achava a mensagem e reportava o
+  // subtítulo do diálogo ("Preencha os dados do contato"), escondendo a causa.
+  const falha = page
+    .locator(
+      '[data-sonner-toast][data-type="error"], [data-sonner-toast].destructive, [aria-label="Notifications"] li',
+    )
+    .first();
   const gravou = await expect(dialogo)
     .toBeHidden({ timeout: 15_000 })
     .then(() => true)
