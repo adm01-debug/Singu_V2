@@ -239,6 +239,50 @@ $fn$;
 REVOKE ALL ON FUNCTION public.empresa_papel_definir(uuid, text, boolean, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.empresa_papel_definir(uuid, text, boolean, text) TO authenticated, service_role;
 
+-- Marcar fornecedor ou transportadora cria a ficha em suppliers/carriers, tabelas que o vendedor não grava. Quem
+-- decide se a empresa pode mudar é a RLS de companies, antes daqui; a ficha é consequência e sai com permissão
+-- própria. Corpo igual ao de produção (20260329203616 e 20260330120931).
+CREATE OR REPLACE FUNCTION public.trg_fn_sync_company_supplier()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+BEGIN
+  -- Quando is_supplier muda para TRUE: criar registro em suppliers se não existe
+  IF NEW.is_supplier = true AND (OLD.is_supplier IS DISTINCT FROM true) THEN
+    INSERT INTO suppliers (id, company_id, created_at, updated_at)
+    VALUES (gen_random_uuid(), NEW.id, NOW(), NOW())
+    ON CONFLICT (company_id) DO NOTHING;
+  END IF;
+
+  -- Quando is_supplier muda para FALSE: NÃO deleta (preserva histórico)
+  -- Apenas registra que não é mais fornecedor ativo
+
+  RETURN NEW;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.trg_fn_sync_company_supplier() FROM PUBLIC, anon, authenticated;
+CREATE OR REPLACE FUNCTION public.trg_fn_sync_company_carrier()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+BEGIN
+  -- Quando is_carrier muda para TRUE: criar registro em carriers se não existe
+  IF NEW.is_carrier = true AND (OLD.is_carrier IS DISTINCT FROM true) THEN
+    INSERT INTO carriers (id, company_id, created_at, updated_at)
+    VALUES (gen_random_uuid(), NEW.id, NOW(), NOW())
+    ON CONFLICT (company_id) DO NOTHING;
+  END IF;
+
+  -- Quando is_carrier muda para FALSE: NÃO deleta (preserva histórico)
+  RETURN NEW;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.trg_fn_sync_company_carrier() FROM PUBLIC, anon, authenticated;
+
 -- Destino da triagem: considera o papel de prestador marcado na tela.
 CREATE OR REPLACE FUNCTION public.cadastro_papel_empresa(p_company_id uuid)
  RETURNS text
@@ -454,6 +498,44 @@ CREATE TRIGGER trg_companies_vinculos_fusao AFTER UPDATE OF merge_notes, deleted
   FOR EACH ROW WHEN (NEW.merge_notes IS NOT NULL AND NEW.deleted_at IS NOT NULL AND NOT NEW.merge_notes ? 'fusao_id')
   EXECUTE FUNCTION public.fn_vinculos_seguir_fusao();
 
+-- ── 7. telefone que é da empresa ──
+-- O tipo do telefone é calculado pelo formato: todo celular entra como corporativo, sem ninguém ter conferido.
+-- Confirmar que o número é da empresa é ato de pessoa, em campo próprio: fica quem e quando, carga automática não
+-- confirma, e trocar o número ou marcá-lo como pessoal desfaz a confirmação.
+ALTER TABLE public.contact_phones ADD COLUMN IF NOT EXISTS numero_da_empresa boolean NOT NULL DEFAULT false;
+ALTER TABLE public.contact_phones ADD COLUMN IF NOT EXISTS numero_da_empresa_em timestamptz;
+ALTER TABLE public.contact_phones ADD COLUMN IF NOT EXISTS numero_da_empresa_por uuid;
+COMMENT ON COLUMN public.contact_phones.numero_da_empresa IS
+  'Uma pessoa confirmou que o número é da empresa. É o que libera celular para quem atende o contato por outra empresa.';
+CREATE OR REPLACE FUNCTION public.fn_contact_phones_numero_da_empresa()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+DECLARE
+  v_antes boolean := TG_OP = 'UPDATE' AND OLD.numero_da_empresa;
+BEGIN
+  IF NEW.phone_type::text IN ('celular_pessoal', 'invalido')
+     OR (v_antes AND NEW.numero_normalizado IS DISTINCT FROM OLD.numero_normalizado)
+     OR (NOT v_antes AND auth.uid() IS NULL) THEN
+    NEW.numero_da_empresa := false;
+  END IF;
+  IF NOT coalesce(NEW.numero_da_empresa, false) THEN
+    NEW.numero_da_empresa := false; NEW.numero_da_empresa_em := NULL; NEW.numero_da_empresa_por := NULL;
+  ELSIF v_antes THEN
+    NEW.numero_da_empresa_em := OLD.numero_da_empresa_em; NEW.numero_da_empresa_por := OLD.numero_da_empresa_por;
+  ELSE
+    NEW.numero_da_empresa_em := now(); NEW.numero_da_empresa_por := auth.uid();
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_contact_phones_numero_da_empresa() FROM PUBLIC, anon, authenticated;
+-- Depois de trg_contact_phones_normalizar (ordem alfabética): compara o número já normalizado.
+DROP TRIGGER IF EXISTS trg_contact_phones_numero_da_empresa ON public.contact_phones;
+CREATE TRIGGER trg_contact_phones_numero_da_empresa BEFORE INSERT OR UPDATE ON public.contact_phones
+  FOR EACH ROW EXECUTE FUNCTION public.fn_contact_phones_numero_da_empresa();
+
 -- Empresas de um contato: a principal (contacts.company_id) e as ligadas. INVOKER: a RLS decide. O dono vê (para
 -- poder encerrar) o vínculo com empresa de outra carteira, sem o nome dela.
 DROP FUNCTION IF EXISTS public.contato_empresas(uuid);
@@ -496,7 +578,11 @@ AS $fn$
   SELECT r.id, ct.id, btrim(concat_ws(' ', ct.first_name, ct.last_name)), r.role::text,
          coalesce(r.metadata->>'cargo', ct.role_title), pr.nome_crm,
          (SELECT p.numero FROM public.contact_phones p
-           WHERE p.contact_id = ct.id AND p.phone_type::text IN ('celular_corporativo', 'fixo_comercial')
+           WHERE p.contact_id = ct.id AND coalesce(p.phone_type::text, '') NOT IN ('celular_pessoal', 'invalido')
+             -- Confirmado por alguém, ou fixo de verdade: DDD + número que começa de 2 a 5, ou 0800/0300. Fixo de 10
+             -- dígitos começando de 6 a 9 é celular antigo sem o nono dígito: espera confirmação, como os celulares.
+             AND (p.numero_da_empresa OR (p.phone_type::text = 'fixo_comercial'
+                  AND p.numero_normalizado ~ '^([0-9]{2}[2-5][0-9]{7}|0?[38]00[0-9]{6,7})$'))
            ORDER BY p.is_primary DESC NULLS LAST, p.created_at, p.id LIMIT 1)::text,
          (SELECT e.email FROM public.contact_emails e
            WHERE e.contact_id = ct.id AND e.email_type::text IN ('corporativo', 'comercial', 'compras', 'financeiro', 'marketing', 'nfe')
@@ -519,7 +605,7 @@ GRANT EXECUTE ON FUNCTION public.empresa_contatos_vinculados(uuid) TO authentica
 COMMENT ON FUNCTION public.empresa_contatos_vinculados(uuid) IS
   'Contatos ligados a uma empresa que o chamador enxerga: só nome, cargo, empresa e contato comercial. Única porta aberta pelo vínculo.';
 
--- ── 7. telefone pessoal continua pessoal ──
+-- ── 8. telefone pessoal continua pessoal ──
 -- A função acima só entrega telefone comercial, mas todo celular novo era gravado como corporativo, mesmo quando a
 -- pessoa escolhia "Celular Pessoal". Corpo de produção (26/12/2026) com essa única diferença. E-mail pessoal já é
 -- reconhecido pelo domínio (trg_normalizar_email).
@@ -575,7 +661,7 @@ BEGIN
 END;
 $function$;
 
--- ── 8. sugestão de rapport só para contato que se enxerga ──
+-- ── 9. sugestão de rapport só para contato que se enxerga ──
 -- Incluir sugestão pede enxergar o contato. Ler e alterar as próprias continua igual.
 DROP POLICY IF EXISTS "Users can manage their suggested rapport" ON public.suggested_rapport_intel;
 CREATE POLICY "Users can manage their suggested rapport" ON public.suggested_rapport_intel FOR ALL TO authenticated
@@ -596,6 +682,8 @@ RESET lock_timeout;
 -- validate_entity_relationship: recriar a partir da 20260712215719 (INVOKER, confere as duas pontas em toda alteração e
 --   desmarca o principal anterior).
 -- trg_normalizar_telefone_contact: recriar a partir da 20260306192439.
+-- trg_fn_sync_company_supplier e trg_fn_sync_company_carrier: ALTER FUNCTION ... SECURITY INVOKER.
+-- DROP TRIGGER IF EXISTS trg_contact_phones_numero_da_empresa ON public.contact_phones;  -- as três colunas ficam: são o registro de quem confirmou
 -- "Users can manage their suggested rapport" (suggested_rapport_intel): recriar com WITH CHECK ((SELECT auth.uid()) = user_id).
 -- Regras de entity_relationships que esta migration retirou (texto de produção em 26/12/2026):
 --   DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;

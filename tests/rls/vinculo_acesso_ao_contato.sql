@@ -3,7 +3,9 @@
 --   A. a função entrega só os campos comerciais; a linha do contato e as tabelas que dependem dela seguem fechadas;
 --   B. só cria vínculo quem tem acesso próprio ao contato (nem vínculo nem compartilhamento servem);
 --   C. dono e admin encerram qualquer vínculo do contato, e o acesso acaba na hora;
---   D. vínculo encerrado não reabre, nem por quem criou.
+--   D. vínculo encerrado não reabre, nem por quem criou;
+--   E. telefone: sai o fixo de verdade; celular, e fixo com cara de celular antigo, só depois que alguém confirma que
+--      é da empresa. Carga não confirma; trocar o número ou marcar como pessoal desfaz a confirmação.
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'vinculo.example.invalid')
@@ -170,5 +172,55 @@ BEGIN
   EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
   END;
 END $d$;
+
+-- E
+DO $e$
+DECLARE q record; tel text; fone uuid; por uuid; em timestamptz;
+BEGIN
+  BEGIN
+    DELETE FROM public.contact_phones WHERE contact_id = pg_temp.id('contato');
+    FOR q IN SELECT * FROM (VALUES
+        ('14999990001', false, 'celular'), ('1488880002', false, 'fixo com cara de celular antigo'), ('1433330003', true, 'fixo'), ('08001234567', true, '0800')) v(num, sai, nome) LOOP
+      -- numero_da_empresa = true vindo de carga (sem usuário) não vale como confirmação
+      PERFORM set_config('request.jwt.claim.sub', '', true);
+      PERFORM set_config('request.jwt.claims', '', true);
+      INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado, is_primary, numero_da_empresa) VALUES (pg_temp.id('contato'), q.num, q.num, true, true) RETURNING id INTO fone;
+      PERFORM pg_temp.entrar('vendedor');
+      EXECUTE 'SET LOCAL ROLE authenticated';
+      SELECT x.telefone INTO tel FROM public.empresa_contatos_vinculados(pg_temp.id('segunda')) x;
+      EXECUTE 'RESET ROLE';
+      IF (tel IS NOT NULL) <> q.sai THEN RAISE EXCEPTION 'E: % sem confirmação: esperado sair=%, veio %', q.nome, q.sai, tel; END IF;
+
+      -- quem não tem acesso ao contato não confirma; o dono confirma, e fica quem e quando
+      PERFORM pg_temp.entrar('vendedor');
+      EXECUTE 'SET LOCAL ROLE authenticated';
+      UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = fone;
+      EXECUTE 'RESET ROLE';
+      IF (SELECT numero_da_empresa FROM public.contact_phones WHERE id = fone) THEN RAISE EXCEPTION 'E: a segunda empresa confirmou o telefone'; END IF;
+      PERFORM pg_temp.entrar('dono');
+      EXECUTE 'SET LOCAL ROLE authenticated';
+      UPDATE public.contact_phones SET numero_da_empresa = true, numero_da_empresa_por = pg_temp.id('vendedor'), numero_da_empresa_em = 'epoch' WHERE id = fone;
+      EXECUTE 'RESET ROLE';
+      SELECT numero_da_empresa_por, numero_da_empresa_em INTO por, em FROM public.contact_phones WHERE id = fone;
+      IF por IS DISTINCT FROM pg_temp.id('dono') OR em IS DISTINCT FROM now() THEN RAISE EXCEPTION 'E: confirmação sem autor ou data de verdade: % %', por, em; END IF;
+      PERFORM pg_temp.entrar('vendedor');
+      EXECUTE 'SET LOCAL ROLE authenticated';
+      SELECT x.telefone INTO tel FROM public.empresa_contatos_vinculados(pg_temp.id('segunda')) x;
+      EXECUTE 'RESET ROLE';
+      IF tel IS DISTINCT FROM q.num THEN RAISE EXCEPTION 'E: % confirmado não saiu: %', q.nome, tel; END IF;
+
+      -- trocar o número ou marcar como pessoal desfaz
+      UPDATE public.contact_phones SET numero = '14999990009' WHERE id = fone;
+      IF (SELECT numero_da_empresa FROM public.contact_phones WHERE id = fone) THEN RAISE EXCEPTION 'E: número novo herdou a confirmação do antigo'; END IF;
+      PERFORM pg_temp.entrar('dono');
+      UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = fone;
+      UPDATE public.contact_phones SET phone_type = 'celular_pessoal' WHERE id = fone;
+      IF (SELECT numero_da_empresa FROM public.contact_phones WHERE id = fone) THEN RAISE EXCEPTION 'E: telefone pessoal continuou confirmado como da empresa'; END IF;
+      DELETE FROM public.contact_phones WHERE contact_id = pg_temp.id('contato');
+    END LOOP;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
+  END;
+END $e$;
 SELECT 'vinculo_acesso_ao_contato: OK' AS result;
 ROLLBACK;

@@ -14129,6 +14129,9 @@ export type Database = {
           is_verified: boolean | null
           is_whatsapp: boolean | null
           numero: string
+          numero_da_empresa: boolean
+          numero_da_empresa_em: string | null
+          numero_da_empresa_por: string | null
           numero_e164: string | null
           numero_normalizado: string
           observacao: string | null
@@ -14146,6 +14149,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado: string
           observacao?: string | null
@@ -14163,6 +14169,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero?: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado?: string
           observacao?: string | null

@@ -106,6 +106,7 @@ export function ContactDataTab({ contact }: Props) {
           onCopy={copyToClipboard}
           onAdd={(d) => phoneMutations.add.mutate(d)}
           onDelete={(id) => phoneMutations.remove.mutate(id)}
+          onNumeroDaEmpresa={(id, confirmado) => phoneMutations.update.mutate({ id, numero_da_empresa: confirmado })}
         />
         <EmailsCard
           emails={emails}

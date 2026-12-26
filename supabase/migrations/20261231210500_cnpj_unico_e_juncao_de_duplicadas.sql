@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS public.empresa_fusoes (
   campos_preenchidos jsonb NOT NULL DEFAULT '{}'::jsonb,
   carteira jsonb NOT NULL DEFAULT '{}'::jsonb,
   papeis_abertos jsonb NOT NULL DEFAULT '[]'::jsonb,
+  principais_desmarcados jsonb NOT NULL DEFAULT '[]'::jsonb,
   movidos jsonb NOT NULL DEFAULT '[]'::jsonb,
   nao_movidos jsonb NOT NULL DEFAULT '[]'::jsonb,
   desfeita_em timestamptz,
@@ -154,6 +155,8 @@ DECLARE
   v_carteira jsonb := '{}'::jsonb;
   v_papeis_antes uuid[];
   v_papeis jsonb;
+  v_principais uuid[];
+  v_desmarcados jsonb;
   v_movidos jsonb := '[]'::jsonb;
   v_parados jsonb := '[]'::jsonb;
   v_ids text[];
@@ -186,6 +189,8 @@ BEGIN
 
   -- a) o que está ligado à repetida passa para a que fica. O que uma regra única ou de histórico não
   --    deixa mudar continua na arquivada e é anotado.
+  SELECT coalesce(array_agg(e.id), '{}') INTO v_principais FROM public.entity_relationships e
+   WHERE e.is_primary AND ((e.from_type = 'company' AND e.from_id IN (p_fica, p_arquiva)) OR (e.to_type = 'company' AND e.to_id IN (p_fica, p_arquiva)));
   FOR r IN SELECT * FROM public.fn_empresa_referencias() LOOP
     IF r.chave IS NULL THEN
       v_parados := v_parados || jsonb_build_object('tabela', r.tabela, 'coluna', r.coluna, 'motivo', 'SEM_CHAVE');
@@ -209,6 +214,10 @@ BEGIN
       END LOOP;
     END;
   END LOOP;
+
+  -- Só cabe um vínculo principal por papel: chegando outro, o que já estava é desmarcado. Fica anotado.
+  SELECT coalesce(jsonb_agg(e.id ORDER BY e.id), '[]'::jsonb) INTO v_desmarcados FROM public.entity_relationships e
+   WHERE e.id = ANY (v_principais) AND NOT e.is_primary;
 
   -- b) carteira: a linha da repetida não pôde mudar porque a que fica já tem a sua. Se a da que fica está sem
   --    vendedor ou arquivada, assume o que está vivo na repetida; a que sobrou sai da carteira.
@@ -272,11 +281,11 @@ BEGIN
    WHERE x.company_id = p_fica AND x.encerrado_em IS NULL AND x.id <> ALL (v_papeis_antes);
 
   INSERT INTO public.empresa_fusoes (id, empresa_arquivada_id, empresa_fica_id, cnpj, motivo, caso_revisao_id, feita_por,
-      retrato_arquivada, retrato_fica, campos_preenchidos, carteira, papeis_abertos, movidos, nao_movidos)
+      retrato_arquivada, retrato_fica, campos_preenchidos, carteira, papeis_abertos, principais_desmarcados, movidos, nao_movidos)
   VALUES (v_fusao, p_arquiva, p_fica, public.fn_cnpj_chave(v_fica.cnpj), btrim(p_motivo), p_caso_id, auth.uid(),
       v_ja, v_jf,
       (SELECT coalesce(jsonb_object_agg(n.key, jsonb_build_object('antes', v_jf->n.key, 'depois', n.value)), '{}'::jsonb) FROM jsonb_each(v_novos) n),
-      v_carteira, v_papeis, v_movidos, v_parados);
+      v_carteira, v_papeis, v_desmarcados, v_movidos, v_parados);
   RETURN jsonb_build_object('status', 'success', 'fusao_id', v_fusao, 'fica', p_fica, 'arquivada', p_arquiva,
     'tabelas_movidas', jsonb_array_length(v_movidos), 'nao_movidos', jsonb_array_length(v_parados),
     'campos_preenchidos', (SELECT count(*) FROM jsonb_object_keys(v_novos)));
@@ -358,6 +367,14 @@ BEGIN
       v_faltam := v_faltam || jsonb_build_object('tabela', m->>'tabela', 'coluna', m->>'coluna', 'quantos', jsonb_array_length(m->'ids') - v_n);
     END IF;
   END LOOP;
+
+  -- Vínculo principal desmarcado pela junção não é remarcado sozinho (alguém pode ter escolhido outro): avisa quais.
+  SELECT jsonb_build_object('tabela', 'entity_relationships', 'coluna', 'is_primary', 'quantos', count(*), 'ids', jsonb_agg(e.id ORDER BY e.id))
+    INTO m FROM public.entity_relationships e
+   WHERE e.id IN (SELECT (jsonb_array_elements_text(f.principais_desmarcados))::uuid) AND NOT e.is_primary;
+  IF (m->>'quantos')::integer > 0 THEN
+    v_faltam := v_faltam || m;
+  END IF;
 
   -- e) carteira
   UPDATE public.customers SET deleted_at = NULL
