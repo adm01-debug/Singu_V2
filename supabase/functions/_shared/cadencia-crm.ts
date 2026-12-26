@@ -1,6 +1,7 @@
 // Executor das regras da aba "Cadências CRM" (crm_cadence_rules).
 // Gera somente TAREFAS INTERNAS: nada é enviado ao cliente (e-mail, WhatsApp, SMS ou push).
-// O histórico em crm_automation_logs (aba "Auditoria CRM") é também o estado da sequência.
+// O histórico em crm_automation_logs (aba "Auditoria CRM") é também o estado da sequência;
+// como a retenção o apaga, o estado antigo é lido das próprias tarefas.
 import { fetchAllPages } from "./pagination.ts";
 
 export const AUTOMACAO_CADENCIA = "Cadência CRM";
@@ -8,6 +9,9 @@ export const AUTOMACAO_CADENCIA = "Cadência CRM";
 export const LIMITE_DIARIO_CADENCIA = 20;
 
 const DIA_MS = 86_400_000;
+/** data_retention_policies expurga crm_automation_logs após 90 dias. */
+const RETENCAO_HISTORICO_DIAS = 90;
+const PREFIXO_DESCRICAO = `${AUTOMACAO_CADENCIA}: passo `;
 const TIPO_TAREFA: Record<string, string> = { message: "follow_up", call: "call", email: "email", task: "todo" };
 const PESO_PRIORIDADE: Record<string, number> = { urgent: 3, high: 2, medium: 1, low: 0 };
 
@@ -39,6 +43,12 @@ interface RegistroCadencia {
   contact_id: string | null;
   created_at: string;
   payload: { regra_id?: string; passo?: number } | null;
+}
+
+interface TarefaCadencia {
+  contact_id: string | null;
+  created_at: string;
+  description: string;
 }
 
 interface Passo { tipo: string; espera: number; conteudo: string }
@@ -114,13 +124,30 @@ async function executarUsuario(db: Db, userId: string, regras: RegraCadencia[], 
   const saldo = LIMITE_DIARIO_CADENCIA - registros.filter((r) => Date.parse(r.created_at) >= inicioDoDia).length;
   if (saldo <= 0) return 0;
 
+  // Sem isto, o contato expurgado parece nunca atendido, repete o id antigo e a fila trava.
+  const corte = new Date(agora.getTime() - (RETENCAO_HISTORICO_DIAS - 1) * DIA_MS).toISOString();
+  const antigas = await fetchAllPages<TarefaCadencia>((de, ate) =>
+    db.from("tasks").select("contact_id, created_at, description")
+      .eq("user_id", userId).like("description", `${PREFIXO_DESCRICAO}%`).lt("created_at", corte)
+      .order("created_at", { ascending: false }).order("id").range(de, ate));
+  const passados: RegistroCadencia[] = [
+    ...registros,
+    ...antigas.map((t) => ({
+      contact_id: t.contact_id,
+      created_at: t.created_at,
+      payload: { passo: (parseInt(t.description.slice(PREFIXO_DESCRICAO.length), 10) || 1) - 1 },
+    })),
+  ].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+
   const devidos: PassoDevido[] = [];
   for (const regra of regras) {
     const ultimos = new Map<string, { passo: number; em: string }>();
-    for (const r of registros) {
+    for (const r of passados) {
       // Ordem decrescente: o primeiro registro de cada contato é o mais recente.
-      if (r.payload?.regra_id !== regra.id || !r.contact_id || ultimos.has(r.contact_id)) continue;
-      ultimos.set(r.contact_id, { passo: r.payload.passo ?? 0, em: r.created_at });
+      // Tarefa antiga não guarda a regra: vale para a regra do estágio atual do contato.
+      const outraRegra = r.payload?.regra_id && r.payload.regra_id !== regra.id;
+      if (outraRegra || !r.contact_id || ultimos.has(r.contact_id)) continue;
+      ultimos.set(r.contact_id, { passo: r.payload?.passo ?? 0, em: r.created_at });
     }
     const contatos = await fetchAllPages<ContatoCadencia>((de, ate) =>
       db.from("contacts")
@@ -149,11 +176,12 @@ async function executarUsuario(db: Db, userId: string, regras: RegraCadencia[], 
     contact_id: d.contato.id,
     company_id: d.contato.company_id,
     title: `${d.passo.conteudo} — ${[d.contato.first_name, d.contato.last_name].filter(Boolean).join(" ") || "contato"}`,
-    description: `Cadência CRM: passo ${d.indice + 1} de ${d.total}. Nada foi enviado ao cliente.`,
+    description: `${PREFIXO_DESCRICAO}${d.indice + 1} de ${d.total}. Nada foi enviado ao cliente.`,
     task_type: d.passo.tipo,
     priority: d.regra.priority ?? "medium",
     due_date: hoje,
     status: "pending",
+    created_at: agora.toISOString(),
   })), repetidoIgnorado);
   if (tarefas.error) throw new Error(`tasks: ${tarefas.error.message}`);
 

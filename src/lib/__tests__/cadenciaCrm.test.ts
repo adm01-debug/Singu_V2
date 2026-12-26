@@ -13,12 +13,11 @@ function bancoFalso(tabelas: Record<string, Linha[]>) {
   const from = (tabela: string) => {
     const linhas = (tabelas[tabela] ??= []);
     const filtros: Array<(l: Linha) => boolean> = [];
+    let recente: string | null = null;
     const consulta = {
       select: () => consulta,
       order: (coluna: string, opcoes?: { ascending: boolean }) => {
-        if (opcoes?.ascending === false) {
-          linhas.sort((a, b) => String(b[coluna]).localeCompare(String(a[coluna])));
-        }
+        if (opcoes?.ascending === false) recente = coluna;
         return consulta;
       },
       eq: (coluna: string, valor: unknown) => {
@@ -33,10 +32,19 @@ function bancoFalso(tabelas: Record<string, Linha[]>) {
         filtros.push((l) => l[coluna] !== valor);
         return consulta;
       },
-      range: async (de: number, ate: number) => ({
-        data: linhas.filter((l) => filtros.every((f) => f(l))).slice(de, ate + 1),
-        error: null,
-      }),
+      like: (coluna: string, padrao: string) => {
+        filtros.push((l) => String(l[coluna] ?? '').startsWith(padrao.replace(/%$/, '')));
+        return consulta;
+      },
+      lt: (coluna: string, valor: string) => {
+        filtros.push((l) => Date.parse(String(l[coluna])) < Date.parse(valor));
+        return consulta;
+      },
+      range: async (de: number, ate: number) => {
+        const data = linhas.filter((l) => filtros.every((f) => f(l)));
+        if (recente) data.sort((a, b) => String(b[recente!]).localeCompare(String(a[recente!])));
+        return { data: data.slice(de, ate + 1), error: null };
+      },
       upsert: async (novas: Linha[]) => {
         if (falhas[tabela]) return { error: { message: falhas[tabela] } };
         for (const nova of novas) if (!linhas.some((l) => l.id === nova.id)) linhas.push(nova);
@@ -142,6 +150,38 @@ describe('executor das cadências CRM', () => {
 
     expect(banco.tabelas.tasks).toHaveLength(1);
     expect(banco.tabelas.crm_automation_logs).toHaveLength(1);
+  });
+
+  it('não trava a fila quando a retenção apaga o histórico', async () => {
+    const banco = bancoFalso({
+      crm_cadence_rules: [regra({ cadence_steps: [] })],
+      contacts: [
+        ...Array.from({ length: LIMITE_DIARIO_CADENCIA }, (_, i) => contato(`c${i}`, 100 + i)),
+        contato('na-fila', 8),
+      ],
+    });
+    await executarCadenciasCrm(banco.db, HOJE);
+    banco.tabelas.crm_automation_logs.length = 0; // retenção de 90 dias
+
+    await executarCadenciasCrm(banco.db, dias(91));
+    expect(banco.tabelas.tasks).toHaveLength(2 * LIMITE_DIARIO_CADENCIA);
+    expect(banco.tabelas.tasks.some((t) => t.contact_id === 'na-fila')).toBe(true);
+  });
+
+  it('mantém frequência maior que a retenção do histórico', async () => {
+    const banco = bancoFalso({
+      crm_cadence_rules: [regra({ frequency_days: 180, cadence_steps: [] })],
+      contacts: [contato('c1', 200)],
+    });
+    await executarCadenciasCrm(banco.db, HOJE);
+    banco.tabelas.crm_automation_logs.length = 0; // retenção de 90 dias
+
+    await executarCadenciasCrm(banco.db, dias(91));
+    expect(banco.tabelas.tasks).toHaveLength(1);
+    expect(banco.tabelas.crm_automation_logs).toHaveLength(0);
+
+    await executarCadenciasCrm(banco.db, dias(181));
+    expect(banco.tabelas.tasks).toHaveLength(2);
   });
 
   it('regra sem passos ainda gera o follow-up da frequência', async () => {
