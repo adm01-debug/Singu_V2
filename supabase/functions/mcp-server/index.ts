@@ -6,7 +6,8 @@ import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
 
 /**
  * MCP Server v1.2.0 (Streamable HTTP, JSON-RPC 2.0).
- * Auth: X-MCP-Token (connection_configs.mcp_claude.config.token).
+ * Auth: X-MCP-Token validado por verify_mcp_connection() contra o segredo cifrado
+ * de connection_configs.mcp_claude (config.token fica mascarado como '***' no banco).
  * Rate limit: 120 req/min por token. Log de cada tool call em mcp_tool_calls.
  */
 
@@ -37,53 +38,25 @@ const TOOLS = [
 
 type Admin = SupabaseClient;
 
-/**
- * Escapa um valor para operando ilike: a barra invertida sai primeiro, porque as regras
- * seguintes se enxergam em sequência e precisam continuar válidas.
- */
-function escaparIlike(valor: string): string {
-  let saida = valor.slice(0, 200).split(String.fromCharCode(0)).join("");
-  for (const [de, para] of [["\\", "\\\\"], ["%", "\\%"], ["_", "\\_"], ["*", "\\*"]] as const) {
-    saida = saida.split(de).join(para);
-  }
-  return saida;
-}
-
-/**
- * Busca contatos por nome, sobrenome ou e-mail sem montar `.or()` com texto do usuário
- * (vírgula e parêntese viram sintaxe): três ilike parametrizados + união local.
- */
-async function buscarContatos(admin: Admin, ownerUserId: string, termo: string, limit: number) {
-  const padrao = `%${escaparIlike(termo)}%`;
-  const consultas = ["first_name", "last_name", "email"].map((campo) =>
-    admin.from("contacts")
-      .select("id,first_name,last_name,email,phone")
-      .eq("user_id", ownerUserId)
-      .ilike(campo, padrao)
-      .limit(limit)
-  );
-  const respostas = await Promise.all(consultas);
-  const vistos = new Set<string>();
-  const data: Array<{ id: string } & Record<string, unknown>> = [];
-  for (const resposta of respostas) {
-    for (const linha of resposta.data ?? []) {
-      if (vistos.has(linha.id) || data.length >= limit) continue;
-      vistos.add(linha.id);
-      data.push(linha);
-    }
-  }
-  return data;
-}
-
 async function callTool(name: string, args: Record<string, unknown>, admin: Admin, ownerUserId: string) {
   const limit = Math.min(Number(args.limit ?? 10), 100);
 
   if (name === "search_contacts") {
-    const data = await buscarContatos(admin, ownerUserId, String(args.query ?? ""), limit);
-    return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+    // Escape ilike wildcards AND every PostgREST .or() token separator/operator to prevent query manipulation
+    const q = String(args.query ?? "").slice(0, 200)
+      .replace(/%/g, "\\%").replace(/_/g, "\\_")
+      .replace(/[(),.*:"'\\]/g, "");
+    const { data } = await admin.from("contacts")
+      .select("id,first_name,last_name,email,phone")
+      .eq("user_id", ownerUserId)
+      .or(`first_name.ilike.%${q}%,last_name.ilike.%${q}%,email.ilike.%${q}%`)
+      .limit(limit);
+    return { content: [{ type: "text", text: JSON.stringify(data ?? [], null, 2) }] };
   }
   if (name === "search_companies") {
-    const q = escaparIlike(String(args.query ?? ""));
+    const q = String(args.query ?? "").slice(0, 200)
+      .replace(/%/g, "\\%").replace(/_/g, "\\_")
+      .replace(/[(),.*:"'\\]/g, "");
     const { data } = await admin.from("companies")
       .select("id,nome_crm,cnpj,industry")
       .eq("user_id", ownerUserId)
@@ -225,29 +198,45 @@ Deno.serve(async (req) => {
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  const { data: conn } = await admin
-    .from("connection_configs")
-    .select("id,is_active,config,created_by")
-    .eq("connection_type", "mcp_claude")
-    .eq("is_active", true)
-    .filter("config->>token", "eq", token)
-    .maybeSingle();
+  // O trigger de criptografia mascara config.token como '***': autenticar por config->>token
+  // aceitaria o literal '***'. O segredo real só é comparado dentro do banco.
+  if (token.trim() === "" || token === "***") {
+    return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token MCP inválido" }, id: null }), {
+      status: 403, headers: { ...cors, "Content-Type": "application/json" },
+    });
+  }
 
-  if (!conn) {
+  const { data: verified, error: verifyError } = await admin.rpc("verify_mcp_connection", { p_token: token });
+  if (verifyError) {
+    console.error("[mcp-server] verify_mcp_connection error:", verifyError.message);
+    return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Falha ao validar token MCP" }, id: null }), {
+      status: 500, headers: { ...cors, "Content-Type": "application/json" },
+    });
+  }
+  const match = (Array.isArray(verified) ? verified[0] : verified) as
+    | { id?: string; created_by?: string | null; allowed_tools?: string[] | null }
+    | null
+    | undefined;
+
+  if (!match?.id) {
     return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token MCP inválido" }, id: null }), {
       status: 403, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 
   // Null guard: created_by must exist — system-created configs without an owner cannot execute tools
-  if (!conn.created_by) {
+  if (!match.created_by) {
     return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token configuration invalid" }, id: null }), {
       status: 403, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 
+  const conn = { id: match.id, created_by: match.created_by };
+
   // Optional per-connection tool allowlist from config (null = all tools permitted)
-  const allowedTools: string[] | null = Array.isArray(conn.config?.allowed_tools) ? conn.config.allowed_tools as string[] : null;
+  const allowedTools: string[] | null = Array.isArray(match.allowed_tools) && match.allowed_tools.length > 0
+    ? match.allowed_tools
+    : null;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 128 * 1024);
   if (bodyError) return bodyError;
