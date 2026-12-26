@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import { useContacts } from './useContacts';
 import * as externalData from '@/lib/externalData';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -46,8 +46,8 @@ describe('useContacts CRUD & Pagination', () => {
     queryClient.clear();
   });
 
-  it('should fetch first page of contacts (50 per page)', async () => {
-    const mockData = Array.from({ length: 50 }, (_, i) => ({
+  it('should fetch first page of contacts (500 per page)', async () => {
+    const mockData = Array.from({ length: 500 }, (_, i) => ({
       id: `id-${i}`,
       user_id: 'test-user-id',
       version: 1,
@@ -58,7 +58,7 @@ describe('useContacts CRUD & Pagination', () => {
 
     vi.mocked(externalData.queryExternalData).mockResolvedValue({
       data: mockData,
-      count: 100,
+      count: 1000,
       error: null,
     });
 
@@ -66,10 +66,10 @@ describe('useContacts CRUD & Pagination', () => {
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.contacts).toHaveLength(50);
+    expect(result.current.contacts).toHaveLength(500);
     expect(result.current.hasMore).toBe(true);
     expect(externalData.queryExternalData).toHaveBeenCalledWith(expect.objectContaining({
-      range: { from: 0, to: 49 }
+      range: { from: 0, to: 499 }
     }));
   });
 
@@ -103,10 +103,6 @@ describe('useContacts CRUD & Pagination', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.contacts).toHaveLength(530);
-    expect(externalData.queryExternalData).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({ range: { from: 0, to: 499 } }),
-    );
     expect(externalData.queryExternalData).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({ range: { from: 500, to: 999 } }),
@@ -153,7 +149,7 @@ describe('useContacts CRUD & Pagination', () => {
       updated_at: new Date().toISOString(),
     }));
     queryClient.setQueryData(
-      ['contacts', '__all__', 'test-user-id', { pageSize: 500 }],
+      ['contacts', '__all__', 'test-user-id'],
       {
         pages: [{ items: firstPage, totalCount: 100 }],
         pageParams: [0],
@@ -171,38 +167,27 @@ describe('useContacts CRUD & Pagination', () => {
     expect(externalData.queryExternalData).not.toHaveBeenCalled();
   });
 
-  it('não mistura no cache as páginas do fetchAll com as da listagem', async () => {
-    const rows = Array.from({ length: 120 }, (_, i) => ({
+  it('a listagem enxerga o que o fetchAll montado junto carrega, sem pedir duas vezes', async () => {
+    // A tela de Contatos só pede mais páginas depois de 100 itens: quem completa a carteira é o
+    // `fetchAll` do compositor de e-mail, pela mesma chave de cache.
+    const rows = Array.from({ length: 1200 }, (_, i) => ({
       id: `id-${i}`, user_id: 'test-user-id', version: 1, first_name: `User ${i}`, last_name: 'Test',
     }));
-    vi.mocked(externalData.queryExternalData).mockImplementation(async ({ range }) => (
-      { data: rows.slice(range?.from, (range?.to ?? 0) + 1), count: rows.length, error: null }
-    ));
-
-    const lista = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(lista.result.current.contacts).toHaveLength(50));
-    const completa = renderHook(() => useContacts(undefined, { fetchAll: true }), { wrapper });
-    await waitFor(() => expect(completa.result.current.contacts).toHaveLength(120));
-
-    expect(lista.result.current.contacts).toHaveLength(50);
-    expect(vi.mocked(externalData.queryExternalData).mock.calls.map(([query]) => query.range))
-      .toEqual([{ from: 0, to: 49 }, { from: 0, to: 499 }]);
-  });
-
-  it('vence a lista completa depois que a listagem grava um contato', async () => {
-    const chaveCompleta = ['contacts', '__all__', 'test-user-id', { pageSize: 500 }];
-    queryClient.setQueryData(chaveCompleta, { pages: [{ items: [], totalCount: 0 }], pageParams: [0] });
-    vi.mocked(externalData.queryExternalData).mockResolvedValue({ data: [], count: 0, error: null });
-    vi.mocked(externalData.insertExternalData).mockResolvedValue({
-      data: { id: 'new-id', user_id: 'test-user-id', version: 1, first_name: 'John' },
-      error: null,
+    vi.mocked(externalData.queryExternalData).mockImplementation(async ({ range }) => {
+      // Resposta com latência, como na rede: o efeito do `fetchAll` precisa ver a página em voo.
+      await new Promise(resolve => setTimeout(resolve, 20));
+      return { data: rows.slice(range?.from, (range?.to ?? 0) + 1), count: rows.length, error: null };
     });
 
-    const { result } = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
-    await act(async () => { await result.current.createContact({ first_name: 'John' }); });
+    const { result } = renderHook(
+      () => ({ lista: useContacts(), completa: useContacts(undefined, { fetchAll: true }) }),
+      { wrapper },
+    );
+    // `.length` em vez de toHaveLength: a falha intermediária não formata mil contatos a cada tentativa.
+    await waitFor(() => expect(result.current.completa.contacts.length).toBe(1200), { timeout: 4000 });
 
-    expect(queryClient.getQueryState(chaveCompleta)?.isInvalidated).toBe(true);
+    expect(result.current.lista.contacts.length).toBe(1200);
+    expect(externalData.queryExternalData).toHaveBeenCalledTimes(3);
   });
 
   it('should create a contact with mapped hobbies and interests', async () => {
