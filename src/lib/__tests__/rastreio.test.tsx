@@ -65,6 +65,22 @@ describe('registro de erros', () => {
     expect(linhas[0].url).toBe(`${window.location.origin}/reset-password`);
     expect(mocks.fetch.mock.calls[0][1].body).not.toContain('segredo');
   });
+
+  it('coletor global tira o token público da rota e da queryKey e grava o trace', async () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://canonical.supabase.co');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'publica');
+    window.history.replaceState(null, '', '/dr/tokenpublico123');
+    const contexto = { route: window.location.pathname, queryKey: ['deal_rooms', 'public', 'tokenpublico123'] };
+    for (let i = 0; i < 10; i++) captureError(new Error(`Q${i}`), undefined, contexto);
+    await vi.waitFor(() => expect(mocks.fetch).toHaveBeenCalledTimes(1));
+    const corpo = mocks.fetch.mock.calls[0][1].body as string;
+    expect(corpo).not.toContain('tokenpublico123');
+    const [linha] = JSON.parse(corpo);
+    expect(linha.context.route).toBe('/dr/removido');
+    expect(linha.context.queryKey).toEqual(['deal_rooms', 'public', 'removido']);
+    expect(linha.context.traceId).toBe(TRACE);
+  });
 });
 
 describe('x-trace-id', () => {

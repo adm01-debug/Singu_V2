@@ -4,7 +4,7 @@
  * que as páginas públicas carregam no caminho.
  */
 const PARAMETROS_SENSIVEIS = new Set(['access_token', 'refresh_token', 'code', 'token', 'token_hash', 'apikey']);
-const CAMINHO_COM_TOKEN = /\/(survey|dr|signature)\/[^/]+/i;
+const CAMINHO_COM_TOKEN = /\/(survey|dr|signature)\/([^/]+)/i;
 
 export function sanitizarUrl(url: string): string {
   const [semFragmento] = url.split('#', 1);
@@ -16,4 +16,15 @@ export function sanitizarUrl(url: string): string {
   }
   const query = params.toString();
   return query ? `${caminho}?${query}` : caminho;
+}
+
+/** Nas páginas públicas o token também chega pelo contexto do erro (rota, queryKey). */
+export function semTokenPublico(
+  contexto: Record<string, unknown> | undefined,
+  pathname: string,
+): Record<string, unknown> | undefined {
+  const token = CAMINHO_COM_TOKEN.exec(pathname)?.[2];
+  if (!token || !contexto) return contexto;
+  return JSON.parse(JSON.stringify(contexto, (_chave, valor: unknown) =>
+    typeof valor === 'string' ? valor.split(token).join('removido') : valor));
 }
