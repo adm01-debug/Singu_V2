@@ -1,5 +1,5 @@
 import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, USER_WRITABLE_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
-import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess, userScopedUnavailableReason } from "./database.ts";
+import { checkRelationAccess, getExternalClient, getUserScopedClient, hasAdminRole, userScopedUnavailableReason } from "./database.ts";
 import { handleMutation } from "./mutations.ts";
 import { recordTelemetry } from "./telemetry.ts";
 import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller, resolveCors } from "../_shared/auth.ts";
@@ -295,7 +295,11 @@ Deno.serve(async (req) => {
       if (!isSvc && relationScope) {
         const relationId = extractRelationId(filters, relationScope.foreignKey);
         if (!relationId) return jsonError(`${relationScope.foreignKey} scope required`, 400, req);
-        if (!await hasRelationAccess(client, relationScope, relationId, userId)) {
+        const acesso = await checkRelationAccess(client, relationScope, relationId, userId);
+        if (acesso === 'unavailable') {
+          return jsonError(`Não foi possível confirmar o vínculo de ${table} agora; tente novamente`, 503, req);
+        }
+        if (acesso !== 'granted') {
           return jsonError('Forbidden', 403, req);
         }
       }
