@@ -107,13 +107,19 @@ BEGIN
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
+  -- +8 em 2026-12-24 (20261224210000_barramento_kit_0201_teste_de_rota): kit de eventos 0.20.1 traz
+  --   evento_inbox_processar, evento_inbox_ao_receber, eventos_cron_valido, eventos_segredo_destino,
+  --   eventos_republicar_sem_destino e eventos_rota_testar (+6, todas com search_path travado e EXECUTE so
+  --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
+  --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
+  --   eventos_destino_salvar/ativar para as versoes de service_role.
+  RAISE NOTICE 'DEFINER total = % (baseline 216).', total;
 
-  IF total <> 208 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 216 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 216; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 216/216 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 

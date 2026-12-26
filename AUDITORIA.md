@@ -111,7 +111,7 @@ Causa raiz: o destino de recuperação está dentro do componente que suprime to
 
 #### A-007 · [P1] · PWA — contrato de atualização/Web Push não é gerado pela configuração real
 
-Evidência: `src/main.tsx:16-26` exige `registerType: "prompt"` e estratégia `injectManifest` com `src/sw.ts`; `vite.config.ts:25-66` configura `registerType: "autoUpdate"` e `workbox`/`generateSW`, sem `injectManifest`; não existe `src/sw.ts`, enquanto o handler de push permanece isolado em `public/sw-push.js`. `src/main.tsx:103-123` espera `onNeedRefresh`, comportamento incompatível com atualização automática declarada.  
+Evidência: `src/main.tsx:16-26` exige `registerType: "prompt"` e estratégia `injectManifest` com `src/sw.ts`; `vite.config.ts:25-66` configura `registerType: "autoUpdate"` e `workbox`/`generateSW`, sem `injectManifest`; não existe `src/sw.ts`, enquanto o handler de push permanece isolado em `public/sw-push.js`. `src/main.tsx:76-96` espera `onNeedRefresh`, comportamento incompatível com atualização automática declarada.  
 Impacto: o banner de atualização pode não controlar a ativação como prometido e o service worker gerado não incorpora os listeners de push, deixando notificações Web Push sem handler no SW que controla o escopo.  
 Causa raiz: implementação e comentários foram migrados para uma arquitetura de service worker único, mas a configuração e o arquivo-fonte exigido pela estratégia não acompanharam a mudança.
 

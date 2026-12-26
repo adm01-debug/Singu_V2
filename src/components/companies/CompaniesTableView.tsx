@@ -16,6 +16,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { Company } from '@/hooks/useCompanies';
 import { cn } from '@/lib/utils';
+import { situacaoReceitaAtiva, textoSituacaoReceita } from '@/lib/situacaoReceita';
 import { toTitleCase, formatCapitalSocial, formatCnpj } from '@/lib/formatters';
 
 /** Visual activity pulse indicator based on last interaction days */
@@ -166,9 +167,9 @@ export const CompaniesTableView = React.memo(function CompaniesTableView({
                       </div>
                       {/* RF Status dot */}
                       {company.situacao_rf && (
-                        <span className={cn(
+                        <span title={textoSituacaoReceita(company.situacao_rf, company.situacao_rf_data)} className={cn(
                           'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-background',
-                          company.situacao_rf.toUpperCase() === 'ATIVA' ? 'bg-success' : 'bg-destructive'
+                          situacaoReceitaAtiva(company.situacao_rf) ? 'bg-success' : 'bg-destructive'
                         )} />
                       )}
                     </div>

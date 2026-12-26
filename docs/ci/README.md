@@ -8,7 +8,7 @@
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
-| Automação local | [`automation-local.yml`](../../.github/workflows/automation-local.yml) | PR para main, push em main e execução manual. | Contratos estáticos e suites locais de automação em fixtures isoladas. | O job falha; nenhum patch, commit, publicação ou deploy é executado. | O check fica vermelho no GitHub para o autor da PR e mantenedores. | — | — |
+| Automação local | [`automation-local.yml`](../../.github/workflows/automation-local.yml) | PR para main e push em main que toquem scripts/, .github/, .husky/, package.json, lockfiles, graphify.local.json ou os arquivos de supabase/ que as suites leem; e execução manual. | Contratos estáticos e suites locais de automação em fixtures isoladas. | O job falha; nenhum patch, commit, publicação ou deploy é executado. | O check fica vermelho no GitHub para o autor da PR e mantenedores. | — | — |
 | Contexto para agentes de IA (10 min) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; a cada 10 min (minuto 3); dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação | ninguém (a branch contexto é a prova; errors.md em supabase/ e erros_do_gerador em codigo/ listam seções com falha) | — | — |
 | Deploy edge functions | [`deploy-edge-functions.yml`](../../.github/workflows/deploy-edge-functions.yml) | so manual (workflow_dispatch) — Actions, Deploy edge functions, Run workflow | as funcoes de supabase/functions ficam publicadas em pgxfvjmuubtbowutlide; apos publicar, voice-ai-health responde com a mensagem do codigo atual (DEEPSEEK_API_KEY) e nao com a antiga (LOVABLE_API_KEY), provando que a defasagem de build acabou | preflight vermelho quando SUPABASE_ACCESS_TOKEN esta ausente, revogado ou sem acesso ao projeto (o log diz o HTTP e como renovar); publicacao parcial fica vermelha e o resumo nomeia quem falhou | ninguem — quem disparou le o resumo do run | — | — |
 | Documentação sem drift | [`docs-ci.yml`](../../.github/workflows/docs-ci.yml) | pull_request e push em main que toquem workflows, scripts/ci/, scripts/docs/, qualquer .md, src/ ou supabase/ | docs/ci/README.md e a projecao exata dos blocos "# docs:" dos workflows, e nenhuma citacao arquivo:linha nova quebrada nos .md | PR vermelha nomeando o comando a rodar (render-workflow-docs.mjs ou verificar-citacoes.mjs) | ninguem — o check da PR e o aviso | — | — |
@@ -25,7 +25,7 @@
 
 ### Automação local (`automation-local.yml`)
 
-- **Gatilho:** PR para main, push em main e execução manual.
+- **Gatilho:** PR para main e push em main que toquem scripts/, .github/, .husky/, package.json, lockfiles, graphify.local.json ou os arquivos de supabase/ que as suites leem; e execução manual.
 - **O que prova:** Contratos estáticos e suites locais de automação em fixtures isoladas.
 - **Quando falha:** O job falha; nenhum patch, commit, publicação ou deploy é executado.
 - **Quem é avisado:** O check fica vermelho no GitHub para o autor da PR e mantenedores.

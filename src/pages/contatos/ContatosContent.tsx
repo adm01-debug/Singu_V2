@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, startTransition, lazy, Suspense, useCallback } from 'react';
+import { useShortcutHandler } from '@/hooks/useShortcutHandler';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { useNavigate } from 'react-router-dom';
 import { List as VirtualList } from 'react-window';
@@ -114,6 +115,14 @@ export function ContatosContent(props: Props) {
       window.removeEventListener('open-selected-item', handleOpen);
     };
   }, [filteredAndSortedContacts, selectedIndex, navigate]);
+
+  const comSelecionado = (acao: (contact: Contact) => void) => {
+    const contact = filteredAndSortedContacts[selectedIndex];
+    if (!contact) return false;
+    acao(contact);
+  };
+  useShortcutHandler('edit-selected-item', () => comSelecionado(onSetEditingContact));
+  useShortcutHandler('delete-selected-item', () => comSelecionado(onSetDeletingContact));
 
   useEffect(() => { setVisibleCount(RENDER_BATCH); }, [activeFilters, sortBy, sortOrder, searchTerm]);
 
