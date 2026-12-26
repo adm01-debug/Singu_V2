@@ -100,7 +100,7 @@ function DedupTab({ entity }: { entity: DedupEntity }) {
                 Motor de Detecção · {entity === 'contacts' ? 'Contatos' : 'Empresas'}
               </CardTitle>
               <CardDescription className="text-xs">
-                Matching difuso por nome, email, telefone e CNPJ/CPF em todos os registros da sua carteira
+                Matching difuso por nome, email, telefone e CNPJ/CPF em todos os registros ativos em seu nome
               </CardDescription>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>

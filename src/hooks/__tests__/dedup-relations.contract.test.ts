@@ -3,8 +3,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchCompanyDedupRelations, useDedupEngine } from '../useDedupEngine';
+import { useMergeRecords } from '../useMergeRecords';
 
-const mocks = vi.hoisted(() => ({ from: vi.fn() }));
+const mocks = vi.hoisted(() => ({ from: vi.fn(), merge: vi.fn() }));
+vi.mock('@/lib/externalData', () => ({ callExternalRpc: mocks.merge }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'usuario-1' } }) }));
 
@@ -126,6 +128,27 @@ describe('Cobertura da base inteira', () => {
     expect(result.current.pairs[0]?.b.id).toBe('e-01000');
     client.clear();
   }, 30000);
+
+  it('depois de mesclar, tira o registro da análise sem baixar a base de novo', async () => {
+    const [primaryId, secondaryId] = ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002'];
+    const rows = [primaryId, secondaryId].map(id => contato(id, { phone: '11988887777' }));
+    mocks.from.mockImplementation(() => tabela(rows));
+    mocks.merge.mockResolvedValue({
+      data: { success: true, primary_id: primaryId, secondary_id: secondaryId }, error: null,
+    });
+
+    const { client, wrapper } = makeClient();
+    const { result } = renderHook(() => ({ dedup: useDedupEngine('contacts'), merge: useMergeRecords() }), { wrapper });
+
+    await waitFor(() => expect(result.current.dedup.pairs).toHaveLength(1));
+    const reads = mocks.from.mock.calls.length;
+    await result.current.merge.mutateAsync({ entity: 'contacts', primaryId, secondaryId });
+
+    await waitFor(() => expect(result.current.dedup.pairs).toHaveLength(0));
+    expect(result.current.dedup.totalScanned).toBe(1);
+    expect(mocks.from).toHaveBeenCalledTimes(reads);
+    client.clear();
+  });
 
   it('expõe a falha de uma página em vez de analisar a base pela metade', async () => {
     const failure = new Error('Página recusada');
