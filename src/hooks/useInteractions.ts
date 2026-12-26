@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from 'react';
+import { aoCriarInteracao } from '@/lib/automationTriggers';
 import { useQueryClient, useInfiniteQuery, type InfiniteData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -113,6 +114,8 @@ export function useInteractions(contactId?: string, companyId?: string, options?
         description: 'A interação foi salva com sucesso.',
       });
       logActivity({ type: 'created', entityType: 'interaction', entityId: data.id, entityName: data.title ?? '', description: `Interação: ${data.type ?? ''}` });
+
+      if (data.contact_id) aoCriarInteracao(data.contact_id);
 
       // Trigger DISC auto-analysis if enabled and has content
       if (options?.triggerDISCAnalysis !== false && data.contact_id) {

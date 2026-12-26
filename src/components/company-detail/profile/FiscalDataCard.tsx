@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { situacaoReceitaAtiva, textoSituacaoReceita } from '@/lib/situacaoReceita';
 
 function formatCnpj(cnpj: string): string {
   const digits = cnpj.replace(/\D/g, '');
@@ -13,6 +14,7 @@ interface FiscalFields {
   cnpj?: string | null;
   razao_social?: string | null;
   situacao_rf?: string | null;
+  situacao_rf_data?: string | null;
   natureza_juridica_desc?: string | null;
   porte_rf?: string | null;
   capital_social?: number | null;
@@ -55,8 +57,8 @@ export function FiscalDataCard({ data }: FiscalDataCardProps) {
           {c.situacao_rf && (
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">Situação RF</span>
-              <Badge variant={c.situacao_rf === 'ATIVA' ? 'default' : 'destructive'} className="text-xs">
-                {String(c.situacao_rf)}
+              <Badge variant={situacaoReceitaAtiva(c.situacao_rf) ? 'default' : 'destructive'} className="text-xs">
+                {textoSituacaoReceita(String(c.situacao_rf), c.situacao_rf_data)}
               </Badge>
             </div>
           )}

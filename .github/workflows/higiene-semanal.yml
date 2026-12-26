@@ -72,8 +72,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          git fetch origin main --quiet
-
+          # origin/main já veio no checkout (fetch-depth: 0); buscar de novo falharia, porque em
+          # repositório privado o git exige credencial e ela não fica gravada aqui.
           # $RUNNER_TEMP sobrevive entre passos; mktemp sozinho morreria com o shell do passo.
           RELATORIO="$RUNNER_TEMP/branch-hygiene.md"
           EQUIVALENTES="$RUNNER_TEMP/branch-equivalentes.tsv"

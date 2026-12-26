@@ -18,14 +18,13 @@ export interface ErpProduct {
 export interface ErpProposal {
   id: string | number;
   numero?: string | null;
-  cliente_id?: string | null;
-  cliente_nome?: string | null;
+  titulo?: string | null;
+  company_id?: string | null;
+  company?: { nome_crm?: string | null; nome_fantasia?: string | null; razao_social?: string | null } | null;
   status?: string | null;
   valor_total?: number | null;
-  data_emissao?: string | null;
-  data_validade?: string | null;
-  vendedor?: string | null;
-  itens_count?: number | null;
+  data_envio?: string | null;
+  validade_dias?: number | null;
   [k: string]: unknown;
 }
 
@@ -33,14 +32,15 @@ const CANDIDATE_PRODUCT_TABLES = ['vw_produtos', 'vw_products', 'products'];
 // `proposals` é a única candidata na allowlist da external-data (sem filtro user_id); as demais
 // eram recusadas com 400 antes de qualquer consulta ao ERP.
 const CANDIDATE_PROPOSAL_TABLES = ['proposals'];
+const PROPOSAL_SELECT = '*, company:companies(nome_crm, nome_fantasia, razao_social)';
 
-async function tryFetch<T>(tables: string[], limit: number, filters?: Parameters<typeof queryExternalData>[0]['filters']): Promise<T[]> {
+async function tryFetch<T>(tables: string[], limit: number, filters?: Parameters<typeof queryExternalData>[0]['filters'], select = '*'): Promise<T[]> {
   let lastError = new Error('Não foi possível consultar os dados do ERP.');
   for (const table of tables) {
     try {
       const { data, error } = await queryExternalData<T>({
         table,
-        select: '*',
+        select,
         range: { from: 0, to: limit - 1 },
         filters,
       });
@@ -78,9 +78,9 @@ export function useErpProposals(limit = 100, companyId?: string) {
     queryKey: ['erp-proposals', limit, companyId],
     queryFn: async () => {
       const filters = companyId
-        ? [{ type: 'eq' as const, column: 'cliente_id', value: companyId }]
+        ? [{ type: 'eq' as const, column: 'company_id', value: companyId }]
         : undefined;
-      return tryFetch<ErpProposal>(CANDIDATE_PROPOSAL_TABLES, limit, filters);
+      return tryFetch<ErpProposal>(CANDIDATE_PROPOSAL_TABLES, limit, filters, PROPOSAL_SELECT);
     },
     staleTime: 10 * 60 * 1000,
     retry: false,

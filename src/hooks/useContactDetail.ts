@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { aoAtualizarContato } from '@/lib/automationTriggers';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -176,6 +177,7 @@ export function useContactDetail(contactId: string | undefined) {
 
       if (error) throw error;
       if (!updatedContact) throw new Error('Contato não encontrado ou concorrência detectada.');
+      aoAtualizarContato(contactId, data?.contact, updates);
 
       await queryClient.cancelQueries({ queryKey, exact: true });
       queryClient.setQueryData(queryKey, (prev: ContactDetailData | undefined) => {
