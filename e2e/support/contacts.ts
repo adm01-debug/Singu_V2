@@ -123,11 +123,8 @@ async function criarContatoSemente(page: Page): Promise<void> {
   if (!gravou) {
     const motivo = await falha.innerText({ timeout: 2_000 }).catch(async () => {
       const texto = await dialogo.innerText().catch(() => '');
-      return texto.slice(0, 600) || 'diálogo segue aberto sem mensagem de erro visível';
+      return texto.replace(/\s+/g, ' ').slice(0, 600) || 'diálogo segue aberto sem mensagem visível';
     });
-    const respostas: string[] = [];
-    page.on('response', () => undefined);
-    respostas.push(motivo.replace(/\s+/g, ' ').slice(0, 600));
-    throw new Error(`Criar Contato não gravou: ${respostas.join(' | ')}`);
+    throw new Error(`Criar Contato não gravou: ${motivo.replace(/\s+/g, ' ').slice(0, 600)}`);
   }
 }
