@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 
-/** Classes de vw_empresas_sem_cnpj (migration 20261226210500) e o que fazer com cada uma. */
+/** Classes de vw_empresas_sem_cnpj (migration 20261231210500) e o que fazer com cada uma. */
 const CLASSES: Record<string, { rotulo: string; acao: string }> = {
   cliente: { rotulo: 'Cliente com nome', acao: 'Pesquisar o CNPJ pelo nome e pela cidade.' },
   agencia_de_cooperativa: { rotulo: 'Agência de cooperativa', acao: 'Pode não ter CNPJ próprio; confirmar na lista do Banco Central.' },

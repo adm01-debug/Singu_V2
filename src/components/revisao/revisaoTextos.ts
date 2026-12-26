@@ -9,7 +9,7 @@ const NOMES_TIPO: Record<string, string> = {
   empresa_sem_cnpj_repetida: 'Sem CNPJ, parece repetida',
 };
 
-/** Tipos em que aprovar já muda o cadastro (migration 20261226210500); nos demais, só registra a decisão. */
+/** Tipos em que aprovar já muda o cadastro (migration 20261231210500); nos demais, só registra a decisão. */
 const AVISO_AO_APROVAR: Record<string, string> = {
   cnpj_repetido: 'Aprovar arquiva a repetida e leva contatos e conversas para a que fica. Recusar exige o motivo.',
   empresa_sem_cnpj_repetida: 'Aprovar arquiva a sem CNPJ e leva contatos e conversas para a que tem CNPJ. Recusar exige o motivo.',

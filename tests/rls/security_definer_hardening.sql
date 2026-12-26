@@ -120,7 +120,7 @@ BEGIN
   --   eventos_destino_salvar/ativar para as versoes de service_role.
   -- +4 em 2026-12-26: fn_contatos_vinculados_carteira() (20261226200000, policy de contacts, escopada por auth.uid());
   --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
-  --   empresa_fusao_desfazer(uuid) (20261226210500; EXECUTE so para service_role). Todas com search_path travado.
+  --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
   RAISE NOTICE 'DEFINER total = % (baseline 223).', total;
 
   IF total <> 223 THEN
