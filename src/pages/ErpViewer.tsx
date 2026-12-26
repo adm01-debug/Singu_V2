@@ -10,7 +10,7 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
 import { Package, FileText, Search, RefreshCw, ShieldAlert, DollarSign, Boxes, Inbox } from 'lucide-react';
-import { useErpProducts, useErpProposals, useErpStats } from '@/hooks/useErpData';
+import { useErpProducts, useErpProposals, useErpStats, type ErpProposal } from '@/hooks/useErpData';
 import { VisualSearchButton } from '@/components/search/VisualSearchButton';
 
 function formatBRL(value: number | null | undefined) {
@@ -118,6 +118,15 @@ function ProductsTab() {
   );
 }
 
+/** A validade conta a partir do envio; antes disso só existe o prazo em dias. */
+function formatValidade({ data_envio, validade_dias }: ErpProposal) {
+  if (validade_dias == null) return '—';
+  if (!data_envio) return `${validade_dias} dias`;
+  const limite = new Date(data_envio);
+  limite.setDate(limite.getDate() + validade_dias);
+  return limite.toLocaleDateString('pt-BR');
+}
+
 function ProposalsTab() {
   const { data, isLoading, isError, refetch, isFetching } = useErpProposals(200);
 
@@ -157,7 +166,7 @@ function ProposalsTab() {
                 <TableRow>
                   <TableHead className="w-[110px]">Número</TableHead>
                   <TableHead>Cliente</TableHead>
-                  <TableHead>Vendedor</TableHead>
+                  <TableHead>Título</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Valor</TableHead>
                   <TableHead className="text-right">Validade</TableHead>
@@ -167,14 +176,14 @@ function ProposalsTab() {
                 {data.map((p) => (
                   <TableRow key={String(p.id)}>
                     <TableCell className="text-xs font-mono text-muted-foreground">{p.numero ?? '—'}</TableCell>
-                    <TableCell className="font-medium">{p.cliente_nome ?? '—'}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{p.vendedor ?? '—'}</TableCell>
+                    <TableCell className="font-medium">{p.company?.nome_crm || p.company?.nome_fantasia || p.company?.razao_social || '—'}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{p.titulo ?? '—'}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className="text-[10px]">{p.status ?? '—'}</Badge>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{formatBRL(p.valor_total)}</TableCell>
                     <TableCell className="text-right text-xs text-muted-foreground tabular-nums">
-                      {p.data_validade ? new Date(p.data_validade).toLocaleDateString('pt-BR') : '—'}
+                      {formatValidade(p)}
                     </TableCell>
                   </TableRow>
                 ))}
