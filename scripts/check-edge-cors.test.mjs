@@ -144,6 +144,16 @@ test("check-edge-imports: aceita a chave externa no proxy, nas exceções do ADR
   assert.equal(code, 0, stderr);
 });
 
+test("check-edge-imports: falha ao importar o cliente service_role do proxy fora das exceções", () => {
+  const { code, stderr } = runInSandbox("scripts/check-edge-imports.mjs", {
+    "supabase/functions/foo/index.ts": 'import { getExternalClient } from "../external-data/database.ts";\n',
+    "supabase/functions/bar/index.ts": 'const m = await import("../external-data/database.ts");\n',
+  });
+  assert.equal(code, 1);
+  assert.match(stderr, /foo\/index\.ts:1/);
+  assert.match(stderr, /bar\/index\.ts:1/);
+});
+
 // ─── Formas de burlar o guard de CORS (todas têm de falhar) ──────────────────
 
 const CORS_BURLAS = {

@@ -27,6 +27,8 @@ const ESM_SH = /^https?:\/\/(?:[a-z0-9-]+\.)*esm\.sh(?:[/:?#]|$)/i;
 const ESPECIFICADOR = /\bfrom\s*(["'])([^"'\n]+)\1|\bimport\s*(["'])([^"'\n]+)\3|\bimport\s*\(\s*(["'`])([^"'`\n]+)\5/g;
 
 const CHAVE_EXTERNA = "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY";
+// Importar o cliente service_role do proxy dá a mesma chave sem citar o nome dela.
+const CLIENTE_DO_PROXY = /["'`][^"'`]*external-data\/database(\.ts)?["'`]/;
 const TESTE = /[._]test\.(ts|tsx|js|jsx|mjs|cjs)$/;
 const PROXY_EXTERNO = "supabase/functions/external-data/";
 // Exceções nominais ao proxy `external-data`. Incluir arquivo aqui exige emendar o ADR 002 na mesma PR.
@@ -69,9 +71,9 @@ export function acharImportsEsmSh(conteudo) {
   return achados;
 }
 
-/** Linhas (fora comentário) que citam a chave service_role do banco externo. */
+/** Linhas (fora comentário) que citam a chave service_role do banco externo ou importam o cliente do proxy. */
 export function acharChaveExterna(conteudo) {
-  return semLinhasDeComentario(conteudo).split("\n").flatMap((linha, i) => (linha.includes(CHAVE_EXTERNA) ? [i + 1] : []));
+  return semLinhasDeComentario(conteudo).split("\n").flatMap((linha, i) => (linha.includes(CHAVE_EXTERNA) || CLIENTE_DO_PROXY.test(linha) ? [i + 1] : []));
 }
 
 /** Entradas de esm.sh num import map (deno.json / import_map.json): qualquer string que seja URL do esm.sh. */
@@ -135,7 +137,7 @@ export function main(argv) {
     console.error(`  - ${v.arquivo}:${v.achados.map((a) => a.linha).join(",")} (${v.achados.length} ocorrência(s))`);
   }
   if (foraDoProxy.length) {
-    console.error(`❌ check-edge-imports: ${CHAVE_EXTERNA} fora de ${PROXY_EXTERNO} e das exceções do ADR 002 (use o proxy external-data):`);
+    console.error(`❌ check-edge-imports: ${CHAVE_EXTERNA} (ou o cliente external-data/database.ts) fora de ${PROXY_EXTERNO} e das exceções do ADR 002 (use o proxy external-data):`);
   }
   for (const f of foraDoProxy) console.error(`  - ${f.arquivo}:${f.linhas.join(",")}`);
   return 1;

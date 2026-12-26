@@ -47,7 +47,7 @@ SINGU é um CRM construído para equipes que tratam relacionamento como ativo es
 - **Mapas**: Leaflet + react-leaflet
 - **Animação**: Framer Motion
 - **Voz**: ElevenLabs
-- **Integrações**: Evolution API (WhatsApp), Firecrawl, EnrichLayer (LinkedIn). O Bitrix24 foi descomissionado em 12/2026.
+- **Integrações**: Evolution API (WhatsApp), Firecrawl, EnrichLayer (LinkedIn). A integração do app com o Bitrix24 foi removida em 12/2026; restam colunas herdadas e os importadores em `scripts/bitrix/`.
 
 ## 🚀 Como rodar localmente
 

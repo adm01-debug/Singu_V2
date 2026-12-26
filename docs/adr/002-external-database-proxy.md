@@ -34,5 +34,5 @@ O `external-data` **não** é o único acesso ao banco externo. As funções aba
 | `health-aggregate/index.ts` | `companies` (teste de conexão) e `email_logs` (data do último e-mail) |
 | `system-health/index.ts` | `companies` (teste de conexão) e `email_logs` (data do último e-mail) |
 
-`scripts/check-edge-imports.mjs` (roda no CI) falha se a chave aparecer em código de edge function fora de
-`external-data/` e desta lista. Arquivo novo na lista exige emendar este ADR na mesma PR.
+`scripts/check-edge-imports.mjs` (roda no CI) falha se a chave aparecer, ou se o cliente de
+`external-data/database.ts` for importado, em código de edge function fora de `external-data/` e desta lista. Arquivo novo na lista exige emendar este ADR na mesma PR.
