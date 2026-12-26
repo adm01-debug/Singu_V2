@@ -10,6 +10,10 @@ interface TagInputProps {
   maxTags?: number;
   className?: string;
   disabled?: boolean;
+  /** Vai no `<input>`: sem isto o `<FormLabel>` do campo nao tem alvo e o
+   *  leitor de tela (e o `getByLabel` do E2E) nao encontra o controle. */
+  id?: string;
+  'aria-describedby'?: string;
 }
 
 export function TagInput({
@@ -19,6 +23,8 @@ export function TagInput({
   maxTags = 20,
   className,
   disabled = false,
+  id,
+  'aria-describedby': ariaDescribedBy,
 }: TagInputProps) {
   const [inputValue, setInputValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -92,6 +98,8 @@ export function TagInput({
       ))}
       <input
         ref={inputRef}
+        id={id}
+        aria-describedby={ariaDescribedBy}
         type="text"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}

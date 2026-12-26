@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { detectDuplicates, type DedupRecord, type DuplicatePair } from '@/lib/fuzzyDedup';
-import { logger } from '@/lib/logger';
 
 export type DedupEntity = 'contacts' | 'companies';
 
@@ -61,10 +60,8 @@ export async function fetchCompanyDedupRelations(ids: string[], userId: string) 
   return { emails, phones };
 }
 
-/** Recorte de amostra: sustenta o matching difuso (nome/email parecidos) em volume pequeno. */
-const SAMPLE_LIMIT = 2000;
-/** Tamanho do lote de `.in('id', ...)`: lote grande demais estoura o limite de URL do PostgREST. */
-const ID_BATCH = 100;
+/** Página pedida ao PostgREST (teto padrão do servidor). */
+const PAGE_SIZE = 1000;
 
 const CONTACT_DEDUP_COLUMNS = 'id, first_name, last_name, email, phone, whatsapp, company_id' as const;
 const COMPANY_DEDUP_COLUMNS = 'id, nome_crm, cnpj' as const;
@@ -74,14 +71,6 @@ type ContactDedupRow = Pick<
   'id' | 'first_name' | 'last_name' | 'email' | 'phone' | 'whatsapp' | 'company_id'
 >;
 type CompanyDedupRow = Pick<Tables<'companies'>, 'id' | 'nome_crm' | 'cnpj'>;
-
-function chunk<T>(items: T[]): T[][] {
-  const batches: T[][] = [];
-  for (let offset = 0; offset < items.length; offset += ID_BATCH) {
-    batches.push(items.slice(offset, offset + ID_BATCH));
-  }
-  return batches;
-}
 
 function toContactRecord(c: ContactDedupRow): DedupRecord {
   return {
@@ -94,98 +83,55 @@ function toContactRecord(c: ContactDedupRow): DedupRecord {
 }
 
 /**
- * IDs que o servidor já sabe duplicados: mesmo CNPJ em `companies` (todos os registros,
- * não só um recorte). A RPC é SECURITY INVOKER, então o RLS de `companies` já limita
- * o resultado ao que o usuário pode ver.
+ * Lê a carteira inteira em páginas por `id`. Só para na página vazia: se o servidor
+ * devolver menos que o pedido por ter um teto menor, a varredura não é truncada.
  */
-async function fetchDuplicateCompanyIds(): Promise<string[]> {
-  const { data, error } = await supabase.rpc('find_duplicate_companies_v2');
-  if (error) {
-    logger.warn('[useDedupEngine] find_duplicate_companies_v2 falhou; resta a amostra da carteira:', error);
-    return [];
-  }
-  return Array.from(new Set((data ?? []).flatMap(row => row.company_ids ?? [])));
-}
-
-/** IDs que o servidor já sabe duplicados: mesmo email em `contact_emails`. */
-async function fetchDuplicateContactIds(): Promise<string[]> {
-  const { data, error } = await supabase.rpc('find_duplicate_contacts');
-  if (error) {
-    logger.warn('[useDedupEngine] find_duplicate_contacts falhou; resta a amostra da carteira:', error);
-    return [];
-  }
-  return Array.from(new Set((data ?? []).flatMap(row => row.ids ?? [])));
-}
-
-/**
- * A varredura é a união de dois conjuntos: os grupos que o servidor aponta (mesmo CNPJ
- * na empresa, mesmo email no contato) e uma amostra da carteira. Os grupos cobrem a base
- * inteira com uma consulta agregada barata; a amostra mantém o matching difuso por nome,
- * que não tem índice no servidor e não cabe em 60 mil linhas no navegador.
- */
-async function fetchContacts(userId: string): Promise<DedupRecord[]> {
-  const [sample, groupIds] = await Promise.all([
-    supabase
-      .from('contacts')
-      .select(CONTACT_DEDUP_COLUMNS)
-      .eq('user_id', userId)
-      .is('deleted_at', null)
-      .limit(SAMPLE_LIMIT),
-    fetchDuplicateContactIds(),
-  ]);
-  if (sample.error) throw sample.error;
-
-  const byId = new Map<string, DedupRecord>();
-  for (const row of (sample.data ?? []) as ContactDedupRow[]) byId.set(row.id, toContactRecord(row));
-
-  const missing = groupIds.filter(id => !byId.has(id));
-  for (const batch of chunk(missing)) {
-    const { data, error } = await supabase
-      .from('contacts')
-      .select(CONTACT_DEDUP_COLUMNS)
-      .eq('user_id', userId)
-      .is('deleted_at', null)
-      .in('id', batch);
+async function fetchAllRows<T extends { id: string }>(
+  page: (after: string | undefined) => PromiseLike<{ data: T[] | null; error: unknown }>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  let cursor: string | undefined;
+  for (;;) {
+    const { data, error } = await page(cursor);
     if (error) throw error;
-    for (const row of (data ?? []) as ContactDedupRow[]) {
-      if (!byId.has(row.id)) byId.set(row.id, toContactRecord(row));
-    }
+    if (!data) throw new Error('Resposta inválida ao varrer a base.');
+    if (!data.length) return rows;
+    for (const row of data) rows.push(row);
+    const nextCursor = data[data.length - 1].id;
+    if (cursor && nextCursor <= cursor) throw new Error('A paginação da base não avançou.');
+    cursor = nextCursor;
   }
+}
 
-  return Array.from(byId.values());
+async function fetchContacts(userId: string): Promise<DedupRecord[]> {
+  const rows = await fetchAllRows<ContactDedupRow>(after => {
+    let query = supabase
+      .from('contacts')
+      .select(CONTACT_DEDUP_COLUMNS)
+      .eq('user_id', userId)
+      .is('deleted_at', null)
+      .order('id', { ascending: true })
+      .limit(PAGE_SIZE);
+    if (after) query = query.gt('id', after);
+    return query;
+  });
+  return rows.map(toContactRecord);
 }
 
 async function fetchCompanies(userId: string): Promise<DedupRecord[]> {
-  const [sample, groupIds] = await Promise.all([
-    supabase
+  const data = await fetchAllRows<CompanyDedupRow>(after => {
+    let query = supabase
       .from('companies')
       .select(COMPANY_DEDUP_COLUMNS)
       .eq('user_id', userId)
       .is('deleted_at', null)
-      .limit(SAMPLE_LIMIT),
-    fetchDuplicateCompanyIds(),
-  ]);
-  if (sample.error) throw sample.error;
+      .order('id', { ascending: true })
+      .limit(PAGE_SIZE);
+    if (after) query = query.gt('id', after);
+    return query;
+  });
 
-  const byId = new Map<string, CompanyDedupRow>();
-  for (const row of (sample.data ?? []) as CompanyDedupRow[]) byId.set(row.id, row);
-
-  const missing = groupIds.filter(id => !byId.has(id));
-  for (const batch of chunk(missing)) {
-    const { data, error } = await supabase
-      .from('companies')
-      .select(COMPANY_DEDUP_COLUMNS)
-      .eq('user_id', userId)
-      .is('deleted_at', null)
-      .in('id', batch);
-    if (error) throw error;
-    for (const row of (data ?? []) as CompanyDedupRow[]) {
-      if (!byId.has(row.id)) byId.set(row.id, row);
-    }
-  }
-
-  if (!byId.size) return [];
-  const data = Array.from(byId.values());
+  if (!data.length) return [];
   const { emails, phones } = await fetchCompanyDedupRelations(data.map(c => c.id), userId);
   return data.map(c => ({
     id: c.id,

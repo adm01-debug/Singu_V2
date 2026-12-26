@@ -282,7 +282,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
                 </Button>
                 <Button
                   variant="ghost"
-                  size="icon" aria-label="Carregando"
+                  size="icon" aria-label={mutation.isPending ? 'Salvando' : 'Salvar'}
                   className="h-8 w-8 text-success"
                   onClick={handleSave}
                   disabled={mutation.isPending}
@@ -312,6 +312,11 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
             icon={Heart}
             title="Sem dados pessoais"
             description="Aniversário, família e âncoras positivas ajudam a personalizar a abordagem."
+            // Sem esta acao o card vazio nao tinha NENHUM caminho para o modo
+            // de edicao: o botao de lapis so aparece no header, acima do
+            // estado vazio, e o usuario ficava sem como cadastrar o primeiro
+            // dado pessoal.
+            action={{ label: 'Adicionar dados', onClick: () => setIsEditing(true) }}
           />
         ) : (
           <div className="space-y-4">

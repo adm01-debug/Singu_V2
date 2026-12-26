@@ -18,7 +18,8 @@ export default function DealRooms() {
   const navigate = useNavigate();
   // Feature flag consumida de verdade (B/R12): desligar em /admin/feature-flags
   // esconde a area sem deploy. Flag ausente = area visivel (comportamento legado).
-  const { enabled: dealRoomsEnabled } = useFeatureFlag("deal_rooms");
+  const { enabled, flag, isLoading: flagLoading } = useFeatureFlag("deal_rooms");
+  const dealRoomsDesativado = !!flag && !enabled && !flagLoading;
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ title: "", deal_name: "", description: "", target_close_date: "", deal_value: "" });
 
@@ -63,7 +64,7 @@ export default function DealRooms() {
         </Dialog>
       </div>
 
-      {!dealRoomsEnabled ? (
+      {dealRoomsDesativado ? (
         <div className="text-center py-12 text-muted-foreground">
           Deal Rooms esta desativado pelo administrador.
         </div>
