@@ -520,6 +520,62 @@ GRANT EXECUTE ON FUNCTION public.empresa_contatos_vinculados(uuid) TO authentica
 COMMENT ON FUNCTION public.empresa_contatos_vinculados(uuid) IS
   'Contatos ligados a uma empresa que o chamador enxerga: só nome, cargo, empresa e contato comercial. Única porta aberta pelo vínculo.';
 
+-- ── 7. telefone pessoal continua pessoal ──
+-- A função acima só entrega telefone comercial, mas todo celular novo era gravado como corporativo, mesmo quando a
+-- pessoa escolhia "Celular Pessoal". Corpo de produção (26/12/2026) com essa única diferença. E-mail pessoal já é
+-- reconhecido pelo domínio (trg_normalizar_email).
+CREATE OR REPLACE FUNCTION public.trg_normalizar_telefone_contact()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  nn         TEXT;
+  eh_celular BOOLEAN;
+BEGIN
+  IF NEW.numero IS NOT NULL AND NEW.numero <> '' THEN
+    nn := regexp_replace(NEW.numero, '[^0-9]', '', 'g');
+  ELSE
+    nn := regexp_replace(COALESCE(NEW.numero_normalizado, ''), '[^0-9]', '', 'g');
+  END IF;
+
+  IF nn = '' THEN RETURN NEW; END IF;
+
+  -- Remover DDI 55 duplicado
+  IF length(nn) >= 12 AND left(nn, 2) = '55' THEN
+    nn := substring(nn FROM 3);
+  END IF;
+
+  -- Validação de comprimento
+  IF length(nn) < 8 OR length(nn) > 13 THEN
+    RAISE EXCEPTION 'Número de telefone inválido: "%" — deve ter entre 8 e 13 dígitos (recebido: % dígitos)',
+      COALESCE(NEW.numero, NEW.numero_normalizado), length(nn);
+  END IF;
+
+  NEW.numero_normalizado := nn;
+  NEW.numero_e164        := '+55' || nn;
+
+  eh_celular := (length(nn) = 11 AND substring(nn FROM 3 FOR 1) = '9');
+
+  IF TG_OP = 'INSERT' OR
+     (TG_OP = 'UPDATE' AND OLD.numero IS DISTINCT FROM NEW.numero)
+  THEN
+    IF NEW.phone_type = 'celular_pessoal'::phone_type THEN
+      -- Escolha explícita de quem cadastra (o padrão da coluna é outro): não vira corporativo.
+      NEW.is_whatsapp := COALESCE(NEW.is_whatsapp, eh_celular);
+    ELSIF eh_celular THEN
+      NEW.phone_type  := 'celular_corporativo'::phone_type;
+      NEW.is_whatsapp := true;
+    ELSE
+      NEW.phone_type  := 'fixo_comercial'::phone_type;
+      NEW.is_whatsapp := COALESCE(NEW.is_whatsapp, false);
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
 RESET lock_timeout;
 
 -- DOWN MIGRATION (rollback manual; os papéis e vínculos gravados ficam nas tabelas)
@@ -533,6 +589,7 @@ RESET lock_timeout;
 -- cadastro_papel_empresa: recriar a partir da 20261221214000.
 -- validate_entity_relationship: recriar a partir da 20260712215719 (INVOKER, confere as duas pontas em toda alteração e
 --   desmarca o principal anterior).
+-- trg_normalizar_telefone_contact: recriar a partir da 20260306192439.
 -- Regras de entity_relationships que esta migration retirou (texto de produção em 26/12/2026):
 --   DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;
 --   DROP POLICY IF EXISTS entity_relationships_criar ON public.entity_relationships;

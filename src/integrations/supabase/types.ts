@@ -62487,6 +62487,7 @@ export type Database = {
       contato_empresas: {
         Args: { p_contact_id: string }
         Returns: {
+          abre_ficha: boolean
           cargo: string | null
           company_id: string
           desde: string | null
@@ -63049,11 +63050,15 @@ export type Database = {
       empresa_contatos_vinculados: {
         Args: { p_company_id: string }
         Returns: {
+          abre_ficha: boolean
           cargo: string | null
           contact_id: string
           desde: string | null
+          email: string | null
+          empresa: string | null
           nome: string
           papel: string
+          telefone: string | null
           vinculo_id: string
         }[]
       }
