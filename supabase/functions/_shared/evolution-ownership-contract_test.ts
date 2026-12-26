@@ -229,6 +229,34 @@ Deno.test("Evolution: falha na interação responde 500 e a reentrega cria uma s
   });
 });
 
+Deno.test("Evolution: sonda falhando na reentrega não encerra o evento sem a interação", async () => {
+  const f = fixture();
+  const i = comInteracoes(f);
+  let sondaFora = false;
+  const backend = async (req: Request) => sondaFora && req.method === "GET" && new URL(req.url).pathname.endsWith("/whatsapp_messages")
+    ? Response.json({ code: "XX000", message: "Falha simulada" }, { status: 500 })
+    : i.backend(req);
+  await withHandler("evolution-webhook", backend, async submit => {
+    const enviar = async (data: unknown) => {
+      const response = await submit({ event: "messages.upsert", instance: "a", data }, auth);
+      await response.body?.cancel();
+      return response.status;
+    };
+    i.estado.falhar = true;
+    assertEquals(await enviar(message), 500);
+    i.estado.falhar = false;
+    sondaFora = true;
+    assertEquals(await enviar(message), 500);
+    sondaFora = false;
+    assertEquals(await enviar(message), 200);
+    assertEquals(i.gravadas.size, 1);
+    // Sem key.id a reentrega duplicaria a linha em whatsapp_messages: não pede reenvio
+    f.messages.length = 0;
+    i.estado.falhar = true;
+    assertEquals(await enviar({ ...message, key: { remoteJid: message.key.remoteJid } }), 200);
+  });
+});
+
 Deno.test("Evolution não cria interação para mensagem gravada antes da marca", async () => {
   const f = fixture({ existingOwner: ownerA });
   const i = comInteracoes(f);

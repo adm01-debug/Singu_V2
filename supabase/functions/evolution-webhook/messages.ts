@@ -81,12 +81,23 @@ async function gravarMensagem(
     // Sem `metadata` no update, para não apagar a marca gravada pela outra entrega
     const retry = await atualizarMensagemExistente({ ...messageData, metadata: undefined });
     upsertedMsg = retry.data;
-    msgError = retry.error;
+    // Com a sonda fora não dá para saber se falta a interação: falha, e a reentrega decide
+    msgError = retry.error ?? probeError;
     // Outro reenvio simultâneo inseriu a mesma mensagem: já existe, então não
     // cria interação nem dispara transcrição de novo.
     mensagemJaExistia = !retry.error;
   }
   return { upsertedMsg, msgError, mensagemJaExistia, interacaoPendente };
+}
+
+// Resposta para a falha ao gravar a interação; null quando o fluxo deve seguir.
+function respostaDaFalha(erro: { code?: string; message: string } | null, interacaoId: string | null): Response | null {
+  // 23505 com id determinístico: outra entrega já registrou esta mensagem
+  if (!erro || (interacaoId && erro.code === '23505')) return null;
+  console.error('Error creating interaction:', erro.message);
+  // 500 leva o evento para a DLQ e faz a Evolution reenviar. Sem key.id não há como
+  // reenviar sem duplicar a linha em whatsapp_messages, que nunca é apagada.
+  return interacaoId ? jsonResponse({ error: 'Não foi possível registrar a interação' }, 500) : null;
 }
 
 export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload: unknown, instance: string, ownerId: string) {
@@ -260,13 +271,8 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       .select()
       .single();
 
-    // 23505 com id determinístico: outra entrega já registrou esta mensagem
-    const jaRegistrada = !!interacaoId && interactionError?.code === '23505';
-    if (interactionError && !jaRegistrada) {
-      console.error('Error creating interaction:', interactionError.message);
-      // 500 leva o evento para a DLQ e faz a Evolution reenviar
-      return jsonResponse({ error: 'Não foi possível registrar a interação' }, 500);
-    }
+    const falha = respostaDaFalha(interactionError, interacaoId);
+    if (falha) return falha;
     if (!interactionError) {
       // Interação criada: ${interaction.id} (origem do contato: ${source})`)
 
