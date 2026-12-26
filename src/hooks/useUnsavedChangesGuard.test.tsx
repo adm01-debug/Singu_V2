@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useUnsavedChangesGuard } from './useUnsavedChangesGuard';
 import { useModalHistory } from './useModalHistory';
+import appProviders from '@/app/AppProviders.tsx?raw';
 
 const MENSAGEM = 'Você tem alterações não salvas. Deseja realmente sair?';
 
@@ -74,6 +75,12 @@ describe('useUnsavedChangesGuard na navegação interna', () => {
     await import('./useUnsavedChangesGuard');
     expect(registrar).toHaveBeenCalledWith('popstate', expect.any(Function), true);
     registrar.mockRestore();
+  });
+
+  // Os formulários são carregados sob demanda, depois do roteador: sem este import
+  // direto o listener acima chegaria tarde e o "voltar" perderia o formulário.
+  it('o app importa o módulo do guarda junto com o BrowserRouter', () => {
+    expect(appProviders).toMatch(/^import '@\/hooks\/useUnsavedChangesGuard';$/m);
   });
 
   it('sem alteração, navega sem perguntar', () => {
