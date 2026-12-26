@@ -269,3 +269,49 @@ export function fetchAPI(
 ): Promise<Response> {
   return fetch(url, { ...opts, signal: AbortSignal.timeout(API_TIMEOUT_MS) });
 }
+
+export interface RetryOptions {
+  /** Total de chamadas, contando a primeira. */
+  tentativas?: number;
+  /** Espera antes da 2a tentativa; dobra a cada repetição. */
+  baseMs?: number;
+  /** Nenhuma nova tentativa começa depois deste tempo desde a primeira chamada. */
+  tetoMs?: number;
+}
+
+/** Repete falha passageira: erro de rede, 408, 429 (respeita `Retry-After`) e 5xx.
+ *  Use só em chamada que pode ser repetida sem efeito colateral — nunca em envio de mensagem.
+ *  Timeout não repete: o prazo já foi gasto e o provedor pode ter processado o pedido. */
+export async function withRetry(
+  chamar: () => Promise<Response>,
+  { tentativas = 3, baseMs = 500, tetoMs = 10_000 }: RetryOptions = {},
+): Promise<Response> {
+  const inicio = Date.now();
+  for (let tentativa = 1; ; tentativa++) {
+    let resposta: Response | undefined;
+    let falha: unknown;
+    try {
+      resposta = await chamar();
+      const { status } = resposta;
+      if (status !== 408 && status !== 429 && status < 500) return resposta;
+    } catch (erro) {
+      // `fetch` sinaliza falha de rede com TypeError; o resto sobe direto.
+      if (!(erro instanceof TypeError)) throw erro;
+      falha = erro;
+    }
+    const espera = retryAfterMs(resposta?.headers.get('retry-after')) ?? baseMs * 2 ** (tentativa - 1);
+    if (tentativa >= tentativas || Date.now() - inicio + espera > tetoMs) {
+      if (resposta) return resposta;
+      throw falha;
+    }
+    await resposta?.body?.cancel().catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, espera));
+  }
+}
+
+/** `Retry-After` vem em segundos ou como data HTTP; ausente ou ilegível devolve undefined. */
+function retryAfterMs(valor: string | null | undefined): number | undefined {
+  if (!valor) return undefined;
+  const ms = /^\d+$/.test(valor.trim()) ? Number(valor) * 1000 : Date.parse(valor) - Date.now();
+  return Number.isFinite(ms) ? Math.max(0, ms) : undefined;
+}
