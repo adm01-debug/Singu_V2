@@ -201,6 +201,10 @@ export function CadenceRulesConfig() {
           </Button>
         </CardHeader>
         <CardContent>
+          <p className="mb-3 text-[11px] text-muted-foreground">
+            Contato do estágio sem interação pelo prazo vira tarefa em Tarefas, um passo por vez
+            (até 20 novas por dia). Nada é enviado ao cliente.
+          </p>
           <Table>
             <TableHeader>
               <TableRow>
@@ -253,7 +257,7 @@ export function CadenceRulesConfig() {
               {rules?.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center py-8 text-xs text-muted-foreground italic">
-                    Nenhuma regra personalizada configurada. O sistema está usando os padrões globais.
+                    Nenhuma regra configurada. Nenhuma tarefa de cadência será criada.
                   </TableCell>
                 </TableRow>
               )}
