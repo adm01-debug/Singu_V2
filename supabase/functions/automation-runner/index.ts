@@ -4,6 +4,7 @@ import { handleCorsAndMethod, requireCronCaller, withAuthOrServiceRole, isServic
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 import { runAutomationRules } from "../_shared/automation-runner.ts";
+import { processarFilaReprocessoCrm } from "../_shared/crm-reprocesso.ts";
 
 /**
  * FLX-07 — executor de `automation_rules`.
@@ -19,6 +20,7 @@ import { runAutomationRules } from "../_shared/automation-runner.ts";
  *  - varredura (`sweep: true`, só service-role): percorre os usuários que têm
  *    regras ativas e avalia os gatilhos baseados em tempo
  *    (`no_contact_days`, `follow_up_due`) em todos os contatos deles.
+ *    A mesma varredura consome a fila de reprocessamento do CRM (G23).
  *
  * O corpo é sempre opcional com defaults seguros; nenhuma execução apaga dados.
  */
@@ -101,8 +103,13 @@ Deno.serve(async (req) => {
     if (body.sweep) {
       if (body.dry_run) return jsonError("dry_run não se aplica ao modo sweep", 400, req);
       if (!serviceRoleCaller) return jsonError("sweep exige service-role", 403, req);
+      // Falha na fila não pode impedir a varredura das regras.
+      const reprocesso = await processarFilaReprocessoCrm(supabase).catch((err: unknown) => {
+        console.error("fila de reprocessamento CRM:", (err as { message?: string })?.message ?? err);
+        return null;
+      });
       const result = await sweep(supabase, body.trigger_types);
-      return jsonOk({ success: true, mode: "sweep", ...result }, req);
+      return jsonOk({ success: true, mode: "sweep", reprocesso, ...result }, req);
     }
 
     const userId = serviceRoleCaller ? body.user_id ?? null : callerUserId;

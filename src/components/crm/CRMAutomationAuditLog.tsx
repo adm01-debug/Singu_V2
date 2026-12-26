@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import type { TablesUpdate } from '@/integrations/supabase/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/hooks/useAuth';
-import { History, CheckCircle2, XCircle, RefreshCw, Eye } from 'lucide-react';
+import { History, CheckCircle2, XCircle, RefreshCw, Eye, Clock } from 'lucide-react';
 import { 
   Table, 
   TableBody, 
@@ -36,11 +34,62 @@ interface AutomationLog {
   created_at: string;
   error_message?: string | null;
   audit_context?: unknown;
+  contact_id?: string | null;
   contact?: { first_name?: string | null; last_name?: string | null } | null;
+  reprocessos?: Reprocesso[] | null;
+}
+
+interface Reprocesso {
+  status: string | null;
+  last_error: string | null;
+  created_at: string | null;
+}
+
+function ultimoReprocesso(log: { reprocessos?: Reprocesso[] | null }): Reprocesso | undefined {
+  return [...(log.reprocessos ?? [])].sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''))[0];
+}
+
+function emAberto(status?: string | null): boolean {
+  return status === 'pending' || status === 'retrying';
+}
+
+function StatusExecucao({ status, reprocesso }: { status: string; reprocesso?: string | null }) {
+  if (status === 'success') {
+    return (
+      <Badge variant="outline" className="text-[9px] gap-1 bg-green-50 text-green-700 border-green-200">
+        <CheckCircle2 className="h-2 w-2" /> Sucesso
+      </Badge>
+    );
+  }
+  if (reprocesso === 'success') {
+    return (
+      <Badge variant="outline" className="text-[9px] gap-1 text-primary border-primary/30">
+        <CheckCircle2 className="h-2 w-2" /> Reprocessado
+      </Badge>
+    );
+  }
+  if (reprocesso === 'pending') {
+    return (
+      <Badge variant="outline" className="text-[9px] gap-1 text-muted-foreground">
+        <Clock className="h-2 w-2" /> Na fila
+      </Badge>
+    );
+  }
+  if (reprocesso === 'retrying') {
+    return (
+      <Badge variant="outline" className="text-[9px] gap-1 bg-blue-50 text-blue-700 border-blue-200 animate-pulse">
+        <RefreshCw className="h-2 w-2" /> Reprocessando
+      </Badge>
+    );
+  }
+  return (
+    <Badge variant="outline" className="text-[9px] gap-1 bg-red-50 text-red-700 border-red-200">
+      <XCircle className="h-2 w-2" /> {reprocesso === 'failed' ? 'Reprocesso falhou' : 'Falha'}
+    </Badge>
+  );
 }
 
 export function CRMAutomationAuditLog() {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
   const [selectedLog, setSelectedLog] = useState<AutomationLog | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -52,7 +101,8 @@ export function CRMAutomationAuditLog() {
         .from('crm_automation_logs')
         .select(`
           *,
-          contact:contacts(first_name, last_name)
+          contact:contacts(first_name, last_name),
+          reprocessos:crm_automation_reprocess_queue(status, last_error, created_at)
         `)
         .order('created_at', { ascending: false })
         .limit(30);
@@ -62,30 +112,23 @@ export function CRMAutomationAuditLog() {
     },
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: false,
+    // Enquanto houver item na fila, a tela acompanha o andamento sozinha.
+    refetchInterval: (query) =>
+      query.state.data?.some((log) => emAberto(ultimoReprocesso(log)?.status)) ? 60_000 : false,
   });
 
   const reprocessEvent = useMutation({
     mutationFn: async (logId: string) => {
-      if (!user) throw new Error('Não autenticado');
-      // 1. Create reprocess entry
-      const { error: queueError } = await supabase
+      // O RLS só aceita execução do próprio usuário, com falha e contato vinculado.
+      const { error } = await supabase
         .from('crm_automation_reprocess_queue')
-        .insert([{ log_id: logId, status: 'pending', next_retry_at: new Date().toISOString() }]);
-      
-      if (queueError) throw queueError;
-
-      // 2. Update log status to show it was re-queued
-      const { error: logUpdateError } = await supabase
-        .from('crm_automation_logs')
-        .update({ status: 'reprocessing' } as TablesUpdate<'crm_automation_logs'>)
-        .eq('user_id', user.id)
-        .eq('id', logId);
-      
-      if (logUpdateError) throw logUpdateError;
+        .insert([{ log_id: logId }]);
+      // 23505: já existe um item em aberto para esta execução.
+      if (error && error.code !== '23505') throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['crm-automation-logs'] });
-      toast.success('Evento enfileirado para reprocessamento');
+      toast.success('Evento enfileirado. O reprocessamento roda em até 30 minutos.');
       setIsDetailsOpen(false);
     },
     onError: (error: Error) => toast.error(`Erro ao reprocessar: ${parseApiError(error)}`)
@@ -131,19 +174,7 @@ export function CRMAutomationAuditLog() {
                     {log.contact ? `${log.contact.first_name} ${log.contact.last_name}` : 'Sistema'}
                   </TableCell>
                   <TableCell>
-                    {log.status === 'success' ? (
-                      <Badge variant="outline" className="text-[9px] gap-1 bg-green-50 text-green-700 border-green-200">
-                        <CheckCircle2 className="h-2 w-2" /> Sucesso
-                      </Badge>
-                    ) : log.status === 'reprocessing' ? (
-                      <Badge variant="outline" className="text-[9px] gap-1 bg-blue-50 text-blue-700 border-blue-200 animate-pulse">
-                        <RefreshCw className="h-2 w-2" /> Reprocessando
-                      </Badge>
-                    ) : (
-                      <Badge variant="outline" className="text-[9px] gap-1 bg-red-50 text-red-700 border-red-200">
-                        <XCircle className="h-2 w-2" /> Falha
-                      </Badge>
-                    )}
+                    <StatusExecucao status={log.status} reprocesso={ultimoReprocesso(log)?.status} />
                   </TableCell>
                   <TableCell className="text-[10px] text-muted-foreground text-right tabular-nums">
                     {formatDistanceToNow(new Date(log.created_at ?? 0), { addSuffix: true, locale: ptBR })}
@@ -207,6 +238,16 @@ export function CRMAutomationAuditLog() {
                 </div>
               )}
 
+              {ultimoReprocesso(selectedLog) && (
+                <div className="rounded-lg border p-3 space-y-1">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase">Reprocessamento</p>
+                  <StatusExecucao status={selectedLog.status} reprocesso={ultimoReprocesso(selectedLog)?.status} />
+                  {ultimoReprocesso(selectedLog)?.last_error && (
+                    <p className="text-xs text-destructive font-mono">{ultimoReprocesso(selectedLog)?.last_error}</p>
+                  )}
+                </div>
+              )}
+
               <div className="space-y-2">
                 <p className="text-[10px] font-bold text-muted-foreground uppercase">Contexto da Automação (JSON)</p>
                 <ScrollArea className="h-32 rounded-md border bg-muted/30 p-2">
@@ -218,7 +259,9 @@ export function CRMAutomationAuditLog() {
 
               <DialogFooter className="gap-2 sm:gap-0">
                 <Button variant="outline" size="sm" onClick={() => setIsDetailsOpen(false)}>Fechar</Button>
-                {selectedLog.status !== 'success' && selectedLog.status !== 'reprocessing' && (
+                {selectedLog.status === 'failed' && selectedLog.contact_id &&
+                  !emAberto(ultimoReprocesso(selectedLog)?.status) &&
+                  ultimoReprocesso(selectedLog)?.status !== 'success' && (
                   <Button 
                     size="sm" 
                     className="gap-2"
