@@ -2,15 +2,16 @@ import { BarChart3, Layers, FlaskConical } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useTriggerAnalytics } from '@/hooks/useTriggerAnalytics';
 
 export function TriggerAnalyticsPanel() {
-  const { abTests, channelEffectiveness, bundles, loading } = useTriggerAnalytics();
+  const {
+    abTests, channelEffectiveness, channelLoading, channelError, refetchChannels, bundles, loading,
+  } = useTriggerAnalytics();
 
   if (loading) return null;
-
-  const hasData = abTests.length > 0 || channelEffectiveness.length > 0 || bundles.length > 0;
-  if (!hasData) return null;
 
   return (
     <div className="space-y-4">
@@ -66,43 +67,43 @@ export function TriggerAnalyticsPanel() {
       )}
 
       {/* Channel Effectiveness */}
-      {channelEffectiveness.length > 0 && (
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-sm">
-              <BarChart3 className="h-4 w-4 text-info" />
-              Eficácia por Canal
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {/* Aggregate by channel */}
-              {Object.entries(
-                channelEffectiveness.reduce<Record<string, { uses: number; successes: number; score: number; count: number }>>((acc, item) => {
-                  const ch = item.channel;
-                  if (!acc[ch]) acc[ch] = { uses: 0, successes: 0, score: 0, count: 0 };
-                  acc[ch].uses += item.uses ?? 0;
-                  acc[ch].successes += item.successes ?? 0;
-                  acc[ch].score += Number(item.effectiveness_score);
-                  acc[ch].count += 1;
-                  return acc;
-                }, {})
-              ).sort(([, a], [, b]) => (b.score / b.count) - (a.score / a.count))
-                .map(([channel, data]) => {
-                  const avgScore = data.count > 0 ? data.score / data.count : 0;
-                  return (
-                    <div key={channel} className="flex items-center gap-3 rounded-lg border p-2.5">
-                      <span className="w-24 text-sm font-medium capitalize text-foreground">{channel}</span>
-                      <Progress value={avgScore} className="h-2 flex-1" />
-                      <span className="w-12 text-right text-xs text-muted-foreground">{avgScore.toFixed(0)}%</span>
-                      <span className="w-16 text-right text-xs text-muted-foreground">{data.successes}/{data.uses}</span>
-                    </div>
-                  );
-                })}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-sm">
+            <BarChart3 className="h-4 w-4 text-info" />
+            Eficácia por Canal
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {channelLoading ? (
+            <Skeleton className="h-12 w-full" />
+          ) : channelError ? (
+            <div className="space-y-2 text-center">
+              <p className="text-xs text-muted-foreground">Não foi possível carregar o histórico de gatilhos.</p>
+              <Button variant="outline" size="sm" onClick={() => refetchChannels()}>Tentar novamente</Button>
             </div>
-          </CardContent>
-        </Card>
-      )}
+          ) : channelEffectiveness.length === 0 ? (
+            <p className="text-xs text-muted-foreground italic">
+              Nenhum uso de gatilho registrado. A eficácia é calculada dos usos e resultados que você registra.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {channelEffectiveness.map(item => (
+                <div key={item.channel} className="flex items-center gap-3 rounded-lg border p-2.5">
+                  <span className="w-24 text-sm font-medium capitalize text-foreground">{item.channel}</span>
+                  <Progress value={item.successRate ?? 0} className="h-2 flex-1" />
+                  <span className="w-12 text-right text-xs text-muted-foreground">
+                    {item.successRate === null ? '—' : `${item.successRate.toFixed(0)}%`}
+                  </span>
+                  <span className="w-32 text-right text-xs text-muted-foreground">
+                    {item.successes}/{item.completed} de {item.uses} usos
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Trigger Bundles */}
       {bundles.length > 0 && (
