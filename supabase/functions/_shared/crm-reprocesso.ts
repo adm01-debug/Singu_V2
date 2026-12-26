@@ -6,6 +6,8 @@
  * O resultado fica no item da fila (a execução original não é reescrita).
  */
 
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+
 const LOTE = 20;
 /** Reserva do item: se a função morrer no meio, ele volta depois disto. */
 const RESERVA_MS = 25 * 60 * 1000;
@@ -24,9 +26,7 @@ export interface ResumoReprocesso {
   falha: number;
 }
 
-// deno-lint-ignore no-explicit-any
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
-async function reexecutar(supabase: any, logId: string): Promise<void> {
+async function reexecutar(supabase: SupabaseClient, logId: string): Promise<void> {
   const { data: log, error } = await supabase
     .from("crm_automation_logs").select("user_id, contact_id").eq("id", logId).maybeSingle();
   if (error) throw error;
@@ -42,17 +42,13 @@ async function reexecutar(supabase: any, logId: string): Promise<void> {
   if (rpcError) throw rpcError;
 }
 
-// deno-lint-ignore no-explicit-any
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
-async function atualizar(supabase: any, id: string, dados: Record<string, unknown>): Promise<void> {
+async function atualizar(supabase: SupabaseClient, id: string, dados: Record<string, unknown>): Promise<void> {
   const { error } = await supabase.from(FILA).update(dados).eq("id", id);
   if (error) throw error;
 }
 
 export async function processarFilaReprocessoCrm(
-  // deno-lint-ignore no-explicit-any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
-  supabase: any,
+  supabase: SupabaseClient,
   agora: Date = new Date(),
 ): Promise<ResumoReprocesso> {
   const agoraIso = agora.toISOString();

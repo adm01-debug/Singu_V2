@@ -1,4 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { processarFilaReprocessoCrm } from "./crm-reprocesso.ts";
 
 /** Cliente Supabase falso: só o que o consumidor da fila usa. */
@@ -44,7 +45,7 @@ function fakeDb(opts: {
     rpcs.push(args);
     return Promise.resolve({ error: opts.rpcError ? { message: opts.rpcError } : null });
   };
-  return { db: { from, rpc }, updates, rpcs };
+  return { db: { from, rpc } as unknown as SupabaseClient, updates, rpcs };
 }
 
 Deno.test("reprocessa o contato da execução e marca sucesso", async () => {

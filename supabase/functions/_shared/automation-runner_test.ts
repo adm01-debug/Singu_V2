@@ -6,6 +6,9 @@ import {
   runAutomationRules,
   ultimaExecucaoPorChave,
 } from "./automation-runner.ts";
+// O CI lista os testes um a um (ci.yml): a fila de reprocessamento, consumida
+// pela mesma função, entra por aqui.
+import "./crm-reprocesso_test.ts";
 
 /**
  * Cliente Supabase falso: implementa só o subconjunto usado pelo runner.
