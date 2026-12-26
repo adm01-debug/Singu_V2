@@ -135,3 +135,47 @@ Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração
   assert(falhas.some(f => f.includes('RESEND_API_KEY')),
     `o canal de e-mail nem foi tentado: ${JSON.stringify(corpo)}`);
 });
+
+/** A tela de preferencias desliga o canal de e-mail: o alerta fica no sino e nao tenta o provedor. */
+Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferências', async () => {
+  const notificacoes: unknown[] = [];
+  let corpo: { details?: { emailFailures?: string[] } } = {};
+  await withHandler('check-health-alerts', async (req) => {
+    const path = new URL(req.url).pathname;
+    if (path === '/rest/v1/health_alert_settings') {
+      return Response.json([{ user_id: usuario, email_notifications: true, push_notifications: false,
+        critical_threshold: 80, warning_threshold: 95, notify_on_critical: true, notify_on_warning: false,
+        email_address: 'dono@exemplo.invalid' }]);
+    }
+    if (path === '/rest/v1/notification_preferences') {
+      return Response.json([{ user_id: usuario, enabled_channels: ['in_app'], min_urgency_push: 'critical',
+        min_urgency_email: 'low', quiet_hours_start: 22, quiet_hours_end: 8, weekend_silence: false }]);
+    }
+    if (path === '/rest/v1/contacts') {
+      return Response.json([{ id: contato, user_id: usuario, first_name: 'Ana', last_name: 'Souza',
+        full_name: 'Ana Souza', relationship_score: 10, sentiment: 'negative' }]);
+    }
+    if (path === '/rest/v1/interactions') {
+      return Response.json([{ contact_id: contato, user_id: usuario,
+        created_at: new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString() }]);
+    }
+    if (path === '/rest/v1/health_alerts') {
+      if (req.method === 'GET') return Response.json([]);
+      return Response.json([], { status: 201 });
+    }
+    if (path === '/rest/v1/notifications') {
+      notificacoes.push(await req.json());
+      return Response.json([], { status: 201 });
+    }
+    if (path.includes('/auth/v1/admin/users')) return Response.json({ user: { id: usuario } });
+    return Response.json([]);
+  }, async (submit) => {
+    const res = await submit({}, { 'x-cron-secret': 'cron-teste' });
+    assertEquals(res.status, 200);
+    corpo = await res.json();
+  });
+
+  assertEquals(notificacoes.length, 1);
+  // Sem RESEND_API_KEY qualquer tentativa de envio apareceria em emailFailures.
+  assertEquals(corpo.details?.emailFailures, []);
+});
