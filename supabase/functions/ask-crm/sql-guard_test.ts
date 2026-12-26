@@ -163,6 +163,15 @@ Deno.test("B7: recusa funcao capaz de ler alem do filtro", () => {
   }
 });
 
+Deno.test("B7: recusa nome escondido por U& com UESCAPE", () => {
+  for (const sql of [
+    // query_to_xml('select * from profiles') escrito sem o nome aparecer
+    `SELECT U&"query!005fto!005fxml" UESCAPE '!'('sel' || 'ect * from profiles', true, false, '') FROM contacts WHERE ${MEU}`,
+    `SELECT u&"database!005fto!005fxml" uescape '!'(true, false, '') FROM contacts WHERE ${MEU}`,
+    `SELECT public.U&"funcao!005fqualquer" UESCAPE '!'() FROM contacts WHERE ${MEU}`,
+  ]) recusa(sql);
+});
+
 Deno.test("B7: consulta de integracao nao libera tabela de CRM sem filtro", () => {
   recusa("SELECT contacts.email FROM connection_configs JOIN contacts ON true");
   recusa("SELECT * FROM contacts WHERE name <> 'connection_configs'");

@@ -80,6 +80,8 @@ function tokenizar(sql: string): Token[] | null {
     if (tipo === "nome" && (valor === "case" || valor === "end") && (anterior === "." || anterior === "as")) {
       return null;
     }
+    // U&"..." UESCAPE '!' esconde o nome real (funcao ou tabela) sem usar barra invertida.
+    if (tipo === "nome" && valor === "uescape") return null;
     const fecha = valor === ")" || valor === "]" || valor === "end";
     if (fecha && tipo !== "texto" && tipo !== "citado") nivel -= 1;
     if (nivel < 0) return null;
