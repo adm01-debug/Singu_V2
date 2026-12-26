@@ -63071,6 +63071,21 @@ export type Database = {
         }
         Returns: string
       }
+      eventos_painel_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_painel_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
       eventos_painel_destinos: {
         Args: Record<PropertyKey, never>
         Returns: {
