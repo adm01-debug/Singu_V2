@@ -58,6 +58,7 @@ import { CompanyExecutiveSummary } from '@/components/company-detail/CompanyExec
 import { SupplierPixKeysCard } from '@/components/company-detail/pix/SupplierPixKeysCard';
 import { ComprasFornecedorCard } from '@/components/company-detail/ComprasFornecedorCard';
 import { CarrierPracasCard } from '@/components/company-detail/pracas/CarrierPracasCard';
+import { PapeisDaEmpresaCard } from '@/components/company-detail/papeis/PapeisDaEmpresaCard';
 import { CooperativaIndicadoresCard } from '@/components/company-detail/cooperativa/CooperativaIndicadoresCard';
 import { CompanyQuickActionsPanel } from '@/components/company-detail/CompanyQuickActionsPanel';
 import { RegimeTributarioCard } from '@/components/company-detail/regime/RegimeTributarioCard';
@@ -275,11 +276,10 @@ const EmpresaDetalhe = () => {
                  addresses={addressesHook.data} 
                  socialMedia={socialMediaHook.data} 
                />
-               
+               <DashboardErrorBoundary sectionName="Papéis da empresa"><PapeisDaEmpresaCard companyId={id!} onMudou={fetchCompanyData} /></DashboardErrorBoundary>
                <DashboardErrorBoundary sectionName="Pessoas Relacionadas">
                  <RelatedContactsSection contacts={contacts} companyId={id!} />
                </DashboardErrorBoundary>
- 
                <DashboardErrorBoundary sectionName="Próximos Passos IA">
                  <QuickFollowUpGenerator companyId={id!} companyName={companyName} />
                </DashboardErrorBoundary>

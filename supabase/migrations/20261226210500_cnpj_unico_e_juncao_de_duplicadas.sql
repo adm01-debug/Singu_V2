@@ -308,9 +308,9 @@ BEGIN
   UPDATE public.customers SET deleted_at = NULL
    WHERE id IN (SELECT (jsonb_array_elements_text(f.carteira->'arquivados'))::uuid);
   IF f.carteira ? 'antes' THEN
-    UPDATE public.customers SET vendedor_id = (f.carteira->'antes'->>'vendedor_id')::uuid, vendedor_nome = f.carteira->'antes'->>'vendedor_nome',
-           data_entrada_carteira = (jsonb_populate_record(NULL::public.customers, f.carteira->'antes')).data_entrada_carteira
-     WHERE company_id = f.empresa_fica_id AND vendedor_id::text = f.carteira->>'herdou_de';
+    UPDATE public.customers cu SET vendedor_id = v.vendedor_id, vendedor_nome = v.vendedor_nome, data_entrada_carteira = v.data_entrada_carteira
+      FROM jsonb_populate_record(NULL::public.customers, f.carteira->'antes') v
+     WHERE cu.company_id = f.empresa_fica_id AND cu.vendedor_id::text = f.carteira->>'herdou_de';
   END IF;
   UPDATE public.empresa_fusoes SET desfeita_em = now(), desfeita_por = auth.uid() WHERE id = f.id;
   RETURN jsonb_build_object('status', 'success', 'fusao_id', f.id, 'campos_devolvidos', (SELECT count(*) FROM jsonb_object_keys(v_volta)));
@@ -330,7 +330,10 @@ REVOKE ALL ON FUNCTION public.fn_nome_chave(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.fn_nome_chave(text) TO authenticated, service_role;
 
 -- Fica a que tem vendedor; depois a que tem mais contatos e conversas; depois a do Bitrix; depois a mais antiga.
--- Claro = mesmo CNPJ inteiro, só dois cadastros, no máximo um vendedor, mesmo tipo e nomes que batem.
+-- Claro = mesmo CNPJ inteiro, só dois cadastros, no máximo um vendedor, mesmo tipo e nomes que batem:
+-- idênticos ou, fora das cooperativas, um contido no outro ("Volus" e "Volus Instituição de Pagamento").
+-- Razão social igual não basta e nome com cidade precisa ser idêntico: há filiais de cidades diferentes com
+-- o CNPJ repetido por engano ("Alfa - Pato Branco/PR" e "Alfa - Curitiba/PR"; "PAC X" e "PAC X II").
 CREATE OR REPLACE FUNCTION public.cnpj_repetido_pares()
 RETURNS TABLE (cnpj text, fica_id uuid, arquiva_id uuid, classe text, motivo_codigo text, detalhe jsonb)
 LANGUAGE sql
@@ -343,7 +346,7 @@ AS $fn$
      GROUP BY 1 HAVING count(*) > 1
   ), emp AS MATERIALIZED (
     SELECT rep.chave, c.id, c.nome_crm, c.razao_social, c.tipo_cooperativa, c.ic_reprovada_em, c.bitrix_company_id, c.created_at,
-           public.fn_nome_chave(c.nome_crm) AS n1, public.fn_nome_chave(c.razao_social) AS n2,
+           public.fn_nome_chave(c.nome_crm) AS n1,
            cu.vendedor_id, cu.vendedor_nome,
            (SELECT count(*) FROM public.contacts x WHERE x.company_id = c.id AND x.deleted_at IS NULL) AS contatos,
            (SELECT count(*) FROM public.interactions x WHERE x.company_id = c.id) AS conversas
@@ -358,8 +361,10 @@ AS $fn$
            (f.vendedor_id IS NOT NULL AND a.vendedor_id IS NOT NULL AND f.vendedor_id <> a.vendedor_id) AS vendedores_diferentes,
            (f.tipo_cooperativa IS DISTINCT FROM a.tipo_cooperativa) AS tipos_diferentes,
            (f.ic_reprovada_em IS NOT NULL OR a.ic_reprovada_em IS NOT NULL) AS reprovada,
-           EXISTS (SELECT 1 FROM unnest(ARRAY[f.n1, f.n2]) x, unnest(ARRAY[a.n1, a.n2]) y
-                    WHERE x = y OR (least(length(x), length(y)) >= 5 AND (position(x IN y) > 0 OR position(y IN x) > 0))) AS nomes_batem,
+           coalesce(f.n1 = a.n1 OR (
+             f.tipo_cooperativa IS NULL AND f.nome_crm !~ '/ *[A-Za-z]{2} *$' AND a.nome_crm !~ '/ *[A-Za-z]{2} *$'
+             AND least(length(f.n1), length(a.n1)) >= 5
+             AND (position(f.n1 IN a.n1) > 0 OR position(a.n1 IN f.n1) > 0)), false) AS nomes_batem,
            jsonb_build_object(
              'fica', jsonb_build_object('nome', f.nome_crm, 'razao_social', f.razao_social, 'tipo', f.tipo_cooperativa,
                'vendedor', f.vendedor_nome, 'contatos', f.contatos, 'conversas', f.conversas),
