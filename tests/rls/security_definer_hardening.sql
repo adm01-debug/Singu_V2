@@ -109,19 +109,22 @@ BEGIN
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
   --   escrita da fila de revisao; checa admin/gestor/IC no corpo, search_path travado, sem EXECUTE para anon.
+  -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
+  --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
+  --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +8 em 2026-12-26 (20261226190000_barramento_kit_0220_tratador_do_sistema): kit de eventos 0.22.0 traz
   --   evento_inbox_processar, evento_inbox_ao_receber, eventos_cron_valido, eventos_segredo_destino,
   --   eventos_republicar_sem_destino e eventos_rota_testar (+6, todas com search_path travado e EXECUTE so
   --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
   --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
   --   eventos_destino_salvar/ativar para as versoes de service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 217).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 218).', total;
 
-  IF total <> 217 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 217; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 218 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 217/217 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 218/218 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
