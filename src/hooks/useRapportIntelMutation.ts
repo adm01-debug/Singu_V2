@@ -23,7 +23,7 @@ export function splitRapportUpdates(updates: Record<string, unknown>): {
   anchors: string[] | null;
   familia: { conjuge: string; filhos: string[] } | null;
 } {
-  const { positive_anchors, upcoming_events: _derivedEvents, ...rest } = updates;
+  const { positive_anchors, ...rest } = updates;
   const contactUpdates: Record<string, unknown> = { ...rest };
   // `upcoming_events` é derivado de `life_events` pela view vw_singu_rapport_intel; `contacts`
   // não tem essa coluna e mandá-la no UPDATE fazia a edição inteira falhar.
