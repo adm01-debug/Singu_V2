@@ -6611,7 +6611,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### EDGE-183 · [baixo] Coluna inexistente whatsapp_kpis.unique_contacts usada no código
 - Fontes: docs·contexto/regras/11-GLOSSARIO-E-LACUNAS.md:542
 - Status declarado nos docs: desconhecido (não verificado)
-- Evidência: Banco de produção: public.whatsapp_kpis.unique_contacts existe (default 0). É lida em src/hooks/useWhatsAppData.ts:14 e mostrada em src/components/whatsapp/WhatsAppDashboard.tsx:168.
+- Evidência: Banco de produção: public.whatsapp_kpis.unique_contacts existe (default 0). É lida em src/hooks/useWhatsAppData.ts:14 e era mostrada em src/components/whatsapp/WhatsAppDashboard.tsx (card removido em #1068).
 
 ### EDGE-184 · [baixo] Colunas inexistentes notification_logs.claim_expires_at/claim_token usadas no código
 - Fontes: docs·contexto/regras/11-GLOSSARIO-E-LACUNAS.md:545
