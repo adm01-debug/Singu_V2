@@ -147,7 +147,7 @@ INSERT INTO _definer_auth(sig) VALUES
 -- servem o painel de operação; revogadas de anon). O reenfileirar do painel passou a
 -- eventos_painel_reenfileirar em 20261213231500: o kit 0.15.5 usa eventos_reenfileirar para o RPC
 -- de service_role, que authenticated NÃO executa. O mesmo com salvar/ativar destino em
--- 20261226190000: o kit 0.22.0 usa eventos_destino_salvar/ativar; os do painel ganharam o prefixo.
+-- 20261226190000: o kit 0.23.0 usa eventos_destino_salvar/ativar; os do painel ganharam o prefixo.
 INSERT INTO _definer_auth(sig) VALUES
   ('eventos_painel_resumo()'),
   ('eventos_painel_destinos()'),
