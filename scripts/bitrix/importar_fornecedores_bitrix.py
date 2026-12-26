@@ -58,7 +58,7 @@ PAPEIS = {"FORNECEDOR - REVENDA": ("fornecedor", "revenda", "Revenda"),
 MARCADOR = {"fornecedor": "is_supplier", "prestador": "is_supplier", "transportadora": "is_carrier"}
 TIPO_FORNECEDOR = {"FABRICANTE": "fabricante", "IMPORTADORA": "importadora", "DISTRIBUIDOR": "distribuidor"}
 GENERICAS = (r"\b(ltda|eireli|epp|me|s/?a|comercio|industria|e|de|da|do|dos|das|com|ind|importacao|exportacao|importadora|"
-             r"brindes|transportes?|transportadora|cargas|logistica|filial|matriz)\b")
+             r"brindes|transportes?|transportadora|cargas|logistica)\b")  # "filial" fica: é outro estabelecimento
 RE_REDE = re.compile(r"instagram|facebook|linkedin|google|wa\.me|whatsapp|linktr|youtube|mercadolivre|shopee|wixsite|blogspot")
 RE_GRATIS = re.compile(r"@(gmail|hotmail|outlook|yahoo|uol|bol|terra|live|icloud|ig|globo|msn)\.")
 
