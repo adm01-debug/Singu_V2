@@ -1,5 +1,6 @@
 import { getLogContext, isPreviewLocal } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
+import { sanitizarUrl } from '@/lib/urlSegura';
 
 /**
  * Grava o erro em public.error_logs. Injetado no logger via setErrorSink()
@@ -23,11 +24,13 @@ export async function persistErrorToDatabase(
       message,
       severity,
       stack: errorObj?.stack || null,
-      url: typeof window !== 'undefined' ? window.location.href : null,
+      url: typeof window !== 'undefined' ? sanitizarUrl(window.location.href) : null,
       user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
       user_id: userId,
       context: {
         rid: requestId,
+        // Mesmo valor enviado às edge functions em x-trace-id.
+        traceId: requestId,
         extra: contextStr,
         timestamp: new Date().toISOString()
       }

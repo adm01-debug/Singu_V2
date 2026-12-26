@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { z } from 'zod';
+import { invokeEdge } from '@/lib/invokeEdge';
 
 /**
  * Resumo de 30 dias do log de auditoria, vindo da edge function `audit-analytics`.
@@ -18,16 +19,20 @@ export interface ResumoAuditoria {
   period: string;
 }
 
+const resumoSchema: z.ZodType<ResumoAuditoria> = z.object({
+  total_logs: z.number(),
+  top_entities: z.array(z.object({ entity: z.string(), count: z.number() })),
+  operations_by_type: z.array(z.object({ action: z.string(), count: z.number() })),
+  activity_by_hour: z.array(z.object({ hour: z.number(), count: z.number() })),
+  period: z.string(),
+});
+
 export function useAuditAnalytics(habilitado = true) {
   return useQuery<ResumoAuditoria>({
     queryKey: ['audit-analytics', '30d'],
     enabled: habilitado,
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: false,
-    queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke('audit-analytics', { body: {} });
-      if (error) throw error;
-      return data as ResumoAuditoria;
-    },
+    queryFn: () => invokeEdge('audit-analytics', {}, resumoSchema),
   });
 }

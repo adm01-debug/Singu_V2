@@ -10,6 +10,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { InteractionForm } from '@/components/forms/InteractionForm';
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports -- caso anterior a fronteira components/pages
 import { CreateTaskDialog } from '@/pages/tarefas/CreateTaskDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
