@@ -1,7 +1,8 @@
-// Pixel de tracking + redirect de cliques para sequências
+// Pixel de tracking + redirect de cliques para sequências; descadastro de campanhas
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { responderDescadastro } from "./descadastro.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 120 });
 
@@ -24,6 +25,11 @@ Deno.serve(async (req) => {
   const action = url.searchParams.get('a'); // 'open' | 'click'
   const token = url.searchParams.get('t');
   const target = url.searchParams.get('u');
+
+  if (action === 'unsubscribe') {
+    const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    return await responderDescadastro(req, db, Deno.env.get('APP_URL') || 'https://singu-v2.vercel.app');
+  }
 
   if (!token || !action) {
     return new Response('Missing params', { status: 400, headers: cors });
