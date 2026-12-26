@@ -249,7 +249,8 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       : `Mensagem de ${safeSenderName} (WhatsApp)`;
 
     const interactionData = {
-      ...(interacaoId ? { id: interacaoId, external_id: chaveInteracao, source_system: 'evolution' } : {}),
+      // external_id é varchar(100) em produção; a unicidade vem do id, calculado da chave inteira
+      ...(interacaoId ? { id: interacaoId, external_id: chaveInteracao?.slice(0, 100), source_system: 'evolution' } : {}),
       contact_id: contactId,
       company_id: companyId,
       user_id: userId,

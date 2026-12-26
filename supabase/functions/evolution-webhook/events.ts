@@ -112,7 +112,7 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
       // Uma interação por ligação: reentrega e mudança de status repetem o mesmo id
       const chaveLigacao = callId ? `evolution:call:${instance}:${callId}` : null;
       const identificacao = chaveLigacao
-        ? { id: await idDeterministico(`${userId}:${chaveLigacao}`), external_id: chaveLigacao, source_system: 'evolution' }
+        ? { id: await idDeterministico(`${userId}:${chaveLigacao}`), external_id: chaveLigacao.slice(0, 100), source_system: 'evolution' }
         : {};
 
       // direction e NOT NULL sem default: sem este campo o trigger de

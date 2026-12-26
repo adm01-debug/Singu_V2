@@ -257,6 +257,23 @@ Deno.test("Evolution: sonda falhando na reentrega não encerra o evento sem a in
   });
 });
 
+Deno.test("Evolution corta o external_id no limite da coluna sem juntar eventos distintos", async () => {
+  const f = fixture();
+  const i = comInteracoes(f);
+  const instance = "instancia-longa-".repeat(8);
+  await withHandler("evolution-webhook", i.backend, async submit => {
+    for (const id of ["ligacao-1", "ligacao-2"]) {
+      f.messages.length = 0;
+      for (const body of [{ event: "call", data: { ...dataByEvent.call, id } }, { event: "messages.upsert", data: { ...message, key: { ...message.key, id } } }]) {
+        const response = await submit({ ...body, instance }, auth);
+        assertEquals(response.status, 200);
+        await response.body?.cancel();
+      }
+    }
+    assertEquals([...i.gravadas.values()].map(row => String(row.external_id).length), [100, 100, 100, 100]);
+  });
+});
+
 Deno.test("Evolution não cria interação para mensagem gravada antes da marca", async () => {
   const f = fixture({ existingOwner: ownerA });
   const i = comInteracoes(f);
