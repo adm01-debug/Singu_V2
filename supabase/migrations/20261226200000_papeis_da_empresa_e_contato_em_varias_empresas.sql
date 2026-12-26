@@ -2,8 +2,8 @@
 --
 -- Antes: is_customer / is_supplier / is_carrier já permitiam marcar mais de um papel, mas prestador e
 -- parceiro não existiam no cadastro, nada guardava desde quando nem quem marcou, e o contato só cabia em
--- uma empresa (contacts.company_id). entity_relationships existia vazia e qualquer usuário logado leria
--- todos os vínculos.
+-- uma empresa (contacts.company_id). entity_relationships existia vazia, sem
+-- regra própria de quem cria, encerra e lê.
 --
 -- O que faz:
 --   1. company_roles: um registro por papel e por período. Encerrar grava a data; nada é apagado.
@@ -360,8 +360,7 @@ DROP TRIGGER IF EXISTS trg_entity_relationships_pontas_fixas ON public.entity_re
 CREATE TRIGGER trg_entity_relationships_pontas_fixas BEFORE UPDATE ON public.entity_relationships
   FOR EACH ROW EXECUTE FUNCTION public.fn_entity_relationships_pontas_fixas();
 
--- A conferência das pontas rodava com a RLS de quem altera e em qualquer alteração: o admin (que não lê contacts)
--- e o dono (que pode não ver a outra empresa) não conseguiam encerrar. Agora confere só quando a ponta é nova.
+-- Confere as pontas só quando são novas, para dono e admin poderem encerrar vínculo com cadastro que não leem.
 -- DEFINER: verifica existência, não acesso; o acesso é a policy de INSERT que decide.
 CREATE OR REPLACE FUNCTION public.validate_entity_relationship()
 RETURNS trigger
@@ -577,8 +576,7 @@ END;
 $function$;
 
 -- ── 8. sugestão de rapport só para contato que se enxerga ──
--- A regra de dono da linha deixava qualquer usuário incluir sugestão, em nome próprio, para contato de outra
--- carteira. Ler e alterar as próprias continua igual.
+-- Incluir sugestão pede enxergar o contato. Ler e alterar as próprias continua igual.
 DROP POLICY IF EXISTS "Users can manage their suggested rapport" ON public.suggested_rapport_intel;
 CREATE POLICY "Users can manage their suggested rapport" ON public.suggested_rapport_intel FOR ALL TO authenticated
   USING ((SELECT auth.uid()) = user_id)

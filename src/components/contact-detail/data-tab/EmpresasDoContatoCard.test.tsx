@@ -5,7 +5,7 @@ import { EmpresasDoContatoCard } from './EmpresasDoContatoCard';
 
 const encerrar = vi.fn();
 const vincular = vi.fn();
-vi.mock('@/pages/cadastro/EntityPicker', () => ({
+vi.mock('@/components/cadastro/EntityPicker', () => ({
   EntityPicker: ({ onChange, disabledIds }: { onChange: (v: { id: string; label: string }) => void; disabledIds: string[] }) => (
     <button type="button" data-ids={disabledIds.join(',')} onClick={() => onChange({ id: 'emp-3', label: 'Terceira' })}>escolher</button>
   ),

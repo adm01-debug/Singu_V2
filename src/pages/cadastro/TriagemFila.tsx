@@ -11,7 +11,7 @@ import {
   type PapelTriagem,
 } from '@/hooks/useTriagemCadastros';
 import { parseApiError } from '@/lib/errorMessages';
-import { EntityPicker } from './EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 
 const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação' };
 const CONFIANCA = { alta: 'certeza alta', media: 'certeza média', baixa: 'certeza baixa' } as const;
