@@ -115,11 +115,12 @@ describe('DesempenhoVendedorPanel', () => {
     fx.estado.data = fx.painel;
   });
 
-  it('nomeia a migration quando o banco ainda não tem o módulo', () => {
+  it('avisa que o módulo não foi ativado quando o banco ainda não o tem', () => {
     fx.estado.isError = true;
     fx.estado.error = { code: 'PGRST202', message: 'not found' };
     render(<DesempenhoVendedorPanel />);
-    expect(screen.getByTestId('desempenho-erro')).toHaveTextContent('20261209174600');
+    expect(screen.getByTestId('desempenho-erro')).toHaveTextContent(/não foi ativado/);
+    expect(screen.getByTestId('desempenho-erro')).not.toHaveTextContent(/migration|20261209174600/);
     fx.estado.isError = false;
     fx.estado.error = null;
   });

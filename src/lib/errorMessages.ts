@@ -44,6 +44,12 @@ const TECHNICAL_PATTERNS = [
   /table ".+" (of relation|doesn't)/i,
 ];
 
+// ERRCODEs com que as funções do banco recusam uma regra, com texto escrito para o
+// usuário (quase sempre começando em minúscula).
+const CODIGOS_DE_REGRA = new Set(['22023', '55000', 'P0002']);
+// O próprio Postgres usa os mesmos códigos, em inglês; `snake_case` no começo é código interno.
+const TEXTO_INTERNO = /(^[a-z0-9]+_[a-z0-9_]+\b)|(\b(cannot|invalid|unrecognized|returned|must|is|not|value)\b)/;
+
 const DEFAULT_FALLBACK = 'Ocorreu um erro inesperado. Tente novamente.';
 
 /**
@@ -107,6 +113,10 @@ export function parseApiError(e: unknown, fallback = DEFAULT_FALLBACK): string {
 
   // If the message matches any technical pattern, suppress it
   if (TECHNICAL_PATTERNS.some((p) => p.test(message))) return fallback;
+
+  if (code && CODIGOS_DE_REGRA.has(code) && message.length < 200 && !TEXTO_INTERNO.test(message)) {
+    return message;
+  }
 
   // If the message appears to be in Portuguese (starts with uppercase non-ASCII or common PT chars)
   // and doesn't look technical, surface it as-is
