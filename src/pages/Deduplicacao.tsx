@@ -53,8 +53,14 @@ function PairRow({ pair, onMerge }: { pair: DuplicatePair; onMerge: (p: Duplicat
   );
 }
 
+/** Linhas desenhadas por vez: a base inteira pode gerar dezenas de milhares de pares. */
+const PAGE_OF_PAIRS = 100;
+
 function DedupTab({ entity }: { entity: DedupEntity }) {
   const [threshold, setThreshold] = useState(0.85);
+  /** Valor do controle enquanto é arrastado; a análise só refaz ao soltar. */
+  const [draft, setDraft] = useState(threshold);
+  const [visible, setVisible] = useState(PAGE_OF_PAIRS);
   const [filter, setFilter] = useState('');
   const { pairs, isLoading, isFetching, totalScanned, refetch, error: loadError } = useDedupEngine(entity, threshold);
   const merge = useMergeRecords();
@@ -94,7 +100,7 @@ function DedupTab({ entity }: { entity: DedupEntity }) {
                 Motor de Detecção · {entity === 'contacts' ? 'Contatos' : 'Empresas'}
               </CardTitle>
               <CardDescription className="text-xs">
-                Grupos de mesmo CNPJ/email apontados pelo servidor + matching difuso por nome, email, telefone e CNPJ/CPF em até 2.000 registros da carteira
+                Matching difuso por nome, email, telefone e CNPJ/CPF em todos os registros da sua carteira
               </CardDescription>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
@@ -115,17 +121,18 @@ function DedupTab({ entity }: { entity: DedupEntity }) {
             </div>
             <div className="p-2 rounded-md bg-muted/40">
               <p className="text-muted-foreground">Limiar</p>
-              <p className="text-lg font-semibold">{Math.round(threshold * 100)}%</p>
+              <p className="text-lg font-semibold">{Math.round(draft * 100)}%</p>
             </div>
           </div>
           <div className="space-y-1.5">
             <p className="text-xs text-muted-foreground">Sensibilidade do matching</p>
             <Slider
-              value={[threshold * 100]}
+              value={[draft * 100]}
               min={70}
               max={100}
               step={1}
-              onValueChange={(v) => setThreshold(v[0] / 100)}
+              onValueChange={(v) => setDraft(v[0] / 100)}
+              onValueCommit={(v) => setThreshold(v[0] / 100)}
             />
           </div>
           <div className="relative">
@@ -166,9 +173,14 @@ function DedupTab({ entity }: { entity: DedupEntity }) {
             </div>
           ) : (
             <div className="space-y-2 max-h-[600px] overflow-y-auto">
-              {filtered.map((p, i) => (
+              {filtered.slice(0, visible).map((p, i) => (
                 <PairRow key={`${p.a.id}-${p.b.id}-${i}`} pair={p} onMerge={setActive} />
               ))}
+              {filtered.length > visible && (
+                <Button variant="ghost" size="sm" className="w-full" onClick={() => setVisible(v => v + PAGE_OF_PAIRS)}>
+                  Mostrar mais ({visible} de {filtered.length})
+                </Button>
+              )}
             </div>
           )}
         </CardContent>

@@ -4,8 +4,8 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchCompanyDedupRelations, useDedupEngine } from '../useDedupEngine';
 
-const mocks = vi.hoisted(() => ({ from: vi.fn(), rpc: vi.fn() }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from, rpc: mocks.rpc } }));
+const mocks = vi.hoisted(() => ({ from: vi.fn() }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'usuario-1' } }) }));
 
 function queryResult(data: unknown, error: Error | null = null) {
@@ -17,23 +17,51 @@ function queryResult(data: unknown, error: Error | null = null) {
 
 beforeEach(() => {
   vi.resetAllMocks();
-  mocks.rpc.mockResolvedValue({ data: [], error: null });
+});
+
+/** Tabela falsa com paginação por `id`: respeita `gt` e devolve no máximo `teto` linhas. */
+function tabela(rows: { id: string }[], teto = 1000) {
+  let after = '';
+  let max = teto;
+  const query = queryResult([]);
+  query.gt.mockImplementation((_column: string, value: string) => { after = value; return query; });
+  query.limit.mockImplementation((value: number) => { max = Math.min(value, teto); return query; });
+  query.then = ((resolve, reject) => Promise.resolve({
+    data: rows.filter(row => row.id > after).slice(0, max), error: null,
+  }).then(resolve, reject)) as typeof query.then;
+  return query;
+}
+
+function makeClient() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const wrapper = ({ children }: { children: React.ReactNode }) =>
+    React.createElement(QueryClientProvider, { client }, children);
+  return { client, wrapper };
+}
+
+const contato = (id: string, extra: Record<string, unknown> = {}) => ({
+  id, first_name: `Pessoa ${id}`, last_name: null, email: null, phone: null, whatsapp: null, company_id: null, ...extra,
 });
 
 describe('Origem da deduplicação', () => {
   it.each(['contacts', 'companies'] as const)('exclui registros arquivados da consulta de %s', async entity => {
-    const source = queryResult(entity === 'contacts'
-      ? [{ id: 'contato-1', first_name: 'Ativo', last_name: null, email: null, phone: null, whatsapp: null, company_id: null }]
-      : [{ id: 'empresa-1', nome_crm: 'Ativa', cnpj: null }]);
-    mocks.from.mockImplementation(table => table === entity ? source : queryResult([]));
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const wrapper = ({ children }: { children: React.ReactNode }) =>
-      React.createElement(QueryClientProvider, { client }, children);
+    const rows = entity === 'contacts'
+      ? [contato('contato-1')]
+      : [{ id: 'empresa-1', nome_crm: 'Ativa', cnpj: null }];
+    const source: ReturnType<typeof queryResult>[] = [];
+    mocks.from.mockImplementation(table => {
+      if (table !== entity) return queryResult([]);
+      source.push(tabela(rows));
+      return source[source.length - 1];
+    });
+    const { client, wrapper } = makeClient();
     const { result } = renderHook(() => useDedupEngine(entity), { wrapper });
 
     await waitFor(() => expect(result.current.totalScanned).toBe(1));
-    expect(source.eq).toHaveBeenCalledWith('user_id', 'usuario-1');
-    expect(source.is).toHaveBeenCalledWith('deleted_at', null);
+    for (const query of source) {
+      expect(query.eq).toHaveBeenCalledWith('user_id', 'usuario-1');
+      expect(query.is).toHaveBeenCalledWith('deleted_at', null);
+    }
     client.clear();
   });
 });
@@ -67,72 +95,47 @@ describe('Relações da deduplicação', () => {
   });
 });
 
-describe('Cobertura do servidor', () => {
-  function makeClient() {
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const wrapper = ({ children }: { children: React.ReactNode }) =>
-      React.createElement(QueryClientProvider, { client }, children);
-    return { client, wrapper };
-  }
-
-  it('inclui contatos que o servidor aponta como duplicados fora da amostra', async () => {
-    mocks.rpc.mockResolvedValue({ data: [{ email: 'mesmo@example.test', cnt: 2, ids: ['contato-amostra', 'contato-fora'] }], error: null });
-    const sample = queryResult([{ id: 'contato-amostra', first_name: 'Ana', last_name: null, email: 'mesmo@example.test', phone: null, whatsapp: null, company_id: null }]);
-    const hydration = queryResult([{ id: 'contato-fora', first_name: 'Ana', last_name: 'Souza', email: 'mesmo@example.test', phone: null, whatsapp: null, company_id: null }]);
-    let contactsCalls = 0;
-    mocks.from.mockImplementation(table => {
-      if (table !== 'contacts') return queryResult([]);
-      contactsCalls += 1;
-      return contactsCalls === 1 ? sample : hydration;
-    });
+describe('Cobertura da base inteira', () => {
+  it('compara telefone de registros além dos 2.000 primeiros, mesmo com teto menor no servidor', async () => {
+    const rows = Array.from({ length: 2300 }, (_, i) => contato(`c-${String(i).padStart(5, '0')}`));
+    rows[3] = contato(rows[3].id, { first_name: 'Ana', phone: '(11) 98888-7777' });
+    rows[2299] = contato(rows[2299].id, { first_name: 'Beatriz', whatsapp: '+55 11 98888-7777' });
+    mocks.from.mockImplementation(() => tabela(rows, 500));
 
     const { client, wrapper } = makeClient();
-    const { result } = renderHook(() => useDedupEngine('contacts'), { wrapper });
+    const { result } = renderHook(() => useDedupEngine('contacts', 0.85), { wrapper });
 
-    await waitFor(() => expect(result.current.totalScanned).toBe(2));
-    expect(mocks.rpc).toHaveBeenCalledWith('find_duplicate_contacts');
-    expect(hydration.in).toHaveBeenCalledWith('id', ['contato-fora']);
-    expect(hydration.eq).toHaveBeenCalledWith('user_id', 'usuario-1');
-    expect(result.current.pairs).toHaveLength(1);
+    await waitFor(() => expect(result.current.totalScanned).toBe(2300), { timeout: 20000 });
+    expect(result.current.pairs.filter(p => p.reasons.includes('Telefone similar')).map(p => [p.a.id, p.b.id]))
+      .toContainEqual(['c-00003', 'c-02299']);
     client.clear();
-  });
+  }, 30000);
 
-  it('inclui empresas agrupadas por CNPJ no servidor e mantém as relações', async () => {
-    mocks.rpc.mockResolvedValue({ data: [{ cnpj: '12345678000199', count: 2, company_ids: ['empresa-a', 'empresa-b'] }], error: null });
-    const sample = queryResult([{ id: 'empresa-a', nome_crm: 'Alfa Ltda', cnpj: '12345678000199' }]);
-    const hydration = queryResult([{ id: 'empresa-b', nome_crm: 'Alfa Ltda', cnpj: '12345678000199' }]);
-    const emailQuery = queryResult([{ id: 'email-1', company_id: 'empresa-b', email: 'contato@alfa.test', is_primary: true }]);
-    let companyCalls = 0;
-    mocks.from.mockImplementation(table => {
-      if (table === 'companies') {
-        companyCalls += 1;
-        return companyCalls === 1 ? sample : hydration;
-      }
-      if (table === 'company_emails') return emailQuery;
-      return queryResult([]);
-    });
+  it('pagina empresas e mantém as relações', async () => {
+    const rows = Array.from({ length: 1001 }, (_, i) => ({
+      id: `e-${String(i).padStart(5, '0')}`, nome_crm: `${i}`, cnpj: null as string | null,
+    }));
+    rows[0].cnpj = rows[1000].cnpj = '12345678000199';
+    mocks.from.mockImplementation(table => (table === 'companies' ? tabela(rows) : queryResult([])));
 
     const { client, wrapper } = makeClient();
     const { result } = renderHook(() => useDedupEngine('companies'), { wrapper });
 
-    await waitFor(() => expect(result.current.totalScanned).toBe(2));
-    expect(mocks.rpc).toHaveBeenCalledWith('find_duplicate_companies_v2');
-    expect(hydration.in).toHaveBeenCalledWith('id', ['empresa-b']);
+    await waitFor(() => expect(result.current.totalScanned).toBe(1001), { timeout: 20000 });
     expect(result.current.pairs[0]?.reasons).toContain('CNPJ idêntico');
-    expect(result.current.pairs[0]?.b.id).toBe('empresa-b');
+    expect(result.current.pairs[0]?.b.id).toBe('e-01000');
     client.clear();
-  });
+  }, 30000);
 
-  it('degrada para a amostra quando a RPC de duplicados falha', async () => {
-    mocks.rpc.mockResolvedValue({ data: null, error: new Error('RPC indisponível') });
-    const sample = queryResult([{ id: 'contato-1', first_name: 'Ana', last_name: null, email: null, phone: null, whatsapp: null, company_id: null }]);
-    mocks.from.mockImplementation(() => sample);
+  it('expõe a falha de uma página em vez de analisar a base pela metade', async () => {
+    const failure = new Error('Página recusada');
+    mocks.from.mockReturnValueOnce(tabela([contato('c-1')])).mockReturnValue(queryResult(null, failure));
 
     const { client, wrapper } = makeClient();
     const { result } = renderHook(() => useDedupEngine('contacts'), { wrapper });
 
-    await waitFor(() => expect(result.current.totalScanned).toBe(1));
-    expect(result.current.error).toBeNull();
+    await waitFor(() => expect(result.current.error).toBe(failure));
+    expect(result.current.totalScanned).toBe(0);
     client.clear();
   });
 });
