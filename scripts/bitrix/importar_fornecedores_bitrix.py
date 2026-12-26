@@ -12,6 +12,9 @@ O que faz com cada empresa:
   da fila de revisão em casos.jsonl, para scripts/revisao/carregar_fila_revisao.py --fonte jsonl. Não entra no cadastro.
 Contato só entra junto da empresa criada ou ligada, e só se nenhum contato vivo tiver o mesmo telefone ou e-mail.
 
+--aprovados grava também os casos que a equipe aprovou na fila (tipo fornecedor_bitrix): liga à empresa sugerida ou cria,
+mesmo sem CNPJ. Sem tipo no Bitrix entra como fornecedor. Concorrente nunca entra. Recusado e pendente ficam de fora.
+
 Exige a migration 20261226200000 (company_roles). Retoma sozinho: a chave é o id do Bitrix, cada empresa é uma transação
 dentro do lote, e rodar de novo não repete. --desfazer <retrato.json> volta ao estado anterior (arquiva o que foi criado e
 devolve os campos que estavam vazios; nada é apagado).
@@ -55,7 +58,7 @@ PAPEIS = {"FORNECEDOR - REVENDA": ("fornecedor", "revenda", "Revenda"),
 MARCADOR = {"fornecedor": "is_supplier", "prestador": "is_supplier", "transportadora": "is_carrier"}
 TIPO_FORNECEDOR = {"FABRICANTE": "fabricante", "IMPORTADORA": "importadora", "DISTRIBUIDOR": "distribuidor"}
 GENERICAS = (r"\b(ltda|eireli|epp|me|s/?a|comercio|industria|e|de|da|do|dos|das|com|ind|importacao|exportacao|importadora|"
-             r"brindes|transportes?|transportadora|cargas|logistica|filial|matriz)\b")
+             r"brindes|transportes?|transportadora|cargas|logistica)\b")  # "filial" fica: é outro estabelecimento
 RE_REDE = re.compile(r"instagram|facebook|linkedin|google|wa\.me|whatsapp|linktr|youtube|mercadolivre|shopee|wixsite|blogspot")
 RE_GRATIS = re.compile(r"@(gmail|hotmail|outlook|yahoo|uol|bol|terra|live|icloud|ig|globo|msn)\.")
 
@@ -224,6 +227,21 @@ def decidir(f: dict, s: dict, cnpj_na_lista: Counter) -> tuple[str, str | None, 
     return "criar", None, [], "nova com CNPJ válido"
 
 
+def decidir_aprovado(f: dict, sugerida: str | None, s: dict, cnpjs_no_plano: set) -> tuple[str, str | None, list[str], str]:
+    """Caso aprovado na fila: a pessoa já conferiu, então basta um alvo vivo; sem alvo, cria."""
+    if f["categoria"] == "CONCORRENTE":
+        return "revisar", None, [], "Aprovada, mas é concorrente: não entra"
+    mesmos = s["ix"]["cnpj"].get(f["cnpj"], set()) if f["cnpj"] else set()
+    alvo = sugerida if sugerida in s["emp"] else next(iter(mesmos)) if len(mesmos) == 1 else None
+    if sugerida and not alvo:
+        return "revisar", None, [], "Aprovada, mas a empresa sugerida foi arquivada"
+    if alvo:
+        return "ligar", alvo, [], "aprovada na fila"
+    if mesmos or f["cnpj"] in cnpjs_no_plano:
+        return "revisar", None, ["cnpj"], "Aprovada, mas o CNPJ já está em outra empresa"
+    return "criar", None, [], "aprovada na fila"
+
+
 def caso(f: dict, alvo: str | None, sinais: list[str], motivo: str, s: dict, contatos: list[dict]) -> dict:
     e = s["emp"].get(alvo or "", {})
     limpa = lambda d: {k: (v[:497] + "..." if isinstance(v, str) and len(v) > 500 else v) for k, v in d.items() if v not in (None, "", [], {})}  # noqa: E731
@@ -246,13 +264,13 @@ def gravar_empresa(conn, f: dict, alvo: str | None, agora: str) -> tuple[str, di
 
     import cadastro_bitrix_gravacao as G  # noqa: PLC0415
 
-    papel, subtipo, categoria = f["papel"]
+    papel, subtipo, categoria = f["papel"] or ("fornecedor", None, None)
     marcador, rastro = MARCADOR[papel], {"em": agora, "carga": ORIGEM, "bitrix_id": f["id"], "categoria": f["categoria"]}
     foto = {"bitrix_id": f["id"], "criada": alvo is None}
     if alvo is None:
         alvo = G.criar_empresa(conn, {
             "bitrix_company_id": f["id"], "nome_crm": f["nome"], "razao_social": f["razao"] or None, "nome_fantasia": f["fantasia"] or None,
-            "cnpj": R.formata_cnpj(f["cnpj"]), "cnpj_base": f["cnpj"][:8], "inscricao_estadual": f["ie"][:50] or None, "website": f["site"] or None,
+            "cnpj": f["cnpj"] and R.formata_cnpj(f["cnpj"]) or None, "cnpj_base": f["cnpj"][:8] or None, "inscricao_estadual": f["ie"][:50] or None, "website": f["site"] or None,
             "is_customer": False, "is_supplier": False, "is_carrier": False, "bitrix_created_at": f["criado"], "bitrix_updated_at": f["alterado"],
             "emails": f["emails"], "fones": f["fones"]}, rastro, None)
         if alvo is None:
@@ -373,6 +391,7 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915 — orquestração linear: le
     ap.add_argument("--fonte", type=Path, help="pasta com outras_categorias.*.jsonl e rotulos.json")
     ap.add_argument("--saida", type=Path, help="pasta do relatório, dos casos e do retrato")
     ap.add_argument("--aplicar", action="store_true"); ap.add_argument("--confirmo-producao", action="store_true")
+    ap.add_argument("--aprovados", action="store_true", help="inclui os casos aprovados na fila de revisão")
     ap.add_argument("--lote", type=int, default=25); ap.add_argument("--limite", type=int, default=0, help="grava só as N primeiras (teste)")
     ap.add_argument("--desfazer", type=Path, help="retrato-*.jsonl de uma carga anterior")
     a = ap.parse_args()
@@ -409,9 +428,13 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915 — orquestração linear: le
                                            "emails": list(dict.fromkeys(e for e in map(R.email, ems) if e)), "fones": list(dict.fromkeys(t for t in map(R.telefone, fos) if t))})
         s = carregar_singu(conn)
         cont, plano, casos, acoes, usadas = Counter(), [], [], [], set()
+        aprovados = {int(k.split(":")[1]): emp for k, emp in conn.execute(
+            "select chave_origem, payload->'referencias'->>'company_id' from public.fila_revisao where tipo = 'fornecedor_bitrix' and status = 'aprovada'")} if a.aprovados else {}
         na_lista = Counter(f["cnpj"] for f in fichas if f["cnpj"])
         for f in sorted(fichas, key=lambda f: f["id"]):
             acao, alvo, sinais, motivo = decidir(f, s, na_lista)
+            if acao == "revisar" and f["id"] in aprovados:
+                acao, alvo, sinais, motivo = decidir_aprovado(f, aprovados[f["id"]], s, {p[0]["cnpj"] for p in plano if p[0]["cnpj"]})
             if acao == "ligar" and alvo in usadas:
                 acao, motivo = "revisar", "Mesma empresa do Singu para dois fornecedores do Bitrix"
             if acao == "ligar":  # caso de revisão só sugere a empresa: não reserva
@@ -420,7 +443,7 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915 — orquestração linear: le
             if acao == "revisar":
                 casos.append(caso(f, alvo, sinais, motivo, s, contatos[f["id"]]))
             elif acao in ("ligar", "criar"):
-                papel = f["papel"][0]; falta = acao == "criar" or not e["transportadora" if papel == "transportadora" else "fornecedor"]
+                papel = (f["papel"] or ("fornecedor",))[0]; falta = acao == "criar" or not e["transportadora" if papel == "transportadora" else "fornecedor"]
                 cont[f"papel|{papel}: " + ("criada com ele" if acao == "criar" else "acrescenta" + (" (só cliente hoje)" if e["cliente"] and not e["fornecedor"] and not e["transportadora"] else "") if falta else "já tinha")] += 1
                 plano.append((f, alvo))
                 for c in contatos[f["id"]]:

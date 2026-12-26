@@ -179,6 +179,27 @@ class Gravacao(unittest.TestCase):
         subprocess.run([sys.executable, "-s", F.__file__, "--desfazer", str(next((self.d / "s").glob("retrato-*.jsonl")))], env={**os.environ, "SINGU_DB_URL": URL}, check=True, capture_output=True)
         self.assertEqual(self.papeis(emp), {("fornecedor", None)})
 
+    def test_so_o_aprovado_na_fila_entra(self):
+        emp = self.cliente("Parecida Ltda", D)
+        self.c.execute("insert into public.company_phones (company_id, numero, numero_normalizado) values (%s, %s, %s)", (emp, "11955550002", "11955550002"))
+        itens = [item(self.b, "Sem Documento Um", 1), item(self.b + 1, "Sem Documento Dois", 1), item(self.b + 2, "Sem Tipo", 0), item(self.b + 3, "Rival", 4),
+                 item(self.b + 4, "Parecida Filial", 2, fone="11955550002")]
+        self.carga(itens)
+        casos = [json.loads(ln) for ln in (self.d / "s/casos.jsonl").read_text().splitlines()]
+        self.assertEqual(len(casos), 5)
+        for x in casos:
+            self.c.execute("insert into public.fila_revisao (tipo, chave_origem, origem, payload) values (%s, %s, %s, %s::jsonb)", (x["tipo"], x["chave_origem"], x["origem"], json.dumps(x["payload"])))
+        self.assertNotIn("aprovada na fila", self.carga(itens, (), "--aplicar", "--aprovados"), "pendente não entra")
+        self.c.execute("update public.fila_revisao set status = 'aprovada', decidido_em = now(), decidido_por = %s where chave_origem = any(%s)",
+                       (F.USER_ID_IMPORTACAO, [f"empresa_bitrix:{self.b + n}" for n in (0, 2, 3, 4)]))
+        self.assertNotIn("aprovada na fila", self.carga(itens, (), "--aplicar"), "sem --aprovados nada muda")
+        self.carga(itens, (), "--aplicar", "--aprovados")
+        e = {b - self.b: (i, c) for b, i, c in self.q("select bitrix_company_id, id, cnpj from public.companies where bitrix_company_id between %s and %s", self.b, self.b + 9)}
+        self.assertEqual(set(e), {0, 2, 4}, "recusado, pendente e concorrente ficam fora")
+        self.assertEqual((e[0][1], self.papeis(e[0][0]), self.papeis(e[2][0])), (None, {("fornecedor", "revenda")}, {("fornecedor", None)}))
+        self.assertEqual((e[4][0], self.papeis(emp)), (emp, {("cliente", None), ("transportadora", None)}))
+        self.assertIn("| feito | já importado | 3 |", self.carga(itens, (), "--aplicar", "--aprovados"))
+
     def test_caso_de_revisao_nao_impede_ligar_a_mesma_empresa(self):
         emp = self.cliente("Empresa Certa", D)
         self.c.execute("insert into public.company_phones (company_id, numero, numero_normalizado) values (%s, %s, %s)", (emp, "11955550001", "11955550001"))
