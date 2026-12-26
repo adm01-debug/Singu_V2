@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS public.empresa_fusoes (
   empresa_fica_id uuid NOT NULL REFERENCES public.companies(id) ON DELETE RESTRICT,
   cnpj text,
   motivo text NOT NULL CONSTRAINT empresa_fusoes_motivo CHECK (length(btrim(motivo)) >= 3),
-  caso_revisao_id uuid REFERENCES public.fila_revisao(id) ON DELETE RESTRICT,
+  caso_revisao_id uuid,  -- fila_revisao.id; sem FK porque a fila já recusa DELETE e TRUNCATE
   feita_por uuid,
   feita_em timestamptz NOT NULL DEFAULT now(),
   retrato_arquivada jsonb NOT NULL,
@@ -85,6 +85,8 @@ CREATE TABLE IF NOT EXISTS public.empresa_fusoes (
 COMMENT ON TABLE public.empresa_fusoes IS
   'Junção de cadastros repetidos: quem ficou, quem foi arquivada, retrato das duas antes, o que mudou de lugar (tabela, coluna, ids) e o que não pôde mudar.';
 CREATE UNIQUE INDEX IF NOT EXISTS uq_empresa_fusoes_ativa ON public.empresa_fusoes (empresa_arquivada_id) WHERE desfeita_em IS NULL;
+-- Única referência a companies em tabela grande sem índice: sem ele a junção lê leads inteira.
+CREATE INDEX IF NOT EXISTS idx_leads_company_id ON public.leads (company_id) WHERE company_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_empresa_fusoes_fica ON public.empresa_fusoes (empresa_fica_id);
 CREATE INDEX IF NOT EXISTS idx_empresa_fusoes_caso ON public.empresa_fusoes (caso_revisao_id) WHERE caso_revisao_id IS NOT NULL;
 ALTER TABLE public.empresa_fusoes ENABLE ROW LEVEL SECURITY;

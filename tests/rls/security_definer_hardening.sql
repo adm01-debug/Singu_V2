@@ -109,13 +109,16 @@ BEGIN
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
   --   escrita da fila de revisao; checa admin/gestor/IC no corpo, search_path travado, sem EXECUTE para anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
+  -- +4 em 2026-12-26: fn_contatos_vinculados_carteira() (20261226200000, policy de contacts, escopada por auth.uid());
+  --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
+  --   empresa_fusao_desfazer(uuid) (20261226210500; EXECUTE so para service_role). Todas com search_path travado.
+  RAISE NOTICE 'DEFINER total = % (baseline 213).', total;
 
-  IF total <> 209 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 213 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 213; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 213/213 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
