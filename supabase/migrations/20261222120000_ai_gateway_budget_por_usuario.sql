@@ -24,7 +24,13 @@ CREATE INDEX IF NOT EXISTS idx_ai_gateway_metrics_user_created
 
 DROP FUNCTION IF EXISTS public.check_ai_gateway_budget(text);
 
-CREATE FUNCTION public.check_ai_gateway_budget(_function_name text, _user_id uuid DEFAULT NULL)
+-- OR REPLACE: a 20261205150000 ja cria check_ai_gateway_budget(text) e o banco
+-- que roda todas as migrations do zero (container descartavel da CI) pode ter a
+-- assinatura (text, uuid) criada antes por outra ordem de aplicacao. Sem o
+-- OR REPLACE o CREATE aborta com "already exists with same argument types" e
+-- derruba a matriz RLS inteira. O DROP abaixo continua necessario: remove a
+-- assinatura antiga de 1 argumento quando ela existir.
+CREATE OR REPLACE FUNCTION public.check_ai_gateway_budget(_function_name text, _user_id uuid DEFAULT NULL)
 RETURNS TABLE (
   allowed boolean,
   used integer,
