@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { insertExternalData, deleteExternalData } from '@/lib/externalData';
+import { insertExternalData, updateExternalData, deleteExternalData } from '@/lib/externalData';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 
@@ -23,6 +23,16 @@ export function useExternalRelationalMutations(contactId: string | undefined, ta
     onError: (e) => toast.error(`Erro ao adicionar ${label.toLowerCase()}: ${parseApiError(e)}`),
   });
 
+  const update = useMutation({
+    mutationFn: async ({ id, ...updates }: { id: string } & Record<string, unknown>) => {
+      const { data, error } = await updateExternalData(table, id, updates);
+      if (error) throw error;
+      if (!data) throw new Error('Alteração não confirmada pelo banco');
+    },
+    onSuccess: () => { toast.success(`${label} atualizado(a)`); invalidate(); },
+    onError: (e) => toast.error(`Erro ao atualizar ${label.toLowerCase()}: ${parseApiError(e)}`),
+  });
+
   const remove = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await deleteExternalData(table, id);
@@ -32,5 +42,5 @@ export function useExternalRelationalMutations(contactId: string | undefined, ta
     onError: (e) => toast.error(`Erro ao remover ${label.toLowerCase()}: ${parseApiError(e)}`),
   });
 
-  return { add, remove };
+  return { add, update, remove };
 }

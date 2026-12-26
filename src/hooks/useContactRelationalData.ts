@@ -21,6 +21,8 @@ export interface ExternalPhone {
   is_primary?: boolean;
   is_whatsapp?: boolean;
   is_verified?: boolean;
+  /** Uma pessoa confirmou que o número é da empresa (quem e quando ficam no banco). */
+  numero_da_empresa?: boolean;
   confiabilidade?: number;
   contexto?: string;
   fonte?: string;

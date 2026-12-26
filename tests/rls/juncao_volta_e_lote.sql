@@ -4,7 +4,8 @@
 --   C. o que não tem coluna id também é registrado e devolvido, e os vínculos voltam;
 --   D. desfazer fora de ordem é recusado, dizendo qual junção desfazer antes;
 --   E. carteira arquivada na empresa que fica assume a viva da repetida, e volta ao que era;
---   F. o que alguém mudou depois da junção não é arrastado, e a volta avisa.
+--   F. o que alguém mudou depois da junção não é arrastado, e a volta avisa;
+--   G. vínculo principal que a junção desmarcou aparece no aviso da volta.
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'volta.example.invalid')
@@ -235,5 +236,25 @@ BEGIN
   EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
   END;
 END $f$;
+
+-- G
+DO $g$
+DECLARE r jsonb; da_fica uuid;
+BEGIN
+  BEGIN
+    INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, is_primary, created_by)
+    VALUES ('company', pg_temp.id('fica'), 'contact', pg_temp.id('contato'), 'buyer', true, pg_temp.id('dono')) RETURNING id INTO da_fica;
+    INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, is_primary, created_by)
+    VALUES ('company', pg_temp.id('arquiva'), 'contact', pg_temp.id('contato2'), 'buyer', true, pg_temp.id('dono'));
+    r := public.empresa_juntar_duplicada(pg_temp.id('fica'), pg_temp.id('arquiva'), 'prova principal');
+    r := public.empresa_fusao_desfazer((r->>'fusao_id')::uuid);
+    IF NOT (SELECT is_primary FROM public.entity_relationships WHERE id = da_fica)
+       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r->'nao_devolvidos') x WHERE x->>'coluna' = 'is_primary' AND x->'ids' ? da_fica::text) THEN
+      RAISE EXCEPTION 'G: o vínculo principal foi desmarcado e a volta não avisou: %', r;
+    END IF;
+    RAISE EXCEPTION USING ERRCODE = 'PV002', MESSAGE = 'desfaz o bloco';
+  EXCEPTION WHEN SQLSTATE 'PV002' THEN NULL;
+  END;
+END $g$;
 SELECT 'juncao_volta_e_lote: OK' AS result;
 ROLLBACK;
