@@ -56,10 +56,16 @@ describe('RelatorioContato', () => {
       primary_profile: 'S', secondary_profile: 'C', dominance_score: 12, influence_score: 23,
       steadiness_score: 54, conscientiousness_score: 31, profile_summary: 'Resumo do contato', behavior_indicators: ['Pede prazo'],
     }];
-    tabelas.vak_analysis_history = [{ visual_score: 10, auditory_score: 60, kinesthetic_score: 20, digital_score: 10 }];
+    // A mais recente vem zerada (interação sem termo sensorial) e não pode esconder as outras.
+    tabelas.vak_analysis_history = [
+      { visual_score: 0, auditory_score: 0, kinesthetic_score: 0, digital_score: 0 },
+      { visual_score: 10, auditory_score: 70, kinesthetic_score: 10, digital_score: 10 },
+      { visual_score: 10, auditory_score: 50, kinesthetic_score: 30, digital_score: 10 },
+    ];
     renderizar();
     expect(await screen.findByText('54%')).toBeInTheDocument();
     expect(screen.getByText('60%')).toBeInTheDocument();
+    expect(screen.getByText('Média de 2 registro(s) com termos sensoriais.')).toBeInTheDocument();
     expect(screen.getByText('Resumo do contato')).toBeInTheDocument();
     expect(screen.getByText('Pede prazo')).toBeInTheDocument();
     expect(screen.queryByText(/Ainda não há análise comportamental/)).not.toBeInTheDocument();

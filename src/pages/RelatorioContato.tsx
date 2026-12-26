@@ -31,7 +31,7 @@ interface ContactBehavior {
    interactions: Tables<'interactions'>[];
     discHistory: Tables<'disc_analysis_history'>[];
     consentLogs: Tables<'social_consent_audit'>[];
-    vak: LeituraVak | null;
+    vak: LeituraVak[];
     insights: ReportInsights;
     overrides?: {
       insights_data: Partial<ReportInsights> | null;
@@ -64,7 +64,7 @@ const RelatorioContato = () => {
           supabase.from("contacts").select("*").eq("id", id).eq("user_id", user.id).maybeSingle(),
           supabase.from("interactions").select("id, type, content, created_at").eq("contact_id", id).eq("user_id", user.id).order("created_at", { ascending: false }).limit(500),
           supabase.from("disc_analysis_history").select("*").eq("contact_id", id).eq("user_id", user.id).order("analyzed_at", { ascending: false }).limit(50),
-          supabase.from("vak_analysis_history").select("visual_score, auditory_score, kinesthetic_score, digital_score").eq("contact_id", id).eq("user_id", user.id).order("created_at", { ascending: false }).limit(1),
+          supabase.from("vak_analysis_history").select("visual_score, auditory_score, kinesthetic_score, digital_score").eq("contact_id", id).eq("user_id", user.id).order("created_at", { ascending: false }).limit(200),
         ]);
 
         if (cancelled) return;
@@ -138,7 +138,7 @@ const RelatorioContato = () => {
           contact,
           interactions,
           discHistory,
-          vak: localVak?.[0] ?? null,
+          vak: localVak ?? [],
           consentLogs: consentLogs || [],
           insights: defaultInsights,
           overrides: overrides

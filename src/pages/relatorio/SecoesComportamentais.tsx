@@ -11,7 +11,7 @@ export type LeituraVak = Pick<
 interface Props {
   disc?: Tables<'disc_analysis_history'>;
   discProfileCadastro?: string;
-  vak: LeituraVak | null;
+  vak: LeituraVak[];
   consentLogs: Tables<'social_consent_audit'>[];
 }
 
@@ -22,15 +22,17 @@ export function SecoesComportamentais({ disc, discProfileCadastro, vak, consentL
   const perfil = disc?.primary_profile || discProfileCadastro;
   const guia = perfil && perfil in DISC_PROFILES ? DISC_PROFILES[perfil as keyof typeof DISC_PROFILES] : null;
   const indicadores = Array.isArray(disc?.behavior_indicators) ? disc.behavior_indicators : [];
-  const sistemas = vak
-    ? [
-        { nome: 'Visual', valor: Number(vak.visual_score) || 0 },
-        { nome: 'Auditivo', valor: Number(vak.auditory_score) || 0 },
-        { nome: 'Cinestésico', valor: Number(vak.kinesthetic_score) || 0 },
-        { nome: 'Digital', valor: Number(vak.digital_score) || 0 },
-      ]
-    : [];
-  const temVak = sistemas.some((s) => s.valor > 0);
+  // A análise grava uma linha por interação, zerada quando não há termo sensorial:
+  // a média considera só as linhas com sinal (olhar só a última esconderia o resto).
+  const leiturasVak = vak.filter((l) => l.visual_score + l.auditory_score + l.kinesthetic_score + (l.digital_score ?? 0) > 0);
+  const media = (campo: keyof LeituraVak) =>
+    leiturasVak.reduce((soma, l) => soma + (l[campo] ?? 0), 0) / leiturasVak.length;
+  const sistemas = [
+    { nome: 'Visual', campo: 'visual_score' },
+    { nome: 'Auditivo', campo: 'auditory_score' },
+    { nome: 'Cinestésico', campo: 'kinesthetic_score' },
+    { nome: 'Digital', campo: 'digital_score' },
+  ] as const;
 
   return (
     <>
@@ -94,15 +96,20 @@ export function SecoesComportamentais({ disc, discProfileCadastro, vak, consentL
 
       <section className="mb-8">
         <h2 className={TITULO}>Perfil VAK (Sistemas Representacionais)</h2>
-        {temVak ? (
-          <div className="grid grid-cols-4 gap-4">
-            {sistemas.map((s) => (
-              <div key={s.nome} className="text-center p-4 bg-primary/5 rounded-lg">
-                <div className="text-2xl font-bold text-primary">{Math.round(s.valor)}%</div>
-                <div className="text-sm text-muted-foreground">{s.nome}</div>
-              </div>
-            ))}
-          </div>
+        {leiturasVak.length > 0 ? (
+          <>
+            <div className="grid grid-cols-4 gap-4">
+              {sistemas.map((s) => (
+                <div key={s.nome} className="text-center p-4 bg-primary/5 rounded-lg">
+                  <div className="text-2xl font-bold text-primary">{Math.round(media(s.campo))}%</div>
+                  <div className="text-sm text-muted-foreground">{s.nome}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">
+              Média de {leiturasVak.length} registro(s) com termos sensoriais.
+            </p>
+          </>
         ) : (
           <p className="text-sm text-muted-foreground italic">{SEM_ANALISE}</p>
         )}

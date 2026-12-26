@@ -16,6 +16,8 @@
    const [channel, setChannel] = useState('whatsapp');
    const [script, setScript] = useState('');
    const [copied, setCopied] = useState(false);
+   // Lido do próprio texto: mudar o seletor depois de montar não muda o script.
+   const gatilho = script.startsWith('[NOVIDADE') ? 'Novidade' : script.startsWith('[ACESSO') ? 'Exclusividade' : null;
  
    const generateScript = () => {
          let content = "";
@@ -194,9 +196,9 @@
                  {script}
                </div>
                <div className="flex flex-wrap gap-2">
-                 {trigger !== 'none' && (
+                 {gatilho && (
                    <Badge variant="outline">
-                     <ShieldAlert className="w-3 h-3 mr-1" /> Gatilho: {trigger === 'novelty' ? 'Novidade' : 'Exclusividade'}
+                     <ShieldAlert className="w-3 h-3 mr-1" /> Gatilho: {gatilho}
                    </Badge>
                  )}
                   <Badge variant="outline" className="text-purple-600 bg-purple-50 border-purple-200">
