@@ -52,7 +52,7 @@ BEGIN
   -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000),
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
   -- (20261209170000, que deixa uma unica assinatura) e +1 com
-  -- tg_mprl_touch_updated_at (20261206270000, log de reset de senha). Producao medida
+  -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
@@ -95,20 +95,26 @@ BEGIN
   -- com EXECUTE para anon usa auth.uid() no corpo.
   -- +1 em 2026-12-16: fn_carteira_minhas_empresas() (20261216220000_carteira_visibilidade_do_vendedor),
   --   helper de RLS da carteira, search_path travado, EXECUTE so para authenticated/service_role.
-  -- +1 em 2026-12-21 (seguranca/conexoes): verify_mcp_connection(p_token) da
-  --   20261221173000_corrige_criptografia_conexoes_e_auth_mcp: search_path public,pg_temp, REVOKE de
-  --   public/anon/authenticated e EXECUTE so para service_role.
   -- +2 em 2026-12-21 (A4-002): carteira_materializar_empresas(p_limite) e carteira_sem_dono_resumo().
   --   A primeira e service_role only (REVOKE de public/anon/authenticated) e cria a linha em customers
   --   das empresas ativas que estao fora da carteira; a segunda e somente leitura, com search_path
   --   travado e EXECUTE so para authenticated/service_role (checa has_role(admin) no corpo).
-  RAISE NOTICE 'DEFINER total = % (baseline 206).', total;
+  -- +1 em 2026-12-21 (A4-016): user_id_existente(), trava de user_id (SECURITY DEFINER porque
+  --   authenticated nao tem SELECT em auth.users; EXECUTE revogado de public/anon/authenticated).
+  -- +1 em 2026-12-22: form_submissions_inscreve_nurturing() (20261222110000_mark044_formulario_nutricao),
+  --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
+  -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
+  --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+  -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
+  --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
+  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
 
-  IF total <> 206 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 206; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 208 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 206/206 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+
 END $$;
 
 ROLLBACK;
