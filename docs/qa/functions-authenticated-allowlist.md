@@ -52,7 +52,7 @@ As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SEC
 ### Fila de revisão dos casos duvidosos — atualização de 2026-12-25
 
 A migration `20261226200000` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
-`fn_contatos_vinculados_carteira()`, avaliada pela policy de `contacts` com o privilégio de quem consulta.
+`empresa_contatos_vinculados(uuid)`, que confere no corpo se quem chama enxerga a empresa.
 
 A migration `20261231121500` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`). As
 leituras `revisao_fila_listar(text, text, integer, integer)` e `revisao_fila_contagem()` são `SECURITY

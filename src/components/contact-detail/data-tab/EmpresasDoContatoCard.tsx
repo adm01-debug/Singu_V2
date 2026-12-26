@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { EntityPicker } from '@/pages/cadastro/EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 import { useEmpresasDoContato, useVincularContato } from '@/hooks/useEmpresaPapeis';
 import { useEndEntityRelationship } from '@/hooks/useEntityRelationships';
 
@@ -41,7 +41,9 @@ export function EmpresasDoContatoCard({ contactId }: { contactId: string }) {
         <ul className="space-y-1.5">
           {data?.map((e) => (
             <li key={e.vinculo_id ?? e.company_id} className="flex items-center gap-2 text-sm">
-              <Link to={`/empresas/${e.company_id}`} className="min-w-0 truncate text-primary hover:underline">{e.empresa}</Link>
+              {e.abre_ficha
+                ? <Link to={`/empresas/${e.company_id}`} className="min-w-0 truncate text-primary hover:underline">{e.empresa}</Link>
+                : <span className="min-w-0 truncate text-muted-foreground">{e.empresa}</span>}
               {e.cargo && <span className="truncate text-muted-foreground">{e.cargo}</span>}
               {e.principal && <Badge variant="secondary">Principal</Badge>}
               {e.vinculo_id && (

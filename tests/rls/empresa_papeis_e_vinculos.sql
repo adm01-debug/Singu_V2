@@ -2,7 +2,8 @@
 --   1. marcador ligado por fora (importação) abre o papel; desligar encerra sem apagar;
 --   2. a tela liga prestador e parceiro sem perder cliente; fornecedor e prestador convivem;
 --   3. quem não é dono, admin nem da carteira não muda papel e não lê vínculo alheio;
---   4. o mesmo contato em duas empresas; o vendedor da segunda passa a vê-lo; encerrar tira o acesso;
+--   4. o mesmo contato em duas empresas; o vendedor da segunda recebe só os dados comerciais (detalhe em
+--      vinculo_acesso_ao_contato.sql); encerrar tira o acesso;
 --   5. ninguém apaga vínculo nem troca as pontas; juntar contato leva os vínculos.
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
@@ -115,9 +116,9 @@ BEGIN
   EXECUTE 'RESET ROLE';
   PERFORM pg_temp.entrar(vendedor);
   EXECUTE 'SET LOCAL ROLE authenticated';
-  IF NOT EXISTS (SELECT 1 FROM public.contacts WHERE id = cont)
-     OR (SELECT count(*) FROM public.empresa_contatos_vinculados(emp2)) <> 1 THEN
-    RAISE EXCEPTION 'vendedor da segunda empresa não vê o contato ligado';
+  IF EXISTS (SELECT 1 FROM public.contacts WHERE id = cont) THEN RAISE EXCEPTION 'vínculo abriu a linha do contato'; END IF;
+  IF (SELECT count(*) FROM public.empresa_contatos_vinculados(emp2) WHERE contact_id = cont AND cargo = 'Compras') <> 1 THEN
+    RAISE EXCEPTION 'vendedor da segunda empresa não recebe o contato ligado';
   END IF;
   UPDATE public.contacts SET first_name = 'x' WHERE id = cont;
   GET DIAGNOSTICS n = ROW_COUNT;
@@ -136,7 +137,7 @@ BEGIN
   UPDATE public.entity_relationships SET ended_at = current_date WHERE id = vinc;
   PERFORM pg_temp.entrar(vendedor);
   EXECUTE 'SET LOCAL ROLE authenticated';
-  IF EXISTS (SELECT 1 FROM public.contacts WHERE id = cont) THEN RAISE EXCEPTION 'vínculo encerrado continuou dando acesso'; END IF;
+  IF EXISTS (SELECT 1 FROM public.empresa_contatos_vinculados(emp2)) THEN RAISE EXCEPTION 'vínculo encerrado continuou dando acesso'; END IF;
   EXECUTE 'RESET ROLE';
 
   -- 5. contato repetido leva o vínculo

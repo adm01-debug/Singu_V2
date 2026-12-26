@@ -101,8 +101,8 @@ INSERT INTO _definer_auth(sig) VALUES
 -- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_carteira_minhas_empresas()');
--- 20261226200000: usada pela policy de contacts; devolve só ids ligados a empresas da carteira de quem chama.
-INSERT INTO _definer_auth(sig) VALUES ('fn_contatos_vinculados_carteira()');
+-- 20261226200000: contatos ligados a uma empresa que o chamador enxerga; só nome, cargo, empresa e contato comercial.
+INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id uuid)');
 -- Fila de revisão dos casos duvidosos (20261231121500): a única escrita do usuário; checa por dentro
 -- se auth.uid() é admin, gestor ou IC (fn_pode_ver_reprovadas_ic) e só decide caso pendente. As RPCs
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.

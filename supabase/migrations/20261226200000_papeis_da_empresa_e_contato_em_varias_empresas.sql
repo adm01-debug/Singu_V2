@@ -2,20 +2,23 @@
 --
 -- Antes: is_customer / is_supplier / is_carrier já permitiam marcar mais de um papel, mas prestador e
 -- parceiro não existiam no cadastro, nada guardava desde quando nem quem marcou, e o contato só cabia em
--- uma empresa (contacts.company_id). entity_relationships existia vazia e qualquer usuário logado leria
--- todos os vínculos.
+-- uma empresa (contacts.company_id). entity_relationships existia vazia, sem
+-- regra própria de quem cria, encerra e lê.
 --
 -- O que faz:
 --   1. company_roles: um registro por papel e por período. Encerrar grava a data; nada é apagado.
 --   2. Os três marcadores continuam valendo para o resto do sistema e para os eventos; um gatilho mantém
 --      company_roles igual a eles, venha a mudança da tela, da importação ou de outra função.
 --   3. empresa_papel_definir: liga ou encerra um papel com a permissão de quem chama.
---   4. entity_relationships: leitura só de quem enxerga as duas pontas; encerrar em vez de apagar;
---      o mesmo vínculo pode ser reaberto depois de encerrado.
---   5. O vendedor passa a ver o contato ligado a uma empresa da carteira dele, mesmo quando a empresa
---      principal do contato é de outro vendedor. Só leitura do contato.
+--   4. entity_relationships: cria quem tem acesso próprio ao contato (dono, carteira, gestor ou admin);
+--      encerram quem criou, o dono do contato e o admin; vínculo encerrado não volta, abre-se outro.
+--   5. O vendedor da segunda empresa vê do contato só nome, cargo, empresa, telefone e e-mail comerciais, por
+--      empresa_contatos_vinculados. O vínculo não dá acesso à linha do contato nem ao que depende dela.
 --   6. Cadastro juntado leva os vínculos para o que fica.
 -- "Prospect" não entra como papel: é situação do cliente (nunca comprou), decidida pelo motor de carteira.
+
+-- Espera no máximo 5 s por trava: melhor falhar e repetir do que parar a fila do banco. Volta ao padrão no fim.
+SET lock_timeout TO '5s';
 
 -- ── 1. papéis ──
 CREATE TABLE IF NOT EXISTS public.company_roles (
@@ -26,7 +29,7 @@ CREATE TABLE IF NOT EXISTS public.company_roles (
   subtipo text CONSTRAINT company_roles_subtipo_valido
     CHECK (subtipo IS NULL OR (papel = 'fornecedor' AND subtipo IN ('revenda', 'suprimentos'))),
   origem text NOT NULL DEFAULT 'cadastro' CONSTRAINT company_roles_origem_valida
-    CHECK (origem IN ('cadastro', 'tela', 'carga_inicial')),
+    CHECK (origem IN ('cadastro', 'tela', 'carga_inicial', 'juncao')),
   iniciado_em timestamptz NOT NULL DEFAULT now(),
   criado_por uuid,
   encerrado_em timestamptz,
@@ -210,18 +213,18 @@ BEGIN
     END IF;
   END IF;
 
-  -- Marcadores que o resto do sistema lê. Só escreve quando muda (evento e auditoria).
+  -- Só o marcador do papel pedido, e só quando muda (evento e auditoria). Os outros não são recalculados:
+  -- ligar "parceiro" não pode mexer em "cliente".
   UPDATE public.companies c SET
-      is_customer = CASE WHEN coalesce(c.is_customer, false) <> m.cliente THEN m.cliente ELSE c.is_customer END,
-      is_carrier = CASE WHEN coalesce(c.is_carrier, false) <> m.transportadora THEN m.transportadora ELSE c.is_carrier END,
-      is_supplier = CASE WHEN coalesce(c.is_supplier, false) <> m.fornecedor THEN m.fornecedor ELSE c.is_supplier END
-    FROM (SELECT coalesce(bool_or(r.papel = 'cliente'), false) AS cliente,
-                 coalesce(bool_or(r.papel = 'transportadora'), false) AS transportadora,
-                 coalesce(bool_or(r.papel IN ('fornecedor', 'prestador')), false) AS fornecedor
-            FROM public.company_roles r WHERE r.company_id = p_company_id AND r.encerrado_em IS NULL) m
-   WHERE c.id = p_company_id
-     AND (coalesce(c.is_customer, false) <> m.cliente OR coalesce(c.is_carrier, false) <> m.transportadora
-          OR coalesce(c.is_supplier, false) <> m.fornecedor);
+      is_customer = CASE WHEN p_papel = 'cliente' THEN m.ligado ELSE c.is_customer END,
+      is_carrier = CASE WHEN p_papel = 'transportadora' THEN m.ligado ELSE c.is_carrier END,
+      is_supplier = CASE WHEN p_papel IN ('fornecedor', 'prestador') THEN m.ligado ELSE c.is_supplier END
+    FROM (SELECT EXISTS (SELECT 1 FROM public.company_roles r
+                          WHERE r.company_id = p_company_id AND r.encerrado_em IS NULL
+                            AND (r.papel = p_papel OR (p_papel IN ('fornecedor', 'prestador') AND r.papel IN ('fornecedor', 'prestador')))) AS ligado) m
+   WHERE c.id = p_company_id AND p_papel <> 'parceiro'
+     AND m.ligado IS DISTINCT FROM coalesce(CASE p_papel WHEN 'cliente' THEN c.is_customer WHEN 'transportadora' THEN c.is_carrier
+                                                         ELSE c.is_supplier END, false);
   GET DIAGNOSTICS v_n = ROW_COUNT;
 
   RETURN jsonb_build_object('status', 'success', 'cadastro_mudou', v_n = 1,
@@ -265,27 +268,41 @@ ALTER TABLE public.entity_relationships DROP CONSTRAINT IF EXISTS entity_relatio
 CREATE UNIQUE INDEX IF NOT EXISTS uq_entity_relationships_aberto
   ON public.entity_relationships (from_type, from_id, to_type, to_id, role) WHERE ended_at IS NULL;
 
--- Contatos ligados às empresas da carteira de quem chama. DEFINER: a policy de contacts não pode
--- depender da policy de entity_relationships, que depende da de contacts.
-CREATE OR REPLACE FUNCTION public.fn_contatos_vinculados_carteira()
-RETURNS SETOF uuid
+-- Acesso próprio ao cadastro, sem contar vínculo nem compartilhamento: é o que permite criar vínculo.
+-- INVOKER: roda sob a RLS de quem chama; o admin não lê contacts pela RLS e por isso é tratado à parte.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
+RETURNS boolean
 LANGUAGE sql
-STABLE SECURITY DEFINER
-SET search_path TO 'public', 'pg_catalog', 'pg_temp'
+STABLE
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
 AS $fn$
-  SELECT r.from_id FROM public.entity_relationships r
-   WHERE r.from_type = 'contact' AND r.to_type = 'company'
-     AND (r.ended_at IS NULL OR r.ended_at > current_date)
-     AND r.to_id IN (SELECT public.fn_carteira_minhas_empresas())
+  SELECT public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR CASE p_tipo
+         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = p_id AND c.deleted_at IS NULL)
+         ELSE EXISTS (SELECT 1 FROM public.contacts c
+                       WHERE c.id = p_id AND c.deleted_at IS NULL
+                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
+                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
+       END
 $fn$;
-REVOKE ALL ON FUNCTION public.fn_contatos_vinculados_carteira() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.fn_contatos_vinculados_carteira() TO authenticated, service_role;
-COMMENT ON FUNCTION public.fn_contatos_vinculados_carteira() IS
-  'RLS: ids dos contatos com vínculo aberto em empresas da carteira do próprio chamador.';
+REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
 
-DROP POLICY IF EXISTS contacts_vinculo_carteira_select ON public.contacts;
-CREATE POLICY contacts_vinculo_carteira_select ON public.contacts FOR SELECT TO authenticated
-  USING (deleted_at IS NULL AND id IN (SELECT public.fn_contatos_vinculados_carteira()));
+-- Dono do contato de uma das pontas: enxerga e encerra qualquer vínculo dele, seja de quem for.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_contato_e_meu(p_from_type public.entity_type, p_from_id uuid, p_to_type public.entity_type, p_to_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT EXISTS (SELECT 1 FROM public.contacts c
+                  WHERE c.user_id = auth.uid()
+                    AND c.id IN (CASE WHEN p_from_type = 'contact' THEN p_from_id END, CASE WHEN p_to_type = 'contact' THEN p_to_id END))
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_vinculo_contato_e_meu(public.entity_type, uuid, public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_contato_e_meu(public.entity_type, uuid, public.entity_type, uuid) TO authenticated, service_role;
 
 DROP POLICY IF EXISTS "auth users read entity_relationships" ON public.entity_relationships;
 DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;
@@ -293,35 +310,47 @@ CREATE POLICY entity_relationships_leitura ON public.entity_relationships FOR SE
   USING (created_by = (SELECT auth.uid())
     OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
     OR (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))
-    OR (CASE from_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = from_id)
-                       ELSE EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = from_id) END
-        AND CASE to_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = to_id)
-                         ELSE EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = to_id) END));
+    OR public.fn_vinculo_contato_e_meu(from_type, from_id, to_type, to_id)
+    OR (public.fn_vinculo_ponta_minha(from_type, from_id) AND public.fn_vinculo_ponta_minha(to_type, to_id)));
 
--- Cria quem enxerga as duas pontas, e em nome próprio.
+-- Cria, em nome próprio, só quem tem acesso próprio às duas pontas.
 DROP POLICY IF EXISTS "auth users insert entity_relationships" ON public.entity_relationships;
 DROP POLICY IF EXISTS entity_relationships_criar ON public.entity_relationships;
 CREATE POLICY entity_relationships_criar ON public.entity_relationships FOR INSERT TO authenticated
   WITH CHECK (created_by = (SELECT auth.uid())
-    AND CASE from_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = from_id)
-                       ELSE EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = from_id) END
-    AND CASE to_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = to_id)
-                     ELSE EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = to_id) END);
+    AND public.fn_vinculo_ponta_minha(from_type, from_id) AND public.fn_vinculo_ponta_minha(to_type, to_id));
+
+DROP POLICY IF EXISTS "creator or admin updates entity_relationships" ON public.entity_relationships;
+DROP POLICY IF EXISTS entity_relationships_encerrar ON public.entity_relationships;
+CREATE POLICY entity_relationships_encerrar ON public.entity_relationships FOR UPDATE TO authenticated
+  USING (created_by = (SELECT auth.uid())
+    OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
+    OR public.fn_vinculo_contato_e_meu(from_type, from_id, to_type, to_id))
+  WITH CHECK (created_by = (SELECT auth.uid())
+    OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
+    OR public.fn_vinculo_contato_e_meu(from_type, from_id, to_type, to_id));
 
 -- Vínculo se encerra, não se apaga.
 DROP POLICY IF EXISTS "creator or admin deletes entity_relationships" ON public.entity_relationships;
 REVOKE DELETE ON TABLE public.entity_relationships FROM authenticated;
 
--- Quem cria só pode encerrar ou completar: mudar as pontas daria acesso a cadastro alheio.
+-- Pela tela, as pontas não mudam (daria acesso a cadastro alheio) e o fim não volta atrás: vínculo encerrado
+-- fica encerrado, ainda que quem reabra seja quem o criou. Para religar, cria-se outro, com acesso próprio.
 CREATE OR REPLACE FUNCTION public.fn_entity_relationships_pontas_fixas()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
 BEGIN
-  IF current_user = 'authenticated' AND (NEW.from_type, NEW.from_id, NEW.to_type, NEW.to_id, NEW.created_by)
+  IF current_user <> 'authenticated' THEN
+    RETURN NEW;
+  END IF;
+  IF (NEW.from_type, NEW.from_id, NEW.to_type, NEW.to_id, NEW.created_by)
        IS DISTINCT FROM (OLD.from_type, OLD.from_id, OLD.to_type, OLD.to_id, OLD.created_by) THEN
     RAISE EXCEPTION 'As pontas do vínculo não mudam: encerre e crie outro' USING ERRCODE = '42501';
+  END IF;
+  IF OLD.ended_at IS NOT NULL AND (NEW.ended_at IS NULL OR NEW.ended_at > OLD.ended_at) THEN
+    RAISE EXCEPTION 'Vínculo encerrado não volta: crie outro' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END;
@@ -330,6 +359,51 @@ REVOKE ALL ON FUNCTION public.fn_entity_relationships_pontas_fixas() FROM PUBLIC
 DROP TRIGGER IF EXISTS trg_entity_relationships_pontas_fixas ON public.entity_relationships;
 CREATE TRIGGER trg_entity_relationships_pontas_fixas BEFORE UPDATE ON public.entity_relationships
   FOR EACH ROW EXECUTE FUNCTION public.fn_entity_relationships_pontas_fixas();
+
+-- Confere as pontas só quando são novas, para dono e admin poderem encerrar vínculo com cadastro que não leem.
+-- DEFINER: verifica existência, não acesso; o acesso é a policy de INSERT que decide.
+CREATE OR REPLACE FUNCTION public.validate_entity_relationship()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+DECLARE
+  v_existe boolean;
+BEGIN
+  IF TG_OP = 'INSERT' OR (NEW.from_type, NEW.from_id) IS DISTINCT FROM (OLD.from_type, OLD.from_id) THEN
+    v_existe := CASE NEW.from_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies WHERE id = NEW.from_id)
+                                   ELSE EXISTS (SELECT 1 FROM public.contacts WHERE id = NEW.from_id) END;
+    IF NOT v_existe THEN RAISE EXCEPTION 'from entity % % não existe', NEW.from_type, NEW.from_id; END IF;
+  END IF;
+  IF TG_OP = 'INSERT' OR (NEW.to_type, NEW.to_id) IS DISTINCT FROM (OLD.to_type, OLD.to_id) THEN
+    v_existe := CASE NEW.to_type WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies WHERE id = NEW.to_id)
+                                 ELSE EXISTS (SELECT 1 FROM public.contacts WHERE id = NEW.to_id) END;
+    IF NOT v_existe THEN RAISE EXCEPTION 'to entity % % não existe', NEW.to_type, NEW.to_id; END IF;
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.validate_entity_relationship() FROM PUBLIC, anon, authenticated;
+
+-- Um só vínculo principal por origem e papel. Depois da gravação, para a RLS já ter aceitado a linha nova:
+-- quem não pode criar o vínculo não desmarca o dos outros.
+CREATE OR REPLACE FUNCTION public.fn_entity_relationships_um_principal()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+BEGIN
+  UPDATE public.entity_relationships SET is_primary = false
+   WHERE from_type = NEW.from_type AND from_id = NEW.from_id AND role = NEW.role AND id <> NEW.id AND is_primary;
+  RETURN NULL;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_entity_relationships_um_principal() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_entity_relationships_um_principal ON public.entity_relationships;
+CREATE TRIGGER trg_entity_relationships_um_principal AFTER INSERT OR UPDATE OF is_primary, from_type, from_id, role ON public.entity_relationships
+  FOR EACH ROW WHEN (NEW.is_primary) EXECUTE FUNCTION public.fn_entity_relationships_um_principal();
 
 -- ── 6. cadastro juntado leva os vínculos ──
 CREATE OR REPLACE FUNCTION public.fn_vinculos_seguir_fusao()
@@ -376,23 +450,26 @@ CREATE TRIGGER trg_contacts_vinculos_fusao AFTER UPDATE OF duplicate_of, deleted
   EXECUTE FUNCTION public.fn_vinculos_seguir_fusao();
 DROP TRIGGER IF EXISTS trg_companies_vinculos_fusao ON public.companies;
 CREATE TRIGGER trg_companies_vinculos_fusao AFTER UPDATE OF merge_notes, deleted_at ON public.companies
-  FOR EACH ROW WHEN (NEW.merge_notes IS NOT NULL AND NEW.deleted_at IS NOT NULL)
+  -- Junção com volta (fusao_id, 20261231210500) move e registra os vínculos ela mesma.
+  FOR EACH ROW WHEN (NEW.merge_notes IS NOT NULL AND NEW.deleted_at IS NOT NULL AND NOT NEW.merge_notes ? 'fusao_id')
   EXECUTE FUNCTION public.fn_vinculos_seguir_fusao();
 
--- Empresas de um contato: a principal (contacts.company_id) e as ligadas. INVOKER: a RLS decide.
-CREATE OR REPLACE FUNCTION public.contato_empresas(p_contact_id uuid)
-RETURNS TABLE (vinculo_id uuid, company_id uuid, empresa text, papel text, cargo text, principal boolean, desde date)
+-- Empresas de um contato: a principal (contacts.company_id) e as ligadas. INVOKER: a RLS decide. O dono vê (para
+-- poder encerrar) o vínculo com empresa de outra carteira, sem o nome dela.
+DROP FUNCTION IF EXISTS public.contato_empresas(uuid);
+CREATE FUNCTION public.contato_empresas(p_contact_id uuid)
+RETURNS TABLE (vinculo_id uuid, company_id uuid, empresa text, papel text, cargo text, principal boolean, desde date, abre_ficha boolean)
 LANGUAGE sql
 STABLE
 SECURITY INVOKER
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
-  SELECT NULL::uuid, c.id, c.nome_crm, 'employee_of', ct.role_title, true, NULL::date
+  SELECT NULL::uuid, c.id, c.nome_crm, 'employee_of', ct.role_title, true, NULL::date, true
     FROM public.contacts ct JOIN public.companies c ON c.id = ct.company_id
    WHERE ct.id = p_contact_id
   UNION ALL
-  SELECT r.id, c.id, c.nome_crm, r.role::text, r.metadata->>'cargo', false, r.started_at
-    FROM public.entity_relationships r JOIN public.companies c ON c.id = r.to_id
+  SELECT r.id, r.to_id, coalesce(c.nome_crm, 'Empresa de outra carteira'), r.role::text, r.metadata->>'cargo', false, r.started_at, c.id IS NOT NULL
+    FROM public.entity_relationships r LEFT JOIN public.companies c ON c.id = r.to_id
    WHERE r.from_type = 'contact' AND r.from_id = p_contact_id AND r.to_type = 'company'
      AND (r.ended_at IS NULL OR r.ended_at > current_date) AND c.deleted_at IS NULL
    ORDER BY 6 DESC, 3
@@ -400,23 +477,112 @@ $fn$;
 REVOKE ALL ON FUNCTION public.contato_empresas(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.contato_empresas(uuid) TO authenticated, service_role;
 
--- Contatos de outras empresas que também atendem esta.
-CREATE OR REPLACE FUNCTION public.empresa_contatos_vinculados(p_company_id uuid)
-RETURNS TABLE (vinculo_id uuid, contact_id uuid, nome text, papel text, cargo text, desde date)
+-- Contatos de outras empresas que também atendem esta. DEFINER de propósito: é a ÚNICA porta que o vínculo abre, e
+-- entrega só nome, cargo, empresa, telefone e e-mail comerciais. CPF, nascimento, família e anotações não saem daqui
+-- nem de lugar nenhum por causa do vínculo. Quem chama precisa enxergar a empresa (dono, carteira, gestor ou admin).
+DROP FUNCTION IF EXISTS public.empresa_contatos_vinculados(uuid);
+CREATE FUNCTION public.empresa_contatos_vinculados(p_company_id uuid)
+RETURNS TABLE (vinculo_id uuid, contact_id uuid, nome text, papel text, cargo text, empresa text, telefone text, email text, desde date, abre_ficha boolean)
 LANGUAGE sql
 STABLE
-SECURITY INVOKER
-SET search_path TO 'public', 'pg_temp'
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $fn$
+  WITH eu AS MATERIALIZED (
+    SELECT auth.uid() AS id, public.has_role(auth.uid(), 'admin'::public.app_role) AS admin,
+           public.has_role(auth.uid(), 'manager'::public.app_role) AS gestor, public.fn_pode_ver_reprovadas_ic() AS ve_reprovada
+     WHERE auth.uid() IS NOT NULL
+  ), minhas AS MATERIALIZED (SELECT m AS id FROM public.fn_carteira_minhas_empresas() m)
   SELECT r.id, ct.id, btrim(concat_ws(' ', ct.first_name, ct.last_name)), r.role::text,
-         coalesce(r.metadata->>'cargo', ct.role_title), r.started_at
-    FROM public.entity_relationships r JOIN public.contacts ct ON ct.id = r.from_id
-   WHERE r.to_type = 'company' AND r.to_id = p_company_id AND r.from_type = 'contact'
-     AND (r.ended_at IS NULL OR r.ended_at > current_date) AND ct.deleted_at IS NULL
+         coalesce(r.metadata->>'cargo', ct.role_title), pr.nome_crm,
+         (SELECT p.numero FROM public.contact_phones p
+           WHERE p.contact_id = ct.id AND p.phone_type::text IN ('celular_corporativo', 'fixo_comercial')
+           ORDER BY p.is_primary DESC NULLS LAST, p.created_at, p.id LIMIT 1)::text,
+         (SELECT e.email FROM public.contact_emails e
+           WHERE e.contact_id = ct.id AND e.email_type::text IN ('corporativo', 'comercial', 'compras', 'financeiro', 'marketing', 'nfe')
+           ORDER BY e.is_primary DESC NULLS LAST, e.created_at, e.id LIMIT 1)::text,
+         r.started_at,
+         (ct.user_id = eu.id OR eu.gestor OR coalesce(ct.company_id IN (SELECT id FROM minhas), false))
+    FROM eu
+    JOIN public.companies alvo ON alvo.id = p_company_id AND alvo.deleted_at IS NULL
+     AND (alvo.user_id = eu.id OR eu.admin OR eu.gestor OR alvo.id IN (SELECT id FROM minhas))
+     AND (alvo.ic_reprovada_em IS NULL OR eu.ve_reprovada)
+    JOIN public.entity_relationships r ON r.to_type = 'company' AND r.to_id = alvo.id AND r.from_type = 'contact'
+     AND (r.ended_at IS NULL OR r.ended_at > current_date)
+    JOIN public.contacts ct ON ct.id = r.from_id AND ct.deleted_at IS NULL
+     AND (eu.ve_reprovada OR NOT public.fn_empresa_reprovada_ic(ct.company_id))
+    LEFT JOIN public.companies pr ON pr.id = ct.company_id AND pr.deleted_at IS NULL
    ORDER BY 3
 $fn$;
 REVOKE ALL ON FUNCTION public.empresa_contatos_vinculados(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.empresa_contatos_vinculados(uuid) TO authenticated, service_role;
+COMMENT ON FUNCTION public.empresa_contatos_vinculados(uuid) IS
+  'Contatos ligados a uma empresa que o chamador enxerga: só nome, cargo, empresa e contato comercial. Única porta aberta pelo vínculo.';
+
+-- ── 7. telefone pessoal continua pessoal ──
+-- A função acima só entrega telefone comercial, mas todo celular novo era gravado como corporativo, mesmo quando a
+-- pessoa escolhia "Celular Pessoal". Corpo de produção (26/12/2026) com essa única diferença. E-mail pessoal já é
+-- reconhecido pelo domínio (trg_normalizar_email).
+CREATE OR REPLACE FUNCTION public.trg_normalizar_telefone_contact()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  nn         TEXT;
+  eh_celular BOOLEAN;
+BEGIN
+  IF NEW.numero IS NOT NULL AND NEW.numero <> '' THEN
+    nn := regexp_replace(NEW.numero, '[^0-9]', '', 'g');
+  ELSE
+    nn := regexp_replace(COALESCE(NEW.numero_normalizado, ''), '[^0-9]', '', 'g');
+  END IF;
+
+  IF nn = '' THEN RETURN NEW; END IF;
+
+  -- Remover DDI 55 duplicado
+  IF length(nn) >= 12 AND left(nn, 2) = '55' THEN
+    nn := substring(nn FROM 3);
+  END IF;
+
+  -- Validação de comprimento
+  IF length(nn) < 8 OR length(nn) > 13 THEN
+    RAISE EXCEPTION 'Número de telefone inválido: "%" — deve ter entre 8 e 13 dígitos (recebido: % dígitos)',
+      COALESCE(NEW.numero, NEW.numero_normalizado), length(nn);
+  END IF;
+
+  NEW.numero_normalizado := nn;
+  NEW.numero_e164        := '+55' || nn;
+
+  eh_celular := (length(nn) = 11 AND substring(nn FROM 3 FOR 1) = '9');
+
+  IF TG_OP = 'INSERT' OR
+     (TG_OP = 'UPDATE' AND OLD.numero IS DISTINCT FROM NEW.numero)
+  THEN
+    IF NEW.phone_type = 'celular_pessoal'::phone_type THEN
+      -- Escolha explícita de quem cadastra (o padrão da coluna é outro): não vira corporativo.
+      NEW.is_whatsapp := COALESCE(NEW.is_whatsapp, eh_celular);
+    ELSIF eh_celular THEN
+      NEW.phone_type  := 'celular_corporativo'::phone_type;
+      NEW.is_whatsapp := true;
+    ELSE
+      NEW.phone_type  := 'fixo_comercial'::phone_type;
+      NEW.is_whatsapp := COALESCE(NEW.is_whatsapp, false);
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+-- ── 8. sugestão de rapport só para contato que se enxerga ──
+-- Incluir sugestão pede enxergar o contato. Ler e alterar as próprias continua igual.
+DROP POLICY IF EXISTS "Users can manage their suggested rapport" ON public.suggested_rapport_intel;
+CREATE POLICY "Users can manage their suggested rapport" ON public.suggested_rapport_intel FOR ALL TO authenticated
+  USING ((SELECT auth.uid()) = user_id)
+  WITH CHECK ((SELECT auth.uid()) = user_id AND EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = suggested_rapport_intel.contact_id));
+
+RESET lock_timeout;
 
 -- DOWN MIGRATION (rollback manual; os papéis e vínculos gravados ficam nas tabelas)
 -- DROP TRIGGER IF EXISTS trg_companies_papeis_novo ON public.companies;
@@ -424,5 +590,28 @@ GRANT EXECUTE ON FUNCTION public.empresa_contatos_vinculados(uuid) TO authentica
 -- DROP TRIGGER IF EXISTS trg_companies_vinculos_fusao ON public.companies;
 -- DROP TRIGGER IF EXISTS trg_contacts_vinculos_fusao ON public.contacts;
 -- DROP TRIGGER IF EXISTS trg_entity_relationships_pontas_fixas ON public.entity_relationships;
--- DROP POLICY IF EXISTS contacts_vinculo_carteira_select ON public.contacts;
+-- DROP TRIGGER IF EXISTS trg_entity_relationships_um_principal ON public.entity_relationships;
+-- DROP FUNCTION IF EXISTS public.empresa_papel_definir(uuid, text, boolean, text), public.contato_empresas(uuid), public.empresa_contatos_vinculados(uuid);
 -- cadastro_papel_empresa: recriar a partir da 20261221214000.
+-- validate_entity_relationship: recriar a partir da 20260712215719 (INVOKER, confere as duas pontas em toda alteração e
+--   desmarca o principal anterior).
+-- trg_normalizar_telefone_contact: recriar a partir da 20260306192439.
+-- "Users can manage their suggested rapport" (suggested_rapport_intel): recriar com WITH CHECK ((SELECT auth.uid()) = user_id).
+-- Regras de entity_relationships que esta migration retirou (texto de produção em 26/12/2026):
+--   DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;
+--   DROP POLICY IF EXISTS entity_relationships_criar ON public.entity_relationships;
+--   DROP POLICY IF EXISTS entity_relationships_encerrar ON public.entity_relationships;
+--   CREATE POLICY "auth users read entity_relationships" ON public.entity_relationships FOR SELECT TO authenticated USING (true);
+--   CREATE POLICY "auth users insert entity_relationships" ON public.entity_relationships FOR INSERT TO authenticated
+--     WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+--   CREATE POLICY "creator or admin updates entity_relationships" ON public.entity_relationships FOR UPDATE TO authenticated
+--     USING (created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
+--     WITH CHECK (created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role));
+--   CREATE POLICY "creator or admin deletes entity_relationships" ON public.entity_relationships FOR DELETE TO authenticated
+--     USING (created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role));
+--   GRANT DELETE ON TABLE public.entity_relationships TO authenticated;
+-- Restrição única antiga (só volta se não houver o mesmo vínculo encerrado e aberto; antes, conferir as repetidas):
+--   DROP INDEX IF EXISTS public.uq_entity_relationships_aberto;
+--   ALTER TABLE public.entity_relationships ADD CONSTRAINT entity_relationships_unique UNIQUE (from_type, from_id, to_type, to_id, role);
+-- DROP FUNCTION IF EXISTS public.fn_vinculo_ponta_minha(public.entity_type, uuid),
+--   public.fn_vinculo_contato_e_meu(public.entity_type, uuid, public.entity_type, uuid);  -- só depois de trocar as policies
