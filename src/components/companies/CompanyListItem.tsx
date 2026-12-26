@@ -8,6 +8,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { Company } from '@/hooks/useCompanies';
 import { cn } from '@/lib/utils';
+import { situacaoReceitaAtiva, textoSituacaoReceita } from '@/lib/situacaoReceita';
 import { toTitleCase, formatCapitalSocial } from '@/lib/formatters';
 
 interface CompanyListItemProps {
@@ -59,9 +60,9 @@ export const CompanyListItem = React.memo(function CompanyListItem({
           )}
         </div>
         {company.situacao_rf && (
-          <span className={cn(
+          <span title={textoSituacaoReceita(company.situacao_rf, company.situacao_rf_data)} className={cn(
             'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-background',
-            company.situacao_rf.toUpperCase() === 'ATIVA' ? 'bg-success' : 'bg-destructive'
+            situacaoReceitaAtiva(company.situacao_rf) ? 'bg-success' : 'bg-destructive'
           )} />
         )}
       </div>
