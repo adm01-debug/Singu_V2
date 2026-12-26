@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import whaticket_api as W  # noqa: E402
 from baixar_conversas_whaticket import Arquivo  # noqa: E402
-from whaticket_timeline import hora_local, linha_md, normalizar, sanitizar  # noqa: E402
+from whaticket_timeline import hora_local, linha_md, normalizar, relativo_midia, sanitizar  # noqa: E402
 
 
 class Resp(io.BytesIO):
@@ -156,6 +156,39 @@ class Download(unittest.TestCase):
 
 
 class Timeline(unittest.TestCase):
+    def test_campos_novos_sem_mexer_nos_antigos(self):
+        m = {"id": "1", "createdAt": "2026-01-01T15:00:00Z", "fromMe": True, "userId": "1a2b3c4d-5e6f", "mediaType": "image"}
+        n = normalizar(m, "t", {}, {"1": {"relativo": "/mnt/d/Arquivos/WhaTicket/midia/5562/1.jpg"}}, {"1a2b3c4d-5e6f": "Joana"})
+        self.assertEqual((n["atendente"], n["atendente_id"], n["atendente_nome"]), ("usuário 1a2b3c4d", "1a2b3c4d-5e6f", "Joana"))
+        self.assertEqual((n["anexo"], n["anexo_relativo"]), ("/mnt/d/Arquivos/WhaTicket/midia/5562/1.jpg", "5562/1.jpg"))
+        self.assertIn("Atendente Joana (1a2b3c4d)", linha_md(n))
+        sem = normalizar({**m, "fromMe": False}, "t", {}, {}, {})
+        self.assertEqual((sem["atendente"], sem["atendente_id"], sem["atendente_nome"], sem["anexo_relativo"]), (None,) * 4)
+        self.assertEqual(relativo_midia("midia/5562/1.jpg"), "5562/1.jpg")
+
+    def test_troca_so_depois_de_conferir(self):
+        srv = Servidor(45)
+        with tempfile.TemporaryDirectory() as d:
+            arq = novo_arquivo(d, srv)
+            arq.listar()
+            arq.rodar(["t1", "t2"])
+            self.assertTrue(arq.gerar_timelines()["trocada"])
+            srv.msgs += [{**srv.msgs[1], "id": "n0", "createdAt": "2026-01-03T00:00:00.000Z"}]
+            srv.updated = "2026-01-03T00:05:00.000Z"
+            arq.listar()
+            arq.rodar(["t1"])
+            r = arq.gerar_timelines()
+            c = r["conferencia"]
+            self.assertEqual((r["trocada"], c["mensagens"], c["fora_de_ordem"], c["repetidas"], c["conversas_novas_ou_maiores"]),
+                             (True, 49, 0, 0, 1))
+            self.assertEqual(len(list(Path(d).glob("timeline-antes-*"))), 1)  # a anterior fica guardada
+            atual = (Path(d) / "timeline/indice.csv").read_text()
+            (Path(d) / "bruto/mensagens/t2.jsonl.gz").rename(Path(d) / "t2.fora")  # conversa que sumiria
+            r = arq.gerar_timelines()
+            self.assertFalse(r["trocada"])
+            self.assertEqual(len(r["conferencia"]["conversas_que_perderam_mensagem"]), 1)
+            self.assertEqual((Path(d) / "timeline/indice.csv").read_text(), atual)
+
     def test_formatacao(self):
         self.assertEqual(hora_local("2026-01-01T15:00:00.000Z"), "2026-01-01 12:00")
         self.assertEqual(sanitizar("Ana Lúcia / Compras"), "ana-lucia-compras")
