@@ -9,7 +9,7 @@
 # chave sb_secret_, URL de Postgres com senha, atribuição literal de *_KEY /
 # service_role, AWS access key, bloco de chave privada, chaves Stripe/GitHub/
 # Slack, segredo de webhook (whsec_) e URL de webhook com token no caminho
-# (Bitrix24 e /rest|webhook|hooks/). Varre todo arquivo de texto (exceto
+# (Bitrix24 e /rest|webhook|webhook-test|hooks/). Varre todo arquivo de texto (exceto
 # node_modules/.git). O valor achado é MASCARADO na saída.
 # Arquivos de teste (*_test.ts, *.test.ts, tests/) não são publicados e ficam
 # fora por padrão; LEAK_SCAN_INCLUDE_TESTS=1 os inclui.
@@ -49,7 +49,8 @@ PATTERNS=(
   'slack-token|xox[baprs]-[A-Za-z0-9-]{10,}'
   # credencial embutida na propria URL (webhooks de integracao)
   'bitrix-webhook|bitrix24\.(com|com\.br|ru)/rest/[0-9]+/[A-Za-z0-9]{8,}'
-  'url-com-token|https://[A-Za-z0-9.-]+/(rest|webhook|hooks)/[A-Za-z0-9_/-]*[A-Za-z0-9]{16,}'
+  # o token e um trecho longo (16+) ou um UUID, formato padrao dos webhooks do n8n
+  'url-com-token|https://[A-Za-z0-9.-]+(:[0-9]+)?/(rest|webhook|webhook-test|hooks)/[A-Za-z0-9_/-]*([A-Za-z0-9]{16,}|[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})'
 )
 
 # Match literal que na documentacao e so placeholder (env.example, template de
