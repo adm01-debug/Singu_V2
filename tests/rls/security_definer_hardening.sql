@@ -107,6 +107,7 @@ BEGIN
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
+<<<<<<< HEAD
   -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
   --   escrita da fila de revisao; checa admin/gestor/IC no corpo, search_path travado, sem EXECUTE para anon.
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
@@ -119,6 +120,18 @@ BEGIN
   END IF;
 
   RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+=======
+  -- +1 em 2026-12-24: fator_x_resumo_institucional() (20261224190000_fator_x_resumo_institucional), so
+  --   totais e 18 chaves fixas de config_regras_negocio para o Fator X; search_path = '' e EXECUTE para
+  --   anon/authenticated/service_role por decisao do dono (sem auth.uid() no corpo, sem parametro).
+  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
+
+  IF total <> 209 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  END IF;
+
+  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+>>>>>>> 17b6ac685 (feat: cria a rpc fator_x_resumo_institucional com só totais e regras para o Fator X)
 
 END $$;
 
