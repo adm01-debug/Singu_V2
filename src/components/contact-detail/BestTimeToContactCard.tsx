@@ -10,7 +10,7 @@ interface Props {
 }
 
 export function BestTimeToContactCard({ contactId }: Props) {
-  const { bestTimes, heatmapData, loading, isError } = useContactTimeAnalysis(contactId);
+  const { bestTimes, heatmapData, timeData, loading, isError } = useContactTimeAnalysis(contactId);
 
   if (loading) return <Skeleton className="h-40 rounded-lg" />;
 
@@ -69,7 +69,11 @@ export function BestTimeToContactCard({ contactId }: Props) {
           </div>
         ) : (
           <p className="text-xs text-muted-foreground italic">
-            {isError ? 'Não foi possível carregar os horários de contato' : 'Sem dados de horário suficientes'}
+            {isError
+              ? 'Não foi possível carregar os horários de contato'
+              : timeData.length > 0
+                ? 'Nenhuma tentativa teve resposta ainda'
+                : 'Sem dados de horário suficientes'}
           </p>
         )}
       </CardContent>

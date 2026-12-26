@@ -10,6 +10,7 @@ async function buscarConversaoPorDISC(userId: string) {
       .from('contacts')
       .select('id, behavior, relationship_stage')
       .eq('user_id', userId)
+      .is('deleted_at', null)
       .or('behavior->>discProfile.not.is.null,behavior->>disc.not.is.null')
       .order('id')
       .range(de, ate)),

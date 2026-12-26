@@ -61,6 +61,23 @@ describe('useContactTimeAnalysis — calculado do histórico real', () => {
     ]);
   });
 
+  it('conta ligação do registro rápido e não trata contato iniciado pelo cliente como tentativa', async () => {
+    const base = { source_system: null, duracao_segundos: null, direction: 'outbound' };
+    banco.linhas.interactions = [
+      // Cliente procurou (formulário manual grava direction 'outbound'): não é tentativa nossa.
+      { ...base, data_interacao: em(5, 9), channel: 'whatsapp', initiated_by: 'them' },
+      { ...base, data_interacao: em(6, 14), channel: 'call', initiated_by: 'us', duracao_segundos: 4 },
+      // Sem resposta: aparece no mapa, mas não como melhor horário.
+      { ...base, data_interacao: em(7, 16), channel: 'email', initiated_by: 'us' },
+    ];
+
+    const { result } = renderHook(() => useContactTimeAnalysis('c1'), { wrapper: envolver });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.timeData.map(s => s.hour_of_day).sort((a, b) => a - b)).toEqual([14, 16]);
+    expect(result.current.bestTimes).toEqual([expect.objectContaining({ hourOfDay: 14, successRate: 100 })]);
+  });
+
   it('expõe o erro em vez de mostrar vazio', async () => {
     banco.erro = { message: 'falhou' };
     const { result } = renderHook(() => useContactTimeAnalysis('c1'), { wrapper: envolver });
