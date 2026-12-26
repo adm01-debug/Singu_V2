@@ -1,0 +1,84 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (158)"
+  ],
+  "componentes": [
+   "src/components (1110)",
+   "src/pages (187)",
+   "src/app (4)"
+  ],
+  "hooks": [
+   "src/hooks (499)",
+   "src/components (17)",
+   "src/stores (4)"
+  ],
+  "servicos_logica": [
+   "src/lib (110)",
+   "src/data (47)",
+   "scripts/bitrix (17)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (295)",
+   "co-localizado (*.test) (183)",
+   "outro (39)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/migration (181)",
+   "scripts/bitrix (17)",
+   "scripts/conversas (16)"
+  ],
+  "docs": [
+   "docs (44)",
+   "(raiz) (17)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (94%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (73%)",
+  "edge_functions": "kebab-case (99%)",
+  "tabelas": "snake_case (91%)"
+ },
+ "barrels_index": 8,
+ "extensao_componentes": [
+  ".tsx (1306)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/",
+   "npm:zod@3.23.8": "node_modules/zod",
+   "~/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "commitlint",
+  "exemplos": [
+   "chore(db): pausa rotinas de expurgo (#1046)",
+   "fix(rls): reconstrói o que só existia em produção (#1092)",
+   "feat(whaticket): linha do tempo traz nome do atendente e só é trocada depois de conferida (#1093)",
+   "feat(revisao): fila genérica de casos duvidosos com tela de aprovação (#1047)",
+   "fix(whaticket): anexos deixam de somar a tabela inteira a cada arquivo e renovam vizinhas numa chamada (#1052)"
+  ]
+ },
+ "pr_template": null,
+ "codeowners": null,
+ "contributing": "CONTRIBUTING.md",
+ "instrucoes_agentes": [
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "typescript": {
+  "strict": false,
+  "noImplicitAny": null,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}

@@ -1,0 +1,2035 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "stack": {
+  "linguagens": [
+   "TypeScript (2909)",
+   "SQL (1575)",
+   "Markdown (211)",
+   "Shell (156)",
+   "JavaScript (150)",
+   "Python (83)",
+   "JSON (26)",
+   "YAML (20)"
+  ],
+  "linguagem_principal": "TypeScript",
+  "framework": "React",
+  "backend_http": [],
+  "bundler": "Vite",
+  "roteador": "react-router",
+  "banco": "Supabase",
+  "testes": [
+   "vitest",
+   "playwright"
+  ],
+  "ui": [
+   "tailwind",
+   "radix/shadcn"
+  ],
+  "estado": [
+   "react-query",
+   "zustand"
+  ],
+  "gerenciador_pacotes": "npm",
+  "node": null,
+  "python": null,
+  "deploy": [
+   "vercel"
+  ],
+  "monorepo": null,
+  "pastas_fonte": [
+   "src"
+  ]
+ },
+ "workspaces": [],
+ "package": {
+  "nome": "vite_react_shadcn_ts",
+  "versao": "0.0.0",
+  "scripts": {
+   "automation:check": "node scripts/automation.mjs check --ref HEAD",
+   "automation:doctor": "node scripts/automation.mjs doctor",
+   "automation:graph": "node scripts/automation.mjs graph",
+   "automation:heal": "node scripts/automation.mjs heal --ref origin/main",
+   "automation:install-hooks": "node scripts/automation.mjs install-hooks",
+   "automation:nightly": "node scripts/automation.mjs nightly --ref origin/main",
+   "automation:status": "node scripts/automation.mjs graph status",
+   "automation:test": "node scripts/automation.mjs test",
+   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+   "build": "vite build",
+   "build:dev": "vite build --mode development",
+   "check:edge-imports": "node scripts/check-edge-imports.mjs",
+   "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
+   "check:providers": "node scripts/lint-providers.cjs && node --test scripts/lint-providers.test.mjs",
+   "contexto:banco": "python3 scripts/supabase_snapshot/snapshot.py",
+   "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
+   "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
+   "contexto:indice": "python3 scripts/regras_negocio/indice.py --repo . --out docs/contexto/00-INDEX.md --remote adm01-debug/Singu_V2 --fonte \"banco real=docs/contexto/supabase\" --fonte \"código=docs/contexto/codigo\" --fonte \"regras de negócio=docs/contexto/regras\"",
+   "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --schema-snapshot docs/contexto/supabase --index-path docs/contexto/00-INDEX.md --no-pointer",
+   "dev": "vite",
+   "estado:instrucoes": "node scripts/ci/check-claude-md-integrity.mjs",
+   "estado:testes": "node scripts/ci/check-test-inventory.mjs",
+   "estado:workflows": "node scripts/ci/workflow-invariants.mjs",
+   "graphify:build": "graphify extract . --code-only && graphify cluster-only . --no-label",
+   "graphify:query": "graphify query",
+   "graphify:update": "graphify update .",
+   "lint": "eslint .",
+   "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
+   "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
+   "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
+   "pretest:e2e": "npm run build",
+   "preview": "vite preview",
+   "test": "vitest run",
+   "test:coverage": "vitest run --coverage --reporter=default",
+   "test:e2e": "playwright test",
+   "test:e2e:ui": "playwright test --ui",
+   "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
+   "test:unit": "vitest run",
+   "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
+  },
+  "dependencias": 75,
+  "dev_dependencias": 29,
+  "principais": {
+   "@supabase/supabase-js": "^2.120.1",
+   "@tanstack/react-query": "^5.108.8",
+   "date-fns": "^3.6.0",
+   "framer-motion": "^12.43.0",
+   "next-themes": "^0.4.6",
+   "react": "^18.3.1",
+   "react-day-picker": "^8.10.2",
+   "react-dom": "^18.3.1",
+   "react-force-graph-2d": "^1.29.4",
+   "react-helmet-async": "^3.2.0",
+   "react-hook-form": "^7.93.0",
+   "react-leaflet": "4.2.1",
+   "react-router-dom": "^7.18.6",
+   "react-window": "^2.5.6",
+   "recharts": "^2.15.4",
+   "zod": "^4.6.7",
+   "zustand": "^5.1.0"
+  },
+  "engines": null,
+  "packageManager": null
+ },
+ "python": {
+  "dependencias": [
+   "psycopg"
+  ]
+ },
+ "configs": [
+  ".github/dependabot.yml",
+  "ai-context.config.json",
+  "commitlint.config.cjs",
+  "components.json",
+  "eslint.config.js",
+  "package.json",
+  "playwright.config.ts",
+  "postcss.config.js",
+  "supabase/config.toml",
+  "tailwind.config.ts",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vercel.json",
+  "vite.config.ts",
+  "vitest.config.ts"
+ ],
+ "workflows": [
+  {
+   "arquivo": ".github/workflows/automation-local.yml",
+   "nome": "Automação local",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "contracts"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/automation.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/ci.yml",
+   "nome": "CI",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "secret-scan",
+    "build-and-test",
+    "rls-descartavel"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-bundle-size.mjs",
+    "scripts/check-edge-cors.mjs",
+    "scripts/check-orphan-modules.mjs",
+    "scripts/check-promo-tarefas.mjs",
+    "scripts/ci/banco-descartavel.sh",
+    "scripts/ci/cobertura-rls-descartavel.sh",
+    "scripts/migration/functions/secrets-leak-scan.sh",
+    "scripts/migration/verify/psql-com-retry_test.sh"
+   ],
+   "npm_scripts": [
+    "build",
+    "check:edge-imports",
+    "check:jwt-parity",
+    "check:providers",
+    "test:coverage",
+    "typecheck"
+   ],
+   "secrets": [
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER",
+    "TEST_USER_EMAIL",
+    "TEST_USER_PASSWORD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "denoland/setup-deno"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/contexto.yml",
+   "nome": "Contexto para agentes de IA (10 min)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "3 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "gate",
+    "codigo",
+    "banco",
+    "regras",
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ai-context/gerar.mjs",
+    "scripts/regras_negocio/generate.py",
+    "scripts/regras_negocio/indice.py",
+    "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER",
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/dependency-review.yml",
+   "nome": "Dependency Review",
+   "gatilhos": [
+    "pull_request"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "dependency-review"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/dependency-review-action"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/deploy-edge-functions.yml",
+   "nome": "Deploy edge functions",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "deploy"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/docs-ci.yml",
+   "nome": "Documentação sem drift",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "sem-drift"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/render-workflow-docs.mjs",
+    "scripts/docs/verificar-citacoes.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/estado-real.yml",
+   "nome": "Estado real do repositório",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "auditar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-test-inventory.mjs",
+    "scripts/ci/workflow-invariants.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/fix-jwt-proxies-externas.yml",
+   "nome": "Fix JWT proxies externas",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "fix-verify-jwt"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/higiene-semanal.yml",
+   "nome": "Higiene semanal do repositório",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 8 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "auditar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/branch-podaveis.mjs",
+    "scripts/ci/bump-toolchain.mjs",
+    "scripts/ci/sla-code-scanning.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+   "nome": "Inventário do estado real (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 10 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/inventario/gerar-banco.mjs",
+    "scripts/inventario/gerar-edge-tabela.mjs",
+    "scripts/inventario/gerar-repo.mjs",
+    "scripts/inventario/gerar-rotas.mjs",
+    "scripts/inventario/mudou-conteudo.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GH_AUTOMATION_TOKEN",
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER",
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "peter-evans/create-pull-request"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/monitoring-lint.yml",
+   "nome": "monitoring-lint",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "promtool",
+    "amtool",
+    "runbook-coverage",
+    "secret-leak-scan"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/monitoring/check-runbook-coverage.sh",
+    "scripts/monitoring/scan-hardcoded-secrets.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "sh"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/restore-drill.yml",
+   "nome": "Teste de restauração lógica",
+   "gatilhos": [
+    "pull_request",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "integration",
+    "replay-empty",
+    "verify-suite",
+    "restore"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/migration/dr/backup-encryption-check.sh",
+    "scripts/migration/dr/create-drill-backup.mjs",
+    "scripts/migration/dr/replay-from-empty.sh",
+    "scripts/migration/dr/restore-drill.sh",
+    "scripts/migration/verify/tests/run-all.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/rls-exposure-guard.yml",
+   "nome": "RLS exposure guard",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 6 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "rls-baseline"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/rls-matrix/check-rls-baseline.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "TEST_USER_EMAIL",
+    "TEST_USER_PASSWORD"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/smoke-edges-pendentes.yml",
+   "nome": "Smoke das edges pendentes",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "smoke"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER",
+    "TEST_USER_EMAIL",
+    "TEST_USER_PASSWORD"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  }
+ ],
+ "hooks_git": [],
+ "docs_raiz": [
+  {
+   "arquivo": "AGENTS.md",
+   "titulo": "AGENTS.md — Singu_V2",
+   "linhas": 89
+  },
+  {
+   "arquivo": "ARCHITECTURE.md",
+   "titulo": "Arquitetura do SINGU CRM",
+   "linhas": 150
+  },
+  {
+   "arquivo": "AUDITORIA.md",
+   "titulo": "Auditoria técnica total — SINGU CRM",
+   "linhas": 209
+  },
+  {
+   "arquivo": "AUDITORIA_COMPLETA_SISTEMA.md",
+   "titulo": "AUDITORIA COMPLETA DO SISTEMA SINGU CRM v2",
+   "linhas": 425
+  },
+  {
+   "arquivo": "AUDITORIA_SISTEMA.md",
+   "titulo": "🔍 AUDITORIA EXAUSTIVA — SINGU CRM",
+   "linhas": 307
+  },
+  {
+   "arquivo": "CHANGELOG.md",
+   "titulo": null,
+   "linhas": 420
+  },
+  {
+   "arquivo": "CLAUDE.md",
+   "titulo": null,
+   "linhas": 2
+  },
+  {
+   "arquivo": "CONTRIBUTING.md",
+   "titulo": "Guia de Contribuição — SINGU CRM",
+   "linhas": 179
+  },
+  {
+   "arquivo": "ESTADO_ATUAL.md",
+   "titulo": "ESTADO ATUAL DO SISTEMA — SINGU CRM v2",
+   "linhas": 372
+  },
+  {
+   "arquivo": "FIELD_MAPPING.md",
+   "titulo": "Mapeamento Campo-a-Campo: Banco Local ↔ Banco Externo",
+   "linhas": 288
+  },
+  {
+   "arquivo": "FUNCIONALIDADES_SISTEMA.md",
+   "titulo": "📋 SINGU CRM — Levantamento Completo de Funcionalidades",
+   "linhas": 434
+  },
+  {
+   "arquivo": "HANDOFF.md",
+   "titulo": "SINGU CRM — Handoff Document",
+   "linhas": 193
+  },
+  {
+   "arquivo": "PENDENCIAS.md",
+   "titulo": "PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)",
+   "linhas": 114
+  },
+  {
+   "arquivo": "PLANEJADO_NAO_EXECUTADO.md",
+   "titulo": "PLANEJADO × EXECUTADO — SINGU CRM v2",
+   "linhas": 639
+  },
+  {
+   "arquivo": "README.md",
+   "titulo": "SINGU CRM",
+   "linhas": 192
+  },
+  {
+   "arquivo": "RELATORIO_CI.md",
+   "titulo": "RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2)",
+   "linhas": 123
+  },
+  {
+   "arquivo": "audit_report.md",
+   "titulo": "🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM",
+   "linhas": 88
+  },
+  {
+   "arquivo": "docs/ARCHITECTURE.md",
+   "titulo": "SINGU CRM — Arquitetura Consolidada",
+   "linhas": 123
+  },
+  {
+   "arquivo": "docs/AUDIT_VALIDATION_23_10.md",
+   "titulo": "Rodada 23/10 — Validação Exaustiva dos Guards (11–22)",
+   "linhas": 188
+  },
+  {
+   "arquivo": "docs/AUTOMACAO_LOCAL.md",
+   "titulo": "Automação local — Singu_V2",
+   "linhas": 357
+  },
+  {
+   "arquivo": "docs/CHANGELOG_1.0_1.5.md",
+   "titulo": "Histórico de versões 1.0.0 a 1.5.0",
+   "linhas": 73
+  },
+  {
+   "arquivo": "docs/CHAOS_DRILL.md",
+   "titulo": "Chaos Drill Runbook",
+   "linhas": 41
+  },
+  {
+   "arquivo": "docs/COMPLETE_SYSTEM_ANALYSIS.md",
+   "titulo": "📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM",
+   "linhas": 922
+  },
+  {
+   "arquivo": "docs/DATABASE_ANALYSIS.md",
+   "titulo": "📊 Análise Exaustiva do Banco de Dados - RelateIQ",
+   "linhas": 1291
+  },
+  {
+   "arquivo": "docs/DATA_DICTIONARY.md",
+   "titulo": "SINGU CRM — Dicionário de Dados",
+   "linhas": 112
+  },
+  {
+   "arquivo": "docs/DISASTER_RECOVERY.md",
+   "titulo": "SINGU CRM — Disaster Recovery Plan",
+   "linhas": 130
+  },
+  {
+   "arquivo": "docs/EDGE_FUNCTIONS_API.md",
+   "titulo": "SINGU CRM — Edge Functions API Reference",
+   "linhas": 388
+  },
+  {
+   "arquivo": "docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md",
+   "titulo": "Fonte única de dados: Produtos (Promo Gifts V4), Empresas/Contatos (Singu V2) e Colaboradores (Depar",
+   "linhas": 182
+  },
+  {
+   "arquivo": "docs/GET_CONTACT_SIDEBAR_BY_PHONE.md",
+   "titulo": "RPC `get_contact_sidebar_by_phone(p_phone text)`",
+   "linhas": 94
+  },
+  {
+   "arquivo": "docs/GRAPHIFY.md",
+   "titulo": "Graphify",
+   "linhas": 37
+  },
+  {
+   "arquivo": "docs/HARDENING_FINAL_10_10.md",
+   "titulo": "🏆 SINGU SECURITY HARDENING - SCORE 10/10",
+   "linhas": 112
+  },
+  {
+   "arquivo": "docs/HARDENING_PHASE2_20260410.md",
+   "titulo": "🛡️ Hardening Phase 2 — BD Físico pgxfvjmuubtbowutlide",
+   "linhas": 52
+  },
+  {
+   "arquivo": "docs/HARDENING_PHASE3_FINAL.md",
+   "titulo": "🛡️ Security Hardening Phase 3 — Final Report",
+   "linhas": 115
+  },
+  {
+   "arquivo": "docs/HOTFIX_PROCEDURE.md",
+   "titulo": "🚨 Procedimento de Hotfix",
+   "linhas": 16
+  },
+  {
+   "arquivo": "docs/KPIs_GESTAO.md",
+   "titulo": "KPIs de Gestão (Singu V2)",
+   "linhas": 97
+  },
+  {
+   "arquivo": "docs/LOAD_TESTING.md",
+   "titulo": "Load Testing — k6",
+   "linhas": 67
+  },
+  {
+   "arquivo": "docs/MIGRATION_DATA.md",
+   "titulo": "Migração de Dados — Runbook (psql + \\COPY)",
+   "linhas": 138
+  },
+  {
+   "arquivo": "docs/MIGRATION_DDL.md",
+   "titulo": "Migração DDL — Runbook",
+   "linhas": 128
+  },
+  {
+   "arquivo": "docs/MIGRATION_EDGE_FUNCTIONS.md",
+   "titulo": "Migração das Edge Functions — Runbook",
+   "linhas": 224
+  },
+  {
+   "arquivo": "docs/MIGRATION_EXECUTIVE_BRIEF.md",
+   "titulo": "Migração Supabase — Brief Executivo",
+   "linhas": 49
+  },
+  {
+   "arquivo": "docs/MIGRATION_MASTER_RUNBOOK.md",
+   "titulo": "Migration Master Runbook — Supabase → Supabase",
+   "linhas": 187
+  },
+  {
+   "arquivo": "docs/MIGRATION_PASSWORD_RESET.md",
+   "titulo": "Reset de Senhas Pós-Migração — Runbook",
+   "linhas": 179
+  },
+  {
+   "arquivo": "docs/MIGRATION_POSTMORTEM_TEMPLATE.md",
+   "titulo": "Postmortem — Migração Origem para Destino",
+   "linhas": 70
+  },
+  {
+   "arquivo": "docs/MIGRATION_STORAGE.md",
+   "titulo": "Migração de Storage — Runbook (Supabase → Supabase)",
+   "linhas": 137
+  },
+  {
+   "arquivo": "docs/ONBOARDING.md",
+   "titulo": "SINGU CRM — Guia de Onboarding para Desenvolvedores",
+   "linhas": 147
+  },
+  {
+   "arquivo": "docs/POPs_PROCESSOS.md",
+   "titulo": "POPs — Procedimentos Operacionais Padrão (Singu V2)",
+   "linhas": 111
+  },
+  {
+   "arquivo": "docs/PR3_CLOSED_REFERENCE.md",
+   "titulo": "PR #3 — Fechado como referência histórica",
+   "linhas": 28
+  },
+  {
+   "arquivo": "docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md",
+   "titulo": "🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM",
+   "linhas": 883
+  },
+  {
+   "arquivo": "docs/QA_ANALYSIS_REPORT.md",
+   "titulo": "📋 Relatório de Análise QA - RelateIQ",
+   "linhas": 377
+  },
+  {
+   "arquivo": "docs/RUNBOOK.md",
+   "titulo": "SINGU CRM — Runbook Operacional",
+   "linhas": 758
+  },
+  {
+   "arquivo": "docs/SECURITY.md",
+   "titulo": "SINGU CRM — Política de Segurança",
+   "linhas": 96
+  },
+  {
+   "arquivo": "docs/SIGNING_KEY_ROTATION.md",
+   "titulo": "Signing Key Rotation Runbook",
+   "linhas": 79
+  },
+  {
+   "arquivo": "docs/SYSTEM_EXCELLENCE_10_10.md",
+   "titulo": "🏆 SINGU CRM — Estado de Excelência Técnica 10/10",
+   "linhas": 41
+  },
+  {
+   "arquivo": "docs/TECH_DEBT.md",
+   "titulo": "🚩 TECH DEBT BACKLOG — SINGU CRM",
+   "linhas": 46
+  },
+  {
+   "arquivo": "docs/audit_report.md",
+   "titulo": "🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM",
+   "linhas": 88
+  },
+  {
+   "arquivo": "docs/data-dictionary.md",
+   "titulo": "📖 Dicionário de Dados — SINGU CRM",
+   "linhas": 4488
+  },
+  {
+   "arquivo": "docs/er-diagram.md",
+   "titulo": "📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM",
+   "linhas": 226
+  },
+  {
+   "arquivo": "docs/postmortem-example.md",
+   "titulo": "Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data)",
+   "linhas": 99
+  },
+  {
+   "arquivo": "docs/postmortem-template.md",
+   "titulo": "Post-Mortem — {Título do Incidente}",
+   "linhas": 96
+  },
+  {
+   "arquivo": "docs/prod-readiness.md",
+   "titulo": "Prod Readiness ? Singu_V2",
+   "linhas": 327
+  },
+  {
+   "arquivo": "docs/ux_improvement_strategy.md",
+   "titulo": null,
+   "linhas": 73
+  }
+ ],
+ "docs_em_subpastas": [
+  {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 42
+  },
+  {
+   "pasta": "docs/adr",
+   "arquivos_md": 26
+  },
+  {
+   "pasta": "docs/lacunas",
+   "arquivos_md": 17
+  },
+  {
+   "pasta": "docs/estado",
+   "arquivos_md": 13
+  },
+  {
+   "pasta": "docs/qa",
+   "arquivos_md": 8
+  },
+  {
+   "pasta": "docs/agentes",
+   "arquivos_md": 5
+  },
+  {
+   "pasta": "docs/auditoria-design",
+   "arquivos_md": 4
+  },
+  {
+   "pasta": "docs/contexto",
+   "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/dr-drills",
+   "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/dr",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/incidents",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/runbooks",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/arquivo",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/pendencias",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/perf",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
+   "arquivos_md": 1
+  }
+ ],
+ "changelog_topo": "[Unreleased]",
+ "env": {
+  "declaradas_no_env_example": [
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL"
+  ],
+  "usadas_no_front": [
+   "DEV",
+   "PROD",
+   "VITE_APP_VERSION",
+   "VITE_SSO_ENABLED",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY"
+  ],
+  "usadas_nas_edges": [
+   "APP_PUBLIC_URL",
+   "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
+   "DUAL_WRITE_TABLES",
+   "ELEVENLABS_API_KEY",
+   "ENRICHLAYER_API_KEY",
+   "ERP_SUPABASE_SERVICE_ROLE_KEY",
+   "ERP_SUPABASE_URL",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "EXTERNAL_SUPABASE_ANON_KEY",
+   "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+   "EXTERNAL_SUPABASE_URL",
+   "FIRECRAWL_API_KEY",
+   "HOME",
+   "LEGACY_SERVICE_ROLE_KEY",
+   "LEGACY_SUPABASE_URL",
+   "LOVABLE_API_KEY",
+   "LUX_WEBHOOK_SECRET",
+   "N8N_LUX_WEBHOOK_URL",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "QUERY_TELEMETRY_SAMPLE_RATE",
+   "RESEND_API_KEY",
+   "RESEND_FROM",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_DB_URL",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TEST_USER_JWT",
+   "TWILIO_API_KEY",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "ZAPP_WEB_SERVICE_ROLE_KEY",
+   "ZAPP_WEB_SUPABASE_URL"
+  ],
+  "usadas_no_python": [
+   "AI_CONTEXT_INDEX",
+   "AI_CONTEXT_MODEL",
+   "AI_CONTEXT_PROFILE",
+   "AI_CONTEXT_SCHEMA_SNAPSHOT",
+   "ANTHROPIC_API_KEY",
+   "BITRIX_MCP_URL",
+   "BITRIX_WEBHOOK_URL",
+   "CODE_SCAN_DIRS",
+   "FILA_REVISAO_DB_URL",
+   "FILA_REVISAO_TEST_DSN",
+   "GEN_TYPES",
+   "PATH",
+   "PGDUMP",
+   "PGDUMP_SCHEMAS",
+   "PGHOST",
+   "PGPASSWORD",
+   "PGPORT",
+   "PGUSER",
+   "PG_TESTE_URL",
+   "REPO_ROOT",
+   "SB_PAT",
+   "SB_REF",
+   "SINGU_DB_URL",
+   "SNAPSHOT_DIR",
+   "SNAPSHOT_EXCLUDE_SCHEMAS",
+   "SNAPSHOT_INCLUDE_SCHEMAS",
+   "SNAPSHOT_TEST_ALLOW_REMOTE",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SNAPSHOT_PUBLICACAO",
+   "TEST_PG_DSN",
+   "TMPDIR",
+   "WHATICKET_API_TOKEN",
+   "WHATICKET_MCP_TOKEN",
+   "WHATICKET_TESTE_REAL",
+   "ZAPP_DB_URL"
+  ],
+  "usadas_mas_nao_declaradas": [
+   "DEV",
+   "PROD",
+   "VITE_APP_VERSION",
+   "VITE_SSO_ENABLED",
+   "VITE_VAPID_PUBLIC_KEY"
+  ],
+  "secrets_em_workflows": [
+   "GH_AUTOMATION_TOKEN",
+   "PGDATABASE",
+   "PGHOST",
+   "PGPASSWORD",
+   "PGPORT",
+   "PGUSER",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "TEST_USER_EMAIL",
+   "TEST_USER_PASSWORD",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "sh"
+  ]
+ },
+ "deploy": {
+  "alvos": [
+   "vercel"
+  ],
+  "dockerfiles": [],
+  "compose": [],
+  "vercel": {
+   "framework": null,
+   "build": null,
+   "rewrites": 1,
+   "redirects": 0,
+   "headers": 4,
+   "ignore_command": null,
+   "crons": []
+  }
+ },
+ "integracoes": {
+  "sdks": [
+   {
+    "pacote": "@elevenlabs/react",
+    "servico": "ElevenLabs",
+    "versao": "^1.26.6"
+   },
+   {
+    "pacote": "@tanstack/react-query",
+    "servico": "react-query",
+    "versao": "^5.108.8"
+   },
+   {
+    "pacote": "@supabase/supabase-js",
+    "servico": "Supabase",
+    "versao": "^2.120.1"
+   },
+   {
+    "pacote": "zod",
+    "servico": "zod",
+    "versao": "^4.6.7"
+   }
+  ],
+  "hosts_externos": [
+   {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 36
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 8
+   },
+   {
+    "host": "singu-v2.vercel.app",
+    "arquivos": 7
+   },
+   {
+    "host": "x.com",
+    "arquivos": 7
+   },
+   {
+    "host": "api.elevenlabs.io",
+    "arquivos": 6
+   },
+   {
+    "host": "canonical.supabase.co",
+    "arquivos": 6
+   },
+   {
+    "host": "example.test",
+    "arquivos": 6
+   },
+   {
+    "host": "api-inference.huggingface.co",
+    "arquivos": 5
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 5
+   },
+   {
+    "host": "example.invalid",
+    "arquivos": 4
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 4
+   },
+   {
+    "host": "test.supabase.co",
+    "arquivos": 4
+   },
+   {
+    "host": "api.exemplo.com",
+    "arquivos": 3
+   },
+   {
+    "host": "api.firecrawl.dev",
+    "arquivos": 3
+   },
+   {
+    "host": "api.lovable.dev",
+    "arquivos": 3
+   },
+   {
+    "host": "api.supabase.com",
+    "arquivos": 3
+   },
+   {
+    "host": "app.exemplo.com",
+    "arquivos": 3
+   },
+   {
+    "host": "app.zappweb.app.br",
+    "arquivos": 3
+   },
+   {
+    "host": "exemplo.com.br",
+    "arquivos": 3
+   },
+   {
+    "host": "fcm.googleapis.com",
+    "arquivos": 3
+   },
+   {
+    "host": "hello-v3.vercel.app",
+    "arquivos": 3
+   },
+   {
+    "host": "instagram.com",
+    "arquivos": 3
+   },
+   {
+    "host": "linkedin.com",
+    "arquivos": 3
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 3
+   },
+   {
+    "host": "a.com",
+    "arquivos": 2
+   },
+   {
+    "host": "api.deepseek.com",
+    "arquivos": 2
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 2
+   },
+   {
+    "host": "avatar.invalid",
+    "arquivos": 2
+   },
+   {
+    "host": "bigquery.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "cdnjs.cloudflare.com",
+    "arquivos": 2
+   },
+   {
+    "host": "evil.com",
+    "arquivos": 2
+   },
+   {
+    "host": "facebook.com",
+    "arquivos": 2
+   },
+   {
+    "host": "fixture.invalid",
+    "arquivos": 2
+   },
+   {
+    "host": "maps.app.goo.gl",
+    "arquivos": 2
+   },
+   {
+    "host": "oauth2.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "provider.example.test",
+    "arquivos": 2
+   },
+   {
+    "host": "supabase.example.test",
+    "arquivos": 2
+   },
+   {
+    "host": "updates.push.services.mozilla.com",
+    "arquivos": 2
+   },
+   {
+    "host": "web.lalamove.com",
+    "arquivos": 2
+   },
+   {
+    "host": "web.push.apple.com",
+    "arquivos": 2
+   },
+   {
+    "host": "wns2-par02p.notify.windows.com",
+    "arquivos": 2
+   },
+   {
+    "host": "www.empresa.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "www.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "www.linkedin.com",
+    "arquivos": 2
+   },
+   {
+    "host": "xxx.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "a.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "api.e2b.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "api.pwnedpasswords.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.leadcontact.ai",
+    "arquivos": 1
+   },
+   {
+    "host": "app.singucrm.com",
+    "arquivos": 1
+   },
+   {
+    "host": "b.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "br.linkedin.com",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "connector-gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "customer-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "destino.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "dialogue-diamond.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "drive.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "edge.example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "edge.teste",
+    "arquivos": 1
+   },
+   {
+    "host": "enrichlayer.com",
+    "arquivos": 1
+   },
+   {
+    "host": "example.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "externo.example",
+    "arquivos": 1
+   },
+   {
+    "host": "fcm.googleapis.com.evil.com",
+    "arquivos": 1
+   },
+   {
+    "host": "foo.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "function.example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "huggingface.co",
+    "arquivos": 1
+   },
+   {
+    "host": "imagedelivery.net",
+    "arquivos": 1
+   },
+   {
+    "host": "impressora.local",
+    "arquivos": 1
+   },
+   {
+    "host": "interno.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "invalid.test",
+    "arquivos": 1
+   },
+   {
+    "host": "ipapi.co",
+    "arquivos": 1
+   },
+   {
+    "host": "linkedin.com.golpe.io",
+    "arquivos": 1
+   },
+   {
+    "host": "maintenance.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "maps.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "meet.example",
+    "arquivos": 1
+   },
+   {
+    "host": "meu.n8n.cloud",
+    "arquivos": 1
+   },
+   {
+    "host": "mobile.twitter.com",
+    "arquivos": 1
+   },
+   {
+    "host": "nominatim.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "notgoogle.com",
+    "arquivos": 1
+   },
+   {
+    "host": "notlinkedin.com",
+    "arquivos": 1
+   },
+   {
+    "host": "openrouter.ai",
+    "arquivos": 1
+   },
+   {
+    "host": "outro-projeto-promo-brindes-2027.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "p.co",
+    "arquivos": 1
+   },
+   {
+    "host": "p.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "pgxfvjmuubtbowutlide.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "phantombuster.s3.amazonaws.com",
+    "arquivos": 1
+   },
+   {
+    "host": "pickup-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "placehold.co",
+    "arquivos": 1
+   },
+   {
+    "host": "production.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "production.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "public.test",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-coisa.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-coisa.lovableproject.com",
+    "arquivos": 1
+   },
+   {
+    "host": "quotation-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "raw.githubusercontent.com",
+    "arquivos": 1
+   },
+   {
+    "host": "singu-v2-75ystiviarfvmcg-vk-promo-brindes-2027.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "singu-v2-git-fix-hermes-h761328-ux-navegacao-promo-brindes-2027.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "singu-v2-git-hack-promo-brindes-2027.vercel.app.evil.test",
+    "arquivos": 1
+   },
+   {
+    "host": "singu-v2.vercel.app.evil.test",
+    "arquivos": 1
+   },
+   {
+    "host": "srv.internal",
+    "arquivos": 1
+   },
+   {
+    "host": "tnnnlkbymytvtqngbbqh.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "tracking-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "twitter.com",
+    "arquivos": 1
+   },
+   {
+    "host": "wa.me",
+    "arquivos": 1
+   },
+   {
+    "host": "www.bcb.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.bling.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.coanorp.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.google.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.instagram.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "x.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "xyz.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "zapp.teste",
+    "arquivos": 1
+   }
+  ],
+  "env_de_integracao": [
+   "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
+   "ELEVENLABS_API_KEY",
+   "ENRICHLAYER_API_KEY",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "FIRECRAWL_API_KEY",
+   "LOVABLE_API_KEY",
+   "LUX_WEBHOOK_SECRET",
+   "N8N_LUX_WEBHOOK_URL",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "RESEND_API_KEY",
+   "RESEND_FROM",
+   "TWILIO_API_KEY"
+  ],
+  "webhooks_recebidos": [
+   "auto-rebatch-behavioral",
+   "auto-regen-behavioral-profiles",
+   "automation-runner",
+   "check-health-alerts",
+   "check-notifications",
+   "client-notifications",
+   "coop003-executor",
+   "coop004-pacs-report",
+   "cs-health-recalc",
+   "deal-room-buyer-view",
+   "dual-write-proxy",
+   "eventos-despachante",
+   "eventos-inbox",
+   "evolution-webhook",
+   "forecast-snapshot-cron",
+   "form-submit-handler",
+   "generate-behavioral-profile",
+   "get-signature",
+   "incoming-webhook",
+   "intent-pixel-snippet",
+   "intent-tracker",
+   "lead-score-cron",
+   "lux-webhook",
+   "mcp-server",
+   "mql-evaluator",
+   "nurturing-runner",
+   "process-behavioral-regen-queue",
+   "process-evolution-dlq",
+   "process-webhook-dlq",
+   "relatorios-agendados",
+   "retry-behavioral-profile",
+   "revops-snapshot-builder",
+   "send-sms-campaign",
+   "send-survey",
+   "sequence-processor",
+   "sequence-track",
+   "smart-notify",
+   "social-events-detector",
+   "submit-signature",
+   "sync-product-catalog",
+   "sync-social-interests",
+   "system-health",
+   "template-success-notifications",
+   "validation-queue-worker",
+   "weekly-digest",
+   "zapp-messages-sync"
+  ],
+  "realtime": [
+   "cadence-updates:${user.id}",
+   "contact-detail-${contactId}",
+   "crm-pulse:${user.id}",
+   "realtime-notifications:${user.id}",
+   "smart-notif:${user.id}"
+  ]
+ },
+ "permissoes": {
+  "papeis_no_codigo": [
+   {
+    "papel": "alert",
+    "ocorrencias": 70
+   },
+   {
+    "papel": "user",
+    "ocorrencias": 44
+   },
+   {
+    "papel": "system",
+    "ocorrencias": 37
+   },
+   {
+    "papel": "status",
+    "ocorrencias": 33
+   },
+   {
+    "papel": "group",
+    "ocorrencias": 19
+   },
+   {
+    "papel": "button",
+    "ocorrencias": 12
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 7
+   },
+   {
+    "papel": "admin",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "contact",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "manager",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "region",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "assistant",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "authenticated",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "decision_maker",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "service_role",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "anon",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "inteligencia_comercial",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "main",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "meter",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "navigation",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "radio",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "radiogroup",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "closer",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "combobox",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "menuitem",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "menuitemcheckbox",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "note",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "owner",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "salesperson",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "sdr",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "a",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "alertdialog",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "b",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "banner",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "branch",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "buyer",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "champion",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "chefe",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "cliente",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "figure",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "fornecedor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "legado",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "link",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "list",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "menu",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "outro",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "presentation",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "progressbar",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "search",
+    "ocorrencias": 1
+   }
+  ],
+  "enums_de_papel": [
+   {
+    "enum": "salesperson_role",
+    "valores": [
+     "sdr",
+     "closer",
+     "hybrid"
+    ]
+   },
+   {
+    "enum": "app_role",
+    "valores": [
+     "admin",
+     "manager",
+     "salesperson",
+     "moderator",
+     "user",
+     "inteligencia_comercial",
+     "compras",
+     "financeiro"
+    ]
+   },
+   {
+    "enum": "entity_relationship_role",
+    "valores": [
+     "buyer",
+     "manager",
+     "owner",
+     "decision_maker",
+     "influencer",
+     "user",
+     "sponsor",
+     "partner",
+     "supplier",
+     "subsidiary",
+     "parent",
+     "employee_of",
+     "other"
+    ]
+   },
+   {
+    "enum": "contact_role",
+    "valores": [
+     "decisor",
+     "comprador",
+     "financeiro",
+     "operacional",
+     "marketing",
+     "ti",
+     "juridico",
+     "recepcao",
+     "outros"
+    ]
+   }
+  ],
+  "rpcs_de_autorizacao": [
+   "has_role",
+   "has_role_interno"
+  ],
+  "guards": [
+   "src/app/lazyPages.tsx",
+   "src/components/auth/MFAGuard.tsx",
+   "src/hooks/useAuth.tsx"
+  ],
+  "rotas_protegidas": 150,
+  "rotas_publicas": [
+   "/*",
+   "/auth",
+   "/design-system",
+   "/dr/:token",
+   "/f/:slug",
+   "/lm/:slug",
+   "/lp/:slug",
+   "/reset-password",
+   "/signature/:token",
+   "/sso/callback",
+   "/status",
+   "/survey/:token"
+  ],
+  "menu_com_papeis": [
+   {
+    "rotulo": "Fila da IC",
+    "papeis": [
+     "admin",
+     "inteligencia_comercial",
+     "manager"
+    ]
+   },
+   {
+    "rotulo": "Fila de revisão",
+    "papeis": [
+     "admin",
+     "inteligencia_comercial",
+     "manager"
+    ]
+   }
+  ],
+  "tabelas_sem_rls": [
+   "audit_log_default",
+   "calendar_events",
+   "campaign_members",
+   "campaigns",
+   "customer_health_scores",
+   "economic_group_members",
+   "economic_groups",
+   "seller_daily_metrics"
+  ]
+ },
+ "feature_flags": {
+  "total": 1,
+  "flags": [
+   {
+    "flag": "deal_rooms",
+    "arquivos": 1
+   }
+  ],
+  "tabelas_de_flag": [
+   "_dormant.portfolio_settings",
+   "access_security_settings",
+   "compatibility_settings",
+   "contact_automation_settings",
+   "feature_flags",
+   "forecast_quota_settings",
+   "health_alert_settings",
+   "notification_settings",
+   "portfolio_settings",
+   "rate_limit_settings",
+   "security_alert_settings",
+   "user_mfa_settings",
+   "weekly_report_settings"
+  ]
+ },
+ "providers": {
+  "entrada": "src/main.tsx",
+  "providers": [
+   "ProviderErrorBoundary",
+   "ThemeProvider"
+  ]
+ },
+ "i18n": {
+  "arquivos": 0,
+  "idiomas": [],
+  "lib": []
+ }
+}
