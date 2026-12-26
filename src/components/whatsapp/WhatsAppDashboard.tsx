@@ -3,7 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useWhatsAppData } from '@/hooks/useWhatsAppData';
-import { format } from 'date-fns';
+import { format, formatDistanceStrict } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 interface Props {
   contactId: string;
@@ -91,7 +92,7 @@ export function WhatsAppDashboard({ contactId }: Props) {
                 <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="text-xs text-muted-foreground">Tempo de resposta (mediana):</span>
                 <span className="text-xs font-medium text-foreground">
-                  {Math.round(kpis.tempoRespostaSegundos / 60)} min
+                  {formatDistanceStrict(0, kpis.tempoRespostaSegundos * 1000, { locale: ptBR })}
                 </span>
               </div>
             )}

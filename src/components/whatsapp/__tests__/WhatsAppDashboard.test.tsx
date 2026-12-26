@@ -1,11 +1,12 @@
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
+import { format } from 'date-fns';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { WhatsAppDashboard } from '../WhatsAppDashboard';
 import { calcularKpisWhatsApp } from '@/lib/whatsappKpis';
 
-const mocks = vi.hoisted(() => ({ from: vi.fn(), range: vi.fn() }));
+const mocks = vi.hoisted(() => ({ from: vi.fn(), range: vi.fn(), eq: vi.fn(), order: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'usuario-1' } }) }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
 
@@ -27,13 +28,22 @@ function consulta(linhas: Linha[], error: Error | null = null) {
     then: (ok: (v: typeof resposta) => unknown, falha?: (e: unknown) => unknown) =>
       Promise.resolve(resposta).then(ok, falha),
   };
-  for (const metodo of [query.select, query.eq, query.order, query.limit]) metodo.mockReturnValue(query);
+  for (const metodo of [query.select, query.limit]) metodo.mockReturnValue(query);
+  query.eq.mockImplementation((coluna: string, valor: string) => { mocks.eq(coluna, valor); return query; });
+  query.order.mockImplementation((coluna: string) => { mocks.order(coluna); return query; });
   return query;
 }
 
 function montar(mensagens: Linha[], error: Error | null = null) {
-  mocks.from.mockImplementation((tabela: string) =>
-    tabela === 'whatsapp_messages' ? consulta(mensagens, error) : consulta([]));
+  mocks.from.mockImplementation((tabela: string) => {
+    if (tabela !== 'whatsapp_messages') {
+      const vazia = consulta([]);
+      vazia.eq.mockReturnValue(vazia);
+      vazia.order.mockReturnValue(vazia);
+      return vazia;
+    }
+    return consulta(mensagens, error);
+  });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -86,10 +96,25 @@ describe('WhatsAppDashboard', () => {
     expect(await screen.findByText('KPIs WhatsApp')).toBeInTheDocument();
     expect(valorDe('Enviadas')).toBe('500');
     expect(valorDe('Recebidas')).toBe('1000');
-    expect(screen.getByText('2 min')).toBeInTheDocument();
+    expect(screen.getByText('2 minutos')).toBeInTheDocument();
     expect(mocks.range.mock.calls).toEqual([[0, 999], [1000, 1999]]);
     expect(mocks.from).not.toHaveBeenCalledWith('whatsapp_kpis');
     expect(mocks.from).not.toHaveBeenCalledWith('whatsapp_messages_index');
+    // Histórico (2 páginas) e mensagens recentes: sempre do usuário e do contato, pelo horário da mensagem.
+    expect(mocks.eq.mock.calls.filter(([c, v]) => c === 'user_id' && v === 'usuario-1')).toHaveLength(3);
+    expect(mocks.eq.mock.calls.filter(([c, v]) => c === 'contact_id' && v === 'contato-1')).toHaveLength(3);
+    expect(mocks.order.mock.calls.map(([c]) => c)).not.toContain('created_at');
+    expect(mocks.order).toHaveBeenCalledWith('timestamp');
+  });
+
+  it('mostra esperas longas em dias, não em milhares de minutos', async () => {
+    montar([
+      linha(0, false, '2026-01-01T10:00:00Z'),
+      linha(1, true, '2026-01-10T10:00:00Z'),
+    ]);
+
+    expect(await screen.findByText('9 dias')).toBeInTheDocument();
+    expect(screen.getByText(format(new Date('2026-01-10T10:00:00Z'), 'dd/MM/yy HH:mm'))).toBeInTheDocument();
   });
 
   it('avisa quando a leitura das mensagens falha', async () => {
