@@ -187,5 +187,115 @@ Deno.test("EDGE-053: dois reenvios simultâneos da mesma mensagem criam uma só 
   const interacao = f.requests.filter(r => r.table === "interactions" && r.method === "POST");
   assertEquals(insercaoMensagem.length, 2, "as duas entregas tentam inserir na corrida");
   assertEquals(atualizacaoMensagem.length, 1, "o 23505 da segunda vira atualização");
+  assertEquals("metadata" in atualizacaoMensagem[0].body!, false, "não apaga a marca da primeira entrega");
   assertEquals(interacao.length, 1, "a interação não pode duplicar na corrida");
+});
+
+// `interactions` com chave primária: id repetido devolve 23505, como no banco.
+function comInteracoes(f: ReturnType<typeof fixture>) {
+  const gravadas = new Map<unknown, Record<string, unknown>>();
+  const estado = { falhar: false };
+  const backend = async (req: Request) => {
+    if (req.method !== "POST" || !new URL(req.url).pathname.endsWith("/interactions")) return f.backend(req);
+    const body = await req.json();
+    if (estado.falhar) return Response.json({ code: "XX000", message: "Falha simulada" }, { status: 500 });
+    if (body.id && gravadas.has(body.id)) return Response.json({ code: "23505", message: "ID existente" }, { status: 409 });
+    gravadas.set(body.id ?? gravadas.size, body);
+    return Response.json(body);
+  };
+  return { backend, estado, gravadas };
+}
+
+Deno.test("Evolution: falha na interação responde 500 e a reentrega cria uma só interação", async () => {
+  const f = fixture();
+  const i = comInteracoes(f);
+  await withHandler("evolution-webhook", i.backend, async submit => {
+    const enviar = async () => {
+      const response = await submit({ event: "messages.upsert", instance: "a", data: message }, auth);
+      await response.body?.cancel();
+      return response.status;
+    };
+    i.estado.falhar = true;
+    assertEquals(await enviar(), 500);
+    assertEquals(f.requests.some(row => row.table === "evolution_webhook_dlq" && row.method === "POST"), true);
+    i.estado.falhar = false;
+    assertEquals(await enviar(), 200);
+    assertEquals(await enviar(), 200);
+    assertEquals(i.gravadas.size, 1);
+    const [interacao] = [...i.gravadas.values()];
+    assertEquals(interacao.external_id, "evolution:msg:a:mensagem-1");
+    assertEquals(interacao.source_system, "evolution");
+    assertEquals((f.messages[0].metadata as Record<string, unknown>).interacaoId, interacao.id);
+  });
+});
+
+Deno.test("Evolution não cria interação para mensagem gravada antes da marca", async () => {
+  const f = fixture({ existingOwner: ownerA });
+  const i = comInteracoes(f);
+  await withHandler("evolution-webhook", i.backend, async submit => {
+    for (let vez = 0; vez < 2; vez++) {
+      const response = await submit({ event: "messages.upsert", instance: "a", data: message }, auth);
+      assertEquals(response.status, 200);
+      await response.body?.cancel();
+    }
+    assertEquals(i.gravadas.size, 0);
+    assertEquals((f.messages[0].metadata as Record<string, unknown>).interacaoId, undefined);
+  });
+});
+
+Deno.test("Evolution registra uma interação por ligação mesmo com reentrega e novo status", async () => {
+  const f = fixture();
+  const i = comInteracoes(f);
+  await withHandler("evolution-webhook", i.backend, async submit => {
+    for (const status of ["offer", "offer", "accept"]) {
+      const response = await submit({ event: "call", instance: "a", data: { ...dataByEvent.call, id: "ligacao-1", status } }, auth);
+      assertEquals(response.status, 200);
+      await response.body?.cancel();
+    }
+    assertEquals(i.gravadas.size, 1);
+    assertEquals([...i.gravadas.values()][0].external_id, "evolution:call:a:ligacao-1");
+    assertEquals(f.requests.filter(row => row.table === "call_logs").length, 3);
+  });
+});
+
+Deno.test("Evolution grava contact_id local quando o telefone só existe no banco externo", async () => {
+  const externo = "55555555-5555-4555-8555-555555555555";
+  const empresa = "66666666-6666-4666-8666-666666666666";
+  for (const [existeContato, existeEmpresa] of [[false, false], [false, true], [true, false]]) {
+    const f = fixture();
+    const i = comInteracoes(f);
+    const criados: Record<string, unknown>[] = [];
+    const backend = async (req: Request) => {
+      const url = new URL(req.url);
+      if (url.pathname.startsWith("/external/")) {
+        return Response.json([{ id: externo, company_id: empresa, first_name: "Ana", last_name: "Souza" }]);
+      }
+      if (req.method === "GET" && url.pathname.endsWith("/contacts")) {
+        return Response.json(existeContato && url.searchParams.get("id") === `eq.${externo}` ? [{ id: externo, company_id: null }] : []);
+      }
+      if (req.method === "GET" && url.pathname.endsWith("/companies")) {
+        return Response.json(existeEmpresa ? [{ id: empresa }] : []);
+      }
+      if (req.method === "POST" && url.pathname.endsWith("/contacts")) {
+        const body = await req.json();
+        criados.push(body);
+        return Response.json({ id: contactA, company_id: body.company_id });
+      }
+      return i.backend(req);
+    };
+    await withHandler("evolution-webhook", backend, async submit => {
+      const response = await submit({ event: "messages.upsert", instance: "a", data: message }, auth);
+      assertEquals(response.status, 200);
+      const esperado = existeContato ? externo : contactA;
+      assertEquals((await response.json()).contactId, esperado);
+      assertEquals(f.messages[0].contact_id, esperado);
+      assertEquals([...i.gravadas.values()][0].contact_id, esperado);
+      assertEquals(criados.length, existeContato ? 0 : 1);
+      if (!existeContato) {
+        assertEquals(criados[0].user_id, ownerA);
+        assertEquals(criados[0].first_name, "Ana");
+        assertEquals(criados[0].company_id, existeEmpresa ? empresa : null);
+      }
+    }, false, base => ({ EXTERNAL_SUPABASE_URL: `${base}/external`, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: "externo-simulado" }));
+  }
 });

@@ -1,4 +1,4 @@
-import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
+import { jsonResponse, findContactByPhone, idDeterministico, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, connectionUpdateData, contactsUpsertData, presenceUpdateData, callData } from "./payload.ts";
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 
@@ -108,9 +108,17 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
     const { contactId, companyId } = await findContactByPhone(supabase, phoneNumber, userId);
 
     if (contactId && userId) {
+      const callId = data?.id || data?.callId;
+      // Uma interação por ligação: reentrega e mudança de status repetem o mesmo id
+      const chaveLigacao = callId ? `evolution:call:${instance}:${callId}` : null;
+      const identificacao = chaveLigacao
+        ? { id: await idDeterministico(`${userId}:${chaveLigacao}`), external_id: chaveLigacao, source_system: 'evolution' }
+        : {};
+
       // direction e NOT NULL sem default: sem este campo o trigger de
       // normalizacao gravava a chamada recebida como 'outbound'.
       const { data: interaction, error: interactionError } = await supabase.from('interactions').insert({
+        ...identificacao,
         contact_id: contactId,
         company_id: companyId,
         user_id: userId,
@@ -123,7 +131,7 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         tags: ['evolution-api', 'auto-imported', data?.isVideo ? 'video-call' : 'voice-call'],
       }).select('id').maybeSingle();
 
-      if (interactionError) {
+      if (interactionError && !(chaveLigacao && interactionError.code === '23505')) {
         console.error('evolution-webhook: falha ao registrar a chamada', interactionError.message);
         return jsonResponse({ status: 'error', from: phoneNumber, error: interactionError.message }, 500);
       }
@@ -131,7 +139,6 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
       // Escrita secundária: o Histórico só abre a chamada quando ela existe em
       // call_logs. external_id determinístico + upsert mantém a ligação repetida
       // (retry do webhook) idempotente.
-      const callId = data?.id || data?.callId;
       const status = callStatus(data?.status);
       await bestEffortWrite(
         supabase.from('call_logs').upsert({
