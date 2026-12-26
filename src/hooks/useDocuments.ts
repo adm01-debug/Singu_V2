@@ -4,10 +4,6 @@ import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 import { assinarUrls, urlCurta } from '@/lib/storageUrls';
-import { validateFileUpload, MIME_DOCUMENTO } from '@/lib/fileValidation';
-
-/** Mesmo teto do upload de documento da sala de negociação (useDealRooms.ts:344). */
-const MAX_DOCUMENTO_MB = 50;
 
 export type DocumentType = 'contract' | 'proposal' | 'nda' | 'invoice' | 'report' | 'presentation' | 'spreadsheet' | 'image' | 'other';
 
@@ -61,12 +57,6 @@ export function useDocuments(entityType: string, entityId?: string) {
     mutationFn: async ({ file, docType, description }: { file: File; docType: DocumentType; description?: string }) => {
       if (!entityId) throw new Error('Entity ID required');
       if (!user) throw new Error('Não autenticado');
-
-      const validation = await validateFileUpload(file, {
-        maxSizeMB: MAX_DOCUMENTO_MB,
-        allowedMimeTypes: MIME_DOCUMENTO,
-      });
-      if (!validation.valid) throw new Error(validation.error);
 
       const ext = file.name.split('.').pop();
       const path = `${user.id}/${entityType}/${entityId}/${Date.now()}.${ext}`;
