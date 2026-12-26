@@ -41,6 +41,24 @@ export const CONSENT_FORM_LABELS: Record<string, string> = {
   outro: 'Outro',
 };
 
+export type SensitivePersonalDataUpdate = Partial<
+  Omit<ContactSensitivePersonalData, 'contact_id' | 'user_id' | 'created_at' | 'updated_at'>
+>;
+
+/**
+ * Espelha os CHECKs de contact_sensitive_personal_data: cada grupo (religiao, documentos, saude)
+ * so existe com data e forma do consentimento. Excecao: religiao importada do Bitrix, ja marcada.
+ */
+export function sensivelSemConsentimento(data: SensitivePersonalDataUpdate): boolean {
+  const religiao = !!data.religiao && data.religiao_origem !== 'bitrix_sem_consentimento';
+  const documentos = !!(data.rg_numero || data.rg_orgao_emissor || data.rg_uf
+    || data.cnh_numero || data.cnh_categoria || data.cnh_validade);
+  const saude = !!(data.saude_alergias?.length || data.saude_restricoes_alimentares?.length || data.saude_observacoes);
+  return (religiao && !(data.religiao_consentimento_em && data.religiao_consentimento_forma))
+    || (documentos && !(data.documentos_consentimento_em && data.documentos_consentimento_forma))
+    || (saude && !(data.saude_consentimento_em && data.saude_consentimento_forma));
+}
+
 /**
  * Formacao academica, historico profissional e religiao do contato.
  * Religiao so e lida quando o contato ja tem consentimento registrado: a tabela existe
@@ -69,11 +87,12 @@ export function useContactPersonalData(contactId: string | undefined) {
           .eq('user_id', user.id)
           .order('is_current', { ascending: false })
           .order('start_date', { ascending: false, nullsFirst: false }),
+        // Sem filtro por user_id: a RLS ja limita ao dono da carteira e ao gestor, e o filtro
+        // escondia o dado do gestor e de quem recebeu o contato de outro vendedor.
         supabase
           .from('contact_sensitive_personal_data')
           .select('*')
           .eq('contact_id', contactId)
-          .eq('user_id', user.id)
           .maybeSingle(),
       ]);
 
@@ -95,6 +114,7 @@ export function useContactPersonalData(contactId: string | undefined) {
     sensitive: query.data?.sensitive ?? null,
     isLoading: query.isLoading,
     error: query.error,
+    refetch: query.refetch,
   };
 }
 
@@ -207,15 +227,11 @@ export function usePersonalDataMutations(contactId: string | undefined) {
   });
 
   const saveSensitive = useMutation({
-    mutationFn: async (data: {
-      religiao: string | null;
-      religiao_consentimento_em: string | null;
-      religiao_consentimento_forma: string | null;
-      religiao_consentimento_evidencia: string | null;
-      religiao_origem?: string | null;
-      observacoes: string | null;
-    }) => {
+    mutationFn: async (data: SensitivePersonalDataUpdate) => {
       if (!user || !contactId) throw new Error('Contato invalido');
+      if (sensivelSemConsentimento(data)) {
+        throw new Error('Registre a data e a forma do consentimento do titular.');
+      }
       const { error } = await supabase.from('contact_sensitive_personal_data').upsert(
         {
           ...data,
@@ -233,15 +249,25 @@ export function usePersonalDataMutations(contactId: string | undefined) {
     onError: (e) => toast.error(`Erro ao salvar dado sensivel: ${parseApiError(e)}`),
   });
 
+  /** Apaga so a religiao: a linha tambem guarda documentos e saude, que tem consentimento proprio. */
   const clearSensitive = useMutation({
     mutationFn: async () => {
       if (!user || !contactId) throw new Error('Contato invalido');
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('contact_sensitive_personal_data')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('contact_id', contactId);
+        .update({
+          religiao: null,
+          religiao_consentimento_em: null,
+          religiao_consentimento_forma: null,
+          religiao_consentimento_evidencia: null,
+          religiao_origem: null,
+          observacoes: null,
+        })
+        .eq('contact_id', contactId)
+        .select('contact_id');
       if (error) throw error;
+      // RLS: o gestor le, mas so o dono da carteira altera; sem linha alterada nada foi apagado.
+      if (!data?.length) throw new Error('Somente o dono da carteira pode apagar este dado.');
     },
     onSuccess: () => {
       toast.success('Dado sensivel apagado');
