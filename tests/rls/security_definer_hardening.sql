@@ -112,22 +112,22 @@ BEGIN
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
   --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
   --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  -- +8 em 2026-12-26 (20261226190000_barramento_kit_0220_tratador_do_sistema): kit de eventos 0.22.0 traz
+  -- +9 em 2026-12-26 (20261226190000_barramento_kit_0230_tratador_do_sistema): kit de eventos 0.23.0 traz
   --   evento_inbox_processar, evento_inbox_ao_receber, eventos_cron_valido, eventos_segredo_destino,
-  --   eventos_republicar_sem_destino e eventos_rota_testar (+6, todas com search_path travado e EXECUTE so
+  --   eventos_republicar_sem_destino, eventos_rota_testar e eventos_reprocessar_sem_tratador (+7, todas com search_path travado e EXECUTE so
   --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
   --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
   --   eventos_destino_salvar/ativar para as versoes de service_role.
   -- +4 em 2026-12-26: fn_contatos_vinculados_carteira() (20261226200000, policy de contacts, escopada por auth.uid());
   --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
-  --   empresa_fusao_desfazer(uuid) (20261226210500; EXECUTE so para service_role). Todas com search_path travado.
-  RAISE NOTICE 'DEFINER total = % (baseline 222).', total;
+  --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
+  RAISE NOTICE 'DEFINER total = % (baseline 223).', total;
 
-  IF total <> 222 THEN
+  IF total <> 223 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 222/222 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 223/223 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 

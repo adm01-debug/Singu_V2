@@ -2,15 +2,15 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 222 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +8 kit de eventos 0.22.0 e painel em 2026-12-26, +4 papéis, vínculos e CNPJ único em 2026-12-26)
+## Baseline atual — 223 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +4 papéis, vínculos e CNPJ único em 2026-12-26)
 
 Os +4 de 2026-12-26:
 
 - `fn_contatos_vinculados_carteira()` (`20261226200000`): usada pela policy `contacts_vinculo_carteira_select`; devolve só
   ids de contatos com vínculo aberto em empresas da carteira de `auth.uid()`. `EXECUTE` para `authenticated`, sem `anon`.
-- `fn_companies_cnpj_unico()` (`20261226210500`): gatilho da trava. DEFINER porque precisa enxergar o CNPJ de outra
+- `fn_companies_cnpj_unico()` (`20261231210500`): gatilho da trava. DEFINER porque precisa enxergar o CNPJ de outra
   carteira para recusar; a mensagem não diz de quem é. Sem `EXECUTE` para `anon`/`authenticated`.
-- `empresa_juntar_duplicada(uuid, uuid, text, uuid)` e `empresa_fusao_desfazer(uuid)` (`20261226210500`): `EXECUTE` só
+- `empresa_juntar_duplicada(uuid, uuid, text, uuid)` e `empresa_fusao_desfazer(uuid)` (`20261231210500`): `EXECUTE` só
   para `service_role`; pela tela, só acontecem quando admin, gestor ou IC aprova o caso em `revisao_decidir`.
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:

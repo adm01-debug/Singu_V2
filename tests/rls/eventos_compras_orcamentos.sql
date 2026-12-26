@@ -107,10 +107,11 @@ BEGIN
         WHERE evento_id = ev_pendente AND erro = 'EMPRESA_NAO_ENCONTRADA' AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'evento de empresa desconhecida não ficou pendente com log';
   END IF;
-  -- tipo que o Singu não transforma em registro: recebido e dado como tratado
+  -- tipo que o Singu não trata: recebido, sem erro, e visível como sem tratador (kit 0.23.0)
   INSERT INTO public.evento_inbox(evento_id, tipo, origem) VALUES (gen_random_uuid(), 'tarefa.criada', 'Zapp_Web_V2');
-  IF EXISTS (SELECT 1 FROM public.evento_inbox WHERE tipo = 'tarefa.criada' AND processado_em IS NULL) THEN
-    RAISE EXCEPTION 'tipo fora do escopo ficou pendente';
+  IF NOT EXISTS (SELECT 1 FROM public.evento_inbox_sem_tratador WHERE tipo = 'tarefa.criada')
+     OR EXISTS (SELECT 1 FROM public.evento_inbox_erros WHERE tipo = 'tarefa.criada') THEN
+    RAISE EXCEPTION 'tipo sem tratador sumiu em silêncio ou virou erro';
   END IF;
 
   -- 4. a empresa passa a existir -> reprocessamento resolve

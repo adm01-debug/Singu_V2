@@ -1,4 +1,4 @@
--- CNPJ único e junção de repetidas (20261226210500):
+-- CNPJ único e junção de repetidas (20261231210500):
 --   1. a trava recusa CNPJ repetido em cadastro novo e em troca de CNPJ, com ou sem pontuação, e sem
 --      depender do que o usuário enxerga; repetido antigo continua editável;
 --   2. duvidoso vai para a fila e não é juntado sozinho; aprovar junta, recusar justifica;
