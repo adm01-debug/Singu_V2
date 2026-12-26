@@ -112,13 +112,13 @@ BEGIN
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
   --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
   --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 209).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
 
-  IF total <> 209 THEN
+  IF total <> 210 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 209/209 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
