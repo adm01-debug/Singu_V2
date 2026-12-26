@@ -33,7 +33,9 @@ BEGIN
     RAISE EXCEPTION 'cron singu-schema-drift ausente';
   END IF;
 
-  -- Linha de base vazia: carrega sem alertar.
+  -- Linha de base vazia: carrega sem alertar. O lock do detector vem antes do DELETE, na mesma
+  -- ordem da funcao, para o cron nao entrar em deadlock com este teste.
+  PERFORM pg_advisory_xact_lock(hashtext('detectar_schema_drift'));
   DELETE FROM public.schema_drift_baseline WHERE true;
   IF public.detectar_schema_drift() <> 0 THEN
     RAISE EXCEPTION 'primeira carga gerou alerta';
