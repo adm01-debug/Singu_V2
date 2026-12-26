@@ -3,7 +3,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { withAuth, scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { lerPaginado } from "../_shared/disponibilidade.ts";
+import { fetchAllPages } from "../_shared/pagination.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10, message: "Rate limit exceeded for error-budget." });
 
@@ -119,7 +119,8 @@ Deno.serve(async (req) => {
     const cutoff = new Date(Date.now() - WINDOW_HOURS * 60 * 60 * 1000).toISOString();
     // So snapshots do system-health: linhas com `source` (heartbeat de cron,
     // trilha de MTTA) nao medem disponibilidade.
-    const { data, error } = await lerPaginado<Snapshot>((de, ate) =>
+    // Paginado sem teto: o PostgREST devolve no maximo 1000 linhas por requisicao.
+    const snapshots = await fetchAllPages<Snapshot>((de, ate) =>
       supabase
         .from("system_health_snapshots")
         .select("timestamp,status")
@@ -129,16 +130,6 @@ Deno.serve(async (req) => {
         .order("id", { ascending: true })
         .range(de, ate)
     );
-
-    if (error) {
-      console.error("error-budget query error:", error);
-      return new Response(JSON.stringify({ error: "Internal server error" }), {
-        status: 500,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-
-    const snapshots = data;
     const totalSamples = snapshots.length;
     const downSamples = snapshots.filter((s) => s.status === "unhealthy").length;
     const degradedSamples = snapshots.filter((s) => s.status === "degraded").length;

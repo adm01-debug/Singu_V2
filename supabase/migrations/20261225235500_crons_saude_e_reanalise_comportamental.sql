@@ -10,8 +10,8 @@
 --    mesmo perfil (e custo de IA) duas vezes.
 -- 4. As funcoes de saude procuravam 'process-behavioral-regen-queue-5min' e
 --    'cleanup-behavioral-regen-queue-daily', que nao existem em cron.job.
---    A de leitura tambem estava sem EXECUTE para authenticated, entao o card de
---    /admin recebia "permission denied" (ela continua exigindo admin por dentro).
+--    Os grants nao mudam: a leitura segue sem EXECUTE para authenticated
+--    (revogado no hardening 20260924; reabrir exige a allowlist de tests/rls).
 -- connection-anomaly-detector ja esta versionado em 20261214010000.
 -- Idempotente.
 
@@ -99,8 +99,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_behavioral_regen_cron_health() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.get_behavioral_regen_cron_health() TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.get_behavioral_regen_cron_health() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_behavioral_regen_cron_health() TO service_role;
 
 CREATE OR REPLACE FUNCTION public.check_behavioral_regen_cron_staleness()
 RETURNS TABLE (job text, minutes_since_last_run integer, alert_created boolean)
@@ -169,6 +169,5 @@ SELECT cron.schedule('singu-behavioral-regen-cron-watchdog', '18-59/30 * * * *',
 -- DOWN MIGRATION
 -- SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname IN
 --   ('singu-edge-system-health', 'singu-edge-auto-regen-behavioral-profiles', 'singu-behavioral-regen-cron-watchdog');
--- REVOKE EXECUTE ON FUNCTION public.get_behavioral_regen_cron_health() FROM authenticated;
 -- Corpos anteriores das duas funcoes: 20260713104851_*.sql e 20260713105030_*.sql
 -- (reaplicar tambem SECURITY DEFINER e SET search_path = public, extensions, cron, pg_temp).

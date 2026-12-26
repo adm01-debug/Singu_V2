@@ -9,29 +9,17 @@ interface Componente {
 
 /**
  * Status geral do system-health. Nao contam como indisponibilidade:
- * - integracao nao configurada (ninguem ligou, nao ha o que cair);
+ * - integracao opcional nao configurada (ninguem ligou, nao ha o que cair);
  * - e-mail parado sem erro (falta de envio, nao falha do servico).
+ * O banco externo (empresas do CRM) nao e opcional: sem configuracao, degrada.
  */
 export function statusGeral(componentes: Record<string, Componente>): StatusGeral {
   const status = Object.entries(componentes)
     .filter(([nome, c]) => nome !== "email_pipeline" || Boolean(c.error))
     .map(([, c]) => c.status);
   if (status.includes("down")) return "unhealthy";
-  if (status.includes("degraded")) return "degraded";
-  return "healthy";
-}
-
-/** O PostgREST devolve no maximo 1000 linhas por requisicao; 30 dias de cron passam disso. */
-export async function lerPaginado<T>(
-  buscar: (de: number, ate: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
-): Promise<{ data: T[]; error: unknown }> {
-  const TAMANHO = 1000;
-  const linhas: T[] = [];
-  for (let pagina = 0; pagina < 20; pagina++) {
-    const { data, error } = await buscar(pagina * TAMANHO, (pagina + 1) * TAMANHO - 1);
-    if (error) return { data: [], error };
-    linhas.push(...(data ?? []));
-    if ((data ?? []).length < TAMANHO) break;
+  if (status.includes("degraded") || componentes.database_external?.status === "not_configured") {
+    return "degraded";
   }
-  return { data: linhas, error: null };
+  return "healthy";
 }
