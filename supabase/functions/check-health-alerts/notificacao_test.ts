@@ -136,8 +136,8 @@ Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração
     `o canal de e-mail nem foi tentado: ${JSON.stringify(corpo)}`);
 });
 
-/** A tela de preferencias desliga o canal de e-mail: o alerta fica no sino e nao tenta o provedor. */
-Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferências', async () => {
+/** Roda um alerta critico com as preferencias dadas e devolve o que foi ao sino e ao e-mail. */
+async function rodarComPreferencias(canais: string[], urgenciaMinimaEmail: string) {
   const notificacoes: unknown[] = [];
   let corpo: { details?: { emailFailures?: string[] } } = {};
   await withHandler('check-health-alerts', async (req) => {
@@ -148,8 +148,8 @@ Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferê
         email_address: 'dono@exemplo.invalid' }]);
     }
     if (path === '/rest/v1/notification_preferences') {
-      return Response.json([{ user_id: usuario, enabled_channels: ['in_app'], min_urgency_push: 'critical',
-        min_urgency_email: 'low', quiet_hours_start: 22, quiet_hours_end: 8, weekend_silence: false }]);
+      return Response.json([{ user_id: usuario, enabled_channels: canais, min_urgency_push: 'critical',
+        min_urgency_email: urgenciaMinimaEmail, quiet_hours_start: 22, quiet_hours_end: 8, weekend_silence: false }]);
     }
     if (path === '/rest/v1/contacts') {
       return Response.json([{ id: contato, user_id: usuario, first_name: 'Ana', last_name: 'Souza',
@@ -175,7 +175,15 @@ Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferê
     corpo = await res.json();
   });
 
-  assertEquals(notificacoes.length, 1);
-  // Sem RESEND_API_KEY qualquer tentativa de envio apareceria em emailFailures.
-  assertEquals(corpo.details?.emailFailures, []);
+  // Sem RESEND_API_KEY qualquer tentativa de envio aparece em emailFailures.
+  return { sino: notificacoes.length, tentativasDeEmail: corpo.details?.emailFailures?.length };
+}
+
+/** Canal desligado na tela: o alerta fica no sino e nao tenta o provedor. */
+Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferências', async () => {
+  assertEquals(await rodarComPreferencias(['in_app'], 'low'), { sino: 1, tentativasDeEmail: 0 });
+});
+
+Deno.test('e-mail de alerta crítico sai mesmo com urgência mínima crítica', async () => {
+  assertEquals(await rodarComPreferencias(['email'], 'critical'), { sino: 1, tentativasDeEmail: 1 });
 });
