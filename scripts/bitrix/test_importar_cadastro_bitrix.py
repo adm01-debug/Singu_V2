@@ -113,13 +113,25 @@ class Planejamento(unittest.TestCase):
         self.assertTrue(p.emp_criar[0]["is_supplier"] and not p.emp_criar[0]["is_customer"])
         self.assertEqual(mapa, {20: "s2", 10: "s1"})
         preench = {sid: campos for sid, _, campos in p.emp_preencher}
-        self.assertEqual(preench["s2"]["cnpj"], "11.444.777/0001-61")
+        self.assertNotIn("cnpj", preench["s2"])  # a empresa 11, criada agora, já tem esse CNPJ
+        self.assertIn(("empresa", "s2", 20, "cnpj", "não preenche: CNPJ já em outra empresa"), p.acoes)
         self.assertEqual(preench["s2"]["inscricao_estadual"], "123")
         self.assertNotIn("razao_social", preench["s2"])  # divergente: não grava
         self.assertIn(("empresa", "s2", 20, "razao_social", "divergente"), p.acoes)
         self.assertEqual(preench["s1"]["bitrix_created_at"], "2025-01-01T00:00:00-03:00")
         self.assertNotIn("nome_fantasia", preench["s2"])  # card diverge do Singu: não grava
         self.assertIn(("empresa", "s2", 20, "nome_fantasia", "divergente"), p.acoes)
+
+    def test_cnpj_vazio_so_e_preenchido_se_nenhuma_outra_ficha_tem(self):
+        s = singu(emp=[("dona", None, False, "11.222.333/0001-81", None, None, None, False, False, None, None, None),
+                       ("rep", 20, False, None, None, None, None, False, False, None, None, None),
+                       ("livre", 21, False, None, None, None, None, False, False, None, None, None),
+                       ("depois", 22, False, None, None, None, None, False, False, None, None, None)])
+        reqs = {20: [{"ID": "1", "RQ_CNPJ": CNPJ}], 21: [{"ID": "2", "RQ_CNPJ": CNPJ2}], 22: [{"ID": "3", "RQ_CNPJ": CNPJ2}]}
+        p = P.Plano()
+        P.planejar_empresas(p, [{"ID": str(i)} for i in (20, 21, 22)], reqs, s, ARGS)
+        self.assertEqual({sid: c["cnpj"] for sid, _, c in p.emp_preencher if "cnpj" in c}, {"livre": "11.444.777/0001-61"})
+        self.assertNotIn("cnpj_base", next((c for sid, _, c in p.emp_preencher if sid == "rep"), {}))
 
     def test_valor_fiscal_cai_para_o_card(self):
         e = {"UF_CRM_1755645262242": "123", "UF_CRM_1755634856800": CNPJ}

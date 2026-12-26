@@ -38,6 +38,7 @@ export const navSections: readonly NavSection[] = [
       { title: "Clientes 360", url: "/clientes", icon: Users },
       { title: "Minha carteira", url: "/minha-carteira", icon: Briefcase },
       { title: "Fila da IC", url: "/fila-ic", icon: ClipboardCheck, roles: ["inteligencia_comercial", "manager", "admin"] },
+      { title: "Fila de revisão", url: "/fila-revisao", icon: ListChecks, roles: ["inteligencia_comercial", "manager", "admin"] },
       { title: "Contatos", url: "/contatos", icon: Users },
       { title: "Leads", url: "/leads", icon: Target },
       { title: "Pipeline", url: "/pipeline", icon: Kanban },
