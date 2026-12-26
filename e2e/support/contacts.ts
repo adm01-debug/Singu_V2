@@ -112,5 +112,19 @@ async function criarContatoSemente(page: Page): Promise<void> {
   await dialogo.getByLabel('Nome *', { exact: true }).fill('Contato E2E');
   await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Jornada Logada');
   await dialogo.getByRole('button', { name: 'Criar Contato' }).click();
-  await expect(dialogo).toBeHidden({ timeout: 15_000 });
+  // O app engole a falha de gravação em um toast destrutivo e mantém o
+  // diálogo aberto; sem ler o toast o teste só diz "esperava hidden" e
+  // esconde o motivo (403, timeout, validação).
+  const falha = page.locator('[data-sonner-toast][data-type="error"], [data-sonner-toast].destructive').first();
+  const gravou = await expect(dialogo)
+    .toBeHidden({ timeout: 15_000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!gravou) {
+    const motivo = await falha.innerText({ timeout: 2_000 }).catch(async () => {
+      const texto = await dialogo.innerText().catch(() => '');
+      return texto.replace(/\s+/g, ' ').slice(0, 600) || 'diálogo segue aberto sem mensagem visível';
+    });
+    throw new Error(`Criar Contato não gravou: ${motivo.replace(/\s+/g, ' ').slice(0, 600)}`);
+  }
 }
