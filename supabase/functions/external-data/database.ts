@@ -43,19 +43,49 @@ export function getUserScopedClient(authHeader: string) {
   });
 }
 
-export async function hasRelationAccess(
+export type RelationAccess = 'granted' | 'denied' | 'unavailable';
+
+/**
+ * Distingue "o registro não é dele" de "não deu para descobrir agora".
+ *
+ * Antes, erro de banco (timeout, conexão, 5xx) devolvia `false` e o chamador
+ * respondia 403 Forbidden — o cliente recebia "sem permissão" quando o certo
+ * era 503 com retry. Isso mascarou escritas que estouravam o statement_timeout
+ * em `contacts` como se fossem falta de acesso.
+ */
+export async function checkRelationAccess(
   client: ReturnType<typeof getExternalClient>,
   scope: RelationScope,
-  relationId: string,
+  relationId: string | null,
   userId: string,
-): Promise<boolean> {
+): Promise<RelationAccess> {
+  if (typeof relationId !== 'string' || !relationId) return 'denied';
   const { data, error } = await client
     .from(scope.parentTable)
     .select('id')
     .eq('id', relationId)
     .eq('user_id', userId)
     .maybeSingle();
-  return !error && Boolean(data);
+  if (error) {
+    console.warn('hasRelationAccess_failed', {
+      parent_table: scope.parentTable,
+      relation_id: relationId,
+      user_id: userId,
+      code: error.code,
+      message: error.message,
+    });
+    return 'unavailable';
+  }
+  return data ? 'granted' : 'denied';
+}
+
+export async function hasRelationAccess(
+  client: ReturnType<typeof getExternalClient>,
+  scope: RelationScope,
+  relationId: string,
+  userId: string,
+): Promise<boolean> {
+  return await checkRelationAccess(client, scope, relationId, userId) === 'granted';
 }
 
 export async function getRelationIdForRecord(
