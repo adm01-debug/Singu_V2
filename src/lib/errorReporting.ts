@@ -4,6 +4,7 @@
  */
 import { isPreviewLocal, logger, setErrorSink } from '@/lib/logger';
 import { persistErrorToDatabase } from '@/lib/errorLogSink';
+import { sanitizarUrl } from '@/lib/urlSegura';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 
@@ -75,7 +76,7 @@ function createErrorReport(
     stack: error.stack,
     componentStack,
     timestamp: new Date().toISOString(),
-    url: window.location.href,
+    url: sanitizarUrl(window.location.href),
     userAgent: navigator.userAgent,
     userId: reportingSession?.user.id ?? (() => { try { return localStorage.getItem('userId') ?? undefined; } catch { return undefined; } })(),
     metadata,
@@ -206,7 +207,7 @@ export function initGlobalErrorHandlers(): void {
       event.error || new Error(event.message),
       undefined,
       {
-        filename: event.filename,
+        filename: event.filename && sanitizarUrl(event.filename),
         lineno: event.lineno,
         colno: event.colno,
       }

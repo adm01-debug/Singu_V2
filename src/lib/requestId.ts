@@ -18,5 +18,17 @@ export function newTraceId(): string {
   return uuid();
 }
 
+let traceDaRota: string | null = null;
+
+/** Definido a cada rota pelo useTraceDaRota, junto com o requestId do logger. */
+export function setCurrentTraceId(id: string | null): void {
+  traceDaRota = id;
+}
+
+/** Trace da rota atual (o mesmo gravado em error_logs); gera um novo se ainda não houver. */
+export function currentTraceId(): string {
+  return traceDaRota || newTraceId();
+}
+
 /** Header padrão para propagação. */
 export const TRACE_HEADER_NAME = TRACE_HEADER;
