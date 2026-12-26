@@ -44,14 +44,15 @@ Deno.serve(async (req) => {
     // Check if device is known
     const { data: existing } = await supabase
       .from("user_known_devices")
-      .select("id, is_trusted, login_count")
+      .select("id, is_trusted, is_revoked, login_count")
       .eq("user_id", userId)
       .eq("device_fingerprint", fingerprint)
       .maybeSingle();
 
-    if (existing) {
+    const agora = new Date().toISOString();
+
+    if (existing && !existing.is_revoked) {
       // Update last used (best-effort, does not affect response)
-      const agora = new Date().toISOString();
       // A tela de dispositivos mostra last_seen_at e login_count.
       await bestEffortWrite(supabase
         .from("user_known_devices")
@@ -63,18 +64,31 @@ Deno.serve(async (req) => {
 
     // Register new device
     const nomeDoAparelho = device_name ?? `${browser} em ${os}`;
-    const { data: newDevice } = await supabase
-      .from("user_known_devices")
-      .insert({
-        user_id: userId,
-        device_fingerprint: fingerprint,
-        device_name: nomeDoAparelho,
-        browser,
-        os,
-        is_trusted: false,
-      })
-      .select("id")
-      .single();
+    // Aparelho revogado que volta a entrar perde a marca (para poder ser revogado de novo) e é avisado.
+    const voltou = Boolean(existing);
+    const gravacao = existing
+      ? supabase
+        .from("user_known_devices")
+        .update({
+          is_revoked: false,
+          revoked_at: null,
+          is_trusted: false,
+          last_used_at: agora,
+          last_seen_at: agora,
+          login_count: (existing.login_count ?? 0) + 1,
+        })
+        .eq("id", existing.id)
+      : supabase
+        .from("user_known_devices")
+        .insert({
+          user_id: userId,
+          device_fingerprint: fingerprint,
+          device_name: nomeDoAparelho,
+          browser,
+          os,
+          is_trusted: false,
+        });
+    const { data: newDevice } = await gravacao.select("id").single();
 
     // Create notification (best-effort)
     if (newDevice) {
@@ -89,7 +103,7 @@ Deno.serve(async (req) => {
       await bestEffortWrite(supabase.from("device_login_notifications").insert({
         user_id: userId,
         device_id: newDevice.id,
-        event_type: "new_device",
+        event_type: voltou ? "revoked_device_attempt" : "new_device",
         channel: avisar ? "in_app" : null,
         ip_address,
         location: location ?? null,
@@ -100,14 +114,14 @@ Deno.serve(async (req) => {
           user_id: userId,
           // notifications_type_check só aceita info|warning|success|error|action_required.
           type: "warning",
-          title: "Novo dispositivo acessou sua conta",
+          title: voltou ? "Dispositivo revogado voltou a entrar" : "Novo dispositivo acessou sua conta",
           message: `${nomeDoAparelho} entrou na sua conta. Se não foi você, troque a senha e encerre as outras sessões em Configurações › Segurança.`,
           action_url: "/configuracoes",
         }), "notifications insert error:");
       }
     }
 
-    return jsonOk({ is_new: true, is_trusted: false }, req);
+    return jsonOk({ is_new: !voltou, is_trusted: false }, req);
   } catch {
     return jsonError("Internal error", 500, req);
   }

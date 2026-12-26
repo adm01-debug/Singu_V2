@@ -24,7 +24,7 @@ vi.mock('@supabase/supabase-js', () => ({
           return consulta;
         },
         maybeSingle: async () => ({ data: banco.linhas[tabela] ?? null, error: null }),
-        single: async () => ({ data: inserido ? { id: 'disp-novo' } : null, error: null }),
+        single: async () => ({ data: inserido ? { id: 'disp-novo' } : banco.linhas[tabela], error: null }),
         then: (resolver: (r: { error: null }) => unknown) => resolver({ error: null }),
       };
       return consulta;
@@ -84,6 +84,17 @@ describe('detect-new-device', () => {
     await entrar();
     expect(gravadas('device_login_notifications')[0].valores).toMatchObject({ event_type: 'new_device', channel: null });
     expect(gravadas('notifications')).toHaveLength(0);
+  });
+
+  it('aparelho revogado que volta: tira a marca, registra o evento e avisa', async () => {
+    banco.linhas.user_known_devices = { id: 'disp-1', is_trusted: true, is_revoked: true, login_count: 3 };
+    await entrar();
+    expect(gravadas('user_known_devices')).toHaveLength(1);
+    expect(gravadas('user_known_devices')[0]).toMatchObject({
+      op: 'update', valores: { is_revoked: false, revoked_at: null, is_trusted: false, login_count: 4 },
+    });
+    expect(gravadas('device_login_notifications')[0].valores).toMatchObject({ event_type: 'revoked_device_attempt' });
+    expect(gravadas('notifications')[0].valores).toMatchObject({ title: 'Dispositivo revogado voltou a entrar' });
   });
 
   it('aparelho conhecido: atualiza o último acesso e a contagem, sem aviso', async () => {
