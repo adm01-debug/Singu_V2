@@ -50,6 +50,12 @@ const CODIGOS_DE_REGRA = new Set(['22023', '55000', 'P0002']);
 // O próprio Postgres usa os mesmos códigos, em inglês; `snake_case` no começo é código interno.
 const TEXTO_INTERNO = /(^[a-z0-9]+_[a-z0-9_]+\b)|(\b(cannot|invalid|unrecognized|returned|must|is|not|value)\b)/;
 
+// Recusa de permissão escrita por nós ("Só o gestor...", "entre com o segundo fator") explica o que fazer. A do Postgres e a das
+// funções internas vêm em inglês e ficam com o texto genérico.
+const EM_PORTUGUES = /[áéíóúâêôãõç]|\b(para|quem|este|esta|gestor|administrador)\b/i;
+const recusaNossa = (message: string): boolean =>
+  EM_PORTUGUES.test(message) && !TEXTO_INTERNO.test(message) && !TECHNICAL_PATTERNS.some((p) => p.test(message));
+
 const DEFAULT_FALLBACK = 'Ocorreu um erro inesperado. Tente novamente.';
 
 /**
@@ -96,6 +102,8 @@ export function parseApiError(e: unknown, fallback = DEFAULT_FALLBACK): string {
   } else if (typeof e === 'string') {
     message = e;
   }
+
+  if (code === '42501' && recusaNossa(message)) return message;
 
   // Prefer mapped Postgres error codes
   if (code && POSTGRES_CODE_MAP[code]) return POSTGRES_CODE_MAP[code];
