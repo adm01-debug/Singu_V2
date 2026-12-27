@@ -94,7 +94,7 @@ BEGIN
   PERFORM public.eventos_publicar('lead.atribuido', 'singu',
     jsonb_strip_nulls(jsonb_build_object(
       'atribuicao_id', e.atribuicao_id, 'atribuido_em', public.fn_instante_iso(e.distribuido_em),
-      'criterio', CASE WHEN p_aceito THEN 'repasse' WHEN e.criterio = 'gestor' THEN 'coordenador' ELSE 'carteira' END,
+      'criterio', CASE WHEN p_repasse_id IS NOT NULL THEN 'repasse' WHEN e.criterio = 'gestor' THEN 'coordenador' ELSE 'carteira' END,
       'prazo_em', public.fn_instante_iso(e.prazo_em), 'atribuicao_anterior_id', e.atribuicao_anterior_id,
       'empresa_nome', nullif(btrim(coalesce((SELECT c.nome_crm FROM public.companies c WHERE c.id = l.company_id), l.empresa_nome)), ''),
       'repasse_id', p_repasse_id, 'repasse_aceito', p_aceito)),

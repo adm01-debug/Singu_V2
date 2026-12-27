@@ -147,7 +147,7 @@ BEGIN
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev) IS NULL THEN RAISE EXCEPTION 'repasse repetido ficou pendente'; END IF;
   -- 6b. quem passou já não é o dono: recusa, e a resposta traz o dono que vale, com chave própria
   PERFORM pg_temp.repassa(l2, 'rep-2', 'dp-s', 'dp-1');
-  PERFORM pg_temp.confere('repasse recusado', l2, ARRAY['atribuido:carteira:dp-s', 'atribuido:repasse:dp-2:aceito=true', 'atribuido:coordenador:dp-2:aceito=false']);
+  PERFORM pg_temp.confere('repasse recusado', l2, ARRAY['atribuido:carteira:dp-s', 'atribuido:repasse:dp-2:aceito=true', 'atribuido:repasse:dp-2:aceito=false']);
   IF (SELECT owner_id FROM public.leads WHERE id = l2) IS DISTINCT FROM c2
      OR NOT EXISTS (SELECT 1 FROM public.evento_publicacao_falha WHERE tipo = 'lead.atribuido' AND chave_negocio LIKE 'lead:' || l2 || ':atribuicao:%:repasse:rep-2')
      OR NOT EXISTS (SELECT 1 FROM public.lead_repasses WHERE repasse_id = 'rep-2' AND NOT aceito AND motivo = 'nao_e_o_dono' AND respondido_em IS NOT NULL) THEN RAISE EXCEPTION 'recusa sem resposta'; END IF;
