@@ -76,8 +76,7 @@ CREATE POLICY lead_entradas_servico ON public.lead_entradas FOR ALL TO service_r
 -- O gestor lê todos os leads (regras.md §2). Sem gestor nomeado, quem exerce é o administrador (DD-33).
 DROP POLICY IF EXISTS leads_gestor_select ON public.leads;
 CREATE POLICY leads_gestor_select ON public.leads FOR SELECT TO authenticated
-  USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))
-      OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)));
+  USING ((SELECT public.fn_eh_gestor_ou_admin()));
 
 -- O id do vendedor no Departamento Pessoal, dono do cadastro de pessoas. Vazio até a carga de lá.
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS dp_colaborador_id text;
@@ -306,13 +305,13 @@ BEGIN
     LEFT JOIN public.contacts f ON f.id = c.duplicate_of AND f.deleted_at IS NULL
     CROSS JOIN LATERAL (SELECT CASE WHEN c.deleted_at IS NULL THEN c.id ELSE f.id END AS id) x
    WHERE lower(m.email::text) = v_email AND x.id IS NOT NULL;
-  SELECT coalesce(array_agg(DISTINCT x.id), '{}') INTO v_por_tel
+  -- número igual vence; sem ele, vale o mesmo número com ou sem o nono dígito
+  SELECT coalesce(array_agg(DISTINCT x.id) FILTER (WHERE t.numero_normalizado IN (v_tel, '55' || v_tel)), array_agg(DISTINCT x.id), '{}') INTO v_por_tel
     FROM public.contact_phones t JOIN public.contacts c ON c.id = t.contact_id
     LEFT JOIN public.contacts f ON f.id = c.duplicate_of AND f.deleted_at IS NULL
     CROSS JOIN LATERAL (SELECT CASE WHEN c.deleted_at IS NULL THEN c.id ELSE f.id END AS id) x
    WHERE x.id IS NOT NULL
      AND (t.numero_normalizado IN (v_tel, '55' || v_tel)
-          -- com ou sem o nono dígito
           OR public.whatsapp_phone_key(t.numero_normalizado::text) = public.whatsapp_phone_key(v_tel));
 
   IF v_contato IS NULL THEN
@@ -395,7 +394,21 @@ BEGIN
   END IF;
 
   SELECT * INTO v_dono FROM public.fn_lead_vendedor(CASE WHEN NOT v_novo THEN v_contato END, v_empresa);
-  IF v_repetido AND v_dono.vendedor IS NULL AND v_dono.motivo = 'sem_vendedor' THEN v_dono.motivo := 'cadastro_repetido'; END IF;
+  IF v_repetido AND v_dono.motivo = 'sem_vendedor' THEN
+    -- Mesmo sem saber qual cadastro é, se só um vendedor atende esses cadastros, o cliente é dele.
+    SELECT array_agg(DISTINCT v.vendedor) INTO v_dois FROM public.contacts c, public.fn_lead_vendedor(c.id, c.company_id) v
+     WHERE c.id = ANY (v_todos) AND v.vendedor IS NOT NULL;
+    IF cardinality(v_dois) = 1 THEN
+      SELECT v.* INTO v_dono FROM public.contacts c, public.fn_lead_vendedor(c.id, c.company_id) v
+       WHERE c.id = ANY (v_todos) AND v.vendedor IS NOT NULL ORDER BY v.criterio LIMIT 1;
+    ELSE
+      v_dono.motivo := 'cadastro_repetido';
+    END IF;
+  END IF;
+  -- O cadastro que nasceu agora já nasce do vendedor, para ele poder completar.
+  IF v_novo AND v_dono.vendedor IS NOT NULL THEN
+    UPDATE public.contacts SET user_id = v_dono.vendedor WHERE id = v_contato;
+  END IF;
 
   SELECT p.id, s.id INTO v_funil, v_etapa
     FROM public.pipelines p JOIN public.pipeline_stages s ON s.pipeline_id = p.id AND s.is_initial
@@ -416,7 +429,7 @@ BEGIN
     achado_por, divergencias, criterio, vendedor_nome, na_fila_desde, motivo_fila, distribuido_em, prazo_em)
   VALUES (v_lead, v_sistema, v_captado, v_canal,
     coalesce(nullif(d->>'captado_em', '')::timestamptz, p_evento.ocorrido_em, now()), p_evento.evento_id,
-    left(nullif(btrim(d->>'cidade'), ''), 120), left(nullif(btrim(d->>'uf'), ''), 2), (d->>'aceita_contato')::boolean,
+    left(nullif(btrim(d->>'cidade'), ''), 120), CASE WHEN d->>'uf' ~ '^[A-Za-z]{2}$' THEN upper(d->>'uf') END, (d->>'aceita_contato')::boolean,
     v_achado, v_diverge, v_dono.criterio, v_dono.nome,
     CASE WHEN v_dono.vendedor IS NULL THEN now() END, v_dono.motivo,
     CASE WHEN v_dono.vendedor IS NOT NULL THEN now() END, public.fn_prazo_horas_uteis(now(), 1));
@@ -546,8 +559,7 @@ STABLE
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
 BEGIN
-  IF auth.uid() IS NULL OR NOT (public.has_role_interno(auth.uid(), 'manager'::public.app_role)
-                                OR public.has_role_interno(auth.uid(), 'admin'::public.app_role)) THEN
+  IF public.fn_eh_gestor_ou_admin() IS NOT TRUE THEN
     RAISE EXCEPTION 'Só o gestor comercial distribui lead' USING ERRCODE = '42501';
   END IF;
 END;
@@ -679,23 +691,32 @@ CREATE TRIGGER trg_leads_acao_do_vendedor AFTER UPDATE OF status ON public.leads
   FOR EACH ROW WHEN (NEW.owner_id IS NOT NULL AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status IS DISTINCT FROM 'novo')
   EXECUTE FUNCTION public.fn_lead_acao_do_vendedor();
 
--- Pela tela, ninguém passa adiante o lead que entrou por aqui: só o gestor, pela função.
-CREATE OR REPLACE FUNCTION public.fn_leads_dono_so_pela_fila()
+-- Pela tela, quem atende não passa adiante nem arquiva o lead que entrou por aqui, e só o liga a contato que já enxerga
+-- (o lead entregue pelo gestor abre a leitura do contato: sem esta conferência, abriria a de qualquer um).
+CREATE OR REPLACE FUNCTION public.fn_leads_guarda_entrada()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
 BEGIN
-  IF current_user = 'authenticated' AND EXISTS (SELECT 1 FROM public.lead_entradas e WHERE e.lead_id = OLD.id) THEN
+  IF current_user <> 'authenticated' OR NOT EXISTS (SELECT 1 FROM public.lead_entradas e WHERE e.lead_id = OLD.id) THEN
+    RETURN NEW;
+  END IF;
+  IF NEW.owner_id IS DISTINCT FROM OLD.owner_id OR NEW.created_by_id IS DISTINCT FROM OLD.created_by_id THEN
     RAISE EXCEPTION 'A troca de vendedor deste lead é feita pelo gestor, na fila de leads' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.deleted_at IS DISTINCT FROM OLD.deleted_at THEN
+    RAISE EXCEPTION 'Lead não se apaga: marque como desqualificado, com o motivo' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.contact_id IS DISTINCT FROM OLD.contact_id AND NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = NEW.contact_id) THEN
+    RAISE EXCEPTION 'Contato não encontrado' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END;
 $fn$;
-DROP TRIGGER IF EXISTS trg_leads_dono_so_pela_fila ON public.leads;
-CREATE TRIGGER trg_leads_dono_so_pela_fila BEFORE UPDATE OF owner_id, created_by_id ON public.leads
-  FOR EACH ROW WHEN (NEW.owner_id IS DISTINCT FROM OLD.owner_id OR NEW.created_by_id IS DISTINCT FROM OLD.created_by_id)
-  EXECUTE FUNCTION public.fn_leads_dono_so_pela_fila();
+DROP TRIGGER IF EXISTS trg_leads_guarda_entrada ON public.leads;
+CREATE TRIGGER trg_leads_guarda_entrada BEFORE UPDATE OF owner_id, created_by_id, deleted_at, contact_id ON public.leads
+  FOR EACH ROW EXECUTE FUNCTION public.fn_leads_guarda_entrada();
 
 -- ── 5. prazos ──
 CREATE OR REPLACE FUNCTION public.leads_verificar_prazos()
@@ -804,7 +825,7 @@ BEGIN
   FOREACH f IN ARRAY ARRAY['fn_prazo_horas_uteis(timestamptz, numeric)', 'fn_leads_gestores()', 'fn_lead_avisar(uuid, uuid[], text, text)',
     'fn_lead_vendedor(uuid, uuid)', 'fn_lead_publicar(uuid)', 'fn_evento_inbox_aplicar_lead(public.evento_inbox)',
     'eventos_tratador_do_sistema(uuid)', 'fn_lead_voltar_para_fila(uuid, text)', 'fn_lead_exigir_gestor()',
-    'fn_lead_acao_do_vendedor()', 'fn_leads_dono_so_pela_fila()', 'leads_verificar_prazos()',
+    'fn_lead_acao_do_vendedor()', 'fn_leads_guarda_entrada()', 'leads_verificar_prazos()',
     'fn_leads_meus_contatos()', 'lead_vendedores()', 'lead_distribuir(uuid, uuid)', 'lead_triar(uuid, text, text)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);
@@ -819,7 +840,7 @@ RESET lock_timeout;
 -- DOWN MIGRATION (manual; os leads, contatos e entradas já gravados ficam):
 -- SELECT cron.unschedule('singu-leads-prazos');
 -- DROP TRIGGER IF EXISTS trg_leads_acao_do_vendedor ON public.leads;
--- DROP TRIGGER IF EXISTS trg_leads_dono_so_pela_fila ON public.leads;
+-- DROP TRIGGER IF EXISTS trg_leads_guarda_entrada ON public.leads;
 -- DROP POLICY IF EXISTS contacts_lead_distribuido_select ON public.contacts;
 -- DROP POLICY IF EXISTS leads_gestor_select ON public.leads;
 -- (recriar eventos_tratador_do_sistema e fn_evento_inbox_reprocessar a partir de 20261226190000: lead.captado volta a

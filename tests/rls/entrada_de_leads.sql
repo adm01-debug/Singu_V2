@@ -141,6 +141,14 @@ BEGIN
   l5 := pg_temp.chega('ped-5', '{"nome":"Caio Lead","email":"caio@lead.example.invalid","telefone":"20991110002"}');
   SELECT l.contact_id, e.motivo_fila, c.notes INTO r FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id JOIN public.contacts c ON c.id = l.contact_id WHERE l.id = l5;
   IF r.contact_id IN (ct_dup, ct_livre) OR r.motivo_fila <> 'cadastro_repetido' OR r.notes NOT LIKE '%decidir com qual juntar%' THEN RAISE EXCEPTION 'cadastro repetido: %', to_jsonb(r); END IF;
+  -- dois cadastros da mesma pessoa, os dois do vendedor A: é dele, com o cadastro novo para ele decidir
+  INSERT INTO public.contacts(user_id, company_id, first_name) VALUES (adm, co_a, 'Gil') RETURNING id INTO lb;
+  INSERT INTO public.contact_emails(contact_id, email) VALUES (lb, 'gil@lead.example.invalid');
+  INSERT INTO public.contacts(user_id, first_name) VALUES (va, 'Gil') RETURNING id INTO lb;
+  INSERT INTO public.contact_emails(contact_id, email) VALUES (lb, 'gil@lead.example.invalid');
+  lb := pg_temp.chega('ped-10', '{"nome":"Gil","email":"gil@lead.example.invalid"}');
+  SELECT l.owner_id, e.motivo_fila, c.user_id, c.notes INTO r FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id JOIN public.contacts c ON c.id = l.contact_id WHERE l.id = lb;
+  IF r.owner_id IS DISTINCT FROM va OR r.motivo_fila IS NOT NULL OR r.user_id <> va OR r.notes NOT LIKE '%decidir com qual juntar%' THEN RAISE EXCEPTION 'cadastros repetidos do mesmo vendedor: %', to_jsonb(r); END IF;
   -- 5b. o vendedor da carteira não tem acesso ao sistema: fila, com o nome dele
   l6 := pg_temp.chega('ped-6', '{"nome":"Dora Lead","email":"dora@lead.example.invalid"}');
   SELECT l.owner_id, e.motivo_fila, e.vendedor_nome INTO r FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id WHERE l.id = l6;
@@ -170,6 +178,7 @@ BEGIN
   -- o vendedor não passa adiante, não apaga e ninguém escreve a fila nem chama o tratador pela API
   IF pg_temp.tenta(va, format('UPDATE public.leads SET created_by_id = %L, owner_id = %L WHERE id = %L', va, vb, l1)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, format('DELETE FROM public.leads WHERE id = %L', l1)) IS DISTINCT FROM '23503'
+     OR pg_temp.tenta(va, format('UPDATE public.leads SET deleted_at = now() WHERE id = %L', l1)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(g, format('UPDATE public.lead_entradas SET prazo_em = NULL WHERE lead_id = %L', l2)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(adm, 'SELECT public.leads_verificar_prazos()') IS DISTINCT FROM '42501'
      OR pg_temp.tenta(adm, 'SELECT public.eventos_receber(gen_random_uuid(), ''lead.captado'', ''site'', now(), ''{}'', ''{}'')') IS DISTINCT FROM '42501'
@@ -185,6 +194,10 @@ BEGIN
      OR NOT EXISTS (SELECT 1 FROM public.lead_entradas WHERE lead_id = l2 AND criterio = 'gestor' AND distribuido_por = g AND na_fila_desde IS NULL AND triagem = 'cliente') THEN
     RAISE EXCEPTION 'lead distribuído não chegou ao vendedor';
   END IF;
+  -- trocar o contato do lead não serve de atalho para ler contato de outra carteira; para contato próprio, pode
+  IF pg_temp.tenta(vb, format('UPDATE public.leads SET contact_id = %L WHERE id = %L', ct_a, l2)) IS DISTINCT FROM '42501' OR pg_temp.ve(vb, 'contacts', ct_a)
+     OR pg_temp.tenta(vb, format('UPDATE public.leads SET contact_id = %L WHERE id = %L', ct_vend, l2)) IS NOT NULL THEN RAISE EXCEPTION 'troca de contato do lead'; END IF;
+  UPDATE public.leads SET contact_id = ct_livre WHERE id = l2;
   -- lead antigo, sem entrada, não abre o contato para quem é dono do lead
   INSERT INTO public.leads(pipeline_id, stage_id, owner_id, contact_id) SELECT pipeline_id, stage_id, va, ct_dup FROM public.leads WHERE id = l1 RETURNING id INTO lb;
   IF pg_temp.ve(va, 'contacts', ct_dup) THEN RAISE EXCEPTION 'lead antigo abriu contato de outra carteira'; END IF;
