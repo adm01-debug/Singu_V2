@@ -56,14 +56,11 @@ AS $function$
                     WHERE o.contact_id = p_contact_id
                        OR public.whatsapp_phone_key(o.phone_number) = (SELECT e.chave FROM escolhido e)
                        OR public.whatsapp_phone_key(o.phone) = (SELECT e.chave FROM escolhido e))
-        -- Revogacao so vale enquanto nao houver autorizacao mais nova do canal.
-        -- Desempate por id: no mesmo comando created_at empata e o granted ficaria invisivel.
-        OR EXISTS (SELECT 1 FROM (
-             SELECT DISTINCT ON (l.consent_type) l.status
-               FROM public.crm_consent_audit_logs l
-              WHERE l.contact_id = p_contact_id AND l.consent_type LIKE 'marketing%'
-              ORDER BY l.consent_type, l.created_at DESC, l.id DESC
-           ) u WHERE u.status = 'revoked')
+        OR EXISTS (SELECT 1 FROM public.crm_consent_audit_logs l
+                    WHERE l.contact_id = p_contact_id AND l.status = 'revoked' AND l.consent_type LIKE 'marketing%'
+                      AND NOT EXISTS (SELECT 1 FROM public.crm_consent_audit_logs g
+                                       WHERE g.contact_id = l.contact_id AND g.consent_type = l.consent_type
+                                         AND g.status = 'granted' AND g.created_at > l.created_at))
         OR EXISTS (SELECT 1 FROM public.contact_preferences pr
                     WHERE pr.contact_id = p_contact_id AND btrim(coalesce(pr.restrictions, '')) <> '') AS suprimido
   )
