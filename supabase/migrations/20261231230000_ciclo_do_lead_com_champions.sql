@@ -84,10 +84,14 @@ DECLARE
   l public.leads;
   e public.lead_entradas;
   v_dp text;
+  v_nome text;
+  v_email text;
 BEGIN
   SELECT * INTO e FROM public.lead_entradas WHERE lead_id = p_lead_id;
   SELECT * INTO l FROM public.leads WHERE id = p_lead_id;
-  SELECT u.dp_colaborador_id INTO v_dp FROM public.profiles p JOIN public.users u ON u.id = p.bitrix_user_id WHERE p.id = l.owner_id;
+  -- Nome e e-mail corporativo vão como retrato desta entrega: quem recebe não cria cadastro de vendedor com eles.
+  SELECT u.dp_colaborador_id, coalesce(nullif(btrim(p.full_name), ''), u.name), nullif(lower(btrim(p.email)), '') INTO v_dp, v_nome, v_email
+    FROM public.profiles p JOIN public.users u ON u.id = p.bitrix_user_id WHERE p.id = l.owner_id;
   IF e.atribuicao_id IS NULL OR v_dp IS NULL THEN
     RETURN false;
   END IF;
@@ -97,7 +101,7 @@ BEGIN
       'criterio', CASE WHEN p_repasse_id IS NOT NULL THEN 'repasse' WHEN e.criterio = 'gestor' THEN 'coordenador' ELSE 'carteira' END,
       'prazo_em', public.fn_instante_iso(e.prazo_em), 'atribuicao_anterior_id', e.atribuicao_anterior_id,
       'empresa_nome', nullif(btrim(coalesce((SELECT c.nome_crm FROM public.companies c WHERE c.id = l.company_id), l.empresa_nome)), ''),
-      'repasse_id', p_repasse_id, 'repasse_aceito', p_aceito)),
+      'vendedor_nome', v_nome, 'vendedor_email', v_email, 'repasse_id', p_repasse_id, 'repasse_aceito', p_aceito)),
     jsonb_strip_nulls(jsonb_build_object(
       'singu_lead_id', l.id, 'dp_colaborador_id', v_dp, 'singu_contato_id', l.contact_id, 'singu_empresa_id', l.company_id,
       'lead_captado_id', e.lead_captado_id)),
