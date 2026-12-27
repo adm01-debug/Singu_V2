@@ -62205,6 +62205,44 @@ export type Database = {
         Args: { _reason?: string; _rpc_name: string }
         Returns: string
       }
+      carteira_receita_cnpj_novo: {
+        Args: { p_customer_id: string }
+        Returns: {
+          cidade: string
+          cnpj: string
+          company_id: string
+          nome: string
+          por: string[]
+          vendedor: string
+        }[]
+      }
+      carteira_receita_decidir: {
+        Args: {
+          p_acao: string
+          p_customer_id: string
+          p_motivo: string
+          p_nova_empresa_id?: string
+        }
+        Returns: Json
+      }
+      carteira_receita_listar: {
+        Args: { p_limite?: number; p_offset?: number; p_pendentes?: boolean }
+        Returns: {
+          acao: string
+          acao_em: string
+          acao_motivo: string
+          cnpj: string
+          company_id: string
+          customer_id: string
+          nome: string
+          nova_empresa: string
+          nova_empresa_id: string
+          situacao: string
+          situacao_data: string
+          total: number
+          vendedor: string
+        }[]
+      }
       chave_pix_bloquear: {
         Args: { p_motivo: string; p_pix_id: string }
         Returns: undefined

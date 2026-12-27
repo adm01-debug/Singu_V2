@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { PesquisaExistenciaCard } from '@/components/carteira/PesquisaExistenciaCard';
 import { AlertasCarteiraCard } from '@/components/carteira/AlertasCarteiraCard';
 import { MinhaCarteiraTabela } from '@/components/carteira/MinhaCarteiraTabela';
+import { SituacaoReceitaCard } from '@/components/carteira/SituacaoReceitaCard';
 import { useRBAC } from '@/hooks/useRBAC';
 
 /** Carteira do vendedor: pesquisa de existência, alertas (saída e primeiro contato) e as 20 protegidas. */
@@ -25,6 +26,7 @@ export default function MinhaCarteira() {
         </div>
         <PesquisaExistenciaCard />
         <AlertasCarteiraCard visaoGestor={visaoGestor} />
+        <SituacaoReceitaCard visaoGestor={visaoGestor} />
         <MinhaCarteiraTabela />
       </div>
     </>

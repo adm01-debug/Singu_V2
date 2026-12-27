@@ -58,6 +58,9 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 | Assinatura | Validação |
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
+| `carteira_receita_listar(boolean, integer, integer)` | O vendedor vê os clientes dele que não estão ativos na Receita; gestor e admin veem todos |
+| `carteira_receita_cnpj_novo(uuid)` | Só o vendedor do cliente, gestor ou admin; empresas ativas parecidas, com o nome do vendedor |
+| `carteira_receita_decidir(uuid, text, text, uuid)` | Vendedor do cliente ou gestor, com motivo; tirar e devolver só gestor, ou admin com segundo fator |
 
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
