@@ -31166,6 +31166,54 @@ export type Database = {
         }
         Relationships: []
       }
+      lead_vinculo_revisao: {
+        Row: {
+          acao: string
+          campo: string | null
+          caso_id: string
+          contato_criado: boolean
+          desfeito_em: string | null
+          desfeito_por: string | null
+          feito_em: string
+          feito_por: string | null
+          id: string
+          lead_id: string | null
+          motivo: string | null
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          acao: string
+          campo?: string | null
+          caso_id: string
+          contato_criado?: boolean
+          desfeito_em?: string | null
+          desfeito_por?: string | null
+          feito_em?: string
+          feito_por?: string | null
+          id?: string
+          lead_id?: string | null
+          motivo?: string | null
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          acao?: string
+          campo?: string | null
+          caso_id?: string
+          contato_criado?: boolean
+          desfeito_em?: string | null
+          desfeito_por?: string | null
+          feito_em?: string
+          feito_por?: string | null
+          id?: string
+          lead_id?: string | null
+          motivo?: string | null
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           bitrix_lead_id: number | null
@@ -68946,6 +68994,26 @@ export type Database = {
       }
       restore_company: { Args: { p_company_id: string }; Returns: Json }
       restore_contact: { Args: { p_contact_id: string }; Returns: Json }
+      revisao_lead_candidatos: {
+        Args: { p_caso_id: string }
+        Returns: {
+          detalhe: string
+          id: string
+          nome: string
+          por: string[]
+          total: number
+          vendedor: string
+        }[]
+      }
+      revisao_lead_desfazer: { Args: { p_caso_id: string }; Returns: Json }
+      revisao_lead_nenhum: {
+        Args: { p_caso_id: string; p_motivo: string }
+        Returns: Json
+      }
+      revisao_lead_vincular: {
+        Args: { p_caso_id: string; p_escolha: string; p_motivo?: string }
+        Returns: Json
+      }
       rodizio_aplicar_onda: {
         Args: { p_executado_por_id?: number; p_modo: string; p_onda: number }
         Returns: Json
