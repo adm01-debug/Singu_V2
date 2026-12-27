@@ -62,6 +62,17 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
 
+### Entrada de leads — atualização de 2026-12-27
+
+A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `lead_distribuir(uuid, uuid)` | Só gestor e admin; só lead da fila; só vendedor ativo; cliente da carteira não troca de vendedor aqui |
+| `lead_triar(uuid, text, text)` | Só gestor e admin; só lead sem vendedor; descartar exige motivo |
+| `lead_vendedores()` | Só gestor e admin; id e nome de vendedor ativo |
+| `fn_leads_meus_contatos()` | Helper de RLS: só os contatos dos leads entregues ao próprio chamador |
+
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
 A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem
