@@ -8,6 +8,9 @@
 --   6. anon e usuário logado não executam as funções; só o service_role; a função de destino é interna;
 --   7. a busca devolve só as empresas ativas do escopo, com nome, uma linha por empresa, e a contagem bate com ela;
 --   8. quem pediu para sair (no site, por SMS ou com PARAR), tem restrição ou só tem celular pessoal não sai como apto;
+--      8a sair do e-mail não bloqueia o WhatsApp; revogar dados pessoais bloqueia tudo;
+--      8b o pedido segue o número: outro cadastro, telefone de fornecedor, número que já saiu da ficha;
+--      8c só autorização do WhatsApp mais nova e com origem reabre; no empate de horário o pedido vence;
 --   9. carteira arquivada e empresa reprovada pela IC ficam fora; marcador nulo não vira apto;
 --  10. páginas com nomes iguais não pulam nem repetem empresa;
 --  11. o destino sai em +55 com nono dígito.
@@ -145,7 +148,13 @@ SELECT pg_temp.criar('livre', '14991000001'), pg_temp.criar('saiu_contato', '149
        pg_temp.criar('sem_fone', NULL), pg_temp.criar('sem_nove', '1481000010'), pg_temp.criar('igual1', '14991000011', 'Prova Mx Igual'),
        pg_temp.criar('igual2', '14991000012', 'Prova Mx Igual'), pg_temp.criar('igual3', '14991000013', 'Prova Mx Igual'),
        pg_temp.criar('site_pediu', '14991000014'), pg_temp.criar('site_a_confirmar', '14991000015'),
-       pg_temp.criar('disse_parar', '14991000016'), pg_temp.criar('voltou_atras', '14991000017');
+       pg_temp.criar('disse_parar', '14991000016'), pg_temp.criar('voltou_atras', '14991000017'), pg_temp.criar('empatou', '14991000018'),
+       pg_temp.criar('parou', '14991000019'), pg_temp.criar('mesmo_numero', '1491000019'), pg_temp.criar('fone_empresa', NULL),
+       pg_temp.criar('fone_empresa_livre', NULL), pg_temp.criar('trocou_numero', '14991000022'), pg_temp.criar('telefone_antigo', '14991000021'),
+       pg_temp.criar('saiu_email', '14991000023'), pg_temp.criar('revogou_dados', '14991000024'), pg_temp.criar('dados_de_novo', '14991000025'),
+       pg_temp.criar('site_autorizou', '14991000026'), pg_temp.criar('site_so_email', '14991000027'), pg_temp.criar('sem_origem', '14991000028'),
+       pg_temp.criar('sms_autorizou', '14991000029'), pg_temp.criar('gravacao', '14991000031'), pg_temp.criar('parou_antes', '14991000032'),
+       pg_temp.criar('numero_autorizado', '14991000032');
 
 DO $casos$
 DECLARE d uuid := (SELECT user_id FROM public.contacts WHERE id = (SELECT v FROM mx WHERE k = 'minha_contato'));
@@ -160,7 +169,28 @@ BEGIN
     (d, (SELECT v FROM mx WHERE k = 'disse_parar_contato'), 'marketing_whatsapp', 'granted', 'prova', now() - interval '2 days'),
     (d, (SELECT v FROM mx WHERE k = 'disse_parar_contato'), 'marketing_whatsapp', 'revoked', 'prova', now() - interval '1 day'),
     (d, (SELECT v FROM mx WHERE k = 'voltou_atras_contato'), 'marketing_whatsapp', 'revoked', 'prova', now() - interval '2 days'),
-    (d, (SELECT v FROM mx WHERE k = 'voltou_atras_contato'), 'marketing_whatsapp', 'granted', 'prova', now() - interval '1 day');
+    (d, (SELECT v FROM mx WHERE k = 'voltou_atras_contato'), 'marketing_whatsapp', 'granted', 'prova', now() - interval '1 day'),
+    (d, (SELECT v FROM mx WHERE k = 'empatou_contato'), 'marketing_whatsapp', 'revoked', 'prova', now()),
+    (d, (SELECT v FROM mx WHERE k = 'empatou_contato'), 'marketing_whatsapp', 'granted', 'prova', now());
+  -- 8a a 8c: dias atrás de cada evento; o mais novo é o que está mais perto de hoje.
+  INSERT INTO public.crm_consent_audit_logs(user_id, contact_id, consent_type, status, source, created_at, metadata)
+  SELECT d, mx.v, t.tipo, t.st, t.origem, now() - t.dias * interval '1 day', t.meta::jsonb
+    FROM (VALUES ('parou', 'marketing_whatsapp', 'revoked', 'whatsapp_optout', 2, '{}'), ('fone_empresa', 'marketing_whatsapp', 'granted', 'prova', 1, '{}'),
+                 ('trocou_numero', 'marketing_whatsapp', 'revoked', 'whatsapp_optout', 2, '{"telefone": "5514991000021"}'),
+                 ('saiu_email', 'marketing_email', 'revoked', 'prova', 1, '{}'), ('gravacao', 'gravacao_ligacao', 'revoked', 'prova', 1, '{}'),
+                 ('revogou_dados', 'dados_pessoais', 'revoked', 'prova', 2, '{}'), ('revogou_dados', 'marketing_whatsapp', 'granted', 'prova', 1, '{}'),
+                 ('dados_de_novo', 'dados_pessoais', 'revoked', 'prova', 2, '{}'), ('dados_de_novo', 'dados_pessoais', 'granted', 'prova', 1, '{}'),
+                 ('site_autorizou', 'marketing_whatsapp', 'granted', 'prova', 1, '{}'), ('site_so_email', 'marketing_email', 'granted', 'prova', 1, '{}'),
+                 ('sem_origem', 'marketing_whatsapp', 'revoked', 'prova', 2, '{}'), ('sem_origem', 'marketing_whatsapp', 'granted', NULL, 1, '{}'),
+                 ('sms_autorizou', 'marketing_whatsapp', 'granted', 'prova', 1, '{}'),
+                 ('parou_antes', 'marketing_whatsapp', 'revoked', 'prova', 2, '{}'), ('numero_autorizado', 'marketing_whatsapp', 'granted', 'prova', 1, '{}')
+         ) t(k, tipo, st, origem, dias, meta) JOIN mx ON mx.k = t.k || '_contato';
+  INSERT INTO public.contato_nao_contatar(contact_id, origem, referencia, pedido_em, situacao)
+  SELECT v, 'prova', k, now() - interval '2 days', 'valendo' FROM mx WHERE k IN ('site_autorizou_contato', 'site_so_email_contato');
+  INSERT INTO public.sms_opt_outs(user_id, phone_number, opted_out_at) VALUES (d, '+5514991000029', now() - interval '2 days');
+  UPDATE public.companies SET is_supplier = true WHERE id IN (SELECT v FROM mx WHERE k IN ('fone_empresa', 'fone_empresa_livre'));
+  INSERT INTO public.company_phones(company_id, numero, numero_normalizado, is_primary, is_whatsapp)
+  SELECT v, f, f, true, true FROM mx JOIN (VALUES ('fone_empresa', '14991000019'), ('fone_empresa_livre', '14991000030')) t(c, f) ON t.c = mx.k;
   INSERT INTO public.contact_preferences(user_id, contact_id, restrictions) VALUES (d, (SELECT v FROM mx WHERE k = 'restricao_contato'), 'Não contatar');
   UPDATE public.contact_phones SET phone_type = 'celular_pessoal' WHERE contact_id = (SELECT v FROM mx WHERE k = 'pessoal_contato');
   UPDATE public.contacts SET whatsapp = '14991000006' WHERE id = (SELECT v FROM mx WHERE k = 'pessoal_contato');
@@ -172,6 +202,10 @@ END $casos$;
 
 SELECT pg_temp.esperar('8 pedido ainda não confirmado', 'site_a_confirmar', ARRAY['customers_own'], 'um@mx.example.invalid', 'apto', true);
 SELECT pg_temp.esperar('8 autorizou de novo', 'voltou_atras', ARRAY['customers_own'], 'um@mx.example.invalid', 'apto', true);
+SELECT pg_temp.esperar('8 ' || caso, k, ARRAY['customers_own'], 'um@mx.example.invalid', 'apto', true) FROM (VALUES
+  ('a saiu só do e-mail', 'saiu_email'), ('a gravação de ligação não é comercial', 'gravacao'), ('b telefone de fornecedor sem pedido', 'fone_empresa_livre'),
+  ('c dados pessoais autorizados de novo', 'dados_de_novo'), ('c pediu no site e depois autorizou o WhatsApp', 'site_autorizou'),
+  ('c saiu por SMS e depois autorizou o WhatsApp', 'sms_autorizou'), ('c quem recebe autorizou depois', 'numero_autorizado')) t(caso, k);
 SELECT pg_temp.esperar('8 livre', 'livre', ARRAY['customers_own'], 'um@mx.example.invalid', 'apto', true);
 CREATE FUNCTION pg_temp.sem_destino(caso text, k text, p text[], email text, elegib text) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE r record; e uuid := (SELECT v FROM mx WHERE mx.k = sem_destino.k);
@@ -183,7 +217,9 @@ BEGIN
   IF r.elegibilidade IS DISTINCT FROM elegib OR r.destino_e164 IS NOT NULL THEN RAISE EXCEPTION '%: esperava % sem número, veio %', caso, elegib, to_jsonb(r); END IF;
 END $$;
 SELECT pg_temp.sem_destino('8 ' || k, k, ARRAY['customers_own'], 'um@mx.example.invalid', el) FROM (VALUES
-  ('site_pediu', 'suprimido'), ('disse_parar', 'suprimido'), ('saiu_contato', 'suprimido'), ('saiu_numero', 'suprimido'), ('saiu_legado', 'suprimido'), ('restricao', 'suprimido'),
+  ('site_pediu', 'suprimido'), ('disse_parar', 'suprimido'), ('empatou', 'suprimido'), ('saiu_contato', 'suprimido'), ('saiu_numero', 'suprimido'), ('saiu_legado', 'suprimido'), ('restricao', 'suprimido'),
+  ('parou', 'suprimido'), ('mesmo_numero', 'suprimido'), ('fone_empresa', 'suprimido'), ('trocou_numero', 'suprimido'), ('telefone_antigo', 'suprimido'),
+  ('revogou_dados', 'suprimido'), ('site_so_email', 'suprimido'), ('sem_origem', 'suprimido'), ('parou_antes', 'suprimido'),
   ('pessoal', 'destino_invalido'), ('sem_fone', 'destino_invalido')) t(k, el);
 SELECT pg_temp.sem_destino('8 admin também não envia', 'saiu_numero', ARRAY['admin'], NULL, 'suprimido');
 SELECT pg_temp.sem_destino('9 carteira arquivada', 'arquivada', ARRAY['customers_own'], 'um@mx.example.invalid', 'fora_do_escopo');
@@ -200,7 +236,7 @@ BEGIN
   SELECT count(*) AS linhas, count(DISTINCT f.company_id) AS empresas, string_agg(f.company_name, ',') AS nomes INTO r
     FROM public.multiplix_search_audience(p_scope_permissions => p, p_scope_vendedor_email => um, p_page_size => 200000) f;
   n := public.multiplix_count_audience(p_scope_permissions => p, p_scope_vendedor_email => um);
-  IF r.linhas <> 17 OR r.empresas <> 17 OR n <> 17 THEN RAISE EXCEPTION '7 uma linha por empresa: esperava 17, busca % (% empresas), contagem %', r.linhas, r.empresas, n; END IF;
+  IF r.linhas <> 34 OR r.empresas <> 34 OR n <> 34 THEN RAISE EXCEPTION '7 uma linha por empresa: esperava 34, busca % (% empresas), contagem %', r.linhas, r.empresas, n; END IF;
   IF r.nomes ~ 'arquivada|reprovada' THEN RAISE EXCEPTION '9 público com carteira arquivada ou reprovada: %', r.nomes; END IF;
 
   FOR r IN SELECT uf FROM (VALUES ('SP'), ('RJ')) t(uf) LOOP
@@ -210,15 +246,16 @@ BEGIN
     END IF;
   END LOOP;
 
-  FOR i IN 0..16 LOOP
+  FOR i IN 0..33 LOOP
     paginas := paginas || ARRAY(SELECT f.company_id FROM public.multiplix_search_audience(p_scope_permissions => p, p_scope_vendedor_email => um, p_page => i, p_page_size => 1) f);
   END LOOP;
-  IF (SELECT count(DISTINCT x) FROM unnest(paginas) x) <> 17 THEN RAISE EXCEPTION '10 páginas de 1 pularam ou repetiram empresa: %', paginas; END IF;
+  IF (SELECT count(DISTINCT x) FROM unnest(paginas) x) <> 34 THEN RAISE EXCEPTION '10 páginas de 1 pularam ou repetiram empresa: %', paginas; END IF;
   IF ARRAY(SELECT f.company_id FROM public.multiplix_search_audience(p_scope_permissions => p, p_scope_vendedor_email => um) f WHERE f.company_name = 'Prova Mx Igual')
      IS DISTINCT FROM ARRAY(SELECT v FROM mx WHERE k LIKE 'igual_' ORDER BY v) THEN RAISE EXCEPTION '10 nomes iguais sem ordem fixa pelo id'; END IF;
 
   FOR r IN SELECT mx.k, f.destino_e164, f.destino_origem FROM public.multiplix_search_audience(p_scope_permissions => p, p_scope_vendedor_email => um) f JOIN mx ON mx.v = f.company_id LOOP
-    IF r.k IN ('site_pediu', 'disse_parar', 'saiu_contato', 'saiu_numero', 'saiu_legado', 'restricao', 'pessoal', 'sem_fone') AND (r.destino_e164 IS NOT NULL OR r.destino_origem <> 'sem_destino') THEN
+    IF r.k IN ('site_pediu', 'disse_parar', 'empatou', 'saiu_contato', 'saiu_numero', 'saiu_legado', 'restricao', 'pessoal', 'sem_fone', 'parou', 'mesmo_numero',
+               'fone_empresa', 'trocou_numero', 'telefone_antigo', 'revogou_dados', 'site_so_email', 'sem_origem', 'parou_antes') AND (r.destino_e164 IS NOT NULL OR r.destino_origem <> 'sem_destino') THEN
       RAISE EXCEPTION '8 a busca mostra número de %: %', r.k, to_jsonb(r);
     END IF;
     IF r.k = 'sem_nove' AND r.destino_e164 IS DISTINCT FROM '+5514981000010' OR r.k = 'livre' AND r.destino_e164 IS DISTINCT FROM '+5514991000001' THEN

@@ -6,12 +6,16 @@
 -- 2. Uma linha por empresa: endereço principal repetido multiplicava a empresa na busca e na contagem. O filtro de UF
 --    aceita qualquer endereço principal, como já faz multiplix_list_ufs. Nome igual desempata pelo id, para a página
 --    seguinte não pular nem repetir empresa.
--- 3. Quem não pode receber sai como 'suprimido': pediu para sair (fn_contato_nao_contatar, da 20261231220000, que por
---    isso entra antes desta; sms_opt_outs, pelo contato ou pelo número, com ou sem DDI e nono dígito; ou consentimento
---    de marketing revogado e não refeito, onde ficam o descadastro de campanha e o "PARAR" do WhatsApp) ou tem
---    restrição escrita nas preferências, que um envio em massa não tem como respeitar. Celular pessoal e telefone
---    marcado como inválido nunca são destino. O Zapp ainda não conhece 'suprimido' e, por contrato, trata valor
---    desconhecido como fora do escopo: não envia.
+-- 3. Quem não pode receber sai como 'suprimido': pediu para sair ou tem restrição escrita nas preferências, que um
+--    envio em massa não tem como respeitar. Celular pessoal e telefone marcado como inválido nunca são destino. O Zapp
+--    ainda não conhece 'suprimido' e, por contrato, trata valor desconhecido como fora do escopo: não envia.
+--    Pedido de saída, regra de 27/12/2026 (este público é só de WhatsApp comercial; pedido em andamento não passa aqui):
+--    a) bloqueiam: pedido no site (fn_contato_nao_contatar, da 20261231220000, que por isso entra antes desta), "PARAR" ou
+--       revogação do WhatsApp, saída por SMS e revogação de "Tratamento de dados pessoais". Sair do e-mail não bloqueia;
+--    b) o pedido vale para a pessoa e para o número: bloqueia também o mesmo número em outro cadastro, em telefone de
+--       fornecedor ou no principal da empresa, com ou sem DDI e nono dígito;
+--    c) só autorização do WhatsApp mais nova que o pedido, com origem, reabre. No empate de horário o pedido vence: o id é
+--       sorteado e não diz qual veio depois. Dados pessoais só reabrem com nova autorização de dados pessoais.
 -- 4. Ficam fora do público: empresa reprovada pela Inteligência Comercial e carteira arquivada.
 -- 5. Fora do escopo ou inativa sai só com company_id e elegibilidade. Empresa de fora não diz se está inativa e, se foi
 --    pedida pelo contato, nem o company_id volta. Marcador nulo conta como falso, nunca como apto.
@@ -19,6 +23,14 @@
 -- Parâmetros, colunas devolvidas, dono e permissões das três funções não mudam: só o service_role executa. O destino
 -- fica numa função interna, igual para a busca e para os destinatários, e sai no formato +55 com nono dígito.
 -- O espelho do Zapp (_foreign/singu) precisa receber os corpos novos.
+
+-- Pedido de saída procurado pelo número: sem estes índices, resolver 1.000 destinatários passa do limite de 8 s.
+SET LOCAL lock_timeout = '5s';
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_contact_id ON public.sms_opt_outs (contact_id);
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_chave_phone_number ON public.sms_opt_outs (public.whatsapp_phone_key(phone_number));
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_chave_phone ON public.sms_opt_outs (public.whatsapp_phone_key(phone));
+CREATE INDEX IF NOT EXISTS idx_crm_consent_revogado_telefone ON public.crm_consent_audit_logs (public.whatsapp_phone_key(metadata->>'telefone'))
+  WHERE status = 'revoked';
 
 CREATE OR REPLACE FUNCTION public.multiplix_destino(p_contact_id uuid, p_company_id uuid, p_usa_telefone_da_empresa boolean)
  RETURNS TABLE(destino_e164 text, destino_origem text, suprimido boolean)
@@ -50,17 +62,42 @@ AS $function$
      ORDER BY t.ordem, t.is_primary DESC NULLS LAST, t.id
      LIMIT 1
   ),
+  -- O contato e quem mais tem o mesmo número: todo número de contato fica em contact_phones.
+  envolvido AS (
+    SELECT p_contact_id AS contact_id WHERE p_contact_id IS NOT NULL
+    UNION
+    SELECT cp.contact_id FROM escolhido e JOIN public.contact_phones cp ON public.whatsapp_phone_key(cp.numero_normalizado::text) = e.chave
+  ),
+  -- Cada pedido de saída: de quem, quando e qual autorização o desfaz. Sem data conhecida, nada o desfaz.
+  saida AS (
+    SELECT v.contact_id, 'marketing_whatsapp' AS reabre,
+           (SELECT max(greatest(n.pedido_em, n.decidido_em)) FROM public.contato_nao_contatar n
+             WHERE n.contact_id = v.contact_id AND n.situacao = 'valendo') AS em
+      FROM envolvido v WHERE coalesce(public.fn_contato_nao_contatar(v.contact_id), false)
+    UNION ALL
+    SELECT l.contact_id, CASE WHEN l.consent_type = 'dados_pessoais' THEN 'dados_pessoais' ELSE 'marketing_whatsapp' END, l.created_at
+      FROM envolvido v JOIN public.crm_consent_audit_logs l ON l.contact_id = v.contact_id
+     WHERE l.status = 'revoked' AND (l.consent_type = 'dados_pessoais' OR (l.consent_type LIKE 'marketing%' AND l.consent_type <> 'marketing_email'))
+    UNION ALL   -- "PARAR" enviado deste número por quem já não o tem no cadastro
+    SELECT l.contact_id, 'marketing_whatsapp', l.created_at
+      FROM escolhido e JOIN public.crm_consent_audit_logs l ON public.whatsapp_phone_key(l.metadata->>'telefone') = e.chave
+     WHERE l.status = 'revoked' AND l.consent_type = 'marketing_whatsapp'
+    UNION ALL
+    SELECT o.contact_id, 'marketing_whatsapp', o.opted_out_at FROM envolvido v JOIN public.sms_opt_outs o ON o.contact_id = v.contact_id
+    UNION ALL
+    SELECT o.contact_id, 'marketing_whatsapp', o.opted_out_at FROM escolhido e JOIN public.sms_opt_outs o ON public.whatsapp_phone_key(o.phone_number) = e.chave
+    UNION ALL
+    SELECT o.contact_id, 'marketing_whatsapp', o.opted_out_at FROM escolhido e JOIN public.sms_opt_outs o ON public.whatsapp_phone_key(o.phone) = e.chave
+  ),
   bloqueio AS (
-    SELECT coalesce(public.fn_contato_nao_contatar(p_contact_id), false)
-        OR EXISTS (SELECT 1 FROM public.sms_opt_outs o
-                    WHERE o.contact_id = p_contact_id
-                       OR public.whatsapp_phone_key(o.phone_number) = (SELECT e.chave FROM escolhido e)
-                       OR public.whatsapp_phone_key(o.phone) = (SELECT e.chave FROM escolhido e))
-        OR EXISTS (SELECT 1 FROM public.crm_consent_audit_logs l
-                    WHERE l.contact_id = p_contact_id AND l.status = 'revoked' AND l.consent_type LIKE 'marketing%'
-                      AND NOT EXISTS (SELECT 1 FROM public.crm_consent_audit_logs g
-                                       WHERE g.contact_id = l.contact_id AND g.consent_type = l.consent_type
-                                         AND g.status = 'granted' AND g.created_at > l.created_at))
+    -- Desfaz o pedido a autorização de quem pediu ou, se o número é da própria pessoa, a do contato que vai receber.
+    SELECT EXISTS (
+             SELECT 1 FROM saida s LEFT JOIN escolhido e ON true
+              WHERE NOT EXISTS (
+                      SELECT 1 FROM public.crm_consent_audit_logs g
+                       WHERE (g.contact_id = s.contact_id OR (g.contact_id = p_contact_id AND e.origem = 'contato_pessoa'))
+                         AND g.consent_type = s.reabre AND g.status = 'granted' AND g.created_at > s.em
+                         AND btrim(coalesce(g.source, '')) <> ''))
         OR EXISTS (SELECT 1 FROM public.contact_preferences pr
                     WHERE pr.contact_id = p_contact_id AND btrim(coalesce(pr.restrictions, '')) <> '') AS suprimido
   )
@@ -549,3 +586,5 @@ $function$;
 -- END;
 -- $function$;
 -- DROP FUNCTION IF EXISTS public.multiplix_destino(uuid, uuid, boolean);
+-- DROP INDEX IF EXISTS public.idx_sms_opt_outs_contact_id, public.idx_sms_opt_outs_chave_phone_number,
+--   public.idx_sms_opt_outs_chave_phone, public.idx_crm_consent_revogado_telefone;
