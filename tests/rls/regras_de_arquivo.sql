@@ -57,6 +57,12 @@ BEGIN
   IF pg_temp.como(b, 'SELECT count(*)::text FROM zapp_history.admin_grants') <> '1' OR pg_temp.como(a, 'SELECT count(*)::text FROM zapp_history.admin_grants') <> '0' THEN
     RAISE EXCEPTION 'cada um lê só a própria concessão'; END IF;
 
+  -- encerrada: a linha fica e não vale mais, nem na mídia nem na própria tabela
+  UPDATE zapp_history.admin_grants SET encerrada_em = now(), encerrada_motivo = 'prova' WHERE user_id = b;
+  IF pg_temp.como(b, format(c_conta, 'whatsapp-media', 'contacts/' || ct || '/m.x')) <> '0' OR pg_temp.como(b, 'SELECT count(*)::text FROM zapp_history.admin_grants') <> '0'
+     OR zapp_history.user_can_access_contact(ct, b) OR NOT zapp_history.user_can_access_contact(ct, g) OR NOT zapp_history.user_can_access_contact(ct, a)
+     OR pg_temp.como(g, format(c_conta, 'whatsapp-media', 'contacts/' || ct || '/m.x')) <> '1' THEN RAISE EXCEPTION 'concessão encerrada continua valendo, ou derrubou a de outra pessoa'; END IF;
+
   t := pg_temp.como(a, 'INSERT INTO storage.objects(bucket_id, name) VALUES (''logos'', ''companies/x.png'')');
   IF t IS DISTINCT FROM '42501' THEN RAISE EXCEPTION 'pessoa logada grava em logos: %', t; END IF;
   t := pg_temp.como(a, 'WITH n AS (UPDATE storage.objects SET name = name WHERE bucket_id = ''logos'' RETURNING 1) SELECT count(*)::text FROM n');
