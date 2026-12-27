@@ -17,6 +17,9 @@ const mocks = vi.hoisted(() => ({
   },
   filtros: [] as Array<{ status: string; busca: string; pagina: number; fila?: boolean }>,
   gestor: false,
+  semFator: false,
+  naoContatar: vi.fn(),
+  contato: null as Record<string, string> | null,
   acao: vi.fn(),
 }));
 
@@ -34,7 +37,9 @@ vi.mock('@/hooks/useLeads', async () => {
 
 vi.mock('@/hooks/useFilaDeLeads', async () => ({
   ...(await vi.importActual<typeof import('@/hooks/useFilaDeLeads')>('@/hooks/useFilaDeLeads')),
-  useGestorDeLeads: () => mocks.gestor,
+  useGestorDeLeads: () => ({ gestor: mocks.gestor, faltaSegundoFator: mocks.semFator }),
+  useDecidirNaoContatar: () => ({ mutate: mocks.naoContatar, isPending: false }),
+  useContatoDoLead: () => ({ data: mocks.contato, isError: false }),
   useVendedoresParaLead: () => ({ data: [{ id: 'v1', nome: 'Vendedora Um' }], isLoading: false, isError: false }),
   useAcaoDaFila: () => ({ mutate: mocks.acao, isPending: false }),
 }));
@@ -61,7 +66,7 @@ const LEAD: LeadLinha = {
   origem: 'WhatsApp', etapa: 'Novo Lead', temperatura: 'morno', score: 0, valorEstimado: null,
   companyId: 'empresa-1', contactId: 'contato-1',
   criadoEm: '2026-12-08T13:17:41+00:00', ultimoContatoEm: null, motivoDesqualificacao: null,
-  meu: true, nomeInformado: 'Zé da Silva', entrada: null,
+  meu: true, nomeInformado: 'Zé da Silva', abreContato: true, entrada: null,
 };
 
 const NA_FILA: LeadLinha = {
@@ -69,7 +74,7 @@ const NA_FILA: LeadLinha = {
   entrada: {
     origemSistema: 'site', leadCaptadoId: 'ped-1', semVendedor: true, vendedorNome: null,
     naFilaDesde: '2026-12-01T13:00:00Z', motivoFila: 'sem_vendedor', prazoEm: '2026-12-01T14:00:00Z', cidade: null,
-    naoQuerMensagem: true, pendencias: ['empresa no cadastro'], divergencias: ['telefone'],
+    naoQuerMensagem: true, naoContatar: { id: 'nc1', situacao: 'a_confirmar' }, pendencias: ['empresa no cadastro'], divergencias: ['telefone'],
   },
 };
 
@@ -81,6 +86,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.filtros = [];
   mocks.gestor = false;
+  mocks.semFator = false;
+  mocks.contato = null;
   mocks.estado = { leads: [], total: 0, paginas: 1, carregando: false, atualizando: false, erro: null };
 });
 
@@ -116,6 +123,8 @@ describe('Tela de leads', () => {
     expect(screen.getByText('Falta: empresa no cadastro.')).toBeInTheDocument();
     expect(screen.getByText(/Não bate com o cadastro: telefone.*Joana/)).toBeInTheDocument();
     expect(screen.getByText('Pediu para não receber mensagens.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Confirmado: não contatar' }));
+    expect(mocks.naoContatar).toHaveBeenCalledWith({ id: 'nc1', situacao: 'valendo' });
     expect(screen.getByRole('link', { name: 'Ver o pedido no site' })).toHaveAttribute('href', expect.stringMatching(/pedido=ped-1$/));
     // o status é de quem atende: o gestor lê, não muda
     expect(screen.queryByRole('button', { name: 'Mudar status' })).not.toBeInTheDocument();
@@ -144,6 +153,21 @@ describe('Tela de leads', () => {
     montar();
     await userEvent.click(screen.getByRole('button', { name: 'É cliente: voltar para a fila' }));
     expect(mocks.acao).toHaveBeenLastCalledWith({ tipo: 'triar', leadId: 'l1', destino: 'cliente' });
+  });
+
+  it('quem recebeu o lead vê o comercial do cadastro, sem link para a ficha', () => {
+    mocks.contato = { nome: 'Bia Lead', cargo: 'Compradora', empresa: 'Loja', telefone: '1133330009' };
+    mocks.estado = { ...mocks.estado, leads: [{ ...NA_FILA, meu: true, abreContato: false }], total: 1 };
+    montar();
+    expect(screen.getByText('No cadastro: Bia Lead · Compradora · Loja · 1133330009')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Zé da Silva' })).not.toBeInTheDocument();
+  });
+
+  it('administrador sem segundo fator é avisado e não vê a fila', () => {
+    mocks.semFator = true;
+    montar('/leads?fila=1');
+    expect(screen.getByRole('link', { name: 'confirme o segundo fator' })).toHaveAttribute('href', '/seguranca');
+    expect(mocks.filtros.at(-1)?.fila).toBe(false);
   });
 
   it('quem não é gestor não vê a fila, nem pelo endereço', () => {

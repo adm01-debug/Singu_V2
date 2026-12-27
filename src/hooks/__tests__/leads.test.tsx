@@ -167,7 +167,7 @@ describe('nomeDoLead', () => {
     id: 'l1', codigo: 'B24-1', status: 'novo', empresaNome: null, empresaCnpj: null,
     contatoNome: null, contatoEmail: null, contatoTelefone: null, origem: null, etapa: null,
     temperatura: null, score: null, valorEstimado: null, companyId: null, contactId: null,
-    criadoEm: null, ultimoContatoEm: null, motivoDesqualificacao: null, meu: true, nomeInformado: null, entrada: null,
+    criadoEm: null, ultimoContatoEm: null, motivoDesqualificacao: null, meu: true, nomeInformado: null, abreContato: true, entrada: null,
   };
 
   it('cai do contato para a empresa, telefone e código antes de desistir', () => {

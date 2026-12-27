@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Filter, Inbox, RefreshCw, Search, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -24,7 +24,7 @@ export default function Leads() {
   const [status, setStatus] = useState<FiltroStatus>('todos');
   const [pagina, setPagina] = useState(0);
   const buscaDebounced = useDebounce(busca, 400);
-  const gestor = useGestorDeLeads();
+  const { gestor, faltaSegundoFator } = useGestorDeLeads();
   const [params, setParams] = useSearchParams();
   const fila = gestor && params.get('fila') === '1';
 
@@ -69,6 +69,12 @@ export default function Leads() {
       <p className="text-sm text-muted-foreground -mt-2">
         Leads captados pelas origens do sistema, antes de virarem contato ou negócio.
       </p>
+
+      {faltaSegundoFator && (
+        <p role="status" className="rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm">
+          Para ver os leads de todos e distribuir a fila, <Link to="/seguranca" className="font-medium underline">confirme o segundo fator</Link>.
+        </p>
+      )}
 
       <div className="flex items-center gap-2 flex-wrap">
         {gestor && (
