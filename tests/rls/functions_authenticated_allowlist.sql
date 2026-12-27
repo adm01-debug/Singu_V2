@@ -120,6 +120,12 @@ INSERT INTO _definer_auth(sig) VALUES
   ('contato_pendente_parecidos(p_contact_id uuid)'),
   ('contato_juntar_pendente(p_pendente uuid, p_certo uuid, p_motivo text)'),
   ('contato_fusao_desfazer(p_fusao_id uuid)');
+-- Fila de revisão que liga o lead (20270101180000): as quatro conferem quem decide a fila na primeira linha.
+INSERT INTO _definer_auth(sig) VALUES
+  ('revisao_lead_candidatos(p_caso_id uuid)'),
+  ('revisao_lead_vincular(p_caso_id uuid, p_escolha uuid, p_motivo text)'),
+  ('revisao_lead_nenhum(p_caso_id uuid, p_motivo text)'),
+  ('revisao_lead_desfazer(p_caso_id uuid)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
