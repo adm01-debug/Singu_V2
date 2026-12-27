@@ -235,6 +235,19 @@ BEGIN
      OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l1, vb)) IS DISTINCT FROM '22023'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, g)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'distribuição aberta a quem não pode'; END IF;
+  -- papel de vendedor sem ficha da equipe ligada, ativa e de vendedor não recebe lead: nem do gestor, nem pelo contato, nem pela carteira
+  FOREACH erro IN ARRAY ARRAY['UPDATE public.users SET is_active = false WHERE id = 987650002', 'UPDATE public.users SET is_vendedor = false, is_active = true WHERE id = 987650002',
+      format('UPDATE public.profiles SET bitrix_user_id = NULL WHERE id = %L', vb)] LOOP
+    EXECUTE erro;
+    SELECT * INTO r FROM public.fn_lead_vendedor(ct_vend, NULL);
+    IF r.motivo IS DISTINCT FROM 'sem_vendedor' OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'recebeu lead sem ficha de vendedor: %', erro; END IF;
+    UPDATE public.users SET is_active = true, is_vendedor = true WHERE id = 987650002;
+  END LOOP;
+  UPDATE public.profiles SET bitrix_user_id = 987650002 WHERE id = vb;
+  UPDATE public.users SET is_active = false WHERE id = 987650001;
+  SELECT * INTO r FROM public.fn_lead_vendedor(ct_a, co_a);
+  IF r.vendedor IS NOT NULL OR r.motivo IS DISTINCT FROM 'vendedor_sem_acesso' THEN RAISE EXCEPTION 'vendedor da carteira com ficha desativada recebeu lead: %', r; END IF;
+  UPDATE public.users SET is_active = true WHERE id = 987650001;
   -- o vendedor não passa adiante, não apaga e ninguém escreve a fila nem chama o tratador pela API
   IF pg_temp.tenta(va, format('UPDATE public.leads SET created_by_id = %L, owner_id = %L WHERE id = %L', va, vb, l1)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, format('DELETE FROM public.leads WHERE id = %L', l1)) IS DISTINCT FROM '23503'
