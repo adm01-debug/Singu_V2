@@ -17,6 +17,8 @@ import { checkRateLimit, recordFailedAttempt, recordSuccessfulAttempt, getRemain
 import { AuthBranding } from './auth/AuthBranding';
 import { parseApiError } from '@/lib/errorMessages';
 import { ForgotPasswordForm } from '@/components/auth/ForgotPasswordForm';
+import { SSOLoginButton } from '@/components/auth/SSOLoginButton';
+import { ssoHabilitado } from '@/lib/sso';
 
 const emailSchema = z.string().email('Email inválido');
 
@@ -230,6 +232,10 @@ const Auth = () => {
                   </svg>
                   Entrar com Google
                 </Button>
+
+                {mode === 'login' && ssoHabilitado() && (
+                  <div className="mt-3"><SSOLoginButton email={email} /></div>
+                )}
 
                 <div className="mt-6 text-center">
                   <p className="text-sm text-muted-foreground">

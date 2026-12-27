@@ -637,3 +637,23 @@ Deno.test("MARK-001: dryRun reconhece inscrição existente em sequência ativa"
   assertEquals(res[0].outcomes[0].effect, "contato já inscrito nesta sequência");
   assertEquals(ops.filter((o) => o.kind === "insert" || o.kind === "update").length, 0);
 });
+
+Deno.test("interaction_created não dispara por mudança de contato nem pela varredura", async () => {
+  const regra = { ...regraAtiva, trigger_type: "interaction_created", trigger_config: {}, actions: [] };
+  const casa = async (event: { interactionCreated?: boolean } | undefined) => {
+    const { db } = fakeDb({ contacts: [contatoBase], rules: [regra] });
+    return (await runAutomationRules(db, { contactId: "c1", userId: "u1", event })).length;
+  };
+  assertEquals(await casa({ interactionCreated: false }), 0);
+  assertEquals(await casa({ interactionCreated: true }), 1);
+  assertEquals(await casa(undefined), 1);
+});
+
+Deno.test("contact_stage_changed dispara com o estágio anterior informado", async () => {
+  const regra = { ...regraAtiva, trigger_type: "contact_stage_changed", trigger_config: {}, actions: [] };
+  const { db } = fakeDb({ contacts: [{ ...contatoBase, relationship_stage: "customer" }], rules: [regra] });
+  const res = await runAutomationRules(db, {
+    contactId: "c1", userId: "u1", event: { previous: { relationship_stage: "prospect" }, interactionCreated: false },
+  });
+  assertEquals(res.length, 1);
+});

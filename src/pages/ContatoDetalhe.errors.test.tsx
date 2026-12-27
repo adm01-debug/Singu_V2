@@ -31,6 +31,9 @@ vi.mock('@/components/contact-detail', () => ({
   ContactDataTab: () => <p>Dados preservados</p>, LifeEventsTab: () => null,
   ContactTasksPanel: () => null, ContactNotesPanel: () => null, NeuroPnlSessionsPanel: () => null, InteractionSummariesPanel: () => null,
 }));
+vi.mock('@/components/contact-detail/data-tab/PersonalProfileSection', () => ({
+  PersonalProfileSection: () => <p>Perfil pessoal na aba Dados</p>,
+}));
 vi.mock('@/components/ai/AIEmailComposerTrigger', () => ({ AIEmailComposerTrigger: () => null }));
 vi.mock('@/components/enrichment/ValidateAllButton', () => ({ ValidateAllButton: () => null }));
 vi.mock('@/components/lux/LuxButton', () => ({ LuxButton: () => null }));
@@ -79,6 +82,7 @@ describe('recuperação da ficha do contato', () => {
     const { rerender } = render(<Page />);
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Dados' }), { button: 0, ctrlKey: false });
     expect(await screen.findByText('Dados preservados')).toBeVisible();
+    expect(screen.getByText('Perfil pessoal na aba Dados')).toBeVisible();
 
     state.error = 'Falha de rede';
     rerender(<Page />);

@@ -59,6 +59,8 @@ class Midia:
           create index if not exists anexos_status on anexos(status);""")
         self.parada = ""
         self.cont = Counter()
+        self._baixado = None  # bytes já baixados: soma lida uma vez e depois acumulada (a tabela tem centenas de milhares)
+        self._disco_em = 0.0
 
     def sql(self, q, a=()):
         with self.trava:
@@ -121,12 +123,17 @@ class Midia:
     def _espaco_ok(self) -> bool:
         if self.parada:
             return False
-        baixado = self.sql("select coalesce(sum(bytes), 0) from anexos where status = 'ok'")[0][0]
-        if baixado > self.limite:
+        if self._baixado is None:
+            self._baixado = self.sql("select coalesce(sum(bytes), 0) from anexos where status = 'ok'")[0][0]
+        agora, olhar_disco = time.time(), False
+        with self.trava:
+            if agora - self._disco_em >= 5:  # espaço em disco: no máximo a cada 5 s, não a cada arquivo
+                self._disco_em, olhar_disco = agora, True
+        if self._baixado > self.limite:
             self.parada = f"teto de {self.limite / GB:.0f} GB atingido"
-        elif shutil.disk_usage(self.destino).free < self.livre_dest:
+        elif olhar_disco and shutil.disk_usage(self.destino).free < self.livre_dest:
             self.parada = f"disco da mídia com menos de {self.livre_dest / GB:.0f} GB livres"
-        elif shutil.disk_usage(self.raiz).free < self.livre_raiz:
+        elif olhar_disco and shutil.disk_usage(self.raiz).free < self.livre_raiz:
             self.parada = f"disco do arquivo com menos de {self.livre_raiz / GB:.0f} GB livres"
         if self.parada:
             print(f"MÍDIA PARADA: {self.parada}", file=sys.stderr, flush=True)
@@ -134,6 +141,10 @@ class Midia:
 
     def _um(self, msg, tid, pasta, url, tentativas):
         if not self._espaco_ok():
+            return
+        if _expirada(url):  # a própria URL diz que venceu: não gasta rede, vai direto para a renovação
+            self.sql("update anexos set status = 'expirada', motivo = 'URL assinada expirada', atualizado = ? where msg_id = ?",
+                     (_agora(), msg))
             return
         try:
             info = baixar_arquivo(url, str(self.destino / pasta / msg), abrir=self.abrir)
@@ -143,6 +154,7 @@ class Midia:
             with self.trava:
                 self.cont["ok"] += 1
                 self.cont["bytes"] += info["bytes"]
+                self._baixado = (self._baixado or 0) + info["bytes"]
         except Exception as e:  # noqa: BLE001 — registra e segue; volta na fila
             codigo = getattr(e, "code", "")
             motivo = f"{type(e).__name__} {codigo}".strip()
@@ -171,14 +183,25 @@ class Midia:
     # ---- URL nova pela API (só GET; só depois que o texto terminou) ----
     def renovar(self, api) -> int:
         alvo = self.sql("select msg_id, ticket_id from anexos where status in ('expirada', 'falha') and renovacoes < 2")
+        faltam = {m for m, _ in alvo}
         n = 0
         for msg, tid in alvo:
+            if msg not in faltam:  # já renovado pela resposta de uma mensagem vizinha do mesmo atendimento
+                continue
             try:
                 d = api.get(f"/tickets/{tid}/messages", {"aroundMessageId": msg})
-                nova = next((m.get("mediaUrl") for m in d.get("messages") or [] if m.get("id") == msg), None)
+                vizinhas = {m.get("id"): m.get("mediaUrl") for m in d.get("messages") or [] if m.get("mediaUrl")}
+                nova = vizinhas.pop(msg, None)
+                for vid, vurl in vizinhas.items():  # a mesma resposta traz URL nova de outras mensagens que faltam
+                    if vid in faltam and not _expirada(vurl):
+                        self.sql("""update anexos set url = ?, status = 'pendente', tentativas = 0, proxima = 0,
+                                    renovacoes = renovacoes + 1 where msg_id = ?""", (vurl, vid))
+                        faltam.discard(vid)
+                        n += 1
             except Exception as e:  # noqa: BLE001
                 nova = None
                 self.sql("update anexos set motivo = ? where msg_id = ?", (f"renovação: {e}"[:120], msg))
+            faltam.discard(msg)
             if nova:
                 self.sql("""update anexos set url = ?, status = 'pendente', tentativas = 0, proxima = 0,
                             renovacoes = renovacoes + 1 where msg_id = ?""", (nova, msg))

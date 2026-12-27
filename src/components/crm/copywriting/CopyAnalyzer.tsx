@@ -11,7 +11,6 @@
    const [text, setText] = useState('');
    const [analysis, setAnalysis] = useState({
       readability: 0,
-      emotions: { joy: 0, urgency: 0, trust: 0, fear: 0, cognitive_ease: 0 },
       triggers: [] as string[],
       score: 0,
        tips: [] as { text: string; severity: 'warning' | 'info' | 'success' }[],
@@ -24,7 +23,6 @@
       if (!text) {
         setAnalysis({ 
           readability: 0, 
-          emotions: { joy: 0, urgency: 0, trust: 0, fear: 0, cognitive_ease: 0 }, 
           triggers: [], 
           score: 0, 
           tips: [],
@@ -35,7 +33,7 @@
         return;
       }
  
-     // Mock analysis engine for real-time feedback
+     // Verificação por palavras-chave e tamanho de frase (não é análise de IA)
      const words = text.split(/\s+/).filter(w => w.length > 0);
      const sentenceCount = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
      
@@ -74,13 +72,6 @@
 
       setAnalysis({
         readability: Math.round(readability),
-        emotions: {
-          joy: text.includes('!') ? 80 : 40,
-          urgency: triggersFound.includes('Urgência') ? 90 : 30,
-          trust: triggersFound.includes('Segurança') ? 85 : 50,
-          fear: text.toLowerCase().includes('perca') ? 70 : 10,
-          cognitive_ease: cognitiveEase
-        },
         triggers: triggersFound,
         score: Math.min(100, Math.round((readability + (triggersFound.length * 20) + cognitiveEase) / 3)),
         tips,
@@ -198,19 +189,20 @@
            <CardHeader>
              <CardTitle className="text-lg flex items-center gap-2">
                <Brain className="w-5 h-5" />
-               Neuromarketing Score
+               Checklist de copy
              </CardTitle>
+             <p className="text-xs text-muted-foreground">
+               Verificação automática por palavras-chave e tamanho das frases.
+             </p>
            </CardHeader>
            <CardContent className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <div className="text-4xl font-bold text-primary">{analysis.score}%</div>
-                  <Badge variant={analysis.score > 70 ? 'default' : 'secondary'} className="text-[10px]">
-                    {analysis.score > 70 ? 'Alta Conversão' : 'Melhoria Necessária'}
-                  </Badge>
+                  <div className="text-4xl font-bold text-primary">{analysis.score}/100</div>
+                  <p className="text-[10px] text-muted-foreground">Pontuação do checklist</p>
                 </div>
                 <div className="space-y-1 text-right">
-                  <div className="text-xs font-bold uppercase text-muted-foreground">Tom Emocional</div>
+                  <div className="text-xs font-bold uppercase text-muted-foreground">Tom (por palavras-chave)</div>
                   <div className="text-sm font-medium text-primary flex items-center justify-end gap-1">
                     <Sparkles className="w-3 h-3" /> {analysis.emotional_tone}
                   </div>
@@ -226,29 +218,6 @@
                  <Progress value={analysis.readability} className="h-1.5" />
                </div>
  
-               <div className="grid grid-cols-2 gap-4">
-                 <div className="space-y-1.5">
-                   <span className="text-[10px] uppercase text-muted-foreground font-bold">Confiança</span>
-                   <Progress value={analysis.emotions.trust} className="h-1 bg-blue-100" />
-                 </div>
-                 <div className="space-y-1.5">
-                   <span className="text-[10px] uppercase text-muted-foreground font-bold">Urgência</span>
-                   <Progress value={analysis.emotions.urgency} className="h-1 bg-amber-100" />
-                 </div>
-                 <div className="space-y-1.5">
-                   <span className="text-[10px] uppercase text-muted-foreground font-bold">Alegria/Entusiasmo</span>
-                   <Progress value={analysis.emotions.joy} className="h-1 bg-green-100" />
-                 </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] uppercase text-muted-foreground font-bold">FOMO (Medo)</span>
-                    <Progress value={analysis.emotions.fear} className="h-1 bg-red-100" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] uppercase text-muted-foreground font-bold">Facilidade Cognitiva</span>
-                    <Progress value={analysis.emotions.cognitive_ease} className="h-1 bg-indigo-100" />
-                  </div>
-                </div>
-
                 <div className="pt-4 border-t border-primary/10">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-medium">Arco Narrativo</span>

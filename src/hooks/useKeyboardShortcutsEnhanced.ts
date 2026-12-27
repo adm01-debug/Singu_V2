@@ -11,7 +11,8 @@ interface ShortcutConfig {
   meta?: boolean;
   shift?: boolean;
   alt?: boolean;
-  action: () => void;
+  /** Devolver `false` significa que ninguém tratou: a ação nativa do navegador segue. */
+  action: () => unknown;
   description: string;
   category: ShortcutCategory;
   global?: boolean; // Works even in inputs
@@ -177,13 +178,13 @@ export function useKeyboardShortcutsEnhanced(options: UseKeyboardShortcutsOption
     // Quick edit (when item selected)
     { 
       key: 'e', 
-      action: () => window.dispatchEvent(new CustomEvent('edit-selected-item')),
+      action: () => !window.dispatchEvent(new CustomEvent('edit-selected-item', { cancelable: true })),
       description: 'Editar item',
       category: 'editing'
     },
     { 
       key: 'd', 
-      action: () => window.dispatchEvent(new CustomEvent('delete-selected-item')),
+      action: () => !window.dispatchEvent(new CustomEvent('delete-selected-item', { cancelable: true })),
       description: 'Excluir item',
       category: 'editing'
     },
@@ -192,10 +193,9 @@ export function useKeyboardShortcutsEnhanced(options: UseKeyboardShortcutsOption
     { 
       key: 'a', 
       ctrl: true, 
-      action: () => window.dispatchEvent(new CustomEvent('select-all')),
+      action: () => !window.dispatchEvent(new CustomEvent('select-all', { cancelable: true })),
       description: 'Selecionar tudo',
-      category: 'editing',
-      global: true
+      category: 'editing'
     },
 
     // Page refresh
@@ -289,8 +289,8 @@ export function useKeyboardShortcutsEnhanced(options: UseKeyboardShortcutsOption
       }
 
       if (keyMatch && ctrlMatch && shiftMatch && altMatch) {
+        if (shortcut.action() === false) return;
         event.preventDefault();
-        shortcut.action();
         onShortcutTriggered?.(shortcut);
         return;
       }

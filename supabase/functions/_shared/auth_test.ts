@@ -392,3 +392,45 @@ Deno.test("requireInternalCaller recusa chamada sem credencial interna", async (
     restoreEnv("CRON_SECRET", prevCron);
   }
 });
+
+// ─── CORS na resposta de sucesso do TTS ───────────────────────────────────────
+
+Deno.test("elevenlabs-tts: o audio (200) sai com CORS da origem do app", { sanitizeOps: false, sanitizeResources: false }, async () => {
+  const serveOriginal = Deno.serve;
+  const fetchOriginal = globalThis.fetch;
+  const envOriginal = Deno.env.get;
+  const env: Record<string, string> = {
+    SUPABASE_URL: "https://supabase.teste",
+    SUPABASE_ANON_KEY: "anon-teste",
+    ELEVENLABS_API_KEY: "tts-teste",
+  };
+  const origem = "https://singu-v2-abc-promo-brindes-2027.vercel.app";
+  let handler: ((req: Request) => Promise<Response>) | undefined;
+  try {
+    Deno.env.get = (nome: string) => env[nome];
+    Deno.serve = ((h: (req: Request) => Promise<Response>) => {
+      handler = h;
+    }) as unknown as typeof Deno.serve;
+    globalThis.fetch = (input) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (url.startsWith("https://api.elevenlabs.io/")) return Promise.resolve(new Response("mp3"));
+      return Promise.resolve(Response.json({ id: "11111111-1111-4111-8111-111111111111" }));
+    };
+    await import("../elevenlabs-tts/index.ts");
+
+    const res = await handler!(new Request("https://edge.teste/", {
+      method: "POST",
+      headers: { Origin: origem, Authorization: "Bearer jwt-teste", "Content-Type": "application/json" },
+      body: JSON.stringify({ text: "oi" }),
+    }));
+
+    assertEquals(res.status, 200);
+    assertEquals(res.headers.get("Content-Type"), "audio/mpeg");
+    assertEquals(res.headers.get("Access-Control-Allow-Origin"), origem);
+    assertEquals(await res.text(), "mp3");
+  } finally {
+    Deno.serve = serveOriginal;
+    globalThis.fetch = fetchOriginal;
+    Deno.env.get = envOriginal;
+  }
+});

@@ -30,6 +30,12 @@ BEGIN
   END IF;
 
   SELECT id INTO v_user FROM public.users ORDER BY id LIMIT 1;
+  -- Banco descartável (só migrations) não tem usuário em public.users: o fixture cria o avaliador,
+  -- revertido no ROLLBACK.
+  IF v_user IS NULL THEN
+    INSERT INTO public.users (id, name) VALUES (900137, 'Avaliador DD-137 (prova)')
+    RETURNING id INTO v_user;
+  END IF;
   IF v_user IS NULL THEN
     RAISE NOTICE 'SKIP: public.users vazia — sem avaliador para o fixture';
     RETURN;

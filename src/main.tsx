@@ -3,9 +3,22 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ACTIVE_THEME_STORAGE_KEY, bootstrapTheme } from "@/components/theme/themeBootstrap";
 import { initGlobalErrorHandlers } from "@/lib/errorReporting";
 import { ProviderErrorBoundary } from "@/components/feedback/ProviderErrorBoundary";
+import { resetExternalDataCircuitBreakers } from "@/lib/externalData";
 import { logger } from "@/lib/logger";
 import App from "./App.tsx";
 import "./index.css";
+
+declare const __E2E_HOOKS__: boolean;
+
+// ── E2E hook channel ───────────────────────────────────────────────────────
+// `__E2E_HOOKS__` is folded to `false` by Vite's define for every regular
+// build, so this whole block is dropped by dead-code elimination and only a
+// test bundle carries it.
+if (__E2E_HOOKS__) {
+  (window as unknown as Record<string, unknown>).__SINGU_E2E__ = {
+    resetExternalDataCircuitBreakers,
+  };
+}
 
 // ── Global system initialization ───────────────────────────────────────────
 initGlobalErrorHandlers();
