@@ -123,14 +123,15 @@ BEGIN
   --   trg_fn_sync_company_supplier() e trg_fn_sync_company_carrier() (gatilhos que criam a ficha, sem EXECUTE),
   --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
   --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
-  RAISE NOTICE 'DEFINER total = % (baseline 227).', total;
-
-  IF total <> 227 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  -- +3 em 2026-12-27 (20270101170000_juntar_cadastro_pendente): contato_pendente_parecidos(uuid),
+  --   contato_juntar_pendente(uuid, uuid, text) e contato_fusao_desfazer(uuid) - gestor, ou admin com segundo
+  --   fator, na primeira linha. search_path travado, sem EXECUTE para anon.
+  RAISE NOTICE 'DEFINER total = % (baseline 230).', total;
+  IF total <> 230 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 230; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 227/227 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
-
+  RAISE NOTICE 'OK - 230/230 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
