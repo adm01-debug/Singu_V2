@@ -165,7 +165,10 @@ BEGIN
   -- 6e. pessoa sem cadastro ou lead que não existe: fica pendente com o motivo, e vale quando o vínculo chega
   ev := pg_temp.repassa(l3, 'rep-5', 'dp-1', 'dp-novo');
   IF (SELECT erro FROM public.evento_inbox_erros WHERE evento_id = ev AND resolvido_em IS NULL) IS DISTINCT FROM 'VENDEDOR_SEM_CADASTRO' THEN RAISE EXCEPTION 'pessoa sem cadastro sumiu'; END IF;
-  UPDATE public.users SET dp_colaborador_id = 'dp-novo' WHERE id = 987640003;
+  UPDATE public.users SET dp_colaborador_id = 'dp-novo', is_active = false WHERE id = 987640003;
+  PERFORM public.fn_evento_inbox_reprocessar(500);
+  IF (SELECT owner_id FROM public.leads WHERE id = l3) IS NOT DISTINCT FROM c2 THEN RAISE EXCEPTION 'repasse para ficha desativada'; END IF;
+  UPDATE public.users SET is_active = true WHERE id = 987640003;
   PERFORM public.fn_evento_inbox_reprocessar(500);
   IF (SELECT owner_id FROM public.leads WHERE id = l3) IS DISTINCT FROM c2 THEN RAISE EXCEPTION 'reprocessamento não aplicou o repasse'; END IF;
   ev := pg_temp.repassa(gen_random_uuid(), 'rep-6', 'dp-1', 'dp-s');

@@ -231,7 +231,7 @@ BEGIN
    WHERE u.dp_colaborador_id = v_dp_de ORDER BY p.created_at LIMIT 1;
   SELECT p.id, coalesce(nullif(btrim(p.full_name), ''), u.name) INTO v_para, v_nome
     FROM public.users u JOIN public.profiles p ON p.bitrix_user_id = u.id AND p.is_active IS TRUE
-   WHERE u.dp_colaborador_id = v_dp_para ORDER BY p.created_at LIMIT 1;
+   WHERE u.dp_colaborador_id = v_dp_para AND u.is_active IS TRUE AND u.is_vendedor IS TRUE ORDER BY p.created_at LIMIT 1;
   IF v_para IS NULL THEN
     RETURN 'VENDEDOR_SEM_CADASTRO';  -- fica pendente com o motivo; vale quando o vínculo com o DP chegar
   END IF;
