@@ -1855,6 +1855,26 @@
       "reason": "Traz do Bitrix24 as empresas e os contatos que faltam no Singu (com busca de duplicata por CNPJ, e-mail, CPF e celular), preenche CNPJ/IE/IM/razão social dos requisitos e as datas do Bitrix, só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Só o grupo 'ok' é criado por padrão; contatos apagados de propósito em 21/03/2026 e pessoas internas não voltam. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-cooperativas-corrigir-hierarquia",
+      "kind": "legacy",
+      "files": [
+        "scripts/cooperativas/corrigir_hierarquia.py",
+        "scripts/cooperativas/test_corrigir_hierarquia.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/cooperativas/corrigir_hierarquia.py",
+        "--correcoes",
+        "<arquivo.csv>",
+        "--saida",
+        "<pasta>"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Carga única com o ok do dono: corrige o pai das cooperativas a partir da planilha conferida com o Banco Central."
+    },
+    {
       "id": "manual-bitrix-importar-leads",
       "kind": "legacy",
       "files": [
