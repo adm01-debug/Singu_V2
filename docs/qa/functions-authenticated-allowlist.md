@@ -73,6 +73,16 @@ A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `E
 | `lead_vendedores()` | Só gestor e admin; id e nome de vendedor ativo |
 | `fn_leads_meus_contatos()` | Helper de RLS: só os contatos dos leads entregues ao próprio chamador |
 
+### Pedido de cadastro — atualização de 2026-12-27
+
+A migration `20270101100000` acrescenta 3 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `cadastro_pedir(text, text, text, text, text)` | Só conta ativa; recusa CNPJ já cadastrado ou já pedido; grava só na fila de revisão |
+| `cadastro_meus_pedidos()` | Só os pedidos do próprio chamador |
+| `cadastro_pedido_parecidas(uuid)` | Só admin, gestor e IC; só pedido de cadastro |
+
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
 A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem

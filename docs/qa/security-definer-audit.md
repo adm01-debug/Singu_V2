@@ -2,7 +2,16 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 232 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27)
+## Baseline atual — 237 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +5 cadastro em 2026-12-27)
+
+Os +5 do cadastro:
+
+- `fn_fornecedor_publicar_cadastro(uuid)` e `fn_fornecedor_cadastro_mudou()` (`20270101090000`): publicam a mudança para quem
+  paga. DEFINER porque quem edita a empresa não publica evento. Sem `EXECUTE` para `anon`/`authenticated`.
+- `cadastro_pedir(text, text, text, text, text)` e `cadastro_meus_pedidos()` (`20270101100000`): só conta ativa, e só o próprio
+  pedido. DEFINER porque ninguém escreve em `fila_revisao` pela API. `EXECUTE` para `authenticated`, sem `anon`.
+- `cadastro_pedido_parecidas(uuid)` (`20270101100000`): só admin, gestor e Inteligência Comercial. DEFINER porque a parecida
+  pode ser de qualquer carteira. `EXECUTE` para `authenticated`, sem `anon`.
 
 Os +5 de 2026-12-27 (`20261231220000`):
 

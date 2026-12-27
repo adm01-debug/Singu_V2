@@ -46,7 +46,7 @@ BEGIN
   -- 1. pede quem tem acesso ativo; sem conta ou com conta inativa, não
   r := pg_temp.pede('financeiro', 'Metalúrgica Boreal Zeta', 'fornecedor', '45.723.174/0001-10', 'fiscal@borealzeta.example.invalid');
   a := r->>'id';
-  IF r->>'status' <> 'success' OR (SELECT count(*) FROM public.companies) <> antes THEN RAISE EXCEPTION 'pedido do financeiro: %', r; END IF;
+  IF r->>'status' IS DISTINCT FROM 'success' OR (SELECT count(*) FROM public.companies) <> antes THEN RAISE EXCEPTION 'pedido do financeiro: %', r; END IF;
   FOR q IN SELECT papel FROM gente WHERE papel IN ('compras', 'salesperson', 'sem_papel') LOOP
     IF pg_temp.pede(q.papel, 'Prova de ' || q.papel, 'prestador')->>'status' IS DISTINCT FROM 'success' THEN RAISE EXCEPTION '% não conseguiu pedir', q.papel; END IF;
   END LOOP;
@@ -71,7 +71,7 @@ BEGIN
   -- 4a. sem parecida: aprovar cria com o papel, e avisa quem pediu
   r := pg_temp.decide('inteligencia_comercial', a, 'aprovada');
   SELECT f.resultado_id INTO co FROM public.fila_revisao f WHERE f.id = a::uuid;
-  IF r->>'status' <> 'success' OR NOT EXISTS (SELECT 1 FROM public.companies x WHERE x.id = co AND x.nome_crm = 'Metalúrgica Boreal Zeta' AND x.cnpj = '45723174000110' AND x.is_supplier AND NOT coalesce(x.is_customer, false) AND x.user_id IS NULL)
+  IF r->>'status' IS DISTINCT FROM 'success' OR NOT EXISTS (SELECT 1 FROM public.companies x WHERE x.id = co AND x.nome_crm = 'Metalúrgica Boreal Zeta' AND x.cnpj = '45723174000110' AND x.is_supplier AND NOT coalesce(x.is_customer, false) AND x.user_id IS NULL)
      OR NOT EXISTS (SELECT 1 FROM public.company_roles WHERE company_id = co AND papel = 'fornecedor' AND encerrado_em IS NULL)
      OR NOT EXISTS (SELECT 1 FROM public.company_emails WHERE company_id = co AND email = 'fiscal@borealzeta.example.invalid')
      OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = a::uuid AND user_id = (SELECT id FROM gente WHERE papel = 'financeiro') AND title = 'Empresa cadastrada') THEN
@@ -93,7 +93,9 @@ BEGIN
   IF r->>'erro' IS DISTINCT FROM '23505' OR (SELECT status FROM public.fila_revisao WHERE id = c::uuid) <> 'pendente' THEN RAISE EXCEPTION 'CNPJ repetido nasceu: %', r; END IF;
   -- 4d. recusa: motivo obrigatório, avisado a quem pediu, nenhuma empresa
   SELECT count(*) INTO n FROM public.companies;
-  IF pg_temp.decide('admin', c, 'recusada')->>'code' IS DISTINCT FROM 'MOTIVO_OBRIGATORIO' OR pg_temp.decide('admin', c, 'recusada', 'Já existe a matriz')->>'status' IS DISTINCT FROM 'success'
+  IF pg_temp.decide('admin', c, 'recusada')->>'code' IS DISTINCT FROM 'MOTIVO_OBRIGATORIO' THEN RAISE EXCEPTION 'recusou sem motivo'; END IF;
+  r := pg_temp.decide('admin', c, 'recusada', 'Já existe a matriz');
+  IF r->>'status' IS DISTINCT FROM 'success'
      OR (SELECT count(*) FROM public.companies) <> n
      OR (SELECT count(*) FROM public.notifications WHERE entity_id = c::uuid AND user_id = (SELECT id FROM gente WHERE papel = 'compras') AND message LIKE '%Já existe a matriz%') <> 1 THEN RAISE EXCEPTION 'recusa'; END IF;
   -- recusado pode ser pedido de novo; prestador nasce prestador, e não fornecedor
@@ -107,7 +109,8 @@ BEGIN
   IF pg_temp.como('ninguem', 'SELECT count(*) FROM public.cadastro_meus_pedidos()')->>'erro' IS DISTINCT FROM '42501' THEN RAISE EXCEPTION 'anônimo leu pedidos'; END IF;
   -- 6. tipo que já existia: aprovar só registra
   SELECT count(*) INTO n FROM public.companies;
-  IF pg_temp.decide('admin', outro::text, 'aprovada')->>'status' <> 'success' OR (SELECT count(*) FROM public.companies) <> n OR (SELECT resultado_id FROM public.fila_revisao WHERE id = outro) IS NOT NULL THEN RAISE EXCEPTION 'mudou outro tipo da fila'; END IF;
+  r := pg_temp.decide('admin', outro::text, 'aprovada');
+  IF r->>'status' IS DISTINCT FROM 'success' OR (SELECT count(*) FROM public.companies) <> n OR (SELECT resultado_id FROM public.fila_revisao WHERE id = outro) IS NOT NULL THEN RAISE EXCEPTION 'mudou outro tipo da fila'; END IF;
 END $pedido$;
 SELECT 'pedido_de_cadastro: OK' AS result;
 ROLLBACK;

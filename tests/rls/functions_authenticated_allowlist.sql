@@ -115,6 +115,12 @@ INSERT INTO _definer_auth(sig) VALUES
   ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
   ('lead_vendedores()'),
   ('fn_leads_meus_contatos()');
+-- Pedido de cadastro (20270101100000): pedir e acompanhar é de qualquer conta ativa, sobre o próprio pedido; comparar com as
+-- empresas parecidas é só de quem decide a fila de revisão (fn_pode_ver_reprovadas_ic na primeira linha).
+INSERT INTO _definer_auth(sig) VALUES
+  ('cadastro_pedir(p_nome text, p_papel text, p_cnpj text, p_email text, p_motivo text)'),
+  ('cadastro_meus_pedidos()'),
+  ('cadastro_pedido_parecidas(p_id uuid)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
