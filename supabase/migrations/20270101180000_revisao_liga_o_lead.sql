@@ -12,7 +12,7 @@ SET lock_timeout TO '5s';
 
 CREATE TABLE IF NOT EXISTS public.lead_vinculo_revisao (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  caso_id uuid NOT NULL REFERENCES public.fila_revisao(id),
+  caso_id uuid NOT NULL,  -- sem FK: caso da fila nunca se apaga, e quem barra isso é a guarda dela
   acao text NOT NULL CONSTRAINT lead_vinculo_revisao_acao CHECK (acao IN ('ligou', 'nenhum')),
   lead_id uuid,
   campo text CONSTRAINT lead_vinculo_revisao_campo CHECK (campo IN ('contact_id', 'company_id')),
