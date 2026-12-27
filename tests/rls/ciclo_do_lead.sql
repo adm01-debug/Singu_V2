@@ -90,7 +90,8 @@ BEGIN
   PERFORM pg_temp.confere('entregue', l, ARRAY['na_fila:0:sem_vendedor', 'entregue:0', 'atribuido:coordenador:dp-1']);
   SELECT f.ids, f.dados, f.chave_negocio INTO f1 FROM public.evento_publicacao_falha f WHERE f.tipo = 'lead.atribuido' AND f.ids->>'singu_lead_id' = l::text;
   IF f1.chave_negocio <> 'lead:' || l || ':atribuicao:' || (f1.dados->>'atribuicao_id') OR f1.dados->>'prazo_em' IS NULL
-     OR f1.dados - ARRAY['atribuicao_id', 'atribuido_em', 'criterio', 'prazo_em', 'atribuicao_anterior_id', 'empresa_nome', 'repasse_id', 'repasse_aceito'] <> '{}'
+     OR f1.dados - ARRAY['atribuicao_id', 'atribuido_em', 'criterio', 'prazo_em', 'atribuicao_anterior_id', 'empresa_nome', 'vendedor_nome', 'vendedor_email', 'repasse_id', 'repasse_aceito'] <> '{}'
+     OR f1.dados->>'vendedor_nome' IS DISTINCT FROM 'Closer Um' OR f1.dados->>'vendedor_email' IS DISTINCT FROM c1 || '@ciclo.example.invalid'
      OR f1.ids - ARRAY['singu_lead_id', 'dp_colaborador_id', 'singu_contato_id', 'singu_empresa_id', 'lead_captado_id'] <> '{}' THEN
     RAISE EXCEPTION 'lead.atribuido fora do contrato: % %', f1.ids, f1.dados;
   END IF;
