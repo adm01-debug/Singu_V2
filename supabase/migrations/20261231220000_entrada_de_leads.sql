@@ -235,7 +235,7 @@ BEGIN
     INTO v_app;
   IF v_app IS NOT NULL THEN
     SELECT u.name INTO nome FROM public.users u WHERE u.id = v_app;
-    SELECT p.id INTO vendedor FROM public.profiles p
+    SELECT p.id INTO vendedor FROM public.profiles p JOIN public.users u ON u.id = p.bitrix_user_id AND u.is_active IS TRUE
      WHERE p.bitrix_user_id = v_app AND p.is_active IS TRUE ORDER BY p.created_at LIMIT 1;
     IF vendedor IS NULL THEN
       motivo := 'vendedor_sem_acesso';
@@ -247,7 +247,7 @@ BEGIN
   SELECT p.id, coalesce(nullif(btrim(p.full_name), ''), p.email) INTO vendedor, nome
     FROM public.contacts c JOIN public.profiles p ON p.id = c.user_id AND p.is_active IS TRUE
    WHERE c.id = p_contato
-     AND EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p.id AND ur.role = 'salesperson');
+     AND EXISTS (SELECT 1 FROM public.users u WHERE u.id = p.bitrix_user_id AND u.is_active IS TRUE AND u.is_vendedor IS TRUE);
   IF vendedor IS NOT NULL THEN
     criterio := 'contato';
   ELSE
@@ -706,6 +706,7 @@ BEGIN
 END;
 $fn$;
 
+-- Só quem tem ficha da equipe ligada ao login, ativa e de vendedor: papel no sistema sem ficha não recebe lead.
 CREATE OR REPLACE FUNCTION public.lead_vendedores()
 RETURNS TABLE (id uuid, nome text)
 LANGUAGE plpgsql
@@ -717,9 +718,8 @@ BEGIN
   PERFORM public.fn_lead_exigir_gestor();
   RETURN QUERY
     SELECT p.id, coalesce(nullif(btrim(p.full_name), ''), u.name, p.email)
-      FROM public.profiles p LEFT JOIN public.users u ON u.id = p.bitrix_user_id
-     WHERE p.is_active IS TRUE
-       AND (u.is_vendedor IS TRUE OR EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p.id AND ur.role = 'salesperson'))
+      FROM public.profiles p JOIN public.users u ON u.id = p.bitrix_user_id
+     WHERE p.is_active IS TRUE AND u.is_active IS TRUE AND u.is_vendedor IS TRUE
      ORDER BY 2;
 END;
 $fn$;
