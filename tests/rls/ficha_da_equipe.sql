@@ -53,6 +53,8 @@ BEGIN
 
   IF has_table_privilege('anon', 'public.equipe_trilha', 'SELECT') OR has_table_privilege('authenticated', 'public.equipe_trilha', 'INSERT') THEN RAISE EXCEPTION 'trilha aberta'; END IF;
   INSERT INTO public.equipe_trilha(tabela, registro, antes, motivo, origem) VALUES ('users', '1', '{}', 'prova', 'prova');
+  PERFORM pg_temp.confere('servidor apaga a trilha', pg_temp.como(NULL, 'DELETE FROM public.equipe_trilha'), '42501');
+  PERFORM pg_temp.confere('servidor muda a trilha', pg_temp.como(NULL, 'UPDATE public.equipe_trilha SET motivo = ''x'''), '42501');
   PERFORM pg_temp.confere('vendedor lê a trilha', pg_temp.como(a, 'SELECT 1 FROM public.equipe_trilha'), 'ok:0');
   IF pg_temp.como(ad, 'SELECT 1 FROM public.equipe_trilha') = 'ok:0' THEN RAISE EXCEPTION 'administrador não lê a trilha'; END IF;
 END $prova$;
