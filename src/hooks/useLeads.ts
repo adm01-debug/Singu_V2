@@ -58,6 +58,8 @@ export type LeadLinha = {
   /** O gestor lê os leads de todos, mas só quem atende muda o status. */
   meu: boolean;
   nomeInformado: string | null;
+  /** Quem recebeu do gestor um contato que não é dele não abre a ficha: vê só o comercial (lead_contato). */
+  abreContato: boolean;
   entrada: EntradaLead | null;
 };
 
@@ -91,7 +93,7 @@ const COLUNAS = [
   'temperatura', 'score', 'valor_estimado',
   'company_id', 'contact_id', 'created_at', 'data_ultimo_contato', 'motivo_desqualificacao', 'owner_id', 'created_by_id',
   'origem_sistema', 'lead_captado_id', 'vendedor_nome', 'na_fila_desde', 'motivo_fila', 'prazo_em', 'cidade',
-  'aceita_contato', 'pendencias', 'divergencias',
+  'aceita_contato', 'nao_contatar_id', 'nao_contatar_situacao', 'pendencias', 'divergencias',
 ].join(', ');
 
 export const CHAVE_LEADS = 'leads-lista';
@@ -142,6 +144,7 @@ function paraLinha(row: LinhaDaView, usuario: string | undefined): LeadLinha {
     motivoDesqualificacao: row.motivo_desqualificacao,
     meu: Boolean(usuario) && (row.owner_id === usuario || row.created_by_id === usuario),
     nomeInformado: primeiroTexto(row.contato_nome),
+    abreContato: !row.lead_captado_id || row.contact_nome_vinculado !== null,
     entrada: paraEntrada(row),
   };
 }

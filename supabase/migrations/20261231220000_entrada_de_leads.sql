@@ -5,14 +5,18 @@
 --
 -- O que faz (regras RN-06, RN-16 e RN-20 do manual do ecossistema):
 --   1. lead_entradas: por onde o lead entrou, em que passo da distribuição está e o prazo. Uma linha por lead.
---   2. Tratador de `lead.captado`: acha o contato pelo e-mail ou telefone; não achou, abre cadastro pendente com
---      o que veio, sem criar empresa. O mesmo lead_captado_id não entra duas vezes. Nada do cadastro que já
---      existe é alterado com o que a pessoa digitou: o que não bate vira aviso para quem atende.
+--   2. Tratador de `lead.captado`: acha o contato pelo e-mail ou celular; não achou, abre cadastro pendente com
+--      o que veio, sem criar empresa. O mesmo lead_captado_id não entra duas vezes. O formulário é público: nada do
+--      que a pessoa digitou altera o cadastro, troca o dono de um cliente ou prova quem ela é. O que não bate vira
+--      aviso. Telefone fixo diz a empresa, não a pessoa; cadastro pendente é reaproveitado, mas não vale como prova.
 --   3. Quem atende: vendedor da carteira (ou vendedor dono do contato). Sem vendedor, ou com vendedor sem acesso
 --      ao sistema, o lead vai para a fila do gestor. Nenhuma distribuição automática.
---   4. Gestor distribui à mão ou faz a triagem (fornecedor, cliente, sem qualidade). Prazo de 1 hora útil para
---      distribuir e para o primeiro contato. Lead distribuído e parado 15 dias volta à fila, com alerta no 10º.
+--   4. Gestor distribui à mão ou faz a triagem (fornecedor, cliente, sem qualidade); administrador também, com segundo
+--      fator. Prazo de 1 hora útil para distribuir e para o primeiro contato. Lead distribuído e parado 15 dias volta à
+--      fila, com alerta no 10º. Quem recebe vê do contato só nome, cargo, empresa e contato comercial.
 --   5. Publica `lead.criado` com o lead_captado_id. Só ids e o nome da empresa.
+--   6. Quem pede para não receber mensagem fica marcado no contato (contato_nao_contatar), com data e origem. Contato que
+--      já existia só vale depois que uma pessoa confirma: o formulário é público. Quem envia pergunta a fn_contato_nao_contatar.
 --
 -- Hora útil: seg a sex, 8h às 18h de São Paulo. Feriado conta como dia útil até o Singu receber o calendário do DP.
 -- Não aplica distribuição a nenhum lead antigo do Bitrix: sem linha em lead_entradas, nada aqui mexe nele.
@@ -73,15 +77,82 @@ CREATE POLICY lead_entradas_leitura ON public.lead_entradas FOR SELECT TO authen
 DROP POLICY IF EXISTS lead_entradas_servico ON public.lead_entradas;
 CREATE POLICY lead_entradas_servico ON public.lead_entradas FOR ALL TO service_role USING (true) WITH CHECK (true);
 
--- O gestor lê todos os leads (regras.md §2). Sem gestor nomeado, quem exerce é o administrador (DD-33).
+-- O gestor lê todos os leads (regras.md §2). Sem gestor nomeado, quem exerce é o administrador (DD-33), com segundo fator.
+CREATE OR REPLACE FUNCTION public.fn_leads_cuida_da_fila()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT coalesce(public.has_role(auth.uid(), 'manager'::public.app_role)
+    OR (public.has_role(auth.uid(), 'admin'::public.app_role) AND auth.jwt()->>'aal' = 'aal2'), false)
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_leads_cuida_da_fila() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_leads_cuida_da_fila() TO authenticated, service_role;
 DROP POLICY IF EXISTS leads_gestor_select ON public.leads;
 CREATE POLICY leads_gestor_select ON public.leads FOR SELECT TO authenticated
-  USING ((SELECT public.fn_eh_gestor_ou_admin()));
+  USING ((SELECT public.fn_leads_cuida_da_fila()));
 
 -- O id do vendedor no Departamento Pessoal, dono do cadastro de pessoas. Vazio até a carga de lá.
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS dp_colaborador_id text;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_users_dp_colaborador ON public.users (dp_colaborador_id) WHERE dp_colaborador_id IS NOT NULL;
 COMMENT ON COLUMN public.users.dp_colaborador_id IS 'Id da pessoa no Departamento Pessoal V3. Só a carga de lá preenche.';
+
+-- ── não contatar ──
+CREATE TABLE IF NOT EXISTS public.contato_nao_contatar (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  contact_id uuid NOT NULL REFERENCES public.contacts(id) ON DELETE RESTRICT,
+  origem text NOT NULL,
+  referencia text NOT NULL,
+  pedido_em timestamptz NOT NULL,
+  situacao text NOT NULL CONSTRAINT contato_nao_contatar_situacao_valida
+    CHECK (situacao IN ('a_confirmar', 'valendo', 'nao_procede', 'autorizou_de_novo')),
+  decidido_por uuid,
+  decidido_em timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT contato_nao_contatar_pedido_unico UNIQUE (origem, referencia)
+);
+COMMENT ON TABLE public.contato_nao_contatar IS
+  'Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.';
+CREATE INDEX IF NOT EXISTS idx_contato_nao_contatar_valendo ON public.contato_nao_contatar (contact_id) WHERE situacao = 'valendo';
+ALTER TABLE public.contato_nao_contatar ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.contato_nao_contatar FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON TABLE public.contato_nao_contatar TO authenticated;
+GRANT UPDATE (situacao) ON TABLE public.contato_nao_contatar TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.contato_nao_contatar TO service_role;
+-- Quem enxerga o contato vê e decide o pedido dele (dono, carteira, gestor).
+DROP POLICY IF EXISTS contato_nao_contatar_leitura ON public.contato_nao_contatar;
+CREATE POLICY contato_nao_contatar_leitura ON public.contato_nao_contatar FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id));
+DROP POLICY IF EXISTS contato_nao_contatar_decisao ON public.contato_nao_contatar;
+CREATE POLICY contato_nao_contatar_decisao ON public.contato_nao_contatar FOR UPDATE TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id));
+DROP POLICY IF EXISTS contato_nao_contatar_servico ON public.contato_nao_contatar;
+CREATE POLICY contato_nao_contatar_servico ON public.contato_nao_contatar FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+CREATE OR REPLACE FUNCTION public.fn_contato_nao_contatar_carimbo()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+BEGIN
+  NEW.decidido_por := auth.uid();
+  NEW.decidido_em := now();
+  RETURN NEW;
+END;
+$fn$;
+DROP TRIGGER IF EXISTS trg_contato_nao_contatar_carimbo ON public.contato_nao_contatar;
+CREATE TRIGGER trg_contato_nao_contatar_carimbo BEFORE UPDATE OF situacao ON public.contato_nao_contatar
+  FOR EACH ROW WHEN (NEW.situacao IS DISTINCT FROM OLD.situacao) EXECUTE FUNCTION public.fn_contato_nao_contatar_carimbo();
+
+-- Para quem envia mensagem comercial (Multiplix, campanhas): verdadeiro = não enviar.
+CREATE OR REPLACE FUNCTION public.fn_contato_nao_contatar(p_contact_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$ SELECT EXISTS (SELECT 1 FROM public.contato_nao_contatar n WHERE n.contact_id = p_contact_id AND n.situacao = 'valendo') $fn$;
 
 -- ── 2. apoio ──
 CREATE OR REPLACE FUNCTION public.fn_prazo_horas_uteis(p_inicio timestamptz, p_horas numeric)
@@ -233,6 +304,32 @@ ALTER TABLE public.cadastro_triagem DROP CONSTRAINT IF EXISTS cadastro_triagem_o
 ALTER TABLE public.cadastro_triagem ADD CONSTRAINT cadastro_triagem_origem_check
   CHECK (origem IN ('zapp', 'hello', 'site', 'outro'));
 
+-- Contatos com o e-mail ou o celular informado. Cadastro juntado vale pelo que ficou. Pendentes vêm em separado: nasceram
+-- do que alguém digitou, então não provam quem a pessoa é.
+CREATE OR REPLACE FUNCTION public.fn_lead_candidatos(p_email text, p_tel text, p_pendentes boolean)
+RETURNS TABLE (contato uuid, por_email boolean, por_tel boolean)
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  WITH achados AS (
+    SELECT m.contact_id, true AS e, false AS t, false AS exato FROM public.contact_emails m WHERE lower(m.email::text) = p_email
+    UNION ALL
+    SELECT t.contact_id, false, true, t.numero_normalizado IN (p_tel, '55' || p_tel) FROM public.contact_phones t
+     WHERE t.numero_normalizado IN (p_tel, '55' || p_tel)
+        OR public.whatsapp_phone_key(t.numero_normalizado::text) = public.whatsapp_phone_key(p_tel)
+  ), vivos AS (
+    SELECT v.id, a.e, a.t, a.exato FROM achados a JOIN public.contacts c ON c.id = a.contact_id
+      LEFT JOIN public.contacts f ON c.deleted_at IS NOT NULL AND f.id = c.duplicate_of AND f.deleted_at IS NULL
+      JOIN public.contacts v ON v.id = CASE WHEN c.deleted_at IS NULL THEN c.id ELSE f.id END
+     WHERE ('cadastro_pendente' = ANY (coalesce(v.tags, '{}'))) = p_pendentes
+  )
+  -- número igual vence; sem ele, vale o mesmo número com ou sem o nono dígito
+  SELECT v.id, bool_or(v.e), bool_or(v.t) FROM vivos v
+   WHERE v.e OR v.exato OR NOT EXISTS (SELECT 1 FROM vivos x WHERE x.exato)
+   GROUP BY v.id
+$fn$;
+
 CREATE OR REPLACE FUNCTION public.fn_evento_inbox_aplicar_lead(p_evento public.evento_inbox)
 RETURNS text
 LANGUAGE plpgsql
@@ -249,6 +346,8 @@ DECLARE
   v_email text := lower(btrim(d->>'email'));
   v_tel text := regexp_replace(coalesce(d->>'telefone', ''), '\D', '', 'g');
   v_cnpj text := public.fn_cnpj_chave(d->>'cnpj');
+  v_fixo boolean;
+  v_celular text;
   v_por_email uuid[];
   v_por_tel uuid[];
   v_dois uuid[];
@@ -259,6 +358,7 @@ DECLARE
   v_achado text;
   v_repetido boolean := false;
   v_novo boolean := false;
+  v_confirmado boolean := false;
   v_diverge text[] := '{}';
   v_responsavel uuid;
   v_funil uuid;
@@ -283,6 +383,8 @@ BEGIN
     v_tel := substr(v_tel, 2);
   END IF;
   IF length(v_tel) NOT BETWEEN 10 AND 13 THEN v_tel := NULL; END IF;
+  v_fixo := coalesce(v_tel ~ '^([0-9]{2}[2-5][0-9]{7}|0?[38]00[0-9]{6,7})$', false);  -- fixo de verdade, 0800 ou 0300
+  v_celular := CASE WHEN NOT v_fixo THEN v_tel END;
   IF v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' OR length(v_email) > 255 THEN v_email := NULL; END IF;
   IF length(coalesce(v_cnpj, '')) <> 14 THEN v_cnpj := NULL; END IF;
   IF v_tel IS NULL AND v_email IS NULL AND v_cnpj IS NULL THEN
@@ -295,59 +397,65 @@ BEGIN
     RETURN 'OK';  -- reentrega ou republicação
   END IF;
 
-  -- Contato: o id que a porta de entrada já sabe, o e-mail e o telefone. Cadastro juntado vale pelo que ficou.
+  -- 1. Quem é: o id que a porta de entrada já sabe, o e-mail e o celular, só entre os cadastros já conferidos.
   IF coalesce(p_evento.ids->>'singu_contato_id', '') ~ c_uuid THEN
     SELECT id INTO v_contato FROM public.contacts WHERE id = (p_evento.ids->>'singu_contato_id')::uuid AND deleted_at IS NULL;
     v_achado := CASE WHEN v_contato IS NOT NULL THEN 'id' END;
   END IF;
-  SELECT coalesce(array_agg(DISTINCT x.id), '{}') INTO v_por_email
-    FROM public.contact_emails m JOIN public.contacts c ON c.id = m.contact_id
-    LEFT JOIN public.contacts f ON f.id = c.duplicate_of AND f.deleted_at IS NULL
-    CROSS JOIN LATERAL (SELECT CASE WHEN c.deleted_at IS NULL THEN c.id ELSE f.id END AS id) x
-   WHERE lower(m.email::text) = v_email AND x.id IS NOT NULL;
-  -- número igual vence; sem ele, vale o mesmo número com ou sem o nono dígito
-  SELECT coalesce(array_agg(DISTINCT x.id) FILTER (WHERE t.numero_normalizado IN (v_tel, '55' || v_tel)), array_agg(DISTINCT x.id), '{}') INTO v_por_tel
-    FROM public.contact_phones t JOIN public.contacts c ON c.id = t.contact_id
-    LEFT JOIN public.contacts f ON f.id = c.duplicate_of AND f.deleted_at IS NULL
-    CROSS JOIN LATERAL (SELECT CASE WHEN c.deleted_at IS NULL THEN c.id ELSE f.id END AS id) x
-   WHERE x.id IS NOT NULL
-     AND (t.numero_normalizado IN (v_tel, '55' || v_tel)
-          OR public.whatsapp_phone_key(t.numero_normalizado::text) = public.whatsapp_phone_key(v_tel));
-
   IF v_contato IS NULL THEN
-    SELECT coalesce(array_agg(x), '{}') INTO v_dois FROM unnest(v_por_email) x WHERE x = ANY (v_por_tel);
+    SELECT coalesce(array_agg(c.contato) FILTER (WHERE c.por_email), '{}'), coalesce(array_agg(c.contato) FILTER (WHERE c.por_tel), '{}'),
+           coalesce(array_agg(c.contato) FILTER (WHERE c.por_email AND c.por_tel), '{}'), coalesce(array_agg(c.contato), '{}')
+      INTO v_por_email, v_por_tel, v_dois, v_todos FROM public.fn_lead_candidatos(v_email, v_celular, false) c;
     IF cardinality(v_dois) = 1 THEN
       v_contato := v_dois[1]; v_achado := 'email_e_telefone';
-    ELSIF cardinality(v_por_email) = 1
-          -- telefone fixo é da empresa inteira: não desmente o e-mail, que é da pessoa
-          AND (cardinality(v_por_tel) = 0 OR length(v_tel) = 10) THEN
+    ELSIF cardinality(v_por_email) = 1 AND cardinality(v_por_tel) = 0 THEN
       v_contato := v_por_email[1]; v_achado := 'email';
     ELSIF cardinality(v_por_email) = 0 AND cardinality(v_por_tel) = 1 THEN
       v_contato := v_por_tel[1]; v_achado := 'telefone';
     ELSE
       -- e-mail de um e celular de outro, ou o mesmo dado em vários cadastros: quem decide é uma pessoa
-      SELECT coalesce(array_agg(DISTINCT x), '{}') INTO v_todos FROM unnest(v_por_email || v_por_tel) x;
       v_repetido := cardinality(v_todos) > 0;
     END IF;
   END IF;
+  v_confirmado := v_contato IS NOT NULL;
 
-  -- Empresa: só a que já existe. Nome digitado não cria nem liga empresa.
-  IF v_cnpj IS NOT NULL THEN
-    SELECT array_agg(c.id) INTO v_empresas FROM public.companies c
-     WHERE c.deleted_at IS NULL AND public.fn_cnpj_chave(c.cnpj) = v_cnpj;
+  -- 2. Pedido novo de quem já tem cadastro pendente: usa o mesmo, em vez de abrir outro a cada envio.
+  IF NOT v_confirmado THEN
+    SELECT p.contato, CASE WHEN p.por_email AND p.por_tel THEN 'email_e_telefone' WHEN p.por_email THEN 'email' ELSE 'telefone' END
+      INTO v_contato, v_achado
+      FROM public.fn_lead_candidatos(v_email, v_celular, true) p JOIN public.contacts c ON c.id = p.contato
+     WHERE CASE WHEN v_repetido THEN p.por_email IS NOT DISTINCT FROM (v_email IS NOT NULL) AND p.por_tel IS NOT DISTINCT FROM (v_celular IS NOT NULL)
+                ELSE p.por_email OR v_email IS NULL OR NOT EXISTS (SELECT 1 FROM public.contact_emails m WHERE m.contact_id = p.contato) END
+     ORDER BY p.por_email DESC, p.por_tel DESC, c.created_at LIMIT 1;
+    IF v_contato IS NULL AND v_fixo AND v_email IS NULL AND NOT v_repetido THEN
+      SELECT c.id, 'telefone' INTO v_contato, v_achado FROM public.contact_phones t JOIN public.contacts c ON c.id = t.contact_id AND c.deleted_at IS NULL
+       WHERE t.numero_normalizado IN (v_tel, '55' || v_tel) AND 'cadastro_pendente' = ANY (c.tags)
+         AND public.fn_nome_chave(concat_ws(' ', c.first_name, c.last_name)) = public.fn_nome_chave(v_nome) ORDER BY c.created_at LIMIT 1;
+    END IF;
   END IF;
-  IF v_empresas IS NULL AND v_contato IS NOT NULL THEN
-    SELECT array_agg(c.company_id) INTO v_empresas FROM public.contacts c WHERE c.id = v_contato AND c.company_id IS NOT NULL;
-  ELSIF v_empresas IS NULL AND v_repetido THEN
-    SELECT array_agg(DISTINCT c.company_id) INTO v_empresas FROM public.contacts c WHERE c.id = ANY (v_todos)
-    HAVING bool_and(c.company_id IS NOT NULL);
-  ELSIF v_empresas IS NULL THEN
-    SELECT array_agg(DISTINCT c.id) INTO v_empresas FROM public.companies c
-     WHERE c.deleted_at IS NULL
-       AND (c.id IN (SELECT t.company_id FROM public.company_phones t WHERE t.numero_normalizado IN (v_tel, '55' || v_tel))
-            OR c.id IN (SELECT m.company_id FROM public.company_emails m WHERE lower(m.email::text) = v_email));
+
+  -- 3. Empresa: a do contato conferido vence sempre. Para os demais, só uma que já existe: nome digitado não cria nem liga.
+  IF v_confirmado THEN
+    SELECT c.company_id INTO v_empresa FROM public.contacts c WHERE c.id = v_contato;
+  ELSE
+    IF v_cnpj IS NOT NULL THEN
+      SELECT array_agg(c.id) INTO v_empresas FROM public.companies c WHERE c.deleted_at IS NULL AND public.fn_cnpj_chave(c.cnpj) = v_cnpj;
+    END IF;
+    IF v_empresas IS NULL AND v_repetido THEN
+      SELECT array_agg(DISTINCT c.company_id) INTO v_empresas FROM public.contacts c WHERE c.id = ANY (v_todos)
+      HAVING bool_and(c.company_id IS NOT NULL);
+    ELSIF v_empresas IS NULL THEN
+      -- o fixo e o e-mail da empresa, e o fixo que os contatos dela usam
+      SELECT array_agg(DISTINCT c.id) INTO v_empresas FROM public.companies c
+       WHERE c.deleted_at IS NULL
+         AND (c.id IN (SELECT t.company_id FROM public.company_phones t WHERE t.numero_normalizado IN (v_tel, '55' || v_tel))
+              OR c.id IN (SELECT m.company_id FROM public.company_emails m WHERE lower(m.email::text) = v_email)
+              OR (v_fixo AND c.id IN (SELECT ct.company_id FROM public.contact_phones t JOIN public.contacts ct ON ct.id = t.contact_id AND ct.deleted_at IS NULL
+                    WHERE t.numero_normalizado IN (v_tel, '55' || v_tel) AND NOT 'cadastro_pendente' = ANY (coalesce(ct.tags, '{}')))));
+    END IF;
+    IF cardinality(v_empresas) = 1 THEN v_empresa := v_empresas[1]; END IF;
+    IF v_empresa IS NULL AND v_contato IS NOT NULL THEN SELECT c.company_id INTO v_empresa FROM public.contacts c WHERE c.id = v_contato; END IF;
   END IF;
-  IF cardinality(v_empresas) = 1 THEN v_empresa := v_empresas[1]; END IF;
 
   -- Ninguém com esses dados: cadastro pendente, na mesma triagem de quem chega pelo WhatsApp e por ligação.
   IF v_contato IS NULL THEN
@@ -360,8 +468,9 @@ BEGIN
     END IF;
     INSERT INTO public.contacts (user_id, company_id, first_name, last_name, tags, notes, relationship_score)
     VALUES (v_responsavel, v_empresa,
-      coalesce(split_part(v_nome, ' ', 1), 'Contato sem nome'),
-      coalesce(nullif(substr(v_nome, length(split_part(v_nome, ' ', 1)) + 2), ''), ''),
+      -- o cadastro aceita até 100 letras no nome inteiro (nome_tratamento); o lead guarda o que veio
+      coalesce(split_part(left(v_nome, 100), ' ', 1), 'Contato sem nome'),
+      coalesce(btrim(substr(left(v_nome, 100), length(split_part(left(v_nome, 100), ' ', 1)) + 2)), ''),
       ARRAY['cadastro_pendente'],
       'Cadastro pendente criado pela entrada de leads (' || v_sistema || ').'
         || coalesce(' Empresa informada: ' || left(v_empresa_dita, 200) || '.', '')
@@ -389,18 +498,29 @@ BEGIN
          FROM public.contacts c WHERE c.id = v_contato) THEN
       v_diverge := array_append(v_diverge, 'nome');
     END IF;
-    IF v_tel IS NOT NULL AND NOT v_contato = ANY (v_por_tel) THEN v_diverge := array_append(v_diverge, 'telefone'); END IF;
-    IF v_email IS NOT NULL AND NOT v_contato = ANY (v_por_email) THEN v_diverge := array_append(v_diverge, 'email'); END IF;
+    IF v_tel IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.contact_phones t WHERE t.contact_id = v_contato
+          AND (t.numero_normalizado IN (v_tel, '55' || v_tel) OR public.whatsapp_phone_key(t.numero_normalizado::text) = public.whatsapp_phone_key(v_tel)))
+       AND NOT (v_fixo AND EXISTS (SELECT 1 FROM public.company_phones t WHERE t.company_id = v_empresa AND t.numero_normalizado IN (v_tel, '55' || v_tel))) THEN
+      v_diverge := array_append(v_diverge, 'telefone');
+    END IF;
+    IF v_email IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.contact_emails m WHERE m.contact_id = v_contato AND lower(m.email::text) = v_email) THEN
+      v_diverge := array_append(v_diverge, 'email');
+    END IF;
+    -- CNPJ digitado não troca a empresa nem o vendedor de um contato conferido: o gestor é avisado e decide.
+    IF v_confirmado AND v_cnpj IS NOT NULL AND public.fn_cnpj_chave((SELECT c.cnpj FROM public.companies c WHERE c.id = v_empresa)) IS DISTINCT FROM v_cnpj THEN
+      v_diverge := array_append(v_diverge, 'cnpj');
+    END IF;
   END IF;
 
   SELECT * INTO v_dono FROM public.fn_lead_vendedor(CASE WHEN NOT v_novo THEN v_contato END, v_empresa);
   IF v_repetido AND v_dono.motivo = 'sem_vendedor' THEN
-    -- Mesmo sem saber qual cadastro é, se só um vendedor atende esses cadastros, o cliente é dele.
-    SELECT array_agg(DISTINCT v.vendedor) INTO v_dois FROM public.contacts c, public.fn_lead_vendedor(c.id, c.company_id) v
-     WHERE c.id = ANY (v_todos) AND v.vendedor IS NOT NULL;
+    -- Mesmo sem saber qual cadastro é, se todos são do mesmo vendedor, o cliente é dele. Um sem vendedor já leva ao gestor:
+    -- senão bastaria digitar o celular de um cliente do vendedor junto com o e-mail de outra pessoa.
+    SELECT CASE WHEN bool_and(v.vendedor IS NOT NULL) THEN array_agg(DISTINCT v.vendedor) END INTO v_dois
+      FROM public.contacts c, public.fn_lead_vendedor(c.id, c.company_id) v WHERE c.id = ANY (v_todos);
     IF cardinality(v_dois) = 1 THEN
       SELECT v.* INTO v_dono FROM public.contacts c, public.fn_lead_vendedor(c.id, c.company_id) v
-       WHERE c.id = ANY (v_todos) AND v.vendedor IS NOT NULL ORDER BY v.criterio LIMIT 1;
+       WHERE c.id = ANY (v_todos) ORDER BY v.criterio LIMIT 1;
     ELSE
       v_dono.motivo := 'cadastro_repetido';
     END IF;
@@ -434,6 +554,13 @@ BEGIN
     CASE WHEN v_dono.vendedor IS NULL THEN now() END, v_dono.motivo,
     CASE WHEN v_dono.vendedor IS NOT NULL THEN now() END, public.fn_prazo_horas_uteis(now(), 1));
 
+  IF (d->>'aceita_contato')::boolean IS FALSE THEN
+    INSERT INTO public.contato_nao_contatar (contact_id, origem, referencia, pedido_em, situacao)
+    VALUES (v_contato, v_sistema, v_captado, coalesce(nullif(d->>'captado_em', '')::timestamptz, p_evento.ocorrido_em, now()),
+      CASE WHEN v_confirmado THEN 'a_confirmar' ELSE 'valendo' END)
+    ON CONFLICT (origem, referencia) DO NOTHING;
+  END IF;
+
   v_quem := coalesce(v_nome, v_empresa_dita, 'contato sem nome');
   IF v_dono.vendedor IS NOT NULL THEN
     PERFORM public.fn_lead_avisar(v_lead, ARRAY[v_dono.vendedor], 'Lead novo de um cliente seu',
@@ -441,6 +568,10 @@ BEGIN
   ELSE
     PERFORM public.fn_lead_avisar(v_lead, ARRAY(SELECT public.fn_leads_gestores()), 'Lead novo para distribuir',
       v_quem || ' está na fila sem vendedor. Distribua em até 1 hora útil.');
+  END IF;
+  IF 'cnpj' = ANY (v_diverge) THEN
+    PERFORM public.fn_lead_avisar(v_lead, ARRAY(SELECT public.fn_leads_gestores()), 'CNPJ diferente do cadastro',
+      v_quem || ' digitou um CNPJ que não é o da empresa do cadastro. O lead ' || coalesce('ficou com ' || v_dono.nome, 'está na fila') || '.');
   END IF;
   PERFORM public.fn_lead_publicar(v_lead);
   RETURN 'OK';
@@ -512,22 +643,32 @@ END;
 $fn$;
 
 -- ── 4. distribuição e triagem ──
--- O vendedor que recebeu o lead do gestor lê o contato dele enquanto o lead estiver com ele. Só leitura, e só do que
--- entrou por aqui: lead antigo do Bitrix não abre contato de outra carteira.
-CREATE OR REPLACE FUNCTION public.fn_leads_meus_contatos()
-RETURNS SETOF uuid
+-- Quem recebeu o lead vê do contato o mesmo que o vendedor da segunda empresa (empresa_contatos_vinculados,
+-- 20261226200000): nome, cargo, empresa, telefone e e-mail comerciais. CPF, família, anotações e perfil não saem por aqui,
+-- e o lead não abre a linha do contato nem o que depende dela. Celular só depois de confirmado como da empresa.
+CREATE OR REPLACE FUNCTION public.lead_contato(p_lead_id uuid)
+RETURNS TABLE (nome text, cargo text, empresa text, telefone text, email text)
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
-  SELECT l.contact_id FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id
-   WHERE l.owner_id = auth.uid() AND e.criterio = 'gestor' AND l.contact_id IS NOT NULL
-     AND l.deleted_at IS NULL AND l.status IS DISTINCT FROM 'desqualificado'
+  SELECT btrim(concat_ws(' ', ct.first_name, ct.last_name)), ct.role_title, emp.nome_crm,
+         (SELECT p.numero FROM public.contact_phones p
+           WHERE p.contact_id = ct.id AND coalesce(p.phone_type::text, '') NOT IN ('celular_pessoal', 'invalido')
+             AND (p.numero_da_empresa OR (p.phone_type::text = 'fixo_comercial' AND p.numero_normalizado ~ '^([0-9]{2}[2-5][0-9]{7}|0?[38]00[0-9]{6,7})$'))
+           ORDER BY p.is_primary DESC NULLS LAST, p.created_at, p.id LIMIT 1)::text,
+         (SELECT m.email FROM public.contact_emails m
+           WHERE m.contact_id = ct.id AND m.email_type::text IN ('corporativo', 'comercial', 'compras', 'financeiro', 'marketing', 'nfe')
+           ORDER BY m.is_primary DESC NULLS LAST, m.created_at, m.id LIMIT 1)::text
+    FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id
+    JOIN public.contacts ct ON ct.id = l.contact_id AND ct.deleted_at IS NULL
+    LEFT JOIN public.companies emp ON emp.id = ct.company_id AND emp.deleted_at IS NULL
+   WHERE l.id = p_lead_id AND l.deleted_at IS NULL AND l.status IS DISTINCT FROM 'desqualificado'
+     AND l.owner_id = auth.uid() AND NOT public.fn_empresa_reprovada_ic(ct.company_id)
 $fn$;
-DROP POLICY IF EXISTS contacts_lead_distribuido_select ON public.contacts;
-CREATE POLICY contacts_lead_distribuido_select ON public.contacts FOR SELECT TO authenticated
-  USING (deleted_at IS NULL AND id IN (SELECT public.fn_leads_meus_contatos()));
+COMMENT ON FUNCTION public.lead_contato(uuid) IS
+  'Contato do lead para quem o recebeu: só nome, cargo, empresa e contato comercial. Única porta que o lead abre.';
 
 -- Devolve ao responsável padrão o cadastro pendente que tinha ido com o lead.
 CREATE OR REPLACE FUNCTION public.fn_lead_voltar_para_fila(p_lead_id uuid, p_motivo text)
@@ -559,8 +700,8 @@ STABLE
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
 BEGIN
-  IF public.fn_eh_gestor_ou_admin() IS NOT TRUE THEN
-    RAISE EXCEPTION 'Só o gestor comercial distribui lead' USING ERRCODE = '42501';
+  IF NOT public.fn_leads_cuida_da_fila() THEN
+    RAISE EXCEPTION 'Só o gestor comercial, ou o administrador com segundo fator, distribui lead' USING ERRCODE = '42501';
   END IF;
 END;
 $fn$;
@@ -593,6 +734,8 @@ DECLARE
   e public.lead_entradas;
   l public.leads;
   v_nome text;
+  v_empresa uuid;
+  v_dono record;
 BEGIN
   PERFORM public.fn_lead_exigir_gestor();
   SELECT * INTO e FROM public.lead_entradas WHERE lead_id = p_lead_id FOR UPDATE;
@@ -606,7 +749,13 @@ BEGIN
   IF l.status IN ('desqualificado', 'convertido') THEN
     RAISE EXCEPTION 'Este lead já foi encerrado' USING ERRCODE = '22023';
   END IF;
-  IF public.fn_empresa_reprovada_ic(l.company_id) THEN
+  -- Entre a entrada e a entrega o cadastro pode ter sido completado: vale a carteira de agora, não a de quando chegou.
+  v_empresa := coalesce((SELECT c.company_id FROM public.contacts c WHERE c.id = l.contact_id AND c.deleted_at IS NULL), l.company_id);
+  SELECT * INTO v_dono FROM public.fn_lead_vendedor(l.contact_id, v_empresa);
+  IF v_dono.criterio = 'carteira' AND v_dono.vendedor IS DISTINCT FROM p_vendedor THEN
+    RAISE EXCEPTION 'Este cliente está na carteira de %: entregue a ele, ou troque o vendedor na carteira.', coalesce(v_dono.nome, 'outro vendedor') USING ERRCODE = '22023';
+  END IF;
+  IF public.fn_empresa_reprovada_ic(v_empresa) THEN
     RAISE EXCEPTION 'A empresa está reprovada pela inteligência comercial: revise lá antes de distribuir' USING ERRCODE = '22023';
   END IF;
   SELECT v.nome INTO v_nome FROM public.lead_vendedores() v WHERE v.id = p_vendedor;
@@ -619,7 +768,7 @@ BEGIN
          prazo_em = public.fn_prazo_horas_uteis(now(), 1), prazo_estourado_em = NULL,
          triagem = coalesce(triagem, 'cliente'), triado_em = coalesce(triado_em, now()), triado_por = coalesce(triado_por, auth.uid())
    WHERE lead_id = p_lead_id;
-  UPDATE public.leads SET owner_id = p_vendedor, status = 'novo', updated_at = now() WHERE id = p_lead_id;
+  UPDATE public.leads SET owner_id = p_vendedor, company_id = v_empresa, status = 'novo', updated_at = now() WHERE id = p_lead_id;
   -- Cadastro ainda pendente vai junto, para o vendedor poder completar. Contato que já era de alguém não troca de dono.
   UPDATE public.contacts c SET user_id = p_vendedor
    WHERE c.id = l.contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (c.tags)
@@ -692,7 +841,7 @@ CREATE TRIGGER trg_leads_acao_do_vendedor AFTER UPDATE OF status ON public.leads
   EXECUTE FUNCTION public.fn_lead_acao_do_vendedor();
 
 -- Pela tela, quem atende não passa adiante nem arquiva o lead que entrou por aqui, e só o liga a contato que já enxerga
--- (o lead entregue pelo gestor abre a leitura do contato: sem esta conferência, abriria a de qualquer um).
+-- (lead_contato mostra o contato do lead: sem esta conferência, mostraria o de qualquer um).
 CREATE OR REPLACE FUNCTION public.fn_leads_guarda_entrada()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -719,6 +868,22 @@ CREATE TRIGGER trg_leads_guarda_entrada BEFORE UPDATE OF owner_id, created_by_id
   FOR EACH ROW EXECUTE FUNCTION public.fn_leads_guarda_entrada();
 
 -- ── 5. prazos ──
+-- A última vez que o lado de cá agiu: mudou o status, falou com o contato ou registrou uma ligação ou reunião com ele.
+-- Mensagem do cliente não conta, nem ligação perdida, nem registro que o sistema cria sozinho.
+CREATE OR REPLACE FUNCTION public.fn_lead_ultima_acao(p_lead_id uuid)
+RETURNS timestamptz
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT greatest(e.distribuido_em, e.ultima_acao_em, (
+    SELECT max(i.data_interacao) FROM public.interactions i
+     WHERE i.contact_id = l.contact_id AND i.data_interacao BETWEEN e.distribuido_em AND now()
+       AND i.type <> 'system' AND coalesce(i.source_system, '') !~ '(_derived$|^crm_events$|^email_system$)'
+       AND (i.direction = 'outbound' OR (i.type IN ('call', 'meeting') AND coalesce(i.metadata->>'desfecho', 'completed') = 'completed'))))
+    FROM public.lead_entradas e JOIN public.leads l ON l.id = e.lead_id WHERE e.lead_id = p_lead_id
+$fn$;
+
 CREATE OR REPLACE FUNCTION public.leads_verificar_prazos()
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -736,6 +901,15 @@ BEGIN
     RAISE EXCEPTION 'Operação reservada ao servidor' USING ERRCODE = 'insufficient_privilege';
   END IF;
 
+  -- Quem já falou com o cliente cumpriu o primeiro contato, mesmo sem mexer no status do lead.
+  FOR r IN
+    SELECT e.lead_id, a.em FROM public.lead_entradas e CROSS JOIN LATERAL (SELECT public.fn_lead_ultima_acao(e.lead_id) AS em) a
+     WHERE e.prazo_em IS NOT NULL AND e.na_fila_desde IS NULL AND a.em > e.distribuido_em FOR UPDATE OF e SKIP LOCKED
+  LOOP
+    UPDATE public.lead_entradas SET prazo_em = NULL, ultima_acao_em = r.em WHERE lead_id = r.lead_id;
+    UPDATE public.leads SET data_primeiro_contato = coalesce(data_primeiro_contato, r.em) WHERE id = r.lead_id;
+  END LOOP;
+
   FOR r IN
     SELECT e.lead_id, e.na_fila_desde, e.vendedor_nome, coalesce(l.contato_nome, l.empresa_nome, 'Contato sem nome') AS quem
       FROM public.lead_entradas e JOIN public.leads l ON l.id = e.lead_id AND l.deleted_at IS NULL
@@ -749,14 +923,12 @@ BEGIN
     v_atrasados := v_atrasados + 1;
   END LOOP;
 
-  -- Parado = nenhuma mudança do vendedor e nenhuma interação registrada com o contato desde a última ação.
+  -- Parado = o lado de cá não agiu desde então. Agiu e parou de novo: o alerta do 10º dia sai outra vez.
   FOR r IN
     SELECT e.lead_id, e.criterio, e.vendedor_nome, e.alerta_parado_em, l.owner_id, p.parado_desde,
            coalesce(l.contato_nome, l.empresa_nome, 'Contato sem nome') AS quem
       FROM public.lead_entradas e JOIN public.leads l ON l.id = e.lead_id AND l.deleted_at IS NULL
-      CROSS JOIN LATERAL (SELECT greatest(e.distribuido_em, e.ultima_acao_em,
-        (SELECT max(i.data_interacao) FROM public.interactions i
-          WHERE i.contact_id = l.contact_id AND i.data_interacao BETWEEN e.distribuido_em AND now())) AS parado_desde) p
+      CROSS JOIN LATERAL (SELECT public.fn_lead_ultima_acao(e.lead_id) AS parado_desde) p
      WHERE e.distribuido_em < now() - interval '10 days' AND l.status NOT IN ('desqualificado', 'convertido')
        AND p.parado_desde < now() - interval '10 days' FOR UPDATE OF e SKIP LOCKED
   LOOP
@@ -765,7 +937,7 @@ BEGIN
       PERFORM public.fn_lead_avisar(r.lead_id, v_gestores || r.owner_id, 'Lead voltou para a fila',
         r.quem || ': 15 dias sem ação de ' || coalesce(r.vendedor_nome, 'vendedor') || '.');
       v_devolvidos := v_devolvidos + 1;
-    ELSIF r.alerta_parado_em IS NULL THEN
+    ELSIF r.alerta_parado_em IS NULL OR r.alerta_parado_em < r.parado_desde THEN
       -- Cliente da carteira não troca de vendedor por prazo: fica o alerta para ele e para o gestor.
       UPDATE public.lead_entradas SET alerta_parado_em = now() WHERE lead_id = r.lead_id;
       PERFORM public.fn_lead_avisar(r.lead_id, v_gestores || r.owner_id, 'Lead parado há 10 dias',
@@ -807,7 +979,8 @@ SELECT l.id, l.codigo, l.pipeline_id, l.stage_id, l.status, l.company_id, l.cont
          CASE WHEN nullif(btrim(l.contato_telefone), '') IS NULL THEN 'telefone' END,
          CASE WHEN nullif(btrim(l.contato_email), '') IS NULL THEN 'email' END,
          CASE WHEN l.company_id IS NULL THEN 'empresa' END,
-         CASE WHEN 'cadastro_pendente' = ANY (ct.tags) THEN 'cadastro' END], NULL) END AS pendencias
+         CASE WHEN 'cadastro_pendente' = ANY (ct.tags) THEN 'cadastro' END], NULL) END AS pendencias,
+       nc.id AS nao_contatar_id, nc.situacao AS nao_contatar_situacao
   FROM public.leads l
   LEFT JOIN public.pipelines p ON l.pipeline_id = p.id
   LEFT JOIN public.pipeline_stages ps ON l.stage_id = ps.id
@@ -815,6 +988,7 @@ SELECT l.id, l.codigo, l.pipeline_id, l.stage_id, l.status, l.company_id, l.cont
   LEFT JOIN public.companies c ON l.company_id = c.id
   LEFT JOIN public.contacts ct ON l.contact_id = ct.id
   LEFT JOIN public.lead_entradas e ON e.lead_id = l.id
+  LEFT JOIN public.contato_nao_contatar nc ON nc.origem = e.origem_sistema AND nc.referencia = e.lead_captado_id
  WHERE l.deleted_at IS NULL;
 
 -- ── 7. permissões ──
@@ -822,15 +996,15 @@ DO $acl$
 DECLARE
   f text;
 BEGIN
-  FOREACH f IN ARRAY ARRAY['fn_prazo_horas_uteis(timestamptz, numeric)', 'fn_leads_gestores()', 'fn_lead_avisar(uuid, uuid[], text, text)',
+  FOREACH f IN ARRAY ARRAY['fn_prazo_horas_uteis(timestamptz, numeric)', 'fn_contato_nao_contatar(uuid)', 'fn_contato_nao_contatar_carimbo()', 'fn_leads_gestores()', 'fn_lead_avisar(uuid, uuid[], text, text)',
     'fn_lead_vendedor(uuid, uuid)', 'fn_lead_publicar(uuid)', 'fn_evento_inbox_aplicar_lead(public.evento_inbox)',
     'eventos_tratador_do_sistema(uuid)', 'fn_lead_voltar_para_fila(uuid, text)', 'fn_lead_exigir_gestor()',
     'fn_lead_acao_do_vendedor()', 'fn_leads_guarda_entrada()', 'leads_verificar_prazos()',
-    'fn_leads_meus_contatos()', 'lead_vendedores()', 'lead_distribuir(uuid, uuid)', 'lead_triar(uuid, text, text)'] LOOP
+    'lead_contato(uuid)', 'fn_lead_candidatos(text, text, boolean)', 'fn_lead_ultima_acao(uuid)', 'lead_vendedores()', 'lead_distribuir(uuid, uuid)', 'lead_triar(uuid, text, text)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);
   END LOOP;
-  FOREACH f IN ARRAY ARRAY['fn_leads_meus_contatos()', 'lead_vendedores()', 'lead_distribuir(uuid, uuid)', 'lead_triar(uuid, text, text)'] LOOP
+  FOREACH f IN ARRAY ARRAY['lead_contato(uuid)', 'lead_vendedores()', 'lead_distribuir(uuid, uuid)', 'lead_triar(uuid, text, text)'] LOOP
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO authenticated', f);
   END LOOP;
 END $acl$;
@@ -841,9 +1015,8 @@ RESET lock_timeout;
 -- SELECT cron.unschedule('singu-leads-prazos');
 -- DROP TRIGGER IF EXISTS trg_leads_acao_do_vendedor ON public.leads;
 -- DROP TRIGGER IF EXISTS trg_leads_guarda_entrada ON public.leads;
--- DROP POLICY IF EXISTS contacts_lead_distribuido_select ON public.contacts;
 -- DROP POLICY IF EXISTS leads_gestor_select ON public.leads;
 -- (recriar eventos_tratador_do_sistema e fn_evento_inbox_reprocessar a partir de 20261226190000: lead.captado volta a
 --  ficar guardado como sem tratador. A view aceita ficar como está; para tirar as colunas novas é DROP e recriar.)
 -- DROP FUNCTION IF EXISTS public.lead_triar(uuid, text, text), public.lead_distribuir(uuid, uuid), public.lead_vendedores(),
---   public.leads_verificar_prazos(), public.fn_evento_inbox_aplicar_lead(public.evento_inbox), public.fn_leads_meus_contatos();
+--   public.leads_verificar_prazos(), public.fn_evento_inbox_aplicar_lead(public.evento_inbox), public.lead_contato(uuid);

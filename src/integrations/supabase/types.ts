@@ -16286,6 +16286,50 @@ export type Database = {
           },
         ]
       }
+      contato_nao_contatar: {
+        Row: {
+          contact_id: string
+          created_at: string
+          decidido_em: string | null
+          decidido_por: string | null
+          id: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem?: string
+          pedido_em?: string
+          referencia?: string
+          situacao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contato_nao_contatar_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversation_analyses: {
         Row: {
           action_items: Json
@@ -56688,6 +56732,8 @@ export type Database = {
           lead_captado_id: string | null
           motivo_desqualificacao: string | null
           motivo_fila: string | null
+          nao_contatar_id: string | null
+          nao_contatar_situacao: string | null
           na_fila_desde: string | null
           observacoes: string | null
           origem_sistema: string | null
@@ -67798,6 +67844,16 @@ export type Database = {
       is_valid_cnpj: { Args: { cnpj: string }; Returns: boolean }
       is_valid_cpf: { Args: { cpf: string }; Returns: boolean }
       is_valid_email: { Args: { email_input: string }; Returns: boolean }
+      lead_contato: {
+        Args: { p_lead_id: string }
+        Returns: {
+          cargo: string | null
+          email: string | null
+          empresa: string | null
+          nome: string | null
+          telefone: string | null
+        }[]
+      }
       lead_distribuir: {
         Args: { p_lead_id: string; p_vendedor: string }
         Returns: undefined
