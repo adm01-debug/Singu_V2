@@ -1,6 +1,6 @@
--- Administrador só apaga com o segundo fator, nas tabelas em que ainda apagava sem ele.
+-- Administrador apaga com o segundo fator, nas tabelas da lista.
 --
--- Aviso em vez de silêncio: sem isto a tela diria que apagou, e nada teria acontecido. Vale para quem apaga direto pela API.
+-- É um aviso, e não uma recusa em silêncio, para a tela não dizer que apagou sem ter apagado. Vale para a API.
 -- As funções do banco e o servidor seguem iguais, e quem não é administrador também: as regras de cada tabela não mudam.
 
 SET lock_timeout TO '5s';
