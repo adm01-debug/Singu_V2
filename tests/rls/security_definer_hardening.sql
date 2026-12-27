@@ -124,8 +124,8 @@ BEGIN
   --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
   --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
   -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
-  --   lead_vendedores() (gestor ou admin na primeira linha), fn_leads_meus_contatos() (helper da policy de contacts, so
-  --   auth.uid()) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
+  --   lead_vendedores() (gestor, ou admin com segundo fator, na primeira linha), lead_contato(uuid) (so o dono do lead; so nome,
+  --   cargo, empresa e contato comercial) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
   -- +5 em 2026-12-27: fn_fornecedor_publicar_cadastro(uuid) e fn_fornecedor_cadastro_mudou() (20270101090000, avisam quem paga; sem
   --   EXECUTE para usuario); cadastro_pedir(text x5) e cadastro_meus_pedidos() (20270101100000, so auth.uid() com conta ativa) e
   --   cadastro_pedido_parecidas(uuid) (so quem decide a fila de revisao). Todas com search_path travado e sem anon.

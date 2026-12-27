@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CHAVE_LEADS, nomeDoLead, type LeadLinha } from '@/hooks/useLeads';
 import {
-  linkDoPedido, MOTIVO_FILA, useAcaoDaFila, useVendedoresParaLead, type EntradaLead,
+  linkDoPedido, MOTIVO_FILA, useAcaoDaFila, useContatoDoLead, useDecidirNaoContatar, useVendedoresParaLead, type EntradaLead,
 } from '@/hooks/useFilaDeLeads';
 
 function Prazo({ entrada }: { entrada: EntradaLead }) {
@@ -97,6 +97,37 @@ function VoltarParaFila({ leadId }: { leadId: string }) {
   );
 }
 
+/** O pedido veio do formulário, que é público: em contato que já existia, vale depois que alguém confirma. */
+function NaoQuerMensagem({ entrada }: { entrada: EntradaLead }) {
+  const decidir = useDecidirNaoContatar(CHAVE_LEADS);
+  const pedido = entrada.naoContatar;
+  if (pedido?.situacao === 'nao_procede') return null;
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-warning">
+      <span>Pediu para não receber mensagens.</span>
+      {pedido?.situacao === 'a_confirmar' && (
+        <>
+          <Button size="sm" variant="outline" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: pedido.id, situacao: 'valendo' })}>
+            Confirmado: não contatar
+          </Button>
+          <Button size="sm" variant="ghost" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: pedido.id, situacao: 'nao_procede' })}>
+            Não foi ele
+          </Button>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** O que o cadastro mostra a quem recebeu o lead sem ser dono do contato. */
+function ContatoNoCadastro({ leadId }: { leadId: string }) {
+  const contato = useContatoDoLead(leadId, true);
+  if (contato.isError) return <p className="text-muted-foreground">Não foi possível carregar o contato do cadastro.</p>;
+  if (!contato.data) return null;
+  const { nome, cargo, empresa, telefone, email } = contato.data;
+  return <p className="text-muted-foreground">No cadastro: {[nome, cargo, empresa, telefone, email].filter(Boolean).join(' · ')}</p>;
+}
+
 /** O que só existe em lead que entrou pelo site, WhatsApp ou telefone: fila, prazo, o que falta e o que não bate. */
 export function LeadEntrada({ lead, entrada, gestor }: { lead: LeadLinha; entrada: EntradaLead; gestor: boolean }) {
   const pedido = linkDoPedido(entrada);
@@ -121,7 +152,8 @@ export function LeadEntrada({ lead, entrada, gestor }: { lead: LeadLinha; entrad
           </span>
         </p>
       )}
-      {entrada.naoQuerMensagem && <p className="text-warning">Pediu para não receber mensagens.</p>}
+      {lead.meu && lead.contactId && !lead.abreContato && <ContatoNoCadastro leadId={lead.id} />}
+      {entrada.naoQuerMensagem && <NaoQuerMensagem entrada={entrada} />}
       {entrada.pendencias.length > 0 && <p className="text-muted-foreground">Falta: {entrada.pendencias.join(', ')}.</p>}
       {pedido && (
         <a href={pedido} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">

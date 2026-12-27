@@ -109,12 +109,12 @@ INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
 -- Entrada de leads (20261231220000): distribuir, triar e a lista de vendedores exigem gestor ou admin na primeira linha;
--- fn_leads_meus_contatos é helper da policy de contacts: só os contatos dos leads que o gestor entregou ao chamador.
+-- lead_contato mostra a quem recebeu o lead só nome, cargo, empresa e contato comercial.
 INSERT INTO _definer_auth(sig) VALUES
   ('lead_distribuir(p_lead_id uuid, p_vendedor uuid)'),
   ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
   ('lead_vendedores()'),
-  ('fn_leads_meus_contatos()');
+  ('lead_contato(p_lead_id uuid)');
 -- Pedido de cadastro (20270101100000): pedir e acompanhar é de qualquer conta ativa, sobre o próprio pedido; comparar com as
 -- empresas parecidas é só de quem decide a fila de revisão (fn_pode_ver_reprovadas_ic na primeira linha).
 INSERT INTO _definer_auth(sig) VALUES

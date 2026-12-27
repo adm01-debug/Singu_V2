@@ -16,9 +16,9 @@ Os +5 do cadastro:
 Os +5 de 2026-12-27 (`20261231220000`):
 
 - `lead_distribuir(uuid, uuid)`, `lead_triar(uuid, text, text)` e `lead_vendedores()`: fila de leads do gestor. A primeira
-  linha recusa quem não é gestor nem admin. `EXECUTE` para `authenticated`, sem `anon`.
-- `fn_leads_meus_contatos()`: helper da policy de `contacts`; devolve só os contatos dos leads que o gestor entregou a quem
-  chama. DEFINER para não reentrar na RLS de `leads`. `EXECUTE` para `authenticated`, sem `anon`.
+  linha recusa quem não é gestor nem admin com segundo fator. `EXECUTE` para `authenticated`, sem `anon`.
+- `lead_contato(uuid)`: o contato do lead, para quem o recebeu: só nome, cargo, empresa, telefone e e-mail comerciais. É a
+  única porta que o lead abre; a linha do contato segue fechada. `EXECUTE` para `authenticated`, sem `anon`.
 - `fn_lead_acao_do_vendedor()`: gatilho de `leads` que registra a ação do vendedor em `lead_entradas`, onde ninguém escreve
   pela API. Sem `EXECUTE` para `anon`/`authenticated`.
 

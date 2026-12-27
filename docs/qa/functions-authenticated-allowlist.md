@@ -68,10 +68,10 @@ A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `E
 
 | Assinatura | Validação |
 |---|---|
-| `lead_distribuir(uuid, uuid)` | Só gestor e admin; só lead da fila; só vendedor ativo; cliente da carteira não troca de vendedor aqui |
-| `lead_triar(uuid, text, text)` | Só gestor e admin; só lead sem vendedor; descartar exige motivo |
-| `lead_vendedores()` | Só gestor e admin; id e nome de vendedor ativo |
-| `fn_leads_meus_contatos()` | Helper de RLS: só os contatos dos leads entregues ao próprio chamador |
+| `lead_distribuir(uuid, uuid)` | Só gestor, ou admin com segundo fator; só vendedor ativo; confere a carteira na hora e não tira cliente de quem já o atende |
+| `lead_triar(uuid, text, text)` | Só gestor, ou admin com segundo fator; só lead sem vendedor; descartar exige motivo |
+| `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
+| `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 
 ### Pedido de cadastro — atualização de 2026-12-27
 
