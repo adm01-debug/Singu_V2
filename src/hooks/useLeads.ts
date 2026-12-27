@@ -82,7 +82,6 @@ type LinhaDaView = LinhaDeEntrada & {
   created_at: string | null;
   data_ultimo_contato: string | null;
   motivo_desqualificacao: string | null;
-  owner_id: string | null;
   created_by_id: string | null;
 };
 

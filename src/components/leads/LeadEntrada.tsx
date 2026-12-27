@@ -84,6 +84,19 @@ function AcoesDoGestor({ lead }: { lead: LeadLinha }) {
   );
 }
 
+/** Descartou ou marcou fornecedor por engano: o lead volta à fila. */
+function VoltarParaFila({ leadId }: { leadId: string }) {
+  const acao = useAcaoDaFila(CHAVE_LEADS);
+  return (
+    <Button
+      size="sm" variant="outline" disabled={acao.isPending}
+      onClick={() => acao.mutate({ tipo: 'triar', leadId, destino: 'cliente' })}
+    >
+      É cliente: voltar para a fila
+    </Button>
+  );
+}
+
 /** O que só existe em lead que entrou pelo site, WhatsApp ou telefone: fila, prazo, o que falta e o que não bate. */
 export function LeadEntrada({ lead, entrada, gestor }: { lead: LeadLinha; entrada: EntradaLead; gestor: boolean }) {
   const pedido = linkDoPedido(entrada);
@@ -117,6 +130,7 @@ export function LeadEntrada({ lead, entrada, gestor }: { lead: LeadLinha; entrad
         </a>
       )}
       {gestor && entrada.naFilaDesde && <AcoesDoGestor lead={lead} />}
+      {gestor && entrada.semVendedor && lead.status === 'desqualificado' && <VoltarParaFila leadId={lead.id} />}
     </div>
   );
 }

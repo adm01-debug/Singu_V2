@@ -22,6 +22,7 @@ const CAMPO: Record<string, string> = {
 export type EntradaLead = {
   origemSistema: string;
   leadCaptadoId: string;
+  semVendedor: boolean;
   vendedorNome: string | null;
   naFilaDesde: string | null;
   motivoFila: string | null;
@@ -35,6 +36,7 @@ export type EntradaLead = {
 };
 
 export type LinhaDeEntrada = {
+  owner_id: string | null;
   origem_sistema?: string | null;
   lead_captado_id?: string | null;
   vendedor_nome?: string | null;
@@ -54,6 +56,7 @@ export function paraEntrada(row: LinhaDeEntrada): EntradaLead | null {
   return {
     origemSistema: row.origem_sistema,
     leadCaptadoId: row.lead_captado_id,
+    semVendedor: row.owner_id === null,
     vendedorNome: row.vendedor_nome ?? null,
     naFilaDesde: row.na_fila_desde ?? null,
     motivoFila: row.motivo_fila ?? null,
@@ -106,7 +109,7 @@ export function useVendedoresParaLead(ativo: boolean) {
 
 export type AcaoDaFila =
   | { tipo: 'distribuir'; leadId: string; vendedor: { id: string; nome: string } }
-  | { tipo: 'triar'; leadId: string; destino: 'fornecedor' | 'sem_qualidade'; motivo?: string };
+  | { tipo: 'triar'; leadId: string; destino: 'cliente' | 'fornecedor' | 'sem_qualidade'; motivo?: string };
 
 export function useAcaoDaFila(chaveDosLeads: string) {
   const queryClient = useQueryClient();
@@ -119,6 +122,7 @@ export function useAcaoDaFila(chaveDosLeads: string) {
     },
     onSuccess: (_r, acao) => {
       if (acao.tipo === 'distribuir') toast.success(`Lead entregue a ${acao.vendedor.nome}.`);
+      else if (acao.destino === 'cliente') toast.success('Lead de volta à fila.');
       else if (acao.destino === 'fornecedor') toast.success('Marcado como fornecedor: segue em Cadastro, Pendências.');
       else toast.success('Lead descartado, com o motivo registrado.');
       void queryClient.invalidateQueries({ queryKey: [chaveDosLeads] });
