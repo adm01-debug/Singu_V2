@@ -16339,6 +16339,7 @@ export type Database = {
           contato_fica_id: string
           desfeita_em: string | null
           desfeita_por: string | null
+          empresa_do_certo: string | null
           feita_em: string
           feita_por: string | null
           id: string
@@ -16359,6 +16360,7 @@ export type Database = {
           contato_fica_id: string
           desfeita_em?: string | null
           desfeita_por?: string | null
+          empresa_do_certo?: string | null
           feita_em?: string
           feita_por?: string | null
           id?: string
@@ -16379,6 +16381,7 @@ export type Database = {
           contato_fica_id?: string
           desfeita_em?: string | null
           desfeita_por?: string | null
+          empresa_do_certo?: string | null
           feita_em?: string
           feita_por?: string | null
           id?: string
