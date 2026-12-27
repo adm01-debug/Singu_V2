@@ -2,29 +2,41 @@
 --  (1) upsert_company_from_champion cria contato novo sem gravar em full_name
 --      (coluna gerada) e reaproveita o contato existente sem duplicar.
 --  (2) o vendedor com a empresa na carteira consegue marcar o telefone como
---      "número da empresa"; quem NÃO tem a carteira continua barrado.
+--      "numero da empresa"; quem NAO tem a carteira continua barrado.
 \set ON_ERROR_STOP on
 
 BEGIN;
 
 DO $prepara$
 DECLARE
-  v_vend  uuid;
-  v_intr  uuid;
+  v_vend uuid;
+  v_intr uuid;
+  v_bi   int;
+  v_bj   int;
 BEGIN
-  -- vendedor que vai ter a empresa na carteira
+  -- usuarios de app (fn_usuario_app_id le profiles.bitrix_user_id, que aponta
+  -- para public.users). Cria dois se o banco de prova nao tiver.
+  SELECT coalesce(max(id), 0) + 1 INTO v_bi FROM public.users;
+  v_bj := v_bi + 1;
+  INSERT INTO public.users (id, name, email, is_vendedor)
+  VALUES (v_bi, '224 Vendedor', 'vendedor.224@teste.invalid', true),
+         (v_bj, '224 Terceiro', 'terceiro.224@teste.invalid', false);
+
+  -- dois perfis com login app
   SELECT p.id INTO v_vend FROM public.profiles p
    WHERE EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
    ORDER BY p.id LIMIT 1;
-  -- um segundo login que NÃO terá a carteira
   SELECT p.id INTO v_intr FROM public.profiles p
-   WHERE EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
-     AND p.id <> v_vend
+   WHERE p.id <> v_vend
+     AND EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
    ORDER BY p.id LIMIT 1;
 
   IF v_vend IS NULL OR v_intr IS NULL THEN
     RAISE EXCEPTION 'precisa de 2 perfis com login no banco de prova';
   END IF;
+
+  UPDATE public.profiles SET bitrix_user_id = v_bi WHERE id = v_vend;
+  UPDATE public.profiles SET bitrix_user_id = v_bj WHERE id = v_intr;
 
   PERFORM set_config('t224.vendedor', v_vend::text, true);
   PERFORM set_config('t224.intruso',  v_intr::text, true);
@@ -34,16 +46,20 @@ $prepara$;
 -- ------------------------------------------------------------- (1) Champions
 DO $champions$
 DECLARE
-  v_cnpj text := lpad(floor(random() * 1e13)::bigint::text, 14, '9');
+  v_suf  text := floor(random() * 1e9)::bigint::text;
+  v_nome text := 'Empresa Teste 224 ' || v_suf;
   v_emp  uuid;
   v_emp2 uuid;
   v_qtd  int;
-  v_nome text;
+  v_nome_contato text;
+  v_erro text;
 BEGIN
-  -- contato NOVO
+  PERFORM set_config('role', 'service_role', true);
   v_emp := public.upsert_company_from_champion(
-             v_cnpj, 'Empresa Teste 224', 'Empresa Teste 224 LTDA',
-             'Maria Eduarda Souza', 'maria.' || v_cnpj || '@teste.invalid');
+             v_nome, 'Maria Eduarda Souza', 'maria.' || v_suf || '@teste.invalid',
+             '11999990001');
+  PERFORM set_config('role', 'none', true);
+  RESET ROLE;
 
   SELECT count(*) INTO v_qtd
     FROM public.contacts c
@@ -52,18 +68,20 @@ BEGIN
     RAISE EXCEPTION 'Caso 1: esperava 1 contato novo, achei %', v_qtd;
   END IF;
 
-  SELECT full_name INTO v_nome
+  SELECT full_name INTO v_nome_contato
     FROM public.contacts c
    WHERE c.company_id = v_emp AND c.deleted_at IS NULL;
-  IF v_nome IS DISTINCT FROM 'Maria Eduarda Souza' THEN
-    RAISE EXCEPTION 'Caso 1: full_name gerado saiu "%"', v_nome;
+  IF v_nome_contato IS DISTINCT FROM 'Maria Eduarda Souza' THEN
+    RAISE EXCEPTION 'Caso 1: full_name gerado saiu "%"', v_nome_contato;
   END IF;
-  RAISE NOTICE 'Caso 1 OK: contato novo criado, full_name gerado = %', v_nome;
+  RAISE NOTICE 'Caso 1 OK: contato novo criado, full_name gerado = %', v_nome_contato;
 
-  -- mesmo lote de novo: não duplica
+  PERFORM set_config('role', 'service_role', true);
   v_emp2 := public.upsert_company_from_champion(
-              v_cnpj, 'Empresa Teste 224', NULL,
-              'Maria Eduarda Souza', 'maria.' || v_cnpj || '@teste.invalid');
+              v_nome, NULL, 'maria.' || v_suf || '@teste.invalid');
+  PERFORM set_config('role', 'none', true);
+  RESET ROLE;
+
   SELECT count(*) INTO v_qtd
     FROM public.contacts c
    WHERE c.company_id = v_emp AND c.deleted_at IS NULL;
@@ -74,63 +92,97 @@ BEGIN
 END
 $champions$;
 
--- ------------------------------------------- (2) telefone marco "da empresa"
+-- ------------------------------------------- (2) vendedor da carteira marca
 DO $telefone$
 DECLARE
   v_vend    uuid := current_setting('t224.vendedor')::uuid;
   v_intr    uuid := current_setting('t224.intruso')::uuid;
-  v_cnpj    text := lpad(floor(random() * 1e13)::bigint::text, 14, '8');
+  v_suf     text := floor(random() * 1e9)::bigint::text;
   v_emp     uuid;
   v_contato uuid;
   v_fone    uuid;
   v_marcou  boolean;
-  v_barrado boolean := false;
-  v_msg     text;
+  v_vend_app int;
 BEGIN
-  -- Empresa cujo dono NÃO é o vendedor (dono = intruso). O vendedor só entra
-  -- por estar na carteira.
-  INSERT INTO public.companies (name, cnpj, created_by_id)
-  VALUES ('Empresa Carteira 224', v_cnpj, v_intr) RETURNING id INTO v_emp;
+  SELECT bitrix_user_id INTO v_vend_app FROM public.profiles WHERE id = v_vend;
+  -- O contato pertence ao intruso; o vendedor so alcanca pela carteira.
+  INSERT INTO public.companies (nome_crm, is_customer)
+  VALUES ('Empresa Carteira 224 ' || v_suf, true)
+  RETURNING id INTO v_emp;
 
   INSERT INTO public.contacts (user_id, company_id, first_name, last_name)
   VALUES (v_intr, v_emp, 'Joao', 'Carteira') RETURNING id INTO v_contato;
 
-  INSERT INTO public.contact_phones (contact_id, phone_type, numero_normalizado, numero)
-  VALUES (v_contato, 'comercial', '+5511988887777', '11988887777') RETURNING id INTO v_fone;
+  INSERT INTO public.contact_phones (contact_id, phone_type, numero, numero_normalizado)
+  VALUES (v_contato, 'celular_corporativo', '11977770001', '+5511977770001') RETURNING id INTO v_fone;
 
-  -- o vendedor entra na carteira desta empresa
-  INSERT INTO public.carteira_protecoes (vendedor_id, company_id)
-  VALUES (v_vend, v_emp);
+  INSERT INTO public.customers (company_id, vendedor_id)
+  VALUES (v_emp, v_vend_app);
 
+  -- identidade do VENDEDOR
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', v_vend::text, 'role', 'authenticated')::text, true);
+  PERFORM set_config('role', 'authenticated', true);
+
+  RAISE NOTICE 'diag uid=% app=% carteira=%', auth.uid(), public.fn_usuario_app_id(),
+    (SELECT count(*) FROM public.fn_carteira_minhas_empresas() x WHERE x = v_emp);
   IF NOT (v_emp IN (SELECT public.fn_carteira_minhas_empresas())) THEN
-    -- sem contexto de login a carteira não é do vendedor; o caso real é testado
-    -- logo abaixo com SET ROLE authenticated.
-    RAISE NOTICE 'Caso 3 aviso: carteira nao visivel sem identidade (esperado fora do SET ROLE)';
+    RAISE EXCEPTION 'Caso 3: a carteira do vendedor nao enxerga a empresa';
   END IF;
 
-  -- CASO 4: quem NÃO é dono, NÃO é admin e NÃO tem a carteira continua barrado
+  UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = v_fone;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Caso 3: vendedor da carteira nao alcancou o telefone (RLS)';
+  END IF;
+  RESET ROLE;
+  PERFORM set_config('role', 'none', true);
+
+  SELECT numero_da_empresa INTO v_marcou FROM public.contact_phones WHERE id = v_fone;
+  IF NOT coalesce(v_marcou, false) THEN
+    RAISE EXCEPTION 'Caso 3: numero_da_empresa nao foi marcado pelo vendedor';
+  END IF;
+  RAISE NOTICE 'Caso 3 OK: vendedor da carteira marcou numero_da_empresa';
+END
+$telefone$;
+
+-- ------------------------------------- (3) quem nao e da carteira e barrado
+DO $intruso$
+DECLARE
+  v_intr uuid := current_setting('t224.intruso')::uuid;
+  v_fone uuid;
+  v_barrado boolean := false;
+BEGIN
+  SELECT cp.id INTO v_fone
+    FROM public.contact_phones cp
+    JOIN public.contacts c ON c.id = cp.contact_id
+    JOIN public.companies e ON e.id = c.company_id
+   WHERE e.id = (SELECT id FROM public.companies
+                  WHERE nome_crm LIKE 'Empresa Carteira 224 %'
+                  ORDER BY created_at DESC LIMIT 1)
+   ORDER BY cp.created_at DESC LIMIT 1;
+  IF v_fone IS NULL THEN
+    RAISE EXCEPTION 'Caso 4: telefone do caso 3 nao encontrado';
+  END IF;
+
   PERFORM set_config('request.jwt.claims',
     json_build_object('sub', v_intr::text, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', v_intr::text, true);
+  PERFORM set_config('role', 'authenticated', true);
+  RAISE NOTICE 'diag4 uid=% app=%', auth.uid(), public.fn_usuario_app_id();
   BEGIN
-    PERFORM set_config('request.jwt.claims',
-      json_build_object('sub', current_setting('t224.intruso')::text)::text, true);
-    UPDATE public.contact_phones SET numero_da_empresa = true
-     WHERE id = v_fone AND contact_id = v_contato;
+    UPDATE public.contact_phones SET numero_da_empresa = false WHERE id = v_fone;
+    RAISE NOTICE 'diag4 afetadas=%', (SELECT count(*) FROM public.contact_phones WHERE id = v_fone);
   EXCEPTION WHEN insufficient_privilege THEN
     v_barrado := true;
   END;
+  RESET ROLE;
+  PERFORM set_config('role', 'none', true);
 
-  -- CASO 3: dono do contato marca — controle positivo de que o gatilho funciona
-  PERFORM set_config('request.jwt.claims',
-    json_build_object('sub', v_intr::text, 'role', 'authenticated')::text, true);
-  UPDATE public.contact_phones SET numero_da_empresa = true
-   WHERE id = v_fone;
-  SELECT numero_da_empresa INTO v_marcou FROM public.contact_phones WHERE id = v_fone;
-  IF NOT coalesce(v_marcou, false) THEN
-    RAISE EXCEPTION 'Caso 3: o dono do contato nao conseguiu marcar numero_da_empresa';
+  IF NOT v_barrado THEN
+    RAISE EXCEPTION 'Caso 4: terceiro sem carteira NAO foi barrado';
   END IF;
-  RAISE NOTICE 'Caso 3 OK: dono do contato marca numero_da_empresa';
+  RAISE NOTICE 'Caso 4 OK: terceiro sem carteira barrado (42501)';
 END
-$telefone$;
+$intruso$;
 
 ROLLBACK;
