@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.equipe_trilha (
 );
 COMMENT ON TABLE public.equipe_trilha IS 'Campos que uma correção mudou em uma ficha ou perfil da equipe, como estavam antes. Só o banco escreve; nada se apaga.';
 ALTER TABLE public.equipe_trilha ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.equipe_trilha FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.equipe_trilha FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON TABLE public.equipe_trilha TO authenticated;
 GRANT SELECT, INSERT ON TABLE public.equipe_trilha TO service_role;
 DROP POLICY IF EXISTS equipe_trilha_admin ON public.equipe_trilha;
