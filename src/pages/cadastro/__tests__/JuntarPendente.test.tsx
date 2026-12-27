@@ -3,12 +3,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const m = vi.hoisted(() => ({ rpc: vi.fn(), juncoes: [] as unknown[], gestor: true, toast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() } }));
+const m = vi.hoisted(() => ({ rpc: vi.fn(), juncoes: [] as unknown[], saida: [] as unknown[], gestor: true, toast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() } }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: m.rpc,
-    from: () => {
-      const q = { select: () => q, is: () => q, order: () => q, limit: () => Promise.resolve({ data: m.juncoes, error: null }) };
+    from: (tabela: string) => {
+      const data = () => (tabela === 'contato_nao_contatar' ? m.saida : m.juncoes);
+      const q = { select: () => q, is: () => q, eq: () => q, in: () => q, order: () => q, limit: () => Promise.resolve({ data: data(), error: null }) };
       return q;
     },
   },
@@ -29,7 +30,7 @@ const abre = (tela: React.ReactElement) =>
 
 describe('juntar cadastro pendente', () => {
   beforeEach(() => {
-    m.gestor = true; m.juncoes = [];
+    m.gestor = true; m.juncoes = []; m.saida = [];
     m.rpc.mockReset(); Object.values(m.toast).forEach((f) => f.mockReset());
     m.rpc.mockImplementation((nome: string) => Promise.resolve(nome === 'contato_pendente_parecidos' ? { data: [ANA], error: null }
       : { data: { fusao_id: 'f1', leads_entregues: 1, vendedor: 'Vendedora', nao_devolvidos: [] }, error: null }));
@@ -47,6 +48,20 @@ describe('juntar cadastro pendente', () => {
     expect(opcoes.description).toContain('Vendedora');
     opcoes.action.onClick();
     await waitFor(() => expect(m.rpc).toHaveBeenCalledWith('contato_fusao_desfazer', { p_fusao_id: 'f1' }));
+  });
+
+  it('pedido de saída: vale por padrão, e dizer que não é da pessoa exige o motivo', async () => {
+    m.saida = [{ id: 'n1' }];
+    abre(<JuntarPendente contactId="pend" nome="Ana" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Já tem cadastro? Juntar' }));
+    const caixa = await screen.findByRole('checkbox', { name: /Pediu para não receber contato/ });
+    expect(caixa).toBeChecked();
+    const botao = await screen.findByRole('button', { name: 'Juntar a Ana Lima' });
+    fireEvent.click(caixa);
+    expect(botao).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Por que o pedido não é desta pessoa?'), { target: { value: 'o filho digitou' } });
+    fireEvent.click(botao);
+    await waitFor(() => expect(m.rpc).toHaveBeenCalledWith('contato_juntar_pendente', { p_pendente: 'pend', p_certo: 'certo', p_saida_vale: false, p_saida_motivo: 'o filho digitou' }));
   });
 
   it('sem parecido, deixa buscar outra pessoa', async () => {

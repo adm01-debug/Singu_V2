@@ -11,6 +11,7 @@ const RespostaSchema = z.object({
   nao_movidos: z.number().optional(),
   leads_entregues: z.number().optional(),
   vendedor: z.string().nullish(),
+  leads_na_fila: z.number().optional(),
   nao_devolvidos: z.array(z.object({ tabela: z.string() }).passthrough()).optional(),
 });
 
@@ -24,6 +25,20 @@ export function useParecidosDoPendente(contactId: string, ativo: boolean) {
       const { data, error } = await supabase.rpc('contato_pendente_parecidos', { p_contact_id: contactId });
       if (error) throw error;
       return data ?? [];
+    },
+  });
+}
+
+/** O pendente pediu para não receber contato? A junção pergunta se o pedido é da mesma pessoa. */
+export function usePedidoDeSaida(contactId: string, ativo: boolean) {
+  return useQuery({
+    queryKey: [CHAVE, 'saida', contactId],
+    enabled: ativo,
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('contato_nao_contatar').select('id').eq('contact_id', contactId).in('situacao', ['valendo', 'a_confirmar']).limit(1);
+      if (error) throw error;
+      return data.length > 0;
     },
   });
 }
@@ -60,7 +75,7 @@ export function useDesfazerJuncao() {
     },
     onSuccess: (r) => {
       if (r.nao_devolvidos?.length) toast.warning('Junção desfeita, com uma ressalva', { description: 'Parte do histórico já tinha sido levada para outro cadastro e ficou lá.' });
-      else toast.success('Junção desfeita', { description: 'O cadastro voltou para a triagem.' });
+      else toast.success('Junção desfeita', { description: r.leads_na_fila ? 'O cadastro voltou para a triagem, e o pedido, para a fila de leads.' : 'O cadastro voltou para a triagem.' });
     },
     onError: (e) => toast.error(parseApiError(e)),
     onSettled: depois,
@@ -71,8 +86,13 @@ export function useJuntarPendente() {
   const depois = useDepoisDeMudar();
   const desfazer = useDesfazerJuncao();
   return useMutation({
-    mutationFn: async (v: { pendenteId: string; certoId: string }) => {
-      const { data, error } = await supabase.rpc('contato_juntar_pendente', { p_pendente: v.pendenteId, p_certo: v.certoId });
+    mutationFn: async (v: { pendenteId: string; certoId: string; saidaNaoEDela?: string }) => {
+      const { data, error } = await supabase.rpc('contato_juntar_pendente', {
+        p_pendente: v.pendenteId,
+        p_certo: v.certoId,
+        ...(v.saidaNaoEDela !== undefined && { p_saida_vale: false, p_saida_motivo: v.saidaNaoEDela }),
+      });
+      if (error?.code === '57014') throw new Error('Este cadastro tem histórico demais para juntar pela tela. Nada foi alterado.');
       if (error) throw error;
       return RespostaSchema.parse(data);
     },

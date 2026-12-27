@@ -74,7 +74,7 @@ a `20270101170000` acrescenta mais 3:
 | `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
 | `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 | `contato_pendente_parecidos(uuid)` | Só gestor, ou admin com segundo fator; só para cadastro pendente; nome, empresa e vendedor de até 10 parecidos |
-| `contato_juntar_pendente(uuid, uuid, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
+| `contato_juntar_pendente(uuid, uuid, text, boolean, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
 | `contato_fusao_desfazer(uuid)` | Só gestor, ou admin com segundo fator; devolve o que a junção moveu, uma vez |
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
