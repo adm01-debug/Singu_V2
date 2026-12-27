@@ -12,7 +12,7 @@ BEGIN
           set_config('request.jwt.claims', CASE WHEN p_uid IS NULL THEN '{"role":"service_role"}' ELSE jsonb_build_object('sub', p_uid, 'role', 'authenticated', 'aal', p_aal)::text END, true);
   IF p_uid IS NULL THEN SET LOCAL ROLE service_role; ELSE SET LOCAL ROLE authenticated; END IF;
   BEGIN EXECUTE p_sql; GET DIAGNOSTICS n = ROW_COUNT; v := n::text; EXCEPTION WHEN OTHERS THEN v := SQLSTATE; END;
-  RESET ROLE;
+  RESET ROLE; PERFORM set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.confere(p_o_que text, p_veio text, p_esperado text) RETURNS void LANGUAGE plpgsql AS $$
@@ -46,6 +46,18 @@ BEGIN
   INSERT INTO public.user_contacts_link(user_id, contact_id, permission, shared_by) VALUES (outro, ct, 'edit', dono);
   PERFORM pg_temp.confere('quem recebeu edita', pg_temp.como(outro, format('UPDATE public.contacts SET notes = ''y'' WHERE id = %L', ct)), '1');
   PERFORM pg_temp.confere('quem recebeu não vira dono', pg_temp.como(outro, format('UPDATE public.contacts SET user_id = %L WHERE id = %L', outro, ct)), '42501');
+  INSERT INTO public.companies(nome_crm, user_id) VALUES ('De quem recebeu', outro) RETURNING id INTO alvo;
+  INSERT INTO public.users(id, name, is_vendedor) VALUES (987680002, 'O', true);
+  UPDATE public.profiles SET bitrix_user_id = 987680002 WHERE id = outro;
+  INSERT INTO public.customers(company_id, vendedor_id) VALUES (alvo, 987680002) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+  PERFORM pg_temp.confere('quem recebeu não leva para a própria empresa', pg_temp.como(outro, format('UPDATE public.contacts SET company_id = %L WHERE id = %L', alvo, ct)), '42501');
+  PERFORM pg_temp.confere('quem recebeu não solta da empresa', pg_temp.como(outro, format('UPDATE public.contacts SET company_id = NULL WHERE id = %L', ct)), '42501');
+  PERFORM pg_temp.confere('quem recebeu não arquiva', pg_temp.como(outro, format('UPDATE public.contacts SET deleted_at = now() WHERE id = %L', ct)), '42501');
+  PERFORM pg_temp.confere('o dono troca a empresa', pg_temp.como(dono, format('UPDATE public.contacts SET company_id = NULL WHERE id = %L', ct)), '1');
+  PERFORM pg_temp.confere('e devolve', pg_temp.como(dono, format('UPDATE public.contacts SET company_id = %L WHERE id = %L', co, ct)), '1');
+  UPDATE public.customers SET vendedor_id = 987680001 WHERE company_id = alvo;  -- agora as duas empresas são da carteira do vendedor
+  PERFORM pg_temp.confere('o vendedor da carteira leva entre empresas dele', pg_temp.como(vend, format('UPDATE public.contacts SET company_id = %L WHERE id = %L', alvo, ct)), '1');
+  PERFORM pg_temp.confere('o dono traz de volta', pg_temp.como(dono, format('UPDATE public.contacts SET company_id = %L WHERE id = %L', co, ct)), '1');
   UPDATE public.contacts SET user_id = ad WHERE id = ct;
   PERFORM pg_temp.confere('trocou de dono: não vê', pg_temp.como(outro, format('SELECT 1 FROM public.contacts WHERE id = %L', ct)), '0');
   PERFORM pg_temp.confere('trocou de dono: não edita', pg_temp.como(outro, format('UPDATE public.contacts SET notes = ''z'' WHERE id = %L', ct)), '0');

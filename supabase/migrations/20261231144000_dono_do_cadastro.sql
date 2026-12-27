@@ -1,5 +1,5 @@
 -- Dono de empresa e de contato (user_id): quem passa o cadastro a outra pessoa é o próprio dono, o administrador ou o servidor.
--- Vendedor da carteira continua editando o resto. As funções do banco que entregam, juntam ou repassam conferem quem chama e seguem iguais.
+-- Vendedor da carteira continua editando o resto. Quem recebeu um contato para editar não troca a empresa dele nem arquiva. As funções do banco que entregam, juntam ou repassam conferem quem chama e seguem iguais.
 --
 -- Compartilhar contato: vale o que o dono atual compartilhou. Contato que troca de dono não leva os compartilhamentos do anterior:
 -- a linha fica guardada, sem valer, e o dono novo compartilha com quem quiser, inclusive com as mesmas pessoas.
@@ -17,7 +17,14 @@ BEGIN
      OR (auth.jwt()->>'aal' = 'aal2' AND public.has_role(auth.uid(), 'admin'::public.app_role)) THEN
     RETURN NEW;
   END IF;
-  RAISE EXCEPTION 'Só o dono do cadastro ou o administrador passa a outra pessoa' USING ERRCODE = '42501';
+  IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN
+    RAISE EXCEPTION 'Só o dono do cadastro ou o administrador passa a outra pessoa' USING ERRCODE = '42501';
+  END IF;
+  -- Daqui em diante é contato mudando de empresa ou sendo arquivado: além do dono, só o vendedor que tem a empresa dele na carteira.
+  IF OLD.company_id IN (SELECT public.fn_carteira_minhas_empresas()) THEN
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION 'Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono' USING ERRCODE = '42501';
 END;
 $fn$;
 REVOKE ALL ON FUNCTION public.fn_dono_do_cadastro() FROM PUBLIC, anon, authenticated;
@@ -27,8 +34,8 @@ DROP TRIGGER IF EXISTS trg_companies_dono_do_cadastro ON public.companies;
 CREATE TRIGGER trg_companies_dono_do_cadastro BEFORE UPDATE OF user_id ON public.companies
   FOR EACH ROW WHEN (NEW.user_id IS DISTINCT FROM OLD.user_id) EXECUTE FUNCTION public.fn_dono_do_cadastro();
 DROP TRIGGER IF EXISTS trg_contacts_dono_do_cadastro ON public.contacts;
-CREATE TRIGGER trg_contacts_dono_do_cadastro BEFORE UPDATE OF user_id ON public.contacts
-  FOR EACH ROW WHEN (NEW.user_id IS DISTINCT FROM OLD.user_id) EXECUTE FUNCTION public.fn_dono_do_cadastro();
+CREATE TRIGGER trg_contacts_dono_do_cadastro BEFORE UPDATE OF user_id, company_id, deleted_at ON public.contacts
+  FOR EACH ROW WHEN (NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.company_id IS DISTINCT FROM OLD.company_id OR NEW.deleted_at IS DISTINCT FROM OLD.deleted_at) EXECUTE FUNCTION public.fn_dono_do_cadastro();
 
 ALTER TABLE public.user_contacts_link DROP CONSTRAINT IF EXISTS user_contacts_link_user_id_contact_id_key;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_user_contacts_link_por_dono ON public.user_contacts_link (user_id, contact_id, shared_by);
