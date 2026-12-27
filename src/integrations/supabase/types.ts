@@ -16288,6 +16288,7 @@ export type Database = {
       }
       contato_nao_contatar: {
         Row: {
+          apagamento_pedido_em: string | null
           contact_id: string
           created_at: string
           decidido_em: string | null
@@ -16299,6 +16300,7 @@ export type Database = {
           situacao: string
         }
         Insert: {
+          apagamento_pedido_em?: string | null
           contact_id: string
           created_at?: string
           decidido_em?: string | null
@@ -16310,6 +16312,7 @@ export type Database = {
           situacao: string
         }
         Update: {
+          apagamento_pedido_em?: string | null
           contact_id?: string
           created_at?: string
           decidido_em?: string | null
