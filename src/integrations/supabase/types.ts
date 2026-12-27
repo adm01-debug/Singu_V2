@@ -16295,12 +16295,16 @@ export type Database = {
           feita_em: string
           feita_por: string | null
           id: string
+          leads_antes: Json
           motivo: string
           movidos: Json
           nao_movidos: Json
           nome_arquivado: string | null
           nome_fica: string | null
           principais_desmarcados: Json
+          saida_antes: Json
+          saida_motivo: string | null
+          saida_vale: boolean | null
           tarefas_fechadas: Json
         }
         Insert: {
@@ -16311,12 +16315,16 @@ export type Database = {
           feita_em?: string
           feita_por?: string | null
           id?: string
+          leads_antes?: Json
           motivo: string
           movidos?: Json
           nao_movidos?: Json
           nome_arquivado?: string | null
           nome_fica?: string | null
           principais_desmarcados?: Json
+          saida_antes?: Json
+          saida_motivo?: string | null
+          saida_vale?: boolean | null
           tarefas_fechadas?: Json
         }
         Update: {
@@ -16327,12 +16335,16 @@ export type Database = {
           feita_em?: string
           feita_por?: string | null
           id?: string
+          leads_antes?: Json
           motivo?: string
           movidos?: Json
           nao_movidos?: Json
           nome_arquivado?: string | null
           nome_fica?: string | null
           principais_desmarcados?: Json
+          saida_antes?: Json
+          saida_motivo?: string | null
+          saida_vale?: boolean | null
           tarefas_fechadas?: Json
         }
         Relationships: []
@@ -62727,7 +62739,13 @@ export type Database = {
       coop003_exec: { Args: { p_data: string }; Returns: Json }
       contato_fusao_desfazer: { Args: { p_fusao_id: string }; Returns: Json }
       contato_juntar_pendente: {
-        Args: { p_certo: string; p_motivo?: string; p_pendente: string }
+        Args: {
+          p_certo: string
+          p_motivo?: string
+          p_pendente: string
+          p_saida_motivo?: string
+          p_saida_vale?: boolean
+        }
         Returns: Json
       }
       contato_pendente_parecidos: {
