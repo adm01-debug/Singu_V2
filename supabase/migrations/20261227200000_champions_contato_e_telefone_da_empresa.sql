@@ -29,48 +29,51 @@
 -- fiel do que roda hoje: nenhuma mudança de comportamento.
 
 -- ---------------------------------------------------------------- (1) Champions
+-- Cópia fiel da função vigente (migration 20261206180000), com UMA correção:
+-- o INSERT grava first_name/last_name em vez de full_name. A assinatura e os
+-- nomes dos parâmetros não mudam (o Postgres recusa renomear parâmetro).
 CREATE OR REPLACE FUNCTION public.upsert_company_from_champion(
-  p_cnpj text,
-  p_nome_fantasia text,
-  p_razao_social text DEFAULT NULL,
-  p_contato text DEFAULT NULL,
-  p_email text DEFAULT NULL
+  p_name text,
+  p_contact_name text DEFAULT NULL,
+  p_email text DEFAULT NULL,
+  p_phone text DEFAULT NULL,
+  p_source text DEFAULT 'promo-champions'
 )
 RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $function$
+SET search_path = public
+AS $$
 DECLARE
+  v_nome       text := btrim(coalesce(p_name, ''));
+  v_contato    text := nullif(btrim(coalesce(p_contact_name, '')), '');
+  v_email      text := lower(nullif(btrim(coalesce(p_email, '')), ''));
+  v_phone      text := nullif(btrim(coalesce(p_phone, '')), '');
   v_company_id uuid;
   v_contact_id uuid;
-  v_cnpj       text := nullif(btrim(regexp_replace(coalesce(p_cnpj, ''), '\D', '', 'g')), '');
-  v_nome       text := nullif(btrim(p_nome_fantasia), '');
-  v_razao      text := nullif(btrim(p_razao_social), '');
-  v_contato    text := nullif(btrim(p_contato), '');
-  v_email      text := nullif(lower(btrim(p_email)), '');
-  v_phone      text := NULL;
   v_primeiro   text;
   v_resto      text;
 BEGIN
-  IF v_cnpj IS NULL THEN
-    RAISE EXCEPTION 'upsert_company_from_champion: CNPJ obrigatório';
+  IF v_nome = '' THEN
+    RAISE EXCEPTION 'upsert_company_from_champion: p_name obrigatorio'
+      USING ERRCODE = '22023';
   END IF;
 
   SELECT id INTO v_company_id
     FROM public.companies
-   WHERE regexp_replace(coalesce(cnpj, ''), '\D', '', 'g') = v_cnpj
+   WHERE deleted_at IS NULL
+     AND lower(btrim(nome_crm)) = lower(v_nome)
+   ORDER BY created_at NULLS LAST
    LIMIT 1;
 
   IF v_company_id IS NULL THEN
-    INSERT INTO public.companies (name, cnpj, razao_social)
-    VALUES (coalesce(v_nome, v_razao, v_cnpj), v_cnpj, v_razao)
+    INSERT INTO public.companies (nome_crm, is_customer)
+    VALUES (v_nome, true)
     RETURNING id INTO v_company_id;
-  ELSE
-    UPDATE public.companies
-       SET name        = coalesce(name, v_nome),
-           razao_social = coalesce(razao_social, v_razao)
-     WHERE id = v_company_id;
+  ELSIF NOT EXISTS (
+    SELECT 1 FROM public.companies WHERE id = v_company_id AND is_customer IS TRUE
+  ) THEN
+    UPDATE public.companies SET is_customer = true WHERE id = v_company_id;
   END IF;
 
   IF v_contato IS NULL AND v_email IS NULL AND v_phone IS NULL THEN
@@ -98,7 +101,7 @@ BEGIN
   END IF;
 
   IF v_contact_id IS NULL THEN
-    -- full_name é GERADA: só entram as partes.
+    -- #224: full_name e GERADA — o INSERT so aceita as partes.
     v_primeiro := split_part(v_contato, ' ', 1);
     v_resto    := nullif(btrim(substr(v_contato, length(v_primeiro) + 1)), '');
     INSERT INTO public.contacts (company_id, first_name, last_name, email, phone)
@@ -113,13 +116,10 @@ BEGIN
 
   RETURN v_company_id;
 END;
-$function$;
+$$;
 
 COMMENT ON FUNCTION public.upsert_company_from_champion(text, text, text, text, text) IS
-  'SINGU: upsert idempotente de empresa+contato publicado pelo Promo Champions (fonte unica de cadastro). #224: divide o nome em first_name/last_name porque full_name e coluna gerada.';
-
-REVOKE ALL ON FUNCTION public.upsert_company_from_champion(text, text, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.upsert_company_from_champion(text, text, text, text, text) TO service_role;
+  'SINGU: upsert idempotente de empresa+contato publicado pelo Promo Champions (fonte unica de cadastro). #224: grava first_name/last_name porque full_name e coluna gerada.';
 
 -- ------------------------------------------------- (2) telefone da empresa
 CREATE OR REPLACE FUNCTION public.guard_contact_relation_write()
