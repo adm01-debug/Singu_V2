@@ -16288,6 +16288,7 @@ export type Database = {
       }
       contato_nao_contatar: {
         Row: {
+          apagamento_pedido_em: string | null
           contact_id: string
           created_at: string
           decidido_em: string | null
@@ -16299,6 +16300,7 @@ export type Database = {
           situacao: string
         }
         Insert: {
+          apagamento_pedido_em?: string | null
           contact_id: string
           created_at?: string
           decidido_em?: string | null
@@ -16310,6 +16312,7 @@ export type Database = {
           situacao: string
         }
         Update: {
+          apagamento_pedido_em?: string | null
           contact_id?: string
           created_at?: string
           decidido_em?: string | null
@@ -29998,6 +30001,56 @@ export type Database = {
           },
         ]
       }
+      lead_correcoes: {
+        Row: {
+          campo: string
+          correcao_id: string
+          corrigido_em: string
+          created_at: string
+          decidido_em: string | null
+          decidido_por: string | null
+          id: string
+          lead_id: string
+          origem_sistema: string
+          situacao: string
+          valor_novo: string
+        }
+        Insert: {
+          campo: string
+          correcao_id: string
+          corrigido_em: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          lead_id: string
+          origem_sistema: string
+          situacao?: string
+          valor_novo: string
+        }
+        Update: {
+          campo?: string
+          correcao_id?: string
+          corrigido_em?: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          lead_id?: string
+          origem_sistema?: string
+          situacao?: string
+          valor_novo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_correcoes_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_entradas: {
         Row: {
           aceita_contato: boolean | null
@@ -30023,6 +30076,7 @@ export type Database = {
           prazo_em: string | null
           prazo_estourado_em: string | null
           publicado_em: string | null
+          retirado_em: string | null
           triado_em: string | null
           triado_por: string | null
           triagem: string | null
@@ -30055,6 +30109,7 @@ export type Database = {
           prazo_em?: string | null
           prazo_estourado_em?: string | null
           publicado_em?: string | null
+          retirado_em?: string | null
           triado_em?: string | null
           triado_por?: string | null
           triagem?: string | null
@@ -30087,6 +30142,7 @@ export type Database = {
           prazo_em?: string | null
           prazo_estourado_em?: string | null
           publicado_em?: string | null
+          retirado_em?: string | null
           triado_em?: string | null
           triado_por?: string | null
           triagem?: string | null

@@ -128,13 +128,13 @@ BEGIN
   --   cargo, empresa e contato comercial) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
   -- +3 em 2026-12-27 (20261231230000_ciclo_do_lead_com_champions): fn_lead_movimento_entrada(), fn_lead_movimento_vendedor()
   --   e fn_lead_movimento_triagem(), gatilhos que publicam o que mudou na fila. search_path travado, sem EXECUTE.
-  RAISE NOTICE 'DEFINER total = % (baseline 235).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 236).', total;
 
-  IF total <> 235 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 235; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 236 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 236; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 235/235 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 236/236 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
