@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/prova-executor-*']
   pull_request:
     branches: [main]
 
@@ -38,7 +38,7 @@ jobs:
           exit $rc
 
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.EXECUTOR_LOCAL_SEGREDOS == 'sim' && 'executor-segredo' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -264,7 +264,7 @@ jobs:
   # 21 de 22 consultas do app. Nenhum passo deste job usa segredo ou alcanca a producao.
   rls-descartavel:
     name: Matriz e cobertura RLS no banco descartavel
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
