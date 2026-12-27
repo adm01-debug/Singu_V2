@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { getErrorMessage } from '@/lib/ux-messages';
 import { logger } from '@/lib/logger';
 import { captureError } from '@/lib/errorReporting';
+import { captureException } from '@/lib/sentry';
 import { ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk } from '@/lib/chunkLoadError';
 
 interface Props {
@@ -54,6 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return;
     }
 
+    captureException(error);
     logger.critical('ErrorBoundary: render error caught', {
       error: error.message,
       stack: error.stack,

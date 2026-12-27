@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { isProviderOrderError, PROVIDER_ORDER } from '@/lib/providerGuard';
 import { logger } from '@/lib/logger';
+import { captureException } from '@/lib/sentry';
 
 interface Props {
   children: ReactNode;
@@ -35,6 +36,7 @@ export class ProviderErrorBoundary extends Component<Props, State> {
     this.setState({ errorInfo });
     const isOrderIssue = isProviderOrderError(error);
 
+    captureException(error);
     logger.error(
       `[ProviderErrorBoundary] ${this.props.providerName} falhou:`,
       { error: error.message, stack: error.stack, isOrderIssue }

@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ACTIVE_THEME_STORAGE_KEY, bootstrapTheme } from "@/components/theme/themeBootstrap";
 import { initGlobalErrorHandlers } from "@/lib/errorReporting";
+import { initSentry } from "@/lib/sentry";
 import { ProviderErrorBoundary } from "@/components/feedback/ProviderErrorBoundary";
 import { resetExternalDataCircuitBreakers } from "@/lib/externalData";
 import { logger } from "@/lib/logger";
@@ -21,6 +22,7 @@ if (__E2E_HOOKS__) {
 }
 
 // ── Global system initialization ───────────────────────────────────────────
+initSentry();
 initGlobalErrorHandlers();
 bootstrapTheme(ACTIVE_THEME_STORAGE_KEY, "dark");
 

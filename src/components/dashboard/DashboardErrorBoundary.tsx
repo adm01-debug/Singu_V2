@@ -2,6 +2,7 @@ import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { logger } from "@/lib/logger";
+import { captureException } from "@/lib/sentry";
 
 interface Props {
   children: ReactNode;
@@ -28,6 +29,7 @@ export class DashboardErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    captureException(error);
     logger.error(`[Dashboard] Error in ${this.props.sectionName || 'widget'}:`, { error: error.message, stack: error.stack, componentStack: errorInfo.componentStack });
   }
 
