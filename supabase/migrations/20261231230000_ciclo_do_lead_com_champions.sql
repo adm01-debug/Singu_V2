@@ -38,7 +38,7 @@ COMMENT ON TABLE public.lead_repasses IS 'Passagens de lead do SDR ao closer, vi
 CREATE INDEX IF NOT EXISTS idx_lead_repasses_lead ON public.lead_repasses (lead_id);
 CREATE INDEX IF NOT EXISTS idx_lead_repasses_sem_resposta ON public.lead_repasses (created_at) WHERE respondido_em IS NULL;
 ALTER TABLE public.lead_repasses ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.lead_repasses FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.lead_repasses FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.lead_repasses TO service_role;
 DROP POLICY IF EXISTS lead_repasses_servico ON public.lead_repasses;
 CREATE POLICY lead_repasses_servico ON public.lead_repasses FOR ALL TO service_role USING (true) WITH CHECK (true);
