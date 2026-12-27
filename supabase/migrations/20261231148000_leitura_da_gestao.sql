@@ -29,8 +29,7 @@ ALTER POLICY contact_relation_active_owner_or_admin ON public.contact_emails USI
     OR EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_emails.contact_id AND c.deleted_at IS NULL AND c.company_id IN (SELECT public.fn_carteira_minhas_empresas()))
     OR (SELECT public.has_role(auth.uid(), 'manager'::public.app_role)));
 
--- Alterar e apagar e-mail dizia "qualquer pessoa logada", e só a restrição acima segurava. Agora a própria regra pede dono,
--- carteira ou administrador: para quem não é gestor nada muda, e o gestor lê sem gravar.
+-- Alterar e apagar e-mail: a própria regra pede dono, carteira ou administrador. O gestor lê sem gravar, e para os demais nada muda.
 ALTER POLICY company_emails_update ON public.company_emails USING (
     EXISTS (SELECT 1 FROM public.companies c WHERE c.id = company_emails.company_id AND c.user_id = (SELECT auth.uid()))
     OR (SELECT public.has_role(auth.uid(), 'admin'::public.app_role))
@@ -69,4 +68,4 @@ RESET lock_timeout;
 -- DROP POLICY contacts_admin_select ON public.contacts; DROP POLICY deals_admin_select ON public.deals; DROP POLICY interactions_admin_select ON public.interactions;
 -- ALTER POLICY singu_company_relation_scope (company_phones, company_emails) e contact_relation_active_owner_or_admin (contact_phones,
 --   contact_emails): mesma expressão, sem a última linha (gestor).
--- ALTER POLICY company_emails_update, company_emails_delete, contact_emails_update, contact_emails_delete USING ((SELECT auth.uid()) IS NOT NULL).
+-- ALTER POLICY company_emails_update, company_emails_delete, contact_emails_update, contact_emails_delete: recriar a partir da última migration que as define.
