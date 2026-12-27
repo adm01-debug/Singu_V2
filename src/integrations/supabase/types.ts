@@ -16286,6 +16286,149 @@ export type Database = {
           },
         ]
       }
+<<<<<<< HEAD
+||||||| parent of 9a8ad58a5 (feat(cadastro): tela para juntar o cadastro pendente e desfazer)
+      contato_nao_contatar: {
+        Row: {
+          contact_id: string
+          created_at: string
+          decidido_em: string | null
+          decidido_por: string | null
+          id: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem?: string
+          pedido_em?: string
+          referencia?: string
+          situacao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contato_nao_contatar_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+=======
+      contato_fusoes: {
+        Row: {
+          contato_arquivado_id: string
+          contato_fica_id: string
+          desfeita_em: string | null
+          desfeita_por: string | null
+          feita_em: string
+          feita_por: string | null
+          id: string
+          motivo: string
+          movidos: Json
+          nao_movidos: Json
+          nome_arquivado: string | null
+          nome_fica: string | null
+          principais_desmarcados: Json
+          tarefas_fechadas: Json
+        }
+        Insert: {
+          contato_arquivado_id: string
+          contato_fica_id: string
+          desfeita_em?: string | null
+          desfeita_por?: string | null
+          feita_em?: string
+          feita_por?: string | null
+          id?: string
+          motivo: string
+          movidos?: Json
+          nao_movidos?: Json
+          nome_arquivado?: string | null
+          nome_fica?: string | null
+          principais_desmarcados?: Json
+          tarefas_fechadas?: Json
+        }
+        Update: {
+          contato_arquivado_id?: string
+          contato_fica_id?: string
+          desfeita_em?: string | null
+          desfeita_por?: string | null
+          feita_em?: string
+          feita_por?: string | null
+          id?: string
+          motivo?: string
+          movidos?: Json
+          nao_movidos?: Json
+          nome_arquivado?: string | null
+          nome_fica?: string | null
+          principais_desmarcados?: Json
+          tarefas_fechadas?: Json
+        }
+        Relationships: []
+      }
+      contato_nao_contatar: {
+        Row: {
+          contact_id: string
+          created_at: string
+          decidido_em: string | null
+          decidido_por: string | null
+          id: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem?: string
+          pedido_em?: string
+          referencia?: string
+          situacao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contato_nao_contatar_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+>>>>>>> 9a8ad58a5 (feat(cadastro): tela para juntar o cadastro pendente e desfazer)
       conversation_analyses: {
         Row: {
           action_items: Json
@@ -62507,6 +62650,21 @@ export type Database = {
         }[]
       }
       coop003_exec: { Args: { p_data: string }; Returns: Json }
+      contato_fusao_desfazer: { Args: { p_fusao_id: string }; Returns: Json }
+      contato_juntar_pendente: {
+        Args: { p_certo: string; p_motivo?: string; p_pendente: string }
+        Returns: Json
+      }
+      contato_pendente_parecidos: {
+        Args: { p_contact_id: string }
+        Returns: {
+          contact_id: string
+          empresa: string
+          nome: string
+          por: string[]
+          vendedor: string
+        }[]
+      }
       count_notifications_unread: {
         Args: { p_user_id?: string }
         Returns: number

@@ -12,11 +12,13 @@ import {
 } from '@/hooks/useTriagemCadastros';
 import { parseApiError } from '@/lib/errorMessages';
 import { EntityPicker } from '@/components/cadastro/EntityPicker';
+import { useGestorDeLeads } from '@/hooks/useFilaDeLeads';
+import { JuntarPendente } from './JuntarPendente';
 
 const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação' };
 const CONFIANCA = { alta: 'certeza alta', media: 'certeza média', baixa: 'certeza baixa' } as const;
 
-function LinhaTriagem({ item }: { item: CadastroEmTriagem }) {
+function LinhaTriagem({ item, gestor }: { item: CadastroEmTriagem; gestor: boolean }) {
   const [papel, setPapel] = useState<PapelTriagem | undefined>(item.papel ?? undefined);
   const [empresa, setEmpresa] = useState(
     item.company_id ? { id: item.company_id, label: item.empresa_nome ?? 'Sem nome' } : null,
@@ -73,16 +75,18 @@ function LinhaTriagem({ item }: { item: CadastroEmTriagem }) {
       <Button onClick={onConfirmar} disabled={!papel || confirmar.isPending}>
         {confirmar.isPending ? 'Salvando...' : 'Confirmar'}
       </Button>
+      {gestor && <JuntarPendente contactId={item.contact_id} nome={nome} />}
     </li>
   );
 }
 
 /** Quem chegou sozinho pelo WhatsApp ou por ligação, com o papel sugerido, à espera de uma pessoa. */
 export function TriagemFila({ itens }: { itens: CadastroEmTriagem[] }) {
+  const { gestor } = useGestorDeLeads();
   return (
     <ul className="divide-y">
       {itens.map((item) => (
-        <LinhaTriagem key={item.contact_id} item={item} />
+        <LinhaTriagem key={item.contact_id} item={item} gestor={gestor} />
       ))}
     </ul>
   );
