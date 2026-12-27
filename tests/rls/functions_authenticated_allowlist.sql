@@ -106,6 +106,11 @@ INSERT INTO _definer_auth(sig) VALUES
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
+-- Par entre login e ficha (20270101200000): as três exigem administrador com segundo fator na primeira linha.
+INSERT INTO _definer_auth(sig) VALUES
+  ('equipe_logins_sem_ficha()'),
+  ('equipe_confirmar_par(p_perfil_id uuid, p_ficha_id integer)'),
+  ('equipe_desfazer_par(p_perfil_id uuid, p_motivo text)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda

@@ -12,6 +12,8 @@ import { Edit, UserCircle, Palmtree, Users, Snowflake } from 'lucide-react';
 import { useRodizioEquipe, useUpdateRodizioMembro, useRodizioConfigFlags } from '@/hooks/useRodizioEquipe';
 import type { RodizioCloserCarga, RodizioSdrCarga } from '@/types/rodizio';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useRBAC } from '@/hooks/useRBAC';
+import { LoginsSemFichaCard } from '../LoginsSemFichaCard';
 
 const QuickDistributeWidget = lazy(() => import('../QuickDistributeWidget'));
 
@@ -217,6 +219,7 @@ function SdrCard({ sdr }: { sdr: RodizioSdrCarga }) {
 export default function SalesTeamTab() {
   const { data, isLoading } = useRodizioEquipe();
   const { data: flags } = useRodizioConfigFlags();
+  const { hasRole } = useRBAC();
   const closers = data?.closers ?? [];
   const sdrs = data?.sdrs ?? [];
 
@@ -233,6 +236,7 @@ export default function SalesTeamTab() {
 
   return (
     <div className="space-y-4">
+      {hasRole('admin') && <LoginsSemFichaCard />}
       {flags && (!flags.closerAtivo || !flags.sdrAtivo) && (
         <Card className="border border-warning/30 bg-warning/5">
           <CardContent className="p-3 text-xs text-warning flex flex-wrap gap-x-4 gap-y-1">

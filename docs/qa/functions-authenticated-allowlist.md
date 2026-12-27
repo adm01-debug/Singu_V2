@@ -58,6 +58,9 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 | Assinatura | Validação |
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
+| `equipe_logins_sem_ficha()` | Só admin com segundo fator; logins ativos sem ficha, com a sugestão |
+| `equipe_confirmar_par(uuid, integer)` | Só admin com segundo fator; liga login e ficha livres, com trilha; não ativa ninguém |
+| `equipe_desfazer_par(uuid, text)` | Só admin com segundo fator; exige motivo, com trilha |
 
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 

@@ -63030,6 +63030,28 @@ export type Database = {
         Args: { target_date?: string }
         Returns: undefined
       }
+      equipe_confirmar_par: {
+        Args: { p_ficha_id: number; p_perfil_id: string }
+        Returns: undefined
+      }
+      equipe_desfazer_par: {
+        Args: { p_motivo: string; p_perfil_id: string }
+        Returns: undefined
+      }
+      equipe_logins_sem_ficha: {
+        Args: never
+        Returns: {
+          clientes: number
+          email: string
+          ficha_ativa: boolean
+          ficha_id: number
+          ficha_nome: string
+          nome: string
+          perfil_id: string
+          sugestao: string
+          ultimo_acesso: string
+        }[]
+      }
       estimate_cost: {
         Args: {
           p_input_tokens: number
