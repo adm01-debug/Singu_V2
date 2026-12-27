@@ -235,6 +235,8 @@ BEGIN
      OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l1, vb)) IS DISTINCT FROM '22023'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, g)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'distribuição aberta a quem não pode'; END IF;
+  -- nem o servidor apaga a entrada do lead ou o pedido de não contatar
+  IF EXISTS (SELECT 1 FROM unnest(ARRAY['lead_entradas', 'contato_nao_contatar']) t, unnest(ARRAY['DELETE', 'TRUNCATE']) p WHERE has_table_privilege('service_role', 'public.' || t, p)) THEN RAISE EXCEPTION 'o servidor pode apagar'; END IF;
   -- papel de vendedor sem ficha da equipe ligada, ativa e de vendedor não recebe lead: nem do gestor, nem pelo contato, nem pela carteira
   FOREACH erro IN ARRAY ARRAY['UPDATE public.users SET is_active = false WHERE id = 987650002', 'UPDATE public.users SET is_vendedor = false, is_active = true WHERE id = 987650002',
       format('UPDATE public.profiles SET bitrix_user_id = NULL WHERE id = %L', vb)] LOOP
