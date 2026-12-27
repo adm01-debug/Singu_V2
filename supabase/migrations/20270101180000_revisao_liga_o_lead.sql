@@ -165,6 +165,8 @@ BEGIN
   IF c.lead_id IS NULL THEN
     RAISE EXCEPTION 'O lead deste caso não existe mais' USING ERRCODE = '55000';
   END IF;
+  -- A mesma trava de quem recebe lead e conversa: duas aprovações do mesmo e-mail não criam dois contatos.
+  PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos'));
   SELECT * INTO l FROM public.leads WHERE id = c.lead_id FOR UPDATE;
   v_antes := CASE c.campo WHEN 'contact_id' THEN l.contact_id ELSE l.company_id END;
 

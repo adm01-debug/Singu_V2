@@ -8,7 +8,9 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { formatarDataBr } from '@/lib/carteiraTextos';
 import { useDecisaoRevisao, type CasoRevisao, type StatusRevisao } from '@/hooks/useFilaRevisao';
-import { avisoAoAprovar, nomeDoTipo, textoDoValor } from './revisaoTextos';
+import { TIPO_LEAD, useDesfazerCaso, useHistoricoDoCaso } from '@/hooks/useRevisaoLead';
+import { EscolherCadastro } from './EscolherCadastro';
+import { avisoAoAprovar, nomeDoTipo, pareceDivulgacao, textoDoValor } from './revisaoTextos';
 
 const STATUS_TEXTO: Record<StatusRevisao, string> = { pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada' };
 const ROTA_REFERENCIA: Record<string, string> = { company_id: '/empresas/', arquiva_id: '/empresas/', contact_id: '/contatos/' };
@@ -41,6 +43,12 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
   const [recusando, setRecusando] = useState(false);
   const [motivo, setMotivo] = useState('');
   const p = caso.payload;
+  const deLead = caso.tipo === TIPO_LEAD;
+  const temProposta = !deLead || Object.keys(p.proposta ?? {}).length > 0;
+  const criaContato = deLead && textoDoValor(p.proposta?.Acao) === 'criar contato';
+  const [escolhendo, setEscolhendo] = useState(false);
+  const historico = useHistoricoDoCaso(caso.id, deLead);
+  const desfazer = useDesfazerCaso();
   const referencias = Object.entries(p.referencias ?? {}).filter(
     ([k, v]) => ROTA_REFERENCIA[k] && typeof v === 'string' && v.length > 0,
   ) as [string, string][];
@@ -60,9 +68,16 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
         </div>
         {caso.status === 'pendente' && podeDecidir && (
           <div className="flex items-center gap-2">
-            <Button size="sm" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: caso.id, decisao: 'aprovada' })}>
-              <Check className="mr-1 h-4 w-4" /> Aprovar
-            </Button>
+            {temProposta && (
+              <Button size="sm" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: caso.id, decisao: 'aprovada' })}>
+                <Check className="mr-1 h-4 w-4" /> Aprovar
+              </Button>
+            )}
+            {deLead && (
+              <Button size="sm" variant={temProposta ? 'outline' : 'default'} aria-expanded={escolhendo} onClick={() => setEscolhendo(!escolhendo)}>
+                {temProposta ? 'Escolher outro' : 'Escolher qual é'}
+              </Button>
+            )}
             <Button size="sm" variant="outline" disabled={decidir.isPending} onClick={() => setRecusando(true)}>
               <X className="mr-1 h-4 w-4" /> Recusar
             </Button>
@@ -74,6 +89,25 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
         <Campos titulo="Proposta" campos={p.proposta} />
         <Campos titulo="Prova" campos={p.prova} />
       </div>
+
+      {deLead && caso.status === 'pendente' && (
+        <p className="text-xs font-medium text-foreground">
+          {!temProposta ? 'Mais de um cadastro combina com este lead. Escolha o certo; dá para desfazer.'
+            : criaContato ? 'Aprovar cria o contato e liga o lead a ele. Dá para desfazer.' : 'Aprovar liga o lead a este contato. Dá para desfazer.'}
+        </p>
+      )}
+      {criaContato && caso.status === 'pendente' && pareceDivulgacao(p.prova?.Lead, p.prova?.Emails) && (
+        <p role="note" className="text-xs font-medium text-warning">O nome é igual ao do site do remetente. Pode ser divulgação, e não uma pessoa: confira antes de aprovar.</p>
+      )}
+      {historico.data?.nenhum && caso.status === 'pendente' && (
+        <p className="text-xs text-muted-foreground">Em {formatarDataBr(historico.data.nenhum.feito_em)}, nenhum servia: <span className="italic">{historico.data.nenhum.motivo}</span></p>
+      )}
+      {escolhendo && caso.status === 'pendente' && podeDecidir && (
+        <EscolherCadastro casoId={caso.id} lado={caso.chave_origem.split(':')[2] === 'contato' || p.motivo_revisao?.startsWith('contato') ? 'contact' : 'company'} />
+      )}
+      {historico.data?.ligado && caso.status === 'aprovada' && podeDecidir && (
+        <Button size="sm" variant="outline" disabled={desfazer.isPending} onClick={() => desfazer.mutate(caso.id)}>Desfazer a ligação</Button>
+      )}
 
       {caso.status === 'pendente' && avisoAoAprovar(caso.tipo) && (
         <p className="text-xs font-medium text-foreground">{avisoAoAprovar(caso.tipo)}</p>

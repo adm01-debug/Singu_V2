@@ -8,7 +8,8 @@ import { useActionToast } from '@/hooks/useActionToast';
  * Fila de revisão dos casos duvidosos (migration 20261231121500). As RPCs ainda não estão nos tipos
  * gerados (`@/integrations/supabase/types`, que outros chats também editam): o cast fica isolado aqui e
  * o retorno é validado com Zod. Ler: admin, gestor e Inteligência Comercial (os demais recebem lista
- * vazia). Decidir: só `revisao_decidir`, que registra a decisão e NÃO grava nada em contatos/empresas.
+ * vazia). Decidir: `revisao_decidir`. Aprovar grava nos cadastros repetidos (20261231210500) e nos leads do Bitrix
+ * (20270101180000, com a escolha em useRevisaoLead); nos demais tipos, só registra a decisão.
  */
 type RpcFilaRevisao = 'revisao_fila_listar' | 'revisao_fila_contagem' | 'revisao_decidir';
 
@@ -69,7 +70,8 @@ const ResultadoSchema = z.object({
   message: z.string().optional(),
 });
 
-const KEY = ['fila-revisao'] as const;
+export const CHAVE_FILA_REVISAO = ['fila-revisao'] as const;
+const KEY = CHAVE_FILA_REVISAO;
 export const LIMITE_PAGINA = 100;
 
 export function useFilaRevisao(tipo: string | null, status: StatusRevisao | null) {
