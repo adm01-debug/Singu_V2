@@ -11,6 +11,11 @@ vi.mock('@/hooks/useFilaRevisao', async (importOriginal) => {
   return { ...original, useDecisaoRevisao: () => ({ mutate, isPending: false }) };
 });
 
+vi.mock('@/hooks/useRevisaoLead', () => ({
+  TIPO_LEAD: 'lead_bitrix_vinculo', useHistoricoDoCaso: () => ({ data: undefined }), useDesfazerCaso: () => ({ mutate: vi.fn(), isPending: false }),
+  useCandidatosDoCaso: vi.fn(), useEscolherNoCaso: vi.fn(), useNenhumServe: vi.fn(),
+}));
+
 const caso: CasoRevisao = CasoRevisaoSchema.parse({
   id: 'c1',
   tipo: 'lead_bitrix_vinculo',

@@ -1,7 +1,9 @@
 -- Juntar cadastro pendente ao contato que já existe (migration 20270101170000):
 --   1. só o gestor, só pendente com conferido;  2. parecidos por e-mail, telefone e nome;
 --   3. tudo passa, o principal do certo continua, e o lead vai ao vendedor da carteira;  4. o que não pode mudar fica anotado;
---   5. a volta devolve tudo;  6. sem vendedor, o lead continua na fila;  7. a permissão da junção não sobra para ninguém.
+--   5. a volta devolve tudo, inclusive o lead à fila;  6. sem vendedor que receba, o lead continua na fila;
+--   7. a permissão da junção não sobra para ninguém;  8. o pedido de saída acompanha o telefone, e a pergunta do formulário;
+--   9. compartilhar o pendente não abre o certo;  10. recusa que não é repetição desfaz tudo.
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'juntar.example.invalid')
@@ -36,13 +38,14 @@ CREATE FUNCTION pg_temp.retrato(p_contato uuid) RETURNS text LANGUAGE sql AS $$
 DO $prova$
 DECLARE
   g uuid := gen_random_uuid(); adm uuid := gen_random_uuid(); va uuid := gen_random_uuid(); co uuid; certo uuid; livre uuid; pend uuid; pend2 uuid;
-  l uuid; l2 uuid; l3 uuid; r jsonb; v_fusao uuid; antes_p text; antes_c text; f public.contato_fusoes;
+  vb uuid := gen_random_uuid(); fora uuid := gen_random_uuid(); co2 uuid; certo2 uuid; l uuid; l2 uuid; l3 uuid; r jsonb; v_fusao uuid; antes_p text; antes_c text; f public.contato_fusoes;
 BEGIN
-  INSERT INTO auth.users(id, email) SELECT u, u || '@juntar.example.invalid' FROM unnest(ARRAY[g, adm, va]) u;
-  INSERT INTO public.profiles(id, email, full_name, is_active) SELECT u, u || '@juntar.example.invalid', n, true FROM (VALUES (g, 'Gestor'), (adm, 'Admin'), (va, 'Vendedora')) t(u, n) ON CONFLICT (id) DO UPDATE SET is_active = true, full_name = EXCLUDED.full_name;
-  INSERT INTO public.user_roles(user_id, role) VALUES (g, 'manager'), (adm, 'admin'), (va, 'salesperson') ON CONFLICT DO NOTHING;
-  INSERT INTO public.users(id, name, is_vendedor, is_active) VALUES (987690001, 'Vendedora', true, true);
+  INSERT INTO auth.users(id, email) SELECT u, u || '@juntar.example.invalid' FROM unnest(ARRAY[g, adm, va, vb, fora]) u;
+  INSERT INTO public.profiles(id, email, full_name, is_active) SELECT u, u || '@juntar.example.invalid', n, true FROM (VALUES (g, 'Gestor'), (adm, 'Admin'), (va, 'Vendedora'), (vb, 'Outro'), (fora, 'Consulta')) t(u, n) ON CONFLICT (id) DO UPDATE SET is_active = true, full_name = EXCLUDED.full_name;
+  INSERT INTO public.user_roles(user_id, role) VALUES (g, 'manager'), (adm, 'admin'), (va, 'salesperson'), (vb, 'salesperson') ON CONFLICT DO NOTHING;
+  INSERT INTO public.users(id, name, is_vendedor, is_active) VALUES (987690001, 'Vendedora', true, true), (987690003, 'Outro', true, true);
   UPDATE public.profiles SET bitrix_user_id = 987690001 WHERE id = va;
+  UPDATE public.profiles SET bitrix_user_id = 987690003 WHERE id = vb;
   INSERT INTO public.companies(nome_crm, is_customer) VALUES ('Juntar Cliente', true) RETURNING id INTO co;
   INSERT INTO public.customers(company_id, vendedor_id) VALUES (co, 987690001) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
   INSERT INTO public.contacts(user_id, company_id, first_name, last_name) VALUES (va, co, 'Ana', 'Juntar Lima') RETURNING id INTO certo;
@@ -58,6 +61,7 @@ BEGIN
   INSERT INTO public.interactions(contact_id, user_id, type, title) VALUES (pend, adm, 'note', 'conversa da Ana');
   DELETE FROM public.tasks WHERE contact_id = pend;
   INSERT INTO public.tasks(user_id, contact_id, title, status) VALUES (adm, pend, 'Cadastro pendente: Ana', 'pending');
+  INSERT INTO public.crm_consent_audit_logs(user_id, contact_id, consent_type, status, source) VALUES (adm, pend, 'marketing_whatsapp', 'revoked', 'whatsapp_optout');
   antes_p := pg_temp.retrato(pend); antes_c := pg_temp.retrato(certo);
 
   -- 1. quem pode, e o que se junta
@@ -92,6 +96,7 @@ BEGIN
   IF (r->>'leads_entregues')::int <> 1 OR (SELECT owner_id FROM public.leads WHERE id = l) IS DISTINCT FROM va OR (SELECT na_fila_desde FROM public.lead_entradas WHERE lead_id = l) IS NOT NULL THEN
     RAISE EXCEPTION 'o lead não foi para a vendedora da carteira: %', r; END IF;
   PERFORM pg_temp.confere('sai da triagem', pg_temp.como(g, format('SELECT count(*)::text FROM public.get_triagem_cadastros(200) t WHERE t.contact_id = %L', pend)), '0');
+  PERFORM pg_temp.confere('o PARAR foi com o telefone', (SELECT string_agg(contact_id::text, ',') FROM public.crm_consent_audit_logs WHERE source = 'whatsapp_optout' AND user_id = adm), certo::text);
   -- escreve de novo com o e-mail novo: já é a Ana
   l3 := pg_temp.chega('jun-3', '{"nome":"Ana","email":"ana.casa@juntar.example.invalid"}');
   PERFORM pg_temp.confere('reconhecida depois', (SELECT contact_id || '/' || owner_id FROM public.leads WHERE id = l3), certo || '/' || va);
@@ -104,6 +109,10 @@ BEGIN
   PERFORM pg_temp.confere('vendedora não lê', pg_temp.como(va, 'SELECT count(*)::text FROM public.contato_fusoes'), '0');
   PERFORM pg_temp.confere('gestor lê', pg_temp.como(g, 'SELECT count(*)::text FROM public.contato_fusoes'), '1');
 
+  UPDATE public.contacts SET company_id = NULL WHERE id = certo;  -- o certo muda de empresa antes da volta (20270101171000)
+  -- pedido que chega com os dois juntos vale para os dois depois da volta
+  INSERT INTO public.crm_consent_audit_logs(user_id, contact_id, consent_type, status, source) VALUES (va, certo, 'marketing_whatsapp', 'revoked', 'depois');
+
   -- 5. a volta
   PERFORM pg_temp.confere('vendedora desfaz', pg_temp.como(va, format('SELECT public.contato_fusao_desfazer(%L)', v_fusao)), '42501');
   r := pg_temp.como(g, format('SELECT public.contato_fusao_desfazer(%L)', v_fusao))::jsonb;
@@ -111,6 +120,10 @@ BEGIN
   PERFORM pg_temp.confere('a permissão da volta fechou', coalesce(current_setting('singu.juntando_contatos', true), ''), '');
   PERFORM pg_temp.confere('o pendente voltou', pg_temp.retrato(pend), antes_p);
   PERFORM pg_temp.confere('o certo voltou', pg_temp.retrato(certo), antes_c);
+  PERFORM pg_temp.confere('o PARAR voltou com o telefone', (SELECT string_agg(source || '=' || CASE contact_id WHEN pend THEN 'pendente' WHEN certo THEN 'certo' END, ',' ORDER BY source, contact_id = certo) FROM public.crm_consent_audit_logs WHERE contact_id IN (pend, certo)), 'depois=pendente,depois=certo,whatsapp_optout=pendente');
+  PERFORM pg_temp.confere('o lead voltou à fila', (SELECT concat_ws('/', e.na_fila_desde IS NOT NULL, x.company_id IS NULL, x.owner_id IS DISTINCT FROM va, e.criterio IS NULL) FROM public.leads x JOIN public.lead_entradas e ON e.lead_id = x.id WHERE x.id = l), 't/t/t/t');
+  PERFORM pg_temp.confere('o gestor entrega a outro depois da volta', pg_temp.como(g, format('SELECT ''foi'' FROM public.lead_distribuir(%L, %L)', l, vb)), 'foi');
+  PERFORM pg_temp.confere('o lead é do outro', (SELECT owner_id::text FROM public.leads WHERE id = l), vb::text);
   PERFORM pg_temp.confere('desfazer duas vezes', pg_temp.como(g, format('SELECT public.contato_fusao_desfazer(%L)', v_fusao)), '55000');
   -- e pode juntar de novo; o que alguém mudou de lugar no meio não é arrastado
   r := pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L)', pend, certo))::jsonb;
@@ -125,6 +138,49 @@ BEGIN
   l2 := pg_temp.chega('jun-4', '{"nome":"Davi","email":"davi@juntar.example.invalid"}');
   r := pg_temp.como(g, format('SELECT public.contato_juntar_pendente((SELECT contact_id FROM public.leads WHERE id = %L), %L)', l2, livre))::jsonb;
   IF (r->>'leads_entregues')::int <> 0 OR (SELECT e.na_fila_desde IS NULL OR l0.contact_id <> livre FROM public.lead_entradas e JOIN public.leads l0 ON l0.id = e.lead_id WHERE l0.id = l2) THEN RAISE EXCEPTION 'sem vendedor devia ficar na fila: %', r; END IF;
+
+  -- o vendedor da carteira é uma ficha que não recebe lead: junta, e o lead fica na fila
+  INSERT INTO public.users(id, name, is_vendedor, is_active) VALUES (987690002, 'Diretoria', false, true);
+  UPDATE public.profiles SET bitrix_user_id = 987690002 WHERE id = fora;
+  INSERT INTO public.companies(nome_crm, is_customer) VALUES ('Juntar Diretoria', true) RETURNING id INTO co2;
+  INSERT INTO public.customers(company_id, vendedor_id) VALUES (co2, 987690002) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+  INSERT INTO public.contacts(user_id, company_id, first_name, last_name) VALUES (va, co2, 'Eva', 'Juntar') RETURNING id INTO certo2;
+  INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado, is_primary) VALUES (certo2, '20990000055', '20990000055', true);
+
+  -- 8. "não quero contato" no formulário, com o telefone de quem já é cliente
+  l2 := pg_temp.chega('jun-5', '{"nome":"Eva","email":"eva.casa@juntar.example.invalid","aceita_contato":false}');
+  SELECT contact_id INTO pend2 FROM public.leads WHERE id = l2;
+  PERFORM pg_temp.confere('antes: o certo está livre', public.fn_contato_nao_contatar(certo2)::text, 'false');
+  INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) VALUES (pend2, '20990000055', '5520990000055');
+  PERFORM pg_temp.confere('o pedido segura o telefone em qualquer cadastro', public.fn_contato_nao_contatar(certo2)::text, 'true');
+  PERFORM pg_temp.confere('não é dela, sem dizer por quê', pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L, ''é a Eva'', false)', pend2, certo2)), '22023');
+  r := pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L, ''é a Eva'', false, ''o filho digitou'')', pend2, certo2))::jsonb;
+  PERFORM pg_temp.confere('juntou, e o lead ficou na fila', concat_ws('/', r->>'leads_entregues', (SELECT na_fila_desde IS NOT NULL FROM public.lead_entradas WHERE lead_id = l2)), '0/t');
+  PERFORM pg_temp.confere('não procede, com autor e motivo', (SELECT concat_ws('/', n.situacao, n.contact_id = certo2, n.decidido_por = g, x.saida_vale, x.saida_motivo) FROM public.contato_nao_contatar n, public.contato_fusoes x WHERE n.referencia = 'jun-5' AND x.id = (r->>'fusao_id')::uuid), 'nao_procede/t/t/f/o filho digitou');
+  PERFORM pg_temp.confere('livre', public.fn_contato_nao_contatar(certo2)::text, 'false');
+  PERFORM pg_temp.como(g, format('SELECT public.contato_fusao_desfazer(%L)', r->>'fusao_id'));
+  PERFORM pg_temp.confere('a volta não apaga o pedido', (SELECT concat_ws('/', situacao, contact_id = pend2) FROM public.contato_nao_contatar WHERE referencia = 'jun-5'), 'valendo/t');
+  r := pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L)', pend2, certo2))::jsonb;
+  PERFORM pg_temp.confere('sem dizer nada, vale no certo', (SELECT concat_ws('/', n.situacao, n.contact_id = certo2, x.saida_vale) FROM public.contato_nao_contatar n, public.contato_fusoes x WHERE n.referencia = 'jun-5' AND x.id = (r->>'fusao_id')::uuid), 'valendo/t/t');
+
+  -- 9. quem recebeu o pendente compartilhado não passa a ver o certo
+  l3 := pg_temp.chega('jun-6', '{"nome":"Gil","email":"gil@juntar.example.invalid"}');
+  SELECT contact_id INTO pend FROM public.leads WHERE id = l3;
+  UPDATE public.contacts SET user_id = va WHERE id = pend;
+  INSERT INTO public.user_contacts_link(user_id, contact_id, shared_by, permission) VALUES (fora, pend, va, 'edit');
+  UPDATE public.profiles SET bitrix_user_id = NULL WHERE id = fora;
+  PERFORM pg_temp.confere('via o pendente', pg_temp.como(fora, format('SELECT count(*)::text FROM public.contacts WHERE id = %L', pend)), '1');
+
+  -- 10. uma regra de fora recusa mover o lead: nada muda
+  CREATE FUNCTION pg_temp.recusa() RETURNS trigger LANGUAGE plpgsql AS $r$ BEGIN RAISE EXCEPTION 'regra de fora' USING ERRCODE = 'P0077'; END $r$;
+  CREATE TRIGGER zz_recusa BEFORE UPDATE OF contact_id ON public.leads FOR EACH ROW EXECUTE FUNCTION pg_temp.recusa();
+  PERFORM pg_temp.confere('recusa desfaz tudo', pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L)', pend, livre)), 'P0077');
+  DROP TRIGGER zz_recusa ON public.leads;
+  PERFORM pg_temp.confere('o pendente continua inteiro', (SELECT concat_ws('/', c.deleted_at IS NULL, (SELECT count(*) FROM public.contact_emails m WHERE m.contact_id = pend), (SELECT contact_id = pend FROM public.leads WHERE id = l3)) FROM public.contacts c WHERE c.id = pend), 't/1/t');
+
+  UPDATE public.contacts SET user_id = va WHERE id = livre;
+  r := pg_temp.como(g, format('SELECT public.contato_juntar_pendente(%L, %L)', pend, livre))::jsonb;
+  PERFORM pg_temp.confere('não vê o certo', pg_temp.como(fora, format('SELECT count(*)::text FROM public.contacts WHERE id = %L', livre)), '0');
 END $prova$;
 SELECT 'juntar_cadastro_pendente: OK' AS result;
 ROLLBACK;

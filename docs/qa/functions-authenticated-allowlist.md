@@ -73,7 +73,7 @@ A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `E
 | `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
 | `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 | `contato_pendente_parecidos(uuid)` | Só gestor, ou admin com segundo fator; só para cadastro pendente; nome, empresa e vendedor de até 10 parecidos |
-| `contato_juntar_pendente(uuid, uuid, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
+| `contato_juntar_pendente(uuid, uuid, text, boolean, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
 | `contato_fusao_desfazer(uuid)` | Só gestor, ou admin com segundo fator; devolve o que a junção moveu, uma vez |
 | `revisao_lead_candidatos(uuid)` | Só quem decide a fila de revisão; nome, empresa ou CNPJ/cidade e vendedor de até 10 candidatos do caso |
 | `revisao_lead_vincular(uuid, uuid, text)` | Só quem decide a fila; só caso pendente; guarda o valor anterior em `lead_vinculo_revisao` |

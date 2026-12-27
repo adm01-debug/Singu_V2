@@ -16292,15 +16292,20 @@ export type Database = {
           contato_fica_id: string
           desfeita_em: string | null
           desfeita_por: string | null
+          empresa_do_certo: string | null
           feita_em: string
           feita_por: string | null
           id: string
+          leads_antes: Json
           motivo: string
           movidos: Json
           nao_movidos: Json
           nome_arquivado: string | null
           nome_fica: string | null
           principais_desmarcados: Json
+          saida_antes: Json
+          saida_motivo: string | null
+          saida_vale: boolean | null
           tarefas_fechadas: Json
         }
         Insert: {
@@ -16308,15 +16313,20 @@ export type Database = {
           contato_fica_id: string
           desfeita_em?: string | null
           desfeita_por?: string | null
+          empresa_do_certo?: string | null
           feita_em?: string
           feita_por?: string | null
           id?: string
+          leads_antes?: Json
           motivo: string
           movidos?: Json
           nao_movidos?: Json
           nome_arquivado?: string | null
           nome_fica?: string | null
           principais_desmarcados?: Json
+          saida_antes?: Json
+          saida_motivo?: string | null
+          saida_vale?: boolean | null
           tarefas_fechadas?: Json
         }
         Update: {
@@ -16324,15 +16334,20 @@ export type Database = {
           contato_fica_id?: string
           desfeita_em?: string | null
           desfeita_por?: string | null
+          empresa_do_certo?: string | null
           feita_em?: string
           feita_por?: string | null
           id?: string
+          leads_antes?: Json
           motivo?: string
           movidos?: Json
           nao_movidos?: Json
           nome_arquivado?: string | null
           nome_fica?: string | null
           principais_desmarcados?: Json
+          saida_antes?: Json
+          saida_motivo?: string | null
+          saida_vale?: boolean | null
           tarefas_fechadas?: Json
         }
         Relationships: []
@@ -31205,6 +31220,54 @@ export type Database = {
           id?: string
           is_active?: boolean | null
           nome?: string
+        }
+        Relationships: []
+      }
+      lead_vinculo_revisao: {
+        Row: {
+          acao: string
+          campo: string | null
+          caso_id: string
+          contato_criado: boolean
+          desfeito_em: string | null
+          desfeito_por: string | null
+          feito_em: string
+          feito_por: string | null
+          id: string
+          lead_id: string | null
+          motivo: string | null
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          acao: string
+          campo?: string | null
+          caso_id: string
+          contato_criado?: boolean
+          desfeito_em?: string | null
+          desfeito_por?: string | null
+          feito_em?: string
+          feito_por?: string | null
+          id?: string
+          lead_id?: string | null
+          motivo?: string | null
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          acao?: string
+          campo?: string | null
+          caso_id?: string
+          contato_criado?: boolean
+          desfeito_em?: string | null
+          desfeito_por?: string | null
+          feito_em?: string
+          feito_por?: string | null
+          id?: string
+          lead_id?: string | null
+          motivo?: string | null
+          valor_anterior?: string | null
+          valor_novo?: string | null
         }
         Relationships: []
       }
@@ -62727,7 +62790,13 @@ export type Database = {
       coop003_exec: { Args: { p_data: string }; Returns: Json }
       contato_fusao_desfazer: { Args: { p_fusao_id: string }; Returns: Json }
       contato_juntar_pendente: {
-        Args: { p_certo: string; p_motivo?: string; p_pendente: string }
+        Args: {
+          p_certo: string
+          p_motivo?: string
+          p_pendente: string
+          p_saida_motivo?: string
+          p_saida_vale?: boolean
+        }
         Returns: Json
       }
       contato_pendente_parecidos: {
@@ -69025,6 +69094,26 @@ export type Database = {
       }
       restore_company: { Args: { p_company_id: string }; Returns: Json }
       restore_contact: { Args: { p_contact_id: string }; Returns: Json }
+      revisao_lead_candidatos: {
+        Args: { p_caso_id: string }
+        Returns: {
+          detalhe: string
+          id: string
+          nome: string
+          por: string[]
+          total: number
+          vendedor: string
+        }[]
+      }
+      revisao_lead_desfazer: { Args: { p_caso_id: string }; Returns: Json }
+      revisao_lead_nenhum: {
+        Args: { p_caso_id: string; p_motivo: string }
+        Returns: Json
+      }
+      revisao_lead_vincular: {
+        Args: { p_caso_id: string; p_escolha: string; p_motivo?: string }
+        Returns: Json
+      }
       rodizio_aplicar_onda: {
         Args: { p_executado_por_id?: number; p_modo: string; p_onda: number }
         Returns: Json
