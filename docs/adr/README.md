@@ -33,6 +33,7 @@ This directory contains Architecture Decision Records for the SINGU CRM system.
 | [019](019-external-observability-alerting.md) | Observabilidade Externa e Alerting (Rodada 26/10) | Aceito | 2026-10-26 |
 | [020](020-cors-publico-do-pixel-de-intencao.md) | CORS público no endpoint do pixel de intenção | Aceita | 2026-12-13 |
 | [023](023-serializacao-de-relacoes-de-contato.md) | Serialização de relações e transferência de contato | Proposta (implementação não aplicada em produção) | — |
+| [024](024-logo-de-cadastro-publico.md) | Logo de cadastro continua público; arte de produção vai para o Design | Aceita | 2026-12-27 |
 | [ADR-020](ADR-020-zero-warning-ratchet.md) | Zero-Warning Ratchet em src | Aceito | 2026-07-22 |
 | [ADR-021](ADR-021-onda-e-external-ratchet.md) | Ratchet Global Zero-Warning (fora de `src/`) | Aceito | 2026-07-22 |
 | [ADR-022](ADR-022-backend-linter-baseline-ratchet.md) | Backend Linter Baseline Ratchet | Aceito | 2026-07-23 |
