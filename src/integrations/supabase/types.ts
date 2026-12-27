@@ -29954,6 +29954,108 @@ export type Database = {
           },
         ]
       }
+      lead_entradas: {
+        Row: {
+          aceita_contato: boolean | null
+          achado_por: string | null
+          alerta_parado_em: string | null
+          canal: string
+          captado_em: string
+          cidade: string | null
+          created_at: string
+          criterio: string | null
+          distribuido_em: string | null
+          distribuido_por: string | null
+          divergencias: string[]
+          evento_id: string | null
+          lead_captado_id: string
+          lead_id: string
+          motivo_fila: string | null
+          na_fila_desde: string | null
+          origem_sistema: string
+          prazo_em: string | null
+          prazo_estourado_em: string | null
+          publicado_em: string | null
+          triado_em: string | null
+          triado_por: string | null
+          triagem: string | null
+          uf: string | null
+          ultima_acao_em: string | null
+          vendedor_nome: string | null
+        }
+        Insert: {
+          aceita_contato?: boolean | null
+          achado_por?: string | null
+          alerta_parado_em?: string | null
+          canal: string
+          captado_em: string
+          cidade?: string | null
+          created_at?: string
+          criterio?: string | null
+          distribuido_em?: string | null
+          distribuido_por?: string | null
+          divergencias?: string[]
+          evento_id?: string | null
+          lead_captado_id: string
+          lead_id: string
+          motivo_fila?: string | null
+          na_fila_desde?: string | null
+          origem_sistema: string
+          prazo_em?: string | null
+          prazo_estourado_em?: string | null
+          publicado_em?: string | null
+          triado_em?: string | null
+          triado_por?: string | null
+          triagem?: string | null
+          uf?: string | null
+          ultima_acao_em?: string | null
+          vendedor_nome?: string | null
+        }
+        Update: {
+          aceita_contato?: boolean | null
+          achado_por?: string | null
+          alerta_parado_em?: string | null
+          canal?: string
+          captado_em?: string
+          cidade?: string | null
+          created_at?: string
+          criterio?: string | null
+          distribuido_em?: string | null
+          distribuido_por?: string | null
+          divergencias?: string[]
+          evento_id?: string | null
+          lead_captado_id?: string
+          lead_id?: string
+          motivo_fila?: string | null
+          na_fila_desde?: string | null
+          origem_sistema?: string
+          prazo_em?: string | null
+          prazo_estourado_em?: string | null
+          publicado_em?: string | null
+          triado_em?: string | null
+          triado_por?: string | null
+          triagem?: string | null
+          uf?: string | null
+          ultima_acao_em?: string | null
+          vendedor_nome?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_entradas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_entradas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "vw_leads_full"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_magnet_downloads: {
         Row: {
           contact_id: string | null
@@ -47165,6 +47267,7 @@ export type Database = {
           cargo: string | null
           created_at: string | null
           departamento: string | null
+          dp_colaborador_id: string | null
           email: string | null
           id: number
           is_active: boolean | null
@@ -47183,6 +47286,7 @@ export type Database = {
           cargo?: string | null
           created_at?: string | null
           departamento?: string | null
+          dp_colaborador_id?: string | null
           email?: string | null
           id: number
           is_active?: boolean | null
@@ -47201,6 +47305,7 @@ export type Database = {
           cargo?: string | null
           created_at?: string | null
           departamento?: string | null
+          dp_colaborador_id?: string | null
           email?: string | null
           id?: number
           is_active?: boolean | null
@@ -56487,7 +56592,11 @@ export type Database = {
       }
       vw_leads_full: {
         Row: {
+          aceita_contato: boolean | null
           campanha: string | null
+          canal: string | null
+          captado_em: string | null
+          cidade: string | null
           codigo: string | null
           company_id: string | null
           company_nome: string | null
@@ -56500,21 +56609,31 @@ export type Database = {
           convertido_para_deal_id: string | null
           created_at: string | null
           created_by_id: string | null
+          criterio: string | null
           dados_extras: Json | null
           data_conversao: string | null
           data_primeiro_contato: string | null
           data_qualificacao: string | null
           data_ultimo_contato: string | null
           deleted_at: string | null
+          distribuido_em: string | null
+          divergencias: string[] | null
           empresa_cnpj: string | null
           empresa_nome: string | null
           id: string | null
           interesse: string | null
+          lead_captado_id: string | null
           motivo_desqualificacao: string | null
+          motivo_fila: string | null
+          na_fila_desde: string | null
           observacoes: string | null
+          origem_sistema: string | null
           owner_id: string | null
+          pendencias: string[] | null
           pipeline_id: string | null
           pipeline_nome: string | null
+          prazo_em: string | null
+          prazo_estourado_em: string | null
           prioridade: Database["public"]["Enums"]["priority_level"] | null
           score: number | null
           sla_expira_em: string | null
@@ -56527,11 +56646,13 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"] | null
           tags_array: string[] | null
           temperatura: string | null
+          triagem: string | null
           updated_at: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
           valor_estimado: number | null
+          vendedor_nome: string | null
         }
         Relationships: []
       }
@@ -67614,6 +67735,18 @@ export type Database = {
       is_valid_cnpj: { Args: { cnpj: string }; Returns: boolean }
       is_valid_cpf: { Args: { cpf: string }; Returns: boolean }
       is_valid_email: { Args: { email_input: string }; Returns: boolean }
+      lead_distribuir: {
+        Args: { p_lead_id: string; p_vendedor: string }
+        Returns: undefined
+      }
+      lead_triar: {
+        Args: { p_destino: string; p_lead_id: string; p_motivo?: string }
+        Returns: undefined
+      }
+      lead_vendedores: {
+        Args: Record<PropertyKey, never>
+        Returns: { id: string; nome: string }[]
+      }
       list_automation_rules: {
         Args: { p_active_only?: boolean; p_trigger_type?: string }
         Returns: {
