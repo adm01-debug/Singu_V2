@@ -60,6 +60,7 @@ export default defineConfig({
     command: `npm run build${process.env.E2E_BACKEND_DESCARTAVEL === '1' ? ' && node scripts/ci/backend-descartavel/csp.mjs' : ''} && npm run preview -- --host 127.0.0.1 --port 8080`,
     env: { VITE_E2E_HOOKS: '1' },
     url: 'http://localhost:8080',
+    timeout: 300_000, // o build entra nesta espera
     reuseExistingServer: !process.env.CI,
   },
 });
