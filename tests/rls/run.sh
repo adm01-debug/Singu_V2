@@ -142,6 +142,8 @@ done
     echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
   done
   echo 'ROLLBACK;'
+  # Prova de que a sessao chegou ao fim: sem ela, a conexao que cai no ultimo teste sem escrever erro passava por aprovada.
+  echo "\\warn GATE_FIM"
 } > "$WORK/gate.sql"
 
 # ON_ERROR_STOP=0 porque a matriz inteira roda na mesma transacao: o erro de uma
@@ -200,6 +202,10 @@ for name in "${FIXTURES[@]}"; do
     PASSED=$((PASSED + 1)); echo "✅ $name OK"
   fi
 done
+
+if ! grep -qxF GATE_FIM "$WORK/gate.out"; then
+  FAILED+=("(fim)"); echo "❌ a sessao do banco caiu antes do fim: o ultimo teste iniciado nao tem resultado"
+fi
 
 echo "Resumo: ${PASSED} OK, ${#SKIPPED[@]} pulado(s), ${#FAILED[@]} falha(s)"
 for s in "${SKIPPED[@]}"; do echo "::warning::RLS $s"; done

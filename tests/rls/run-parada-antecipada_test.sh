@@ -103,6 +103,7 @@ monta
 cat > "$RAIZ/cenario" <<'EOF'
 printf 'GATE_FIXTURE_INICIO a.sql\nbody_a.sql:5: ERROR:  permission denied for table contacts\n'
 printf 'GATE_FIXTURE_INICIO b.sql\nGATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+echo GATE_FIM >&2
 exit 0
 EOF
 verifica 'sai com 1'                         1   "$(roda)"
@@ -121,6 +122,7 @@ if [ "$n" = 1 ]; then
 fi
 printf 'GATE_FIXTURE_INICIO a.sql\nGATE_FIXTURE_INICIO b.sql\n'
 printf 'GATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+echo GATE_FIM >&2
 exit 0
 EOF
 verifica 'sai com 0'                         0   "$(roda)"
@@ -137,12 +139,22 @@ echo 'psql:body_b.sql:7: ERROR:  isolamento quebrado' >&2
 printf 'GATE_FIXTURE_INICIO b.sql\n(1 row'
 echo 'psql:body_c.sql:9: WARNING:  aviso qualquer' >&2
 printf ')\nGATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+echo GATE_FIM >&2
 exit 0
 EOF
 verifica 'sai com 1'                         1   "$(roda)"
 contem   'acusa o b'                         'Falhas: b.sql'
 contem   'os outros tres passam'             'Resumo: 3 OK'
 nao_contem 'nenhum dado como nao executado'  'NÃO EXECUTOU'
+
+echo '— 5. a conexao cai no ultimo teste sem escrever erro: nao passa por aprovado'
+monta
+cat > "$RAIZ/cenario" <<'EOF'
+printf 'GATE_FIXTURE_INICIO a.sql\nGATE_FIXTURE_INICIO b.sql\nGATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+exit 2
+EOF
+verifica 'sai com 1'                         1   "$(roda)"
+contem   'diz que a sessao caiu'             'caiu antes do fim'
 
 echo
 if [ "$FALHAS" -eq 0 ]; then echo 'Todos os cenarios passaram.'; else echo "$FALHAS verificacao(oes) falharam."; fi
