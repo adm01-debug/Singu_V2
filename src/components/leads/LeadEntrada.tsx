@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CHAVE_LEADS, nomeDoLead, type LeadLinha } from '@/hooks/useLeads';
 import {
-  linkDoPedido, MOTIVO_FILA, useAcaoDaFila, useContatoDoLead, useDecidirNaoContatar, useVendedoresParaLead, type EntradaLead,
+  linkDoPedido, MOTIVO_FILA, nomeDoCampo, useAcaoDaFila, useContatoDoLead, useCorrecoesDoLead, useDecidirCorrecao, useDecidirNaoContatar,
+  useVendedoresParaLead, type EntradaLead,
 } from '@/hooks/useFilaDeLeads';
 
 function Prazo({ entrada }: { entrada: EntradaLead }) {
@@ -119,6 +120,26 @@ function NaoQuerMensagem({ entrada }: { entrada: EntradaLead }) {
   );
 }
 
+/** A pessoa corrigiu um dado do pedido: nada muda no cadastro até alguém confirmar com ela. */
+function Correcoes({ leadId, decide }: { leadId: string; decide: boolean }) {
+  const correcoes = useCorrecoesDoLead(leadId);
+  const decidir = useDecidirCorrecao(CHAVE_LEADS);
+  if (correcoes.isError) return <p className="text-muted-foreground">Não foi possível carregar as correções deste pedido.</p>;
+  return (correcoes.data ?? []).map((c) => (
+    <div key={c.id} className="flex flex-wrap items-center gap-2 text-warning">
+      <span>Corrigiu {nomeDoCampo(c.campo)}: <strong>{c.valor_novo}</strong>.</span>
+      {decide ? (
+        <>
+          <Button size="sm" variant="outline" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: c.id, situacao: 'confirmada' })}>
+            {c.campo === 'empresa' || c.campo === 'cnpj' ? 'Ciente' : 'Confirmado: atualizar o cadastro'}
+          </Button>
+          <Button size="sm" variant="ghost" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: c.id, situacao: 'recusada' })}>Não confere</Button>
+        </>
+      ) : <span className="text-muted-foreground">Quem cuida do contato confirma.</span>}
+    </div>
+  ));
+}
+
 /** O que o cadastro mostra a quem recebeu o lead sem ser dono do contato. */
 function ContatoNoCadastro({ leadId }: { leadId: string }) {
   const contato = useContatoDoLead(leadId, true);
@@ -154,6 +175,7 @@ export function LeadEntrada({ lead, entrada, gestor }: { lead: LeadLinha; entrad
       )}
       {lead.meu && lead.contactId && !lead.abreContato && <ContatoNoCadastro leadId={lead.id} />}
       {entrada.naoQuerMensagem && <NaoQuerMensagem entrada={entrada} />}
+      <Correcoes leadId={lead.id} decide={lead.abreContato} />
       {entrada.pendencias.length > 0 && <p className="text-muted-foreground">Falta: {entrada.pendencias.join(', ')}.</p>}
       {pedido && (
         <a href={pedido} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">

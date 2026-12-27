@@ -19,6 +19,8 @@ const mocks = vi.hoisted(() => ({
   gestor: false,
   semFator: false,
   naoContatar: vi.fn(),
+  correcoes: [] as Array<{ id: string; lead_id: string; campo: string; valor_novo: string }>,
+  decidirCorrecao: vi.fn(),
   contato: null as Record<string, string> | null,
   acao: vi.fn(),
 }));
@@ -39,6 +41,8 @@ vi.mock('@/hooks/useFilaDeLeads', async () => ({
   ...(await vi.importActual<typeof import('@/hooks/useFilaDeLeads')>('@/hooks/useFilaDeLeads')),
   useGestorDeLeads: () => ({ gestor: mocks.gestor, faltaSegundoFator: mocks.semFator }),
   useDecidirNaoContatar: () => ({ mutate: mocks.naoContatar, isPending: false }),
+  useCorrecoesDoLead: () => ({ data: mocks.correcoes, isError: false }),
+  useDecidirCorrecao: () => ({ mutate: mocks.decidirCorrecao, isPending: false }),
   useContatoDoLead: () => ({ data: mocks.contato, isError: false }),
   useVendedoresParaLead: () => ({ data: [{ id: 'v1', nome: 'Vendedora Um' }], isLoading: false, isError: false }),
   useAcaoDaFila: () => ({ mutate: mocks.acao, isPending: false }),
@@ -88,6 +92,7 @@ beforeEach(() => {
   mocks.gestor = false;
   mocks.semFator = false;
   mocks.contato = null;
+  mocks.correcoes = [];
   mocks.estado = { leads: [], total: 0, paginas: 1, carregando: false, atualizando: false, erro: null };
 });
 
@@ -110,6 +115,23 @@ describe('Tela de leads', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Mudar status' }));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Contatado' }));
     expect(mocks.mutate).toHaveBeenCalledWith({ id: 'l1', status: 'contatado' });
+  });
+
+  it('a correção da pessoa só muda o cadastro quando quem cuida do contato confirma', async () => {
+    mocks.correcoes = [{ id: 'cor1', lead_id: 'l1', campo: 'telefone', valor_novo: '44988880000' }];
+    mocks.estado = { ...mocks.estado, leads: [{ ...NA_FILA, meu: true }], total: 1 };
+    montar('/leads');
+    expect(screen.getByText('44988880000')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Confirmado: atualizar o cadastro' }));
+    expect(mocks.decidirCorrecao).toHaveBeenCalledWith({ id: 'cor1', situacao: 'confirmada' });
+  });
+
+  it('quem atende o lead sem ser dono do contato vê a correção, sem poder confirmar', () => {
+    mocks.correcoes = [{ id: 'cor1', lead_id: 'l1', campo: 'telefone', valor_novo: '44988880000' }];
+    mocks.estado = { ...mocks.estado, leads: [{ ...NA_FILA, meu: true, abreContato: false }], total: 1 };
+    montar('/leads');
+    expect(screen.getByText('Quem cuida do contato confirma.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Confirmado: atualizar/ })).not.toBeInTheDocument();
   });
 
   it('o gestor abre a fila pelo aviso, vê o que falta e entrega a um vendedor', async () => {

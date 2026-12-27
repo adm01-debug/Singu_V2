@@ -178,3 +178,43 @@ export function useDecidirNaoContatar(chaveDosLeads: string) {
     onError: (erro) => toast.error(parseApiError(erro)),
   });
 }
+
+/** Dado que a pessoa corrigiu depois do pedido (lead_correcoes, migration 20270101130000). */
+export type CorrecaoDeLead = { id: string; lead_id: string; campo: string; valor_novo: string };
+const CHAVE_CORRECOES = 'leads-correcoes';
+
+export const nomeDoCampo = (campo: string) => (campo === 'empresa' ? 'empresa' : CAMPO[campo] ?? campo);
+
+/** Correções esperando uma pessoa, de todos os leads que a conta enxerga: são poucas, uma busca serve à lista toda. */
+export function useCorrecoesDoLead(leadId: string) {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: [CHAVE_CORRECOES, user?.id],
+    enabled: Boolean(user),
+    staleTime: 60_000,
+    queryFn: async (): Promise<CorrecaoDeLead[]> => {
+      const { data, error } = await supabase.from('lead_correcoes').select('id, lead_id, campo, valor_novo')
+        .eq('situacao', 'a_confirmar').order('corrigido_em', { ascending: false }).limit(500);
+      if (error) throw error;
+      return data;
+    },
+    select: (todas) => todas.filter((c) => c.lead_id === leadId),
+  });
+}
+
+export function useDecidirCorrecao(chaveDosLeads: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, situacao }: { id: string; situacao: 'confirmada' | 'recusada' }) => {
+      const { data, error } = await supabase.from('lead_correcoes').update({ situacao }).eq('id', id).select('id');
+      if (error) throw error;
+      if (!data?.length) throw new Error('Só quem cuida deste contato confirma a correção.');
+      return situacao;
+    },
+    onSuccess: (situacao) => toast.success(situacao === 'confirmada' ? 'Correção confirmada.' : 'Correção descartada: o cadastro segue como estava.'),
+    onError: (erro) => toast.error(parseApiError(erro)),
+    onSettled: () => {
+      for (const chave of [CHAVE_CORRECOES, chaveDosLeads]) void queryClient.invalidateQueries({ queryKey: [chave] });
+    },
+  });
+}
