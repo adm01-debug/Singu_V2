@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS public.lead_correcoes (
 COMMENT ON TABLE public.lead_correcoes IS 'Dado que a pessoa corrigiu depois do pedido. Só muda o cadastro quando alguém confirma. Nada se apaga.';
 CREATE INDEX IF NOT EXISTS idx_lead_correcoes_lead ON public.lead_correcoes (lead_id);
 ALTER TABLE public.lead_correcoes ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.lead_correcoes FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.lead_correcoes FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON TABLE public.lead_correcoes TO authenticated;
 GRANT UPDATE (situacao) ON TABLE public.lead_correcoes TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.lead_correcoes TO service_role;
