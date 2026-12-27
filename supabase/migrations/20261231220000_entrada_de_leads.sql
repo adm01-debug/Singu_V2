@@ -67,7 +67,7 @@ CREATE INDEX IF NOT EXISTS idx_lead_entradas_prazo ON public.lead_entradas (praz
 CREATE INDEX IF NOT EXISTS idx_leads_contact ON public.leads (contact_id) WHERE contact_id IS NOT NULL;
 
 ALTER TABLE public.lead_entradas ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.lead_entradas FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.lead_entradas FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON TABLE public.lead_entradas TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.lead_entradas TO service_role;
 -- Quem enxerga o lead enxerga a entrada dele.
@@ -116,7 +116,7 @@ COMMENT ON TABLE public.contato_nao_contatar IS
   'Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.';
 CREATE INDEX IF NOT EXISTS idx_contato_nao_contatar_valendo ON public.contato_nao_contatar (contact_id) WHERE situacao = 'valendo';
 ALTER TABLE public.contato_nao_contatar ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.contato_nao_contatar FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.contato_nao_contatar FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON TABLE public.contato_nao_contatar TO authenticated;
 GRANT UPDATE (situacao) ON TABLE public.contato_nao_contatar TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.contato_nao_contatar TO service_role;
