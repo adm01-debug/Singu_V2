@@ -109,6 +109,7 @@ BEGIN
   PERFORM pg_temp.confere('vendedora não lê', pg_temp.como(va, 'SELECT count(*)::text FROM public.contato_fusoes'), '0');
   PERFORM pg_temp.confere('gestor lê', pg_temp.como(g, 'SELECT count(*)::text FROM public.contato_fusoes'), '1');
 
+  UPDATE public.contacts SET company_id = NULL WHERE id = certo;  -- o certo muda de empresa antes da volta (20270101171000)
   -- pedido que chega com os dois juntos vale para os dois depois da volta
   INSERT INTO public.crm_consent_audit_logs(user_id, contact_id, consent_type, status, source) VALUES (va, certo, 'marketing_whatsapp', 'revoked', 'depois');
 
