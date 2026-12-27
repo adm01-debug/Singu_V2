@@ -1,8 +1,9 @@
--- A pessoa mudou de ideia ou corrigiu um dado do pedido que já virou lead (kit 0.23.3, combinado com o site em 27/12/2026).
+-- A pessoa mudou de ideia ou corrigiu um dado do pedido que já virou lead (kit 0.23.4, combinado com o site em 27/12/2026).
 --
 -- lead.consentimento.retirado: o contato daquele lead para na hora: some o prazo de primeiro retorno e quem cuida é avisado.
 --   Cadastro que nasceu do lead vira "não contatar". O que já existia, também, se foi achado pelo e-mail ou telefone que a
 --   pessoa provou ser dela (comprovado_por); sem prova, só depois que alguém confirma: o formulário é público.
+--   Conta do site que nunca virou lead também conta: vem o código do e-mail provado (email_sha256), nunca o e-mail.
 --   Pedido de apagamento (dono, 27/12/2026): fica registrado e bloqueia o contato comercial. Nada se apaga.
 -- lead.dados.corrigidos: fica como pendência no lead. Nada troca sozinho no cadastro: o número novo ninguém provou de quem é.
 -- Os dois podem chegar antes do lead: ficam na caixa de entrada e valem quando ele chegar.
@@ -64,56 +65,85 @@ LANGUAGE sql
 SET search_path TO 'pg_catalog'
 AS $fn$ SELECT pg_advisory_xact_lock(hashtextextended('lead_captado:' || p_sistema || ':' || p_captado, 0)) $fn$;
 
+-- Grava o pedido de não contatar de um cadastro. Devolve a situação, ou nulo se nada mudou (reentrega ou pedido mais velho).
+CREATE OR REPLACE FUNCTION public.fn_contato_gravar_retirada(p_contato uuid, p_origem text, p_referencia text, p_quando timestamptz, p_provada boolean, p_apagamento boolean)
+RETURNS text
+LANGUAGE sql
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  INSERT INTO public.contato_nao_contatar AS n (contact_id, origem, referencia, pedido_em, situacao, apagamento_pedido_em)
+  SELECT c.id, p_origem, p_referencia, p_quando,
+         -- autorizou de novo, em outro pedido, depois desta retirada: aviso atrasado não bloqueia sozinho
+         CASE WHEN p_provada AND NOT EXISTS (SELECT 1 FROM public.leads o JOIN public.lead_entradas oe ON oe.lead_id = o.id
+                WHERE o.contact_id = c.id AND oe.aceita_contato IS TRUE AND oe.captado_em > p_quando) THEN 'valendo' ELSE 'a_confirmar' END,
+         CASE WHEN p_apagamento THEN p_quando END
+    FROM public.contacts c WHERE c.id = p_contato
+  ON CONFLICT (origem, referencia) DO UPDATE SET pedido_em = EXCLUDED.pedido_em,
+    apagamento_pedido_em = coalesce(n.apagamento_pedido_em, EXCLUDED.apagamento_pedido_em),
+    -- quem retira de novo depois de uma decisão contrária reabre a pergunta; quem prova que é a pessoa responde a que estava aberta
+    situacao = CASE WHEN n.situacao = 'a_confirmar' OR (n.situacao IN ('nao_procede', 'autorizou_de_novo') AND n.decidido_em < EXCLUDED.pedido_em)
+                    THEN EXCLUDED.situacao ELSE n.situacao END
+    WHERE EXCLUDED.pedido_em > n.pedido_em
+  RETURNING situacao
+$fn$;
+
 CREATE OR REPLACE FUNCTION public.fn_evento_inbox_aplicar_retirada(p_evento public.evento_inbox)
 RETURNS text
 LANGUAGE plpgsql
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
 DECLARE
+  d jsonb := p_evento.dados;
   v_captado text := nullif(btrim(p_evento.ids->>'lead_captado_id'), '');
-  v_sistema text := nullif(p_evento.dados->>'origem_sistema', '');
-  v_quando timestamptz := coalesce(nullif(p_evento.dados->>'retirado_em', '')::timestamptz, p_evento.ocorrido_em, p_evento.recebido_em);
-  v_provado text := p_evento.dados->>'comprovado_por';
+  v_registro text := nullif(btrim(p_evento.ids->>'origem_registro_id'), '');
+  v_sistema text := nullif(d->>'origem_sistema', '');
+  v_quando timestamptz := coalesce(nullif(d->>'retirado_em', '')::timestamptz, p_evento.ocorrido_em, p_evento.recebido_em);
+  v_provado text := d->>'comprovado_por';
+  v_email text := nullif(d->>'email_sha256', '');  -- código do e-mail provado: acha a pessoa sem o e-mail viajar
+  v_apagar boolean := coalesce((d->>'pediu_apagamento')::boolean, false);
   e public.lead_entradas;
   l public.leads;
+  c record;
   v_situacao text;
 BEGIN
-  IF v_captado IS NULL OR v_sistema IS NULL THEN
+  IF v_sistema IS NULL OR (v_captado IS NULL AND (v_email IS NULL OR v_registro IS NULL)) THEN
     RETURN 'RETIRADA_INCOMPLETA';
   END IF;
-  PERFORM public.fn_lead_travar_pedido(v_sistema, v_captado);
+  IF v_email IS NOT NULL AND (v_provado IS DISTINCT FROM 'email' OR v_email !~ '^[0-9a-f]{64}$') THEN
+    RETURN 'EMAIL_SEM_PROVA';
+  END IF;
+  PERFORM public.fn_lead_travar_pedido(v_sistema, coalesce(v_captado, v_registro));
+
   SELECT * INTO e FROM public.lead_entradas WHERE origem_sistema = v_sistema AND lead_captado_id = v_captado FOR UPDATE;
-  IF e.lead_id IS NULL OR e.retirado_em >= v_quando THEN
-    RETURN 'OK';  -- ainda sem lead: fn_lead_aplicar_guardados aplica quando ele chegar; ou é reentrega
-  END IF;
-  SELECT * INTO l FROM public.leads WHERE id = e.lead_id;
-  UPDATE public.lead_entradas SET retirado_em = v_quando, aceita_contato = false, prazo_em = NULL WHERE lead_id = e.lead_id;
-
-  SELECT CASE
-      -- autorizou de novo, em outro pedido, depois desta retirada: aviso atrasado não bloqueia sozinho
-      WHEN EXISTS (SELECT 1 FROM public.leads o JOIN public.lead_entradas oe ON oe.lead_id = o.id
-                    WHERE o.contact_id = c.id AND o.id <> l.id AND oe.aceita_contato IS TRUE AND oe.captado_em > v_quando) THEN 'a_confirmar'
-      -- nasceu deste lead (mesma transação) ou ainda é cadastro pendente
-      WHEN c.created_at = e.created_at OR 'cadastro_pendente' = ANY (coalesce(c.tags, '{}')) THEN 'valendo'
-      WHEN v_provado IN ('email', 'telefone') AND e.achado_por IN (v_provado, 'email_e_telefone') THEN 'valendo'
-      ELSE 'a_confirmar' END
-    INTO v_situacao FROM public.contacts c WHERE c.id = l.contact_id;
-  IF v_situacao IS NOT NULL THEN
-    INSERT INTO public.contato_nao_contatar AS n (contact_id, origem, referencia, pedido_em, situacao, apagamento_pedido_em)
-    VALUES (l.contact_id, v_sistema, v_captado, v_quando, v_situacao, CASE WHEN (p_evento.dados->>'pediu_apagamento')::boolean THEN v_quando END)
-    ON CONFLICT (origem, referencia) DO UPDATE SET pedido_em = EXCLUDED.pedido_em,
-      apagamento_pedido_em = coalesce(n.apagamento_pedido_em, EXCLUDED.apagamento_pedido_em),
-      -- quem retira de novo depois de uma decisão contrária reabre a pergunta; quem prova que é a pessoa responde a que estava aberta
-      situacao = CASE WHEN n.situacao = 'a_confirmar' OR (n.situacao IN ('nao_procede', 'autorizou_de_novo') AND n.decidido_em < EXCLUDED.pedido_em)
-                      THEN EXCLUDED.situacao ELSE n.situacao END
-      WHERE EXCLUDED.pedido_em > n.pedido_em
-    RETURNING n.situacao INTO v_situacao;
+  -- Ainda sem lead: fn_lead_aplicar_guardados aplica quando ele chegar.
+  IF e.lead_id IS NOT NULL AND (e.retirado_em IS NULL OR e.retirado_em < v_quando) THEN
+    SELECT * INTO l FROM public.leads WHERE id = e.lead_id;
+    UPDATE public.lead_entradas SET retirado_em = v_quando, aceita_contato = false, prazo_em = NULL WHERE lead_id = e.lead_id;
+    SELECT public.fn_contato_gravar_retirada(x.id, v_sistema, v_captado, v_quando,
+             -- nasceu deste lead (mesma transação), ainda é cadastro pendente, ou foi achado pelo dado que a pessoa provou
+             x.created_at = e.created_at OR 'cadastro_pendente' = ANY (coalesce(x.tags, '{}'))
+               OR (v_provado IN ('email', 'telefone') AND coalesce(e.achado_por IN (v_provado, 'email_e_telefone'), false)), v_apagar)
+      INTO v_situacao FROM public.contacts x WHERE x.id = l.contact_id;
+    PERFORM public.fn_lead_avisar(l.id, CASE WHEN l.owner_id IS NOT NULL THEN ARRAY[l.owner_id] ELSE ARRAY(SELECT public.fn_leads_gestores()) END,
+      'A pessoa não quer mais contato',
+      coalesce(l.contato_nome, l.empresa_nome, 'Contato sem nome') || ' retirou a autorização. '
+        || CASE WHEN v_situacao = 'a_confirmar' THEN 'Não procure por este pedido e confirme no lead se foi mesmo o cliente.' ELSE 'Não faça contato comercial.' END);
   END IF;
 
-  PERFORM public.fn_lead_avisar(l.id, CASE WHEN l.owner_id IS NOT NULL THEN ARRAY[l.owner_id] ELSE ARRAY(SELECT public.fn_leads_gestores()) END,
-    'A pessoa não quer mais contato',
-    coalesce(l.contato_nome, l.empresa_nome, 'Contato sem nome') || ' retirou a autorização. '
-      || CASE WHEN v_situacao = 'a_confirmar' THEN 'Não procure por este pedido e confirme no lead se foi mesmo o cliente.' ELSE 'Não faça contato comercial.' END);
+  -- Os outros cadastros da mesma pessoa, por qualquer caminho que tenham entrado.
+  IF v_email IS NOT NULL THEN
+    FOR c IN SELECT DISTINCT x.id, x.user_id, coalesce(nullif(btrim(concat_ws(' ', x.first_name, x.last_name)), ''), 'Contato sem nome') AS nome
+               FROM public.contact_emails m JOIN public.contacts x ON x.id = m.contact_id AND x.deleted_at IS NULL
+              WHERE encode(sha256(convert_to(lower(btrim(m.email::text)), 'UTF8')), 'hex') = v_email AND NOT public.fn_contato_nao_contatar(x.id)
+    LOOP
+      v_situacao := public.fn_contato_gravar_retirada(c.id, v_sistema, coalesce(v_registro, v_captado) || ':' || c.id, v_quando, true, v_apagar);
+      IF v_situacao = 'valendo' THEN
+        INSERT INTO public.notifications (user_id, title, message, type, entity_type, entity_id, action_url)
+        SELECT p.id, 'A pessoa não quer mais contato', c.nome || ' retirou a autorização. Não faça contato comercial.', 'action_required', 'contact', c.id, '/contatos/' || c.id
+          FROM public.profiles p WHERE p.id = c.user_id;
+      END IF;
+    END LOOP;
+  END IF;
   RETURN 'OK';
 END;
 $fn$;
@@ -345,6 +375,7 @@ DECLARE
   f text;
 BEGIN
   FOREACH f IN ARRAY ARRAY['fn_lead_travar_pedido(text, text)', 'fn_evento_inbox_aplicar_retirada(public.evento_inbox)',
+    'fn_contato_gravar_retirada(uuid, text, text, timestamptz, boolean, boolean)',
     'fn_evento_inbox_aplicar_correcao(public.evento_inbox)', 'fn_lead_aplicar_guardados()', 'fn_lead_correcao_decidir()',
     'fn_nao_contatar_publicar()', 'eventos_tratador_do_sistema(uuid)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);

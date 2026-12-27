@@ -25,6 +25,15 @@ BEGIN
   RESET ROLE;
   RETURN v;
 END $$;
+CREATE FUNCTION pg_temp.recebe_ids(p_tipo text, p_ids jsonb, p_dados jsonb) RETURNS uuid LANGUAGE plpgsql AS $$
+DECLARE v uuid := gen_random_uuid();
+BEGIN
+  PERFORM pg_temp.quem(NULL);
+  SET LOCAL ROLE service_role;
+  PERFORM public.eventos_receber(v, p_tipo, 'prova', now(), p_ids, p_dados || '{"origem_sistema":"site"}');
+  RESET ROLE;
+  RETURN v;
+END $$;
 CREATE FUNCTION pg_temp.lead(p_captado text, p_email text, p_em text DEFAULT '2026-12-27T13:00:00Z') RETURNS uuid LANGUAGE plpgsql AS $$
 BEGIN
   PERFORM pg_temp.recebe('lead.captado', p_captado, jsonb_build_object('captado_em', p_em, 'canal', 'formulario', 'nome', 'Prova Retira', 'email', p_email, 'aceita_contato', true));
@@ -114,6 +123,27 @@ BEGIN
   IF NOT public.fn_contato_nao_contatar(ct2) OR pg_temp.avisos(ct2) IS DISTINCT FROM ARRAY['recusado:cliente']
      OR (SELECT apagamento_pedido_em FROM public.contato_nao_contatar WHERE referencia = 'ret-9') IS DISTINCT FROM '2026-12-27T15:00:00Z'
      OR EXISTS (SELECT 1 FROM public.contacts WHERE id = ct2 AND deleted_at IS NOT NULL) THEN RAISE EXCEPTION 'apagamento com e-mail provado: %', pg_temp.avisos(ct2); END IF;
+
+  -- 10. sem lead: o código do e-mail provado acha todos os cadastros da pessoa; sem prova ou sem nada que a identifique, vira erro
+  INSERT INTO public.contacts(user_id, first_name, created_at) VALUES (v, 'Conta', now() - interval '90 days') RETURNING id INTO ct2;
+  INSERT INTO public.contacts(user_id, first_name, created_at) VALUES (o, 'Conta', now() - interval '80 days') RETURNING id INTO c;
+  INSERT INTO public.contact_emails(contact_id, email) VALUES (ct2, 'Conta@Retira.example.invalid'), (c, 'conta@retira.example.invalid');
+  t := encode(sha256('conta@retira.example.invalid'), 'hex');
+  FOREACH k IN ARRAY ARRAY[pg_temp.recebe_ids('lead.consentimento.retirado', '{"origem_registro_id":"r-0"}', '{"retirado_em":"2026-12-27T14:00:00Z","comprovado_por":"email"}'),
+      pg_temp.recebe_ids('lead.consentimento.retirado', '{"origem_registro_id":"r-1"}', jsonb_build_object('retirado_em', '2026-12-27T14:00:00Z', 'email_sha256', t)),
+      pg_temp.recebe_ids('lead.consentimento.retirado', '{"origem_registro_id":"r-2"}', jsonb_build_object('retirado_em', '2026-12-27T14:00:00Z', 'email_sha256', t, 'comprovado_por', 'telefone'))] LOOP
+    IF coalesce((SELECT erro FROM public.evento_inbox_erros WHERE evento_id = k AND resolvido_em IS NULL), '') NOT IN ('RETIRADA_INCOMPLETA', 'EMAIL_SEM_PROVA') THEN RAISE EXCEPTION 'retirada sem prova aceita'; END IF;
+  END LOOP;
+  IF public.fn_contato_nao_contatar(ct2) OR public.fn_contato_nao_contatar(c) THEN RAISE EXCEPTION 'bloqueou sem prova'; END IF;
+  FOR n IN 1..2 LOOP
+    PERFORM pg_temp.recebe_ids('lead.consentimento.retirado', '{"origem_registro_id":"r-3"}', jsonb_build_object('retirado_em', '2026-12-27T14:00:00Z', 'email_sha256', t, 'comprovado_por', 'email', 'pediu_apagamento', true));
+  END LOOP;
+  -- outro aviso da mesma pessoa não empilha pedido em quem já está bloqueado
+  PERFORM pg_temp.recebe_ids('lead.consentimento.retirado', '{"origem_registro_id":"r-4"}', jsonb_build_object('retirado_em', '2026-12-27T16:00:00Z', 'email_sha256', t, 'comprovado_por', 'email'));
+  IF NOT public.fn_contato_nao_contatar(ct2) OR NOT public.fn_contato_nao_contatar(c) OR pg_temp.avisos(ct2) IS DISTINCT FROM ARRAY['recusado:cliente']
+     OR (SELECT count(*) FROM public.contato_nao_contatar WHERE contact_id IN (ct2, c)) <> 2 OR pg_temp.avisos(c) IS DISTINCT FROM ARRAY['recusado:cliente'] OR (SELECT count(*) FROM public.notifications WHERE entity_id IN (ct2, c)) <> 2
+     OR (SELECT count(*) FROM public.contato_nao_contatar WHERE contact_id IN (ct2, c) AND apagamento_pedido_em IS NOT NULL) <> 2
+     OR public.fn_contato_nao_contatar(ct) THEN RAISE EXCEPTION 'código do e-mail: % %', pg_temp.avisos(ct2), pg_temp.avisos(c); END IF;
 
   -- 3. a retirada chegou antes: não é erro, e vale quando o lead chega
   ev := pg_temp.retira('ret-3', '2026-12-27T14:00:00Z');
