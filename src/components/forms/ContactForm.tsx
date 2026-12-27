@@ -50,7 +50,9 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
       company_id: getField(c, 'company_id') || defaultCompanyId || null,
       role: getField(c, 'role', 'contact'), role_title: getField(c, 'role_title'),
       cargo: getField(c, 'cargo'), departamento: getField(c, 'departamento'),
-      source: getField(c, 'source'), relationship_stage: getField(c, 'relationship_stage', 'unknown'),
+      // `source` e enum data_source no banco; getField devolve string generica.
+      source: (getField(c, 'source') || undefined) as ContactFormData['source'],
+      relationship_stage: getField(c, 'relationship_stage', 'unknown'),
       email: getField(c, 'email'), phone: getField(c, 'phone'), whatsapp: getField(c, 'whatsapp'),
       linkedin: getField(c, 'linkedin'), instagram: getField(c, 'instagram'), twitter: getField(c, 'twitter'),
       notes: getField(c, 'notes'), personal_notes: getField(c, 'personal_notes'),
