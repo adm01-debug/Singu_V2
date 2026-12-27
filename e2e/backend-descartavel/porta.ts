@@ -100,4 +100,5 @@ try {
 Deno.serve({ hostname: "127.0.0.1", port: 8000 }, atender);
 // As funções que o app chama ao entrar já sobem aqui: em produção elas também estão quentes.
 for (const nome of ["validate-access", "external-data", "detect-new-device", "smart-reminders"]) subir(nome).catch((e) => console.error(`[porta] ${e.message}`));
+// eslint-disable-next-line sonarjs/file-permissions -- o contêiner roda como root e a ponte, como o usuário do CI; a pasta é temporária e some com o job
 Deno.serve({ path: SOQUETE, onListen: () => Deno.chmodSync(SOQUETE, 0o777) }, atender);

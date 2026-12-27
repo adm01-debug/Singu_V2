@@ -7,7 +7,7 @@
 # Escreve em $GITHUB_ENV (ou na saída) as variáveis que o build e o Playwright usam.
 set -euo pipefail
 BANCO="${1:-singu-ci-descartavel}"; PORTA="${2:-54321}"
-AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; RAIZ="${RAIZ:-$(cd "$AQUI/../../.." && pwd)}"
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; RAIZ="${RAIZ:-$(cd "$AQUI/../.." && pwd)}"
 IMG_AUTH="${IMG_AUTH:-public.ecr.aws/supabase/gotrue:v2.200.0}"
 IMG_API="${IMG_API:-public.ecr.aws/supabase/postgrest:v16.8}"
 IMG_DENO="${IMG_DENO:-denoland/deno:2.9.7}"

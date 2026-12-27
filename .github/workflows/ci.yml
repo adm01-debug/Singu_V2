@@ -38,7 +38,8 @@ jobs:
           exit $rc
 
   build-and-test:
-    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-latest' }}
+    # Executor próprio, por variável do repositório. A etiqueta com o número da execução deixa escolher qual PR roda antes.
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -151,7 +152,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
       # Este job não usa segredo nenhum e não alcança a produção. O app é montado e testado contra um Supabase
-      # descartável (banco, login, API e edge functions deste checkout) que roda sem rede: scripts/ci/backend-descartavel.
+      # descartável (banco, login, API e edge functions deste checkout) que roda sem rede: e2e/backend-descartavel.
       # Até 27/12/2026 os testes de navegador entravam na produção com o usuário de teste.
       - name: Banco descartável (stub + todas as migrations, sem rede)
         env:
@@ -165,7 +166,7 @@ jobs:
         run: bash scripts/ci/psql-descartavel/psql -X -v ON_ERROR_STOP=1 -f "$PWD/scripts/migration/verify/invalid-indexes-guard.sql"
 
       - name: Login, API e edge functions descartáveis
-        run: bash scripts/ci/backend-descartavel/subir.sh singu-ci-descartavel
+        run: bash e2e/backend-descartavel/subir.sh singu-ci-descartavel
 
       - name: Build
         run: npm run build
@@ -260,7 +261,8 @@ jobs:
   # 21 de 22 consultas do app. Nenhum passo deste job usa segredo ou alcanca a producao.
   rls-descartavel:
     name: Matriz e cobertura RLS no banco descartavel
-    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-latest' }}
+    # Executor próprio, por variável do repositório. A etiqueta com o número da execução deixa escolher qual PR roda antes.
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
