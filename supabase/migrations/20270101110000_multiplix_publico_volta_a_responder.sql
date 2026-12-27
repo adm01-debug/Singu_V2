@@ -6,10 +6,11 @@
 -- 2. Uma linha por empresa: endereço principal repetido multiplicava a empresa na busca e na contagem. O filtro de UF
 --    aceita qualquer endereço principal, como já faz multiplix_list_ufs. Nome igual desempata pelo id, para a página
 --    seguinte não pular nem repetir empresa.
--- 3. Quem não pode receber sai como 'suprimido': pediu para sair (sms_opt_outs, pelo contato ou pelo número, com ou sem
---    DDI e nono dígito) ou tem restrição escrita nas preferências, que um envio em massa não tem como respeitar. Celular
---    pessoal e telefone marcado como inválido nunca são destino. O Zapp ainda não conhece 'suprimido' e, por contrato,
---    trata valor desconhecido como fora do escopo: não envia.
+-- 3. Quem não pode receber sai como 'suprimido': pediu para sair (fn_contato_nao_contatar, da 20261231220000, que por
+--    isso entra antes desta; ou sms_opt_outs, pelo contato ou pelo número, com ou sem DDI e nono dígito) ou tem
+--    restrição escrita nas preferências, que um envio em massa não tem como respeitar. Celular pessoal e telefone
+--    marcado como inválido nunca são destino. O Zapp ainda não conhece 'suprimido' e, por contrato, trata valor
+--    desconhecido como fora do escopo: não envia.
 -- 4. Ficam fora do público: empresa reprovada pela Inteligência Comercial e carteira arquivada.
 -- 5. Fora do escopo ou inativa sai só com company_id e elegibilidade. Empresa de fora não diz se está inativa e, se foi
 --    pedida pelo contato, nem o company_id volta. Marcador nulo conta como falso, nunca como apto.
@@ -49,7 +50,8 @@ AS $function$
      LIMIT 1
   ),
   bloqueio AS (
-    SELECT EXISTS (SELECT 1 FROM public.sms_opt_outs o
+    SELECT coalesce(public.fn_contato_nao_contatar(p_contact_id), false)
+        OR EXISTS (SELECT 1 FROM public.sms_opt_outs o
                     WHERE o.contact_id = p_contact_id
                        OR public.whatsapp_phone_key(o.phone_number) = (SELECT e.chave FROM escolhido e)
                        OR public.whatsapp_phone_key(o.phone) = (SELECT e.chave FROM escolhido e))
