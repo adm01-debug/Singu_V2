@@ -63,6 +63,8 @@ ID="$(curl -fsS "$URL/auth/v1/admin/users" -H "apikey: $SERVICO" -H "authorizati
   -d "{\"email\":\"$EMAIL\",\"password\":\"$SENHA\",\"email_confirm\":true,\"user_metadata\":{\"first_name\":\"Teste\",\"last_name\":\"E2E\"}}" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).id')"
 sql -v id="$ID" -v email="$EMAIL" <<'SQL'
 INSERT INTO public.profiles(id, email, is_active) VALUES (:'id', :'email', true) ON CONFLICT (id) DO UPDATE SET is_active = true;
+-- O contato que e2e/support/contacts.ts criaria na primeira vez; a conta de teste da produção também já tem um.
+INSERT INTO public.contacts(user_id, first_name, last_name) VALUES (:'id', 'Contato E2E', 'Jornada Logada');
 SQL
 {
   echo "VITE_SUPABASE_URL=$URL"; echo "VITE_SUPABASE_PUBLISHABLE_KEY=$ANON"

@@ -58,8 +58,19 @@ async function repassar(req: Request, destino: string, cors: boolean): Promise<R
   return new Response(r.body, { status: r.status, headers: saida });
 }
 
+/** Tempo real: aceita a inscrição e fica em silêncio. Sem isto o app passa o teste inteiro tentando reconectar. */
+function tempoReal(req: Request): Response {
+  const { socket, response } = Deno.upgradeWebSocket(req);
+  socket.onmessage = (m) => {
+    const [entrada, ref, topico] = JSON.parse(String(m.data));
+    socket.send(JSON.stringify([entrada, ref, topico, "phx_reply", { status: "ok", response: {} }]));
+  };
+  return response;
+}
+
 async function atender(req: Request): Promise<Response> {
   const url = new URL(req.url);
+  if (url.pathname === "/realtime/v1/websocket" && req.headers.get("upgrade") === "websocket") return tempoReal(req);
   const fn = /^\/functions\/v1\/([a-z0-9-]+)(\/.*)?$/.exec(url.pathname);
   try {
     if (url.pathname === "/pronto") return new Response("ok");
@@ -87,4 +98,6 @@ try {
 } catch { /* primeira subida */ }
 // As funções falam com o banco pelo mesmo endereço que teriam em produção (SUPABASE_URL), aqui dentro.
 Deno.serve({ hostname: "127.0.0.1", port: 8000 }, atender);
+// As funções que o app chama ao entrar já sobem aqui: em produção elas também estão quentes.
+for (const nome of ["validate-access", "external-data", "detect-new-device", "smart-reminders"]) subir(nome).catch((e) => console.error(`[porta] ${e.message}`));
 Deno.serve({ path: SOQUETE, onListen: () => Deno.chmodSync(SOQUETE, 0o777) }, atender);
