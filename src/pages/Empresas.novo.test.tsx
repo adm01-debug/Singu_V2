@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import Empresas from './Empresas';
-import { empresaPelaUrl } from './empresas/empresaPelaUrl';
+import { empresaPelaUrl, noFormulario } from './empresas/empresaPelaUrl';
 
 /**
  * UX-003 / ROT-16: "Nova empresa" no Ctrl+K navega para /empresas?novo=1.
@@ -25,6 +25,11 @@ vi.mock('@/hooks/useKeyboardShortcutsEnhanced', () => ({
   useListNavigation: () => ({ selectedIndex: -1 }), useKeyboardShortcutsEnhanced: vi.fn(),
 }));
 vi.mock('@/hooks/useSuccessCelebration', () => ({ useSuccessCelebration: () => ({ celebrate: vi.fn() }) }));
+const papeis = vi.hoisted(() => ({ atuais: ['admin'] as string[] }));
+vi.mock('@/hooks/useRBAC', () => ({ useRBAC: () => ({ hasRole: (p: string) => papeis.atuais.includes(p), isLoading: false }) }));
+vi.mock('@/components/cadastro/PedirCadastro', () => ({
+  PedirCadastro: ({ inicial }: { inicial?: unknown }) => <div data-testid="pedir-cadastro">{JSON.stringify(inicial)}</div>,
+}));
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('@/hooks/useActionToast', () => ({ useActionToast: () => ({ destructive: vi.fn() }) }));
 vi.mock('@/hooks/useRestoreEntity', () => ({ useRestoreEntity: () => ({ restore: vi.fn() }) }));
@@ -71,6 +76,17 @@ describe('Abrir o formulário de nova empresa pela URL', () => {
       is_supplier: true, nome_crm: 'Gráfica Nova', cnpj: '12345678000195',
     });
   });
+
+  it('quem não cuida do cadastro pede, com os mesmos dados; e o aviso da decisão abre os pedidos', async () => {
+    papeis.atuais = ['financeiro'];
+    const { unmount } = render(<MemoryRouter initialEntries={['/empresas?novo=1&papel=prestador&nome=Gr%C3%A1fica+Nova']}><Empresas /></MemoryRouter>);
+    expect(JSON.parse((await screen.findByTestId('pedir-cadastro')).textContent ?? '')).toEqual({ nome: 'Gráfica Nova', cnpj: '', papel: 'prestador' });
+    expect(screen.queryByTestId('form-empresa')).toBeNull();
+    unmount();
+    render(<MemoryRouter initialEntries={['/empresas?pedidos=1']}><Empresas /></MemoryRouter>);
+    expect(await screen.findByTestId('pedir-cadastro')).toBeInTheDocument();
+    papeis.atuais = ['admin'];
+  });
 });
 
 describe('empresaPelaUrl', () => {
@@ -80,7 +96,12 @@ describe('empresaPelaUrl', () => {
     expect(ler('novo=1')).toBeNull();
     expect(ler('novo=1&papel=dono&cnpj=12345678901&nome=%20%20')).toBeNull();
     expect(ler('papel=constructor')).toBeNull();
-    expect(ler('nome=Loja&status=inativo&matriz_id=x')).toEqual({ nome_crm: 'Loja' });
-    expect(ler('papel=transportadora&cnpj=12abc34501de35')).toEqual({ is_carrier: true, cnpj: '12ABC34501DE35' });
+    expect(ler('nome=Loja&status=inativo&matriz_id=x')).toEqual({ nome: 'Loja', cnpj: '', papel: null });
+    expect(ler('papel=transportadora&cnpj=12abc34501de35')).toEqual({ nome: '', cnpj: '12ABC34501DE35', papel: 'transportadora' });
+  });
+
+  it('no formulário completo, prestador e parceiro não viram fornecedor', () => {
+    expect(noFormulario({ nome: 'Loja', cnpj: '', papel: 'prestador' })).toEqual({ nome_crm: 'Loja' });
+    expect(noFormulario({ nome: '', cnpj: '12ABC34501DE35', papel: 'transportadora' })).toEqual({ cnpj: '12ABC34501DE35', is_carrier: true });
   });
 });

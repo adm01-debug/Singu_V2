@@ -16,7 +16,9 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { empresaPelaUrl, type EmpresaPreenchida } from './empresas/empresaPelaUrl';
+import { PedirCadastro } from '@/components/cadastro/PedirCadastro';
+import { useRBAC } from '@/hooks/useRBAC';
+import { empresaPelaUrl, noFormulario, type EmpresaPedida } from './empresas/empresaPelaUrl';
 import { CompanyForm } from '@/components/forms/CompanyForm';
 import { PipelineSummaryCard } from '@/components/companies/PipelineSummaryCard';
 import { SocialMediaCoverageCard } from '@/components/companies/SocialMediaCoverageCard';
@@ -75,7 +77,11 @@ const Empresas = () => {
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [preenchida, setPreenchida] = useState<EmpresaPreenchida | null>(null);
+  const [pedida, setPedida] = useState<EmpresaPedida | null>(null);
+  const [pedindo, setPedindo] = useState(false);
+  const { hasRole, isLoading: papeisCarregando } = useRBAC();
+  const cuidaDoCadastro = hasRole('admin') || hasRole('manager') || hasRole('inteligencia_comercial');
+  const pedirNoLugar = isFormOpen && pedida !== null && !papeisCarregando && !cuidaDoCadastro;
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -99,8 +105,9 @@ const Empresas = () => {
   // rodaria de novo e a acao nao abria nada. Declarado antes do efeito que
   // reescreve a querystring, que e quem limpa o parametro.
   useEffect(() => {
+    if (searchParams.get('pedidos') === '1') setPedindo(true);
     if (searchParams.get('novo') !== '1') return;
-    setPreenchida(empresaPelaUrl(searchParams));
+    setPedida(empresaPelaUrl(searchParams));
     setIsFormOpen(true);
   }, [searchParams]);
 
@@ -245,7 +252,8 @@ const Empresas = () => {
   return (
     <AppLayout>
       <SEOHead title="Empresas" description="Gestão de empresas e organizações" />
-       <Header title="Empresas" subtitle={queryError && companies.length === 0 ? 'Consulta indisponível' : totalCount ? `${filteredAndSortedCompanies.length} de ${totalCount} empresas` : `${filteredAndSortedCompanies.length} empresas`} showAddButton addButtonLabel="Nova Empresa" onAddClick={() => { setPreenchida(null); setIsFormOpen(true); }} />
+       <Header title="Empresas" subtitle={queryError && companies.length === 0 ? 'Consulta indisponível' : totalCount ? `${filteredAndSortedCompanies.length} de ${totalCount} empresas` : `${filteredAndSortedCompanies.length} empresas`} showAddButton addButtonLabel="Nova Empresa" onAddClick={() => { setPedida(null); setIsFormOpen(true); }} />
+       {!papeisCarregando && !cuidaDoCadastro && <Button variant="link" size="sm" className="px-4 md:px-6" onClick={() => setPedindo(true)}>Pedir o cadastro de uma empresa</Button>}
 
       <div className="px-4 md:px-6 -mt-2 mb-3 flex items-start justify-between gap-3">
         <EmpresasSavedViews
@@ -298,8 +306,14 @@ const Empresas = () => {
         totalCount={totalCount}
       />}
 
-      <ResponsiveDialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm key={JSON.stringify(preenchida)} preenchida={preenchida} onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
+      {/* Veio de outro sistema e não cuida do cadastro: em vez de cadastrar, pede. */}
+      <ResponsiveDialog open={pedindo || pedirNoLugar} onOpenChange={(aberto) => { if (!aberto) { setPedindo(false); if (pedirNoLugar) setIsFormOpen(false); } }}>
+        <ResponsiveDialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <PedirCadastro key={JSON.stringify(pedida)} inicial={pedirNoLugar && pedida ? { nome: pedida.nome, cnpj: pedida.cnpj, papel: pedida.papel ?? undefined } : undefined} />
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
+      <ResponsiveDialog open={isFormOpen && !pedirNoLugar && !(pedida && papeisCarregando)} onOpenChange={setIsFormOpen}>
+        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm key={JSON.stringify(pedida)} preenchida={pedida && noFormulario(pedida)} onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
       </ResponsiveDialog>
       <ResponsiveDialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
         <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
