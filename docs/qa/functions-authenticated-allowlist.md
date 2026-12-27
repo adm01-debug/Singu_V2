@@ -73,6 +73,21 @@ A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `E
 | `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
 | `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 
+
+### Entrada de leads e junção do cadastro pendente — atualização de 2026-12-27
+
+A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`);
+a `20270101170000` acrescenta mais 3:
+
+| Assinatura | Validação |
+|---|---|
+| `lead_distribuir(uuid, uuid)` | Só gestor, ou admin com segundo fator; só vendedor ativo; confere a carteira na hora e não tira cliente de quem já o atende |
+| `lead_triar(uuid, text, text)` | Só gestor, ou admin com segundo fator; só lead sem vendedor; descartar exige motivo |
+| `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
+| `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
+| `contato_pendente_parecidos(uuid)` | Só gestor, ou admin com segundo fator; só para cadastro pendente; nome, empresa e vendedor de até 10 parecidos |
+| `contato_juntar_pendente(uuid, uuid, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
+| `contato_fusao_desfazer(uuid)` | Só gestor, ou admin com segundo fator; devolve o que a junção moveu, uma vez |
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
 A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem

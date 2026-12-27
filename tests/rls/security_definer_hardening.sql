@@ -126,13 +126,17 @@ BEGIN
   -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
   --   lead_vendedores() (gestor, ou admin com segundo fator, na primeira linha), lead_contato(uuid) (so o dono do lead; so nome,
   --   cargo, empresa e contato comercial) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 232).', total;
-
-  IF total <> 232 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 232; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  -- +3 em 2026-12-27 (20270101170000_juntar_cadastro_pendente): contato_pendente_parecidos(uuid),
+  --   contato_juntar_pendente(uuid, uuid, text) e contato_fusao_desfazer(uuid) - gestor, ou admin com segundo
+  --   fator, na primeira linha. search_path travado, sem EXECUTE para anon.
+  -- +7 em 2026-12-27 (20270101171000 e 20270101180000_revisao_liga_o_lead): as 7 funções da revisão do lead
+  --   (revisao_lead_* e fn_*), com EXECUTE só para quem o corpo autoriza e sem anon.
+  RAISE NOTICE 'DEFINER total = % (baseline 242: +3 do cadastro pendente e +7 da revisão do lead).', total;
+  IF total <> 242 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 242; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 232/232 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 242/242 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
