@@ -14,7 +14,12 @@ export const contactSchema = z.object({
   role_title: z.string().trim().max(100).optional(),
   cargo: z.string().trim().max(100).optional().or(z.literal('')),
   departamento: z.string().trim().max(100).optional().or(z.literal('')),
-  source: z.string().trim().max(100).optional().or(z.literal('')),
+  // `source` e o enum data_source no banco: texto livre nunca chegou a salvar
+  // ('' e 'Marketing' quebravam o INSERT). Vazio vira ausencia do campo.
+  source: z
+    .enum(['CRM', 'SPA_CLIENTE', 'SPA_FORNECEDOR', 'SPA_TRANSPORTADORA', 'MERGED', 'MANUAL', 'LINKEDIN', 'LUSHA', 'LEADCONTACT', 'WHATSAPP'])
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
   relationship_stage: z.string().optional(),
   email: z.string().trim().email('Email inválido').optional().or(z.literal('')),
   phone: z.string().trim().max(20).optional(),
