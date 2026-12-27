@@ -1,4 +1,4 @@
--- Migrations 20261231230000 e 20261231231000.
+-- Migrations 20270101120000 e 20270101121000.
 --   1. abertura, clique e resposta de e-mail de sequência viram sinal de interesse, com origem e peso; envio não vira;
 --   2. se o sinal não puder ser gravado, o evento entra mesmo assim;
 --   3. novidade de produto pode ser gravada, alterada e apagada;
