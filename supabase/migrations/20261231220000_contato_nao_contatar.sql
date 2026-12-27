@@ -98,7 +98,7 @@ AS $function$
       LIMIT 1),
     (SELECT true FROM public.crm_consent_audit_logs l
       WHERE l.contact_id = p_contact_id
-        AND l.consent_type IN ('marketing_email', 'marketing_whatsapp', 'marketing_sms')
+        AND l.consent_type LIKE 'marketing%'
         AND l.status = 'revoked'
         AND NOT EXISTS (
               SELECT 1 FROM public.crm_consent_audit_logs r
