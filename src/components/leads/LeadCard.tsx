@@ -47,7 +47,7 @@ export function LeadCard({ lead, aoMudarStatus, salvando, gestor = false }: Prop
           <div className="min-w-0 space-y-1">
             <div className="flex items-center gap-2 min-w-0">
               <User className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
-              {lead.contactId ? (
+              {lead.contactId && lead.abreContato ? (
                 <Link to={`/contatos/${lead.contactId}`} className="text-sm font-medium truncate hover:underline">
                   {nome}
                 </Link>

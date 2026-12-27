@@ -3,9 +3,11 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted(() => ({ rpc: vi.fn(), ok: vi.fn(), erro: vi.fn(), papeis: [] as string[] }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: mocks.rpc } }));
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
+const mocks = vi.hoisted(() => ({ rpc: vi.fn(), ok: vi.fn(), erro: vi.fn(), papeis: [] as string[], nivel: 'aal1' }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc: mocks.rpc, auth: { mfa: { getAuthenticatorAssuranceLevel: () => Promise.resolve({ data: { currentLevel: mocks.nivel }, error: null }) } } },
+}));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' }, session: { access_token: 't' } }) }));
 vi.mock('@/lib/logger', () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() } }));
 vi.mock('sonner', () => ({ toast: { success: mocks.ok, error: mocks.erro } }));
 
@@ -25,11 +27,17 @@ beforeEach(() => {
 });
 
 describe('fila de leads', () => {
-  it.each([[['manager'], true], [['admin'], true], [['salesperson'], false]])('papel %s cuida da fila: %s', async (papeis, esperado) => {
-    mocks.papeis = papeis;
+  it.each([
+    ['manager', 'aal1', { gestor: true, faltaSegundoFator: false }],
+    ['admin', 'aal2', { gestor: true, faltaSegundoFator: false }],
+    ['admin', 'aal1', { gestor: false, faltaSegundoFator: true }],
+    ['salesperson', 'aal2', { gestor: false, faltaSegundoFator: false }],
+  ])('papel %s com %s', async (papel, nivel, esperado) => {
+    mocks.papeis = [papel];
+    mocks.nivel = nivel;
     const { result } = renderHook(() => useGestorDeLeads(), { wrapper: envolver() });
-    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledTimes(2));
-    await waitFor(() => expect(result.current).toBe(esperado));
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalled());
+    await waitFor(() => expect(result.current).toEqual(esperado));
   });
 
   it('entrega pela função do banco e avisa quem recebeu', async () => {
