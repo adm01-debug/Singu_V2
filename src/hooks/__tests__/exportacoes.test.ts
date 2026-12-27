@@ -112,7 +112,7 @@ describe('catálogo de exportações', () => {
   it('ids únicos e cada função do banco aparece no catálogo', () => {
     const ids = EXPORTACOES.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(EXPORTACOES.length).toBe(16);
+    expect(EXPORTACOES.length).toBe(15);
   });
   it('quantidade padrão é válida e excesso é recusado', () => {
     expect(validarExportacao(ex('empresas_basico'), { campos: {}, empresas: [], userId: 'u' })).toBeNull();

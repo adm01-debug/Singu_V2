@@ -63291,31 +63291,18 @@ export type Database = {
       }
       export_company_full: { Args: { p_company_id: string }; Returns: Json }
       export_company_json: { Args: { p_company_id: string }; Returns: Json }
-      export_contacts_csv:
-        | {
-            Args: { p_company_id?: string }
-            Returns: {
-              cargo: string
-              criado_em: string
-              email: string
-              empresa: string
-              nome: string
-              telefone: string
-              whatsapp: string
-            }[]
-          }
-        | {
-            Args: { p_limit?: number }
-            Returns: {
-              cargo: string
-              company_name: string
-              created_at: string
-              email: string
-              full_name: string
-              id: string
-              telefone: string
-            }[]
-          }
+      export_contacts_csv: {
+        Args: { p_limit?: number }
+        Returns: {
+          cargo: string
+          company_name: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          telefone: string
+        }[]
+      }
       export_contacts_to_csv: {
         Args: { p_limit?: number }
         Returns: {
