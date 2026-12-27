@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.EXECUTOR_LOCAL_SEGREDOS == 'sim' && 'executor-segredo' || 'ubuntu-latest' }}
     env:
       PROJECT_REF: pgxfvjmuubtbowutlide
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
