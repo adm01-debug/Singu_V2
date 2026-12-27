@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS public.fornecedor_cadastro_publicado (
 COMMENT ON TABLE public.fornecedor_cadastro_publicado IS
   'Último fornecedor.cadastro.alterado de cada empresa: versão e conteúdo. Só o banco escreve.';
 ALTER TABLE public.fornecedor_cadastro_publicado ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.fornecedor_cadastro_publicado FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.fornecedor_cadastro_publicado FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.fornecedor_cadastro_publicado TO service_role;
 DROP POLICY IF EXISTS fornecedor_cadastro_publicado_servico ON public.fornecedor_cadastro_publicado;
 CREATE POLICY fornecedor_cadastro_publicado_servico ON public.fornecedor_cadastro_publicado FOR ALL TO service_role USING (true) WITH CHECK (true);
