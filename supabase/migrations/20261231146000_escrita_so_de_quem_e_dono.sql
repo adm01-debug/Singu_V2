@@ -182,8 +182,7 @@ END $registros$;
 
 RESET lock_timeout;
 
--- DOWN MIGRATION (manual; volta a deixar qualquer pessoa logada alterar. created_by pode ficar):
--- Para cada tabela: DROP POLICY <tabela>_ver, _criar, _alterar; CREATE POLICY <tabela>_all FOR ALL TO authenticated
---   USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL); GRANT ALL ON <tabela> TO authenticated.
--- Registros técnicos: recriar <tabela>_insert e <tabela>_select com auth.uid() IS NOT NULL e GRANT INSERT.
+-- DOWN MIGRATION (manual; created_by pode ficar):
+-- Para cada tabela: DROP POLICY <tabela>_ver, _criar, _alterar e recriar as regras e os GRANTs da última migration anterior a esta
+--   (em inactivity_alerts, a regra inactivity_alerts_all que está em produção).
 -- DROP FUNCTION IF EXISTS public.fn_contato_editavel(uuid), public.fn_tenho_papel(), public.fn_gestao_com_segundo_fator();
