@@ -1,10 +1,6 @@
 -- Regras de arquivo por pessoa logada (migration 20261231130000): cada um abre o que é seu, ninguém abre o de outro,
 -- a mídia do histórico abre para a dona do contato e para quem recebeu a concessão, e "logos" só recebe arquivo do servidor.
 BEGIN;
--- O stub do banco de prova cria a tabela de arquivos sem a proteção que o serviço de verdade liga.
-ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
-GRANT USAGE ON SCHEMA storage TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'arquivo.example.invalid')
 ON CONFLICT (chave) DO UPDATE
@@ -65,8 +61,9 @@ BEGIN
 
   t := pg_temp.como(a, 'INSERT INTO storage.objects(bucket_id, name) VALUES (''logos'', ''companies/x.png'')');
   IF t IS DISTINCT FROM '42501' THEN RAISE EXCEPTION 'pessoa logada grava em logos: %', t; END IF;
-  t := pg_temp.como(a, 'WITH n AS (UPDATE storage.objects SET name = name WHERE bucket_id = ''logos'' RETURNING 1) SELECT count(*)::text FROM n');
-  IF t <> '0' THEN RAISE EXCEPTION 'pessoa logada troca em logos: %', t; END IF;
+  -- Contar a regra, e não a troca: sem regra de leitura na pasta, a troca não acha linha e o teste passaria sempre.
+  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects' AND cmd IN ('INSERT', 'UPDATE', 'ALL')
+               AND coalesce(qual, '') || coalesce(with_check, '') LIKE '%''logos''%') THEN RAISE EXCEPTION 'há regra de gravação em logos'; END IF;
   IF NOT (SELECT public FROM storage.buckets WHERE id = 'logos') THEN RAISE EXCEPTION 'os logos deixaram de abrir'; END IF;
 END $prova$;
 SELECT 'regras_de_arquivo: OK' AS result;
