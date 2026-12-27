@@ -42,6 +42,13 @@ BEGIN
   PERFORM pg_temp.confere('e-mail repetido em duas fichas', pg_temp.como(ad, 'UPDATE public.users SET email = ''HISTORICO@equipe.example.invalid'' WHERE id = 987670003'), '23505');
   PERFORM pg_temp.confere('o e-mail do login na ficha dele', pg_temp.como(ad, 'UPDATE public.users SET email = ''a@equipe.example.invalid'' WHERE id = 987670001'), 'ok:1');
   PERFORM pg_temp.confere('ligar o login a outra ficha', pg_temp.como(NULL, format('UPDATE public.profiles SET bitrix_user_id = 987670003 WHERE id = %L', b)), '23505');
+  -- login novo de quem já tem ficha: a vazia, criada com o login, solta o e-mail e fica guardado como estava
+  INSERT INTO auth.users(id, email) VALUES (co, 'novo@equipe.example.invalid');
+  INSERT INTO public.profiles(id, email) VALUES (co, 'novo@equipe.example.invalid') ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.users(id, name, email, is_active) SELECT 987670004, 'Vazia', 'novo@equipe.example.invalid', false WHERE NOT EXISTS (SELECT 1 FROM public.users WHERE email = 'novo@equipe.example.invalid');
+  PERFORM pg_temp.confere('ligar o login novo à ficha antiga', pg_temp.como(NULL, format('UPDATE public.profiles SET bitrix_user_id = 987670003 WHERE id = %L', co)), 'ok:1');
+  IF EXISTS (SELECT 1 FROM public.users WHERE email = 'novo@equipe.example.invalid') OR NOT EXISTS (SELECT 1 FROM public.equipe_trilha WHERE origem = 'ligacao' AND antes->>'email' = 'novo@equipe.example.invalid') THEN
+    RAISE EXCEPTION 'a ficha vazia não soltou o e-mail, ou não ficou guardado'; END IF;
   PERFORM pg_temp.confere('mudar outro dado da ficha', pg_temp.como(ad, 'UPDATE public.users SET name = ''A2'' WHERE id = 987670001'), 'ok:1');
 
   IF has_table_privilege('anon', 'public.equipe_trilha', 'SELECT') OR has_table_privilege('authenticated', 'public.equipe_trilha', 'INSERT') THEN RAISE EXCEPTION 'trilha aberta'; END IF;
