@@ -219,7 +219,8 @@ BEGIN
   -- de fora não decide (nada muda); quem atende o cliente confirma, com autor e data, e só a situação muda
   PERFORM pg_temp.tenta(vb, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
   IF public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'vendedor de fora confirmou'; END IF;
-  IF pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''') IS NOT NULL OR NOT public.fn_contato_nao_contatar(ct_a)
+  erro := pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
+  IF erro IS NOT NULL OR NOT public.fn_contato_nao_contatar(ct_a)
      OR NOT EXISTS (SELECT 1 FROM public.contato_nao_contatar WHERE referencia = 'atq-12' AND decidido_por = va AND decidido_em IS NOT NULL)
      OR pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET contact_id = contact_id WHERE referencia = ''atq-12''') IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, 'DELETE FROM public.contato_nao_contatar') IS DISTINCT FROM '42501' THEN RAISE EXCEPTION 'confirmação de não contatar'; END IF;
@@ -234,6 +235,19 @@ BEGIN
      OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l1, vb)) IS DISTINCT FROM '22023'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, g)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'distribuição aberta a quem não pode'; END IF;
+  -- papel de vendedor sem ficha da equipe ligada, ativa e de vendedor não recebe lead: nem do gestor, nem pelo contato, nem pela carteira
+  FOREACH erro IN ARRAY ARRAY['UPDATE public.users SET is_active = false WHERE id = 987650002', 'UPDATE public.users SET is_vendedor = false, is_active = true WHERE id = 987650002',
+      format('UPDATE public.profiles SET bitrix_user_id = NULL WHERE id = %L', vb)] LOOP
+    EXECUTE erro;
+    SELECT * INTO r FROM public.fn_lead_vendedor(ct_vend, NULL);
+    IF r.motivo IS DISTINCT FROM 'sem_vendedor' OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'recebeu lead sem ficha de vendedor: %', erro; END IF;
+    UPDATE public.users SET is_active = true, is_vendedor = true WHERE id = 987650002;
+  END LOOP;
+  UPDATE public.profiles SET bitrix_user_id = 987650002 WHERE id = vb;
+  UPDATE public.users SET is_active = false WHERE id = 987650001;
+  SELECT * INTO r FROM public.fn_lead_vendedor(ct_a, co_a);
+  IF r.vendedor IS NOT NULL OR r.motivo IS DISTINCT FROM 'vendedor_sem_acesso' THEN RAISE EXCEPTION 'vendedor da carteira com ficha desativada recebeu lead: %', r; END IF;
+  UPDATE public.users SET is_active = true WHERE id = 987650001;
   -- o vendedor não passa adiante, não apaga e ninguém escreve a fila nem chama o tratador pela API
   IF pg_temp.tenta(va, format('UPDATE public.leads SET created_by_id = %L, owner_id = %L WHERE id = %L', va, vb, l1)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, format('DELETE FROM public.leads WHERE id = %L', l1)) IS DISTINCT FROM '23503'
@@ -247,6 +261,8 @@ BEGIN
   -- contato que já existia: quem recebe vê só o comercial, por lead_contato, e a linha do contato segue fechada. O pendente vai junto.
   UPDATE public.contacts SET cpf = '11122233344', personal_notes = 'anotação pessoal', role_title = 'Compradora' WHERE id = ct_livre;
   INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) VALUES (ct_livre, '2033330009', '2033330009');
+  UPDATE public.contact_phones SET is_primary = true WHERE contact_id = ct_livre AND numero_normalizado = '20991110002';
+  INSERT INTO public.contact_emails(contact_id, email) VALUES (ct_livre, 'prova.bia.lead@gmail.com');
   erro := pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb));
   PERFORM set_config('prova.fator', 'aal2', true);
   IF erro IS NOT NULL OR NOT pg_temp.ve(adm, 'leads', l2) OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l3, vb)) IS NOT NULL THEN RAISE EXCEPTION 'gestor ou administrador com segundo fator não distribuiu: %', erro; END IF;
