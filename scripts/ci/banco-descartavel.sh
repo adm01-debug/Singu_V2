@@ -50,14 +50,25 @@ ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT EXECUTE 
 SQL
 
 echo "== migrations"
+# O laço roda DENTRO do contêiner: uma conexão por arquivo, como antes, mas sem abrir um "docker exec" para cada um
+# (são mais de 1.300 arquivos; em máquina carregada isso levava 15 minutos).
 total=0; falhas=(); versoes=()
-while IFS= read -r m; do
-  total=$((total + 1))
-  v="$(basename "$m")"; versoes+=("${v%%_*}")
-  if ! "${ADMIN[@]}" < "$m" > /tmp/descartavel-m.log 2>&1 || grep -q 'ERROR:' /tmp/descartavel-m.log; then
-    falhas+=("$(basename "$m")"); echo "  FALHA $(basename "$m"): $(grep -m1 ERROR /tmp/descartavel-m.log)"
-  fi
-done < <(find "$MIGRATIONS" -maxdepth 1 -name '*.sql' | sort)
+docker exec "$NOME" mkdir -p /tmp/migrations && docker cp "$MIGRATIONS/." "$NOME:/tmp/migrations/" >/dev/null || { echo "FALHA: não copiou as migrations" >&2; exit 1; }
+while IFS='|' read -r situacao arquivo erro; do
+  case "$situacao" in
+    ok) total=$((total + 1)); versoes+=("${arquivo%%_*}") ;;
+    falha) total=$((total + 1)); versoes+=("${arquivo%%_*}"); falhas+=("$arquivo"); echo "  FALHA $arquivo: $erro" ;;
+  esac
+done < <(docker exec -i "$NOME" env PGPASSWORD=pw LC_ALL=C bash -s <<'LACO'
+for m in /tmp/migrations/*.sql; do
+  if ! psql -h 127.0.0.1 -U supabase_admin -d postgres -X -q -v ON_ERROR_STOP=1 < "$m" > /tmp/m.log 2>&1 || grep -q 'ERROR:' /tmp/m.log; then
+    echo "falha|$(basename "$m")|$(grep -m1 ERROR /tmp/m.log | tr '|' ' ')"
+  else echo "ok|$(basename "$m")|"; fi
+done
+LACO
+)
+esperadas="$(find "$MIGRATIONS" -maxdepth 1 -name '*.sql' | wc -l)"
+[ "$total" -eq "$esperadas" ] || { echo "FALHA: rodaram $total de $esperadas migrations" >&2; exit 1; }
 echo "== $((total - ${#falhas[@]}))/$total aplicadas"
 [ "${#falhas[@]}" -eq 0 ] || { echo "FALHA: migrations não aplicaram no banco descartável" >&2; exit 1; }
 

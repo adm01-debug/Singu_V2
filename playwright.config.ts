@@ -56,7 +56,8 @@ export default defineConfig({
     // E2E (window.__SINGU_E2E__): rebuild deterministico antes de subir o
     // servidor garante que o spec nao dependa de um dist antigo ou de build
     // manual previo.
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 8080',
+    // No CI o app é montado contra o backend descartável (scripts/ci/backend-descartavel), nunca contra a produção.
+    command: `npm run build${process.env.E2E_BACKEND_DESCARTAVEL === '1' ? ' && node scripts/ci/backend-descartavel/csp.mjs' : ''} && npm run preview -- --host 127.0.0.1 --port 8080`,
     env: { VITE_E2E_HOOKS: '1' },
     url: 'http://localhost:8080',
     reuseExistingServer: !process.env.CI,
