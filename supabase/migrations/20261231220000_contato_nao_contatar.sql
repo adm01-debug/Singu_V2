@@ -96,16 +96,16 @@ AS $function$
     (SELECT true FROM public.contato_nao_contatar p
       WHERE p.contact_id = p_contact_id AND p.situacao = 'valendo'
       LIMIT 1),
-    (SELECT true FROM public.crm_consent_audit_logs l
-      WHERE l.contact_id = p_contact_id
-        AND l.consent_type LIKE 'marketing%'
-        AND l.status = 'revoked'
-        AND NOT EXISTS (
-              SELECT 1 FROM public.crm_consent_audit_logs r
-               WHERE r.contact_id = l.contact_id
-                 AND r.consent_type = l.consent_type
-                 AND r.status = 'granted'
-                 AND r.created_at > l.created_at)
+    -- Revogacao so vale enquanto nao houver autorizacao mais nova do mesmo canal.
+    -- Agrupa por canal e le o evento mais recente: se ele for 'revoked', bloqueia.
+    (SELECT true FROM (
+        SELECT DISTINCT ON (l.consent_type) l.consent_type, l.status
+          FROM public.crm_consent_audit_logs l
+         WHERE l.contact_id = p_contact_id
+           AND l.consent_type LIKE 'marketing%'
+         ORDER BY l.consent_type, l.created_at DESC, l.id DESC
+      ) u
+      WHERE u.status = 'revoked'
       LIMIT 1),
     (SELECT true FROM public.sms_opt_outs o
       WHERE o.contact_id = p_contact_id
