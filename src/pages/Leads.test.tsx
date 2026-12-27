@@ -52,6 +52,7 @@ const LEAD: LeadLinha = {
   origem: 'WhatsApp', etapa: 'Novo Lead', temperatura: 'morno', score: 0, valorEstimado: null,
   companyId: 'empresa-1', contactId: 'contato-1',
   criadoEm: '2026-12-08T13:17:41+00:00', ultimoContatoEm: null, motivoDesqualificacao: null,
+  meu: true, nomeInformado: 'Zé da Silva', entrada: null,
 };
 
 function montar() {

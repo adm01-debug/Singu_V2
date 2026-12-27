@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import type { TablesUpdate } from '@/integrations/supabase/types';
+import { paraEntrada, type EntradaLead, type LinhaDeEntrada } from '@/hooks/useFilaDeLeads';
 import { logger } from '@/lib/logger';
 
 /** Valores do enum lead_status no banco. */
@@ -31,6 +32,8 @@ export type FiltroLeads = {
   status: StatusLead | 'todos';
   busca: string;
   pagina: number;
+  /** Só os que esperam distribuição, do mais antigo para o mais novo. */
+  fila?: boolean;
 };
 
 export type LeadLinha = {
@@ -52,9 +55,13 @@ export type LeadLinha = {
   criadoEm: string | null;
   ultimoContatoEm: string | null;
   motivoDesqualificacao: string | null;
+  /** O gestor lê os leads de todos, mas só quem atende muda o status. */
+  meu: boolean;
+  nomeInformado: string | null;
+  entrada: EntradaLead | null;
 };
 
-type LinhaDaView = {
+type LinhaDaView = LinhaDeEntrada & {
   id: string | null;
   codigo: string | null;
   status: string | null;
@@ -75,13 +82,17 @@ type LinhaDaView = {
   created_at: string | null;
   data_ultimo_contato: string | null;
   motivo_desqualificacao: string | null;
+  owner_id: string | null;
+  created_by_id: string | null;
 };
 
 const COLUNAS = [
   'id', 'codigo', 'status', 'empresa_nome', 'empresa_cnpj', 'contato_nome', 'contato_email',
   'contato_telefone', 'source_nome', 'stage_nome', 'company_nome', 'contact_nome_vinculado',
   'temperatura', 'score', 'valor_estimado',
-  'company_id', 'contact_id', 'created_at', 'data_ultimo_contato', 'motivo_desqualificacao',
+  'company_id', 'contact_id', 'created_at', 'data_ultimo_contato', 'motivo_desqualificacao', 'owner_id', 'created_by_id',
+  'origem_sistema', 'lead_captado_id', 'vendedor_nome', 'na_fila_desde', 'motivo_fila', 'prazo_em', 'cidade',
+  'aceita_contato', 'pendencias', 'divergencias',
 ].join(', ');
 
 export const CHAVE_LEADS = 'leads-lista';
@@ -108,7 +119,7 @@ function primeiroTexto(...valores: (string | null)[]): string | null {
   return null;
 }
 
-function paraLinha(row: LinhaDaView): LeadLinha {
+function paraLinha(row: LinhaDaView, usuario: string | undefined): LeadLinha {
   return {
     id: row.id as string,
     codigo: row.codigo,
@@ -130,6 +141,9 @@ function paraLinha(row: LinhaDaView): LeadLinha {
     criadoEm: row.created_at,
     ultimoContatoEm: row.data_ultimo_contato,
     motivoDesqualificacao: row.motivo_desqualificacao,
+    meu: Boolean(usuario) && (row.owner_id === usuario || row.created_by_id === usuario),
+    nomeInformado: primeiroTexto(row.contato_nome),
+    entrada: paraEntrada(row),
   };
 }
 
@@ -143,7 +157,7 @@ export function useLeads(filtro: FiltroLeads) {
   const termo = termoDeBusca(filtro.busca);
 
   const consulta = useQuery({
-    queryKey: [CHAVE_LEADS, user?.id, filtro.status, termo, filtro.pagina],
+    queryKey: [CHAVE_LEADS, user?.id, filtro.status, termo, filtro.pagina, filtro.fila ?? false],
     enabled: Boolean(user?.id),
     staleTime: 60_000,
     queryFn: async (): Promise<{ linhas: LeadLinha[]; total: number }> => {
@@ -152,9 +166,10 @@ export function useLeads(filtro: FiltroLeads) {
         .from('vw_leads_full')
         .select(COLUNAS, { count: 'exact' })
         .is('deleted_at', null)
-        .order('created_at', { ascending: false })
+        .order(filtro.fila ? 'na_fila_desde' : 'created_at', { ascending: Boolean(filtro.fila) })
         .range(inicio, inicio + TAMANHO_PAGINA - 1);
 
+      if (filtro.fila) query = query.not('na_fila_desde', 'is', null);
       if (filtro.status !== 'todos') query = query.eq('status', filtro.status);
       if (termo) {
         query = query.or(
@@ -174,7 +189,7 @@ export function useLeads(filtro: FiltroLeads) {
       if (error) throw error;
       const linhas = ((data ?? []) as unknown as LinhaDaView[])
         .filter((row) => Boolean(row.id))
-        .map(paraLinha);
+        .map((row) => paraLinha(row, user?.id));
       return { linhas, total: count ?? linhas.length };
     },
   });

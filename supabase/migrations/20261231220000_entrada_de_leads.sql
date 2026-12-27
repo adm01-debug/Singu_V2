@@ -140,7 +140,9 @@ LANGUAGE sql
 SET search_path TO 'public', 'pg_temp'
 AS $fn$
   INSERT INTO public.notifications (user_id, title, message, type, entity_type, entity_id, action_url)
-  SELECT DISTINCT u, p_titulo, p_texto, 'action_required', 'lead', p_lead_id, '/leads' FROM unnest(p_para) u WHERE u IS NOT NULL
+  SELECT DISTINCT u, p_titulo, p_texto, 'action_required', 'lead', p_lead_id,
+         '/leads' || CASE WHEN e.na_fila_desde IS NOT NULL THEN '?fila=1' ELSE '' END
+    FROM unnest(p_para) u, public.lead_entradas e WHERE u IS NOT NULL AND e.lead_id = p_lead_id
 $fn$;
 
 -- De quem é o cliente. A carteira da empresa vence; sem ela, o vendedor que é dono do contato.
@@ -386,10 +388,10 @@ BEGIN
     IF v_nome IS NOT NULL AND (SELECT lower(extensions.unaccent(split_part(v_nome, ' ', 1)))
           IS DISTINCT FROM lower(extensions.unaccent(split_part(btrim(coalesce(c.first_name, c.full_name, '')), ' ', 1)))
          FROM public.contacts c WHERE c.id = v_contato) THEN
-      v_diverge := v_diverge || 'nome';
+      v_diverge := array_append(v_diverge, 'nome');
     END IF;
-    IF v_tel IS NOT NULL AND NOT v_contato = ANY (v_por_tel) THEN v_diverge := v_diverge || 'telefone'; END IF;
-    IF v_email IS NOT NULL AND NOT v_contato = ANY (v_por_email) THEN v_diverge := v_diverge || 'email'; END IF;
+    IF v_tel IS NOT NULL AND NOT v_contato = ANY (v_por_tel) THEN v_diverge := array_append(v_diverge, 'telefone'); END IF;
+    IF v_email IS NOT NULL AND NOT v_contato = ANY (v_por_email) THEN v_diverge := array_append(v_diverge, 'email'); END IF;
   END IF;
 
   SELECT * INTO v_dono FROM public.fn_lead_vendedor(CASE WHEN NOT v_novo THEN v_contato END, v_empresa);
@@ -628,6 +630,9 @@ BEGIN
   PERFORM public.fn_lead_exigir_gestor();
   IF p_destino IS NULL OR p_destino NOT IN ('cliente', 'fornecedor', 'sem_qualidade') THEN
     RAISE EXCEPTION 'Destino inválido' USING ERRCODE = '22023';
+  END IF;
+  IF p_destino = 'sem_qualidade' AND nullif(btrim(p_motivo), '') IS NULL THEN
+    RAISE EXCEPTION 'Diga o motivo de descartar o lead' USING ERRCODE = '22023';
   END IF;
   PERFORM 1 FROM public.lead_entradas WHERE lead_id = p_lead_id FOR UPDATE;
   SELECT * INTO l FROM public.leads WHERE id = p_lead_id AND deleted_at IS NULL;
