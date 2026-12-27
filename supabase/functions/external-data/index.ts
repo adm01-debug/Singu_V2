@@ -1,4 +1,4 @@
-import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, USER_WRITABLE_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
+import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, USER_WRITABLE_TABLES, isAllowedRpc, isAllowedTable, statusDaRpc } from "./tables.ts";
 import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess, userScopedUnavailableReason } from "./database.ts";
 import { handleMutation } from "./mutations.ts";
 import { recordTelemetry } from "./telemetry.ts";
@@ -263,13 +263,13 @@ Deno.serve(async (req) => {
       if (!isSvc) {
         await recordTelemetry(client, {
           operation, table: functionName, rpcName: functionName, userId: null,
-          durationMs: performance.now() - antesDoRpc, status: error ? 502 : 200,
+          durationMs: performance.now() - antesDoRpc, status: error ? statusDaRpc(error) : 200,
           errorMessage: error ? error.message : null,
         });
       }
       if (error) {
         log.warn("RPC failed", { rpc: functionName, error: error.message, code: error.code });
-        return jsonError(`RPC ${functionName} failed: ${error.message}`, 502, req);
+        return jsonError(`RPC ${functionName} failed: ${error.message}`, statusDaRpc(error), req);
       }
       return jsonOk({ data }, req);
     }

@@ -98,6 +98,14 @@ export const ALLOWED_RPCS = [
     'get_ai_gateway_health', 'get_ai_gateway_partition_stats',
   ] as const;
 
+/**
+ * Função ou argumento que não existe é erro de quem chamou, não banco fora do ar: com 400, um quadro com a chamada errada
+ * não abre a proteção da tela que pausa todas as consultas da pessoa por 30 segundos.
+ */
+export function statusDaRpc(erro: { code?: string }): 400 | 502 {
+  return erro.code === 'PGRST202' || erro.code === '42883' ? 400 : 502;
+}
+
 export type AllowedRpc = typeof ALLOWED_RPCS[number];
 
 export function isAllowedRpc(name: string): name is AllowedRpc {

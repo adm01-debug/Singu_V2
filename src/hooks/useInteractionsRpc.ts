@@ -33,9 +33,19 @@ export interface PendingFollowup {
 }
 
 export interface ActivityHeatmapData {
+  /** 0 = domingo, como no mapa da tela. */
   day_of_week: number;
   hour: number;
   count: number;
+}
+
+/** Retorno real de `get_activity_heatmap(p_user_id, p_weeks)`: dia ISO (segunda = 1, domingo = 7) e hora, os dois em UTC. */
+const LinhaDoMapaSchema = z.object({ day_of_week: z.number(), hour_of_day: z.number(), interaction_count: z.coerce.number() });
+
+/** De UTC para o horário de Brasília (3 horas a menos, sem horário de verão), virando o dia quando passa da meia-noite. */
+export function linhaDoMapaEmBrasilia(linha: z.infer<typeof LinhaDoMapaSchema>): ActivityHeatmapData {
+  const horas = ((linha.day_of_week % 7) * 24 + linha.hour_of_day - 3 + 168) % 168;
+  return { day_of_week: Math.floor(horas / 24), hour: horas % 24, count: linha.interaction_count };
 }
 
 /**
@@ -168,12 +178,12 @@ export function useActivityHeatmap(days = 30) {
     queryKey: ['activity-heatmap', days, user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await callExternalRpc<ActivityHeatmapData[]>(
+      const { data, error } = await callExternalRpc<unknown>(
         'get_activity_heatmap',
-        { p_days: days }
+        { p_user_id: user?.id, p_weeks: Math.max(1, Math.ceil(days / 7)) }
       );
       if (error) throw error;
-      return data || [];
+      return z.array(LinhaDoMapaSchema).parse(data ?? []).map(linhaDoMapaEmBrasilia);
     },
     staleTime: 15 * 60 * 1000,
   });

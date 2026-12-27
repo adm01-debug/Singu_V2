@@ -63954,24 +63954,14 @@ export type Database = {
           user_name: string
         }[]
       }
-      get_activity_heatmap:
-        | {
-            Args: never
-            Returns: {
-              activity_count: number
-              day_of_week: number
-              hour_of_day: number
-            }[]
-          }
-        | { Args: { p_days?: number }; Returns: Json }
-        | {
-            Args: { p_user_id?: string; p_weeks?: number }
-            Returns: {
-              day_of_week: number
-              hour_of_day: number
-              interaction_count: number
-            }[]
-          }
+      get_activity_heatmap: {
+        Args: { p_user_id?: string; p_weeks?: number }
+        Returns: {
+          day_of_week: number
+          hour_of_day: number
+          interaction_count: number
+        }[]
+      }
       get_adapted_script: {
         Args: { p_contact_id: string; p_script_id: string }
         Returns: {
