@@ -42,6 +42,7 @@ BEGIN
       PERFORM pg_temp.confere(campo, pg_temp.como(p, format('UPDATE public.profiles SET %s WHERE id = %L', campo, p)), '42501');
     END LOOP;
   END LOOP;
+  PERFORM pg_temp.confere('criar perfil já com ficha', pg_temp.como(a, format('INSERT INTO public.profiles(id, email, bitrix_user_id) VALUES (%L, ''a@perfil.example.invalid'', 987670002) ON CONFLICT (id) DO NOTHING', a)), '42501');
   PERFORM pg_temp.confere('servidor muda a situação', pg_temp.como(NULL, format('UPDATE public.profiles SET is_active = false WHERE id = %L', a)), 'ok:1');
   PERFORM pg_temp.confere('situação depois de desativada', pg_temp.como(a, format('UPDATE public.profiles SET is_active = true WHERE id = %L', a)), '42501');
   PERFORM pg_temp.confere('administrador com segundo fator', pg_temp.como(ad, format('UPDATE public.profiles SET plan = ''pro'' WHERE id = %L', ad)), 'ok:1');
