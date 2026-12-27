@@ -9,7 +9,7 @@ const NOMES_TIPO: Record<string, string> = {
   empresa_sem_cnpj_repetida: 'Sem CNPJ, parece repetida',
 };
 
-/** Tipos em que aprovar já muda o cadastro (migration 20261231210500); nos demais, só registra a decisão. */
+/** Tipos em que aprovar já muda o cadastro (migration 20261231210500; os leads estão no próprio cartão); nos demais, só registra a decisão. */
 const AVISO_AO_APROVAR: Record<string, string> = {
   cnpj_repetido: 'Aprovar arquiva a repetida e leva contatos e conversas para a que fica. Recusar exige o motivo.',
   empresa_sem_cnpj_repetida: 'Aprovar arquiva a sem CNPJ e leva contatos e conversas para a que tem CNPJ. Recusar exige o motivo.',
@@ -17,6 +17,19 @@ const AVISO_AO_APROVAR: Record<string, string> = {
 
 export function avisoAoAprovar(tipo: string): string | null {
   return AVISO_AO_APROVAR[tipo] ?? null;
+}
+
+const PROVEDOR = /^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|uol|bol|terra|ig|icloud|me)\./;
+const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** O nome do lead é o do próprio site do remetente ("Serasa" de novidades.serasa.com.br): pode ser divulgação, não uma pessoa. */
+export function pareceDivulgacao(nome: unknown, emails: unknown): boolean {
+  if (typeof nome !== 'string' || typeof emails !== 'string') return false;
+  const partes = semAcento(nome).split(/[^a-z0-9]+/).filter((p) => p.length >= 4);
+  return semAcento(emails).split(/[\s,;|]+/).some((e) => {
+    const dominio = e.split('@')[1] ?? '';
+    return dominio !== '' && !PROVEDOR.test(dominio) && partes.some((p) => dominio.includes(p));
+  });
 }
 
 export function nomeDoTipo(tipo: string): string {
