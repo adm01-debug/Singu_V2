@@ -1,6 +1,8 @@
 -- Campos administrados do perfil: ficha da equipe, situação, e-mail e plano mudam pelo administrador ou pelo servidor.
 -- Nome, foto, telefone, preferências e o resto continuam com a própria pessoa.
 
+SET lock_timeout TO '5s';
+
 CREATE OR REPLACE FUNCTION public.fn_profiles_campos_da_administracao()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -27,6 +29,8 @@ GRANT EXECUTE ON FUNCTION public.fn_profiles_campos_da_administracao() TO servic
 DROP TRIGGER IF EXISTS trg_profiles_campos_da_administracao ON public.profiles;
 CREATE TRIGGER trg_profiles_campos_da_administracao BEFORE INSERT OR UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.fn_profiles_campos_da_administracao();
+
+RESET lock_timeout;
 
 -- DOWN MIGRATION (manual):
 -- DROP TRIGGER IF EXISTS trg_profiles_campos_da_administracao ON public.profiles;
