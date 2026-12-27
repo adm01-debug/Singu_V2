@@ -1,4 +1,4 @@
-import { validateFileUpload, MIME_DOCUMENTO } from "@/lib/fileValidation";
+import { nomeParaArquivo, validateFileUpload, MIME_DOCUMENTO } from "@/lib/fileValidation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -345,7 +345,7 @@ export function useUploadDocument(roomId: string) {
       if (!validation.valid) throw new Error(validation.error);
 
       if (!user) throw new Error("Não autenticado");
-      const path = `deal-rooms/${roomId}/${Date.now()}-${file.name}`;
+      const path = `deal-rooms/${roomId}/${Date.now()}-${nomeParaArquivo(file.name)}`;
       const { error: upErr } = await supabase.storage.from("documents").upload(path, file);
       if (upErr) throw upErr;
       const { data, error } = await supabase.from("deal_room_documents").insert({

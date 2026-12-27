@@ -36,7 +36,7 @@ import {
  import type { Interaction } from '@/hooks/useInteractions';
 import type { Contact } from '@/hooks/useContacts';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { validateFileUpload, MIME_DOCUMENTO } from '@/lib/fileValidation';
+import { nomeParaArquivo, validateFileUpload, MIME_DOCUMENTO } from '@/lib/fileValidation';
 
 const interactionSchema = z.object({
   contact_id: z.string().uuid('Selecione um contato'),
@@ -176,7 +176,7 @@ export function InteractionForm({
      }
 
      try {
-       const fileName = `${Date.now()}-${file.name}`;
+       const fileName = `${Date.now()}-${nomeParaArquivo(file.name)}`;
        const { data: uploadData, error: uploadError } = await supabase.storage
          .from('interaction-attachments')
          .upload(`${user?.id}/${fileName}`, file);

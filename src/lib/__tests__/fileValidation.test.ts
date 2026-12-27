@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import {
   validateFileUpload, motivoRecusaMidia, MIDIA_AUDIO, MIDIA_VIDEO,
   MIME_IMAGEM, MIME_DOCUMENTO, ACCEPT_DOCUMENTO,
+  nomeParaArquivo,
 } from '../fileValidation';
 
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -164,5 +165,15 @@ describe('motivoRecusaMidia', () => {
     };
     expect(comTamanho(500 * 1024 * 1024)).toBeNull();
     expect(comTamanho(500 * 1024 * 1024 + 1)).toBe('Arquivo muito grande (máximo 500MB)');
+  });
+});
+
+describe('nomeParaArquivo', () => {
+  it.each([
+    ['orçamento nº 12.pdf', 'orcamento_n_12.pdf'],
+    ['Aprovação (final).PNG', 'Aprovacao_final_.PNG'],
+    ['contrato-2026_v1.docx', 'contrato-2026_v1.docx'],
+  ])('%s vira %s, que o serviço de arquivos aceita', (nome, esperado) => {
+    expect(nomeParaArquivo(nome)).toBe(esperado);
   });
 });

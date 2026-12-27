@@ -4,7 +4,7 @@ import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 import { assinarUrls, urlCurta } from '@/lib/storageUrls';
-import { validateFileUpload, MIME_DOCUMENTO } from '@/lib/fileValidation';
+import { nomeParaArquivo, validateFileUpload, MIME_DOCUMENTO } from '@/lib/fileValidation';
 
 /** Mesmo teto do upload de documento da sala de negociação (useDealRooms.ts:344). */
 const MAX_DOCUMENTO_MB = 50;
@@ -68,7 +68,7 @@ export function useDocuments(entityType: string, entityId?: string) {
       });
       if (!validation.valid) throw new Error(validation.error);
 
-      const ext = file.name.split('.').pop();
+      const ext = nomeParaArquivo(file.name).split('.').pop();
       const path = `${user.id}/${entityType}/${entityId}/${Date.now()}.${ext}`;
 
       const { error: uploadError } = await supabase.storage.from('documents').upload(path, file);

@@ -169,3 +169,7 @@ export function motivoRecusaMidia(file: File, midia: typeof MIDIA_AUDIO): string
   if (file.type.startsWith(midia.prefixo) || midia.extensoes.includes(extensao)) return null;
   return `Escolha um arquivo de ${midia.rotulo}.`;
 }
+
+/** O serviço de arquivos recusa acento, "º" e outros símbolos no caminho. O nome que a pessoa vê não muda. */
+export const nomeParaArquivo = (nome: string) =>
+  nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '_');
