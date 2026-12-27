@@ -29959,6 +29959,9 @@ export type Database = {
           aceita_contato: boolean | null
           achado_por: string | null
           alerta_parado_em: string | null
+          atribuicao_anterior_id: string | null
+          atribuicao_id: string | null
+          atribuicao_publicada_em: string | null
           canal: string
           captado_em: string
           cidade: string | null
@@ -29982,11 +29985,15 @@ export type Database = {
           uf: string | null
           ultima_acao_em: string | null
           vendedor_nome: string | null
+          volta: number
         }
         Insert: {
           aceita_contato?: boolean | null
           achado_por?: string | null
           alerta_parado_em?: string | null
+          atribuicao_anterior_id?: string | null
+          atribuicao_id?: string | null
+          atribuicao_publicada_em?: string | null
           canal: string
           captado_em: string
           cidade?: string | null
@@ -30010,11 +30017,15 @@ export type Database = {
           uf?: string | null
           ultima_acao_em?: string | null
           vendedor_nome?: string | null
+          volta?: number
         }
         Update: {
           aceita_contato?: boolean | null
           achado_por?: string | null
           alerta_parado_em?: string | null
+          atribuicao_anterior_id?: string | null
+          atribuicao_id?: string | null
+          atribuicao_publicada_em?: string | null
           canal?: string
           captado_em?: string
           cidade?: string | null
@@ -30038,6 +30049,7 @@ export type Database = {
           uf?: string | null
           ultima_acao_em?: string | null
           vendedor_nome?: string | null
+          volta?: number
         }
         Relationships: [
           {
@@ -30171,6 +30183,57 @@ export type Database = {
             columns: ["form_id"]
             isOneToOne: false
             referencedRelation: "forms_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_repasses: {
+        Row: {
+          aceito: boolean
+          created_at: string
+          dp_de: string
+          dp_para: string
+          evento_id: string | null
+          lead_id: string
+          motivo: string | null
+          repasse_id: string
+          respondido_em: string | null
+        }
+        Insert: {
+          aceito: boolean
+          created_at?: string
+          dp_de: string
+          dp_para: string
+          evento_id?: string | null
+          lead_id: string
+          motivo?: string | null
+          repasse_id: string
+          respondido_em?: string | null
+        }
+        Update: {
+          aceito?: boolean
+          created_at?: string
+          dp_de?: string
+          dp_para?: string
+          evento_id?: string | null
+          lead_id?: string
+          motivo?: string | null
+          repasse_id?: string
+          respondido_em?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_repasses_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_repasses_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "vw_leads_full"
             referencedColumns: ["id"]
           },
         ]

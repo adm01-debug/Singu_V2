@@ -126,13 +126,15 @@ BEGIN
   -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
   --   lead_vendedores() (gestor ou admin na primeira linha), fn_leads_meus_contatos() (helper da policy de contacts, so
   --   auth.uid()) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 232).', total;
+  -- +3 em 2026-12-27 (20261231230000_ciclo_do_lead_com_champions): fn_lead_movimento_entrada(), fn_lead_movimento_vendedor()
+  --   e fn_lead_movimento_triagem(), gatilhos que publicam o que mudou na fila. search_path travado, sem EXECUTE.
+  RAISE NOTICE 'DEFINER total = % (baseline 235).', total;
 
-  IF total <> 232 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 232; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 235 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 235; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 232/232 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 235/235 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
