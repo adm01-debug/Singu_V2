@@ -6,6 +6,11 @@
 name: monitoring-lint
 on:
   push:
+    # Sem branches o gatilho valia para QUALQUER ref, inclusive etiqueta: em 2026-12-27 a criacao de
+    # 15 etiquetas de arquivo em 4 s enfileirou 15 execucoes inuteis deste workflow, disputando runner
+    # com as PRs numa conta que ja estava sem minuto. O push so interessa na main (o de PR vem por
+    # pull_request, logo abaixo).
+    branches: [main]
     paths:
       - 'monitoring/**'
       - 'docs/runbooks/**'
