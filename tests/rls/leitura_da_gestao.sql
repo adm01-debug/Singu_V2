@@ -1,4 +1,4 @@
--- A gestão lê; vendedor e quem não tem papel não ganham nada; gestor não passa a gravar (migration 20261231148000).
+-- A gestão lê; vendedor e quem não tem papel seguem iguais; o gestor não grava (migration 20261231148000).
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'leitura.example.invalid')
