@@ -16,6 +16,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { empresaPelaUrl, type EmpresaPreenchida } from './empresas/empresaPelaUrl';
 import { CompanyForm } from '@/components/forms/CompanyForm';
 import { PipelineSummaryCard } from '@/components/companies/PipelineSummaryCard';
 import { SocialMediaCoverageCard } from '@/components/companies/SocialMediaCoverageCard';
@@ -74,6 +75,7 @@ const Empresas = () => {
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [preenchida, setPreenchida] = useState<EmpresaPreenchida | null>(null);
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,7 +99,9 @@ const Empresas = () => {
   // rodaria de novo e a acao nao abria nada. Declarado antes do efeito que
   // reescreve a querystring, que e quem limpa o parametro.
   useEffect(() => {
-    if (searchParams.get('novo') === '1') setIsFormOpen(true);
+    if (searchParams.get('novo') !== '1') return;
+    setPreenchida(empresaPelaUrl(searchParams));
+    setIsFormOpen(true);
   }, [searchParams]);
 
   useEffect(() => {
@@ -241,7 +245,7 @@ const Empresas = () => {
   return (
     <AppLayout>
       <SEOHead title="Empresas" description="Gestão de empresas e organizações" />
-       <Header title="Empresas" subtitle={queryError && companies.length === 0 ? 'Consulta indisponível' : totalCount ? `${filteredAndSortedCompanies.length} de ${totalCount} empresas` : `${filteredAndSortedCompanies.length} empresas`} showAddButton addButtonLabel="Nova Empresa" onAddClick={() => setIsFormOpen(true)} />
+       <Header title="Empresas" subtitle={queryError && companies.length === 0 ? 'Consulta indisponível' : totalCount ? `${filteredAndSortedCompanies.length} de ${totalCount} empresas` : `${filteredAndSortedCompanies.length} empresas`} showAddButton addButtonLabel="Nova Empresa" onAddClick={() => { setPreenchida(null); setIsFormOpen(true); }} />
 
       <div className="px-4 md:px-6 -mt-2 mb-3 flex items-start justify-between gap-3">
         <EmpresasSavedViews
@@ -295,7 +299,7 @@ const Empresas = () => {
       />}
 
       <ResponsiveDialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
+        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm key={JSON.stringify(preenchida)} preenchida={preenchida} onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
       </ResponsiveDialog>
       <ResponsiveDialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
         <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
