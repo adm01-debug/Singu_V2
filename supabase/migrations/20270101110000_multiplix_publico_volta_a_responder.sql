@@ -7,7 +7,8 @@
 --    aceita qualquer endereço principal, como já faz multiplix_list_ufs. Nome igual desempata pelo id, para a página
 --    seguinte não pular nem repetir empresa.
 -- 3. Quem não pode receber sai como 'suprimido': pediu para sair (fn_contato_nao_contatar, da 20261231220000, que por
---    isso entra antes desta; ou sms_opt_outs, pelo contato ou pelo número, com ou sem DDI e nono dígito) ou tem
+--    isso entra antes desta; sms_opt_outs, pelo contato ou pelo número, com ou sem DDI e nono dígito; ou consentimento
+--    de marketing revogado e não refeito, onde ficam o descadastro de campanha e o "PARAR" do WhatsApp) ou tem
 --    restrição escrita nas preferências, que um envio em massa não tem como respeitar. Celular pessoal e telefone
 --    marcado como inválido nunca são destino. O Zapp ainda não conhece 'suprimido' e, por contrato, trata valor
 --    desconhecido como fora do escopo: não envia.
@@ -55,6 +56,11 @@ AS $function$
                     WHERE o.contact_id = p_contact_id
                        OR public.whatsapp_phone_key(o.phone_number) = (SELECT e.chave FROM escolhido e)
                        OR public.whatsapp_phone_key(o.phone) = (SELECT e.chave FROM escolhido e))
+        OR EXISTS (SELECT 1 FROM public.crm_consent_audit_logs l
+                    WHERE l.contact_id = p_contact_id AND l.status = 'revoked' AND l.consent_type LIKE 'marketing%'
+                      AND NOT EXISTS (SELECT 1 FROM public.crm_consent_audit_logs g
+                                       WHERE g.contact_id = l.contact_id AND g.consent_type = l.consent_type
+                                         AND g.status = 'granted' AND g.created_at > l.created_at))
         OR EXISTS (SELECT 1 FROM public.contact_preferences pr
                     WHERE pr.contact_id = p_contact_id AND btrim(coalesce(pr.restrictions, '')) <> '') AS suprimido
   )
