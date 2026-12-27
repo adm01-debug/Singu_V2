@@ -30,4 +30,13 @@ describe('parseApiError: recusa de regra escrita pelo banco', () => {
     expect(parseApiError({ code: 'XX000', message: 'falha no cache' })).toBe(GENERICA);
     expect(parseApiError({ message: 'falha no cache' })).toBe(GENERICA);
   });
+
+  it('recusa escrita por nós aparece; a do Postgres e a das funções internas, não', () => {
+    const recusa = (message: string) => parseApiError({ code: '42501', message });
+    expect(recusa('Para apagar, o administrador precisa entrar com o segundo fator')).toBe('Para apagar, o administrador precisa entrar com o segundo fator');
+    expect(recusa('Este cliente não está na sua carteira')).toBe('Este cliente não está na sua carteira');
+    for (const m of ['new row violates row-level security policy for table "contacts"', 'permission denied for table users', 'This function is reserved for the service role', 'Contact relation write forbidden', 'access_denied']) {
+      expect(recusa(m)).toBe('Permissão negada para esta operação.');
+    }
+  });
 });

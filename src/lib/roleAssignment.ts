@@ -63,10 +63,10 @@ export function canRemoveRole(
 }
 
 export function describeRoleError(error: unknown): string {
-  const code = (error as { code?: string } | null)?.code;
+  const { code, message } = (error ?? {}) as { code?: string; message?: string };
+  if (code === '42501' && message?.includes('segundo fator')) return message;
   if (code === '23505') return 'Este usuário já tem esse papel.';
   if (code === '23503') return 'Este perfil não tem conta de login; não é possível atribuir papel.';
   if (code === '42501') return 'Sem permissão para alterar papéis (apenas administradores).';
-  const message = (error as { message?: string } | null)?.message;
   return message ? `Falha ao salvar: ${message}` : 'Falha ao salvar o papel.';
 }

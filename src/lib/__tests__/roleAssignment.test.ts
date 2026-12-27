@@ -80,6 +80,8 @@ describe('describeRoleError', () => {
   it('traduz duplicidade, perfil sem conta e falta de permissao', () => {
     expect(describeRoleError({ code: '23505' })).toContain('já tem esse papel');
     expect(describeRoleError({ code: '23503' })).toContain('conta de login');
+    expect(describeRoleError({ code: '42501', message: 'Para dar ou mudar papel, o administrador precisa entrar com o segundo fator' })).toContain('segundo fator');
+    expect(describeRoleError({ code: '42501', message: 'permission denied for table user_roles' })).toContain('apenas administradores');
     expect(describeRoleError({ code: '42501' })).toContain('apenas administradores');
   });
 
