@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { logger, setRequestId, setLogUser, generateRequestId, setErrorSink } from '@/lib/logger';
+import { logger, setRequestId, setLogUser, setErrorSink } from '@/lib/logger';
 import { persistErrorToDatabase } from '@/lib/errorLogSink';
 import { supabase } from "@/integrations/supabase/client";
 
@@ -20,13 +20,6 @@ describe('Logger Utility', () => {
     // O logger não conhece o banco: a gravação vem do sink registrado no
     // bootstrap (initGlobalErrorHandlers). Aqui registramos o sink real.
     setErrorSink(persistErrorToDatabase);
-  });
-
-  it('deve gerar IDs de requisição únicos', () => {
-    const id1 = generateRequestId();
-    const id2 = generateRequestId();
-    expect(id1).toMatch(/^req_/);
-    expect(id1).not.toBe(id2);
   });
 
   it('deve formatar logs corretamente em desenvolvimento', () => {

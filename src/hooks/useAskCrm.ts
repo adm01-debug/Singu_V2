@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { parseApiError } from '@/lib/errorMessages';
+import { currentTraceId, TRACE_HEADER_NAME } from '@/lib/requestId';
 
 export interface AskCrmMessage {
   id: string;
@@ -51,6 +52,7 @@ export function useAskCrm() {
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
+            [TRACE_HEADER_NAME]: currentTraceId(),
           },
           body: JSON.stringify({ question }),
           signal: controller.signal,

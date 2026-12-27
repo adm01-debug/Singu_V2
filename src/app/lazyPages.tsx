@@ -65,6 +65,7 @@ export const Rodizio = lazy(() => import("@/pages/Rodizio"));
 export const EmbedDashboard = lazy(() => import("@/pages/EmbedDashboard"));
 export const MinhaCarteira = lazy(() => import("@/pages/MinhaCarteira"));
 export const FilaInteligenciaComercial = lazy(() => import("@/pages/FilaInteligenciaComercial"));
+export const FilaRevisao = lazy(() => import("@/pages/FilaRevisao"));
 export const Performance = lazy(() => import("@/pages/Performance"));
 export const BIAvancado = lazy(() => import("@/pages/BIAvancado"));
 export const Suporte = lazy(() => import("@/pages/Suporte"));

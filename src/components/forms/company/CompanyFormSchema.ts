@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { Constants } from '@/integrations/supabase/types';
 
+/** Exemplo exibido no placeholder de "Cores da Marca". O texto precisa ser aceito
+ * por companyBrandColorsSchema, por isso usa nomes do enum cor_grupo, separados por
+ * vírgula ou ponto e vírgula. */
+export const CORES_MARCA_EXEMPLO = 'Ex: azul, branco, azul marinho';
+
 export const companyBrandColorsSchema = z.string()
   .transform(value => value.split(/[,;]+/).map(color => color.trim().toLowerCase().replace(/\s+/g, '_')).filter(Boolean))
   .pipe(z.array(z.enum(Constants.public.Enums.cor_grupo)));

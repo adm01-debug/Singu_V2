@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { loginWithTestUser, requireWritableEnvironment } from './support/auth';
+import {
+  arquivarContatoDeJornada,
+  idDoContatoPorNome,
+  prepararContatoDeJornada,
+} from './support/contacts';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -14,27 +19,46 @@ test.describe('Contacts Rapport & Intelligence', () => {
 
   test('CRUD de contatos com Hobbies e Interesses', async ({ page }) => {
     requireWritableEnvironment();
-    await page.goto(`${BASE}/contatos`);
-    await page.getByRole('button', { name: /novo contato/i }).click();
-    
-    const ts = Date.now();
-    const firstName = `Rapport ${ts}`;
-    
-    await page.getByLabel(/nome/i).first().fill(firstName);
-    await page.getByLabel(/sobrenome/i).fill('Test');
-    
-    // Fill Hobbies and Interests
-    await page.getByLabel(/hobbies/i).fill('Futebol, Leitura');
-    await page.getByLabel(/interesses/i).fill('IA, Tecnologia');
-    
-    await page.getByRole('button', { name: /salvar|criar/i }).click();
-    
-    // Verify visibility in the list
-    await expect(page.getByText(firstName)).toBeVisible({ timeout: 10_000 });
-    
-    // Check for badges
-    await expect(page.getByText(/Futebol/)).toBeVisible();
-    await expect(page.getByText(/IA/)).toBeVisible();
+    const firstName = await prepararContatoDeJornada(page, 'Rapport');
+    try {
+      await page.getByRole('button', { name: /novo contato/i }).click();
+      const dialogo = page.getByRole('dialog');
+      await dialogo.getByLabel('Nome *', { exact: true }).fill(firstName);
+      await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
+
+      // Hobbies/Interesses ficam na aba "Detalhes" do formulário
+      // (ContactFormTabs.tsx:124 Interesses, :146 Hobbies); a aba "Pessoal" é a
+      // padrão e não tem esses campos.
+      await dialogo.getByRole('tab', { name: 'Detalhes' }).click();
+      // TagInput só converte texto em tag no Enter ou na vírgula (tag-input.tsx:37).
+      const hobbies = dialogo.getByLabel(/hobbies/i);
+      await hobbies.fill('Futebol');
+      await hobbies.press('Enter');
+      await hobbies.fill('Leitura');
+      await hobbies.press('Enter');
+      const interesses = dialogo.getByLabel(/interesses/i);
+      await interesses.fill('IA');
+      await interesses.press('Enter');
+      await interesses.fill('Tecnologia');
+      await interesses.press('Enter');
+
+      await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
+      await expect(dialogo).toBeHidden({ timeout: 20_000 });
+
+      // Verify visibility in the list
+      await expect(page.getByText(firstName).first()).toBeVisible({ timeout: 15_000 });
+
+      // Os badges de Hobbies/Interesses não ficam na listagem: são renderizados
+      // em ContactOverviewTab.tsx:241-255, dentro de /contatos/:id.
+      await page.getByRole('link', { name: new RegExp(firstName) }).first().click();
+      await expect(page.getByText(/Futebol/).first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(/^IA$/).first()).toBeVisible({ timeout: 15_000 });
+    } finally {
+      // O banco do E2E é o de produção: o contato que esta jornada criou não
+      // pode ficar ativo na conta (é o que estourava o baseline de RLS).
+      const criado = await idDoContatoPorNome(firstName).catch(() => null);
+      if (criado) await arquivarContatoDeJornada(criado);
+    }
   });
 
   test('Filtro por Hobbies e Interesses', async ({ page }) => {
@@ -53,24 +77,47 @@ test.describe('Contacts Rapport & Intelligence', () => {
 
   test('Ficha 360: Edição Inline de Família e Histórico', async ({ page }) => {
     requireWritableEnvironment();
-    await page.goto(`${BASE}/contatos`);
-    // Click on the first contact
-    await page.locator('article').first().click();
-    
-    // Wait for Ficha 360 to load
-    await expect(page.getByText(/Ficha 360/)).toBeVisible({ timeout: 15_000 });
-    
-    // Find the family card and edit
-    const editBtn = page.locator('button').filter({ hasText: /edit/i }).first();
-    await editBtn.click();
-    
-    await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
-    await page.getByRole('button', { name: /salvar/i }).first().click();
-    
-    await expect(page.getByText('Maria Test')).toBeVisible();
-    
-    // Check history
-    await page.locator('button').filter({ has: page.locator('svg.lucide-history') }).click();
-    await expect(page.getByText(/Histórico Familiar/i)).toBeVisible();
+    const firstName = await prepararContatoDeJornada(page, 'Ficha');
+    try {
+      await page.getByRole('button', { name: /novo contato/i }).click();
+      const dialogo = page.getByRole('dialog');
+      await dialogo.getByLabel('Nome *', { exact: true }).fill(firstName);
+      await dialogo.getByLabel('Sobrenome *', { exact: true }).fill('Test');
+      await dialogo.getByRole('button', { name: /Criar Contato/i }).click();
+      await expect(dialogo).toBeHidden({ timeout: 15_000 });
+
+      // O card de contato nao e um <article>: e um Link para /contatos/<id>
+      // (ContactCardWithContext.tsx:189 e :331).
+      // /contatos/<id> abre ContatoDetalhe (AppRoutes.tsx:106), que NAO tem o
+      // card "Rapport & Dados Pessoais" — ele so existe em Ficha360
+      // (Ficha360.tsx:532), rota /contatos/<id>/ficha-360 (AppRoutes.tsx:107).
+      const cardNovo = page.locator('a[href^="/contatos/"]', { hasText: firstName }).first();
+      await expect(cardNovo).toBeVisible({ timeout: 15_000 });
+      const href = await cardNovo.getAttribute('href');
+      expect(href, 'card de contato sem href').toMatch(/^\/contatos\/[^/]+$/);
+      await page.goto(`${BASE}${href}/ficha-360`);
+
+      // Sinal de prontidao da Ficha 360: o PageHeader so imprime o titulo
+      // quando recebe `breadcrumbs` (PageHeader.tsx:64-97) e nesta pagina ele
+      // nao vem, entao "Ficha 360" nao existe como texto. "Exportar PDF" e
+      // exclusivo desta rota (Ficha360.tsx:403).
+      await expect(page.getByRole('button', { name: /Exportar PDF/i })).toBeVisible({ timeout: 15_000 });
+
+      // O contato novo nao tem dados pessoais, entao o card abre no estado
+      // vazio. Ele expoe "Adicionar dados" (DadosPessoaisCard.tsx), que liga o
+      // modo de edicao; sem ela o campo do conjuge nem existe no DOM.
+      await page.getByRole('button', { name: /Adicionar dados/i }).click();
+      await page.getByPlaceholder(/nome do cônjuge/i).fill('Maria Test');
+      await page.getByRole('button', { name: /^Salvar$/i }).click();
+
+      await expect(page.getByText('Maria Test')).toBeVisible();
+
+      // Check history
+      await page.locator('button').filter({ has: page.locator('svg.lucide-history') }).click();
+      await expect(page.getByText(/Histórico Familiar/i)).toBeVisible();
+    } finally {
+      const criado = await idDoContatoPorNome(firstName).catch(() => null);
+      if (criado) await arquivarContatoDeJornada(criado);
+    }
   });
 });

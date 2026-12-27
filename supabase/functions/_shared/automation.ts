@@ -74,6 +74,8 @@ export interface ContactSnapshot {
 export interface AutomationEvent {
   /** Estado do contato imediatamente antes da mudança que gerou a avaliação. */
   previous?: Partial<ContactSnapshot>;
+  /** `false` quando a avaliação não nasce de uma interação nova (mudança de contato, varredura). */
+  interactionCreated?: boolean;
   /** Tags que acabaram de ser adicionadas. */
   addedTags?: string[];
   /** Há tarefa pendente vencida para o contato. */
@@ -119,7 +121,8 @@ export function triggerMatches(
 
   switch (rule.trigger_type) {
     case "interaction_created":
-      return true;
+      // Sem a informação (execução manual da regra) continua casando.
+      return event.interactionCreated !== false;
 
     case "contact_stage_changed":
       if (previous.relationship_stage === undefined) return false;

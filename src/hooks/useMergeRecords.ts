@@ -50,8 +50,13 @@ export function useMergeRecords() {
       }
       return { primaryId, secondaryId };
     },
-    onSuccess: () => {
-      qc.invalidateQueries();
+    onSuccess: async ({ secondaryId }, { entity }) => {
+      // A deduplicação baixa a base inteira: tira só o registro mesclado em vez de baixar tudo a cada mesclagem.
+      await qc.cancelQueries({ queryKey: ['dedup-source'] });
+      qc.setQueriesData<{ id: string }[]>({ queryKey: ['dedup-source', entity] },
+        rows => rows?.filter(row => row.id !== secondaryId));
+      void qc.invalidateQueries({ queryKey: ['dedup-source'], refetchType: 'none' });
+      void qc.invalidateQueries({ predicate: query => query.queryKey[0] !== 'dedup-source' });
       toast.success('Registros mesclados com sucesso');
     },
     onError: (e: Error) => toast.error(`Falha ao mesclar: ${parseApiError(e)}`),

@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from "@/lib/logger";
+import { currentTraceId, TRACE_HEADER_NAME } from '@/lib/requestId';
 import { getCircuitBreaker, CircuitOpenError } from "@/lib/circuitBreaker";
 import { z } from 'zod';
 
@@ -69,6 +70,19 @@ const canonicalDbBreaker = getCircuitBreaker('canonical-db', {
   resetTimeoutMs: 30_000,
 });
 
+/**
+ * Fecha os breakers e zera os contadores.
+ *
+ * Os breakers são estado de módulo: vivem enquanto o bundle estiver carregado.
+ * Em teste E2E (`workers: 1`) o mesmo browser executa vários specs em sequência,
+ * então falhas de um spec derrubariam os seguintes. Cada teste começa de estado
+ * limpo chamando isto.
+ */
+export function resetExternalDataCircuitBreakers(): void {
+  externalDbBreaker.reset();
+  canonicalDbBreaker.reset();
+}
+
 const isAbortError = (e: unknown) => e instanceof Error && e.name === 'AbortError';
 
 class ExternalDataClientError extends Error {}
@@ -98,6 +112,8 @@ async function callExternalData(body: Record<string, unknown>, signal?: AbortSig
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${accessToken}`,
         'apikey': ANON_KEY,
+        // Só na edge: a RPC via REST fica sem o header.
+        ...(canonicalRpc ? {} : { [TRACE_HEADER_NAME]: currentTraceId() }),
       },
       body: JSON.stringify(canonicalRpc ? canonicalRpc.params : body),
       signal,

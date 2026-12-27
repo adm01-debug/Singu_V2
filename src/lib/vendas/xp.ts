@@ -8,9 +8,6 @@
  * deixa a barra de progresso sem ida ao banco; os testes travam as duas pontas.
  */
 
-/** Migration que tira as 8 tabelas do schema `_dormant` e liga os produtores. */
-export const DESEMPENHO_MIGRATION = '20261209174600_vendas_desempenho_e_historico_do_negocio';
-
 /** Teto de nível, igual ao da função do banco. */
 export const NIVEL_MAXIMO = 100;
 
@@ -221,16 +218,13 @@ export function diasNoEstagio(linha: Pick<LinhaEstagio, 'entrouEm' | 'saiuEm'>, 
   return Math.floor((fim - inicio) / 86_400_000);
 }
 
-/** Mensagem de erro para o usuário, nomeando a migration quando ela ainda não foi aplicada. */
+/** Mensagem de erro para o usuário; o módulo sem banco vira aviso de "não ativado". */
 export function descreverErroDesempenho(erro: unknown): string {
   const e = erro as { code?: string; message?: string } | null;
   const codigo = e?.code ?? '';
   const msg = e?.message ?? '';
-  if (codigo === 'PGRST202' || codigo === '42883' || /does not exist/i.test(msg)) {
-    return `O banco ainda não tem o módulo de desempenho. Aplique a migration ${DESEMPENHO_MIGRATION}.`;
-  }
-  if (codigo === '42P01') {
-    return `As tabelas de desempenho ainda estão no schema _dormant. Aplique a migration ${DESEMPENHO_MIGRATION}.`;
+  if (codigo === 'PGRST202' || codigo === '42883' || codigo === '42P01' || /does not exist/i.test(msg)) {
+    return 'O desempenho de vendas ainda não foi ativado neste sistema. Fale com o administrador.';
   }
   if (codigo === '42501') return 'Seu usuário não está ligado a um cadastro de vendedor.';
   if (codigo === '22023') return msg || 'Valor fora da faixa permitida.';

@@ -10,7 +10,7 @@ import type { Contact } from '@/hooks/useContacts';
 import type { Company } from '@/hooks/useCompanies';
 import { ContactFormTabs } from './contact-form/ContactFormTabs';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { contactSchema, type ContactFormData } from './contact-form/contactFormSchema';
+import { ORIGENS_VALIDAS, contactSchema, type ContactFormData } from './contact-form/contactFormSchema';
 
 interface ContactFormProps {
   contact?: Contact | null;
@@ -26,9 +26,19 @@ interface ContactFormProps {
   isSubmitting?: boolean;
 }
 
-function getField(c: Record<string, unknown> | null | undefined, field: string, fallback = '') {
+function getField(c: Record<string, unknown> | null | undefined, field: string, fallback = ''): string {
   if (!c) return fallback;
   return (c[field] as string) ?? fallback;
+}
+
+// Um contato antigo pode ter origem fora da lista aceita (texto livre). Se isso
+// chegar no formulario, o zod recusa o envio e o cadastro trava; entao o valor
+// fora da lista vira vazio para o usuario escolher de novo.
+function origemValida(c: Record<string, unknown> | null | undefined): ContactFormData['source'] {
+  const valor = getField(c, 'source');
+  return (ORIGENS_VALIDAS as readonly string[]).includes(valor)
+    ? (valor as ContactFormData['source'])
+    : undefined;
 }
 
 const parseCommaSeparated = (val: string | null | undefined): string[] | null => {
@@ -50,9 +60,7 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
       company_id: getField(c, 'company_id') || defaultCompanyId || null,
       role: getField(c, 'role', 'contact'), role_title: getField(c, 'role_title'),
       cargo: getField(c, 'cargo'), departamento: getField(c, 'departamento'),
-      // `source` e enum data_source no banco; getField devolve string generica.
-      source: (getField(c, 'source') || undefined) as ContactFormData['source'],
-      relationship_stage: getField(c, 'relationship_stage', 'unknown'),
+      source: origemValida(c), relationship_stage: getField(c, 'relationship_stage', 'unknown'),
       email: getField(c, 'email'), phone: getField(c, 'phone'), whatsapp: getField(c, 'whatsapp'),
       linkedin: getField(c, 'linkedin'), instagram: getField(c, 'instagram'), twitter: getField(c, 'twitter'),
       notes: getField(c, 'notes'), personal_notes: getField(c, 'personal_notes'),
@@ -95,6 +103,11 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      cleaned.interests_array = data.interests_array;
      cleaned.hobbies = data.hobbies;
      
+     // `source` e o enum data_source no banco. Valor fora do enum derruba o INSERT
+     // inteiro (invalid input value for enum data_source), entao um dado legado
+     // importado nao pode voltar para o banco nem ser limpo ao abrir a edicao.
+     if (!(ORIGENS_VALIDAS as readonly string[]).includes(cleaned.source as string)) cleaned.source = null;
+
      const gravou = await onSubmit(cleaned);
      // Limpa o rascunho só quando o registro foi de fato persistido (PD-8.1):
      // falha mantém o conteúdo para a próxima abertura do formulário.
@@ -104,7 +117,7 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+      <form data-shortcut-save onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
         <div className="flex items-center gap-3 pb-4 border-b border-border">
           <ContactAvatarUpload avatarUrl={form.watch('avatar_url') || null} onAvatarChange={(url) => form.setValue('avatar_url', url || '', { shouldDirty: true })} contactId={(contact as Record<string, unknown>)?.id as string | undefined} />
           <div><h3 className="font-semibold">{contact ? 'Editar Contato' : 'Novo Contato'}</h3><p className="text-sm text-muted-foreground">{contact ? 'Atualize as informações do contato' : 'Preencha os dados do contato'}</p></div>

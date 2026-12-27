@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { parseApiError } from '@/lib/errorMessages';
+import { MIDIA_VIDEO, motivoRecusaMidia } from '@/lib/fileValidation';
 
 /**
  * Chave PIX do fornecedor (RB-015, DD-43/DD-120). O Singu é o dono da chave e do registro da validação.
@@ -153,6 +154,8 @@ export function useRegistrarGravacaoPix(companyId: string) {
     mutationFn: async (g: NovaGravacao) => {
       let caminho: string | undefined;
       if (g.arquivo) {
+        const recusa = motivoRecusaMidia(g.arquivo, MIDIA_VIDEO);
+        if (recusa) throw new Error(recusa);
         const nomeSeguro = g.arquivo.name.replace(/[^\w.-]+/g, '_');
         caminho = `${companyId}/${g.pixId}/${Date.now()}-${nomeSeguro}`;
         const { error: erroEnvio } = await supabase.storage
