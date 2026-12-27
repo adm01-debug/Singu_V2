@@ -132,7 +132,9 @@ done
   # temporaria public.zz_* visivel para a verificacao de cobertura.
   echo 'SAVEPOINT fixture_side_effects;'
   for name in "${FIXTURES[@]}"; do
+    # O marcador sai pelos dois canais: cada um vai para o seu arquivo e tem de saber de que teste e cada linha.
     echo "\\echo $FIXTURE_MARKER $name"
+    echo "\\warn $FIXTURE_MARKER $name"
     echo "\\i '$WORK/body_$name'"
     # Dez fixtures fazem \set ON_ERROR_STOP on, que vale para o resto da sessão: depois delas o primeiro
     # erro encerrava o psql e as fixtures seguintes nunca rodavam. Volta ao modo da matriz a cada fixture.
@@ -151,7 +153,10 @@ INFRA_RE='deadlock detected|lock timeout|DD-137: supplier_evaluations ocupada|EC
 
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
-  (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
+  # Saida e erro em arquivos separados, juntados depois. Os dois no mesmo arquivo se misturavam no meio da linha: o marcador
+  # sumia ("NÃO EXECUTOU" de um teste que rodou) e o erro de um teste podia cair no trecho de outro, sem ser contado.
+  (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.stdout" 2> "$WORK/gate.stderr" || true
+  { cat "$WORK/gate.stdout"; echo "$FIXTURE_MARKER -"; cat "$WORK/gate.stderr"; } > "$WORK/gate.out"
   grep -qE "$INFRA_RE" "$WORK/gate.out" || break
   # Nao espera depois da ULTIMA tentativa: aquele sleep nao precede nada.
   [ "$attempt" -lt 3 ] || break
@@ -168,7 +173,7 @@ fi
 
 awk -F' ' -v out="$WORK" 'index($0, "GATE_FIXTURE_INICIO ")==1 {name=$2; next} name != "" {print > (out "/seg_" name)}' "$WORK/gate.out"
 
-if ! grep -q "^$FIXTURE_MARKER " "$WORK/gate.out"; then
+if ! grep -qE "^$FIXTURE_MARKER [^-]" "$WORK/gate.out"; then  # o "-" separa saida e erro, nao e teste
   # Banco fora nao se conserta repetindo a matriz: diz o que e, sem mascarar como
   # divergencia de RLS. Foi assim que o gate passou de vitima a causa do incidente.
   if grep -qE "$INFRA_RE" "$WORK/gate.out"; then
@@ -186,7 +191,8 @@ for name in "${FIXTURES[@]}"; do
   # marcador dela na saída, o segmento não existe e o grep de ERROR abaixo dava "aprovado".
   if ! grep -qxF "$FIXTURE_MARKER $name" "$WORK/gate.out"; then
     FAILED+=("$name"); echo "❌ $name NÃO EXECUTOU (a matriz parou antes desta fixture)"
-  elif grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
+  # O psql diz de que arquivo e o erro: procura na saida inteira, para nenhum escapar.
+  elif grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$WORK/gate.out"; then
     FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$seg"
   elif grep -q 'SKIP:' "$seg" 2>/dev/null; then
     SKIPPED+=("$name: $(grep -o 'SKIP:.*' "$seg" | head -1)"); echo "⏭️  $name PULADO"

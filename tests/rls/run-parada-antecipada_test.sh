@@ -128,6 +128,22 @@ verifica 'duas tentativas da matriz'         2   "$(execucoes)"
 contem   'resumo com os quatro OK'           'Resumo: 4 OK'
 nao_contem 'sem parada antecipada'           '::error::Banco indisponivel'
 
+echo '— 4. saida e erro fora de ordem: nenhum erro escapa e nenhum marcador some'
+monta
+cat > "$RAIZ/cenario" <<'EOF'
+# o psql escreve o erro na hora e segura a saida: o erro do b chega antes do marcador dele, e o do c no meio de uma linha
+printf 'GATE_FIXTURE_INICIO a.sql\n'
+echo 'psql:body_b.sql:7: ERROR:  isolamento quebrado' >&2
+printf 'GATE_FIXTURE_INICIO b.sql\n(1 row'
+echo 'psql:body_c.sql:9: WARNING:  aviso qualquer' >&2
+printf ')\nGATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+exit 0
+EOF
+verifica 'sai com 1'                         1   "$(roda)"
+contem   'acusa o b'                         'Falhas: b.sql'
+contem   'os outros tres passam'             'Resumo: 3 OK'
+nao_contem 'nenhum dado como nao executado'  'NÃO EXECUTOU'
+
 echo
 if [ "$FALHAS" -eq 0 ]; then echo 'Todos os cenarios passaram.'; else echo "$FALHAS verificacao(oes) falharam."; fi
 exit $(( FALHAS == 0 ? 0 : 1 ))
