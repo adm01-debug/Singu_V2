@@ -21,7 +21,7 @@ import {
 } from '@/types/carteira';
 
 export const TAMANHO_PAGINA_CARTEIRA = 50;
-export type FiltroCarteira = 'PROTEGIDAS' | 'SAINDO' | null;
+export type FiltroCarteira = 'PROTEGIDAS' | 'SAINDO' | 'RECEITA' | 'SEM_CNPJ' | null;
 
 const KEY_LISTA = ['minha-carteira'] as const;
 const KEY_VAGAS = ['carteira-vagas'] as const;

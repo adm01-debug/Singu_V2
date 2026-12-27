@@ -112,13 +112,15 @@ BEGIN
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
   --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
   --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
+  -- +4 em 2026-12-27: carteira_receita_listar, carteira_receita_cnpj_novo, carteira_receita_decidir e fn_carteira_receita_cliente
+  --   (20270101190000). Cada uma confere o vendedor da carteira ou o gestor na entrada.
+  RAISE NOTICE 'DEFINER total = % (baseline 214).', total;
 
-  IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 214 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 214; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 214/214 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
