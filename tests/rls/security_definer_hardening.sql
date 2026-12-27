@@ -131,7 +131,7 @@ BEGIN
   --   fator, na primeira linha. search_path travado, sem EXECUTE para anon.
   -- +7 em 2026-12-27 (20270101171000 e 20270101180000_revisao_liga_o_lead): as 7 funções da revisão do lead
   --   (revisao_lead_* e fn_*), com EXECUTE só para quem o corpo autoriza e sem anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 242: +3 do cadastro pendente e +7 da revisão do lead).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 242: 232 da entrada de leads, +3 da junção e +7 da revisão).', total;
   IF total <> 242 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 242; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
