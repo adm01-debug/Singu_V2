@@ -38,7 +38,9 @@ jobs:
           exit $rc
 
   build-and-test:
-    # Executor próprio, por variável do repositório. A etiqueta com o número da execução deixa escolher qual PR roda antes.
+    # Executor próprio (computador da empresa), enquanto a conta estiver sem minutos do GitHub. A etiqueta com o número da
+    # execução deixa escolher qual PR roda antes. PARA VOLTAR AO GITHUB, sem nova entrega: apagar a variável EXECUTOR_LOCAL
+    # em Settings > Secrets and variables > Actions > Variables (ou: gh variable delete EXECUTOR_LOCAL).
     runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
@@ -261,7 +263,7 @@ jobs:
   # 21 de 22 consultas do app. Nenhum passo deste job usa segredo ou alcanca a producao.
   rls-descartavel:
     name: Matriz e cobertura RLS no banco descartavel
-    # Executor próprio, por variável do repositório. A etiqueta com o número da execução deixa escolher qual PR roda antes.
+    # Executor próprio: ver a nota em build-and-test, inclusive como voltar ao GitHub.
     runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
