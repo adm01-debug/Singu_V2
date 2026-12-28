@@ -105,14 +105,17 @@ DECLARE
   v_vend_app int;
 BEGIN
   SELECT bitrix_user_id INTO v_vend_app FROM public.profiles WHERE id = v_vend;
+  -- Montagem do cenario roda em replica (equivalente a um seed): criar empresa,
+  -- contato e telefone nao e o que se esta medindo aqui. O modo volta a origin
+  -- ANTES de qualquer SET ROLE, porque "SET LOCAL ROLE" com replica ligado
+  -- derruba a visibilidade das linhas e faz o teste medir a coisa errada.
+  SET LOCAL session_replication_role = 'replica';
+
   -- O contato pertence ao intruso; o vendedor so alcanca pela carteira.
-  -- customers tem policy so para admin: a montagem da carteira e cenario de
-  -- teste, entao roda em replica (igual a um seed), e volta antes de medir.
   INSERT INTO public.companies (nome_crm, is_customer)
   VALUES ('Empresa Carteira 224 ' || v_suf, true)
   RETURNING id INTO v_emp;
 
-  SET LOCAL session_replication_role = 'replica';
   INSERT INTO public.contacts (user_id, company_id, first_name, last_name)
   VALUES (v_intr, v_emp, 'Joao', 'Carteira') RETURNING id INTO v_contato;
 
