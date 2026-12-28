@@ -72,6 +72,40 @@ CREATE POLICY sales_tasks_alterar ON public.sales_tasks FOR UPDATE TO authentica
   WITH CHECK (created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())
          OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid())));
 
+-- O que a regra de linha não enxerga (o valor de antes e o cliente apontado): fora da gestão, ninguém troca quem criou a tarefa,
+-- entrega a outro vendedor, nem aponta para um cliente que não vê. Trocar o que já estava é que conta; o resto da tarefa segue livre.
+CREATE OR REPLACE FUNCTION public.fn_sales_tasks_guarda()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+DECLARE
+  v_novo boolean := TG_OP = 'INSERT';
+BEGIN
+  IF current_user <> 'authenticated' OR public.fn_gestao_com_segundo_fator() THEN
+    RETURN NEW;
+  END IF;
+  IF NOT v_novo AND NEW.created_by IS DISTINCT FROM OLD.created_by THEN
+    RAISE EXCEPTION 'Quem criou a tarefa não muda' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.salesperson_id IS NOT NULL AND (v_novo OR NEW.salesperson_id IS DISTINCT FROM OLD.salesperson_id)
+     AND NOT EXISTS (SELECT 1 FROM public.salespeople s WHERE s.id = NEW.salesperson_id AND s.auth_user_id = auth.uid()) THEN
+    RAISE EXCEPTION 'Só a gestão passa a tarefa a outro vendedor' USING ERRCODE = '42501';
+  END IF;
+  -- a leitura de clients é a da própria pessoa: o que ela não vê, não existe aqui
+  IF NEW.client_id IS NOT NULL AND (v_novo OR NEW.client_id IS DISTINCT FROM OLD.client_id)
+     AND NOT EXISTS (SELECT 1 FROM public.clients c WHERE c.id = NEW.client_id) THEN
+    RAISE EXCEPTION 'Escolha um cliente seu para a tarefa' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_sales_tasks_guarda() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.fn_sales_tasks_guarda() TO service_role;
+DROP TRIGGER IF EXISTS trg_sales_tasks_guarda ON public.sales_tasks;
+CREATE TRIGGER trg_sales_tasks_guarda BEFORE INSERT OR UPDATE OF created_by, salesperson_id, client_id ON public.sales_tasks
+  FOR EACH ROW EXECUTE FUNCTION public.fn_sales_tasks_guarda();
+
 DROP POLICY IF EXISTS clients_all ON public.clients;
 DROP POLICY IF EXISTS clients_ver ON public.clients;
 -- quem recebeu uma tarefa vê o cliente dela (a regra de sales_tasks decide quais tarefas a pessoa vê)
@@ -182,7 +216,69 @@ END $registros$;
 
 RESET lock_timeout;
 
--- DOWN MIGRATION (manual; created_by pode ficar):
--- Para cada tabela: DROP POLICY <tabela>_ver, _criar, _alterar e recriar as regras e os GRANTs da última migration anterior a esta
---   (em inactivity_alerts, a regra inactivity_alerts_all que está em produção).
--- DROP FUNCTION IF EXISTS public.fn_contato_editavel(uuid), public.fn_tenho_papel(), public.fn_gestao_com_segundo_fator();
+-- DOWN MIGRATION (manual, testada: devolve as regras e as permissões que valiam em produção em 28/12/2026). created_by fica, com o dado.
+-- DROP TRIGGER IF EXISTS trg_sales_tasks_guarda ON public.sales_tasks;
+-- DROP POLICY IF EXISTS sales_tasks_ver ON public.sales_tasks;
+-- DROP POLICY IF EXISTS sales_tasks_criar ON public.sales_tasks;
+-- DROP POLICY IF EXISTS sales_tasks_alterar ON public.sales_tasks;
+-- DROP POLICY IF EXISTS clients_ver ON public.clients;
+-- DROP POLICY IF EXISTS clients_criar ON public.clients;
+-- DROP POLICY IF EXISTS clients_alterar ON public.clients;
+-- DROP POLICY IF EXISTS competitors_ver ON public.competitors;
+-- DROP POLICY IF EXISTS competitors_criar ON public.competitors;
+-- DROP POLICY IF EXISTS competitors_alterar ON public.competitors;
+-- DROP POLICY IF EXISTS deal_competitors_ver ON public.deal_competitors;
+-- DROP POLICY IF EXISTS deal_competitors_criar ON public.deal_competitors;
+-- DROP POLICY IF EXISTS deal_competitors_alterar ON public.deal_competitors;
+-- DROP POLICY IF EXISTS duplicate_candidates_ver ON public.duplicate_candidates;
+-- DROP POLICY IF EXISTS duplicate_candidates_alterar ON public.duplicate_candidates;
+-- DROP POLICY IF EXISTS inactivity_alerts_ver ON public.inactivity_alerts;
+-- DROP POLICY IF EXISTS inactivity_alerts_alterar ON public.inactivity_alerts;
+-- DROP POLICY IF EXISTS contact_report_overrides_ver ON public.contact_report_overrides;
+-- DROP POLICY IF EXISTS contact_report_overrides_criar ON public.contact_report_overrides;
+-- DROP POLICY IF EXISTS contact_report_overrides_alterar ON public.contact_report_overrides;
+-- DROP POLICY IF EXISTS achievements_ver ON public.achievements;
+-- DROP POLICY IF EXISTS achievements_criar ON public.achievements;
+-- DROP POLICY IF EXISTS achievements_alterar ON public.achievements;
+-- DROP POLICY IF EXISTS badges_ver ON public.badges;
+-- DROP POLICY IF EXISTS badges_criar ON public.badges;
+-- DROP POLICY IF EXISTS badges_alterar ON public.badges;
+-- DROP POLICY IF EXISTS daily_challenges_ver ON public.daily_challenges;
+-- DROP POLICY IF EXISTS daily_challenges_criar ON public.daily_challenges;
+-- DROP POLICY IF EXISTS daily_challenges_alterar ON public.daily_challenges;
+-- DROP POLICY IF EXISTS weekly_challenges_ver ON public.weekly_challenges;
+-- DROP POLICY IF EXISTS weekly_challenges_criar ON public.weekly_challenges;
+-- DROP POLICY IF EXISTS weekly_challenges_alterar ON public.weekly_challenges;
+-- DROP POLICY IF EXISTS email_logs_select ON public.email_logs;
+-- DROP POLICY IF EXISTS sync_log_select ON public.sync_log;
+-- DROP POLICY IF EXISTS guardrail_ml_logs_select ON public.guardrail_ml_logs;
+-- DROP POLICY IF EXISTS nlp_extractions_select ON public.nlp_extractions;
+-- DROP POLICY IF EXISTS ragas_scores_select ON public.ragas_scores;
+-- CREATE POLICY achievements_all ON public.achievements FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY badges_all ON public.badges FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY clients_all ON public.clients FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY competitors_all ON public.competitors FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY daily_challenges_all ON public.daily_challenges FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY deal_competitors_all ON public.deal_competitors FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY duplicate_candidates_all ON public.duplicate_candidates FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY inactivity_alerts_all ON public.inactivity_alerts FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY sales_tasks_all ON public.sales_tasks FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY challenges_all ON public.weekly_challenges FOR ALL TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY badges_admin_all ON public.badges FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+-- CREATE POLICY deal_competitors_admin_all ON public.deal_competitors FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+-- CREATE POLICY badges_read_authenticated ON public.badges FOR SELECT TO authenticated USING (true);
+-- CREATE POLICY "Users can view report overrides" ON public.contact_report_overrides FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY "Users can insert report overrides" ON public.contact_report_overrides FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY "Users can update report overrides" ON public.contact_report_overrides FOR UPDATE TO authenticated USING ((SELECT auth.uid()) IS NOT NULL) WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY email_logs_select ON public.email_logs FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY email_logs_insert ON public.email_logs FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY sync_log_select ON public.sync_log FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY sync_log_insert ON public.sync_log FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY guardrail_ml_logs_select ON public.guardrail_ml_logs FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY guardrail_ml_logs_insert ON public.guardrail_ml_logs FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY nlp_extractions_select ON public.nlp_extractions FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY nlp_extractions_insert ON public.nlp_extractions FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY ragas_scores_select ON public.ragas_scores FOR SELECT TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+-- CREATE POLICY ragas_scores_insert ON public.ragas_scores FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+-- GRANT INSERT, UPDATE, DELETE ON TABLE public.sales_tasks, public.clients, public.competitors, public.deal_competitors, public.achievements, public.badges, public.daily_challenges, public.weekly_challenges, public.duplicate_candidates, public.inactivity_alerts, public.contact_report_overrides, public.email_logs, public.sync_log, public.guardrail_ml_logs, public.nlp_extractions, public.ragas_scores TO authenticated;
+-- DROP FUNCTION IF EXISTS public.fn_sales_tasks_guarda(), public.fn_contato_editavel(uuid), public.fn_tenho_papel(), public.fn_gestao_com_segundo_fator();
