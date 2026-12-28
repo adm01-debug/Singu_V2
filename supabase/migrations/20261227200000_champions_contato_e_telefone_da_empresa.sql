@@ -321,3 +321,16 @@ BEGIN
     FOR EACH ROW EXECUTE FUNCTION public.fn_contact_phones_numero_da_empresa();
 END
 $drift_trg$;
+
+-- #224: funcao de gatilho nao e endpoint. Sem o REVOKE o papel anon herdaria o
+-- EXECUTE padrao de PUBLIC e functions_authenticated_allowlist.sql reprovaria.
+DO $revoga$
+BEGIN
+  IF to_regprocedure('public.singu_contacts_full_name_espelho()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.singu_contacts_full_name_espelho() FROM PUBLIC, anon, authenticated;
+  END IF;
+  IF to_regprocedure('public.fn_contact_phones_numero_da_empresa()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.fn_contact_phones_numero_da_empresa() FROM PUBLIC, anon, authenticated;
+  END IF;
+END
+$revoga$;
