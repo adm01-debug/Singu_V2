@@ -24,9 +24,21 @@
 -- chame o helper com papel sujeito a RLS -- teste, script ou funcao nova. Um
 -- backend derrubado reinicia o cluster inteiro e mata todo o CI de RLS.
 --
--- CORRECAO: reescrever as duas funcoes com acesso qualificado `(p_row).campo`.
--- Assinatura, volatilidade, search_path vazio e comportamento de saida nao
--- mudam (mesmas chaves, mesma ordem, mesmos nulls removidos).
+-- CAUSA 2 (refinada em 8 rodadas de bisseccao): trocar `p_row.campo` por
+-- `(p_row).campo` sozinho NAO resolve. O crash voltou com o mesmo corpo, e o
+-- que o eliminou foi a linguagem: `LANGUAGE sql` montando jsonb sobre um
+-- argumento composto cai; a mesma expressao em `LANGUAGE plpgsql` com RETURN
+-- devolve o jsonb normalmente e nao muda o plano de mais nada.
+--
+-- CAUSA 3: com `search_path = ''`, `coalesce()` e `nullif()` nao resolvem por
+-- nome qualificado (`pg_catalog.coalesce(text, text) does not exist`) e o erro
+-- de resolucao em consulta de funcao SQL derruba o backend. `CASE` substitui
+-- os dois sem perder semantica.
+--
+-- CORRECAO: (a) acesso qualificado `(p_row).campo`; (b) `LANGUAGE plpgsql` com
+-- `RETURN`; (c) `CASE` no lugar de `coalesce`/`nullif`. Assinatura,
+-- volatilidade, search_path vazio e saida nao mudam (mesmas chaves, mesma
+-- ordem, mesmos nulls removidos).
 --
 -- ACL: CREATE OR REPLACE preserva a ACL das funcoes existentes. Ainda assim o
 -- REVOKE abaixo repete o que 20261213120000 fez, para banco que pule aquela
@@ -37,12 +49,14 @@
 
 CREATE OR REPLACE FUNCTION public.fn_evento_empresa_dados(p_row public.companies)
 RETURNS jsonb
-LANGUAGE sql
+LANGUAGE plpgsql
 IMMUTABLE
 SET search_path = ''
-AS $$
-  SELECT jsonb_strip_nulls(jsonb_build_object(
-    'cnpj', nullif(regexp_replace((p_row).cnpj, '\D', '', 'g'), ''),
+AS $body$
+BEGIN
+  RETURN jsonb_strip_nulls(jsonb_build_object(
+    'cnpj', CASE WHEN regexp_replace((p_row).cnpj, '\D', '', 'g') = '' THEN NULL
+        ELSE regexp_replace((p_row).cnpj, '\D', '', 'g') END,
     'cnpj_base', (p_row).cnpj_base,
     'razao_social', (p_row).razao_social,
     'nome_fantasia', (p_row).nome_fantasia,
@@ -68,18 +82,20 @@ AS $$
     'atualizada_em', (p_row).updated_at,
     'removida_em', (p_row).deleted_at,
     'versao_registro', (p_row).version
-  ));
-$$;
+  );
+END
+$body$;
 COMMENT ON FUNCTION public.fn_evento_empresa_dados(public.companies) IS
   'SI-02: identidade da empresa no evento. Sem inteligencia interna (DISC/VAK, lead_score, notes).';
 
 CREATE OR REPLACE FUNCTION public.fn_evento_contato_dados(p_row public.contacts)
 RETURNS jsonb
-LANGUAGE sql
+LANGUAGE plpgsql
 IMMUTABLE
 SET search_path = ''
-AS $$
-  SELECT jsonb_strip_nulls(jsonb_build_object(
+AS $body$
+BEGIN
+  RETURN jsonb_strip_nulls(jsonb_build_object(
     'nome_completo', (p_row).full_name,
     'primeiro_nome', (p_row).first_name,
     'ultimo_nome', (p_row).last_name,
@@ -97,8 +113,9 @@ AS $$
     'atualizado_em', (p_row).updated_at,
     'removido_em', (p_row).deleted_at,
     'versao_registro', (p_row).version
-  ));
-$$;
+  );
+END
+$body$;
 COMMENT ON FUNCTION public.fn_evento_contato_dados(public.contacts) IS
   'SI-02: identidade e canais do contato. Sem CPF, nascimento, notas pessoais nem perfil comportamental.';
 
