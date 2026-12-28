@@ -5,7 +5,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAPI } from "../_shared/fetch-utils.ts";
+import { fetchAPI, withRetry } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
 const VOICE_ID_REGEX = /^[a-zA-Z0-9]{10,30}$/;
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
     const selectedVoiceId = voiceId ?? "4tRn1lSkEn13EVTuqb0g";
 
-    const response = await fetchAPI(
+    const response = await withRetry(() => fetchAPI(
       `https://api.elevenlabs.io/v1/text-to-speech/${selectedVoiceId}?output_format=mp3_22050_32`,
       {
         method: "POST",
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
           },
         }),
       }
-    );
+    ));
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
 
     return new Response(audioBuffer, {
       headers: {
-        ...scopedCorsHeaders, "Content-Type": "audio/mpeg",
+        ...scopedCorsHeaders(req), "Content-Type": "audio/mpeg",
         "Cache-Control": "private, max-age=3600",
       },
     });

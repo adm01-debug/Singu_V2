@@ -14,7 +14,8 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(AQUI, 'check-rls-baseline.mjs');
 const BASELINE_REAL = join(AQUI, 'rls-baseline.json');
 const ANON = 'chave-anon-de-mentira';
-const JWT = 'jwt-de-mentira-do-usuario-de-teste';
+const SUB = '11111111-1111-4111-8111-111111111111';
+const JWT = `de-mentira.${Buffer.from(JSON.stringify({ sub: SUB })).toString('base64url')}.teste`;
 
 const linhas = (n) => (_req, res) => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(Array.from({ length: n }, () => ({})))); };
 const negado = (status = 403) => (_req, res) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end('{"code":"42501","message":"permission denied"}'); };
@@ -71,6 +72,25 @@ test('aprova quando o que cada perfil enxerga bate com o baseline', async (t) =>
   for (const p of m.pedidos) assert.equal(p.headers.apikey, ANON);
   assert.deepEqual(m.pedidos.map((p) => p.headers.authorization), [`Bearer ${ANON}`, `Bearer ${JWT}`, `Bearer ${ANON}`, `Bearer ${JWT}`]);
   assert.doesNotMatch(r.out + r.err, new RegExp(`${JWT}|${ANON}`));
+});
+
+const COM_ARQUIVADO = base(DOIS.tabelas, { gerado_em: '2026-01-01', ignora_arquivado_proprio: ['contacts'] });
+
+test('arquivado do próprio usuário sai da conta só na tabela declarada e só no perfil logado', async (t) => {
+  const m = await mock(t, () => linhas(0));
+  await rodar(t, { url: m.url, baseline: COM_ARQUIVADO });
+  const comFiltro = m.pedidos.filter((p) => p.url.includes('&or='));
+  assert.equal(comFiltro.length, 1);
+  assert.equal(comFiltro[0].headers.authorization, `Bearer ${JWT}`);
+  assert.equal(comFiltro[0].url, `/rest/v1/contacts?select=*&limit=1001&or=(deleted_at.is.null,user_id.is.null,user_id.neq.${SUB})`);
+});
+
+test('JWT sem sub não aprova a tabela que depende dele', async (t) => {
+  const m = await mock(t, fiel);
+  const r = await rodar(t, { url: m.url, baseline: COM_ARQUIVADO, env: { TEST_USER_JWT: 'sem-sub' } });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /VERIFICACAO INCOMPLETA/);
+  assert.match(r.err, /contacts\/authenticated_sem_role: JWT sem sub/);
 });
 
 const REGRESSOES = {

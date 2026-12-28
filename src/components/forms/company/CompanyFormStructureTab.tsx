@@ -1,11 +1,10 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { Landmark, Palette, GitMerge } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { CORES_MARCA_EXEMPLO } from './CompanyFormSchema';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { FormSection } from './CompanyFormSection';
-import { employeeCountOptions, type CompanyFormData } from './CompanyFormSchema';
+import { CORES_MARCA_EXEMPLO, employeeCountOptions, type CompanyFormData } from './CompanyFormSchema';
 
 interface CompanyFormStructureTabProps {
   form: UseFormReturn<CompanyFormData>;
@@ -41,7 +40,7 @@ export function CompanyFormStructureTab({ form }: CompanyFormStructureTabProps) 
               Cores da Marca
             </FormLabel>
             <FormControl><Input placeholder={CORES_MARCA_EXEMPLO} {...field} value={field.value ?? ''} /></FormControl>
-            <FormDescription className="text-xs">Nomes de cores separados por vírgula (veja o exemplo acima)</FormDescription>
+            <FormDescription className="text-xs">Cores da identidade visual</FormDescription>
             <FormMessage />
           </FormItem>
         )} />

@@ -99,7 +99,11 @@ export function prepareContactWrite(input: ContactUpdate): Record<string, unknow
   );
 }
 
-const PAGE_SIZE = 50;
+/**
+ * Teto aceito pela edge `external-data`: a carteira inteira precisa caber no limite dela de 100 req/min.
+ * Um tamanho só, na mesma chave de cache: a tela de Contatos enxerga o que o `fetchAll` carrega.
+ */
+const PAGE_SIZE = 500;
 
 /** Lean select for listing — excludes heavy JSON blobs (behavior, life_events, extra_data) */
 const CONTACT_LISTING_SELECT = [

@@ -184,6 +184,7 @@ const PerceptualPositions: React.FC<PerceptualPositionsProps> = ({
         <p className="text-sm text-muted-foreground">
           Analise a comunicação sob 3 perspectivas: EU, {activeContact.firstName.toUpperCase()}, OBSERVADOR
         </p>
+        <p className="text-xs text-warning">Rascunho: o que você adicionar aqui não é gravado e some ao sair da tela.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Position Selector */}
@@ -261,7 +262,7 @@ const PerceptualPositions: React.FC<PerceptualPositionsProps> = ({
             disabled={!currentNotes.trim()}
           >
             <CheckCircle2 className="h-3 w-3 mr-1" />
-            Salvar Análise
+            Adicionar à sessão
           </Button>
         </motion.div>
 

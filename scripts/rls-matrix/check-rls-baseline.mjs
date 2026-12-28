@@ -71,8 +71,27 @@ try {
 
 // -1 = sem grant (permission denied). Distinguir de 0 (grant existe, RLS filtrou tudo) importa:
 // 0 pode virar N se alguem afrouxar a policy; -1 so muda se alguem conceder grant.
+//
+// _meta.ignora_arquivado_proprio: tabelas em que o dono continua enxergando o que ele mesmo arquivou
+// (sem isso o banco recusa o arquivamento). Os residuos arquivados da conta de CI nao sao exposicao e
+// saem da conta; arquivado de OUTRO dono, ou sem dono, continua contando.
+const ignoraArquivadoProprio = new Set(baseline._meta?.ignora_arquivado_proprio ?? []);
+function donoDoJwt(jwt) {
+  try {
+    const sub = JSON.parse(Buffer.from(jwt.split('.')[1], 'base64url').toString('utf8')).sub;
+    return /^[0-9a-f-]{36}$/i.test(sub) ? sub : null;
+  } catch {
+    return null;
+  }
+}
+
 async function contar(tabela, jwt) {
-  const url = `${BASE}/rest/v1/${encodeURIComponent(tabela)}?select=*&limit=${LIMITE}`;
+  let url = `${BASE}/rest/v1/${encodeURIComponent(tabela)}?select=*&limit=${LIMITE}`;
+  if (jwt && ignoraArquivadoProprio.has(tabela)) {
+    const dono = donoDoJwt(jwt);
+    if (!dono) return { erro: 'JWT sem sub: nao da para separar o arquivado proprio' };
+    url += `&or=(deleted_at.is.null,user_id.is.null,user_id.neq.${dono})`;
+  }
   const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${jwt ?? SUPABASE_ANON_KEY}` };
   let res;
   let erroDeRede;

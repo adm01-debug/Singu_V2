@@ -107,13 +107,18 @@ BEGIN
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
-  RAISE NOTICE 'DEFINER total = % (baseline 208).', total;
+  -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
+  --   escrita da fila de revisao; checa admin/gestor/IC no corpo, search_path travado, sem EXECUTE para anon.
+  -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
+  --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
+  --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
+  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
 
-  IF total <> 208 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 208; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 210 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 208/208 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 

@@ -41,11 +41,6 @@ export function setLogUser(id: string | null) {
   _userId = id;
 }
 
-/** Generate a short unique request ID */
-export function generateRequestId(): string {
-  return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-}
-
 /** Tipo do coletor de erros injetado pelo errorReporting (grava em error_logs). */
 export type ErrorSink = (
   message: string,

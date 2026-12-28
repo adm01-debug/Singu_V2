@@ -1,5 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { z } from "npm:zod@3.23.8";
+import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody, jsonError } from "../_shared/auth.ts";
+import { isAdmin } from "../_shared/admin-guard.ts";
 import { fetchScrape } from "../_shared/fetch-utils.ts";
 
 interface ScrapeResult {
@@ -24,7 +26,29 @@ interface LifeEvent {
   metadata?: Record<string, unknown>;
 }
 
-// Esta função processa todos os contatos agendados e detecta eventos
+const bodySchema = z.object({ contactId: z.string().uuid() });
+
+/**
+ * O lote global (service_role, credito do Firecrawl) e so do agendador e do admin. Usuario
+ * comum processa apenas o contato que a RLS mostra a ele. Devolve null para o lote global.
+ */
+async function escopoDoChamador(req: Request, userId?: string): Promise<string | null | Response> {
+  if (!userId || await isAdmin(userId)) return null;
+  const { body, error } = await guardBody(req, 4 * 1024);
+  if (error) return error;
+  const parsed = bodySchema.safeParse(body);
+  if (!parsed.success) return jsonError("Informe o contato (contactId)", 400, req);
+  const comoChamador = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_ANON_KEY")!,
+    { global: { headers: { Authorization: req.headers.get("Authorization")! } } },
+  );
+  const { data: contato } = await comoChamador
+    .from("contacts").select("id").eq("id", parsed.data.contactId).maybeSingle();
+  return contato ? parsed.data.contactId : jsonError("Contato de outro usuario", 403, req);
+}
+
+// Esta função processa os contatos agendados e detecta eventos
 // eslint-disable-next-line sonarjs/cognitive-complexity
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -34,6 +58,9 @@ Deno.serve(async (req) => {
   // 🔒 Cron secret validation
   const guard = await requireCronSecretOrAuth(req);
   if (guard instanceof Response) return guard;
+
+  const apenasContato = await escopoDoChamador(req, guard.userId);
+  if (apenasContato instanceof Response) return apenasContato;
 
   try {
     const FIRECRAWL_API_KEY = Deno.env.get("FIRECRAWL_API_KEY");
@@ -49,7 +76,7 @@ Deno.serve(async (req) => {
 
     // Buscar schedules que precisam ser executados
     const now = new Date().toISOString();
-    const { data: pendingSchedules, error: scheduleError } = await supabaseAdmin
+    let agendados = supabaseAdmin
       .from('social_scraping_schedule')
       .select(`
         *,
@@ -64,7 +91,9 @@ Deno.serve(async (req) => {
       `)
       .eq('enabled', true)
       .lt('next_run_at', now)
-      .lt('consecutive_failures', 3)
+      .lt('consecutive_failures', 3);
+    if (apenasContato) agendados = agendados.eq('contact_id', apenasContato);
+    const { data: pendingSchedules, error: scheduleError } = await agendados
       .order('priority', { ascending: false })
       .limit(10);
 

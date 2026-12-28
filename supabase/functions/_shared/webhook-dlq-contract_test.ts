@@ -4,9 +4,11 @@ import { withHandler } from "./edge-test-harness.ts";
 const auth = { "x-cron-secret": "cron-teste" };
 const owner = "11111111-1111-4111-8111-111111111111";
 type Row = Record<string, unknown>;
+// Coluna de texto real de cada destino (a allowlist recusa as que nao existem).
+const COLUNA: Record<string, string> = { company: "nome_crm", deal: "titulo", interaction: "assunto", note: "content" };
 type Failure = "query" | "webhooks" | "claim" | "outcome" | "outcome-empty" | "insert" | "claim-empty";
 
-function fixture(options: { target?: string; attempts?: number; inactive?: boolean; empty?: boolean; failure?: Failure; concurrent?: boolean } = {}) {
+function fixture(options: { target?: string; coluna?: string; attempts?: number; inactive?: boolean; empty?: boolean; failure?: Failure; concurrent?: boolean } = {}) {
   const row: Row = {
     id: "fila-1", webhook_id: "webhook-1", payload: { name: "Contato", user_id: "outro-dono" },
     max_attempts: 2, attempts: options.attempts ?? 0, status: "processing", resolved_at: null,
@@ -54,7 +56,7 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
     if (req.method === "GET" && table === "incoming_webhooks") {
       if (options.failure === "webhooks") return fail();
       return Response.json([{ id: "webhook-1", target_entity: options.target ?? "contact", created_by: owner,
-        is_active: !options.inactive, field_mapping: { first_name: "name", user_id: "user_id" } }]);
+        is_active: !options.inactive, field_mapping: { [options.coluna ?? COLUNA[options.target ?? "contact"] ?? "first_name"]: "name", user_id: "user_id" } }]);
     }
     const body = await req.json();
     if (table === "incoming_webhook_dlq") {
@@ -144,12 +146,25 @@ Deno.test("DLQ confirma cada destino válido com dono e mapeamento sem upsert pa
       const response = await submit({ id: "fila-1" }, auth);
       assertEquals(response.status, 200);
       assertEquals(await response.json(), { processed: 1, results: [{ id: "fila-1", status: "succeeded" }] });
-      assertEquals(f.writes, [{ first_name: "Contato", user_id: owner }]);
+      assertEquals(f.writes, [{ [COLUNA[target] ?? "first_name"]: "Contato", user_id: owner }]);
       assertEquals(f.row.status, "succeeded");
       assertEquals(f.row.attempts, 1);
       assertEquals(typeof f.row.resolved_at, "string");
       assertEquals(f.methods, ["PATCH"]);
       assertEquals(f.rpcs, ["claim"]);
+    });
+  }
+});
+
+Deno.test("DLQ põe em quarentena campo fora da allowlist sem gravar nem reagendar", async () => {
+  for (const coluna of ["relationship_score", "deleted_at", "coluna_inexistente"]) {
+    const f = fixture({ coluna });
+    await withHandler("process-webhook-dlq", f.backend, async submit => {
+      const response = await submit({}, auth);
+      assertEquals(await response.json(), { processed: 1, results: [{ id: "fila-1", status: "failed" }] });
+      assertEquals(f.row.status, "failed");
+      assertEquals(f.row.last_error, `Campos recusados: ${coluna}`);
+      assertEquals(f.writes.length, 0);
     });
   }
 });

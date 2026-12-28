@@ -346,6 +346,56 @@ Deno.test("incoming-webhook grava o contato no dono do webhook e contabiliza a c
   });
 });
 
+// Caminho feliz: os mapeamentos dos modelos da tela, o padrão do formulário e
+// uma linha com tipos variados de cada entidade continuam aceitos.
+Deno.test("incoming-webhook aceita os campos legítimos de cada entidade", async () => {
+  const cenarios: [string, Row][] = [
+    ["contact", { first_name: "Maria", last_name: "Souza", email: "m@exemplo.com", phone: 5511988887777 }],
+    ["contact", { first_name: "Ana", email: null, role_title: "Compras", linkedin: "in/ana", notes: "ok", tags: ["vip"], user_id: "outro-dono" }],
+    ["company", { nome_crm: "Acme", cnpj: "00000000000191", capital_social: "1500.50", is_customer: true }],
+    ["deal", { titulo: "Pedido", valor: 1500, probabilidade: "40", metadata: { origem: "site" } }],
+    ["interaction", { contact_id: owner, channel: "email", direction: "inbound", assunto: "Oi", duration: 60 }],
+    ["note", { contact_id: owner, content: "Anotação", is_pinned: false }],
+  ];
+  for (const [target_entity, linha] of cenarios) {
+    const f = fixture({ webhook: { target_entity, field_mapping: {} } });
+    await withHandler("incoming-webhook", f.backend, async (submit) => {
+      const headers = await signedHeaders(JSON.stringify(linha));
+      const response = await submit(linha, headers, "dry_run=true");
+      const corpo = await response.json();
+      assertEquals(response.status, 200, JSON.stringify(corpo));
+      assertEquals(corpo.data.mapped_row, linha);
+    });
+  }
+});
+
+Deno.test("incoming-webhook recusa com 400 campo protegido, desconhecido ou inválido sem gravar", async () => {
+  const cenarios: [string, Row, string[]][] = [
+    ["contact", { first_name: "Ana", id: "x", created_at: "2020-01-01", deleted_at: null, relationship_score: 100 }, ["id", "created_at", "deleted_at", "relationship_score"]],
+    ["contact", { first_name: { a: 1 }, email: "a".repeat(2_001) }, ["first_name", "email"]],
+    ["company", { nome_crm: "Acme", lead_score: 99, bitrix_company_id: 1 }, ["lead_score", "bitrix_company_id"]],
+    ["deal", { titulo: "Pedido", valor: "muito" }, ["valor"]],
+    ["note", { title: "Bug", body: "Erro" }, ["title", "body"]],
+  ];
+  for (const [target_entity, linha, campos] of cenarios) {
+    const f = fixture({ webhook: { target_entity, field_mapping: {} } });
+    await withHandler("incoming-webhook", f.backend, async (submit) => {
+      const response = await submit(linha, await signedHeaders(JSON.stringify(linha)));
+      assertEquals(response.status, 400, target_entity);
+      const corpo = await response.json();
+      assertEquals(corpo.error, "Campos recusados");
+      assertEquals([...corpo.campos].sort(), [...campos].sort());
+      assertEquals(f.written.length, 0);
+      assertEquals(f.dlq.length, 0);
+      assertEquals(f.nonces.length, 0);
+      assertEquals(f.rpcs.includes("increment_webhook_quota"), false);
+      assertEquals(f.logs.length, 1);
+      assertEquals(f.logs[0].http_status, 400);
+      assertEquals(f.unexpected, []);
+    });
+  }
+});
+
 Deno.test("incoming-webhook rejeita replay da mesma chave de idempotência com 409 sem gravar", async () => {
   const f = fixture({ duplicateNonce: true });
   await withHandler("incoming-webhook", f.backend, async (submit) => {

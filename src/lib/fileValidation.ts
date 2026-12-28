@@ -143,3 +143,29 @@ export async function validateFileUpload(
 
   return { valid: true };
 }
+
+export const MIDIA_AUDIO = {
+  prefixo: 'audio/',
+  // Há sistema que informa .ogg como video/ogg ou não informa tipo nenhum: a extensão também vale.
+  extensoes: ['ogg', 'oga', 'opus', 'mp3', 'm4a', 'aac', 'amr', 'wav', 'webm', 'flac', '3gp'],
+  maxSizeMB: 50,
+  rotulo: 'áudio',
+};
+
+export const MIDIA_VIDEO = {
+  prefixo: 'video/',
+  extensoes: ['mp4', 'm4v', 'mov', 'webm', 'mkv', 'avi', 'wmv', 'mpg', 'mpeg', 'ogv', '3gp'],
+  // Mesmo teto do bucket fornecedor-gravacoes-pix.
+  maxSizeMB: 500,
+  rotulo: 'vídeo',
+};
+
+/** Tamanho e família de áudio/vídeo, sem conferir assinatura. Devolve o motivo da recusa ou `null`. */
+export function motivoRecusaMidia(file: File, midia: typeof MIDIA_AUDIO): string | null {
+  if (file.size > midia.maxSizeMB * 1024 * 1024) {
+    return `Arquivo muito grande (máximo ${midia.maxSizeMB}MB)`;
+  }
+  const extensao = file.name.split('.').pop()?.toLowerCase() ?? '';
+  if (file.type.startsWith(midia.prefixo) || midia.extensoes.includes(extensao)) return null;
+  return `Escolha um arquivo de ${midia.rotulo}.`;
+}

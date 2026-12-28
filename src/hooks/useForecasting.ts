@@ -1,6 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { z } from 'zod';
+import { invokeEdge } from '@/lib/invokeEdge';
 import { useAuth } from './useAuth';
 import { parseApiError, parseAiError } from '@/lib/errorMessages';
 import { logger } from '@/lib/logger';
@@ -304,13 +306,19 @@ export function useForecastSummary(periodId: string | undefined) {
   return { commit, bestCase, pipeline, weighted, quota, attainment, gap, period, deals: f, atRisk: f.filter(x => x.health_score < 40) };
 }
 
+const narrativaSchema = z.object({
+  narrative: z.string(),
+  commit: z.number(),
+  best_case: z.number(),
+  quota: z.number(),
+  at_risk_count: z.number(),
+});
+
 export function useForecastNarrative() {
   return useMutation({
     mutationFn: async (periodId: string) => {
       try {
-        const { data, error } = await supabase.functions.invoke("forecast-narrative", { body: { period_id: periodId } });
-        if (error) throw error;
-        return data as { narrative: string; commit: number; best_case: number; quota: number; at_risk_count: number };
+        return await invokeEdge("forecast-narrative", { period_id: periodId }, narrativaSchema);
       } catch (e) {
         // IA_I-109: a narrativa e gerada pela IA; 402/429/503 ganham aviso proprio.
         throw new Error(parseAiError(e), { cause: e });

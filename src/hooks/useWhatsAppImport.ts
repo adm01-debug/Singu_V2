@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { parseApiError } from '@/lib/errorMessages';
 import { assinarUrls, urlCurta } from '@/lib/storageUrls';
+import { MIDIA_AUDIO, motivoRecusaMidia } from '@/lib/fileValidation';
 import { z } from 'zod';
 
 export type WhatsAppMessageType = 'text' | 'audio' | 'image' | 'video' | 'document' | 'sticker';
@@ -70,6 +71,8 @@ export function useImportWhatsAppMessages() {
 }
 
 export async function uploadWhatsAppAudio(file: File, userId: string): Promise<string> {
+  const recusa = motivoRecusaMidia(file, MIDIA_AUDIO);
+  if (recusa) throw new Error(recusa);
   const ext = file.name.split('.').pop() || 'ogg';
   const path = `${userId}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from('whatsapp-audio').upload(path, file, {

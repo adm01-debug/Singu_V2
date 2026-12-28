@@ -49,6 +49,16 @@ As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SEC
 | `ic_fila_listar(boolean)` | Só IC, gestor e admin |
 | `fn_eh_gestor_ou_admin()` | Helper: booleano sobre o papel do próprio chamador |
 
+### Fila de revisão dos casos duvidosos — atualização de 2026-12-25
+
+A migration `20261231121500` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`). As
+leituras `revisao_fila_listar(text, text, integer, integer)` e `revisao_fila_contagem()` são `SECURITY
+INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
+
+| Assinatura | Validação |
+|---|---|
+| `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
+
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
 A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem
