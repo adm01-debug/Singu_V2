@@ -19,7 +19,7 @@ fi
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TESTS="$ROOT/tests/rls"
 node --test "$TESTS/prepare-sql.node-test.mjs"
-WORK="/tmp/gate224"; rm -rf "$WORK"; mkdir -p "$WORK"
+WORK="$(mktemp -d)"
 
 PSQL=(psql -X -q -v ON_ERROR_STOP=1
   -v "user_a=${RLS_USER_A}" -v "user_b=${RLS_USER_B}" -v "user_admin=${RLS_USER_ADMIN}")
@@ -83,7 +83,7 @@ done
   for _ in $(seq 1 90); do echo "SELECT pg_sleep(30);"; done
 } | psql -X -q -At > "$WORK/gate-lock.log" 2>&1 &
 GATE_LOCK_PID=$!
-cleanup() { kill "$GATE_LOCK_PID" 2>/dev/null || true; [ -n "${GATE_KEEP_WORK:-}" ] || rm -rf "$WORK"; }
+cleanup() { kill "$GATE_LOCK_PID" 2>/dev/null || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 for _ in $(seq 1 300); do
   grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null && break
