@@ -28,7 +28,7 @@ STABLE
 SET search_path TO 'public', 'pg_temp'
 AS $fn$ SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = auth.uid()) $fn$;
 
--- Contato que esta pessoa pode editar: dela, da carteira, recebido com permissão de editar, ou da gestão. A leitura já é a da RLS.
+-- Contato que esta pessoa pode editar: dela, da carteira, recebido do dono atual com permissão de editar, ou da gestão. A leitura já é a da RLS.
 CREATE OR REPLACE FUNCTION public.fn_contato_editavel(p_contact_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -37,7 +37,7 @@ SET search_path TO 'public', 'pg_temp'
 AS $fn$
   SELECT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL
     AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_gestao_com_segundo_fator()
-         OR EXISTS (SELECT 1 FROM public.user_contacts_link l WHERE l.contact_id = c.id AND l.user_id = auth.uid() AND l.permission IN ('edit', 'admin'))))
+         OR EXISTS (SELECT 1 FROM public.user_contacts_link l WHERE l.contact_id = c.id AND l.user_id = auth.uid() AND l.shared_by = c.user_id AND l.permission IN ('edit', 'admin'))))
 $fn$;
 
 DO $acl$
