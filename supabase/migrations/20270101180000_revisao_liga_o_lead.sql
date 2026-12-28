@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS public.lead_vinculo_revisao (
   valor_anterior uuid,
   valor_novo uuid,
   contato_criado boolean NOT NULL DEFAULT false,
+  como_nasceu jsonb,  -- retrato do contato que o caso criou: se mudar, alguém já o usa
   motivo text,
   feito_por uuid,
   feito_em timestamptz NOT NULL DEFAULT now(),
@@ -145,6 +146,30 @@ BEGIN
 END;
 $fn$;
 
+-- Retrato de um contato: quantas linhas de cada tabela apontam para ele, com quem está compartilhado e a impressão digital do
+-- cadastro. Dois retratos iguais = ninguém usou nem mexeu. Do lead do caso entra só a situação: se virou negócio, o contato está em
+-- uso. A pontuação dele muda sozinha e não conta.
+CREATE OR REPLACE FUNCTION public.fn_contato_retrato(p_contact_id uuid, p_lead_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+DECLARE
+  r record;
+  n bigint;
+  v_usos jsonb := '{}';
+BEGIN
+  FOR r IN SELECT x.tabela, x.coluna, x.tipo, x.filtro FROM public.fn_contato_referencias() x WHERE (x.tabela, x.coluna) <> ('leads', 'contact_id')
+            UNION ALL SELECT 'user_contacts_link', 'contact_id', 'uuid', 'true' LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE %I = $1::text::%s AND %s', r.tabela, r.coluna, r.tipo, r.filtro) INTO n USING p_contact_id;
+    IF n > 0 THEN v_usos := v_usos || jsonb_build_object(r.tabela || '.' || r.coluna, n); END IF;
+  END LOOP;
+  RETURN jsonb_build_object('usos', v_usos, 'cadastro', (SELECT md5((to_jsonb(p) - 'updated_at')::text) FROM public.contacts p WHERE p.id = p_contact_id),
+    'lead', (SELECT jsonb_build_array(l.status, l.data_conversao, l.convertido_para_deal_id) FROM public.leads l WHERE l.id = p_lead_id));
+END;
+$fn$;
+
 -- Grava a ligação de um caso. Sem escolha, segue a proposta do caso, quando há uma. Só é chamada por quem já conferiu o papel.
 CREATE OR REPLACE FUNCTION public.fn_lead_vinculo_aplicar(p_caso_id uuid, p_escolha uuid, p_motivo text)
 RETURNS void
@@ -203,8 +228,13 @@ BEGIN
     END IF;
   END IF;
 
-  IF NOT ((c.campo = 'contact_id' AND EXISTS (SELECT 1 FROM public.contacts x WHERE x.id = v_novo AND x.deleted_at IS NULL))
-       OR (c.campo = 'company_id' AND EXISTS (SELECT 1 FROM public.companies x WHERE x.id = v_novo AND x.deleted_at IS NULL))) THEN
+  -- Trava o escolhido: quem estiver arquivando ao mesmo tempo espera, ou chegou antes e o caso é recusado.
+  IF c.campo = 'contact_id' THEN
+    PERFORM 1 FROM public.contacts x WHERE x.id = v_novo AND x.deleted_at IS NULL FOR SHARE;
+  ELSE
+    PERFORM 1 FROM public.companies x WHERE x.id = v_novo AND x.deleted_at IS NULL FOR SHARE;
+  END IF;
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'O cadastro escolhido não existe ou foi arquivado' USING ERRCODE = '55000';
   END IF;
   IF c.campo = 'contact_id' THEN
@@ -212,8 +242,8 @@ BEGIN
   ELSE
     UPDATE public.leads SET company_id = v_novo WHERE id = l.id AND company_id IS DISTINCT FROM v_novo;
   END IF;
-  INSERT INTO public.lead_vinculo_revisao (caso_id, acao, lead_id, campo, valor_anterior, valor_novo, contato_criado, motivo, feito_por)
-  VALUES (p_caso_id, 'ligou', l.id, c.campo, v_antes, v_novo, v_criado, nullif(btrim(coalesce(p_motivo, '')), ''), auth.uid());
+  INSERT INTO public.lead_vinculo_revisao (caso_id, acao, lead_id, campo, valor_anterior, valor_novo, contato_criado, como_nasceu, motivo, feito_por)
+  VALUES (p_caso_id, 'ligou', l.id, c.campo, v_antes, v_novo, v_criado, CASE WHEN v_criado THEN public.fn_contato_retrato(v_novo, l.id) END, nullif(btrim(coalesce(p_motivo, '')), ''), auth.uid());
 END;
 $fn$;
 
@@ -303,12 +333,19 @@ AS $fn$
 DECLARE
   v public.lead_vinculo_revisao;
   v_linhas integer;
+  v_intocado boolean := false;
   v_arquivado boolean := false;
 BEGIN
   PERFORM public.fn_revisao_lead_abrir(p_caso_id);
+  -- A mesma trava de quem liga: ninguém passa a usar o contato entre a conferência e o arquivamento.
+  PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos'));
   SELECT * INTO v FROM public.lead_vinculo_revisao x WHERE x.caso_id = p_caso_id AND x.acao = 'ligou' AND x.desfeito_em IS NULL FOR UPDATE;
   IF v.id IS NULL THEN
     RAISE EXCEPTION 'Não há ligação para desfazer neste caso' USING ERRCODE = '55000';
+  END IF;
+  IF v.contato_criado THEN
+    PERFORM 1 FROM public.contacts p WHERE p.id = v.valor_novo AND p.deleted_at IS NULL FOR UPDATE;
+    v_intocado := FOUND AND public.fn_contato_retrato(v.valor_novo, v.lead_id) = v.como_nasceu;
   END IF;
   -- Só devolve se o lead ainda está como o caso deixou: mudança posterior de alguém não é atropelada.
   IF v.campo = 'contact_id' THEN
@@ -317,12 +354,10 @@ BEGIN
     UPDATE public.leads SET company_id = v.valor_anterior WHERE id = v.lead_id AND company_id = v.valor_novo;
   END IF;
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
-  -- O contato que o caso criou sai junto, se ninguém começou a usá-lo.
-  IF v.contato_criado THEN
+  -- O contato que o caso criou sai junto, se está como nasceu e nenhum outro lead aponta para ele. Usado ou mexido, fica.
+  IF v_intocado THEN
     UPDATE public.contacts p SET deleted_at = now() WHERE p.id = v.valor_novo AND p.deleted_at IS NULL
-       AND NOT EXISTS (SELECT 1 FROM public.leads l WHERE l.contact_id = p.id)
-       AND NOT EXISTS (SELECT 1 FROM public.interactions i WHERE i.contact_id = p.id)
-       AND NOT EXISTS (SELECT 1 FROM public.contact_phones t WHERE t.contact_id = p.id);
+       AND NOT EXISTS (SELECT 1 FROM public.leads l WHERE l.contact_id = p.id);
     v_arquivado := FOUND;
   END IF;
   UPDATE public.lead_vinculo_revisao SET desfeito_em = now(), desfeito_por = auth.uid() WHERE id = v.id;
@@ -370,7 +405,7 @@ DO $acl$
 DECLARE
   f text;
 BEGIN
-  FOREACH f IN ARRAY ARRAY['fn_lead_do_caso(uuid)', 'fn_lead_vinculo_aplicar(uuid, uuid, text)', 'fn_fila_revisao_ligar_lead()', 'fn_revisao_lead_abrir(uuid)',
+  FOREACH f IN ARRAY ARRAY['fn_lead_do_caso(uuid)', 'fn_contato_retrato(uuid, uuid)', 'fn_lead_vinculo_aplicar(uuid, uuid, text)', 'fn_fila_revisao_ligar_lead()', 'fn_revisao_lead_abrir(uuid)',
     'revisao_lead_candidatos(uuid)', 'revisao_lead_vincular(uuid, uuid, text)', 'revisao_lead_nenhum(uuid, text)', 'revisao_lead_desfazer(uuid)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);
@@ -386,5 +421,5 @@ RESET lock_timeout;
 -- DROP TRIGGER IF EXISTS trg_fila_revisao_ligar_lead ON public.fila_revisao;
 -- DROP FUNCTION IF EXISTS public.fn_fila_revisao_ligar_lead(), public.revisao_lead_vincular(uuid, uuid, text), public.revisao_lead_nenhum(uuid, text),
 --   public.revisao_lead_desfazer(uuid), public.revisao_lead_candidatos(uuid), public.fn_lead_vinculo_aplicar(uuid, uuid, text),
---   public.fn_revisao_lead_abrir(uuid), public.fn_lead_do_caso(uuid);
+--   public.fn_revisao_lead_abrir(uuid), public.fn_contato_retrato(uuid, uuid), public.fn_lead_do_caso(uuid);
 -- (fila_revisao_guarda e revisao_fila_listar: recriar a partir da 20261231121500.)
