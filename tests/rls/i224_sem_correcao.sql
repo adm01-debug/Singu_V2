@@ -21,6 +21,8 @@ BEGIN
   END IF;
 
   SELECT coalesce(max(id), 0) + 1 INTO v_bi FROM public.users;
+  INSERT INTO public.users (id, name, email, is_vendedor)
+  VALUES (v_bi, '224 Vendedor Negativo', 'vendedor.neg.224@teste.invalid', true);
   SELECT p.id INTO v_vend FROM public.profiles p
    WHERE EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id)
    ORDER BY p.id LIMIT 1;
@@ -39,9 +41,7 @@ BEGIN
   END IF;
 
   PERFORM public.upsert_company_from_champion(
-    jsonb_build_object('nome', v_nome, 'contato_nome', 'Ana',
-                       'contato_sobrenome', 'Neg',
-                       'contato_email', 'ana.neg@teste.invalid'));
+    v_nome, 'Ana Neg', 'ana.neg@teste.invalid');
 
   IF EXISTS (SELECT 1 FROM public.contacts c JOIN public.companies e ON e.id = c.company_id
               WHERE e.nome_crm = v_nome AND coalesce(c.full_name, '') <> '') THEN
