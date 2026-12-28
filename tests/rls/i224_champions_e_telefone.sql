@@ -131,13 +131,12 @@ BEGIN
     json_build_object('sub', v_vend::text, 'role', 'authenticated')::text, true);
   PERFORM set_config('role', 'authenticated', true);
 
-  RAISE NOTICE 'diag uid=% app=% carteira=%', auth.uid(), public.fn_usuario_app_id(),
-    (SELECT count(*) FROM public.fn_carteira_minhas_empresas() x WHERE x = v_emp);
   IF NOT (v_emp IN (SELECT public.fn_carteira_minhas_empresas())) THEN
     RAISE EXCEPTION 'Caso 3: a carteira do vendedor nao enxerga a empresa';
   END IF;
 
-  UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = v_fone;
+  UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = v_fone
+  ;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Caso 3: vendedor da carteira nao alcancou o telefone (RLS)';
   END IF;
@@ -154,41 +153,57 @@ $telefone$;
 
 -- ------------------------------------- (3) quem nao e da carteira e barrado
 DO $intruso$
+-- O telefone do caso 3 pertence a um contato do proprio intruso (forcado de
+-- proposito). Ser dono e uma das vias legitimas do guard, entao o Caso 4 monta
+-- um cenario proprio: contato do VENDEDOR, intruso sem carteira e sem posse.
 DECLARE
-  v_intr uuid := current_setting('t224.intruso')::uuid;
-  v_fone uuid;
-  v_barrado boolean := false;
+  v_intr    uuid := current_setting('t224.intruso')::uuid;
+  v_vend    uuid := current_setting('t224.vendedor')::uuid;
+  v_suf     text := floor(random() * 1e9)::bigint::text;
+  v_emp     uuid;
+  v_contato uuid;
+  v_fone    uuid;
+  v_qtd     int;
+  v_erro    text;
+  v_marcou  boolean;
 BEGIN
-  SELECT cp.id INTO v_fone
-    FROM public.contact_phones cp
-    JOIN public.contacts c ON c.id = cp.contact_id
-    JOIN public.companies e ON e.id = c.company_id
-   WHERE e.id = (SELECT id FROM public.companies
-                  WHERE nome_crm LIKE 'Empresa Carteira 224 %'
-                  ORDER BY created_at DESC LIMIT 1)
-   ORDER BY cp.created_at DESC LIMIT 1;
-  IF v_fone IS NULL THEN
-    RAISE EXCEPTION 'Caso 4: telefone do caso 3 nao encontrado';
-  END IF;
+  SET LOCAL session_replication_role = 'replica';
+  INSERT INTO public.companies (nome_crm, is_customer)
+  VALUES ('Empresa Intruso 224 ' || v_suf, true) RETURNING id INTO v_emp;
+  INSERT INTO public.contacts (user_id, company_id, first_name, last_name)
+  VALUES (v_vend, v_emp, 'Maria', 'Dona') RETURNING id INTO v_contato;
+  INSERT INTO public.contact_phones (contact_id, phone_type, numero, numero_normalizado)
+  VALUES (v_contato, 'celular_corporativo', '11977770002', '+5511977770002')
+  RETURNING id INTO v_fone;
+  SET LOCAL session_replication_role = 'origin';
 
   PERFORM set_config('request.jwt.claims',
     json_build_object('sub', v_intr::text, 'role', 'authenticated')::text, true);
-  PERFORM set_config('request.jwt.claim.sub', v_intr::text, true);
   PERFORM set_config('role', 'authenticated', true);
-  RAISE NOTICE 'diag4 uid=% app=%', auth.uid(), public.fn_usuario_app_id();
+
+  v_qtd := NULL;
   BEGIN
-    UPDATE public.contact_phones SET numero_da_empresa = false WHERE id = v_fone;
-    RAISE NOTICE 'diag4 afetadas=%', (SELECT count(*) FROM public.contact_phones WHERE id = v_fone);
+    UPDATE public.contact_phones SET numero_da_empresa = true WHERE id = v_fone;
+    GET DIAGNOSTICS v_qtd = ROW_COUNT;
   EXCEPTION WHEN insufficient_privilege THEN
-    v_barrado := true;
+    v_erro := '42501';
   END;
   RESET ROLE;
   PERFORM set_config('role', 'none', true);
 
-  IF NOT v_barrado THEN
-    RAISE EXCEPTION 'Caso 4: terceiro sem carteira NAO foi barrado';
+  IF v_qtd IS NULL THEN
+    RAISE EXCEPTION 'Caso 4: UPDATE estourou erro inesperado: %', v_erro;
   END IF;
-  RAISE NOTICE 'Caso 4 OK: terceiro sem carteira barrado (42501)';
+  -- A RLS ja esconde a linha de quem nao e dono, entao o barramento esperado
+  -- aqui e 0 linhas afetadas, nao o erro 42501 do guard.
+  IF v_qtd <> 0 THEN
+    RAISE EXCEPTION 'Caso 4: terceiro sem carteira marcou o telefone alheio (% linha(s))', v_qtd;
+  END IF;
+  SELECT numero_da_empresa INTO v_qtd FROM public.contact_phones WHERE id = v_fone;
+  IF coalesce(v_qtd::boolean, false) THEN
+    RAISE EXCEPTION 'Caso 4: numero_da_empresa ficou marcado mesmo sem permissao';
+  END IF;
+  RAISE NOTICE 'Caso 4 OK: terceiro sem carteira nao alterou o telefone do vendedor';
 END
 $intruso$;
 
