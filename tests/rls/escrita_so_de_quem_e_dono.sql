@@ -25,13 +25,13 @@ CREATE FUNCTION pg_temp.faz(p_uid uuid, p_tabela text, p_coluna text, p_id uuid,
 
 DO $prova$
 DECLARE
-  nada uuid := gen_random_uuid(); va uuid := gen_random_uuid(); vb uuid := gen_random_uuid(); g uuid := gen_random_uuid(); adm uuid := gen_random_uuid();
+  nada uuid := gen_random_uuid(); va uuid := gen_random_uuid(); vb uuid := gen_random_uuid(); vc uuid := gen_random_uuid(); g uuid := gen_random_uuid(); adm uuid := gen_random_uuid();
   sp uuid; sa uuid; cli2 uuid; co uuid; ct uuid; neg uuid; cli uuid; tar uuid; conc uuid; id_ uuid; t record;
 BEGIN
-  INSERT INTO auth.users(id, email) SELECT u, u || '@escrita.example.invalid' FROM unnest(ARRAY[nada, va, vb, g, adm]) u;
-  INSERT INTO public.profiles(id, email, is_active) SELECT u, u || '@escrita.example.invalid', true FROM unnest(ARRAY[nada, va, vb, g, adm]) u ON CONFLICT (id) DO UPDATE SET is_active = true;
-  DELETE FROM public.user_roles WHERE user_id IN (nada, va, vb, g, adm);
-  INSERT INTO public.user_roles(user_id, role) VALUES (va, 'salesperson'), (vb, 'salesperson'), (g, 'manager'), (adm, 'admin');
+  INSERT INTO auth.users(id, email) SELECT u, u || '@escrita.example.invalid' FROM unnest(ARRAY[nada, va, vb, vc, g, adm]) u;
+  INSERT INTO public.profiles(id, email, is_active) SELECT u, u || '@escrita.example.invalid', true FROM unnest(ARRAY[nada, va, vb, vc, g, adm]) u ON CONFLICT (id) DO UPDATE SET is_active = true;
+  DELETE FROM public.user_roles WHERE user_id IN (nada, va, vb, vc, g, adm);
+  INSERT INTO public.user_roles(user_id, role) VALUES (va, 'salesperson'), (vb, 'salesperson'), (vc, 'salesperson'), (g, 'manager'), (adm, 'admin');
   INSERT INTO public.salespeople(name, auth_user_id) VALUES ('B', vb) RETURNING id INTO sp;
   INSERT INTO public.salespeople(name, auth_user_id) VALUES ('A', va) RETURNING id INTO sa;
   INSERT INTO public.companies(nome_crm, user_id) VALUES ('Escrita', va) RETURNING id INTO co;
@@ -107,6 +107,14 @@ BEGIN
   PERFORM pg_temp.confere('relatório, recebeu para ver', pg_temp.faz(vb, 'contact_report_overrides', 'insights_data', (SELECT o.id FROM public.contact_report_overrides o WHERE o.contact_id = ct)), '1/0/nega');
   UPDATE public.user_contacts_link SET permission = 'edit' WHERE contact_id = ct AND user_id = vb;
   PERFORM pg_temp.confere('relatório, recebeu para editar', pg_temp.faz(vb, 'contact_report_overrides', 'insights_data', (SELECT o.id FROM public.contact_report_overrides o WHERE o.contact_id = ct)), '1/1/nega');
+  -- o contato passou a C: o que A compartilhou não vale mais; vale o que C compartilhar (20261231144000)
+  UPDATE public.contacts SET user_id = vc WHERE id = ct;
+  PERFORM pg_temp.confere('relatório, recebeu do dono anterior', pg_temp.faz(vb, 'contact_report_overrides', 'insights_data', (SELECT o.id FROM public.contact_report_overrides o WHERE o.contact_id = ct)), '0/0/nega');
+  INSERT INTO public.user_contacts_link(user_id, contact_id, shared_by, permission) VALUES (vb, ct, vc, 'view');
+  PERFORM pg_temp.confere('relatório, editar do dono anterior e ver do atual', pg_temp.faz(vb, 'contact_report_overrides', 'insights_data', (SELECT o.id FROM public.contact_report_overrides o WHERE o.contact_id = ct)), '1/0/nega');
+  PERFORM pg_temp.confere('inatividade, editar do dono anterior e ver do atual', pg_temp.faz(vb, 'inactivity_alerts', 'status', id_), '1/0/nega');
+  UPDATE public.user_contacts_link SET permission = 'edit' WHERE contact_id = ct AND user_id = vb AND shared_by = vc;
+  PERFORM pg_temp.confere('relatório, recebeu do dono atual para editar', pg_temp.faz(vb, 'contact_report_overrides', 'insights_data', (SELECT o.id FROM public.contact_report_overrides o WHERE o.contact_id = ct)), '1/1/nega');
   INSERT INTO public.duplicate_candidates(entity_type, entity_1_id, entity_2_id) VALUES ('company', co, gen_random_uuid()) RETURNING id INTO id_;
   PERFORM pg_temp.confere('duplicado, vendedor', pg_temp.faz(va, 'duplicate_candidates', 'status', id_), '0/0/nega');
   PERFORM pg_temp.confere('duplicado, gestor', pg_temp.faz(g, 'duplicate_candidates', 'status', id_), '1/1/nega');
