@@ -106,10 +106,13 @@ DECLARE
 BEGIN
   SELECT bitrix_user_id INTO v_vend_app FROM public.profiles WHERE id = v_vend;
   -- O contato pertence ao intruso; o vendedor so alcanca pela carteira.
+  -- customers tem policy so para admin: a montagem da carteira e cenario de
+  -- teste, entao roda em replica (igual a um seed), e volta antes de medir.
   INSERT INTO public.companies (nome_crm, is_customer)
   VALUES ('Empresa Carteira 224 ' || v_suf, true)
   RETURNING id INTO v_emp;
 
+  SET LOCAL session_replication_role = 'replica';
   INSERT INTO public.contacts (user_id, company_id, first_name, last_name)
   VALUES (v_intr, v_emp, 'Joao', 'Carteira') RETURNING id INTO v_contato;
 
@@ -118,6 +121,7 @@ BEGIN
 
   INSERT INTO public.customers (company_id, vendedor_id)
   VALUES (v_emp, v_vend_app);
+  SET LOCAL session_replication_role = 'origin';
 
   -- identidade do VENDEDOR
   PERFORM set_config('request.jwt.claims',
