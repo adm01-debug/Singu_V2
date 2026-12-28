@@ -55,8 +55,7 @@ SET search_path = ''
 AS $body$
 BEGIN
   RETURN jsonb_strip_nulls(jsonb_build_object(
-    'cnpj', CASE WHEN regexp_replace((p_row).cnpj, '\D', '', 'g') = '' THEN NULL
-        ELSE regexp_replace((p_row).cnpj, '\D', '', 'g') END,
+    'cnpj', nullif(regexp_replace((p_row).cnpj, '\D', '', 'g'), ''),
     'cnpj_base', (p_row).cnpj_base,
     'razao_social', (p_row).razao_social,
     'nome_fantasia', (p_row).nome_fantasia,
@@ -82,7 +81,7 @@ BEGIN
     'atualizada_em', (p_row).updated_at,
     'removida_em', (p_row).deleted_at,
     'versao_registro', (p_row).version
-  );
+  ));
 END
 $body$;
 COMMENT ON FUNCTION public.fn_evento_empresa_dados(public.companies) IS
@@ -113,7 +112,7 @@ BEGIN
     'atualizado_em', (p_row).updated_at,
     'removido_em', (p_row).deleted_at,
     'versao_registro', (p_row).version
-  );
+  ));
 END
 $body$;
 COMMENT ON FUNCTION public.fn_evento_contato_dados(public.contacts) IS
