@@ -1,5 +1,6 @@
 import { assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { assertAccessAllowed } from "./auth.ts";
+import { assertAccessAllowed, requireCronSecretOrAuth, withAuth } from "./auth.ts";
+import { withHandler } from "./edge-test-harness.ts";
 
 // SEGU-063: a politica de IP/pais tem que valer no servidor, nao so no
 // validate-access chamado pelo navegador. Estes casos cobrem a decisao pura
@@ -18,6 +19,8 @@ const comAmbiente = (_nome: string, corpo: () => Promise<unknown>) =>
     };
     definir("SUPABASE_URL", "https://exemplo.supabase.co");
     definir("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
+    definir("SUPABASE_ANON_KEY", "anon-de-teste");
+    definir("CRON_SECRET", "cron-de-teste");
     try {
       await corpo();
     } finally {
@@ -89,3 +92,60 @@ Deno.test("IP dentro da lista passa mesmo com a restricao ligada", comAmbiente("
     assertEquals(await assertAccessAllowed("usuario-ip-liberado", request({ "x-forwarded-for": "198.51.100.7" })), null);
   } finally { servidor.restaurar(); }
 }));
+
+/** Sessao valida do usuario `id`, com restricao por IP e a lista informada. */
+const contaRestrita = (id: string, lista: string[]) => (url: string) => {
+  if (url.includes("/auth/v1/user")) return { id, aud: "authenticated", role: "authenticated" };
+  if (url.includes("ip_whitelist")) return lista.map((ip_address) => ({ ip_address }));
+  return [{ enable_ip_restriction: true, enable_geo_blocking: false }];
+};
+
+const comSessao = (ip: string) => request({ Authorization: "Bearer sessao", "x-forwarded-for": ip });
+
+Deno.test("withAuth recusa com 403 fora da lista e devolve o usuario dentro dela", comAmbiente("withAuth", async () => {
+  const servidor = comServidor({ rest: contaRestrita("usuario-with-auth", ["198.51.100.7"]) });
+  try {
+    const negado = await withAuth(comSessao("203.0.113.9"));
+    if (typeof negado === "string") throw new Error("withAuth deixou passar IP bloqueado");
+    assertEquals(negado.status, 403);
+    assertEquals((await negado.json()).code, "ACCESS_BLOCKED");
+    assertEquals(await withAuth(comSessao("198.51.100.7")), "usuario-with-auth");
+  } finally { servidor.restaurar(); }
+}));
+
+Deno.test("requireCronSecretOrAuth repassa o 403 ao JWT e nao aplica a politica ao cron", comAmbiente("cron ou jwt", async () => {
+  const servidor = comServidor({ rest: contaRestrita("usuario-cron-ou-jwt", ["198.51.100.7"]) });
+  try {
+    const negado = await requireCronSecretOrAuth(comSessao("203.0.113.9"));
+    if (!(negado instanceof Response)) throw new Error("JWT fora da lista passou");
+    assertEquals(negado.status, 403);
+    await negado.body?.cancel();
+    const antes = servidor.chamadas.length;
+    assertEquals(await requireCronSecretOrAuth(request({ "x-cron-secret": "cron-de-teste" })), { ok: true });
+    assertEquals(servidor.chamadas.length, antes);
+  } finally { servidor.restaurar(); }
+}));
+
+Deno.test("IPv6 liberado passa mesmo chegando em minusculas", comAmbiente("ipv6", async () => {
+  const servidor = comServidor({ rest: contaRestrita("usuario-ipv6", ["2001:db8::abcd"]) });
+  try {
+    assertEquals(await assertAccessAllowed("usuario-ipv6", request({ "x-forwarded-for": "2001:db8::abcd" })), null);
+  } finally { servidor.restaurar(); }
+}));
+
+Deno.test("validate-access devolve o veredito (200) em vez de 403, para o navegador encerrar a sessao", async () => {
+  await withHandler("validate-access", (req) => {
+    const caminho = new URL(req.url).pathname;
+    if (caminho === "/rest/v1/ip_whitelist") return Response.json([{ ip_address: "198.51.100.7" }]);
+    if (caminho === "/rest/v1/access_security_settings") {
+      const linha = { enable_ip_restriction: true, enable_geo_blocking: false };
+      return Response.json(req.headers.get("accept")?.includes("object") ? linha : [linha]);
+    }
+    return Response.json([], { status: req.method === "GET" ? 200 : 201 });
+  }, async (submit) => {
+    const resposta = await submit({}, { Authorization: "Bearer sessao", "x-forwarded-for": "203.0.113.9" });
+    assertEquals(resposta.status, 200);
+    const corpo = await resposta.json();
+    assertEquals([corpo.allowed, corpo.reason], [false, "ip_blocked"]);
+  });
+});

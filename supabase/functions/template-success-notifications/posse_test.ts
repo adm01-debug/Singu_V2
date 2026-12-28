@@ -18,6 +18,8 @@ const OUTRO_USUARIO = "22222222-2222-4222-8222-222222222222";
 function backend(consultas: string[]) {
   return (req: Request) => {
     const url = new URL(req.url);
+    // Politica de IP/pais (SEGU-063), consultada pela withAuth: nao e leitura do handler.
+    if (url.pathname === "/rest/v1/access_security_settings") return Response.json([]);
     consultas.push(`${url.pathname}${url.search}`);
     return Response.json([]);
   };

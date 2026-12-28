@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports -- caso anterior a fronteira components/pages
 import { RuleFormDialog } from '@/pages/automacoes/RuleFormDialog';
 import { TRIGGER_OPTIONS, type CreateRuleData } from '@/hooks/useAutomationRules';
 import { useCriarRegraV2, useRegrasAutomacao } from '@/hooks/useCadenciasAutomacoes';

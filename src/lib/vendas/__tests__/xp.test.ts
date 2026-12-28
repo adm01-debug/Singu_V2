@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CANAIS, DESEMPENHO_MIGRATION, META_MAXIMA, NIVEL_MAXIMO, XP_POR_CANAL,
+  CANAIS, META_MAXIMA, NIVEL_MAXIMO, XP_POR_CANAL,
   canaisEmFalta, descreverErroDesempenho, diasNoEstagio, faltaProximoNivel, limiarDoNivel,
   nivelDoXp, percentualDaMeta, progressoDoNivel, validarMetas, validarMotivoDesfecho,
   validarPergunta, validarPreferencias, xpPotencialDoDia, type Canal,
@@ -124,9 +124,12 @@ describe('dias no estágio', () => {
 });
 
 describe('mensagem de erro', () => {
-  it('nomeia a migration quando a RPC ainda não existe', () => {
-    expect(descreverErroDesempenho({ code: 'PGRST202' })).toContain(DESEMPENHO_MIGRATION);
-    expect(descreverErroDesempenho({ code: '42P01' })).toContain('_dormant');
+  it('avisa que o módulo não foi ativado, sem número de migration nem nome de schema', () => {
+    for (const code of ['PGRST202', '42883', '42P01']) {
+      const texto = descreverErroDesempenho({ code });
+      expect(texto).toContain('não foi ativado');
+      expect(texto).not.toMatch(/migration|_dormant|\d{14}/);
+    }
   });
 
   it('traduz falta de vínculo e valor fora de faixa', () => {

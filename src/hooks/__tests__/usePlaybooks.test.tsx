@@ -234,14 +234,15 @@ describe('useDeletePlaybook', () => {
 
 describe('useGeneratePlaybook', () => {
   it('gera playbook por IA', async () => {
-    state.invocar.mockResolvedValue({ data: playbook(), error: null });
+    // Formato real da function: a linha salva vem em `playbook`, e é o id dela que abre a tela.
+    state.invocar.mockResolvedValue({ data: { playbook: playbook(), generated: {} }, error: null });
     const { result } = renderHook(() => useGeneratePlaybook(), { wrapper: envolver() });
     const gerado = await (async () => {
       let saida: unknown;
       await act(async () => { saida = await result.current.mutateAsync({ scenario: 'discovery', prompt: 'SaaS B2B' }); });
       return saida;
     })();
-    expect(gerado).toEqual(expect.objectContaining({ name: 'Objeção de preço' }));
+    expect(gerado).toEqual(expect.objectContaining({ id: playbookUuid, name: 'Objeção de preço' }));
     expect(state.invocar).toHaveBeenCalledWith('playbook-generator', { body: { scenario: 'discovery', prompt: 'SaaS B2B' } });
     expect(state.sucesso).toHaveBeenCalledWith('Playbook gerado por IA');
   });
@@ -268,6 +269,12 @@ describe('useRecommendPlaybooks', () => {
     await act(async () => { saida = await result.current.mutateAsync({ contact_id: contatoUuid }) as { recommendations: unknown[] }; });
     expect(saida?.recommendations).toHaveLength(1);
     expect(state.invocar).toHaveBeenCalledWith('playbook-recommender', { body: { contact_id: contatoUuid } });
+  });
+
+  it('avisa quando a resposta vem fora do formato', async () => {
+    state.invocar.mockResolvedValue({ data: { context: {} }, error: null });
+    const { result } = renderHook(() => useRecommendPlaybooks(), { wrapper: envolver() });
+    await expect(result.current.mutateAsync({})).rejects.toThrow('resposta inesperada');
   });
 
   it('avisa erro de recomendação', async () => {

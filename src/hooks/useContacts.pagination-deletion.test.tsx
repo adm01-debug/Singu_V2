@@ -20,28 +20,28 @@ describe('Paginação após excluir o último contato', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('não pede a página que deixou de existir após exclusão confirmada e refetch', async () => {
-    const firstPage = Array.from({ length: 50 }, (_, i) => contact(`contato-${i}`));
+    const firstPage = Array.from({ length: 500 }, (_, i) => contact(`contato-${i}`));
     vi.mocked(queryExternalData)
-      .mockResolvedValueOnce({ data: firstPage, count: 51, error: null })
+      .mockResolvedValueOnce({ data: firstPage, count: 501, error: null })
       .mockResolvedValueOnce({ data: [contact('ultimo')], count: null, error: null })
-      .mockResolvedValueOnce({ data: firstPage, count: 50, error: null });
+      .mockResolvedValueOnce({ data: firstPage, count: 500, error: null });
     vi.mocked(deleteExternalData).mockResolvedValue({ success: true, error: null });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
     const { result } = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(50));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(500));
     await act(async () => result.current.loadMore());
-    await waitFor(() => expect(result.current.contacts).toHaveLength(51));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(501));
 
     await act(async () => expect(await result.current.deleteContact('ultimo')).toBe(true));
-    await waitFor(() => expect(result.current.contacts).toHaveLength(50));
-    expect(result.current.totalCount).toBe(50);
+    await waitFor(() => expect(result.current.contacts).toHaveLength(500));
+    expect(result.current.totalCount).toBe(500);
     expect(result.current.hasMore).toBe(false);
     await act(async () => result.current.fetchContacts());
     expect(result.current.error).toBeNull();
     expect(queryExternalData).toHaveBeenCalledTimes(3);
     expect(vi.mocked(queryExternalData).mock.calls.map(([query]) => query.range?.from))
-      .toEqual([0, 50, 0]);
+      .toEqual([0, 500, 0]);
     client.clear();
   });
 });

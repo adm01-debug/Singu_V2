@@ -32,7 +32,9 @@ export function ActiveSessionsDialog() {
         <DialogHeader>
           <DialogTitle>Dispositivos conectados</DialogTitle>
           <DialogDescription>
-            Aparelhos que já acessaram esta conta. Revogue o que não reconhecer e encerre as outras sessões.
+            Aparelhos que já acessaram esta conta. Revogar marca o aparelho e encerra todas as outras sessões
+            (esta continua aberta). Elas caem quando o acesso atual expirar. Quem souber a senha consegue entrar
+            de novo: se não reconhecer o aparelho, troque a senha.
           </DialogDescription>
         </DialogHeader>
 
