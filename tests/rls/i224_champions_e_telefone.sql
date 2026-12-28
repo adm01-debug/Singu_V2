@@ -54,7 +54,9 @@ DECLARE
   v_nome_contato text;
   v_erro text;
 BEGIN
-  PERFORM set_config('role', 'service_role', true);
+  -- As claims precisam sair antes: com elas preenchidas o guard dispara e o
+  -- contato nasceria com o dono errado.
+  PERFORM set_config('request.jwt.claims', '', true);
   v_emp := public.upsert_company_from_champion(
              v_nome, 'Maria Eduarda Souza', 'maria.' || v_suf || '@teste.invalid',
              '11999990001');
@@ -105,12 +107,9 @@ DECLARE
   v_vend_app int;
 BEGIN
   SELECT bitrix_user_id INTO v_vend_app FROM public.profiles WHERE id = v_vend;
-  -- Montagem do cenario roda em replica (equivalente a um seed): criar empresa,
-  -- contato e telefone nao e o que se esta medindo aqui. O modo volta a origin
-  -- ANTES de qualquer SET ROLE, porque "SET LOCAL ROLE" com replica ligado
-  -- derruba a visibilidade das linhas e faz o teste medir a coisa errada.
-  SET LOCAL session_replication_role = 'replica';
-
+  -- Montagem do cenario: criar empresa, contato e telefone nao e o que se esta
+  -- medindo aqui. Nada de session_replication_role: em replica o gatilho
+  -- singu_contacts_full_name_espelho nao roda e full_name fica nulo.
   -- O contato pertence ao intruso; o vendedor so alcanca pela carteira.
   INSERT INTO public.companies (nome_crm, is_customer)
   VALUES ('Empresa Carteira 224 ' || v_suf, true)
@@ -124,7 +123,6 @@ BEGIN
 
   INSERT INTO public.customers (company_id, vendedor_id)
   VALUES (v_emp, v_vend_app);
-  SET LOCAL session_replication_role = 'origin';
 
   -- identidade do VENDEDOR
   PERFORM set_config('request.jwt.claims',
@@ -167,7 +165,6 @@ DECLARE
   v_erro    text;
   v_marcou  boolean;
 BEGIN
-  SET LOCAL session_replication_role = 'replica';
   INSERT INTO public.companies (nome_crm, is_customer)
   VALUES ('Empresa Intruso 224 ' || v_suf, true) RETURNING id INTO v_emp;
   INSERT INTO public.contacts (user_id, company_id, first_name, last_name)
@@ -175,7 +172,6 @@ BEGIN
   INSERT INTO public.contact_phones (contact_id, phone_type, numero, numero_normalizado)
   VALUES (v_contato, 'celular_corporativo', '11977770002', '+5511977770002')
   RETURNING id INTO v_fone;
-  SET LOCAL session_replication_role = 'origin';
 
   PERFORM set_config('request.jwt.claims',
     json_build_object('sub', v_intr::text, 'role', 'authenticated')::text, true);
@@ -199,8 +195,8 @@ BEGIN
   IF v_qtd <> 0 THEN
     RAISE EXCEPTION 'Caso 4: terceiro sem carteira marcou o telefone alheio (% linha(s))', v_qtd;
   END IF;
-  SELECT numero_da_empresa INTO v_qtd FROM public.contact_phones WHERE id = v_fone;
-  IF coalesce(v_qtd::boolean, false) THEN
+  SELECT numero_da_empresa INTO v_marcou FROM public.contact_phones WHERE id = v_fone;
+  IF coalesce(v_marcou, false) THEN
     RAISE EXCEPTION 'Caso 4: numero_da_empresa ficou marcado mesmo sem permissao';
   END IF;
   RAISE NOTICE 'Caso 4 OK: terceiro sem carteira nao alterou o telefone do vendedor';
