@@ -27,8 +27,7 @@ const formatPct = (valor: number | null | undefined) =>
   valor === null || valor === undefined ? '—' : `${valor}%`;
 
 const corDaNota = (nota: number | null | undefined) => {
-  if (nota === null || nota === undefined) return 'secondary' as const;
-  if (nota >= 80) return 'secondary' as const;
+  if (nota === null || nota === undefined || nota >= 80) return 'secondary' as const;
   if (nota >= 60) return 'outline' as const;
   return 'destructive' as const;
 };
