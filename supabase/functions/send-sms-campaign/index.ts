@@ -9,6 +9,7 @@ import {
   type ContatoSms,
 } from "./recipients.ts";
 import { planejarPatches } from "../_shared/upsert-parcial.ts";
+import { bloqueadosParaEnvio } from "../_shared/quem-pode-receber.ts";
 
 
 const TWILIO_GATEWAY = "https://connector-gateway.lovable.dev/twilio";
@@ -103,7 +104,11 @@ Deno.serve(async (req) => {
 
     // EF-7: falha de leitura de contatos precisa abortar, nao virar campanha
     // vazia ou parcial com status "sent".
-    const contacts = await carregarContatosSms(admin, userId);
+    const todos = await carregarContatosSms(admin, userId);
+    // Quem pediu para sair, por qualquer caminho, não entra na campanha. Sem a resposta do banco, a campanha não sai.
+    const bloqueados = await bloqueadosParaEnvio(admin, todos.map((c) => c.id), "sms");
+    const contacts = todos.filter((c) => !bloqueados.has(c.id));
+    if (bloqueados.size > 0) console.log(`send-sms-campaign: ${bloqueados.size} contato(s) fora por pedido de saida`);
 
     const { data: optOuts, error: optOutErr } = await admin
       .from("sms_opt_outs").select("phone").eq("user_id", userId);
