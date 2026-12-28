@@ -4,6 +4,7 @@ import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 import { integrationEnabled } from "../_shared/integration-flags.ts";
+import { bloqueadosParaEnvio } from "../_shared/quem-pode-receber.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -186,6 +187,10 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Quem pediu para sair não recebe: o passo é pulado e a execução segue. Uma falha aqui para a rodada inteira, sem enviar.
+    const semEmail = await bloqueadosParaEnvio(supabase, contactIds, "email");
+    const semWhatsapp = await bloqueadosParaEnvio(supabase, contactIds, "whatsapp");
+
     const now = new Date().toISOString();
 
     // Accumulators for bulk writes after the loop
@@ -366,6 +371,13 @@ Deno.serve(async (req) => {
 
         if (!step) {
           markCompleted(exec);
+          continue;
+        }
+
+        const motivo = step.type === "email" ? semEmail.get(exec.contact_id) : step.type === "whatsapp" ? semWhatsapp.get(exec.contact_id) : undefined;
+        if (motivo) {
+          const contexto = exec.context && typeof exec.context === "object" ? exec.context : {};
+          advance(exec, steps, { ...contexto, passo_nao_enviado: exec.current_step, motivo_nao_enviado: motivo });
           continue;
         }
 
