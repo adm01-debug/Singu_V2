@@ -34,7 +34,7 @@ CREATE FUNCTION pg_temp.caso(p_lead uuid, p_motivo text, p_acao text DEFAULT NUL
 DO $prova$
 DECLARE
   ic uuid := gen_random_uuid(); g uuid := gen_random_uuid(); va uuid := gen_random_uuid(); e1 uuid; e2 uuid; e3 uuid; ana uuid; bia uuid;
-  l1 uuid; l2 uuid; l3 uuid; l4 uuid; l5 uuid; c1 uuid; c2 uuid; c3 uuid; c4 uuid; c5 uuid; novo uuid; r jsonb;
+  l1 uuid; l2 uuid; l3 uuid; l4 uuid; l5 uuid; c1 uuid; c2 uuid; c3 uuid; c4 uuid; c5 uuid; novo uuid; r jsonb; caso_uso record; i integer := 987695010;
 BEGIN
   INSERT INTO auth.users(id, email) SELECT u, u || '@revisa.example.invalid' FROM unnest(ARRAY[ic, g, va]) u;
   INSERT INTO public.profiles(id, email, full_name, is_active) SELECT u, u || '@revisa.example.invalid', n, true FROM (VALUES (ic, 'IC'), (g, 'Gestor'), (va, 'Vendedora')) t(u, n) ON CONFLICT (id) DO UPDATE SET is_active = true, full_name = EXCLUDED.full_name;
@@ -121,6 +121,29 @@ BEGIN
   PERFORM pg_temp.confere('sem dono no lead', pg_temp.como(g, format('SELECT public.revisao_decidir(%L, ''aprovada'')->>''status''', c5)), 'success');
   PERFORM pg_temp.confere('fica com quem aprovou', (SELECT (p.user_id = g)::text FROM public.leads l JOIN public.contacts p ON p.id = l.contact_id WHERE l.id = l5), 'true');
   PERFORM pg_temp.confere('sozinho: arquiva', pg_temp.como(g, format('SELECT public.revisao_lead_desfazer(%L)->>''contato_arquivado''', c5)), 'true');
+
+  -- e só quando está como nasceu: qualquer uso ou mudança depois da criação segura o contato
+  FOR caso_uso IN SELECT * FROM (VALUES
+      ('tarefa', 'INSERT INTO public.tasks(user_id, contact_id, title) VALUES ($2, $1, ''Ligar'')'),
+      ('negócio', 'INSERT INTO public.deals(user_id, contact_id, titulo) VALUES ($2, $1, ''Negócio'')'),
+      ('anotação', 'INSERT INTO public.contact_notes(user_id, contact_id, content) VALUES ($2, $1, ''Anotação'')'),
+      ('telefone', 'INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) SELECT $1, ''20991119999'', ''20991119999'' WHERE $2 IS NOT NULL'),
+      ('segundo e-mail', 'INSERT INTO public.contact_emails(contact_id, email) SELECT $1, ''outro@revisa.example.invalid'' WHERE $2 IS NOT NULL'),
+      ('compartilhado', 'INSERT INTO public.user_contacts_link(user_id, contact_id, shared_by, permission) SELECT p.id, $1, $2, ''view'' FROM public.profiles p WHERE p.full_name = ''IC'' AND p.email LIKE ''%@revisa.example.invalid'''),
+      ('nome mudado', 'UPDATE public.contacts SET first_name = ''Outra'' WHERE id = $1 AND $2 IS NOT NULL'),
+      ('empresa ligada', 'UPDATE public.contacts SET company_id = (SELECT e.id FROM public.companies e WHERE e.nome_crm = ''Quiplotec'' ORDER BY e.created_at DESC LIMIT 1) WHERE id = $1 AND $2 IS NOT NULL'),
+      ('lead convertido', 'UPDATE public.leads SET status = ''convertido'' WHERE contact_id = $1 AND $2 IS NOT NULL'),
+      ('ninguém', NULL)) x(caso, uso) LOOP
+    i := i + 1;
+    l5 := pg_temp.lead(i, 'Elo Teste', format('elo%s@revisa.example.invalid', i), NULL, NULL, va);
+    c5 := pg_temp.caso(l5, 'contato_s_com_e_mail_sem_telefone', 'criar contato');
+    PERFORM pg_temp.confere('aprova: ' || caso_uso.caso, pg_temp.como(g, format('SELECT public.revisao_decidir(%L, ''aprovada'')->>''status''', c5)), 'success');
+    SELECT contact_id INTO novo FROM public.leads WHERE id = l5;
+    IF caso_uso.uso IS NOT NULL THEN EXECUTE caso_uso.uso USING novo, va; END IF;
+    r := pg_temp.como(g, format('SELECT public.revisao_lead_desfazer(%L)', c5))::jsonb;
+    PERFORM pg_temp.confere('desfaz depois de: ' || caso_uso.caso, (r->>'lead_devolvido') || '/' || (r->>'contato_arquivado') || '/' || (SELECT (deleted_at IS NOT NULL)::text FROM public.contacts WHERE id = novo),
+      CASE WHEN caso_uso.uso IS NULL THEN 'true/true/true' ELSE 'true/false/false' END);
+  END LOOP;
 
   -- 7. mudança posterior
   UPDATE public.leads SET contact_id = ana WHERE id = l4;
