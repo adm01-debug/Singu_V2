@@ -63,9 +63,17 @@ END $leitura$;
 
 RESET lock_timeout;
 
--- DOWN MIGRATION (manual):
--- DROP POLICY company_phones_gestor_select ON public.company_phones; DROP POLICY contact_phones_gestor_select ON public.contact_phones;
--- DROP POLICY contacts_admin_select ON public.contacts; DROP POLICY deals_admin_select ON public.deals; DROP POLICY interactions_admin_select ON public.interactions;
--- ALTER POLICY singu_company_relation_scope (company_phones, company_emails) e contact_relation_active_owner_or_admin (contact_phones,
---   contact_emails): mesma expressão, sem a última linha (gestor).
--- ALTER POLICY company_emails_update, company_emails_delete, contact_emails_update, contact_emails_delete: recriar a partir da última migration que as define.
+-- DOWN MIGRATION (manual, testada: devolve as regras que valiam em produção em 28/12/2026):
+-- DROP POLICY IF EXISTS company_phones_gestor_select ON public.company_phones;
+-- DROP POLICY IF EXISTS contact_phones_gestor_select ON public.contact_phones;
+-- DROP POLICY IF EXISTS contacts_admin_select ON public.contacts;
+-- DROP POLICY IF EXISTS deals_admin_select ON public.deals;
+-- DROP POLICY IF EXISTS interactions_admin_select ON public.interactions;
+-- ALTER POLICY singu_company_relation_scope ON public.company_phones USING (EXISTS (SELECT 1 FROM public.companies c WHERE c.id = company_phones.company_id AND c.user_id = (SELECT auth.uid())) OR (SELECT public.has_role(auth.uid(), 'admin'::public.app_role)) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()));
+-- ALTER POLICY singu_company_relation_scope ON public.company_emails USING (EXISTS (SELECT 1 FROM public.companies c WHERE c.id = company_emails.company_id AND c.user_id = (SELECT auth.uid())) OR (SELECT public.has_role(auth.uid(), 'admin'::public.app_role)) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()));
+-- ALTER POLICY contact_relation_active_owner_or_admin ON public.contact_phones USING (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_phones.contact_id AND c.deleted_at IS NULL AND c.user_id = (SELECT auth.uid())) OR ((SELECT public.has_role(auth.uid(), 'admin'::public.app_role)) AND (SELECT auth.jwt() ->> 'aal') = 'aal2') OR EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_phones.contact_id AND c.deleted_at IS NULL AND c.company_id IN (SELECT public.fn_carteira_minhas_empresas())));
+-- ALTER POLICY contact_relation_active_owner_or_admin ON public.contact_emails USING (EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_emails.contact_id AND c.deleted_at IS NULL AND c.user_id = (SELECT auth.uid())) OR ((SELECT public.has_role(auth.uid(), 'admin'::public.app_role)) AND (SELECT auth.jwt() ->> 'aal') = 'aal2') OR EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_emails.contact_id AND c.deleted_at IS NULL AND c.company_id IN (SELECT public.fn_carteira_minhas_empresas())));
+-- ALTER POLICY company_emails_update ON public.company_emails USING ((SELECT auth.uid()) IS NOT NULL);
+-- ALTER POLICY company_emails_delete ON public.company_emails USING ((SELECT auth.uid()) IS NOT NULL);
+-- ALTER POLICY contact_emails_update ON public.contact_emails USING ((SELECT auth.uid()) IS NOT NULL);
+-- ALTER POLICY contact_emails_delete ON public.contact_emails USING ((SELECT auth.uid()) IS NOT NULL);

@@ -26,17 +26,19 @@ CREATE FUNCTION pg_temp.faz(p_uid uuid, p_tabela text, p_coluna text, p_id uuid,
 DO $prova$
 DECLARE
   nada uuid := gen_random_uuid(); va uuid := gen_random_uuid(); vb uuid := gen_random_uuid(); g uuid := gen_random_uuid(); adm uuid := gen_random_uuid();
-  sp uuid; co uuid; ct uuid; neg uuid; cli uuid; tar uuid; conc uuid; id_ uuid; t record;
+  sp uuid; sa uuid; cli2 uuid; co uuid; ct uuid; neg uuid; cli uuid; tar uuid; conc uuid; id_ uuid; t record;
 BEGIN
   INSERT INTO auth.users(id, email) SELECT u, u || '@escrita.example.invalid' FROM unnest(ARRAY[nada, va, vb, g, adm]) u;
   INSERT INTO public.profiles(id, email, is_active) SELECT u, u || '@escrita.example.invalid', true FROM unnest(ARRAY[nada, va, vb, g, adm]) u ON CONFLICT (id) DO UPDATE SET is_active = true;
   DELETE FROM public.user_roles WHERE user_id IN (nada, va, vb, g, adm);
   INSERT INTO public.user_roles(user_id, role) VALUES (va, 'salesperson'), (vb, 'salesperson'), (g, 'manager'), (adm, 'admin');
   INSERT INTO public.salespeople(name, auth_user_id) VALUES ('B', vb) RETURNING id INTO sp;
+  INSERT INTO public.salespeople(name, auth_user_id) VALUES ('A', va) RETURNING id INTO sa;
   INSERT INTO public.companies(nome_crm, user_id) VALUES ('Escrita', va) RETURNING id INTO co;
   INSERT INTO public.contacts(user_id, company_id, first_name, last_name) VALUES (va, co, 'Contato', 'De A') RETURNING id INTO ct;
   INSERT INTO public.deals(user_id, company_id, titulo) VALUES (va, co, 'Negócio de A') RETURNING id INTO neg;
   INSERT INTO public.clients(name, created_by) VALUES ('Avulso de A', va) RETURNING id INTO cli;
+  INSERT INTO public.clients(name, created_by) VALUES ('Outro de A', va) RETURNING id INTO cli2;
   INSERT INTO public.sales_tasks(title, created_by) VALUES ('Tarefa de A', va) RETURNING id INTO tar;
   INSERT INTO public.competitors(name, created_by) VALUES ('Concorrente de A', va) RETURNING id INTO conc;
 
@@ -57,6 +59,16 @@ BEGIN
   PERFORM pg_temp.confere('B dá tarefa a outro vendedor', pg_temp.como(va, format('INSERT INTO public.sales_tasks(title, salesperson_id) VALUES (''x'', %L)', sp)), 'nega');
   PERFORM pg_temp.confere('gestor entrega', pg_temp.como(g, format('UPDATE public.sales_tasks SET salesperson_id = %L, client_id = %L WHERE id = %L', sp, cli, tar)), '1');
   PERFORM pg_temp.confere('B trabalha na tarefa', pg_temp.faz(vb, 'sales_tasks', 'title', tar), '1/1/nega');
+  PERFORM pg_temp.confere('B não passa adiante', pg_temp.como(vb, format('UPDATE public.sales_tasks SET salesperson_id = %L WHERE id = %L', sa, tar)), 'nega');
+  PERFORM pg_temp.confere('B não vira o autor', pg_temp.como(vb, format('UPDATE public.sales_tasks SET created_by = %L WHERE id = %L', vb, tar)), 'nega');
+  PERFORM pg_temp.confere('B conclui a tarefa de um cliente que não é dele', pg_temp.como(vb, format('UPDATE public.sales_tasks SET status = ''completed'', client_id = client_id, salesperson_id = salesperson_id, created_by = created_by WHERE id = %L', tar)), '1');
+  -- apontar para o cliente de outro abriria a leitura dele
+  PERFORM pg_temp.confere('tarefa nova com cliente alheio', pg_temp.como(vb, format('INSERT INTO public.sales_tasks(title, client_id) VALUES (''x'', %L)', cli2)), 'nega');
+  PERFORM pg_temp.confere('trocar para cliente alheio', pg_temp.como(vb, format('UPDATE public.sales_tasks SET client_id = %L WHERE id = %L', cli2, tar)), 'nega');
+  PERFORM pg_temp.confere('e continua sem ver', pg_temp.como(vb, format('SELECT 1 FROM public.clients WHERE id = %L', cli2)), '0');
+  PERFORM pg_temp.confere('tarefa com cliente próprio', pg_temp.como(va, format('INSERT INTO public.sales_tasks(title, client_id) VALUES (''x'', %L)', cli2)), '1');
+  PERFORM pg_temp.confere('a gestão troca tudo', pg_temp.como(g, format('UPDATE public.sales_tasks SET salesperson_id = %L, client_id = %L WHERE id = %L', sa, cli2, tar)), '1');
+  PERFORM pg_temp.confere('e devolve', pg_temp.como(g, format('UPDATE public.sales_tasks SET salesperson_id = %L, client_id = %L WHERE id = %L', sp, cli, tar)), '1');
   PERFORM pg_temp.confere('B vê o cliente da tarefa, sem alterar', pg_temp.faz(vb, 'clients', 'name', cli), '1/0/nega');
 
   -- desafios, conquistas e selos: todos leem, só a gestão altera
