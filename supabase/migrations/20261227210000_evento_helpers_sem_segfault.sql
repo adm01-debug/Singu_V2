@@ -42,7 +42,7 @@ IMMUTABLE
 SET search_path = ''
 AS $$
   SELECT jsonb_strip_nulls(jsonb_build_object(
-    'cnpj', nullif(regexp_replace(coalesce((p_row).cnpj, ''), '\D', '', 'g'), ''),
+    'cnpj', nullif(regexp_replace((p_row).cnpj, '\D', '', 'g'), ''),
     'cnpj_base', (p_row).cnpj_base,
     'razao_social', (p_row).razao_social,
     'nome_fantasia', (p_row).nome_fantasia,
@@ -85,7 +85,7 @@ AS $$
     'ultimo_nome', (p_row).last_name,
     'apelido', (p_row).apelido,
     'nome_tratamento', (p_row).nome_tratamento,
-    'cargo', coalesce((p_row).role_title, (p_row).cargo),
+    'cargo', CASE WHEN (p_row).role_title IS NOT NULL THEN (p_row).role_title ELSE (p_row).cargo END,
     'departamento', (p_row).departamento,
     'email', (p_row).email,
     'telefone', (p_row).phone,
