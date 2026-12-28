@@ -25,18 +25,20 @@ DECLARE
   t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY[
-    'activity_feed', 'alert_rules', 'cadence_enrollments', 'churn_predictions', 'commissions', 'company_addresses',
-    'company_cadences', 'company_emails', 'company_phones', 'company_rfm_scores', 'company_stakeholder_map',
-    'connection_anomalies', 'connection_configs', 'connection_quotas', 'contact_behavior', 'contact_business_context',
-    'contact_decision_making', 'contact_influence', 'contact_metaprograms', 'contact_personality', 'contact_rapport_strategy',
-    'coop_sistemas', 'crm_objection_intelligence', 'custom_reports', 'customer_ownership_history', 'customer_rotation_state',
-    'customer_sdr_history', 'data_quality_audits', 'data_retention_policies', 'deal_velocity_analysis', 'disc_templates',
-    'embedding_configs', 'entity_relationships', 'feature_flags', 'incoming_webhook_dlq', 'incoming_webhooks',
-    'interaction_templates', 'lux_webhook_config', 'meetings', 'password_reset_requests', 'permissions', 'portfolio_settings',
-    'proposals', 'relationship_score_history', 'reminders', 'rodizio_distribuicao_staging', 'role_permissions',
-    'scheduled_visits', 'sdr_alert_history', 'sdr_closer_assignments', 'sentiment_annotations', 'sla_violations',
-    'smart_segments', 'suggested_life_events', 'system_config', 'territories', 'territory_assignments', 'trigger_templates',
-    'user_badges', 'user_goals', 'user_roles'
+    'activity_feed', 'alert_rules', 'automations', 'cadence_enrollments', 'carrier_qualification_config', 'churn_predictions',
+    'cnaes', 'commission_rules', 'commissions', 'companies', 'company_addresses', 'company_cadences', 'company_emails',
+    'company_phones', 'company_rfm_scores', 'company_stakeholder_map', 'connection_anomalies', 'connection_configs',
+    'connection_quotas', 'contact_behavior', 'contact_business_context', 'contact_decision_making', 'contact_influence',
+    'contact_metaprograms', 'contact_personality', 'contact_rapport_strategy', 'coop_sistemas', 'crm_objection_intelligence',
+    'custom_reports', 'customer_ownership_history', 'customer_rotation_state', 'customer_sdr_history', 'customers',
+    'data_quality_audits', 'data_retention_policies', 'deal_velocity_analysis', 'disc_templates', 'embedding_configs',
+    'entity_relationships', 'feature_flags', 'grupos_economicos', 'incoming_webhook_dlq', 'incoming_webhooks',
+    'interaction_templates', 'lead_sources', 'loss_reasons', 'lux_webhook_config', 'meetings', 'password_reset_requests',
+    'permissions', 'portfolio_settings', 'products', 'proposals', 'relationship_score_history', 'reminders',
+    'rodizio_distribuicao_staging', 'role_permissions', 'sales_cadences', 'scheduled_visits', 'sdr_alert_history',
+    'sdr_closer_assignments', 'sentiment_annotations', 'sla_rules', 'sla_violations', 'smart_segments',
+    'suggested_life_events', 'supplier_qualification_config', 'system_config', 'territories', 'territory_assignments',
+    'trigger_templates', 'trigger_types', 'user_badges', 'user_goals', 'user_roles', 'users'
   ] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS trg_apagar_exige_segundo_fator ON public.%I', t);
     EXECUTE format('CREATE TRIGGER trg_apagar_exige_segundo_fator BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.fn_apagar_exige_segundo_fator()', t);
