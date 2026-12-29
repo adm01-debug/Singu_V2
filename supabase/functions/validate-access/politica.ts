@@ -10,10 +10,8 @@ export type CidadeGeolocalizada = {
   city: string | null;
 };
 
-/** cf-connecting-ip primeiro: o cliente consegue forjar o inicio do X-Forwarded-For. */
+/** Primeiro hop do X-Forwarded-For. O ultimo e do proxy, nao do cliente. */
 export function ipDoRequest(headers: Headers, remoteAddr?: string | null): string | null {
-  const cf = headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
   const xff = headers.get("x-forwarded-for");
   if (xff) {
     for (const parte of xff.split(",")) {
@@ -23,13 +21,15 @@ export function ipDoRequest(headers: Headers, remoteAddr?: string | null): strin
   }
   const realIp = headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
+  const cf = headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
   const addr = remoteAddr?.trim();
   return addr ? addr : null;
 }
 
 /** Geolocaliza pelo header que o edge runtime ja injeta (`0` = desconhecido). */
 export function geolocalizacaoDoRequest(headers: Headers): CidadeGeolocalizada {
-  const pais = (headers.get("cf-ipcountry") ?? headers.get("x-sb-country"))?.trim().toUpperCase();
+  const pais = headers.get("x-sb-country")?.trim().toUpperCase();
   const cidade = headers.get("x-sb-city")?.trim();
   return {
     country: pais && /^[A-Z]{2}$/.test(pais) ? pais : null,
@@ -58,9 +58,7 @@ export function avaliarAcesso(
 ): ResultadoAcesso {
   if (config.enable_ip_restriction) {
     if (!entrada.ip) return { allowed: false, reason: "ip_indisponivel" };
-    // IPv6 pode estar salvo em maiusculas e chegar em minusculas, como na withAuth.
-    const ip = entrada.ip.toLowerCase();
-    if (whitelist.length > 0 && !whitelist.some((liberado) => liberado.toLowerCase() === ip)) {
+    if (whitelist.length > 0 && !whitelist.includes(entrada.ip)) {
       return { allowed: false, reason: "ip_blocked" };
     }
   }

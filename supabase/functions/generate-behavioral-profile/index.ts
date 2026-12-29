@@ -3,6 +3,7 @@ import { guardBody, scopedCorsHeaders, requireCronCaller, timingSafeStringEqual 
 import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Limite de gerações atingido. Aguarde um minuto." });
 
@@ -212,7 +213,7 @@ Deno.serve(async (req) => {
     if (!call?.function?.arguments) return jsonWithCors({ error: 'Resposta de IA inválida' }, 502);
 
     let parsed: Record<string, unknown>;
-    try { parsed = JSON.parse(call.function.arguments); }
+    try { parsed = parseToolArguments<Record<string, unknown>>(call.function.arguments); }
     catch { return jsonWithCors({ error: 'JSON de IA inválido' }, 502); }
 
     // Guard-rail final: remove qualquer insight banido que a IA tenha reproduzido mesmo assim.

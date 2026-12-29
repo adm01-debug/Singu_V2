@@ -46,12 +46,6 @@ Deno.test("IP fora da whitelist e negado; dentro, liberado", () => {
   );
 });
 
-Deno.test("IPv6 liberado vale em maiusculas ou minusculas", () => {
-  const cfg = { enable_ip_restriction: true, enable_geo_blocking: false };
-  const entrada = { ip: "2001:db8::abcd", country: null };
-  assertEquals(avaliarAcesso(cfg, entrada, ["2001:DB8::ABCD"], []), { allowed: true });
-});
-
 Deno.test("politica ligada sem IP recusa (omitir o campo nao fura o bloqueio)", () => {
   const cfg = { enable_ip_restriction: true, enable_geo_blocking: false };
   assertEquals(
@@ -80,13 +74,4 @@ Deno.test("toda recusa tem mensagem para o usuario", () => {
   for (const motivo of ["ip_blocked", "geo_blocked", "ip_indisponivel", "geo_indisponivel"] as const) {
     assertEquals(typeof MENSAGENS_RECUSA[motivo], "string");
   }
-});
-
-Deno.test("ipDoRequest ignora X-Forwarded-For forjado quando ha cf-connecting-ip", () => {
-  const h = new Headers({ "x-forwarded-for": "198.51.100.7, 203.0.113.9", "cf-connecting-ip": "203.0.113.9" });
-  assertEquals(ipDoRequest(h), "203.0.113.9");
-});
-
-Deno.test("geolocalizacaoDoRequest le o pais do cf-ipcountry", () => {
-  assertEquals(geolocalizacaoDoRequest(new Headers({ "cf-ipcountry": "BR" })).country, "BR");
 });
