@@ -15,7 +15,7 @@ import { EntityPicker } from '@/components/cadastro/EntityPicker';
 import { useGestorDeLeads } from '@/hooks/useFilaDeLeads';
 import { JuntarPendente } from './JuntarPendente';
 
-const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação' };
+const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação', site: 'Site' };
 const CONFIANCA = { alta: 'certeza alta', media: 'certeza média', baixa: 'certeza baixa' } as const;
 
 function LinhaTriagem({ item, gestor }: { item: CadastroEmTriagem; gestor: boolean }) {
@@ -55,6 +55,8 @@ function LinhaTriagem({ item, gestor }: { item: CadastroEmTriagem; gestor: boole
             {item.prova && <span>“{item.prova}”</span>}
             {item.empresa_citada && <span className="text-muted-foreground">Empresa citada: {item.empresa_citada}</span>}
           </div>
+        ) : item.empresa_citada ? (
+          <p className="text-sm text-muted-foreground">Empresa informada: {item.empresa_citada}</p>
         ) : (
           <p className="text-sm text-muted-foreground">Ainda sem conversa suficiente para sugerir.</p>
         )}
@@ -80,7 +82,7 @@ function LinhaTriagem({ item, gestor }: { item: CadastroEmTriagem; gestor: boole
   );
 }
 
-/** Quem chegou sozinho pelo WhatsApp ou por ligação, com o papel sugerido, à espera de uma pessoa. */
+/** Quem chegou sozinho pelo WhatsApp, por ligação ou pelo site, com o papel sugerido, à espera de uma pessoa. */
 export function TriagemFila({ itens }: { itens: CadastroEmTriagem[] }) {
   const { gestor } = useGestorDeLeads();
   return (

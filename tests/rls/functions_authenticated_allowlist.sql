@@ -108,6 +108,13 @@ INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
+-- Entrada de leads (20261231220000): distribuir, triar e a lista de vendedores exigem gestor ou admin na primeira linha;
+-- lead_contato mostra a quem recebeu o lead só nome, cargo, empresa e contato comercial.
+INSERT INTO _definer_auth(sig) VALUES
+  ('lead_distribuir(p_lead_id uuid, p_vendedor uuid)'),
+  ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
+  ('lead_vendedores()'),
+  ('lead_contato(p_lead_id uuid)');
 -- Juntar cadastro pendente (20270101170000): as três exigem gestor, ou admin com segundo fator, na primeira linha.
 INSERT INTO _definer_auth(sig) VALUES
   ('contato_pendente_parecidos(p_contact_id uuid)'),
