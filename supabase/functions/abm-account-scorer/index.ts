@@ -182,6 +182,9 @@ Deno.serve(async (req) => {
   // VEND-141: job agendado (x-cron-secret) pontua todas as contas ABM; antes o
   // score so era recalculado quando alguem abria a tela.
   const cronCaller = await requireCronCaller(req);
+  // requireCronCaller devolve null quando É o cron. A condição estava invertida:
+  // o cron caía no withAuth sem JWT (401) e o caminho de varredura só abria para
+  // quem não tinha segredo nenhum.
   if (cronCaller === null) {
     try {
       const usuarios = await usuariosComContas(supabase);
