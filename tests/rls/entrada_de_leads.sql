@@ -3,6 +3,7 @@
 --   1. contato que já tem vendedor fica com ele;        2. contato sem vendedor vai para a fila do gestor;
 --   3. pessoa nova vira cadastro pendente, sem criar empresa;  4. o mesmo lead_captado_id não duplica nada;
 --   5. dado repetido em dois cadastros, vendedor sem acesso e aviso sem telefone/e-mail não somem;
+--      e nada do que se digita no formulário troca o dono de um cliente, prova identidade ou abre o contato de alguém;
 --   6. quem vê, distribui e tria; 7. status, prazos, alerta no 10º dia e volta à fila no 15º.
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
@@ -10,10 +11,11 @@ VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'lead.example.invalid')
 ON CONFLICT (chave) DO UPDATE
   SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'lead.example.invalid'), updated_at = now();
 
+-- 'fator' (aal2) vale para a sessão de quem a prova diz; o resto é aal1.
 CREATE FUNCTION pg_temp.quem(p_uid uuid) RETURNS void LANGUAGE sql AS $$
   SELECT set_config('request.jwt.claim.sub', coalesce(p_uid::text, ''), true),
          set_config('request.jwt.claims', CASE WHEN p_uid IS NULL THEN '{"role":"service_role"}'
-           ELSE jsonb_build_object('sub', p_uid, 'role', 'authenticated', 'aal', 'aal1')::text END, true);
+           ELSE jsonb_build_object('sub', p_uid, 'role', 'authenticated', 'aal', coalesce(nullif(current_setting('prova.fator', true), ''), 'aal1'))::text END, true);
 $$;
 -- O aviso como o site manda; devolve o lead criado (nulo quando não criou).
 CREATE FUNCTION pg_temp.chega(p_captado text, p_dados jsonb, p_evento uuid DEFAULT gen_random_uuid(), p_sistema text DEFAULT 'site')
@@ -46,11 +48,21 @@ BEGIN
   RETURN v;
 END $$;
 
+CREATE FUNCTION pg_temp.contato_do(p_uid uuid, p_lead uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v jsonb;
+BEGIN
+  PERFORM pg_temp.quem(p_uid);
+  SET LOCAL ROLE authenticated;
+  SELECT to_jsonb(x) INTO v FROM public.lead_contato(p_lead) x;
+  RESET ROLE; PERFORM pg_temp.quem(NULL);
+  RETURN v;
+END $$;
+
 DO $lead$
 DECLARE
   g uuid := gen_random_uuid(); adm uuid := gen_random_uuid(); va uuid := gen_random_uuid(); vb uuid := gen_random_uuid();
   co_a uuid; co_livre uuid; co_sem_acesso uuid; ct_a uuid; ct_livre uuid; ct_dup uuid; ct_sem uuid; ct_vend uuid;
-  l1 uuid; l2 uuid; l3 uuid; l5 uuid; l6 uuid; l7 uuid; l8 uuid; lb uuid;
+  l1 uuid; l2 uuid; l3 uuid; l5 uuid; l6 uuid; l7 uuid; l8 uuid; l9 uuid; l10 uuid; lb uuid; ct_fixo uuid;
   ev uuid := gen_random_uuid(); c3 uuid; erro text; n int; n2 int; r record; x jsonb; avisos int; padrao uuid;
 BEGIN
   INSERT INTO auth.users(id, email, raw_user_meta_data)
@@ -120,7 +132,7 @@ BEGIN
   IF n <> n2 OR r.company_id IS NOT NULL OR r.first_name <> 'Fábio' OR r.last_name <> 'de Souza' OR NOT 'cadastro_pendente' = ANY (r.tags) OR r.user_id <> padrao
      OR r.origem <> 'site' OR r.empresa_citada <> 'Padaria Nova' OR r.email <> 'fabio@lead.example.invalid' OR r.phone <> '20991110003' THEN RAISE EXCEPTION 'pessoa nova: %', to_jsonb(r); END IF;
   -- o que falta aparece para o gestor
-  PERFORM pg_temp.quem(adm); SET LOCAL ROLE authenticated;
+  PERFORM pg_temp.quem(g); SET LOCAL ROLE authenticated;
   SELECT pendencias INTO r FROM public.vw_leads_full WHERE id = l3;
   RESET ROLE; PERFORM pg_temp.quem(NULL);
   IF NOT r.pendencias @> ARRAY['empresa'] OR r.pendencias && ARRAY['nome', 'telefone', 'email'] THEN RAISE EXCEPTION 'pendências: %', r.pendencias; END IF;
@@ -166,15 +178,78 @@ BEGIN
   PERFORM public.fn_evento_inbox_reprocessar(500);
   IF NOT EXISTS (SELECT 1 FROM public.lead_entradas WHERE lead_captado_id = 'ped-9') THEN RAISE EXCEPTION 'reprocessamento não aplicou o lead'; END IF;
 
+  -- 5e. CNPJ digitado não troca a empresa nem o vendedor de quem já é cliente; o gestor é avisado
+  UPDATE public.companies SET cnpj = '11444777000161' WHERE id = co_livre;
+  UPDATE public.companies SET cnpj = '45723174000110' WHERE id = co_a;
+  lb := pg_temp.chega('atq-1', '{"nome":"Ana Lead","email":"ana@lead.example.invalid","cnpj":"11.444.777/0001-61"}');
+  SELECT l.owner_id, l.company_id, e.divergencias INTO r FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id WHERE l.id = lb;
+  IF r.owner_id IS DISTINCT FROM va OR r.company_id <> co_a OR r.divergencias <> ARRAY['cnpj'] OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = lb AND user_id = g AND title = 'CNPJ diferente do cadastro') THEN RAISE EXCEPTION 'CNPJ digitado mexeu no cliente: %', to_jsonb(r); END IF;
+  -- pessoa nova com o CNPJ de um cliente: vai para quem atende a empresa
+  lb := pg_temp.chega('atq-2', '{"nome":"Nova","email":"nova@lead.example.invalid","cnpj":"45723174000110"}');
+  IF (SELECT owner_id FROM public.leads WHERE id = lb) IS DISTINCT FROM va THEN RAISE EXCEPTION 'CNPJ de cliente em pessoa nova'; END IF;
+  -- 5f. formulário falso (e-mail de um, celular do cliente do vendedor B): não vai para B, não prova nada depois e não abre cadastro a cada envio
+  lb := pg_temp.chega('atq-3', '{"nome":"Caio Lead","email":"caio@lead.example.invalid","telefone":"20991110005"}');
+  SELECT l.owner_id, l.contact_id, e.motivo_fila INTO r FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id WHERE l.id = lb;
+  SELECT count(*) INTO n FROM public.contacts;
+  l9 := pg_temp.chega('atq-4', '{"nome":"Caio Lead","email":"caio@lead.example.invalid","telefone":"20991110005"}');
+  l10 := pg_temp.chega('atq-5', '{"nome":"Caio Lead","email":"caio@lead.example.invalid"}');
+  IF r.owner_id IS NOT NULL OR r.motivo_fila <> 'cadastro_repetido' OR (SELECT contact_id FROM public.leads WHERE id = l9) <> r.contact_id OR (SELECT contact_id FROM public.leads WHERE id = l10) <> ct_dup
+     OR (SELECT count(*) FROM public.contacts) <> n THEN RAISE EXCEPTION 'cadastro pendente valeu como prova, ou se multiplicou'; END IF;
+  -- 5g. telefone fixo é da empresa: João pelo fixo da Maria é João, ligado à empresa, e o segundo pedido dele não abre outro cadastro
+  INSERT INTO public.contacts(user_id, company_id, first_name, last_name) VALUES (adm, co_livre, 'Maria', 'Fixo') RETURNING id INTO ct_fixo;
+  INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) VALUES (ct_fixo, '2033330003', '2033330003');
+  lb := pg_temp.chega('atq-6', '{"nome":"João","telefone":"2033330003"}');
+  l9 := pg_temp.chega('atq-7', '{"nome":"João","telefone":"2033330003"}');
+  l10 := pg_temp.chega('atq-8', '{"nome":"Pedro","telefone":"2033330003"}');
+  SELECT l.contact_id, l.company_id, c.first_name INTO r FROM public.leads l JOIN public.contacts c ON c.id = l.contact_id WHERE l.id = lb;
+  IF r.contact_id = ct_fixo OR r.first_name <> 'João' OR r.company_id IS DISTINCT FROM co_livre OR (SELECT contact_id FROM public.leads WHERE id = l9) <> r.contact_id
+     OR (SELECT contact_id FROM public.leads WHERE id = l10) = r.contact_id THEN RAISE EXCEPTION 'telefone fixo identificou pessoa: %', to_jsonb(r); END IF;
+  -- 5h. nome comprido não para o aviso
+  lb := pg_temp.chega('atq-9', jsonb_build_object('nome', repeat('A', 150) || ' Silva', 'email', 'longo@lead.example.invalid'));
+  IF lb IS NULL OR (SELECT length(btrim(concat_ws(' ', c.first_name, c.last_name))) > 100 FROM public.leads l JOIN public.contacts c ON c.id = l.contact_id WHERE l.id = lb) OR (SELECT length(contato_nome) FROM public.leads WHERE id = lb) <> 156 THEN RAISE EXCEPTION 'nome comprido'; END IF;
+  -- 5i. o contato entrou na carteira do vendedor A antes da entrega: não vai para B
+  lb := pg_temp.chega('atq-10', '{"nome":"Zu","email":"zu@lead.example.invalid"}');
+  UPDATE public.contacts SET company_id = co_a, tags = '{}' WHERE id = (SELECT contact_id FROM public.leads WHERE id = lb);
+  IF pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', lb, vb)) IS DISTINCT FROM '22023' OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', lb, va)) IS NOT NULL THEN RAISE EXCEPTION 'entrega ignorou a carteira de agora'; END IF;
+
+  -- 5j. não quer mensagem: cadastro novo vale na hora; contato que já existia espera uma pessoa confirmar
+  lb := pg_temp.chega('atq-11', '{"nome":"Nova Recusa","email":"recusa@lead.example.invalid","aceita_contato":false}');
+  l9 := pg_temp.chega('atq-12', '{"nome":"Ana Lead","email":"ana@lead.example.invalid","aceita_contato":false}');
+  IF NOT public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = lb)) OR public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'não contatar valeu no contato errado'; END IF;
+  -- de fora não decide (nada muda); quem atende o cliente confirma, com autor e data, e só a situação muda
+  PERFORM pg_temp.tenta(vb, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
+  IF public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'vendedor de fora confirmou'; END IF;
+  erro := pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
+  IF erro IS NOT NULL OR NOT public.fn_contato_nao_contatar(ct_a)
+     OR NOT EXISTS (SELECT 1 FROM public.contato_nao_contatar WHERE referencia = 'atq-12' AND decidido_por = va AND decidido_em IS NOT NULL)
+     OR pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET contact_id = contact_id WHERE referencia = ''atq-12''') IS DISTINCT FROM '42501'
+     OR pg_temp.tenta(va, 'DELETE FROM public.contato_nao_contatar') IS DISTINCT FROM '42501' THEN RAISE EXCEPTION 'confirmação de não contatar'; END IF;
+
   -- 6. quem vê
   IF NOT pg_temp.ve(va, 'leads', l1) OR NOT pg_temp.ve(va, 'contacts', ct_a) OR pg_temp.ve(vb, 'leads', l1) OR pg_temp.ve(va, 'leads', l2) OR pg_temp.ve(vb, 'lead_entradas', l2)
-     OR NOT pg_temp.ve(g, 'leads', l1) OR NOT pg_temp.ve(g, 'leads', l2) OR NOT pg_temp.ve(g, 'lead_entradas', l2) OR NOT pg_temp.ve(adm, 'leads', l2) THEN RAISE EXCEPTION 'visibilidade dos leads errada'; END IF;
-  -- quem distribui: só o gestor (ou o administrador), só da fila e só para vendedor
+     OR NOT pg_temp.ve(g, 'leads', l1) OR NOT pg_temp.ve(g, 'leads', l2) OR NOT pg_temp.ve(g, 'lead_entradas', l2) OR pg_temp.ve(adm, 'leads', l2) THEN RAISE EXCEPTION 'visibilidade dos leads errada'; END IF;
+  -- quem distribui: só o gestor (ou o administrador com segundo fator), só da fila e só para vendedor
   IF pg_temp.tenta(va, format('SELECT public.lead_distribuir(%L, %L)', l2, va)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, format('SELECT public.lead_triar(%L, %L)', l2, 'fornecedor')) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, 'SELECT * FROM public.lead_vendedores()') IS DISTINCT FROM '42501'
+     OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l1, vb)) IS DISTINCT FROM '22023'
      OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, g)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'distribuição aberta a quem não pode'; END IF;
+  -- nem o servidor apaga a entrada do lead ou o pedido de não contatar
+  IF EXISTS (SELECT 1 FROM unnest(ARRAY['lead_entradas', 'contato_nao_contatar']) t, unnest(ARRAY['DELETE', 'TRUNCATE']) p WHERE has_table_privilege('service_role', 'public.' || t, p)) THEN RAISE EXCEPTION 'o servidor pode apagar'; END IF;
+  -- papel de vendedor sem ficha da equipe ligada, ativa e de vendedor não recebe lead: nem do gestor, nem pelo contato, nem pela carteira
+  FOREACH erro IN ARRAY ARRAY['UPDATE public.users SET is_active = false WHERE id = 987650002', 'UPDATE public.users SET is_vendedor = false, is_active = true WHERE id = 987650002',
+      format('UPDATE public.profiles SET bitrix_user_id = NULL WHERE id = %L', vb)] LOOP
+    EXECUTE erro;
+    SELECT * INTO r FROM public.fn_lead_vendedor(ct_vend, NULL);
+    IF r.motivo IS DISTINCT FROM 'sem_vendedor' OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS DISTINCT FROM '22023' THEN RAISE EXCEPTION 'recebeu lead sem ficha de vendedor: %', erro; END IF;
+    UPDATE public.users SET is_active = true, is_vendedor = true WHERE id = 987650002;
+  END LOOP;
+  UPDATE public.profiles SET bitrix_user_id = 987650002 WHERE id = vb;
+  UPDATE public.users SET is_active = false WHERE id = 987650001;
+  SELECT * INTO r FROM public.fn_lead_vendedor(ct_a, co_a);
+  IF r.vendedor IS NOT NULL OR r.motivo IS DISTINCT FROM 'vendedor_sem_acesso' THEN RAISE EXCEPTION 'vendedor da carteira com ficha desativada recebeu lead: %', r; END IF;
+  UPDATE public.users SET is_active = true WHERE id = 987650001;
   -- o vendedor não passa adiante, não apaga e ninguém escreve a fila nem chama o tratador pela API
   IF pg_temp.tenta(va, format('UPDATE public.leads SET created_by_id = %L, owner_id = %L WHERE id = %L', va, vb, l1)) IS DISTINCT FROM '42501'
      OR pg_temp.tenta(va, format('DELETE FROM public.leads WHERE id = %L', l1)) IS DISTINCT FROM '23503'
@@ -185,19 +260,29 @@ BEGIN
      OR has_table_privilege('anon', 'public.lead_entradas', 'SELECT') OR has_function_privilege('anon', 'public.lead_distribuir(uuid, uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'escrita indevida aceita';
   END IF;
-  -- contato que já existia: o vendedor passa a ler, e não vira dono. Cadastro pendente vai junto.
-  IF pg_temp.ve(vb, 'contacts', ct_livre) OR pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb)) IS NOT NULL
-     OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l3, vb)) IS NOT NULL THEN RAISE EXCEPTION 'gestor não distribuiu'; END IF;
-  IF NOT pg_temp.ve(vb, 'leads', l2) OR NOT pg_temp.ve(vb, 'contacts', ct_livre) OR NOT pg_temp.ve(vb, 'contacts', c3) OR pg_temp.ve(va, 'contacts', ct_livre)
+  -- contato que já existia: quem recebe vê só o comercial, por lead_contato, e a linha do contato segue fechada. O pendente vai junto.
+  UPDATE public.contacts SET cpf = '11122233344', personal_notes = 'anotação pessoal', role_title = 'Compradora' WHERE id = ct_livre;
+  INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) VALUES (ct_livre, '2033330009', '2033330009');
+  UPDATE public.contact_phones SET is_primary = true WHERE contact_id = ct_livre AND numero_normalizado = '20991110002';
+  INSERT INTO public.contact_emails(contact_id, email) VALUES (ct_livre, 'prova.bia.lead@gmail.com');
+  erro := pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l2, vb));
+  PERFORM set_config('prova.fator', 'aal2', true);
+  IF erro IS NOT NULL OR NOT pg_temp.ve(adm, 'leads', l2) OR pg_temp.tenta(adm, format('SELECT public.lead_distribuir(%L, %L)', l3, vb)) IS NOT NULL THEN RAISE EXCEPTION 'gestor ou administrador com segundo fator não distribuiu: %', erro; END IF;
+  PERFORM set_config('prova.fator', '', true);
+  IF NOT pg_temp.ve(vb, 'leads', l2) OR pg_temp.ve(vb, 'contacts', ct_livre) OR NOT pg_temp.ve(vb, 'contacts', c3)
      OR (SELECT user_id FROM public.contacts WHERE id = ct_livre) <> adm OR (SELECT user_id FROM public.contacts WHERE id = c3) <> vb
      OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = l2 AND user_id = vb)
      OR NOT EXISTS (SELECT 1 FROM public.lead_entradas WHERE lead_id = l2 AND criterio = 'gestor' AND distribuido_por = g AND na_fila_desde IS NULL AND triagem = 'cliente') THEN
     RAISE EXCEPTION 'lead distribuído não chegou ao vendedor';
   END IF;
+  IF pg_temp.contato_do(vb, l2) IS DISTINCT FROM '{"nome": "Bia Lead", "cargo": "Compradora", "email": null, "empresa": "Prova Lead Livre", "telefone": "2033330009"}'::jsonb
+     OR pg_temp.contato_do(va, l2) IS NOT NULL THEN RAISE EXCEPTION 'porta do contato: %', pg_temp.contato_do(vb, l2); END IF;
+  IF pg_temp.tenta(vb, format('INSERT INTO public.suggested_rapport_intel(user_id, contact_id) VALUES (%L, %L)', vb, ct_livre)) IS NULL THEN RAISE EXCEPTION 'quem recebeu o lead mexeu na sugestão de rapport'; END IF;
   -- trocar o contato do lead não serve de atalho para ler contato de outra carteira; para contato próprio, pode
-  IF pg_temp.tenta(vb, format('UPDATE public.leads SET contact_id = %L WHERE id = %L', ct_a, l2)) IS DISTINCT FROM '42501' OR pg_temp.ve(vb, 'contacts', ct_a)
+  IF pg_temp.tenta(vb, format('UPDATE public.leads SET contact_id = %L WHERE id = %L', ct_a, l2)) IS DISTINCT FROM '42501' OR pg_temp.contato_do(vb, l2)->>'nome' <> 'Bia Lead'
      OR pg_temp.tenta(vb, format('UPDATE public.leads SET contact_id = %L WHERE id = %L', ct_vend, l2)) IS NOT NULL THEN RAISE EXCEPTION 'troca de contato do lead'; END IF;
   UPDATE public.leads SET contact_id = ct_livre WHERE id = l2;
+  IF pg_temp.contato_do(vb, l2)->>'nome' <> 'Bia Lead' THEN RAISE EXCEPTION 'contato do lead não voltou'; END IF;
   -- lead antigo, sem entrada, não abre o contato para quem é dono do lead
   INSERT INTO public.leads(pipeline_id, stage_id, owner_id, contact_id) SELECT pipeline_id, stage_id, va, ct_dup FROM public.leads WHERE id = l1 RETURNING id INTO lb;
   IF pg_temp.ve(va, 'contacts', ct_dup) THEN RAISE EXCEPTION 'lead antigo abriu contato de outra carteira'; END IF;
@@ -220,6 +305,23 @@ BEGIN
   PERFORM public.leads_verificar_prazos(); PERFORM public.leads_verificar_prazos();
   SELECT count(*) INTO avisos FROM public.notifications WHERE entity_id IN (l3, l6) AND user_id = g AND title IN ('Lead sem primeiro contato', 'Lead esperando distribuição');
   IF avisos <> 2 THEN RAISE EXCEPTION 'aviso de prazo: %', avisos; END IF;
+  -- quem ligou cumpriu o primeiro contato, sem mexer no status; mensagem do cliente não cumpre
+  l9 := pg_temp.chega('ped-20', '{"nome":"Hugo","email":"hugo@lead.example.invalid"}');
+  l10 := pg_temp.chega('ped-21', '{"nome":"Iris","email":"iris@lead.example.invalid"}');
+  PERFORM pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l9, vb)), pg_temp.tenta(g, format('SELECT public.lead_distribuir(%L, %L)', l10, vb));
+  UPDATE public.lead_entradas SET distribuido_em = now() - interval '3 hours', prazo_em = now() - interval '1 hour' WHERE lead_id IN (l9, l10);
+  INSERT INTO public.interactions(contact_id, type, title, channel, direction, data_interacao)
+  SELECT contact_id, CASE id WHEN l9 THEN 'call' ELSE 'whatsapp' END, 'Prova prazo', 'x', 'inbound', now() - interval '2 hours' FROM public.leads WHERE id IN (l9, l10);
+  PERFORM public.leads_verificar_prazos();
+  IF (SELECT prazo_em FROM public.lead_entradas WHERE lead_id = l9) IS NOT NULL OR (SELECT data_primeiro_contato FROM public.leads WHERE id = l9) IS NULL
+     OR EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = l9 AND title = 'Lead sem primeiro contato')
+     OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = l10 AND title = 'Lead sem primeiro contato') THEN RAISE EXCEPTION 'primeiro contato por ligação ou por mensagem do cliente'; END IF;
+  -- parado 25 dias com o cliente escrevendo ontem, depois de um alerta antigo: agiu e parou de novo, então alerta outra vez
+  UPDATE public.lead_entradas SET distribuido_em = now() - interval '40 days', ultima_acao_em = now() - interval '25 days', alerta_parado_em = now() - interval '26 days', criterio = 'carteira' WHERE lead_id = l10;
+  UPDATE public.interactions SET data_interacao = now() - interval '1 day' WHERE contact_id = (SELECT contact_id FROM public.leads WHERE id = l10) AND title = 'Prova prazo';
+  PERFORM public.leads_verificar_prazos(); PERFORM public.leads_verificar_prazos();
+  IF (SELECT count(*) FROM public.notifications WHERE entity_id = l10 AND user_id = g AND title = 'Lead parado há 10 dias') <> 1 THEN RAISE EXCEPTION 'alerta em novo silêncio'; END IF;
+
   -- 10º dia: alerta uma vez; interação recente zera a conta; 15º: volta à fila e o contato deixa de abrir
   UPDATE public.lead_entradas SET distribuido_em = now() - interval '11 days', ultima_acao_em = NULL WHERE lead_id IN (l2, l3);
   INSERT INTO public.interactions(contact_id, type, title, channel, direction, data_interacao) VALUES (c3, 'note', 'Prova lead', 'note', 'outbound', now() - interval '1 day');
@@ -230,7 +332,7 @@ BEGIN
   UPDATE public.interactions SET data_interacao = now() - interval '16 days' WHERE contact_id = c3 AND title = 'Prova lead';
   PERFORM public.leads_verificar_prazos();
   IF (SELECT count(*) FROM public.leads l JOIN public.lead_entradas e ON e.lead_id = l.id WHERE l.id IN (l2, l3) AND l.owner_id IS NULL AND e.motivo_fila = 'parado_15_dias' AND e.na_fila_desde IS NOT NULL) <> 2
-     OR pg_temp.ve(vb, 'leads', l2) OR pg_temp.ve(vb, 'contacts', ct_livre) OR (SELECT user_id FROM public.contacts WHERE id = c3) <> padrao THEN RAISE EXCEPTION 'lead parado não voltou para a fila'; END IF;
+     OR pg_temp.ve(vb, 'leads', l2) OR pg_temp.contato_do(vb, l2) IS NOT NULL OR (SELECT user_id FROM public.contacts WHERE id = c3) <> padrao THEN RAISE EXCEPTION 'lead parado não voltou para a fila'; END IF;
   IF (SELECT owner_id FROM public.leads WHERE id = l1) IS DISTINCT FROM va OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = l1 AND user_id = g) THEN
     RAISE EXCEPTION 'cliente da carteira perdeu o vendedor por prazo';
   END IF;

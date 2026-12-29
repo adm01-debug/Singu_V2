@@ -4,10 +4,55 @@
 
 ## Baseline atual — 233 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +1 resumo do Fator X em 2026-12-24)
 
+Os +5 de 2026-12-27 (`20261231220000`):
+
+- `lead_distribuir(uuid, uuid)`, `lead_triar(uuid, text, text)` e `lead_vendedores()`: fila de leads do gestor. A primeira
+  linha recusa quem não é gestor nem admin com segundo fator. `EXECUTE` para `authenticated`, sem `anon`.
+- `lead_contato(uuid)`: o contato do lead, para quem o recebeu: só nome, cargo, empresa, telefone e e-mail comerciais. É a
+  única porta que o lead abre; a linha do contato segue fechada. `EXECUTE` para `authenticated`, sem `anon`.
+- `fn_lead_acao_do_vendedor()`: gatilho de `leads` que registra a ação do vendedor em `lead_entradas`, onde ninguém escreve
+  pela API. Sem `EXECUTE` para `anon`/`authenticated`.
+
+Os +8 de 2026-12-26:
+
+- `empresa_contatos_vinculados(uuid)` (`20261226200000`): contatos ligados a uma empresa. Confere no corpo se quem chama
+  enxerga a empresa e devolve só nome, cargo, empresa, telefone e e-mail comerciais. `EXECUTE` para `authenticated`, sem `anon`.
+- `validate_entity_relationship()` e `fn_entity_relationships_um_principal()` (`20261226200000`): gatilhos de
+  `entity_relationships`; conferem existência das pontas e mantêm um só principal. Sem `EXECUTE` para `anon`/`authenticated`.
+- `trg_fn_sync_company_supplier()` e `trg_fn_sync_company_carrier()` (`20261226200000`): criam a ficha quando a empresa
+  ganha o papel. Quem pode mudar a empresa é a RLS de `companies`. Sem `EXECUTE` para `anon`/`authenticated`.
+- `fn_companies_cnpj_unico()` (`20261231210500`): gatilho da trava. DEFINER porque precisa enxergar o CNPJ de outra
+  carteira para recusar; a mensagem não diz de quem é. Sem `EXECUTE` para `anon`/`authenticated`.
+- `empresa_juntar_duplicada(uuid, uuid, text, uuid)` e `empresa_fusao_desfazer(uuid)` (`20261231210500`): `EXECUTE` só
+  para `service_role`; pela tela, só acontecem quando admin, gestor ou IC aprova o caso em `revisao_decidir`.
+
 O +1 de 2026-12-24 é `fator_x_resumo_institucional()` (`20261224190000_fator_x_resumo_institucional`): leitura para a
 aba Fatos do Fator X. DEFINER porque `anon` não lê `companies`, `customers` nem `config_regras_negocio`; devolve só 3
 totais e as 18 chaves fixas de `config_regras_negocio` (lista literal no corpo). `search_path = ''`, sem parâmetro, sem
 `auth.uid()`; `EXECUTE` para `anon`/`authenticated`/`service_role` por decisão do dono de expor esses totais à chave anon.
+||||||| 47a5f93ef
+Os +5 de 2026-12-27 (`20261231220000`):
+
+- `lead_distribuir(uuid, uuid)`, `lead_triar(uuid, text, text)` e `lead_vendedores()`: fila de leads do gestor. A primeira
+  linha recusa quem não é gestor nem admin. `EXECUTE` para `authenticated`, sem `anon`.
+- `fn_leads_meus_contatos()`: helper da policy de `contacts`; devolve só os contatos dos leads que o gestor entregou a quem
+  chama. DEFINER para não reentrar na RLS de `leads`. `EXECUTE` para `authenticated`, sem `anon`.
+- `fn_lead_acao_do_vendedor()`: gatilho de `leads` que registra a ação do vendedor em `lead_entradas`, onde ninguém escreve
+  pela API. Sem `EXECUTE` para `anon`/`authenticated`.
+
+Os +8 de 2026-12-26:
+
+- `empresa_contatos_vinculados(uuid)` (`20261226200000`): contatos ligados a uma empresa. Confere no corpo se quem chama
+  enxerga a empresa e devolve só nome, cargo, empresa, telefone e e-mail comerciais. `EXECUTE` para `authenticated`, sem `anon`.
+- `validate_entity_relationship()` e `fn_entity_relationships_um_principal()` (`20261226200000`): gatilhos de
+  `entity_relationships`; conferem existência das pontas e mantêm um só principal. Sem `EXECUTE` para `anon`/`authenticated`.
+- `trg_fn_sync_company_supplier()` e `trg_fn_sync_company_carrier()` (`20261226200000`): criam a ficha quando a empresa
+  ganha o papel. Quem pode mudar a empresa é a RLS de `companies`. Sem `EXECUTE` para `anon`/`authenticated`.
+- `fn_companies_cnpj_unico()` (`20261231210500`): gatilho da trava. DEFINER porque precisa enxergar o CNPJ de outra
+  carteira para recusar; a mensagem não diz de quem é. Sem `EXECUTE` para `anon`/`authenticated`.
+- `empresa_juntar_duplicada(uuid, uuid, text, uuid)` e `empresa_fusao_desfazer(uuid)` (`20261231210500`): `EXECUTE` só
+  para `service_role`; pela tela, só acontecem quando admin, gestor ou IC aprova o caso em `revisao_decidir`.
+ origin/claude/feat-lead-do-site-261227-0105
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 

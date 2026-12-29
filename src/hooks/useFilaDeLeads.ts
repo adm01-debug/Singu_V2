@@ -15,7 +15,7 @@ export const MOTIVO_FILA: Record<string, string> = {
 };
 
 const CAMPO: Record<string, string> = {
-  nome: 'nome', telefone: 'telefone', email: 'e-mail', empresa: 'empresa no cadastro', cadastro: 'conferir o cadastro',
+  nome: 'nome', telefone: 'telefone', email: 'e-mail', empresa: 'empresa no cadastro', cadastro: 'conferir o cadastro', cnpj: 'CNPJ',
 };
 
 /** Como o lead entrou e em que passo da distribuição está. Lead antigo do Bitrix não tem. */
@@ -29,6 +29,8 @@ export type EntradaLead = {
   prazoEm: string | null;
   cidade: string | null;
   naoQuerMensagem: boolean;
+  /** Pedido de não contatar ligado ao contato: `a_confirmar` espera uma pessoa. Nulo = não enxerga ou não pediu. */
+  naoContatar: { id: string; situacao: string } | null;
   /** O que falta para o cadastro ficar completo. */
   pendencias: string[];
   /** O que a pessoa informou e não bate com o contato encontrado. */
@@ -45,6 +47,8 @@ export type LinhaDeEntrada = {
   prazo_em?: string | null;
   cidade?: string | null;
   aceita_contato?: boolean | null;
+  nao_contatar_id?: string | null;
+  nao_contatar_situacao?: string | null;
   pendencias?: string[] | null;
   divergencias?: string[] | null;
 };
@@ -63,6 +67,7 @@ export function paraEntrada(row: LinhaDeEntrada): EntradaLead | null {
     prazoEm: row.prazo_em ?? null,
     cidade: row.cidade ?? null,
     naoQuerMensagem: row.aceita_contato === false,
+    naoContatar: row.nao_contatar_id && row.nao_contatar_situacao ? { id: row.nao_contatar_id, situacao: row.nao_contatar_situacao } : null,
     pendencias: rotulos(row.pendencias),
     divergencias: rotulos(row.divergencias),
   };
@@ -75,23 +80,45 @@ export function linkDoPedido(entrada: EntradaLead): string | null {
   return entrada.origemSistema === 'site' ? SITE_PEDIDOS + encodeURIComponent(entrada.leadCaptadoId) : null;
 }
 
-/** Quem cuida da fila: gestor comercial ou, enquanto não houver um, o administrador. O banco confere de novo. */
-export function useGestorDeLeads(): boolean {
-  const { user } = useAuth();
+/**
+ * Quem cuida da fila: gestor comercial ou, enquanto não houver um, o administrador com segundo fator na sessão.
+ * O banco confere de novo (fn_leads_cuida_da_fila).
+ */
+export function useGestorDeLeads(): { gestor: boolean; faltaSegundoFator: boolean } {
+  const { user, session } = useAuth();
   const { data } = useQuery({
-    queryKey: ['gestor-de-leads', user?.id],
+    queryKey: ['gestor-de-leads', user?.id, session?.access_token],
     enabled: Boolean(user?.id),
     staleTime: 5 * 60_000,
     queryFn: async () => {
-      const papeis = await Promise.all((['manager', 'admin'] as const).map(async (papel) => {
-        const { data: tem, error } = await supabase.rpc('has_role', { _user_id: user?.id ?? '', _role: papel });
+      const tem = async (papel: 'manager' | 'admin') => {
+        const { data: sim, error } = await supabase.rpc('has_role', { _user_id: user?.id ?? '', _role: papel });
         if (error) throw error;
-        return Boolean(tem);
-      }));
-      return papeis.some(Boolean);
+        return Boolean(sim);
+      };
+      if (await tem('manager')) return { gestor: true, faltaSegundoFator: false };
+      if (!(await tem('admin'))) return { gestor: false, faltaSegundoFator: false };
+      const { data: fator, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (error) throw error;
+      const confirmado = fator.currentLevel === 'aal2';
+      return { gestor: confirmado, faltaSegundoFator: !confirmado };
     },
   });
-  return data ?? false;
+  return data ?? { gestor: false, faltaSegundoFator: false };
+}
+
+/** Nome, cargo, empresa e contato comercial do cadastro: é só o que o lead mostra a quem o recebeu. */
+export function useContatoDoLead(leadId: string, ativo: boolean) {
+  return useQuery({
+    queryKey: ['lead-contato', leadId],
+    enabled: ativo,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('lead_contato', { p_lead_id: leadId });
+      if (error) throw error;
+      return data?.[0] ?? null;
+    },
+  });
 }
 
 export function useVendedoresParaLead(ativo: boolean) {
@@ -131,5 +158,23 @@ export function useAcaoDaFila(chaveDosLeads: string) {
       logger.error('Falha na fila de leads', { erro });
       toast.error(parseApiError(erro));
     },
+  });
+}
+
+/** Confirma ou descarta o pedido de não contatar de um contato que já existia. Autor e data ficam no banco. */
+export function useDecidirNaoContatar(chaveDosLeads: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, situacao }: { id: string; situacao: 'valendo' | 'nao_procede' }) => {
+      const { data, error } = await supabase.from('contato_nao_contatar').update({ situacao }).eq('id', id).select('id');
+      if (error) throw error;
+      if (!data?.length) throw new Error('Você não pode decidir por este contato.');
+      return situacao;
+    },
+    onSuccess: (situacao) => {
+      toast.success(situacao === 'valendo' ? 'Marcado: não recebe mensagem comercial.' : 'Pedido descartado: o contato segue como estava.');
+      void queryClient.invalidateQueries({ queryKey: [chaveDosLeads] });
+    },
+    onError: (erro) => toast.error(parseApiError(erro)),
   });
 }

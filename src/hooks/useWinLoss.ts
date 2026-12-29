@@ -7,7 +7,6 @@ import { ErroDeRegra, exigirAlteracao } from '@/lib/erroDeRegra';
 import type { Tables } from '@/integrations/supabase/types';
 
 // ── Types ──────────────────────────────────────────
-
 export type WinLossOutcome = 'won' | 'lost' | 'no_decision' | 'pending';
 export type ReasonCategory = 'price' | 'product' | 'timing' | 'relationship' | 'competition' | 'budget' | 'authority' | 'need' | 'other';
 export type ReasonOutcomeType = 'won' | 'lost' | 'both';
@@ -74,7 +73,6 @@ interface RecordsFilter {
 }
 
 // ── Records ──────────────────────────────────────────
-
 export function useWinLossRecords(filters: RecordsFilter = {}) {
   const { user } = useAuth();
   return useQuery({
@@ -169,7 +167,6 @@ export function useDeleteWinLossRecord() {
 }
 
 // ── Reasons ──────────────────────────────────────────
-
 export function useWinLossReasons(outcome?: ReasonOutcomeType) {
   const { user } = useAuth();
   return useQuery({
@@ -259,7 +256,6 @@ function normalizeCompetitor(row: Tables<'competitors'>, records: Array<{ compet
 }
 
 // ── Competitors ──────────────────────────────────────
-
 export function useCompetitors() {
   const { user } = useAuth();
   return useQuery({
@@ -440,7 +436,6 @@ export function useWinLossMetrics(periodDays = 90) {
 }
 
 // ── Insights ────────────────────────────────────────
-
 export function useWinLossInsights() {
   const { user } = useAuth();
   return useQuery({
