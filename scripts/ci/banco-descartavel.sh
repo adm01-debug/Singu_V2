@@ -105,6 +105,13 @@ BEGIN
 END $dono$;
 SQL
 
+echo "== tabela de arquivos protegida (como o serviço de verdade cria)"
+"${ADMIN[@]}" <<'SQL' > /tmp/descartavel-arquivos.log 2>&1 || { cat /tmp/descartavel-arquivos.log >&2; exit 1; }
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+GRANT ALL ON storage.objects TO postgres WITH GRANT OPTION;
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO anon, authenticated, service_role;
+SQL
+
 echo "== ledger e usuários de prova"
 {
   echo "CREATE SCHEMA IF NOT EXISTS supabase_migrations;"
