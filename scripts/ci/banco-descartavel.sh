@@ -19,7 +19,10 @@
 set -uo pipefail
 
 NOME="${1:-singu-ci-descartavel}"
-IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.100}"
+# Fixa o binario, nao so a versao: a 17.6.1.100 tem defeito medido (funcao RETURNS TABLE
+# negada para authenticated cai com signal 11 em vez de 42501). Producao roda 17.6.1.159.
+# Diagnostico: docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md
+IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.159}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
