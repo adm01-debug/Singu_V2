@@ -294,7 +294,6 @@ function CoberturaVinculoLegadoTab() {
         </CardTitle>
         <CardDescription>
           Dado historico da migracao do antigo CRM: contatos com e sem identificador de origem.
-          O sistema nao depende mais de nenhum fornecedor externo de CRM para este indicador.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
