@@ -37,7 +37,7 @@ DECLARE
   l1 uuid; l2 uuid; l3 uuid; l4 uuid; l5 uuid; c1 uuid; c2 uuid; c3 uuid; c4 uuid; c5 uuid; novo uuid; r jsonb; caso_uso record; i integer := 987695010;
 BEGIN
   INSERT INTO auth.users(id, email) SELECT u, u || '@revisa.example.invalid' FROM unnest(ARRAY[ic, g, va]) u;
-  INSERT INTO public.profiles(id, email, full_name, is_active) SELECT u, u || '@revisa.example.invalid', n, true FROM (VALUES (ic, 'IC'), (g, 'Gestor'), (va, 'Vendedora')) t(u, n) ON CONFLICT (id) DO UPDATE SET is_active = true, full_name = EXCLUDED.full_name;
+  INSERT INTO public.profiles(id, email, first_name, is_active) SELECT u, u || '@revisa.example.invalid', n, true FROM (VALUES (ic, 'IC'), (g, 'Gestor'), (va, 'Vendedora')) t(u, n) ON CONFLICT (id) DO UPDATE SET is_active = true, first_name = EXCLUDED.first_name;
   INSERT INTO public.user_roles(user_id, role) VALUES (ic, 'inteligencia_comercial'), (g, 'manager'), (va, 'salesperson') ON CONFLICT DO NOTHING;
   INSERT INTO public.users(id, name, is_vendedor, is_active) VALUES (987695001, 'Vendedora', true, true);
   INSERT INTO public.companies(nome_crm, is_customer) VALUES ('Zorvane Metais Matriz', true) RETURNING id INTO e1;
@@ -129,7 +129,7 @@ BEGIN
       ('anotação', 'INSERT INTO public.contact_notes(user_id, contact_id, content) VALUES ($2, $1, ''Anotação'')'),
       ('telefone', 'INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) SELECT $1, ''20991119999'', ''20991119999'' WHERE $2 IS NOT NULL'),
       ('segundo e-mail', 'INSERT INTO public.contact_emails(contact_id, email) SELECT $1, ''outro@revisa.example.invalid'' WHERE $2 IS NOT NULL'),
-      ('compartilhado', 'INSERT INTO public.user_contacts_link(user_id, contact_id, shared_by, permission) SELECT p.id, $1, $2, ''view'' FROM public.profiles p WHERE p.full_name = ''IC'' AND p.email LIKE ''%@revisa.example.invalid'''),
+      ('compartilhado', 'INSERT INTO public.user_contacts_link(user_id, contact_id, shared_by, permission) SELECT p.id, $1, $2, ''view'' FROM public.profiles p WHERE p.first_name = ''IC'' AND p.email LIKE ''%@revisa.example.invalid'''),
       ('nome mudado', 'UPDATE public.contacts SET first_name = ''Outra'' WHERE id = $1 AND $2 IS NOT NULL'),
       ('empresa ligada', 'UPDATE public.contacts SET company_id = (SELECT e.id FROM public.companies e WHERE e.nome_crm = ''Quiplotec'' ORDER BY e.created_at DESC LIMIT 1) WHERE id = $1 AND $2 IS NOT NULL'),
       ('lead convertido', 'UPDATE public.leads SET status = ''convertido'' WHERE contact_id = $1 AND $2 IS NOT NULL'),
