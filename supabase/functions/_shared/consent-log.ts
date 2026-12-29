@@ -9,8 +9,6 @@
  * autorização anterior.
  */
 
-import { bestEffortWrite } from "./best-effort-write.ts";
-
 /** Termos que revogam a comunicação por WhatsApp. Comparação é exata: "não quero
  * perder a promoção" não pode virar revogação por acidente. */
 const OPT_OUT_KEYWORDS = [
@@ -102,17 +100,16 @@ export async function registrarOptOutDoWhatsApp(
 ): Promise<string | null> {
   const keyword = detectOptOutKeyword(input.text);
   if (!keyword) return null;
-  await bestEffortWrite(
-    supabase.from("crm_consent_audit_logs").insert(
-      buildOptOutConsentRow({
-        userId: input.userId,
-        contactId: input.contactId,
-        keyword,
-        instance: input.instance,
-        phone: input.phone,
-      }) as never,
-    ),
-    "consent opt-out insert error:",
+  const { error } = await supabase.from("crm_consent_audit_logs").insert(
+    buildOptOutConsentRow({
+      userId: input.userId,
+      contactId: input.contactId,
+      keyword,
+      instance: input.instance,
+      phone: input.phone,
+    }) as never,
   );
+  // Pedido de saída não se perde: quem chama devolve a mensagem para a fila e ela é tentada de novo.
+  if (error) throw new Error(`Pedido de saída não registrado: ${(error as { message?: string }).message ?? "erro do banco"}`);
   return keyword;
 }
