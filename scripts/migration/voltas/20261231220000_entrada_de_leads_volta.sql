@@ -151,7 +151,7 @@ DROP INDEX IF EXISTS public.idx_leads_contact;
 
 ALTER TABLE public.cadastro_triagem DROP CONSTRAINT IF EXISTS cadastro_triagem_origem_check;
 ALTER TABLE public.cadastro_triagem ADD CONSTRAINT cadastro_triagem_origem_check
-  CHECK (origem IN ('site', 'whatsapp', 'telefone', 'email', 'indicacao', 'outro'));
+  CHECK (origem IN ('zapp', 'hello', 'outro'));
 
 ALTER TABLE public.users DROP COLUMN IF EXISTS dp_colaborador_id;
 
