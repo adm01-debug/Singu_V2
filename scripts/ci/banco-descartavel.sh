@@ -19,7 +19,10 @@
 set -uo pipefail
 
 NOME="${1:-singu-ci-descartavel}"
-IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.100}"
+# 17.6.1.159 = mesma imagem do banco de producao. A 17.6.1.100 derrubava o
+# backend com signal 11 ao negar EXECUTE de funcao RETURNS TABLE/SETOF chamada
+# por authenticated/anon (ver docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md).
+IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.159}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
