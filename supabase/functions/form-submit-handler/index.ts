@@ -1,8 +1,20 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { parseContract } from "../_shared/zod-contract.ts";
+import { z } from "npm:zod@3.23.8";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5, message: "Too many form submissions. Please wait before trying again." });
+
+// AUDC-06: o schema recusa o corpo errado com 422 e o campo citado, em vez de
+// cair na ramificacao manual que respondia 400 sem dizer o campo.
+const CorpoSchema = z.object({
+  slug: z.string().max(128),
+  data: z.record(z.unknown()),
+  utms: z.record(z.unknown()).optional(),
+  page_url: z.string().optional(),
+  user_agent: z.string().optional(),
+}).passthrough();
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -21,32 +33,22 @@ Deno.serve(async (req) => {
   if (bodyError) return bodyError;
 
   try {
-    const body = rawBody && typeof rawBody === "object" && !Array.isArray(rawBody)
+    const corpo = rawBody && typeof rawBody === "object" && !Array.isArray(rawBody)
       ? rawBody as Record<string, unknown>
       : {};
-    const { slug, data, utms = {}, page_url, user_agent } = body || {};
 
     // AUDC-06: honeypot invisivel preenchido = bot. Responde ok sem gravar para nao
     // ensinar o robo a detectar a armadilha.
-    const honeypot = body["_hp"] ?? body["website_url"];
+    const honeypot = corpo["_hp"] ?? corpo["website_url"];
     if (typeof honeypot === "string" && honeypot.trim() !== "") {
       return new Response(JSON.stringify({ ok: true }), {
         headers: { ...cors, "Content-Type": "application/json" },
       });
     }
 
-    if (!slug || typeof slug !== "string" || slug.length > 128) {
-      return new Response(JSON.stringify({ error: "slug required (string ≤128 chars)" }), {
-        status: 400,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return new Response(JSON.stringify({ error: "data must be a plain object" }), {
-        status: 400,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
+    const parsed = parseContract(CorpoSchema, corpo, req);
+    if (parsed instanceof Response) return parsed;
+    const { slug, data, utms = {}, page_url, user_agent } = parsed.data;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,

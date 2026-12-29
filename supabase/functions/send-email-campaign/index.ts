@@ -7,12 +7,20 @@ import {
   assertAccessAllowed, guardBody, handleCorsAndMethod, jsonError, jsonOk, requireCronSecretOrAuth,
 } from "../_shared/auth.ts";
 import { sendResendEmail } from "../_shared/resend.ts";
+import { parseContract } from "../_shared/zod-contract.ts";
 import { type Campanha, type Deps, limiteDaExecucao, processarCampanha, type Resultado } from "./envio.ts";
+import { z } from "npm:zod@3.23.8";
 
 const COLUNAS = "id, user_id, subject, content_html, content_text, status";
 const ENVIAVEIS = ["draft", "scheduled", "paused", "sending"];
 const DESATIVADO = "O envio de campanhas está desativado: falta configurar o serviço de e-mail.";
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Usuario manda `campaignId`; cron manda corpo vazio. O envelope 422 diz o campo.
+const CorpoSchema = z.object({
+  campaignId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, {
+    message: "campaignId inválido",
+  }).optional(),
+});
 
 const envioAtivo = () => Deno.env.get("EMAIL_CAMPAIGNS_ENABLED") === "true" && !!Deno.env.get("RESEND_API_KEY");
 
@@ -82,8 +90,10 @@ Deno.serve(async (req) => {
     const limite = limiteDaExecucao(Deno.env.get("EMAIL_CAMPAIGNS_BATCH_LIMIT"));
     if (!caller.userId) return jsonOk({ enabled: true, campaigns: await continuarTodas(deps, limite) }, req);
 
-    const campaignId = (body as { campaignId?: unknown } | null)?.campaignId;
-    if (typeof campaignId !== "string" || !UUID.test(campaignId)) return jsonError("campaignId inválido", 400, req);
+    const parsed = parseContract(CorpoSchema, body, req);
+    if (parsed instanceof Response) return parsed;
+    const campaignId = parsed.data.campaignId;
+    if (!campaignId) return jsonError("campaignId inválido", 400, req);
     return await iniciar(req, deps, caller.userId, campaignId, limite);
   } catch (e) {
     console.error("send-email-campaign:", e instanceof Error ? e.message : e);
