@@ -1,6 +1,6 @@
 import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 
-type Scenario = 'ausente' | 'sem-id' | 'confirmado' | 'log-falha' | 'evento-falha' | 'avanco-vazio' | 'consulta-falha' | 'contato-alheio' | 'legado' | 'legado-retomado' | 'legado-sem-recibo' | 'confirmado-existente' | 'manual' | 'sequencia-pausada' | 'resposta' | 'bounce-espera' | 'bounce-apos' | 'progresso-nulo' | 'progresso-nulo-falha' | 'logs-paginados' | 'arquivado-apos-preload' | 'arquivado-antes-reserva' | 'reserva-ocupada' | 'reserva-resposta-perdida' | 'reserva-rejeitada-sem-reserva' | 'reserva-rejeitada-com-reserva' | 'provedor-incerto';
+type Scenario = 'ausente' | 'sem-id' | 'confirmado' | 'log-falha' | 'evento-falha' | 'avanco-vazio' | 'consulta-falha' | 'contato-alheio' | 'legado' | 'legado-retomado' | 'legado-sem-recibo' | 'confirmado-existente' | 'manual' | 'sequencia-pausada' | 'resposta' | 'bounce-espera' | 'bounce-apos' | 'progresso-nulo' | 'progresso-nulo-falha' | 'logs-paginados' | 'arquivado-apos-preload' | 'arquivado-antes-reserva' | 'reserva-ocupada' | 'reserva-resposta-perdida' | 'reserva-rejeitada-sem-reserva' | 'reserva-rejeitada-com-reserva' | 'provedor-incerto' | 'pediu-para-sair' | 'saida-sem-resposta';
 interface Operation { table: string; method: string; body: Record<string, unknown>; query: URLSearchParams }
 
 const owner = '11111111-1111-4111-8111-111111111111';
@@ -115,6 +115,12 @@ async function withProcessor(scenario: Scenario, test: (call: (manual?: boolean,
     // pediu ao banco -- senao toda contagem de chamadas ganha +1.
     if (url.pathname === '/rest/v1/rpc/rate_limit_hit') {
       return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
+    }
+    // Quem pediu para sair (migration 20270101210000): fora de `operations` pelo mesmo motivo do limite acima.
+    if (url.pathname === '/rest/v1/rpc/contatos_bloqueados_para_envio') {
+      assertEquals(await req.json(), { p_contact_ids: [contact], p_canal: 'email' });
+      if (scenario === 'saida-sem-resposta') return json({ code: 'XX000', message: 'fora' }, 500);
+      return json(scenario === 'pediu-para-sair' ? [{ contact_id: contact, motivo: 'saiu_deste_canal' }] : []);
     }
     const body = req.method === 'GET' ? {} : await req.json();
     operations.push({ table, method: req.method, body, query: url.searchParams });
@@ -254,6 +260,19 @@ Deno.test('Sequências: rejeição confirmada sem reserva pausa e registra falha
   assertEquals(result.stats.paused, 1);
   assert(operations.some(operation => operation.table === 'sequence_send_log' && operation.body.status === 'failed'));
   assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.table === 'release_sequence_email_send'));
+}));
+
+Deno.test('Sequências: quem pediu para sair não recebe, e a pausa diz o motivo', () => withProcessor('pediu-para-sair', async (call, operations) => {
+  const result = await (await call()).json();
+  assertEquals([result.stats.sent, result.stats.paused], [0, 1]);
+  assertEquals(operations.find(businessPatch)?.body.paused_reason, 'O contato pediu para não receber mensagens por e-mail');
+  assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.table === 'reserve_sequence_email_send'));
+}));
+
+Deno.test('Sequências: sem saber quem pode receber, não envia', () => withProcessor('saida-sem-resposta', async (call, operations) => {
+  const result = await (await call()).json();
+  assertEquals([result.stats.sent, result.stats.advanced], [0, 0]);
+  assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.table === 'reserve_sequence_email_send'));
 }));
 
 Deno.test('Sequências: rejeição confirmada com reserva concorrente não pausa', () => withProcessor('reserva-rejeitada-com-reserva', async (call, operations) => {

@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { requireCronSecret, scopedCorsHeaders } from '../_shared/auth.ts';
 import { AI_CHAT_URL, aiKey, aiModel, fetchAI } from '../_shared/fetch-utils.ts';
-import { filtroDepoisDoCursor, mapearMensagens, type Cursor, type ZappContato, type ZappMensagem } from './mapear.ts';
+import { filtroDepoisDoCursor, mapearMensagens, type Cursor, type LinhaIngestao, type ZappContato, type ZappMensagem } from './mapear.ts';
+import { detectOptOutKeyword, registrarOptOutDoWhatsApp } from '../_shared/consent-log.ts';
 import { INSTRUCAO_TRIAGEM, lerRespostaTriagem, type RespostaTriagem } from './triagem.ts';
 
 /**
@@ -34,6 +35,22 @@ async function lerContatosZapp(zapp: SupabaseClient, ids: string[]): Promise<Map
     for (const c of (data ?? []) as ZappContato[]) mapa.set(c.id, c);
   }
   return mapa;
+}
+
+/** "PARAR" recebido pelo Zapp vira pedido de saída, igual ao que chega pela Evolution. Roda antes de salvar o cursor:
+ *  se falhar, a próxima rodada relê o lote. */
+async function registrarPedidosDeSaida(admin: SupabaseClient, linhas: LinhaIngestao[]) {
+  const pedidos = new Map(linhas.filter((l) => !l.from_me && l.message_type === 'text' && detectOptOutKeyword(l.content))
+    .map((l) => [l.zapp_message_id, l]));
+  if (pedidos.size === 0) return;
+  const { data, error } = await admin.from('whatsapp_messages').select('message_id, contact_id, user_id')
+    .eq('instance_name', 'zapp-web').in('message_id', [...pedidos.keys()]);
+  if (error) throw new Error(`pedidos de saída: ${error.code ?? 'erro'}`);
+  for (const m of (data ?? []) as Array<{ message_id: string; contact_id: string | null; user_id: string | null }>) {
+    if (!m.contact_id || !m.user_id) continue;
+    const { content, phone } = pedidos.get(m.message_id)!;
+    await registrarOptOutDoWhatsApp(admin, { text: content, userId: m.user_id, contactId: m.contact_id, instance: 'zapp-web', phone });
+  }
 }
 
 async function rodarDisc(admin: SupabaseClient) {
@@ -153,6 +170,7 @@ Deno.serve(async (req) => {
         const { data, error } = await admin.rpc('ingest_zapp_whatsapp_messages', { p_messages: linhas });
         if (error) throw new Error(`ingestão: ${error.code ?? 'erro'}`);
         ingestao = data as typeof ingestao;
+        await registrarPedidosDeSaida(admin, linhas);
       }
       // O cursor só anda depois da gravação confirmada: falha acima relê o mesmo lote na próxima vez.
       const ultima = lote[lote.length - 1];
