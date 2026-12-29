@@ -2,7 +2,31 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
+<<<<<<< HEAD
 ## Baseline atual — 227 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26)
+||||||| parent of 169585d09 (feat(contatos): gestor junta o cadastro pendente ao contato que já existe, com volta)
+## Baseline atual — 232 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27)
+
+Os +5 de 2026-12-27 (`20261231220000`):
+
+- `lead_distribuir(uuid, uuid)`, `lead_triar(uuid, text, text)` e `lead_vendedores()`: fila de leads do gestor. A primeira
+  linha recusa quem não é gestor nem admin com segundo fator. `EXECUTE` para `authenticated`, sem `anon`.
+- `lead_contato(uuid)`: o contato do lead, para quem o recebeu: só nome, cargo, empresa, telefone e e-mail comerciais. É a
+  única porta que o lead abre; a linha do contato segue fechada. `EXECUTE` para `authenticated`, sem `anon`.
+- `fn_lead_acao_do_vendedor()`: gatilho de `leads` que registra a ação do vendedor em `lead_entradas`, onde ninguém escreve
+  pela API. Sem `EXECUTE` para `anon`/`authenticated`.
+=======
+## Baseline atual — 235 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +3 juntar cadastro pendente em 2026-12-27)
+
+Os +5 de 2026-12-27 (`20261231220000`):
+
+- `lead_distribuir(uuid, uuid)`, `lead_triar(uuid, text, text)` e `lead_vendedores()`: fila de leads do gestor. A primeira
+  linha recusa quem não é gestor nem admin com segundo fator. `EXECUTE` para `authenticated`, sem `anon`.
+- `lead_contato(uuid)`: o contato do lead, para quem o recebeu: só nome, cargo, empresa, telefone e e-mail comerciais. É a
+  única porta que o lead abre; a linha do contato segue fechada. `EXECUTE` para `authenticated`, sem `anon`.
+- `fn_lead_acao_do_vendedor()`: gatilho de `leads` que registra a ação do vendedor em `lead_entradas`, onde ninguém escreve
+  pela API. Sem `EXECUTE` para `anon`/`authenticated`.
+>>>>>>> 169585d09 (feat(contatos): gestor junta o cadastro pendente ao contato que já existe, com volta)
 
 Os +8 de 2026-12-26:
 
