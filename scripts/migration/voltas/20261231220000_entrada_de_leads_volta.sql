@@ -7,7 +7,13 @@
 
 BEGIN;
 
-SELECT cron.unschedule('singu-leads-prazos') WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'singu-leads-prazos');
+DO $cron$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron')
+     AND EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'singu-leads-prazos') THEN
+    PERFORM cron.unschedule('singu-leads-prazos');
+  END IF;
+END $cron$;
 
 DROP TRIGGER IF EXISTS trg_leads_acao_do_vendedor ON public.leads;
 DROP TRIGGER IF EXISTS trg_leads_guarda_entrada ON public.leads;
@@ -92,6 +98,8 @@ DROP FUNCTION IF EXISTS public.fn_contato_nao_contatar_carimbo();
 DROP FUNCTION IF EXISTS public.fn_leads_cuida_da_fila();
 
 -- A view volta às colunas de antes: nome e tipo de cada coluna ficam iguais aos da versão anterior.
+-- Remove coluna, por isso é DROP e não CREATE OR REPLACE: o Postgres recusa trocar a lista de colunas de uma view existente.
+DROP VIEW IF EXISTS public.vw_leads_full;
 CREATE OR REPLACE VIEW public.vw_leads_full WITH (security_invoker='true') AS
  SELECT l.id,
     l.codigo,
@@ -145,6 +153,10 @@ CREATE OR REPLACE VIEW public.vw_leads_full WITH (security_invoker='true') AS
      LEFT JOIN public.companies c ON ((l.company_id = c.id)))
      LEFT JOIN public.contacts ct ON ((l.contact_id = ct.id)))
   WHERE (l.deleted_at IS NULL);
+
+-- Os acessos da view somem junto com ela no DROP; aqui voltam iguais aos de antes.
+GRANT SELECT, INSERT, DELETE, MAINTAIN, UPDATE ON TABLE public.vw_leads_full TO authenticated;
+GRANT ALL ON TABLE public.vw_leads_full TO service_role;
 DROP TABLE IF EXISTS public.contato_nao_contatar;
 DROP TABLE IF EXISTS public.lead_entradas;
 DROP INDEX IF EXISTS public.idx_leads_contact;
