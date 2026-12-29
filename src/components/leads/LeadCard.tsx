@@ -12,6 +12,7 @@ import {
   nomeDoLead, ROTULO_STATUS, STATUS_APLICAVEIS,
   type LeadLinha, type StatusLead,
 } from '@/hooks/useLeads';
+import { LeadEntrada } from '@/components/leads/LeadEntrada';
 
 const ESTILO_STATUS: Record<StatusLead, string> = {
   novo: 'border-primary/30 bg-primary/5 text-primary',
@@ -32,9 +33,10 @@ type Props = {
   lead: LeadLinha;
   aoMudarStatus: (lead: LeadLinha, status: StatusLead) => void;
   salvando: boolean;
+  gestor?: boolean;
 };
 
-export function LeadCard({ lead, aoMudarStatus, salvando }: Props) {
+export function LeadCard({ lead, aoMudarStatus, salvando, gestor = false }: Props) {
   const criadoEm = dataCurta(lead.criadoEm);
   const nome = nomeDoLead(lead);
 
@@ -45,7 +47,7 @@ export function LeadCard({ lead, aoMudarStatus, salvando }: Props) {
           <div className="min-w-0 space-y-1">
             <div className="flex items-center gap-2 min-w-0">
               <User className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
-              {lead.contactId ? (
+              {lead.contactId && lead.abreContato ? (
                 <Link to={`/contatos/${lead.contactId}`} className="text-sm font-medium truncate hover:underline">
                   {nome}
                 </Link>
@@ -74,7 +76,7 @@ export function LeadCard({ lead, aoMudarStatus, salvando }: Props) {
             <Badge variant="outline" className={`text-[10px] ${ESTILO_STATUS[lead.status]}`}>
               {ROTULO_STATUS[lead.status]}
             </Badge>
-            <DropdownMenu>
+            {lead.meu && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="sm" variant="outline" disabled={salvando}>
                   Mudar status
@@ -87,7 +89,7 @@ export function LeadCard({ lead, aoMudarStatus, salvando }: Props) {
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>}
           </div>
         </div>
 
@@ -114,6 +116,8 @@ export function LeadCard({ lead, aoMudarStatus, salvando }: Props) {
             Motivo: {lead.motivoDesqualificacao}
           </p>
         )}
+
+        {lead.entrada && <LeadEntrada lead={lead} entrada={lead.entrada} gestor={gestor} />}
 
         {lead.companyId && (
           <Link

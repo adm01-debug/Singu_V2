@@ -11,9 +11,9 @@ import {
   type PapelTriagem,
 } from '@/hooks/useTriagemCadastros';
 import { parseApiError } from '@/lib/errorMessages';
-import { EntityPicker } from './EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 
-const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação' };
+const ORIGEM: Record<string, string> = { zapp: 'WhatsApp', hello: 'Ligação', site: 'Site' };
 const CONFIANCA = { alta: 'certeza alta', media: 'certeza média', baixa: 'certeza baixa' } as const;
 
 function LinhaTriagem({ item }: { item: CadastroEmTriagem }) {
@@ -53,6 +53,8 @@ function LinhaTriagem({ item }: { item: CadastroEmTriagem }) {
             {item.prova && <span>“{item.prova}”</span>}
             {item.empresa_citada && <span className="text-muted-foreground">Empresa citada: {item.empresa_citada}</span>}
           </div>
+        ) : item.empresa_citada ? (
+          <p className="text-sm text-muted-foreground">Empresa informada: {item.empresa_citada}</p>
         ) : (
           <p className="text-sm text-muted-foreground">Ainda sem conversa suficiente para sugerir.</p>
         )}
@@ -77,7 +79,7 @@ function LinhaTriagem({ item }: { item: CadastroEmTriagem }) {
   );
 }
 
-/** Quem chegou sozinho pelo WhatsApp ou por ligação, com o papel sugerido, à espera de uma pessoa. */
+/** Quem chegou sozinho pelo WhatsApp, por ligação ou pelo site, com o papel sugerido, à espera de uma pessoa. */
 export function TriagemFila({ itens }: { itens: CadastroEmTriagem[] }) {
   return (
     <ul className="divide-y">
