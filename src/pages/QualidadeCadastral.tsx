@@ -14,8 +14,7 @@ import {
   useCnpjsDuplicados,
   useCnpjsInvalidos,
   useEmpresasIncompletas,
-  usePendenciasQualidade,
-  useCoberturaVinculoLegado,
+  usePendenciasQualidade, useCoberturaVinculoLegado,
 } from '@/hooks/useQualidadeCadastral';
 
 const POR_PAGINA = 25;
@@ -38,7 +37,10 @@ function Paginacao({ pagina, total, onMudar }: { pagina: number; total: number; 
   return (
     <div className="mt-3 flex items-center justify-between gap-2">
       <p className="text-xs text-muted-foreground">Página {pagina} de {paginas} · {formatNumero(total)} registro(s)</p>
-      <div className="flex gap-2"><Button variant="outline" size="sm" disabled={pagina <= 1} onClick={() => onMudar(pagina - 1)}>Anterior</Button><Button variant="outline" size="sm" disabled={pagina >= paginas} onClick={() => onMudar(pagina + 1)}>Próxima</Button></div>
+      <div className="flex gap-2">
+        <Button variant="outline" size="sm" disabled={pagina <= 1} onClick={() => onMudar(pagina - 1)}>Anterior</Button>
+        <Button variant="outline" size="sm" disabled={pagina >= paginas} onClick={() => onMudar(pagina + 1)}>Próxima</Button>
+      </div>
     </div>
   );
 }
@@ -442,6 +444,7 @@ export default function QualidadeCadastral() {
   ];
 
   const carregandoKpis = pendencias.isLoading;
+
   return (
     <>
       <Helmet>

@@ -55,22 +55,6 @@ function fixture(options: FixtureOptions = {}) {
     const p = url.searchParams;
     if (url.pathname.startsWith("/rest/v1/rpc/")) {
       rpcs.push(table);
-      if (table === "verify_mcp_connection") {
-        // O banco real compara o sha256 dentro do SQL; o trigger mascara config.token como '***'.
-        const body = await req.json() as Row;
-        const esperado = (conn?.config as Row | undefined)?.token;
-        if (
-          !conn || conn.is_active !== true || typeof esperado !== "string" ||
-          body?.p_token !== esperado
-        ) {
-          return Response.json([]);
-        }
-        return Response.json([{
-          id: conn.id,
-          created_by: conn.created_by ?? null,
-          allowed_tools: (conn.config as Row | undefined)?.allowed_tools ?? null,
-        }]);
-      }
       return Response.json(false);
     }
     if (method === "GET" && table === "connection_configs") {

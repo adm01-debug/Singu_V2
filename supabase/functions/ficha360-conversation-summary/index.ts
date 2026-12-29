@@ -4,7 +4,6 @@ import { z } from "npm:zod@3.23.8";
 import { handleCorsAndMethod, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -218,9 +217,9 @@ Gere o resumo estruturado.`;
 
   let summary: Record<string, unknown>;
   try {
-    summary = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
+    summary = JSON.parse(toolCall.function.arguments);
   } catch {
-    return jsonError("Não foi possível interpretar a resposta da IA.", 502, req);
+    return jsonError("Não foi possível interpretar a resposta da IA.", 500, req);
   }
 
   const model = "google/gemini-3-flash-preview";

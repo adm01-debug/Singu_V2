@@ -4,7 +4,6 @@ import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { validate } from "../_shared/validate.ts";
-import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5, message: "Análise de whitespace muito frequente. Aguarde." });
 
@@ -91,7 +90,7 @@ Para cada oportunidade, retorne tipo, categoria de produto/serviço, valor estim
 
   let args: Record<string, unknown>;
   try {
-    args = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
+    args = JSON.parse(toolCall.function.arguments);
   } catch {
     return [];
   }

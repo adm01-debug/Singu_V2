@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { z } from 'zod';
 import { invokeEdge } from '@/lib/invokeEdge';
 import { Database, Json } from "@/integrations/supabase/types";
+import { type BattleCard } from "@/hooks/useBattleCards";
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
 
@@ -14,12 +15,13 @@ export type PlaybookScenario =
 
 export type PlaybookSectionType = "talktrack" | "questions" | "objections" | "next_steps" | "resources";
 
-export interface PlaybookSection {
+// `type`, não `interface`: assim o conteúdo cabe na coluna Json sem cast.
+export type PlaybookSection = {
   title: string;
   type: PlaybookSectionType;
   body: string;
   items: string[];
-}
+};
 
 export interface SalesPlaybook {
   id: string;
@@ -60,11 +62,6 @@ export interface PlaybookFilters {
 
 type PlaybookInsert = Database["public"]["Tables"]["sales_playbooks"]["Insert"];
 type PlaybookUpdate = Database["public"]["Tables"]["sales_playbooks"]["Update"];
-
-// Um playbook é uma linha de `sales_playbooks`: se não trouxer `id`, não serve à tela.
-function ehPlaybook(valor: unknown): valor is SalesPlaybook {
-  return typeof valor === "object" && valor !== null && typeof (valor as Record<string, unknown>).id === "string";
-}
 
 export function usePlaybooks(filters: PlaybookFilters = {}) {
   const { user } = useAuth();
@@ -119,7 +116,7 @@ export function useUpsertPlaybook() {
         stage_target: input.stage_target,
         industry_target: input.industry_target,
         persona_target: input.persona_target,
-        content: (input.content as unknown as Json) ?? { sections: [] },
+        content: input.content ?? { sections: [] },
         tags: input.tags ?? [],
         active: input.active ?? true,
         user_id: user.id,
@@ -137,7 +134,7 @@ export function useUpsertPlaybook() {
         
         if (error) throw error;
         if (!data) throw new Error("Playbook não encontrado");
-        return data;
+        return data as unknown as SalesPlaybook;
       }
 
       if (!input.name) throw new Error("Nome do playbook é obrigatório");
@@ -157,7 +154,7 @@ export function useUpsertPlaybook() {
       
       if (error) throw error;
       if (!data) throw new Error("Falha ao criar playbook");
-      return data;
+      return data as unknown as SalesPlaybook;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["playbooks"] });
@@ -192,7 +189,7 @@ export function useDeletePlaybook() {
 }
 
 // looseObject: confere o que a tela usa e mantém o resto da linha como veio do banco.
-const geradoSchema = z.object({ playbook: z.looseObject({ id: z.string(), name: z.string() }) });
+const geradoSchema = z.object({ playbook: z.looseObject({ id: z.string() }) });
 const recomendacoesSchema = z.object({
   recommendations: z.array(z.object({
     playbook: z.looseObject({ id: z.string(), name: z.string(), scenario: z.string() }),
@@ -215,8 +212,7 @@ export function useGeneratePlaybook() {
     }) => {
       // A function devolve { playbook, generated }: o playbook salvo vem dentro de `playbook`.
       const { playbook } = await invokeEdge("playbook-generator", input, geradoSchema);
-      if (!ehPlaybook(playbook)) throw new Error("Resposta inesperada do gerador de playbook");
-      return playbook;
+      return playbook as unknown as SalesPlaybook;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["playbooks"] });
@@ -241,7 +237,10 @@ export function useRecommendPlaybooks() {
       competitor_mentioned?: string;
     }) => {
       const data = await invokeEdge("playbook-recommender", input, recomendacoesSchema);
-      return data;
+      return data as unknown as {
+        recommendations: Array<{ playbook: SalesPlaybook; score: number; reasons: string[] }>;
+        battle_card?: BattleCard;
+      };
     },
     onError: (e: Error) => toast.error(parseApiError(e, "Erro ao recomendar playbooks")),
   });
@@ -256,7 +255,7 @@ export function useLogPlaybookUsage() {
       contact_id?: string; 
       deal_id?: string;
       action: "opened" | "copied" | "shared" | "recommended" | "used_in_deal";
-      context?: Record<string, unknown>;
+      context?: Record<string, Json>;
     }) => {
       if (!user) throw new Error('Not authenticated');
       
@@ -267,7 +266,7 @@ export function useLogPlaybookUsage() {
         battle_card_id: input.battle_card_id ?? null,
         contact_id: input.contact_id ?? null,
         deal_id: input.deal_id ?? null,
-        context: (input.context as unknown as Json) ?? null,
+        context: input.context ?? null,
       });
       
       if (error) {

@@ -39,7 +39,7 @@ Deno.test("Evolution preserva autenticação e ingestão mesmo quando log best-e
     if (table === "interactions") return Response.json({ id: "interaction-1" });
     // F/F15: webhook dispara crm-automation-monitor via functions.invoke (best-effort, fire-and-forget)
     if (req.method === "POST" && table === "crm-automation-monitor") return Response.json({ success: true });
-    throw new Error(`Consulta inesperada: ${new URL(req.url).pathname}`);
+    throw new Error(`Consulta inesperada: ${table}`);
   }, async submit => {
     const unauthorized = await submit({ event: "messages.upsert", instance: "teste" });
     assertEquals(unauthorized.status, 401);
@@ -182,16 +182,13 @@ Deno.test("bloqueios IP e geográfico permanecem negados mesmo sem gravar log", 
   let logs = 0;
   await withHandler("validate-access", req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    // withAuth consulta o limitador (rate_limit_hit) antes do handler; o que se
-    // exercita aqui e o bloqueio IP/geo, nao a cota, entao responde sempre liberado.
-    if (table === "rate_limit_hit") return Response.json({ allowed: true, remaining: 999 });
     if (table === "access_security_settings") return Response.json({ enable_ip_restriction: true, enable_geo_blocking: true });
     // O IP e o pais vem do servidor (x-forwarded-for / x-sb-country) desde
     // FLX-16/N-6: o corpo e so fallback e nao pode furar o bloqueio.
     if (table === "ip_whitelist") return Response.json([{ ip_address: "198.51.100.7" }]);
     if (table === "geo_allowed_countries") return Response.json([{ country_code: "BR" }]);
     if (table === "access_blocked_log") { logs++; return denied(); }
-    throw new Error(`Consulta inesperada: ${new URL(req.url).pathname}`);
+    throw new Error(`Consulta inesperada: ${table}`);
   }, async submit => {
     // Fail-closed (politica.ts): IP/pais fora da allowlist recusa, e dado ausente
     // tambem recusa com motivo *_indisponivel -- nunca libera por omissao.
@@ -235,7 +232,7 @@ Deno.test("revalidação usa os dois mapas de verificação e preserva propriet�
     if (table === "email_verifications") return Response.json([{ contact_id: contact, status: "invalid", verified_at: "2000-01-01" }]);
     if (table === "phone_validations") return Response.json([{ contact_id: contact, status: "invalid", validated_at: "2000-01-01" }]);
     if (table === "validation_queue") { queued.push(await req.json()); return new Response(null, { status: 204 }); }
-    throw new Error(`Consulta inesperada: ${new URL(req.url).pathname}`);
+    throw new Error(`Consulta inesperada: ${table}`);
   }, async submit => {
     const response = await submit({ kind: "both", statuses: ["invalid"], olderThanDays: 1, limit: 5 },
       { Authorization: "Bearer sessao-teste" });

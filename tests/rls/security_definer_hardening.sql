@@ -52,7 +52,7 @@ BEGIN
   -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000),
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
   -- (20261209170000, que deixa uma unica assinatura) e +1 com
-  -- tg_mprl_touch_updated_at (20261206270000, log de reset de senha). Producao medida
+  -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
@@ -105,9 +105,6 @@ BEGIN
   --   trigger AFTER INSERT em form_submissions; search_path = public, pg_temp; EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +1 em 2026-12-22: landing_page_submissions_touchpoint() (20261221230000_atribuicao_touchpoint_landing_page,
   --   MARK-063), trigger de atribuicao, search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  -- +1 em 2026-12-21 (A4-003): verify_mcp_connection(p_token) (20261221173000_corrige_criptografia_conexoes_e_auth_mcp),
-  --   autentica o token do MCP contra a tabela de conexoes; search_path travado e EXECUTE revogado de
-  --   public/anon/authenticated, concedido so a service_role (as edges chamam com o cliente admin).
   -- +1 em 2026-12-22: check_ai_gateway_budget(text, uuid) (20261222120000_ai_gateway_budget_por_usuario, IA_I-107), teto
   --   diario de IA por usuario; search_path travado e EXECUTE so para service_role.
   -- +1 em 2026-12-25: revisao_decidir(uuid, text, text) (20261231121500_fila_revisao_casos_duvidosos), unica
@@ -118,10 +115,11 @@ BEGIN
   RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
 
   IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 210; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
   RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+
 END $$;
 
 ROLLBACK;

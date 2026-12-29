@@ -25,7 +25,9 @@
 # Saida: codigo 0 somente se todas as migrations aplicarem. Lista as falhas.
 set -uo pipefail
 
-IMAGEM="${1:-supabase/postgres:17.6.1.100}"
+# Mesmo binario de producao: a 17.6.1.100 tem defeito medido, ver
+# docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md
+IMAGEM="${1:-supabase/postgres:17.6.1.159}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
@@ -42,7 +44,9 @@ limpar() { docker rm -f -v "$CONTAINER" >/dev/null 2>&1 || true; }
 trap limpar EXIT
 
 echo "== subindo $IMAGEM como $CONTAINER"
-docker run -d --name "$CONTAINER" -e POSTGRES_PASSWORD=pw "$IMAGEM" >/dev/null || {
+# Sem rede e sem agendador: as migrations criam rotinas e gatilhos que chamam a produção de verdade.
+docker run -d --name "$CONTAINER" --network none -e POSTGRES_PASSWORD=pw "$IMAGEM" \
+  postgres -D /etc/postgresql -c cron.launch_active_jobs=off >/dev/null || {
   echo "FALHA: nao foi possivel subir $IMAGEM" >&2; exit 1; }
 
 # pg_isready sem host responde pelo socket local, que o supabase/postgres

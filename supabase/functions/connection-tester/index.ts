@@ -54,20 +54,14 @@ async function testN8n(config: Record<string, unknown>): Promise<TestResult> {
 }
 
 async function testMcpClaude(config: Record<string, unknown>): Promise<TestResult> {
-  const configured = String(config.server_url ?? config.url ?? "").trim();
-  const base = trimTrailingSlashes(Deno.env.get("SUPABASE_URL") ?? "");
-  const url = configured || (base ? `${base}/functions/v1/mcp-server` : "");
+  const url = String(config.server_url ?? "");
   if (!url) throw new Error("server_url obrigatório");
-  const rawToken = typeof config.token === "string" ? config.token.trim() : "";
-  // '***' é o placeholder mascarado devolvido pelo banco (segredo salvo) — não serve para testar.
-  const token = rawToken && rawToken !== "***" ? rawToken : "";
   const t0 = Date.now();
   const res = await safeFetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
-      ...(token ? { "X-MCP-Token": token } : {}),
     },
     body: JSON.stringify({
       jsonrpc: "2.0",
@@ -81,13 +75,8 @@ async function testMcpClaude(config: Record<string, unknown>): Promise<TestResul
     }),
   });
   const ms = Date.now() - t0;
-  if (res.status === 401 || res.status === 403) {
-    throw new Error(token
-      ? `Token MCP recusado pelo servidor (HTTP ${res.status})`
-      : "Servidor MCP respondeu, mas o token precisa ser digitado para testar a autenticação");
-  }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return { latency_ms: ms, message: "Servidor MCP respondeu e autenticou o token" };
+  return { latency_ms: ms, message: "Servidor MCP respondeu" };
 }
 
 async function testCustom(config: Record<string, unknown>): Promise<TestResult> {

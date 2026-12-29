@@ -154,25 +154,6 @@ async function withMcp(
     if (url.pathname === '/rest/v1/rpc/rate_limit_hit') {
       return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
-    if (url.pathname === '/rest/v1/rpc/verify_mcp_connection') {
-      // Simula verify_mcp_connection(): casa o token com a conexao ativa e devolve
-      // o id/created_by/allowed_tools. Config com token mascarado ('***') nunca casa.
-      const raw = await req.json().catch(() => ({}));
-      const p_token = String((raw as Row).p_token ?? '');
-      const conn = (db['connection_configs'] ?? []).find((row) => {
-        if (row['connection_type'] !== 'mcp_claude' || row['is_active'] !== true) return false;
-        const cfg = row['config'] as Row | undefined;
-        const tok = cfg ? cfg['token'] : undefined;
-        return typeof tok === 'string' && tok !== '' && tok !== '***' && tok === p_token;
-      });
-      if (!conn) return json([]);
-      const cfg = (conn['config'] ?? {}) as Row;
-      return json([{
-        id: conn['id'],
-        created_by: conn['created_by'] ?? null,
-        allowed_tools: cfg['allowed_tools'] ?? null,
-      }]);
-    }
     const table = url.pathname.replace('/rest/v1/', '');
     if (req.method === 'GET') return json(selectRows(db, table, url.searchParams));
     const body = req.method === 'POST' || req.method === 'PATCH' ? await req.json() : {};
