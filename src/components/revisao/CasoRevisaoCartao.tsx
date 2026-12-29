@@ -8,11 +8,13 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { formatarDataBr } from '@/lib/carteiraTextos';
 import { useDecisaoRevisao, type CasoRevisao, type StatusRevisao } from '@/hooks/useFilaRevisao';
-import { nomeDoTipo, textoDoValor } from './revisaoTextos';
+import { TIPO_PEDIDO_CADASTRO } from '@/hooks/usePedidoDeCadastro';
+import { AprovarCadastro } from './AprovarCadastro';
+import { avisoAoAprovar, nomeDoTipo, textoDoValor } from './revisaoTextos';
 
 const STATUS_TEXTO: Record<StatusRevisao, string> = { pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada' };
-const ROTA_REFERENCIA: Record<string, string> = { company_id: '/empresas/', contact_id: '/contatos/' };
-const ROTULO_REFERENCIA: Record<string, string> = { company_id: 'Abrir empresa', contact_id: 'Abrir contato' };
+const ROTA_REFERENCIA: Record<string, string> = { company_id: '/empresas/', arquiva_id: '/empresas/', contact_id: '/contatos/' };
+const ROTULO_REFERENCIA: Record<string, string> = { company_id: 'Abrir empresa', arquiva_id: 'Abrir a que seria arquivada', contact_id: 'Abrir contato' };
 
 function Campos({ titulo, campos }: { titulo: string; campos?: Record<string, unknown> }) {
   const linhas = Object.entries(campos ?? {}).filter(([, v]) => textoDoValor(v) !== '');
@@ -41,6 +43,7 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
   const [recusando, setRecusando] = useState(false);
   const [motivo, setMotivo] = useState('');
   const p = caso.payload;
+  const pedidoDeCadastro = caso.tipo === TIPO_PEDIDO_CADASTRO;
   const referencias = Object.entries(p.referencias ?? {}).filter(
     ([k, v]) => ROTA_REFERENCIA[k] && typeof v === 'string' && v.length > 0,
   ) as [string, string][];
@@ -60,9 +63,11 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
         </div>
         {caso.status === 'pendente' && podeDecidir && (
           <div className="flex items-center gap-2">
-            <Button size="sm" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: caso.id, decisao: 'aprovada' })}>
-              <Check className="mr-1 h-4 w-4" /> Aprovar
-            </Button>
+            {!pedidoDeCadastro && (
+              <Button size="sm" disabled={decidir.isPending} onClick={() => decidir.mutate({ id: caso.id, decisao: 'aprovada' })}>
+                <Check className="mr-1 h-4 w-4" /> Aprovar
+              </Button>
+            )}
             <Button size="sm" variant="outline" disabled={decidir.isPending} onClick={() => setRecusando(true)}>
               <X className="mr-1 h-4 w-4" /> Recusar
             </Button>
@@ -74,6 +79,17 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
         <Campos titulo="Proposta" campos={p.proposta} />
         <Campos titulo="Prova" campos={p.prova} />
       </div>
+
+      {pedidoDeCadastro && caso.status === 'pendente' && podeDecidir && (
+        <AprovarCadastro
+          pedidoId={caso.id} ocupado={decidir.isPending}
+          aoAprovar={(porque) => decidir.mutate({ id: caso.id, decisao: 'aprovada', motivo: porque })}
+        />
+      )}
+
+      {caso.status === 'pendente' && avisoAoAprovar(caso.tipo) && (
+        <p className="text-xs font-medium text-foreground">{avisoAoAprovar(caso.tipo)}</p>
+      )}
 
       {referencias.length > 0 && (
         <div className="flex flex-wrap gap-3 text-xs">

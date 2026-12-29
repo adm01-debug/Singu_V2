@@ -112,13 +112,31 @@ BEGIN
   -- +1 em 2026-12-26: verify_mcp_connection(text) (20261226180000_verify_mcp_connection_no_ledger),
   --   autentica o MCP server pela token de connection_configs; existia so em producao e agora nasce
   --   na migration. search_path travado, EXECUTE revogado de PUBLIC/anon/authenticated.
-  RAISE NOTICE 'DEFINER total = % (baseline 210).', total;
+  -- +9 em 2026-12-26 (20261226190000_barramento_kit_0230_tratador_do_sistema): kit de eventos 0.23.0 traz
+  --   evento_inbox_processar, evento_inbox_ao_receber, eventos_cron_valido, eventos_segredo_destino,
+  --   eventos_republicar_sem_destino, eventos_rota_testar e eventos_reprocessar_sem_tratador (+7, todas com search_path travado e EXECUTE so
+  --   para service_role; eventos_receber troca a assinatura de 6 por 7 argumentos, saldo 0); e o painel
+  --   ganha eventos_painel_destino_salvar/ativar (+2, admin no corpo), porque o kit passou a usar os nomes
+  --   eventos_destino_salvar/ativar para as versoes de service_role.
+  -- +8 em 2026-12-26: empresa_contatos_vinculados(uuid) (20261226200000, checa no corpo se o chamador enxerga a empresa),
+  --   validate_entity_relationship() e fn_entity_relationships_um_principal() (gatilhos de vinculo, sem EXECUTE),
+  --   trg_fn_sync_company_supplier() e trg_fn_sync_company_carrier() (gatilhos que criam a ficha, sem EXECUTE),
+  --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
+  --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
+  -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
+  --   lead_vendedores() (gestor, ou admin com segundo fator, na primeira linha) e
+  --   lead_contato(uuid) (so o dono do lead; so nome, cargo, empresa e contato comercial) e
+  --   fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
+  -- +1 em 2026-12-24: fator_x_resumo_institucional() (20261224190000_fator_x_resumo_institucional), so
+  --   totais e 18 chaves fixas de config_regras_negocio para o Fator X; search_path = '' e EXECUTE para
+  --   anon/authenticated/service_role por decisao do dono (sem auth.uid() no corpo, sem parametro).
+  RAISE NOTICE 'DEFINER total = % (baseline 233).', total;
 
-  IF total <> 210 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 209; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 233 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 233; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 210/210 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 233/233 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 

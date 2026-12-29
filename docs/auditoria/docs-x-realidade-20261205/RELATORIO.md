@@ -3442,7 +3442,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-331 · [baixo] Status 'Ativo'/'Inativo' sem enum no banco
 - Fontes: docs·contexto/regras/11-GLOSSARIO-E-LACUNAS.md:327-328
 - Status declarado nos docs: desconhecido (NÃO VERIFICADO)
-- Evidência: src/components/crm/copywriting/PerformanceHistory.tsx:16-19 tem status 'Ativo'/'Inativo' num array mock hardcoded. grep 'PerformanceHistory' em src, e2e e tests só acha o próprio arquivo.
+- Evidência: PerformanceHistory.tsx:16-19 (arquivo retirado depois, na #1101) tem status 'Ativo'/'Inativo' num array mock hardcoded. grep 'PerformanceHistory' em src, e2e e tests só acha o próprio arquivo.
 - O que falta: Remover junto com FRON-336, ou ligar a dados reais com um tipo próprio.
 
 ### FRON-334 · [baixo] Componente órfão TopicsChart.tsx

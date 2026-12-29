@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Phone, MessageSquare, Copy, Check, Plus, Trash2 } from 'lucide-react';
+import { Building2, Phone, MessageSquare, Copy, Check, Plus, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -83,10 +83,12 @@ interface Props {
   onCopy: (text: string, field: string) => void;
   onAdd?: (data: Record<string, unknown>) => void;
   onDelete?: (id: string) => void;
+  /** Confirma (ou retira) que o número é da empresa: libera o celular para quem atende o contato por outra empresa. */
+  onNumeroDaEmpresa?: (id: string, confirmado: boolean) => void;
   contactId?: string;
 }
 
-export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy, onAdd, onDelete, contactId }: Props) {
+export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy, onAdd, onDelete, onNumeroDaEmpresa, contactId }: Props) {
   const { getPhone, isLoading: validationLoading } = useContactValidationStatus(contactId);
   const validator = usePhoneValidator();
   return (
@@ -153,6 +155,7 @@ export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy
                 <Badge variant="secondary" className="text-[10px]">
                   {PHONE_TYPE_LABELS[p.phone_type] || p.phone_type}
                 </Badge>
+                {p.numero_da_empresa && <Badge variant="outline" className="text-[10px]">Confirmado: da empresa</Badge>}
                 <ConfidenceBadge value={p.confiabilidade} />
                 <SourceBadge fonte={p.fonte} />
               </div>
@@ -163,6 +166,18 @@ export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy
               {p.observacao && <p className="text-[10px] text-muted-foreground italic">{p.observacao}</p>}
             </div>
             <div className="flex items-center gap-1 flex-shrink-0">
+              {onNumeroDaEmpresa && p.phone_type !== 'celular_pessoal' && (
+                <button
+                  type="button"
+                  onClick={() => onNumeroDaEmpresa(p.id, !p.numero_da_empresa)}
+                  aria-pressed={!!p.numero_da_empresa}
+                  aria-label={`${p.numero_da_empresa ? 'Retirar a confirmação de que' : 'Confirmar que'} ${p.numero} é da empresa`}
+                  title={p.numero_da_empresa ? 'Número confirmado como da empresa' : 'Confirmar que o número é da empresa'}
+                  className={`rounded p-1 transition-colors hover:bg-accent ${p.numero_da_empresa ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  <Building2 className="h-3 w-3" />
+                </button>
+              )}
               <button
                 onClick={() => validator.mutate({ phone: p.numero_e164 || p.numero, defaultCountry: 'BR', contactId })}
                 disabled={validator.isPending}

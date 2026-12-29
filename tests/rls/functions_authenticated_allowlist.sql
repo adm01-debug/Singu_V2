@@ -5,6 +5,8 @@
 --               com escopo por auth.uid() (20261006130000) + 2 RPCs admin do AI Gateway (20261006140000).
 --               Inclui a confirmação manual de sequência e a mesclagem com seus quatro aliases.
 --               Funções SECURITY INVOKER rodam sob RLS e não entram aqui.
+-- fator_x_resumo_institucional() (20261224190000) é pública por decisão do dono (24/12/2026): só totais e
+--               18 chaves fixas de config_regras_negocio, sem cadastro; chamada pela edge do Fator X com a chave anon.
 -- Falha se aparecer função extra ou se alguma da allowlist perder o grant.
 
 BEGIN;
@@ -13,6 +15,7 @@ CREATE TEMP TABLE _public_rpc(sig text PRIMARY KEY);
 INSERT INTO _public_rpc(sig) VALUES
   ('buyer_add_comment(_token text, _body text, _label text)'),
   ('buyer_toggle_milestone(_token text, _milestone_id uuid, _done boolean, _label text)'),
+  ('fator_x_resumo_institucional()'),
   ('get_buyer_document_path(_token text, _document_id uuid)'),
   ('get_deal_room_by_token(_token text)'),
   ('get_public_csat_survey(_token uuid)'),
@@ -101,11 +104,20 @@ INSERT INTO _definer_auth(sig) VALUES
 -- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_carteira_minhas_empresas()');
+-- 20261226200000: contatos ligados a uma empresa que o chamador enxerga; só nome, cargo, empresa e contato comercial.
+INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id uuid)');
 -- Fila de revisão dos casos duvidosos (20261231121500): a única escrita do usuário; checa por dentro
 -- se auth.uid() é admin, gestor ou IC (fn_pode_ver_reprovadas_ic) e só decide caso pendente. As RPCs
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
+-- Entrada de leads (20261231220000): distribuir, triar e a lista de vendedores exigem gestor ou admin na primeira linha;
+-- lead_contato mostra a quem recebeu o lead só nome, cargo, empresa e contato comercial.
+INSERT INTO _definer_auth(sig) VALUES
+  ('lead_distribuir(p_lead_id uuid, p_vendedor uuid)'),
+  ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
+  ('lead_vendedores()'),
+  ('lead_contato(p_lead_id uuid)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
@@ -144,15 +156,16 @@ INSERT INTO _definer_auth(sig) VALUES
 -- has_role_interno(auth.uid(),'admin') na primeira linha (SECURITY DEFINER, mas só
 -- servem o painel de operação; revogadas de anon). O reenfileirar do painel passou a
 -- eventos_painel_reenfileirar em 20261213231500: o kit 0.15.5 usa eventos_reenfileirar para o RPC
--- de service_role, que authenticated NÃO executa.
+-- de service_role, que authenticated NÃO executa. O mesmo com salvar/ativar destino em
+-- 20261226190000: o kit 0.23.0 usa eventos_destino_salvar/ativar; os do painel ganharam o prefixo.
 INSERT INTO _definer_auth(sig) VALUES
   ('eventos_painel_resumo()'),
   ('eventos_painel_destinos()'),
   ('eventos_painel_fila(p_status text, p_limite integer)'),
   ('eventos_painel_entrada(p_pendentes boolean, p_limite integer)'),
   ('eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)'),
-  ('eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
-  ('eventos_destino_ativar(p_nome text, p_ativo boolean)');
+  ('eventos_painel_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
+  ('eventos_painel_destino_ativar(p_nome text, p_ativo boolean)');
 
 -- Desempenho do vendedor (migration 20261209174600): as 8 tabelas do SalesPro saíram do schema
 -- `_dormant` e a escrita delas não passa por `authenticated` (só SELECT). Estas RPCs checam

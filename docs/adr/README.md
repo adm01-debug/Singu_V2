@@ -44,10 +44,10 @@ This directory contains Architecture Decision Records for the SINGU CRM system.
 - **003 — válida.** `src/lib/circuitBreaker.ts` continua com `failureThreshold` e `resetTimeoutMs` (padrão de 30 s).
   A menção a Bitrix24 como serviço externo é histórica: o Bitrix24 está em descomissionamento.
 - **005 — superada.** O provedor de IA passou a ser a DeepSeek (decisão do dono em 21/12/2026):
-  `supabase/functions/_shared/fetch-utils.ts:109` define `AI_CHAT_URL = 'https://api.deepseek.com/chat/completions'`,
-  o modelo padrão `deepseek-flash` está em `supabase/functions/_shared/fetch-utils.ts:102`, a chave é
-  `DEEPSEEK_API_KEY` (`supabase/functions/_shared/fetch-utils.ts:127`) e `fetchAI` redireciona as chamadas antigas
-  do gateway do Lovable para a DeepSeek (`supabase/functions/_shared/fetch-utils.ts:157`).
+  `supabase/functions/_shared/fetch-utils.ts:135` define `AI_CHAT_URL = 'https://api.deepseek.com/chat/completions'`,
+  o modelo padrão `deepseek-flash` está em `supabase/functions/_shared/fetch-utils.ts:128`, a chave é
+  `DEEPSEEK_API_KEY` (`supabase/functions/_shared/fetch-utils.ts:153`) e `fetchAI` redireciona as chamadas antigas
+  do gateway do Lovable para a DeepSeek (`supabase/functions/_shared/fetch-utils.ts:167`).
 - **006 — emendada.** A policy de `realtime.messages` usa o prefixo exato `realtime.topic() LIKE ((auth.uid())::text || ':%')`
   em vez de `LIKE '%' || auth.uid()::text || '%'`
   (`supabase/migrations/20260412231633_d477ce73-5ec8-4e88-93b8-c79303f55956.sql`).

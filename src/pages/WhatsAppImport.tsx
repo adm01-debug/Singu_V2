@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, MessageSquare, Mic, FileText, Upload } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-import { EntityPicker } from './cadastro/EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 import {
   useImportWhatsAppMessages,
   useWhatsAppMessages,

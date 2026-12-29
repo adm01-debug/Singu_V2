@@ -368,6 +368,17 @@ jobs:
           fi
           mkdir -p "$PUB/$CONTEXTO_DIR"
           novos=0
+          # Sem NENHUM artefato novo não há o que publicar: regerar o índice só trocaria a idade das
+          # coletas (diff volátil a cada 10 min) e, pior, publicaria um índice com as fontes rebaixadas
+          # para "ainda não gerado". O push seguinte então era rejeitado (fetch first) e o run, vermelho.
+          for fonte in codigo supabase regras; do
+            [ -d "$ART/contexto-$fonte" ] && novos=$((novos + 1))
+          done
+          if [ "$novos" -eq 0 ]; then
+            echo "Nenhum produtor gerou artefato neste run — branch $CONTEXTO_BRANCH fica como está."
+            exit 0
+          fi
+          novos=0
           for fonte in codigo supabase regras; do
             if [ -d "$ART/contexto-$fonte" ]; then
               rm -rf "${PUB:?}/$CONTEXTO_DIR/$fonte"
@@ -432,6 +443,23 @@ jobs:
             fi
           fi
           git commit --quiet -m "chore(contexto): $novos fonte(s) regerada(s) @ main ${HEAD_MAIN:0:7} [skip ci]"
-          git push --quiet "$REMOTE" "HEAD:refs/heads/$CONTEXTO_BRANCH"
-          echo "Publicado em $CONTEXTO_BRANCH: $(git rev-parse --short HEAD) (fontes novas: $novos)"
+          # Dois runs (push em main + agendamento) podem publicar ao mesmo tempo: o segundo era
+          # rejeitado com "fetch first" e o run inteiro ficava vermelho. A branch `contexto` é escrita
+          # só por este workflow, e o checkout é raso (sem merge base para rebase) — então reenvia
+          # por cima com lease: se outro run publicou depois do nosso fetch, a lease recusa e tenta de novo.
+          for tentativa in 1 2 3; do
+            if git push --quiet --force-with-lease="refs/heads/$CONTEXTO_BRANCH" \
+                 "$REMOTE" "HEAD:refs/heads/$CONTEXTO_BRANCH" 2>/tmp/push.err; then
+              echo "Publicado em $CONTEXTO_BRANCH: $(git rev-parse --short HEAD) (fontes novas: $novos)"
+              exit 0
+            fi
+            cat /tmp/push.err
+            if ! grep -qE 'rejected|fetch first|non-fast-forward|stale info' /tmp/push.err; then
+              echo "::error::Falha ao publicar em $CONTEXTO_BRANCH"; exit 1
+            fi
+            echo "Outro run publicou antes (tentativa $tentativa/3) — buscando o topo e reenviando."
+            git fetch --quiet --depth 1 "$REMOTE" "refs/heads/$CONTEXTO_BRANCH"
+            sleep $((tentativa * 5))
+          done
+          echo "::error::Não foi possível publicar em $CONTEXTO_BRANCH após 3 tentativas"; exit 1
 
