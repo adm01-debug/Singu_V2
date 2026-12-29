@@ -30,6 +30,12 @@ vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('@/hooks/useActionToast', () => ({ useActionToast: () => ({ destructive: vi.fn() }) }));
 vi.mock('@/hooks/useRestoreEntity', () => ({ useRestoreEntity: () => ({ restore: vi.fn() }) }));
 vi.mock('@/hooks/useSavedViews', () => ({ useSavedViews: () => ({ views: [] }) }));
+// useRBAC entrou no componente pelo link de empresa nova (papel decide se
+// abre o formulario ou pede o cadastro). Fica mockado aqui: este teste trata
+// de erro de consulta da carteira, nao de papeis.
+vi.mock('@/hooks/useRBAC', () => ({ useRBAC: () => ({
+  hasRole: () => true, isLoading: false, roles: ['admin'],
+}) }));
 vi.mock('@/components/layout/AppLayout', () => ({ AppLayout: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 vi.mock('@/components/layout/Header', () => ({ Header: ({ subtitle }: { subtitle: string }) => <header>{subtitle}</header> }));
 vi.mock('@/components/seo/SEOHead', () => ({ SEOHead: () => null }));
