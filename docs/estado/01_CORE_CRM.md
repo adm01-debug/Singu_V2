@@ -80,7 +80,7 @@ Ressalva que atravessa todos os ✅: a existência dos objetos no **banco extern
 | Histórico unificado `/historico` | ✅ | `src/pages/Historico.tsx:1-207` | `src/hooks/useUnifiedHistory.ts:96-160` (merge de 3 canais com filtros por canal/data/busca) | local `whatsapp_messages` (`:114`), `call_logs` (`:135`), `interactions` (`:157`, incluindo `type='call'`) — as 3 têm migration | Fio completo e local. O canal de ligações lê `call_logs` (gravado pelo `evolution-webhook`) e as chamadas de `interactions`. |
 | Perfis comportamentais `/perfis-comportamentais` | ✅ | `src/pages/PerfisComportamentais.tsx:1-221` | `src/hooks/useBehavioralProfilesList.ts:77` + `applyBehavioralFilters` | local `contact_analytical_profiles` — migration existe | Facetas e filtros derivados dos dados. Tabela ausente de `types.ts`. |
 | Deduplicação `/deduplicacao` — detecção | 🟨 | `src/pages/Deduplicacao.tsx:84-232` | `src/hooks/useDedupEngine.ts:60-70` (fuzzy matching client-side) | **LOCAL** `contacts` (`:30`) e `companies` (`:46`), limite 2000 | **Fio quebrado:** varre apenas o banco LOCAL, enquanto contatos/empresas vivem no EXTERNO. Além disso o proxy já expõe RPCs dedicadas e não usadas: `get_duplicate_contacts`, `find_duplicate_companies`, `find_duplicate_emails` (allowlist, bloco "Data Quality"). Motor de similaridade em si é real. |
-| Deduplicação — merge de registros | 🟨 | `src/pages/Deduplicacao.tsx:72-82,187-199` | `src/hooks/useMergeRecords.ts:26-69` | **LOCAL**: update primário (`:34`), repontuação de `contacts.company_id` (`:44`), delete secundário (`:52`), auditoria em `audit_log` (`:57`) | Merge é transacionalmente ingênuo (4 operações sem transação; falha no meio deixa estado parcial) e opera no banco LOCAL. As RPCs externas `merge_contacts`, `merge_duplicate_contacts`, `merge_companies` estão na allowlist e não são usadas. |
+| Deduplicação — merge de registros | ✅ | `src/pages/Deduplicacao.tsx:72-82,187-199` | `src/hooks/useMergeRecords.ts:41-50` | RPC `merge_records_atomically` | Mesclagem em transação única no banco, com auditoria em `audit_log`; só registros do próprio usuário. |
 | Calendário `/calendario` | ✅ | `src/pages/Calendario.tsx:1-137` → `src/pages/calendario/CalendarioContent.tsx` | `src/pages/Calendario.tsx:35-45` (join client-side de follow-ups com contatos/empresas) | local `interactions` filtrado por `follow_up_required` (`:43`), `contacts` (`:44`), `companies` (`:45`) | Conclusão de follow-up implementada (`:68`). Fio completo. |
 | Calendário — detalhe do follow-up | ✅ | `src/pages/calendario/FollowUpDetailDialog.tsx` | recebe item + callback de conclusão | local `interactions` (`src/pages/Calendario.tsx:68`) | Fio completo. |
 | Tarefas `/tarefas` — listagem e categorização | ✅ | `src/pages/Tarefas.tsx:17-143` | `src/pages/Tarefas.tsx:38-45` | EXTERNO `tasks` via `queryExternalData` (`src/hooks/useTasks.ts:41,99`) e RPCs `get_all_tasks`/`get_overdue_tasks` (allowlist) | Tabela `tasks` está na allowlist do proxy. |
@@ -198,7 +198,7 @@ Fora do escopo estrito de rotas, mas alcançáveis a partir de `/contatos/:id`:
 
 ### 12. Merge de duplicatas sem transação
 
-`src/hooks/useMergeRecords.ts:32-66` executa quatro operações sequenciais (update do primário → repontuação de `contacts.company_id` → delete do secundário → escrita em `audit_log`) sem transação nem RPC atômica. Falha após o passo 2 deixa registros repontuados para um primário não atualizado, com o secundário ainda vivo.
+Resolvido: `src/hooks/useMergeRecords.ts:41-50` chama a RPC transacional `merge_records_atomically`.
 
 ---
 

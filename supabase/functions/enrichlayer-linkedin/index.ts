@@ -3,7 +3,7 @@ import { z } from "npm:zod@3.23.8";
 import { integrationEnabled } from "../_shared/integration-flags.ts";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchAPI } from "../_shared/fetch-utils.ts";
+import { fetchAPI, withRetry } from "../_shared/fetch-utils.ts";
 
 // EnrichLayer returns the profile data directly
 interface EnrichLayerProfile {
@@ -103,10 +103,10 @@ Deno.serve(async (req) => {
 
     const apiUrl = `https://enrichlayer.com/api/v2/profile?url=${encodeURIComponent(linkedinUrl)}`;
     
-    const enrichResponse = await fetchAPI(apiUrl, {
+    const enrichResponse = await withRetry(() => fetchAPI(apiUrl, {
       method: "GET",
       headers: { Authorization: `Bearer ${apiKey}` },
-    });
+    }));
 
     const responseText = await enrichResponse.text();
     // EnrichLayer responded

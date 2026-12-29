@@ -188,15 +188,18 @@ export function handleCorsAndMethod(req: Request): Response | null {
 }
 
 /**
- * withAuth — Runs authenticateRequest and returns 401 on failure.
+ * withAuth — Runs authenticateRequest and returns 401 on failure, ou 403 quando a
+ * politica de IP/pais da conta (SEGU-063) recusa o acesso.
  * Returns the user ID on success, or a Response to send on failure.
  */
 export async function withAuth(req: Request): Promise<string | Response> {
+  let userId: string;
   try {
-    return await authenticateRequest(req);
+    userId = await authenticateRequest(req);
   } catch {
     return jsonError("Unauthorized", 401, req);
   }
+  return (await assertAccessAllowed(userId, req)) ?? userId;
 }
 
 // ─── Sentinel value for service-role callers ───
@@ -239,8 +242,8 @@ export function isServiceRoleCaller(authResult: string): boolean {
 // ---------------------------------------------------------------------------
 // SEGU-063: politica de acesso por conta (IP/pais) também no servidor.
 // O navegador chamava validate-access, mas quem garante o bloqueio é aqui:
-// toda edge que usa withAuthOrServiceRole passa por esta checagem antes de
-// consultar a allowlist. Sem settings ou sem restrição ligada, nada muda.
+// toda edge que usa withAuth ou withAuthOrServiceRole passa por esta checagem
+// depois de validar o JWT. Sem settings ou sem restrição ligada, nada muda.
 // Com a restrição ligada e IP/pais desconhecido a recusa é fail-closed --
 // dado ausente é exatamente o que o cliente controlaria.
 type RegraDeAcesso = { enable_ip_restriction?: boolean | null; enable_geo_blocking?: boolean | null };
@@ -306,7 +309,8 @@ function motivoDaRecusa(
 ): string | null {
   if (regras.enable_ip_restriction) {
     if (!ip) return "ip_indisponivel";
-    if (ips.length > 0 && !ips.includes(ip)) return "ip_blocked";
+    // A lista chega em maiusculas; IPv6 vem em minusculas no X-Forwarded-For.
+    if (ips.length > 0 && !ips.includes(ip.toUpperCase())) return "ip_blocked";
   }
   if (regras.enable_geo_blocking) {
     if (!pais) return "geo_indisponivel";
@@ -508,7 +512,7 @@ export async function guardBody(
  *
  * Returns { ok: true, userId?: string } with a verified user id when the
  * JWT path was used (cron callers pass no user). On failure returns a
- * 401 Response to send.
+ * 401 Response (or 403, access policy) to send.
  */
 export async function requireCronSecretOrAuth(
   req: Request,
@@ -522,7 +526,7 @@ export async function requireCronSecretOrAuth(
   }
   const user = await withAuth(req);
   if (typeof user === "string") return { ok: true, userId: user };
-  return jsonError("Unauthorized", 401, req);
+  return user;
 }
 
 export async function requireWebhookSecret(

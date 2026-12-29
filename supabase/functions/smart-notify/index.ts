@@ -3,6 +3,7 @@ import { sendTrackedNotification } from "../_shared/notification-delivery.ts";
 import { scopedCorsHeaders, jsonError, jsonOk } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { whatsappProviderFromEnv } from "../_shared/whatsapp-channel.ts";
+import { carregarPreferencias, decidirEntrega, urgenciaValida } from "../_shared/preferencias-de-entrega.ts";
 
 interface EnvelopeNotificacao {
   notificacao?: unknown;
@@ -188,17 +189,17 @@ Deno.serve(async (req) => {
     // Escalonamento: usuarios com o papel pedido e telefone cadastrado. Vazio = usa o responsavel.
     const escalationRecipients = (papel: string | null | undefined, responsavelId: string): string[] => {
       const candidatos = (userIdsByRole.get(papel ?? '') ?? [])
-        .filter((id) => id !== responsavelId && phoneByUserId.get(id))
-        .map((id) => phoneByUserId.get(id)!);
+        .filter((id) => id !== responsavelId && phoneByUserId.get(id));
       if (candidatos.length > 0) return candidatos;
-      const proprio = phoneByUserId.get(responsavelId);
-      return proprio ? [proprio] : [];
+      return phoneByUserId.get(responsavelId) ? [responsavelId] : [];
     };
 
-    const stats = { usersProcessed: 0, notificationsSent: 0, notificationsFailed: 0, notificationsPending: 0 };
+    const stats = { usersProcessed: 0, notificationsSent: 0, notificationsFailed: 0, notificationsPending: 0, notificationsSilenced: 0 };
 
     // Pre-batch: fetch all pending next actions for all users in one query
     const userIds = users.map((u: { id: string }) => u.id);
+    // Canal e horario de silencio de quem RECEBE (no escalonamento, o gestor).
+    const preferencias = await carregarPreferencias(supabaseClient, userIds);
     const { data: allActions, error: actionsError } = await supabaseClient
       .from('contact_next_actions')
       .select(`
@@ -270,11 +271,10 @@ Deno.serve(async (req) => {
 
           let message = '';
           let reminderId = '';
-          const recipientPhone = user.phone;
-          let escalationPhones: string[] | null = null;
+          let escalationIds: string[] | null = null;
 
           if (isOverdue && settings.escalation_enabled) {
-            escalationPhones = escalationRecipients(settings.escalation_role, user.id);
+            escalationIds = escalationRecipients(settings.escalation_role, user.id);
             reminderId = `nba-esc-${action.id}`;
             message = `Olá, esta é uma notificação de escalonamento.\n\nA ação "${action.action}" para o contato *${contactName}* está atrasada há mais de ${delayHours} horas.\n\nPor favor, verifique o status desta negociação.`;
           } else if (settings.reminder_enabled && (action.urgency === 'high' || now > new Date(generatedAt.getTime() + (delayHours/2 * 60 * 60 * 1000)))) {
@@ -297,8 +297,14 @@ Deno.serve(async (req) => {
           }
 
           // Escalonamento vai para o papel configurado; lembrete vai para o responsavel.
-          const destinatarios = (escalationPhones ?? (recipientPhone ? [recipientPhone] : []))
+          // Quem desligou o WhatsApp ou esta em silencio fica de fora sem reservar o lembrete,
+          // entao a proxima execucao tenta de novo.
+          const candidatos = (escalationIds ?? [user.id]).filter((id) => phoneByUserId.get(id));
+          const destinatarios = candidatos
+            .filter((id) => decidirEntrega(preferencias.get(id), 'whatsapp', urgenciaValida(action.urgency), now).entregar)
+            .map((id) => phoneByUserId.get(id)!)
             .filter((telefone, indice, lista) => lista.indexOf(telefone) === indice);
+          if (!notifiedWhatsApp && candidatos.length > 0 && destinatarios.length === 0) stats.notificationsSilenced++;
 
           // Send WhatsApp
           if (!notifiedWhatsApp && destinatarios.length > 0) {

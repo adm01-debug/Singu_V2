@@ -8,6 +8,7 @@ import { formatCapitalSocial, formatCnpj } from '@/lib/formatters';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { Company } from '@/hooks/useCompanies';
+import { situacaoReceitaAtiva, textoSituacaoReceita } from '@/lib/situacaoReceita';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const industryIcons: Record<string, React.ElementType> = {
@@ -33,14 +34,14 @@ export function getAvatarStyle(name: string): React.CSSProperties {
   return { background: `linear-gradient(135deg, hsl(${hue}, 55%, 45%), hsl(${(hue + 40) % 360}, 50%, 35%))` };
 }
 
-export function RfStatusDot({ situacao }: { situacao: string | null }) {
+export function RfStatusDot({ situacao, data }: { situacao: string | null; data?: string | null }) {
   if (!situacao) return null;
-  const isActive = situacao.toUpperCase() === 'ATIVA';
+  const isActive = situacaoReceitaAtiva(situacao);
   return (
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild><span className={cn('w-2 h-2 rounded-full shrink-0', isActive ? 'bg-success' : 'bg-destructive')} /></TooltipTrigger>
-        <TooltipContent side="top" className="text-xs">RF: {situacao}</TooltipContent>
+        <TooltipContent side="top" className="text-xs">RF: {textoSituacaoReceita(situacao, data)}</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );
@@ -88,7 +89,7 @@ export function IntelligenceStrip({ company }: { company: Company }) {
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap mt-2 pt-2 border-t border-border/10">
-      {company.situacao_rf && <RfStatusDot situacao={company.situacao_rf} />}
+      {company.situacao_rf && <RfStatusDot situacao={company.situacao_rf} data={company.situacao_rf_data} />}
       {(leadScore || leadStatus) && <LeadScoreBadge score={leadScore} status={leadStatus} />}
       {capital && (<span className="inline-flex items-center gap-1 text-[10px] text-success/80 bg-success/8 border border-success/15 rounded-md px-1.5 py-0.5"><Banknote className="w-3 h-3" />{capital}</span>)}
       {company.grupo_economico && (<span className="inline-flex items-center gap-1 text-[10px] text-info/80 bg-info/8 border border-info/15 rounded-md px-1.5 py-0.5 max-w-[130px] truncate"><Network className="w-3 h-3 shrink-0" />{company.grupo_economico}</span>)}
@@ -120,7 +121,7 @@ export function ScorecardTooltip({ company, children }: { company: Company; chil
           {company.razao_social && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Razão Social:</span> {company.razao_social}</p>}
           {cnpjFormatted && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">CNPJ:</span> {cnpjFormatted}</p>}
           {capital && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Capital Social:</span> {capital}</p>}
-          {company.situacao_rf && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Situação RF:</span> <span className={company.situacao_rf.toUpperCase() === 'ATIVA' ? 'text-success' : 'text-destructive'}>{company.situacao_rf}</span></p>}
+          {company.situacao_rf && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Situação RF:</span> <span className={situacaoReceitaAtiva(company.situacao_rf) ? 'text-success' : 'text-destructive'}>{textoSituacaoReceita(company.situacao_rf, company.situacao_rf_data)}</span></p>}
           {company.porte_rf && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Porte:</span> {company.porte_rf}</p>}
           {company.grupo_economico && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Grupo:</span> {company.grupo_economico}</p>}
           {(leadScore || leadStatus) && <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Lead Score:</span> <span className={leadScore && leadScore >= 80 ? 'text-success' : leadScore && leadScore >= 50 ? 'text-warning' : ''}>{leadScore ? `${leadScore}/100` : '–'}{leadStatus ? ` (${leadStatus})` : ''}</span></p>}

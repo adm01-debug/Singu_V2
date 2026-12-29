@@ -29,6 +29,8 @@ Deno.serve(async (req) => {
   const start = Date.now();
   let result: Record<string, unknown> = {};
   let userId: string | null = null;
+  // Só depois de conferida a posse: é o alvo do reprocessamento em caso de falha.
+  let contatoConferido: string | null = null;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 64 * 1024);
   if (bodyError) return bodyError;
@@ -50,6 +52,7 @@ Deno.serve(async (req) => {
     const { data: owned, error: ownerErr } = await supabase
       .from('contacts').select('id').eq('id', contact_id).eq('user_id', userId).maybeSingle();
     if (ownerErr || !owned) return jsonError("Contact not found", 404, req);
+    contatoConferido = contact_id;
 
     // Call the original score calculation
     const { data: scoreResult, error: scoreError } = await supabase.rpc('calculate_relationship_metrics_for_contact', { p_contact_id: contact_id });
@@ -73,6 +76,7 @@ Deno.serve(async (req) => {
 
     await bestEffortWrite(supabase.from('crm_automation_logs').insert({
       user_id: userId,
+      contact_id: contatoConferido,
       automation_name: 'score_recalculation_failed',
       status: 'failed',
       result: { error: error instanceof Error ? error.message : String(error) },

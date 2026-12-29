@@ -388,6 +388,8 @@ Deno.serve(async (req) => {
           if (context.whatsapp_sent_step !== exec.current_step) {
             await processWhatsappStep(exec, step);
             context.whatsapp_sent_step = exec.current_step;
+            // Grava já: se a função morrer antes do flush do lote, o próximo tick não reenvia.
+            await bestEffortWrite(supabase.from("nurturing_executions").update({ context }).eq("id", exec.id), "whatsapp_sent_step update error:");
           }
           interactionRows.push({
             user_id: exec.user_id,

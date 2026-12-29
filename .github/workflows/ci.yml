@@ -6,10 +6,10 @@ on:
   pull_request:
     branches: [main]
 
-# Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como o
-# gate RLS (tests/rls/run.sh) e os testes E2E batem no MESMO banco de producao e no MESMO
-# usuario E2E, execucoes simultaneas disputavam o advisory lock `singu-rls-gate` e o login,
-# derrubando o job de PRs que nem tocavam no codigo em questao.
+# Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como os
+# testes E2E batem no MESMO banco de producao e no MESMO usuario E2E, execucoes simultaneas
+# disputavam o login, derrubando o job de PRs que nem tocavam no codigo em questao. (A matriz
+# RLS e a cobertura rodam so no banco descartavel do job rls-descartavel, nunca na producao.)
 # cancel-in-progress so em PR: um run de push em main nunca e cancelado.
 concurrency:
   group: ci-${{ github.ref }}
@@ -43,24 +43,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      # A matriz RLS e a cobertura rodam no banco de PRODUCAO (aplicam as migrations da PR em transacao,
-      # seguram advisory lock e rodam ~70 fixtures entre os usuarios). So vale rodar quando a PR mexe em
-      # banco; push na main roda sempre. Comparacao por arvore (sem merge-base): no maximo roda a mais.
-      - name: A PR mexe em banco?
-        id: banco
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          if git diff --name-only FETCH_HEAD HEAD | grep -qE '^(supabase/migrations/|tests/rls/|scripts/migration/verify/rls-coverage\.sql|scripts/ci/)'; then
-            echo "mudou=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "mudou=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::PR sem mudanca de banco: matriz RLS e cobertura nao rodam na producao"
-          fi
-
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -133,6 +115,9 @@ jobs:
       - name: Validar utilitários compartilhados e heurísticas de notificação
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,ZAPP_MENSAGENS_URL,ZAPP_MENSAGENS_SECRET,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET,ZAPP_MENSAGENS_URL,ZAPP_MENSAGENS_SECRET supabase/functions/_shared/cron-admin-contract_test.ts supabase/functions/_shared/cron-admin-contract_test.ts supabase/functions/_shared/auth_test.ts supabase/functions/_shared/access-gate_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/upsert-parcial_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/whatsapp-channel_test.ts supabase/functions/_shared/ai-tool-json_test.ts supabase/functions/intent-pixel-snippet/snippet_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/consent-log_test.ts supabase/functions/_shared/queue-claim.test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/_shared/automation_test.ts supabase/functions/_shared/automation-runner_test.ts supabase/functions/_shared/ai-gateway-budget_test.ts supabase/functions/_shared/lead-score-cron-contract_test.ts supabase/functions/send-sms-campaign/recipients_test.ts supabase/functions/validate-access/politica_test.ts supabase/functions/check-health-alerts/health_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/_shared/carteira-admin-schema_test.ts supabase/functions/_shared/sistema-admin-schema_test.ts supabase/functions/whatsapp-import/nlp_trigger_test.ts supabase/functions/_shared/integration-flags_test.ts supabase/functions/check-health-alerts/notificacao_test.ts supabase/functions/external-data/telemetry_test.ts supabase/functions/nurturing-runner/pausa_test.ts
 
+      - name: Validar o reprocessamento de automações do CRM
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/crm-reprocesso_test.ts
+
       - name: Verificar tipos do processador de sequências
         run: deno check --no-lock --node-modules-dir=none supabase/functions/sequence-processor/index.ts
 
@@ -151,16 +136,13 @@ jobs:
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-          RLS_USER_A: ${{ secrets.RLS_USER_A }}
-          RLS_USER_B: ${{ secrets.RLS_USER_B }}
-          RLS_USER_ADMIN: ${{ secrets.RLS_USER_ADMIN }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
         run: |
           missing=0
-          for name in PGHOST PGUSER PGPASSWORD PGDATABASE RLS_USER_A RLS_USER_B RLS_USER_ADMIN VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY TEST_USER_EMAIL TEST_USER_PASSWORD; do
+          for name in PGHOST PGUSER PGPASSWORD PGDATABASE VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY TEST_USER_EMAIL TEST_USER_PASSWORD; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Secret obrigatório ausente: $name"
               missing=1
@@ -180,9 +162,15 @@ jobs:
         # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
         # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
         # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
+        # Unico passo do CI que conecta na producao: so le o catalogo (pg_index), numa transacao
+        # READ ONLY com limites na propria sessao (statement/lock/idle in transaction). Uma sessao
+        # esquecida nao segura nada: o servidor a derruba em 60s. Nao muda configuracao do banco.
         run: |
           for attempt in 1 2 3 4 5; do
-            if psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql 2>&1 | tee /tmp/guard.out; then
+            if psql -X -v ON_ERROR_STOP=1 \
+                 -c "BEGIN READ ONLY; SET LOCAL statement_timeout = '30s'; SET LOCAL lock_timeout = '5s'; SET LOCAL idle_in_transaction_session_timeout = '60s';" \
+                 -f scripts/migration/verify/invalid-indexes-guard.sql \
+                 -c "COMMIT;" 2>&1 | tee /tmp/guard.out; then
               exit 0
             fi
             # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
@@ -264,29 +252,6 @@ jobs:
       - name: Run unit tests with coverage
         run: npm run test:coverage
 
-      - name: Run RLS matrix tests (anon / user_a / user_b / user_admin)
-        if: ${{ steps.banco.outputs.mudou == 'true' && (github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]')) }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGPORT: ${{ secrets.PGPORT }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-          RLS_USER_A: ${{ secrets.RLS_USER_A }}
-          RLS_USER_B: ${{ secrets.RLS_USER_B }}
-          RLS_USER_ADMIN: ${{ secrets.RLS_USER_ADMIN }}
-        run: bash tests/rls/run.sh
-
-      - name: RLS coverage (public.* tables must have RLS + policy)
-        if: ${{ steps.banco.outputs.mudou == 'true' && (github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]')) }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGPORT: ${{ secrets.PGPORT }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: bash scripts/migration/verify/psql-com-retry.sh -f scripts/migration/verify/rls-coverage.sql
-
       - name: Check bundle size budget
         run: node scripts/check-bundle-size.mjs
 
@@ -294,16 +259,16 @@ jobs:
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx --yes @lhci/cli@0.13.x autorun
 
-  # INFORMATIVO (nao bloqueia): a mesma matriz RLS num PostgreSQL efemero SEM REDE, montado so com as
-  # migrations do repositorio (scripts/ci/banco-descartavel.sh). Mede o desvio repositorio x producao:
-  # em 16/12/2026 a producao tinha objetos alterados fora das migrations (61 funcoes DEFINER so la,
-  # 239 policies so la). Quando este job ficar verde de forma estavel, ele pode substituir a matriz
-  # que hoje roda na producao.
+  # OBRIGATORIO: a matriz RLS (tests/rls/run.sh) e a cobertura de RLS rodam SO aqui, num PostgreSQL
+  # efemero SEM REDE montado com o stub de plataforma e todas as migrations do checkout
+  # (scripts/ci/banco-descartavel.sh). Ate 25/12/2026 elas rodavam no banco de PRODUCAO (transacao com
+  # as migrations da PR, advisory lock com pg_sleep, ~80 fixtures): em 10/12 uma sessao ficou
+  # "idle in transaction" ~7 min segurando AccessExclusiveLock em interactions e ~20 tabelas e travou
+  # 21 de 22 consultas do app. Nenhum passo deste job usa segredo ou alcanca a producao.
   rls-descartavel:
-    name: Matriz RLS no banco descartavel (informativa)
+    name: Matriz e cobertura RLS no banco descartavel
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
         with:
@@ -327,6 +292,15 @@ jobs:
         run: |
           chmod +x scripts/ci/psql-descartavel/psql
           PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash tests/rls/run.sh
+
+      # Lacuna nova (tabela sem RLS ou sem policy) reprova; as 16 do desvio conhecido repositorio x
+      # producao saem como aviso, com o motivo (lista no proprio script, so pode diminuir).
+      - name: Cobertura de RLS no banco descartavel (public.* com RLS + policy)
+        if: ${{ !cancelled() }}
+        env:
+          PGHOST: banco-descartavel
+          PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
+        run: PATH="$GITHUB_WORKSPACE/scripts/ci/psql-descartavel:$PATH" bash scripts/ci/cobertura-rls-descartavel.sh
 
       - name: Remover o banco descartavel
         if: always()

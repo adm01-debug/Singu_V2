@@ -6,6 +6,7 @@ import {
 } from "../_shared/auth.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { sendResendEmail } from "../_shared/resend.ts";
+import { carregarPreferencias, decidirEntrega, type PreferenciasDeEntrega } from "../_shared/preferencias-de-entrega.ts";
 
 import { fetchAllPages } from "../_shared/pagination.ts";
 import {
@@ -183,6 +184,12 @@ async function resolverEnderecosDeEmail(
   };
 }
 
+/** Critico = 'critical'; atencao = 'high'. O aviso-resumo (sem tipo) vale pelo pior alerta que junta. */
+function emailLiberado(prefs: PreferenciasDeEntrega | undefined, aviso: Aviso, avisos: Aviso[]): boolean {
+  const critico = (aviso.alertType ? [aviso] : avisos).some(v => v.alertType === 'critical');
+  return decidirEntrega(prefs, 'email', critico ? 'critical' : 'high').entregar;
+}
+
 Deno.serve(async (req) => {
   const traceId = extractTraceId(req);
   const log = tracedLogger(traceId, "check-health-alerts");
@@ -205,9 +212,11 @@ Deno.serve(async (req) => {
 
     log.info("check_started");
 
-    const { data: allSettings, error: settingsError } = await supabase
-      .from("health_alert_settings")
-      .select("*");
+    // Chamada de usuário (botão "Verificar agora") vale só para a própria conta: a resposta traz
+    // nomes de clientes. A varredura de todas as contas é só do cron.
+    let consulta = supabase.from("health_alert_settings").select("*");
+    if (guard.userId) consulta = consulta.eq("user_id", guard.userId);
+    const { data: allSettings, error: settingsError } = await consulta;
 
     if (settingsError) {
       log.error("fetch_settings_failed", { error: settingsError.message });
@@ -223,6 +232,7 @@ Deno.serve(async (req) => {
     const enderecoDe = await resolverEnderecosDeEmail(supabase, settings);
 
     const allUserIds = settings.map(s => s.user_id);
+    const preferencias = await carregarPreferencias(supabase, allUserIds);
     const now = Date.now();
     const cooldownIso = new Date(now - COOLDOWN_DIAS * 24 * 60 * 60 * 1000).toISOString();
 
@@ -323,7 +333,7 @@ Deno.serve(async (req) => {
         }
         inAppTargets.push({ userId: userSettings.user_id, title: a.title, message: a.body, alertType: a.alertType, contactId: a.contactId });
         const enderecoEmail = enderecoDe(userSettings);
-        if (userSettings.email_notifications && enderecoEmail) {
+        if (userSettings.email_notifications && enderecoEmail && emailLiberado(preferencias.get(userSettings.user_id), a, avisos)) {
           emailTargets.push({
             to: enderecoEmail,
             subject: a.title,

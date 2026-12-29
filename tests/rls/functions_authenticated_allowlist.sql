@@ -101,6 +101,11 @@ INSERT INTO _definer_auth(sig) VALUES
 -- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_carteira_minhas_empresas()');
+-- Fila de revisão dos casos duvidosos (20261231121500): a única escrita do usuário; checa por dentro
+-- se auth.uid() é admin, gestor ou IC (fn_pode_ver_reprovadas_ic) e só decide caso pendente. As RPCs
+-- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
+INSERT INTO _definer_auth(sig) VALUES
+  ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda

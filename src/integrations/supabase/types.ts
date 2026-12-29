@@ -47131,7 +47131,7 @@ export type Database = {
           created_at?: string | null
           departamento?: string | null
           email?: string | null
-          id: number
+          id?: number
           is_active?: boolean | null
           is_sdr?: boolean | null
           is_vendedor?: boolean | null

@@ -13,8 +13,9 @@ interface CriticalAlertRow {
 }
 
 /**
- * Admin-only: monitora `system_alerts` do tipo `ai_gateway_*` com severidade
- * `critical` não reconhecidos e emite toast persistente (uma vez por id).
+ * Admin-only: monitora todos os `system_alerts` com severidade `critical` não
+ * reconhecidos (AI gateway, error budget, MTTA, regeneração comportamental) e
+ * emite toast (uma vez por id).
  * Poll a cada 60s para casar com a janela do avaliador (5min).
  */
 export function useAiGatewayCriticalToast(): void {
@@ -22,7 +23,7 @@ export function useAiGatewayCriticalToast(): void {
   const seenRef = useRef<Set<string>>(new Set());
 
   const { data } = useQuery({
-    queryKey: ['ai-gateway-critical-alerts'],
+    queryKey: ['alertas-criticos'],
     enabled: isAdmin,
     staleTime: 30_000,
     refetchInterval: 60_000,
@@ -31,7 +32,6 @@ export function useAiGatewayCriticalToast(): void {
       const { data, error } = await supabase
         .from('system_alerts')
         .select('id, alert_type, severity, message, created_at')
-        .like('alert_type', 'ai_gateway_%')
         .eq('severity', 'critical')
         .is('acknowledged_at', null)
         .gte('created_at', since)
@@ -48,13 +48,15 @@ export function useAiGatewayCriticalToast(): void {
       if (seenRef.current.has(alert.id)) continue;
       seenRef.current.add(alert.id);
       toast.error(alert.message, {
-        id: `ai-gw-crit-${alert.id}`,
+        id: `alerta-critico-${alert.id}`,
         description: alert.alert_type.replace(/_/g, ' '),
         duration: 15_000,
         action: {
           label: 'Ver painel',
           onClick: () => {
-            window.location.href = '/admin/error-budget';
+            window.location.href = alert.alert_type.startsWith('behavioral_')
+              ? '/admin/behavioral-regen-audit'
+              : '/admin/error-budget';
           },
         },
       });

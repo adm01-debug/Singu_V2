@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { validateFileUpload, MIME_IMAGEM, MIME_DOCUMENTO, ACCEPT_DOCUMENTO } from '../fileValidation';
+import {
+  validateFileUpload, motivoRecusaMidia, MIDIA_AUDIO, MIDIA_VIDEO,
+  MIME_IMAGEM, MIME_DOCUMENTO, ACCEPT_DOCUMENTO,
+} from '../fileValidation';
 
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const HTML = Array.from('<script>', c => c.charCodeAt(0));
@@ -130,5 +133,36 @@ describe('allowlist de documento', () => {
     const falso = new File(['<script>alert(1)</script>'], 'foto.png');
     const r = await validateFileUpload(falso, { maxSizeMB: 50, allowedMimeTypes: MIME_DOCUMENTO });
     expect(r.valid).toBe(false);
+  });
+});
+
+describe('motivoRecusaMidia', () => {
+  it.each([
+    [MIDIA_AUDIO, 'voz.ogg', 'audio/ogg'],
+    [MIDIA_AUDIO, 'voz.opus', ''],
+    [MIDIA_AUDIO, 'voz.ogg', 'video/ogg'],
+    [MIDIA_AUDIO, 'sem-extensao', 'audio/mp4'],
+    [MIDIA_VIDEO, 'reuniao.mp4', 'video/mp4'],
+    [MIDIA_VIDEO, 'reuniao.MKV', ''],
+  ])('aceita mídia legítima %#: %s (%s)', (midia, nome, tipo) => {
+    expect(motivoRecusaMidia(arquivo([1], nome, tipo), midia)).toBeNull();
+  });
+
+  it.each([
+    [MIDIA_AUDIO, 'planilha.xlsx', 'application/vnd.ms-excel'],
+    [MIDIA_VIDEO, 'foto.png', 'image/png'],
+    [MIDIA_VIDEO, 'audio.mp3', 'audio/mpeg'],
+  ])('recusa outra família %#: %s', (midia, nome, tipo) => {
+    expect(motivoRecusaMidia(arquivo([1], nome, tipo), midia)).toContain(midia.rotulo);
+  });
+
+  it('respeita o teto de tamanho', () => {
+    const comTamanho = (bytes: number) => {
+      const video = arquivo([1], 'reuniao.mp4', 'video/mp4');
+      Object.defineProperty(video, 'size', { value: bytes });
+      return motivoRecusaMidia(video, MIDIA_VIDEO);
+    };
+    expect(comTamanho(500 * 1024 * 1024)).toBeNull();
+    expect(comTamanho(500 * 1024 * 1024 + 1)).toBe('Arquivo muito grande (máximo 500MB)');
   });
 });

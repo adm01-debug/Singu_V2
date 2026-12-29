@@ -19,7 +19,7 @@ import { useContacts, type Contact } from '@/hooks/useContacts';
 import { useCompanies } from '@/hooks/useCompanies';
 import { useInteractions } from '@/hooks/useInteractions';
 import { useMiniCelebration } from '@/components/celebrations/MiniCelebration';
-import { useKeyboardShortcutsEnhanced } from '@/hooks/useKeyboardShortcutsEnhanced';
+import { useShortcutHandler } from '@/hooks/useShortcutHandler';
 import { hapticHeavy, hapticSuccess } from '@/lib/haptics';
 import { useSuccessCelebration } from '@/hooks/useSuccessCelebration';
 import type { ViewMode, GridColumns } from '@/components/ui/view-mode-switcher';
@@ -215,8 +215,6 @@ const Contatos = () => {
     return sortArray(result, multiSort as Array<{ column: keyof Contact, order: 'asc' | 'desc' }>, undefined, { dateFields: ['created_at', 'updated_at', 'birthday'], numericFields: ['relationship_score'] });
   }, [contacts, activeFilters, multiSort]);
 
-  useKeyboardShortcutsEnhanced();
-
   const companyNameMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const c of companies) { map.set(c.id, c.name); }
@@ -273,6 +271,7 @@ const Contatos = () => {
     const todos = filteredAndSortedContacts.map(c => c.id);
     selecao.selectAll(todos, todos.every(id => selectedIds.has(id)));
   };
+  useShortcutHandler('select-all', () => { selecao.enterMode(); handleSelectAll(); });
 
   const handleBulkDelete = async (ids: string[]) => {
     await Promise.all(ids.map(id => deleteContact(id)));

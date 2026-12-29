@@ -1,16 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { callExternalRpc } from '@/lib/externalData';
 
+// A RPC devolve outros campos, mas são constantes ou derivados de valores que a
+// tabela não aceita; só o total de interações é medição real.
 export interface ContactEffectiveness {
-  overall_score: number;
-  conversion_rate: number;
-  avg_deal_size: number;
-  avg_sales_cycle_days: number;
-  response_rate: number;
-  meeting_to_deal_ratio: number;
-  best_channel: string | null;
-  best_time_slot: string | null;
-  recommendations: string[];
+  total_interactions: number;
 }
 
 export function useContactEffectiveness(contactId?: string) {

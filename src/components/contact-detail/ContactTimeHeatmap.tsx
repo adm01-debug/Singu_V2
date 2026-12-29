@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Clock, Trophy, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { InlineEmptyState } from '@/components/ui/empty-state';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useContactTimeAnalysis } from '@/hooks/useContactTimeAnalysis';
@@ -29,22 +30,42 @@ interface Props {
 }
 
 export function ContactTimeHeatmap({ contactId }: Props) {
-  const { heatmapData, bestTimes, timeData, loading } = useContactTimeAnalysis(contactId);
+  const { heatmapData, bestTimes, timeData, loading, isError, refetch } = useContactTimeAnalysis(contactId);
 
   const totalAttempts = useMemo(
-    () => timeData.reduce((sum, t) => sum + (t.total_attempts ?? 0), 0),
+    () => timeData.reduce((sum, t) => sum + t.total_attempts, 0),
     [timeData]
   );
 
   const avgSuccessRate = useMemo(() => {
-    const withData = timeData.filter((t) => (t.total_attempts ?? 0) > 0);
-    if (withData.length === 0) return 0;
-    const totalSuccess = withData.reduce((s, t) => s + (t.success_count ?? 0), 0);
-    const totalAtt = withData.reduce((s, t) => s + (t.total_attempts ?? 0), 0);
-    return totalAtt > 0 ? Math.round((totalSuccess / totalAtt) * 100) : 0;
-  }, [timeData]);
+    const totalSuccess = timeData.reduce((s, t) => s + t.success_count, 0);
+    return totalAttempts > 0 ? Math.round((totalSuccess / totalAttempts) * 100) : 0;
+  }, [timeData, totalAttempts]);
 
   if (loading) return <Skeleton className="h-64 rounded-lg" />;
+
+  if (isError) {
+    return (
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm flex items-center gap-2">
+            <Clock className="h-4 w-4 text-primary" />
+            Mapa de Melhor Horário
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <InlineEmptyState
+            icon={Clock}
+            title="Não foi possível carregar os horários"
+            description="O histórico de mensagens e interações não respondeu."
+          />
+          <Button variant="outline" size="sm" className="mx-auto flex" onClick={() => refetch()}>
+            Tentar novamente
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (totalAttempts === 0) {
     return (
@@ -59,7 +80,7 @@ export function ContactTimeHeatmap({ contactId }: Props) {
           <InlineEmptyState
             icon={Clock}
             title="Sem dados de horário"
-            description="Registre interações para gerar o mapa de melhor horário"
+            description="O mapa é calculado das mensagens e ligações feitas a este contato. Ainda não há tentativa com resultado."
           />
         </CardContent>
       </Card>
@@ -93,6 +114,10 @@ export function ContactTimeHeatmap({ contactId }: Props) {
             Média: {avgSuccessRate}%
           </Badge>
         </div>
+
+        <p className="text-[10px] text-muted-foreground">
+          Sucesso: o contato respondeu em até 48h ou atendeu a ligação.
+        </p>
 
         {/* Heatmap */}
         <TooltipProvider delayDuration={100}>

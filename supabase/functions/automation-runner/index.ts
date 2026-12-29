@@ -1,8 +1,10 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { z } from "npm:zod@3.23.8";
 import { handleCorsAndMethod, requireCronCaller, withAuthOrServiceRole, isServiceRoleCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 import { runAutomationRules } from "../_shared/automation-runner.ts";
+import { processarFilaReprocessoCrm } from "../_shared/crm-reprocesso.ts";
 
 /**
  * FLX-07 — executor de `automation_rules`.
@@ -13,10 +15,12 @@ import { runAutomationRules } from "../_shared/automation-runner.ts";
  * Dois modos:
  *  - chamada pontual (JWT do usuário ou service-role com `user_id`):
  *    avalia as regras de UM contato agora. Usado quando um contato muda de
- *    estágio/score/tags na UI e pelos crons por tipo de gatilho.
+ *    estágio/score/tags/sentimento na UI (`event.previous`) ou ganha uma
+ *    interação (`event.interactionCreated`).
  *  - varredura (`sweep: true`, só service-role): percorre os usuários que têm
  *    regras ativas e avalia os gatilhos baseados em tempo
  *    (`no_contact_days`, `follow_up_due`) em todos os contatos deles.
+ *    A mesma varredura consome a fila de reprocessamento do CRM (G23).
  *
  * O corpo é sempre opcional com defaults seguros; nenhuma execução apaga dados.
  */
@@ -33,7 +37,19 @@ const SWEEP_BUDGET_MS = 40_000;
 // define a pagina inicial da varredura, sem tabela de estado.
 const SWEEP_TICK_MS = 30 * 60 * 1000;
 
+// Só o que a tela pode informar; o resto do contexto é lido do banco.
+const EventoDaTela = z.object({
+  interactionCreated: z.boolean().optional(),
+  previous: z.object({
+    relationship_stage: z.string().max(100).nullable().optional(),
+    relationship_score: z.number().nullable().optional(),
+    sentiment: z.string().max(100).nullable().optional(),
+    tags: z.array(z.string().max(200)).max(200).nullable().optional(),
+  }).optional(),
+});
+
 interface Body {
+  event?: unknown;
   contact_id?: string;
   user_id?: string;
   sweep?: boolean;
@@ -78,6 +94,7 @@ Deno.serve(async (req) => {
     sweep: { type: "boolean" },
     trigger_types: { type: "array" },
     dry_run: { type: "boolean" },
+    event: { type: "object" },
   });
   if (!v.ok) return jsonError(v.error, 400, req);
   const body = v.data as Body;
@@ -86,8 +103,13 @@ Deno.serve(async (req) => {
     if (body.sweep) {
       if (body.dry_run) return jsonError("dry_run não se aplica ao modo sweep", 400, req);
       if (!serviceRoleCaller) return jsonError("sweep exige service-role", 403, req);
+      // Falha na fila não pode impedir a varredura das regras.
+      const reprocesso = await processarFilaReprocessoCrm(supabase).catch((err: unknown) => {
+        console.error("fila de reprocessamento CRM:", (err as { message?: string })?.message ?? err);
+        return null;
+      });
       const result = await sweep(supabase, body.trigger_types);
-      return jsonOk({ success: true, mode: "sweep", ...result }, req);
+      return jsonOk({ success: true, mode: "sweep", reprocesso, ...result }, req);
     }
 
     const userId = serviceRoleCaller ? body.user_id ?? null : callerUserId;
@@ -100,7 +122,9 @@ Deno.serve(async (req) => {
     if (!owned) return jsonError("Contact not found", 404, req);
 
     const dryRun = body.dry_run === true;
-    const summaries = await runAutomationRules(supabase, { contactId: body.contact_id, userId, dryRun });
+    const evento = EventoDaTela.optional().safeParse(body.event);
+    if (!evento.success) return jsonError("event inválido", 400, req);
+    const summaries = await runAutomationRules(supabase, { contactId: body.contact_id, userId, dryRun, event: evento.data });
     return jsonOk({
       success: true,
       mode: "contact",
@@ -226,7 +250,7 @@ async function sweep(
         const summaries = await runAutomationRules(supabase, {
           contactId: contato.id,
           userId,
-          event: { now, followUpOverdue: followUpVencido.has(contato.id) },
+          event: { now, followUpOverdue: followUpVencido.has(contato.id), interactionCreated: false },
         });
         triggered += summaries.filter((s) => !s.skipped).length;
         skipped += summaries.filter((s) => s.skipped).length;

@@ -18,7 +18,7 @@ export function SchemaDriftBanner() {
       <div className="flex items-center gap-2 text-sm text-yellow-700 dark:text-yellow-300">
         <AlertTriangle className="h-4 w-4 shrink-0" />
         <span>
-          <strong>{count}</strong> alerta{count > 1 ? 's' : ''} de schema drift detectado{count > 1 ? 's' : ''} no banco externo.
+          <strong>{count}</strong> alerta{count > 1 ? 's' : ''} de schema drift detectado{count > 1 ? 's' : ''} no banco de dados.
         </span>
         <Button
           variant="link"

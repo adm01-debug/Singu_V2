@@ -7,19 +7,13 @@ interface SecuritySettings {
   id: string;
   enable_ip_restriction: boolean;
   enable_geo_blocking: boolean;
-  enable_device_detection: boolean;
   notify_new_device: boolean;
-  max_sessions: number;
-  session_timeout_minutes: number;
 }
 
 const DEFAULTS: Omit<SecuritySettings, 'id'> = {
   enable_ip_restriction: false,
   enable_geo_blocking: false,
-  enable_device_detection: true,
   notify_new_device: true,
-  max_sessions: 5,
-  session_timeout_minutes: 480,
 };
 
 export function useAccessSecurity() {
@@ -32,7 +26,7 @@ export function useAccessSecurity() {
       if (!user) return null;
       const { data, error } = await supabase
         .from('access_security_settings')
-        .select('id, enable_ip_restriction, enable_geo_blocking, enable_device_detection, notify_new_device, max_sessions, session_timeout_minutes')
+        .select('id, enable_ip_restriction, enable_geo_blocking, notify_new_device')
         .eq('user_id', user.id)
         .maybeSingle();
       if (error || !data) return { id: '', ...DEFAULTS };
