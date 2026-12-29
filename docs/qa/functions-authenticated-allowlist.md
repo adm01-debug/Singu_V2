@@ -62,23 +62,10 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
 
-<<<<<<< HEAD
-||||||| parent of 169585d09 (feat(contatos): gestor junta o cadastro pendente ao contato que já existe, com volta)
-### Entrada de leads — atualização de 2026-12-27
+### Entrada de leads e junção do cadastro pendente — atualização de 2026-12-27
 
-A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
-
-| Assinatura | Validação |
-|---|---|
-| `lead_distribuir(uuid, uuid)` | Só gestor, ou admin com segundo fator; só vendedor ativo; confere a carteira na hora e não tira cliente de quem já o atende |
-| `lead_triar(uuid, text, text)` | Só gestor, ou admin com segundo fator; só lead sem vendedor; descartar exige motivo |
-| `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
-| `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
-
-=======
-### Entrada de leads — atualização de 2026-12-27
-
-A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`);
+a `20270101170000` acrescenta mais 3:
 
 | Assinatura | Validação |
 |---|---|
@@ -87,10 +74,13 @@ A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `E
 | `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
 | `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 | `contato_pendente_parecidos(uuid)` | Só gestor, ou admin com segundo fator; só para cadastro pendente; nome, empresa e vendedor de até 10 parecidos |
-| `contato_juntar_pendente(uuid, uuid, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
+| `contato_juntar_pendente(uuid, uuid, text, boolean, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
 | `contato_fusao_desfazer(uuid)` | Só gestor, ou admin com segundo fator; devolve o que a junção moveu, uma vez |
+| `revisao_lead_candidatos(uuid)` | Só quem decide a fila de revisão; nome, empresa ou CNPJ/cidade e vendedor de até 10 candidatos do caso |
+| `revisao_lead_vincular(uuid, uuid, text)` | Só quem decide a fila; só caso pendente; guarda o valor anterior em `lead_vinculo_revisao` |
+| `revisao_lead_nenhum(uuid, text)` | Só quem decide a fila; exige motivo; o caso continua pendente |
+| `revisao_lead_desfazer(uuid)` | Só quem decide a fila; devolve o valor anterior e reabre o caso, uma vez |
 
->>>>>>> 169585d09 (feat(contatos): gestor junta o cadastro pendente ao contato que já existe, com volta)
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
 A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem
