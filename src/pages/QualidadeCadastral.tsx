@@ -444,7 +444,6 @@ export default function QualidadeCadastral() {
     },
   ];
 
-  const carregandoKpis = pendencias.isLoading;
 
   return (
     <>

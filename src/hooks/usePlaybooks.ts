@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { z } from 'zod';
 import { invokeEdge } from '@/lib/invokeEdge';
 import { Database, Json } from "@/integrations/supabase/types";
-import { type BattleCard } from "@/hooks/useBattleCards";
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
 
@@ -61,6 +60,11 @@ export interface PlaybookFilters {
 
 type PlaybookInsert = Database["public"]["Tables"]["sales_playbooks"]["Insert"];
 type PlaybookUpdate = Database["public"]["Tables"]["sales_playbooks"]["Update"];
+
+// Um playbook é uma linha de `sales_playbooks`: se não trouxer `id`, não serve à tela.
+function ehPlaybook(valor: unknown): valor is SalesPlaybook {
+  return typeof valor === "object" && valor !== null && typeof (valor as Record<string, unknown>).id === "string";
+}
 
 export function usePlaybooks(filters: PlaybookFilters = {}) {
   const { user } = useAuth();
@@ -133,7 +137,7 @@ export function useUpsertPlaybook() {
         
         if (error) throw error;
         if (!data) throw new Error("Playbook não encontrado");
-        return data as unknown as SalesPlaybook;
+        return data;
       }
 
       if (!input.name) throw new Error("Nome do playbook é obrigatório");
@@ -153,7 +157,7 @@ export function useUpsertPlaybook() {
       
       if (error) throw error;
       if (!data) throw new Error("Falha ao criar playbook");
-      return data as unknown as SalesPlaybook;
+      return data;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["playbooks"] });
@@ -188,7 +192,7 @@ export function useDeletePlaybook() {
 }
 
 // looseObject: confere o que a tela usa e mantém o resto da linha como veio do banco.
-const geradoSchema = z.object({ playbook: z.looseObject({ id: z.string() }) });
+const geradoSchema = z.object({ playbook: z.looseObject({ id: z.string(), name: z.string() }) });
 const recomendacoesSchema = z.object({
   recommendations: z.array(z.object({
     playbook: z.looseObject({ id: z.string(), name: z.string(), scenario: z.string() }),
@@ -211,7 +215,8 @@ export function useGeneratePlaybook() {
     }) => {
       // A function devolve { playbook, generated }: o playbook salvo vem dentro de `playbook`.
       const { playbook } = await invokeEdge("playbook-generator", input, geradoSchema);
-      return playbook as unknown as SalesPlaybook;
+      if (!ehPlaybook(playbook)) throw new Error("Resposta inesperada do gerador de playbook");
+      return playbook;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["playbooks"] });
@@ -236,10 +241,7 @@ export function useRecommendPlaybooks() {
       competitor_mentioned?: string;
     }) => {
       const data = await invokeEdge("playbook-recommender", input, recomendacoesSchema);
-      return data as unknown as {
-        recommendations: Array<{ playbook: SalesPlaybook; score: number; reasons: string[] }>;
-        battle_card?: BattleCard;
-      };
+      return data;
     },
     onError: (e: Error) => toast.error(parseApiError(e, "Erro ao recomendar playbooks")),
   });
