@@ -89,7 +89,7 @@ A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECU
 As categorias abaixo conservam o inventário histórico; a lista verificável atual está em `tests/rls/functions_authenticated_allowlist.sql`.
 
 - **Baseline atual**: lista exata de assinaturas autenticadas auditadas no teste. Novas funções nascem sem grant e devem ser explicitamente adicionadas via migração + PR revisado.
-- **anon** só recebe `EXECUTE` para as 12 RPCs públicas auditadas.
+- **anon** só recebe `EXECUTE` para as 13 RPCs públicas auditadas (12 + `fator_x_resumo_institucional`, desde 2026-12-24).
 - **service_role** tem grants explícitos conforme o contrato de cada função; não recebe EXECUTE nas cinco funções de mesclagem.
 
 ### Painel do barramento — atualização de 2026-12-09 (migration 20261209123000)
@@ -108,6 +108,16 @@ Sete RPCs do painel de operação do barramento são `SECURITY DEFINER` e recebe
 | `eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila (era `eventos_reenfileirar` até 20261213231500) |
 | `eventos_painel_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
 | `eventos_painel_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
+
+### Resumo institucional do Fator X — atualização de 2026-12-24 (migration 20261224190000)
+
+Decisão do dono (24/12/2026, "Contagem no Singu", acesso A): a aba Fatos do Super Cérebro do Fator X lê
+totais do Singu pela chave anon, que é pública. Entra na lista **pública** (`_public_rpc`; `anon` passa a
+executar 13 RPCs) e, por consequência, na de `authenticated`:
+
+| Assinatura | Validação |
+|---|---|
+| `fator_x_resumo_institucional()` | `SECURITY DEFINER`, `search_path = ''`, sem parâmetro, sem `auth.uid()` e sem SQL dinâmico. Devolve só 3 totais (clientes ativos = regra do card da Clientes 360 + `deleted_at`; fornecedores e transportadoras = flag + `status = 'ativo'` + `deleted_at`) e as 18 chaves fixas de `config_regras_negocio`; nenhum cadastro. `EXECUTE` para `anon`, `authenticated` e `service_role`. Contrato provado por `tests/rls/fator_x_resumo_institucional.sql` |
 
 ## Categorias
 
