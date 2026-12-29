@@ -158,6 +158,12 @@ function main(argv) {
   // acusa "App.tsx nao encontrado" — foi o que derrubou o build-and-test de toda PR
   // a partir de 26/12. O cwd de `npm run` e sempre a raiz do projeto.
   const raiz = path.resolve(iRoot !== -1 ? argv[iRoot + 1] : process.cwd());
+  const raiz = path.resolve(iRoot !== -1 ? argv[iRoot + 1] : path.join(__dirname, '..'));
+    // __dirname e o repo so quando o script mora na raiz. Em worktree (e em qualquer
+  // checkout aninhado) `path.join(__dirname, '..')` cai na pasta de fora e o lint
+  // acusa "App.tsx nao encontrado" — foi o que derrubou o build-and-test de toda PR
+  // a partir de 26/12. O cwd de `npm run` e sempre a raiz do projeto.
+  const raiz = path.resolve(iRoot !== -1 ? argv[iRoot + 1] : process.cwd());
   const posicionais = argv.filter((a, i) => !a.startsWith('--') && i !== iRoot + 1);
   const entrada = posicionais[0] ? path.resolve(posicionais[0]) : path.join(raiz, 'src', 'App.tsx');
 
