@@ -149,3 +149,24 @@ Deno.test("validate-access devolve o veredito (200) em vez de 403, para o navega
     assertEquals([corpo.allowed, corpo.reason], [false, "ip_blocked"]);
   });
 });
+
+Deno.test("pais vem do cf-ipcountry e IP forjado no X-Forwarded-For nao libera", comAmbiente("cloudflare", async () => {
+  const servidor = comServidor({
+    rest: (url) => {
+      if (url.includes("ip_whitelist")) return [{ ip_address: "198.51.100.7" }];
+      if (url.includes("geo_allowed_countries")) return [{ country_code: "BR" }];
+      return [{ enable_ip_restriction: true, enable_geo_blocking: true }];
+    },
+  });
+  try {
+    const daCloudflare = { "cf-ipcountry": "BR", "cf-connecting-ip": "198.51.100.7" };
+    assertEquals(await assertAccessAllowed("usuario-cloudflare", request(daCloudflare)), null);
+    const forjado = await assertAccessAllowed("usuario-cloudflare", request({
+      "cf-ipcountry": "BR",
+      "cf-connecting-ip": "203.0.113.9",
+      "x-forwarded-for": "198.51.100.7, 203.0.113.9",
+    }));
+    assertEquals(forjado?.status, 403);
+    await forjado?.body?.cancel();
+  } finally { servidor.restaurar(); }
+}));

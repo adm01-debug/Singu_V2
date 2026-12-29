@@ -331,8 +331,9 @@ export async function assertAccessAllowed(userId: string, req: Request): Promise
   if (!regras || (!regras.enable_ip_restriction && !regras.enable_geo_blocking)) return null;
 
   const xff = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = xff || req.headers.get("x-real-ip")?.trim() || req.headers.get("cf-connecting-ip")?.trim() || null;
-  const paisBruto = req.headers.get("x-sb-country")?.trim().toUpperCase() ?? "";
+  // cf-connecting-ip primeiro: o cliente consegue forjar o inicio do X-Forwarded-For.
+  const ip = req.headers.get("cf-connecting-ip")?.trim() || xff || req.headers.get("x-real-ip")?.trim() || null;
+  const paisBruto = (req.headers.get("cf-ipcountry") ?? req.headers.get("x-sb-country"))?.trim().toUpperCase() ?? "";
   const pais = /^[A-Z]{2}$/.test(paisBruto) ? paisBruto : null;
 
   const ips = regras.enable_ip_restriction ? await allowlistDoUsuario(userId, "ip_whitelist", "ip_address", fetcher) : [];
