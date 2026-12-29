@@ -27128,6 +27128,35 @@ export type Database = {
         }
         Relationships: []
       }
+      fornecedor_cadastro_publicado: {
+        Row: {
+          company_id: string
+          publicado_em: string
+          retrato: Json
+          versao: number
+        }
+        Insert: {
+          company_id: string
+          publicado_em?: string
+          retrato: Json
+          versao: number
+        }
+        Update: {
+          company_id?: string
+          publicado_em?: string
+          retrato?: Json
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_cadastro_publicado_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       geo_allowed_countries: {
         Row: {
           country_code: string
@@ -62260,6 +62289,42 @@ export type Database = {
           _token: string
         }
         Returns: boolean
+      }
+      cadastro_meus_pedidos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cnpj: string | null
+          company_id: string | null
+          decidido_em: string | null
+          id: string
+          motivo: string | null
+          nome: string
+          papel: string
+          pedido_em: string
+          status: string
+        }[]
+      }
+      cadastro_pedido_parecidas: {
+        Args: { p_id: string }
+        Returns: {
+          arquivada: boolean
+          cnpj: string | null
+          company_id: string
+          nome: string
+          papeis: string | null
+          por: string[] | null
+          razao_social: string | null
+        }[]
+      }
+      cadastro_pedir: {
+        Args: {
+          p_cnpj?: string
+          p_email?: string
+          p_motivo?: string
+          p_nome: string
+          p_papel: string
+        }
+        Returns: Json
       }
       calculate_all_rfm: { Args: never; Returns: number }
       calculate_cac_estimate: { Args: { p_days?: number }; Returns: Json }

@@ -24,6 +24,8 @@ import { CompanyFormCompositeFields } from './company/CompanyFormCompositeFields
 
 interface CompanyFormProps {
   company?: Company | null;
+  /** O que já veio preenchido no link de quem pediu o cadastro. Só vale para empresa nova. */
+  preenchida?: Partial<CompanyFormData> | null;
   /**
    * Grava os dados. Devolve `true` quando a gravação deu certo — é isso que
    * autoriza apagar o rascunho. Devolver `false` (ou lançar) preserva o que o
@@ -34,7 +36,7 @@ interface CompanyFormProps {
   isSubmitting?: boolean;
 }
 
-export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: CompanyFormProps) {
+export function CompanyForm({ company, preenchida, onSubmit, onCancel, isSubmitting }: CompanyFormProps) {
   const c = company as Record<string, unknown> | null;
   const companyId = (c?.id as string) || undefined;
   const isEditing = !!company;
@@ -99,11 +101,13 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
       singular_id: getCompanyField(c, 'singular_id'),
       confederacao_id: getCompanyField(c, 'confederacao_id'),
       merge_notes: getCompanyField(c, 'merge_notes'),
+      ...(company ? {} : preenchida),
     },
   });
 
   const draftKey = company ? `company-edit-${(company as Record<string, unknown>).id}` : 'company-new';
-  const { clearDraft } = useFormDraft(form, { key: draftKey, enabled: !company });
+  // Com dado vindo do link, o rascunho de outra empresa não pode se misturar a esta.
+  const { clearDraft } = useFormDraft(form, { key: draftKey, enabled: !company && !preenchida });
 
   const handleSubmit = async (data: CompanyFormData) => {
     const cleaned: Record<string, unknown> = {};
