@@ -62,12 +62,12 @@ export function BitrixIntegrationCard({ contact }: Props) {
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-sm">
           <ExternalLink className="h-4 w-4 text-primary" />
-          Vínculo legado (Bitrix24)
+          Origem do cadastro
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">Vínculo com o Bitrix</span>
+          <span className="text-muted-foreground">Vínculo legado (importado)</span>
           {bitrixId
             ? <Badge variant="outline" className="tabular-nums">ID {bitrixId}</Badge>
             : <Badge variant="secondary">Sem vínculo legado</Badge>}
@@ -76,7 +76,7 @@ export function BitrixIntegrationCard({ contact }: Props) {
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground flex items-center gap-1">
               <Calendar className="h-3 w-3" />
-              Criado no Bitrix
+              Data da importação
             </span>
             <span className="text-foreground tabular-nums">
               {new Date(bitrixCreatedAt).toLocaleDateString('pt-BR')}
