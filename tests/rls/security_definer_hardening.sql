@@ -126,13 +126,16 @@ BEGIN
   -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
   --   lead_vendedores() (gestor, ou admin com segundo fator, na primeira linha), lead_contato(uuid) (so o dono do lead; so nome,
   --   cargo, empresa e contato comercial) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 232).', total;
+  -- +8 em 2026-12-29 (20261231234000_barramento_kit_0234): kit de eventos 0.23.4 traz eventos_receber_identificado,
+  --   eventos_receber_historico, eventos_publicar_em, eventos_republicar, eventos_republicar_como_atual, eventos_reprocessar_erros,
+  --   eventos_contrato_ativar e eventos_destino_aceitar_historico. Todas com search_path travado e EXECUTE so para service_role.
+  RAISE NOTICE 'DEFINER total = % (baseline 240).', total;
 
-  IF total <> 232 THEN
+  IF total <> 240 THEN
     RAISE EXCEPTION 'baseline DEFINER esperado = 232; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 232/232 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 240/240 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 
 END $$;
 
