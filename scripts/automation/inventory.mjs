@@ -2,6 +2,21 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { git, approved, locate } from "./process.mjs";
 import { EVENTS, digest, fail, within, json, pattern } from "./common.mjs";
+import { validateConfig } from "./config.mjs";
+
+const BRANCH_CONFIG = "scripts/automation.config.json";
+
+/**
+ * Registro do próprio ramo. O hook instalado roda com o registro da main; sem isto, todo programa novo era recusado
+ * no envio, mesmo registrado no ramo. Passa pela mesma validação: catch-all e legado sem motivo continuam proibidos.
+ */
+function branchConfig(root, config) {
+  const path = join(root, BRANCH_CONFIG);
+  if (resolve(config) === path || !existsSync(path)) return null;
+  if (lstatSync(path).isSymbolicLink())
+    throw fail(`${BRANCH_CONFIG}: symlink não aceito`);
+  return validateConfig(json(path));
+}
 
 export function scan(dir, prefix = "") {
   if (!existsSync(dir)) return [];
@@ -108,10 +123,19 @@ export async function doctor(ctx, staticOnly) {
     ...new Set(roots.flatMap((r) => scan(join(r, "scripts"), "scripts"))),
   ];
   const matches = (p, glob) => pattern(glob).test(p);
+  const branch = check(() => branchConfig(root, config));
+  const known = new Set(c.registrations.map((r) => JSON.stringify(r)));
+  // Cada registro é conferido contra a configuração de onde veio; o do ramo só entra se for novo ou alterado.
+  const registrations = [
+    ...c.registrations.map((r) => [r, c]),
+    ...(branch?.registrations || [])
+      .filter((r) => !known.has(JSON.stringify(r)))
+      .map((r) => [r, branch]),
+  ];
   for (const path of scripts)
-    if (!c.registrations.some((r) => r.files.some((g) => matches(path, g))))
+    if (!registrations.some(([r]) => r.files.some((g) => matches(path, g))))
       issues.push(`script sem registro/gatilho: ${path}`);
-  for (const r of c.registrations) {
+  for (const [r, own] of registrations) {
     for (const file of r.files)
       if (
         /[*?]/.test(file)
@@ -125,21 +149,21 @@ export async function doctor(ctx, staticOnly) {
           check(() => locate(root, c, config, arg));
     if (
       r.kind === "test" &&
-      !c.testSuites.some((p) => r.files.some((g) => matches(p, g)))
+      !own.testSuites.some((p) => r.files.some((g) => matches(p, g)))
     )
       issues.push(`suite sem ligação ao runner: ${r.id}`);
     if (
       r.kind === "motor" &&
-      !r.files.some((g) => matches(c.motorSource || c.motor[1], g))
+      !r.files.some((g) => matches(own.motorSource || own.motor[1], g))
     )
       issues.push(`motor não encadeado: ${r.id}`);
-    if (r.kind === "graph" && !r.files.some((g) => matches(c.graph[1], g)))
+    if (r.kind === "graph" && !r.files.some((g) => matches(own.graph[1], g)))
       issues.push(`grafo não encadeado: ${r.id}`);
     if (r.kind === "helper")
       for (const caller of r.callers) {
         const path = check(() => locate(root, c, config, caller));
         if (
-          !c.registrations.some(
+          !own.registrations.some(
             (x) => x.id !== r.id && x.files.some((g) => matches(caller, g)),
           ) ||
           !path ||
@@ -149,7 +173,7 @@ export async function doctor(ctx, staticOnly) {
         )
           issues.push(`helper sem caller encadeado: ${r.id}/${caller}`);
       }
-    if (r.kind === "tool" && !r.files.some((g) => matches(c.entrypoint, g)))
+    if (r.kind === "tool" && !r.files.some((g) => matches(own.entrypoint, g)))
       issues.push(
         `tool sem dispatcher implementado: ${r.id}; use helper com callers ou legacy manual`,
       );

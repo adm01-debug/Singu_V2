@@ -3,6 +3,7 @@ import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess
 import { handleMutation } from "./mutations.ts";
 import { recordTelemetry } from "./telemetry.ts";
 import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller, resolveCors } from "../_shared/auth.ts";
+import { validarEnvelope } from "./contrato.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import {
@@ -70,7 +71,8 @@ Deno.serve(async (req) => {
   if (bodyError) return bodyError;
 
   try {
-    const body = rawBody as Record<string, unknown>;
+    const body = validarEnvelope(rawBody, req); // contrato do envelope (ver contrato.ts)
+    if (body instanceof Response) return body;
 
     const action = typeof body.action === 'string' ? body.action : undefined;
     const table = typeof body.table === 'string' ? body.table : undefined;

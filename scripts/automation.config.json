@@ -1621,6 +1621,37 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-check-edge-contracts",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-edge-contracts.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-edge-contracts.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml, package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-edge-contracts-test",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-edge-contracts.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/check-edge-contracts.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml, package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-bbb4424394ef4ca1",
       "kind": "legacy",
       "files": [

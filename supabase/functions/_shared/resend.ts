@@ -8,9 +8,10 @@ export interface ResendEmail {
   html: string;
   text?: string;
   idempotencyKey: string;
+  headers?: Record<string, string>;
 }
 
-export async function sendResendEmail(email: ResendEmail): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+export async function sendResendEmail(email: ResendEmail): Promise<{ ok: true; id: string } | { ok: false; error: string; status?: number }> {
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return { ok: false, error: "RESEND_API_KEY não configurada" };
   const res = await fetchAPI("https://api.resend.com/emails", {
@@ -22,9 +23,10 @@ export async function sendResendEmail(email: ResendEmail): Promise<{ ok: true; i
       subject: email.subject,
       html: email.html,
       ...(email.text ? { text: email.text } : {}),
+      ...(email.headers ? { headers: email.headers } : {}),
     }),
   });
   const body = await res.json().catch(() => null) as { id?: string; message?: string } | null;
-  if (!res.ok || !body?.id) return { ok: false, error: `Resend ${res.status}: ${body?.message ?? "sem detalhe"}` };
+  if (!res.ok || !body?.id) return { ok: false, status: res.status, error: `Resend ${res.status}: ${body?.message ?? "sem detalhe"}` };
   return { ok: true, id: body.id };
 }
