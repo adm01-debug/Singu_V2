@@ -81,3 +81,12 @@ Deno.test("toda recusa tem mensagem para o usuario", () => {
     assertEquals(typeof MENSAGENS_RECUSA[motivo], "string");
   }
 });
+
+Deno.test("ipDoRequest ignora X-Forwarded-For forjado quando ha cf-connecting-ip", () => {
+  const h = new Headers({ "x-forwarded-for": "198.51.100.7, 203.0.113.9", "cf-connecting-ip": "203.0.113.9" });
+  assertEquals(ipDoRequest(h), "203.0.113.9");
+});
+
+Deno.test("geolocalizacaoDoRequest le o pais do cf-ipcountry", () => {
+  assertEquals(geolocalizacaoDoRequest(new Headers({ "cf-ipcountry": "BR" })).country, "BR");
+});
