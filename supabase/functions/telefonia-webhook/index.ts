@@ -15,6 +15,7 @@ import { jsonError, jsonOk, scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { verifyWebhookHmac } from "../_shared/webhook-signature.ts";
+import { normalizaTelefone, paraSegundos, telefoneValido } from "./regras.ts";
 
 const limiter = rateLimit({
   windowMs: 60_000,
@@ -41,23 +42,6 @@ const EventoSchema = z.object({
   user_id: z.string().uuid().optional().nullable(),
   agent_extension: z.string().max(20).optional()
 });
-
-function normalizaTelefone(bruto: string): string {
-  let d = bruto.replace(/\D/g, "");
-  // Celular/fixo brasileiro com DDI: 55 + DDD + numero = 12 ou 13 digitos.
-  if (d.startsWith("55") && d.length > 11) d = d.slice(2);
-  return d;
-}
-
-function paraSegundos(valor: number | string | undefined): number {
-  if (valor === undefined) return 0;
-  if (typeof valor === "number") return Number.isFinite(valor) && valor > 0 ? Math.round(valor) : 0;
-  if (/^\d+$/.test(valor)) return Number(valor);
-  const m = valor.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
-  if (!m) return 0;
-  const [, a, b, c] = m;
-  return c ? Number(a) * 3600 + Number(b) * 60 + Number(c) : Number(a) * 60 + Number(b);
-}
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -126,14 +110,14 @@ Deno.serve(async (req) => {
   );
 
   const telefone = normalizaTelefone(ev.phone);
-  if (telefone.length < 10) {
+  if (!telefoneValido(telefone)) {
     log.error("telefone_invalido", { phone: ev.phone });
     return jsonError("Telefone invalido", 422, req);
   }
 
   const { data: contatos, error: erroContato } = await supabase
     .from("contacts")
-    .select("id, company_id, user_id, first_name")
+    .select("id, company_id, user_id, first_name, assigned_by_id")
     .or(`phone.ilike.%${telefone}%,whatsapp.ilike.%${telefone}%`)
     .limit(1);
 
@@ -151,6 +135,7 @@ Deno.serve(async (req) => {
   const { data: gravado, error: erroGravacao } = await supabase
     .from("call_logs")
     .upsert({
+      // call_logs.user_id aponta para auth.users: a ficha de public.users nao serve aqui.
       user_id: ev.user_id ?? contato?.user_id ?? null,
       contact_id: contato?.id ?? null,
       company_id: contato?.company_id ?? null,
