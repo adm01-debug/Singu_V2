@@ -115,6 +115,10 @@ verify_jwt = false
 [functions.revops-snapshot-builder]
 verify_jwt = false
 
+[functions.send-email-campaign]
+# MKT: cron e o botao Enviar chamam com service role/x-cron-secret; a function valida o segredo.
+verify_jwt = false
+
 [functions.send-sms-campaign]
 verify_jwt = false
 

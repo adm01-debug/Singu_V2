@@ -2,8 +2,28 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { requireWebhookSecret, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { parseContract } from "../_shared/zod-contract.ts";
+import { z } from "npm:zod@3.23.8";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 50 });
+
+// Campos que o LUX devolve; desconhecidos passam (o contrato evolui do lado de la).
+const CorpoSchema = z.object({
+  luxRecordId: z.string().min(1, { message: "luxRecordId is required" }),
+  status: z.string().optional(),
+  socialProfiles: z.unknown().optional(),
+  socialAnalysis: z.unknown().optional(),
+  fiscalData: z.unknown().optional(),
+  stakeholders: z.unknown().optional(),
+  audienceAnalysis: z.unknown().optional(),
+  personalProfile: z.unknown().optional(),
+  aiReport: z.unknown().optional(),
+  aiSummary: z.unknown().optional(),
+  fieldsUpdated: z.unknown().optional(),
+  n8nExecutionId: z.unknown().optional(),
+  errorMessage: z.unknown().optional(),
+  entityUpdates: z.unknown().optional(),
+}).passthrough();
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -23,7 +43,9 @@ Deno.serve(async (req) => {
   if (bodyError) return bodyError;
 
   try {
-    const payload = rawBody as Record<string, unknown>;
+    const parsed = parseContract(CorpoSchema, rawBody, req);
+    if (parsed instanceof Response) return parsed;
+    const payload = parsed.data as Record<string, unknown>;
     const {
       luxRecordId,
       status,
@@ -41,12 +63,6 @@ Deno.serve(async (req) => {
       // Fields to update on the entity itself
       entityUpdates,
     } = payload;
-
-    if (!luxRecordId) {
-      return new Response(JSON.stringify({ error: 'luxRecordId is required' }), {
-        status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
