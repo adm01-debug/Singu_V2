@@ -7,9 +7,9 @@ on:
     branches: [main]
 
 # Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como os
-# testes E2E batem no MESMO banco de producao e no MESMO usuario E2E, execucoes simultaneas
-# disputavam o login, derrubando o job de PRs que nem tocavam no codigo em questao. (A matriz
-# RLS e a cobertura rodam so no banco descartavel do job rls-descartavel, nunca na producao.)
+# testes E2E batiam no MESMO banco de producao e no MESMO usuario E2E, execucoes simultaneas
+# disputavam o login, derrubando o job de PRs que nem tocavam no codigo em questao. (Desde 27/12/2026
+# nenhum teste usa a producao: matriz, cobertura e navegador rodam em banco descartavel.)
 # cancel-in-progress so em PR: um run de push em main nunca e cancelado.
 concurrency:
   group: ci-${{ github.ref }}
@@ -38,7 +38,10 @@ jobs:
           exit $rc
 
   build-and-test:
-    runs-on: ubuntu-latest
+    # Executor próprio (computador da empresa), enquanto a conta estiver sem minutos do GitHub. A etiqueta com o número da
+    # execução deixa escolher qual PR roda antes. PARA VOLTAR AO GITHUB, sem nova entrega: apagar a variável EXECUTOR_LOCAL
+    # em Settings > Secrets and variables > Actions > Variables (ou: gh variable delete EXECUTOR_LOCAL).
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -126,60 +129,6 @@ jobs:
           bash scripts/migration/verify/psql-com-retry_test.sh
           bash tests/rls/run-parada-antecipada_test.sh
 
-      - name: Validate required test secrets
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
-        run: |
-          missing=0
-          for name in PGHOST PGUSER PGPASSWORD PGDATABASE VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY TEST_USER_EMAIL TEST_USER_PASSWORD; do
-            if [[ -z "${!name}" ]]; then
-              echo "::error::Secret obrigatório ausente: $name"
-              missing=1
-            fi
-          done
-          exit "$missing"
-
-      - name: Invalid indexes guard (public.*)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        env:
-          PGHOST: ${{ secrets.PGHOST }}
-          PGPORT: ${{ secrets.PGPORT }}
-          PGUSER: ${{ secrets.PGUSER }}
-          PGPASSWORD: ${{ secrets.PGPASSWORD }}
-          PGDATABASE: ${{ secrets.PGDATABASE }}
-        # Com varios runs de PR em paralelo o pooler de producao recusa conexao por 15s
-        # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
-        # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
-        # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
-        # Unico passo do CI que conecta na producao: so le o catalogo (pg_index), numa transacao
-        # READ ONLY com limites na propria sessao (statement/lock/idle in transaction). Uma sessao
-        # esquecida nao segura nada: o servidor a derruba em 60s. Nao muda configuracao do banco.
-        run: |
-          for attempt in 1 2 3 4 5; do
-            if psql -X -v ON_ERROR_STOP=1 \
-                 -c "BEGIN READ ONLY; SET LOCAL statement_timeout = '30s'; SET LOCAL lock_timeout = '5s'; SET LOCAL idle_in_transaction_session_timeout = '60s';" \
-                 -f scripts/migration/verify/invalid-indexes-guard.sql \
-                 -c "COMMIT;" 2>&1 | tee /tmp/guard.out; then
-              exit 0
-            fi
-            # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
-            if [ "$attempt" -lt 5 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' /tmp/guard.out; then
-              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1))"
-              sleep 10
-            else
-              exit 1
-            fi
-          done
-          exit 1
-
       - name: Typecheck
         # tsc --noEmit de src/ (1819 arquivos) sob "strict": true (ligado na #230)
         # estoura o heap padrao do Node (~2 GB): o CI abortava com
@@ -204,39 +153,42 @@ jobs:
       - name: Security audit (high+ severity)
         run: npm audit --omit=dev --audit-level=high
 
+      # Este job não usa segredo nenhum e não alcança a produção. O app é montado e testado contra um Supabase
+      # descartável (banco, login, API e edge functions deste checkout) que roda sem rede: e2e/backend-descartavel.
+      # Até 27/12/2026 os testes de navegador entravam na produção com o usuário de teste.
+      - name: Banco descartável (stub + todas as migrations, sem rede)
+        env:
+          IMAGEM_DESCARTAVEL: supabase/postgres:17.6.1.171
+        run: bash scripts/ci/banco-descartavel.sh singu-ci-descartavel
+
+      - name: Índices inválidos no banco montado pelas migrations (public.*)
+        env:
+          PGHOST: banco-descartavel
+          PSQL_DESCARTAVEL_CONTAINER: singu-ci-descartavel
+        run: bash scripts/ci/psql-descartavel/psql -X -v ON_ERROR_STOP=1 -f "$PWD/scripts/migration/verify/invalid-indexes-guard.sql"
+
+      - name: Login, API e edge functions descartáveis
+        run: bash e2e/backend-descartavel/subir.sh singu-ci-descartavel
+
       - name: Build
         run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Install Playwright Browsers
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx playwright install --with-deps
 
       - name: Run Playwright E2E Tests
-        # A suite roda contra o Supabase de PRODUCAO. Com ~57 PRs abertas, cada run
-        # disparava 98 testes (3 navegadores) no mesmo gateway: o /auth/v1/token
-        # devolvia 504, o pooler recusava conexao (ECHECKOUTTIMEOUT) e a suite caia
-        # vermelha em PRs que nem tocavam no front — travando o merge de todos.
-        # PR: so o e2e-chromium (fluxos de fumaça em e2e/). O projeto
-        # regression-chromium (tests/) fica fora do PR porque 3 specs de
-        # tests/e2e (contacts 16/43/56 e navigation 42/83) esperam render de
-        # tabela e logout e passam de 30s quando o pooler esta dividido com
-        # outros jobs -- vermelho de PR que nao toca no front.
-        # Push na main: matriz completa (4 projetos), que e a rede de prova.
-        # Ver docs/auditoria/infra-20261212/CI-E2E.md.
+        # PR: so o e2e-chromium (fluxos de fumaça em e2e/). Push na main: matriz completa (4 projetos), que e a rede
+        # de prova. As variáveis VITE_SUPABASE_* e E2E_* vêm do passo que sobe o backend descartável.
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: ${{ github.event_name == 'pull_request' && 'npx playwright test --project=e2e-chromium' || 'npx playwright test' }}
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          E2E_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-          E2E_USER_PASS: ${{ secrets.TEST_USER_PASSWORD }}
           E2E_SEED_CONTATO: '1'
           CI: true
 
       - name: Upload Playwright report and artifacts
+        # Guardar relatório não é verificação; a cota de arquivos da conta encheu em 27/12 e este passo reprovava tudo.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         if: ${{ always() && (github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]')) }}
         with:
@@ -256,6 +208,53 @@ jobs:
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx --yes @lhci/cli@0.13.x autorun
 
+      - name: Registro e remoção do backend descartável
+        if: always()
+        run: |
+          for n in auth api porta; do echo "::group::$n"; docker logs --tail 80 "singu-ci-descartavel-$n" 2>&1 || true; echo "::endgroup::"; done
+          docker rm -fv singu-ci-descartavel-{porta,api,auth} singu-ci-descartavel >/dev/null 2>&1 || true
+
+  # Estado da PRODUÇÃO (não da PR): por isso roda na main, separado do que decide a entrada, e nunca no executor próprio.
+  indices-producao:
+    name: Índices inválidos na produção (só leitura do catálogo)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Invalid indexes guard (public.*)
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+          PGPORT: ${{ secrets.PGPORT }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+        # Com varios runs de PR em paralelo o pooler de producao recusa conexao por 15s
+        # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
+        # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
+        # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
+        # Unico trabalho do CI que conecta na producao: so le o catalogo (pg_index), numa transacao
+        # READ ONLY com limites na propria sessao (statement/lock/idle in transaction). Uma sessao
+        # esquecida nao segura nada: o servidor a derruba em 60s. Nao muda configuracao do banco.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if psql -X -v ON_ERROR_STOP=1 \
+                 -c "BEGIN READ ONLY; SET LOCAL statement_timeout = '30s'; SET LOCAL lock_timeout = '5s'; SET LOCAL idle_in_transaction_session_timeout = '60s';" \
+                 -f scripts/migration/verify/invalid-indexes-guard.sql \
+                 -c "COMMIT;" 2>&1 | tee /tmp/guard.out; then
+              exit 0
+            fi
+            # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
+            if [ "$attempt" -lt 5 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' /tmp/guard.out; then
+              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1))"
+              sleep 10
+            else
+              exit 1
+            fi
+          done
+          exit 1
+
   # OBRIGATORIO: a matriz RLS (tests/rls/run.sh) e a cobertura de RLS rodam SO aqui, num PostgreSQL
   # efemero SEM REDE montado com o stub de plataforma e todas as migrations do checkout
   # (scripts/ci/banco-descartavel.sh). Ate 25/12/2026 elas rodavam no banco de PRODUCAO (transacao com
@@ -264,7 +263,8 @@ jobs:
   # 21 de 22 consultas do app. Nenhum passo deste job usa segredo ou alcanca a producao.
   rls-descartavel:
     name: Matriz e cobertura RLS no banco descartavel
-    runs-on: ubuntu-latest
+    # Executor próprio: ver a nota em build-and-test, inclusive como voltar ao GitHub.
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && fromJSON(format('["executor-local","run-{0}"]', github.run_id)) || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
