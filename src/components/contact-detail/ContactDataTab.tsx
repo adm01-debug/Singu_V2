@@ -20,6 +20,7 @@ import { ExtraDataCard, BitrixIntegrationCard } from './data-tab/ExtraDataCards'
 import { ConsentAuditCard } from './data-tab/ConsentAuditCard';
 import { CompartilharContatoCard } from './data-tab/CompartilharContatoCard';
 import { HistoricoDeAlteracoesCard } from './data-tab/HistoricoDeAlteracoesCard';
+import { EmpresasDoContatoCard } from './data-tab/EmpresasDoContatoCard';
 import { EducationCard } from './data-tab/EducationCard';
 import { ProfessionalHistoryCard } from './data-tab/ProfessionalHistoryCard';
 import { SensitivePersonalDataCard } from './data-tab/SensitivePersonalDataCard';
@@ -105,6 +106,7 @@ export function ContactDataTab({ contact }: Props) {
           onCopy={copyToClipboard}
           onAdd={(d) => phoneMutations.add.mutate(d)}
           onDelete={(id) => phoneMutations.remove.mutate(id)}
+          onNumeroDaEmpresa={(id, confirmado) => phoneMutations.update.mutate({ id, numero_da_empresa: confirmado })}
         />
         <EmailsCard
           emails={emails}
@@ -145,6 +147,7 @@ export function ContactDataTab({ contact }: Props) {
           onSavePreferences={(d) => preferencesMutation.mutate(d as Parameters<typeof preferencesMutation.mutate>[0])}
         />
         <TimeHeatmapCard data={timeAnalysis} />
+        <EmpresasDoContatoCard contactId={contact.id} />
         <EducationCard
           education={education}
           onAdd={(d) => personalDataMutations.addEducation.mutate(d)}

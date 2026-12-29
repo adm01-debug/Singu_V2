@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ApelidosCard } from '@/components/qualidade-cadastro/ApelidosCard';
 import { ImportarApelidosCard } from '@/components/qualidade-cadastro/ImportarApelidosCard';
 import { RedesSociaisCard } from '@/components/qualidade-cadastro/RedesSociaisCard';
+import { CnpjCard } from '@/components/qualidade-cadastro/CnpjCard';
 import { EmpresaCard } from '@/components/qualidade-cadastro/EmpresaCard';
 import { ContatoInteligenciaCard } from '@/components/qualidade-cadastro/ContatoInteligenciaCard';
 import { SlaViolacoesCard } from '@/components/qualidade-cadastro/SlaViolacoesCard';
@@ -35,7 +36,8 @@ export default function QualidadeCadastro() {
         <TabsContent value="redes">
           <RedesSociaisCard />
         </TabsContent>
-        <TabsContent value="empresas">
+        <TabsContent value="empresas" className="space-y-4">
+          <CnpjCard />
           <EmpresaCard />
         </TabsContent>
         <TabsContent value="contatos">

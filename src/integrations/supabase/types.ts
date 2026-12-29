@@ -9616,6 +9616,50 @@ export type Database = {
           },
         ]
       }
+      company_roles: {
+        Row: {
+          company_id: string
+          criado_por: string | null
+          encerrado_em: string | null
+          encerrado_por: string | null
+          id: string
+          iniciado_em: string
+          origem: string
+          papel: string
+          subtipo: string | null
+        }
+        Insert: {
+          company_id: string
+          criado_por?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          iniciado_em?: string
+          origem?: string
+          papel: string
+          subtipo?: string | null
+        }
+        Update: {
+          company_id?: string
+          criado_por?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          iniciado_em?: string
+          origem?: string
+          papel?: string
+          subtipo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_roles_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       company_social_media: {
         Row: {
           company_id: string
@@ -14085,6 +14129,9 @@ export type Database = {
           is_verified: boolean | null
           is_whatsapp: boolean | null
           numero: string
+          numero_da_empresa: boolean
+          numero_da_empresa_em: string | null
+          numero_da_empresa_por: string | null
           numero_e164: string | null
           numero_normalizado: string
           observacao: string | null
@@ -14102,6 +14149,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado: string
           observacao?: string | null
@@ -14119,6 +14169,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero?: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado?: string
           observacao?: string | null
@@ -62440,6 +62493,19 @@ export type Database = {
         Returns: Json
       }
       consolidate_daily_metrics: { Args: { p_date?: string }; Returns: Json }
+      contato_empresas: {
+        Args: { p_contact_id: string }
+        Returns: {
+          abre_ficha: boolean
+          cargo: string | null
+          company_id: string
+          desde: string | null
+          empresa: string
+          papel: string
+          principal: boolean
+          vinculo_id: string | null
+        }[]
+      }
       coop003_exec: { Args: { p_data: string }; Returns: Json }
       count_notifications_unread: {
         Args: { p_user_id?: string }
@@ -62990,6 +63056,34 @@ export type Database = {
         }
         Returns: string
       }
+      empresa_contatos_vinculados: {
+        Args: { p_company_id: string }
+        Returns: {
+          abre_ficha: boolean
+          cargo: string | null
+          contact_id: string
+          desde: string | null
+          email: string | null
+          empresa: string | null
+          nome: string
+          papel: string
+          telefone: string | null
+          vinculo_id: string
+        }[]
+      }
+      empresa_papel_definir: {
+        Args: {
+          p_ativo: boolean
+          p_company_id: string
+          p_papel: string
+          p_subtipo?: string
+        }
+        Returns: Json
+      }
+      empresas_cnpj_resumo: {
+        Args: Record<PropertyKey, never>
+        Returns: { classe: string; grupo: string; total: number }[]
+      }
       encerrar_vinculo_sdr_closer: {
         Args: { p_closer_id: number; p_sdr_id: number }
         Returns: Json
@@ -63061,6 +63155,21 @@ export type Database = {
         Returns: boolean
       }
       eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
+      eventos_painel_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_painel_destino_salvar: {
         Args: {
           p_ativo?: boolean
           p_max_tentativas?: number

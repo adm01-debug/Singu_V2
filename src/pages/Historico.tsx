@@ -11,7 +11,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
-import { EntityPicker } from '@/pages/cadastro/EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 import { useUnifiedHistory, type HistoryChannel, type HistoryItem } from '@/hooks/useUnifiedHistory';
 
 const CHANNEL_META: Record<HistoryChannel, { label: string; icon: React.ComponentType<{ className?: string }> }> = {
