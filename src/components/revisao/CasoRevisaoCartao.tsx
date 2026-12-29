@@ -8,11 +8,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { formatarDataBr } from '@/lib/carteiraTextos';
 import { useDecisaoRevisao, type CasoRevisao, type StatusRevisao } from '@/hooks/useFilaRevisao';
-import { nomeDoTipo, textoDoValor } from './revisaoTextos';
+import { avisoAoAprovar, nomeDoTipo, textoDoValor } from './revisaoTextos';
 
 const STATUS_TEXTO: Record<StatusRevisao, string> = { pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada' };
-const ROTA_REFERENCIA: Record<string, string> = { company_id: '/empresas/', contact_id: '/contatos/' };
-const ROTULO_REFERENCIA: Record<string, string> = { company_id: 'Abrir empresa', contact_id: 'Abrir contato' };
+const ROTA_REFERENCIA: Record<string, string> = { company_id: '/empresas/', arquiva_id: '/empresas/', contact_id: '/contatos/' };
+const ROTULO_REFERENCIA: Record<string, string> = { company_id: 'Abrir empresa', arquiva_id: 'Abrir a que seria arquivada', contact_id: 'Abrir contato' };
 
 function Campos({ titulo, campos }: { titulo: string; campos?: Record<string, unknown> }) {
   const linhas = Object.entries(campos ?? {}).filter(([, v]) => textoDoValor(v) !== '');
@@ -74,6 +74,10 @@ export function CasoRevisaoCartao({ caso, podeDecidir }: { caso: CasoRevisao; po
         <Campos titulo="Proposta" campos={p.proposta} />
         <Campos titulo="Prova" campos={p.prova} />
       </div>
+
+      {caso.status === 'pendente' && avisoAoAprovar(caso.tipo) && (
+        <p className="text-xs font-medium text-foreground">{avisoAoAprovar(caso.tipo)}</p>
+      )}
 
       {referencias.length > 0 && (
         <div className="flex flex-wrap gap-3 text-xs">
