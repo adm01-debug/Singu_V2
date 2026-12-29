@@ -51,15 +51,16 @@ export function useAppUserId() {
         if (inativo && typeof inativo.id === 'number') return inativo.id;
       }
 
-      // Fallback legado: vínculo gravado na migração do Bitrix.
+      // Fallback legado: vinculo gravado na migracao, so quando o e-mail nao casa.
+      // `profiles` traz a ficha inteira (inclusive dado pessoal sensivel); le so a coluna.
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
+        .select('bitrix_user_id')
         .eq('id', user.id)
         .maybeSingle();
       if (error) return null;
-      const bitrixUserId = (data as Record<string, unknown> | null)?.bitrix_user_id;
-      return typeof bitrixUserId === 'number' ? bitrixUserId : null;
+      const legado = data?.bitrix_user_id;
+      return typeof legado === 'number' ? legado : null;
     },
     enabled: !!user?.id,
     staleTime: 10 * 60_000,

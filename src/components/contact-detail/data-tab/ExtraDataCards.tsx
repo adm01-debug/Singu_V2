@@ -54,6 +54,7 @@ export function BitrixIntegrationCard({ contact }: Props) {
   const bitrixId = raw.bitrix_contact_id as number | null;
   const bitrixCreatedAt = raw.bitrix_created_at as string | null;
   const assignedById = raw.assigned_by_id as number | null;
+  const assignedByName = (raw.assigned_by_name as string | null) ?? null;
 
   if (!bitrixId && !assignedById) return null;
 
@@ -62,12 +63,12 @@ export function BitrixIntegrationCard({ contact }: Props) {
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-sm">
           <ExternalLink className="h-4 w-4 text-primary" />
-          Vínculo legado (Bitrix24)
+          Origem do cadastro
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">Vínculo com o Bitrix</span>
+          <span className="text-muted-foreground">Vínculo legado (importado)</span>
           {bitrixId
             ? <Badge variant="outline" className="tabular-nums">ID {bitrixId}</Badge>
             : <Badge variant="secondary">Sem vínculo legado</Badge>}
@@ -76,7 +77,7 @@ export function BitrixIntegrationCard({ contact }: Props) {
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground flex items-center gap-1">
               <Calendar className="h-3 w-3" />
-              Criado no Bitrix
+              Data da importação
             </span>
             <span className="text-foreground tabular-nums">
               {new Date(bitrixCreatedAt).toLocaleDateString('pt-BR')}
@@ -85,8 +86,10 @@ export function BitrixIntegrationCard({ contact }: Props) {
         )}
         {assignedById && (
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">Atribuído por (ID)</span>
-            <Badge variant="outline" className="tabular-nums">{assignedById}</Badge>
+            <span className="text-muted-foreground">Responsável</span>
+            {assignedByName
+              ? <span className="text-foreground font-medium">{assignedByName}</span>
+              : <Badge variant="outline" className="tabular-nums">{assignedById}</Badge>}
           </div>
         )}
       </CardContent>

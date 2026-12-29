@@ -240,4 +240,6 @@ export const SIGNAL_TYPE_LABELS: Record<string, string> = {
   social_engagement: "Engajamento social",
   search_query: "Busca interna",
   competitor_mention: "Menção a concorrente",
+  email_reply: "Resposta a email",
+  sequence_completed: "Sequência concluída",
 };

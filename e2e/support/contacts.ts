@@ -156,6 +156,18 @@ async function criarContatoSemente(page: Page): Promise<void> {
  */
 const PREFIXOS_DE_JORNADA = ['Contato E2E', 'Rapport ', 'Ficha '];
 const SUFIXO_DE_JORNADA = 'Test';
+/**
+ * Sobrenome da semente fixa de `requireContactRows` (`Contato E2E`).
+ *
+ * A semente tem nome fixo e por isso nao termina em "Test": sem reconhece-la
+ * aqui, nenhuma higiene a alcancava. Medido em 2026-12-26: 7 copias de
+ * "Contato E2E Jornada Logada" ativas na conta do usuario de QA, porque a
+ * guarda `sementeJaExiste` depende da lista ja ter carregado e, quando ela
+ * falhava, cada run criava mais uma. A regra "quem cria apaga" passa a cobrir
+ * as copias extras: a mais antiga fica (e a guarda a reaproveita), o resto e
+ * arquivado.
+ */
+const SEMENTE_FIXA = { first_name: 'Contato E2E', last_name: 'Jornada Logada' };
 
 const higiene = { feita: false };
 
@@ -323,11 +335,17 @@ export async function limparResiduosDeJornada(): Promise<number> {
     const lista = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?${query}`, { headers: cred.headers });
     if (!lista.ok) return 0;
     const contatos = (await lista.json()) as { id: string; first_name: string | null; last_name: string | null }[];
-    const residuos = contatos.filter((c) => {
+    const candidatos = contatos.filter((c) => {
       const nome = `${c.first_name ?? ''} ${c.last_name ?? ''}`.trim();
       const temPrefixo = PREFIXOS_DE_JORNADA.some((prefixo) => nome.startsWith(prefixo));
       return temPrefixo && (nome.endsWith(SUFIXO_DE_JORNADA) || /^(Ficha|Rapport) \d+ Test$/.test(nome));
     });
+    // Semente fixa: mantem a primeira copia (a guarda `sementeJaExiste` a
+    // reaproveita) e arquiva as duplicatas que runs anteriores deixaram.
+    const copiasDaSemente = contatos.filter(
+      (c) => c.first_name === SEMENTE_FIXA.first_name && c.last_name === SEMENTE_FIXA.last_name,
+    );
+    const residuos = [...candidatos, ...copiasDaSemente.slice(1)];
     if (residuos.length === 0) return 0;
     const ids = residuos.map((c) => `"${c.id}"`).join(',');
     const resposta = await fetch(`${cred.supabaseUrl}/rest/v1/contacts?id=in.(${ids})`, {
