@@ -155,6 +155,13 @@ verify_jwt = false
 [functions.system-health]
 verify_jwt = false
 
+[functions.telefonia-webhook]
+# Webhook publico: quem chama e o PABX/provedor de voz, que nao carrega JWT do Supabase.
+# A autenticacao e HMAC-SHA256 (x-assinatura + x-timestamp, segredo PABX_WEBHOOK_SECRET),
+# validada dentro da funcao. Substitui a ingestao de ligacoes que vinha do webhook do
+# Bitrix24 (removido em #914) e grava em public.call_logs, com idempotencia por external_id.
+verify_jwt = false
+
 [functions.template-success-notifications]
 verify_jwt = false
 
