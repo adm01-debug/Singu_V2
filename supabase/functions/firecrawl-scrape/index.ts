@@ -1,7 +1,7 @@
 import { integrationEnabled } from "../_shared/integration-flags.ts";
 import { withAuth, jsonError, jsonOk, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
-import { fetchScrape } from "../_shared/fetch-utils.ts";
+import { fetchScrape, withRetry } from "../_shared/fetch-utils.ts";
 import { z } from "npm:zod@3.23.8";
 
 const bodySchema = z.object({
@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
       return jsonError('Firecrawl connector not configured', 500, req);
     }
 
-    const response = await fetchScrape('https://api.firecrawl.dev/v1/scrape', {
+    const response = await withRetry(() => fetchScrape('https://api.firecrawl.dev/v1/scrape', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
         waitFor: options?.waitFor || 3000,
         location: options?.location,
       }),
-    });
+    }));
 
     const data = await response.json();
 

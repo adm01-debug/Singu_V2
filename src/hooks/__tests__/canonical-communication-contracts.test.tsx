@@ -98,6 +98,16 @@ describe('Contratos canônicos da comunicação WhatsApp', () => {
       .rejects.toMatchObject({ name: 'ZodError' });
   });
 
+  it('recusa arquivo que não é áudio ou passa do teto antes de enviar', async () => {
+    mocks.createSignedUrl.mockClear();
+    const pdf = new File(['x'], 'nota.pdf', { type: 'application/pdf' });
+    await expect(uploadWhatsAppAudio(pdf, 'usuario-1')).rejects.toThrow('Escolha um arquivo de áudio.');
+    const grande = new File(['x'], 'audio.ogg', { type: 'audio/ogg' });
+    Object.defineProperty(grande, 'size', { value: 50 * 1024 * 1024 + 1 });
+    await expect(uploadWhatsAppAudio(grande, 'usuario-1')).rejects.toThrow('máximo 50MB');
+    expect(mocks.createSignedUrl).not.toHaveBeenCalled();
+  });
+
   it('propaga a falha real de geração da URL assinada do áudio', async () => {
     const error = new Error('Storage indisponível');
     mocks.createSignedUrl.mockResolvedValue({ data: null, error });

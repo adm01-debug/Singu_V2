@@ -4,6 +4,16 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 import sonarjs from "eslint-plugin-sonarjs";
+import { readFileSync } from "node:fs";
+
+const tetoDeLinhas = JSON.parse(
+  readFileSync(new URL("./eslint-max-lines-baseline.json", import.meta.url), "utf8"),
+);
+const arquivosDeTeste = ["**/*.{test,spec}.{ts,tsx}", "**/__tests__/**"];
+const semPages = {
+  regex: "^(@/|(\\.\\./)+)pages(/|$)",
+  message: "components nao importa de pages: mova o que e compartilhado para components.",
+};
 
 export default tseslint.config(
   // docs/arquivo guarda copia de codigo que rodou em producao e nao e executada
@@ -160,14 +170,60 @@ export default tseslint.config(
     },
   },
   // Ratchet do limite de 400 linhas por arquivo (regra do .lovable/memory/index.md,
-  // que ate agora nao tinha enforcement). Arquivos que ja passavam do limite ficam
-  // congelados no baseline; arquivo NOVO acima de 400 linhas falha o lint.
+  // que ate agora nao tinha enforcement). Arquivo NOVO acima de 400 linhas falha o
+  // lint; quem ja passava tem em eslint-max-lines-baseline.json o proprio teto (linhas
+  // sem brancos e comentarios), que so pode diminuir: nao pode crescer alem dele.
   {
     files: ["**/*.{ts,tsx}"],
     rules: { "max-lines": ["error", { max: 400, skipBlankLines: true, skipComments: true }] },
   },
+  ...Object.entries(tetoDeLinhas).map(([arquivo, max]) => ({
+    files: [arquivo],
+    rules: { "max-lines": ["error", { max, skipBlankLines: true, skipComments: true }] },
+  })),
+  // Fronteiras entre camadas. Os blocos sao separados porque, no flat config, a
+  // mesma regra em um bloco posterior SUBSTITUI as opcoes do anterior (nao soma):
+  // por isso o bloco de components/ui repete a restricao de pages.
   {
-    files: ["src/__tests__/design-system-audit.test.ts", "src/__tests__/ui-improvements-verification.test.ts", "src/components/contact-detail/ContactBehavioralTab.tsx", "src/components/contact-detail/ContactInteractionsTab.tsx", "src/components/contact-detail/ContactOverviewTab.tsx", "src/components/contact-detail/LifeEventsTab.tsx", "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx", "src/components/crm/CadenceRulesConfig.tsx", "src/components/crm/RelationshipKPIsDashboard.tsx", "src/components/dashboard/StrategicNextStepsCard.tsx", "src/components/dashboard/YourDaySection.tsx", "src/components/disc/DISCCompatibilityAlerts.tsx", "src/components/ficha-360/DadosPessoaisCard.tsx", "src/components/ficha-360/PassoFeedbackMenu.tsx", "src/components/ficha-360/ProntidaoTrendChart.tsx", "src/components/ficha-360/ResumoConversaIADialog.tsx", "src/components/ficha-360/SimulationModePanel.tsx", "src/components/forms/InteractionForm.tsx", "src/components/intelligence/CrossRefTab.tsx", "src/components/intelligence/Entity360Tab.tsx", "src/components/intelligence/WhyScoreDrawer.tsx", "src/components/interactions/AdvancedSearchBar.tsx", "src/components/interactions/CanaisQuickFilter.tsx", "src/components/interactions/InteracoesPresetsMenu.tsx", "src/components/interactions/__tests__/CanaisQuickFilter.test.tsx", "src/components/interactions/insights/ObjectionExamplesModal.tsx", "src/components/interactions/insights/ObjectionsSpotlight.tsx", "src/components/interactions/insights/SentimentTrendChart.tsx", "src/components/interactions/insights/ThemeExamplesDrawer.tsx", "src/components/navigation/NavigationPatterns.tsx", "src/components/neuromarketing/NeuroABTracker.tsx", "src/components/neuromarketing/PainClaimGainBuilder.tsx", "src/components/nlp/copywriting/CopywritingAnalyzerTab.tsx", "src/components/search/GlobalSearch.tsx", "src/components/search/SearchPresetsMenu.tsx", "src/components/skeletons/PageSpecificSkeletons.tsx", "src/components/triggers/SalespersonProfileSettings.tsx", "src/data/__tests__/carnegieFunctions.test.ts", "src/data/carnegieAppreciation.ts", "src/data/carnegieEagerWant.ts", "src/data/carnegieFaceSaving.ts", "src/data/carnegieIdentityLabels.ts", "src/data/carnegieNobleCauses.ts", "src/data/carnegieProgressCelebration.ts", "src/data/carnegieTalkRatio.ts", "src/data/carnegieVulnerability.ts", "src/data/carnegieWarmth.ts", "src/data/cognitiveBiasesData.ts", "src/data/copywritingData.ts", "src/data/discAdvancedData.ts", "src/data/neuromarketingData.ts", "src/data/nlpAdvancedData.ts", "src/data/persuasionTemplates.ts", "src/data/sleightOfMouth.ts", "src/data/triggerBundles.ts", "src/data/triggerConflictsMatrix.ts", "src/data/triggersAdvancedData.ts", "src/data/triggersAdvancedRelations.ts", "src/data/triggersExtendedData.ts", "src/data/vakTemplates.ts", "src/hooks/useABM.ts", "src/hooks/useAccountChurnPrediction.ts", "src/hooks/useAdvancedTriggers.ts", "src/hooks/useCoalitionDetection.ts", "src/hooks/useCompanies.ts", "src/hooks/useCopywritingAdvanced.ts", "src/hooks/useDISCAnalysis.ts", "src/hooks/useDealRooms.ts", "src/hooks/useFicha360FilterFavorites.ts", "src/hooks/useInteractionsAdvancedFilter.ts", "src/hooks/useKeyboardShortcutsEnhanced.ts", "src/hooks/useNeuromarketing.ts", "src/hooks/useStakeholderAlerts.ts", "src/hooks/useStakeholderAnalysis.ts", "src/hooks/useWinLoss.ts", "src/hooks/voice/__tests__/voice-system-exhaustive.test.ts", "src/integrations/supabase/types.ts", "src/lib/scriptGenerator.ts", "src/pages/AdminKnowledgeExport.tsx", "src/pages/AdminTelemetria.tsx", "src/pages/Analytics.tsx", "src/pages/Carteira.tsx", "src/pages/Clientes.tsx", "src/pages/ContatoDetalhe.tsx", "src/pages/Contatos.tsx", "src/pages/Documentos.tsx", "src/pages/Ficha360.tsx", "src/pages/FunilVendas.tsx", "src/pages/MarketingHub.tsx", "src/pages/NLPAnalytics.tsx", "src/pages/Parceiros.tsx", "src/pages/Pipeline.tsx", "src/pages/QualidadeCadastral.tsx", "src/pages/RelatorioContato.tsx", "src/pages/admin/BehavioralRegenAudit.tsx", "src/pages/admin/InsightFeedbackAnalytics.tsx", "src/pages/interacoes/InteracoesContent.tsx", "src/pages/tarefas/CreateTaskDialog.tsx", "src/test/company-filters-audit.test.ts", "src/test/company-form-exhaustive.test.tsx", "src/test/telemetry/external-data-telemetry.test.ts", "src/test/telemetry/telemetry-data-integrity.test.ts", "src/test/telemetry/telemetry-helpers.test.ts", "src/types/carnegie-extended.ts", "src/types/carnegie.ts", "src/types/copywriting.ts", "src/types/mbti.ts", "src/types/triggers.ts", "total"],
-    rules: { "max-lines": "off" },
+    // lib/ e a base: pode importar tipos de hooks e componentes, nunca valor.
+    files: ["src/lib/**/*.{ts,tsx}"],
+    ignores: arquivosDeTeste,
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^(@/|(\\.\\./)+)(hooks|components)(/|$)",
+              allowTypeImports: true,
+              message: "src/lib nao importa de hooks nem de components (somente `import type`).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/components/**/*.{ts,tsx}"],
+    ignores: arquivosDeTeste,
+    rules: { "@typescript-eslint/no-restricted-imports": ["error", { patterns: [semPages] }] },
+  },
+  {
+    files: ["src/components/ui/**/*.{ts,tsx}"],
+    ignores: arquivosDeTeste,
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            semPages,
+            {
+              regex: "^(@/|(\\.\\./)+)integrations/supabase/client$",
+              message: "components/ui e apresentacao: o acesso ao banco fica em um hook.",
+            },
+          ],
+        },
+      ],
+    },
   },
 );

@@ -33,7 +33,6 @@ export function SecurityDashboard() {
     credentials.length > 0,
     settings.enable_ip_restriction && ips.length > 0,
     settings.enable_geo_blocking && countries.length > 0,
-    settings.enable_device_detection,
   ].filter(Boolean).length;
 
   return (
@@ -43,7 +42,7 @@ export function SecurityDashboard() {
           <Shield className="h-4 w-4 text-primary" />
           Visão Geral de Segurança
           <Badge variant={activeCount >= 3 ? 'default' : 'secondary'} className="text-[10px] ml-auto">
-            {activeCount}/5 camadas ativas
+            {activeCount}/4 camadas ativas
           </Badge>
         </CardTitle>
       </CardHeader>
@@ -52,7 +51,6 @@ export function SecurityDashboard() {
         <StatusBadge active={credentials.length > 0} label={`Passkeys (${credentials.length})`} />
         <StatusBadge active={settings.enable_ip_restriction && ips.length > 0} label={`IPs permitidos (${ips.length})`} />
         <StatusBadge active={settings.enable_geo_blocking && countries.length > 0} label={`Geo-blocking (${countries.length} países)`} />
-        <StatusBadge active={settings.enable_device_detection} label="Detecção de dispositivos" />
       </CardContent>
     </Card>
   );

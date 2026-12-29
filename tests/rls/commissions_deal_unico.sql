@@ -28,6 +28,12 @@ BEGIN
   SELECT id INTO v_user FROM public.profiles ORDER BY created_at LIMIT 1;
   SELECT id INTO v_deal FROM public.deals ORDER BY created_at LIMIT 1;
 
+  -- Banco descartável (só migrations) não tem negócio: o fixture cria o seu, revertido no ROLLBACK.
+  IF v_user IS NOT NULL AND v_deal IS NULL THEN
+    INSERT INTO public.deals (user_id, titulo) VALUES (v_user, 'REV-002 negócio de prova')
+    RETURNING id INTO v_deal;
+  END IF;
+
   IF v_user IS NULL OR v_deal IS NULL THEN
     RAISE NOTICE 'SKIP: sem profile ou sem deal para exercitar o índice';
     RETURN;

@@ -25,7 +25,8 @@ import { useCompanies, type Company } from '@/hooks/useCompanies';
 import { useContacts } from '@/hooks/useContacts';
 import { useInteractions } from '@/hooks/useInteractions';
 import { useCompanyFilterOptions } from '@/hooks/useCompanyFilterOptions';
-import { useListNavigation, useKeyboardShortcutsEnhanced } from '@/hooks/useKeyboardShortcutsEnhanced';
+import { useListNavigation } from '@/hooks/useKeyboardShortcutsEnhanced';
+import { useShortcutHandler } from '@/hooks/useShortcutHandler';
 import type { ViewMode, GridColumns } from '@/components/ui/view-mode-switcher';
 import { EmpresasContent } from './empresas/EmpresasContent';
 import { SavedViewsBar } from '@/components/views/SavedViewsBar';
@@ -168,7 +169,13 @@ const Empresas = () => {
   }, [companies, activeFilters, multiSort, companyMetrics]);
 
   const { selectedIndex } = useListNavigation(filteredAndSortedCompanies as Array<{ id: string }>, { onOpen: (company) => navigate(`/empresas/${company.id}`), onSelect: () => {} });
-  useKeyboardShortcutsEnhanced();
+  const comSelecionada = (acao: (company: Company) => void) => {
+    const company = filteredAndSortedCompanies[selectedIndex];
+    if (!company) return false;
+    acao(company);
+  };
+  useShortcutHandler('edit-selected-item', () => comSelecionada(setEditingCompany));
+  useShortcutHandler('delete-selected-item', () => comSelecionada(setDeletingCompany));
   const { celebrate } = useSuccessCelebration();
 
   const handleCreate = async (data: Parameters<typeof createCompany>[0]) => {
@@ -212,6 +219,7 @@ const Empresas = () => {
     const todos = filteredAndSortedCompanies.map(c => c.id);
     selecao.selectAll(todos, todos.every(id => selectedIds.has(id)));
   };
+  useShortcutHandler('select-all', () => { selecao.enterMode(); handleSelectAll(); });
   const handleBulkDelete = async (ids: string[]) => {
     await Promise.all(ids.map(id => deleteCompany(id)));
     selecao.exitMode();

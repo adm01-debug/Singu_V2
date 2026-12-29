@@ -40,7 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from whaticket_api import Api, baixar_arquivo, requisitar  # noqa: E402
-from whaticket_timeline import TIPOS_TEXTO, escrever_contato, escrever_indice, pasta_contato  # noqa: E402
+from whaticket_timeline import TIPOS_TEXTO, conferir, escrever_contato, escrever_indice, pasta_contato  # noqa: E402
 
 RAIZ = Path.home() / "projetos/_arquivos/whaticket"
 GB = 1024 ** 3
@@ -301,10 +301,14 @@ class Arquivo:
         return contatos, ultimo
 
     def gerar_timelines(self) -> dict:
+        """Gera tudo em pasta nova, confere contra a atual e só então troca; a anterior fica guardada ao lado."""
         contatos, tickets = self._contatos_e_tickets()
         bruto_u = json.loads((self.raiz / "bruto/usuarios.json").read_text()) if (self.raiz / "bruto/usuarios.json").exists() else {}
         lista_u = bruto_u.get("users", bruto_u) if isinstance(bruto_u, dict) else bruto_u
         usuarios = {u["id"]: u.get("name") for u in lista_u or [] if isinstance(u, dict)}
+        arq_n = self.raiz / "usuarios.json"  # nomes lidos uma vez com token de administrador: {"usuarios": [{"id", "nome"}]}
+        nomes = {u["id"]: u["nome"].strip() for u in json.loads(arq_n.read_text(encoding="utf-8"))["usuarios"]
+                 if (u.get("nome") or "").strip()} if arq_n.exists() else {}
         anexos = {m: {"relativo": r, "erro": e} for m, r, e in self.est.sql("select msg_id, relativo, erro from midia")}
         if (self.raiz / "estado/midia.sqlite").exists():  # anexos do processo de mídia: caminho final (pode ser outro disco)
             ro = sqlite3.connect(f"file:{self.raiz / 'estado/midia.sqlite'}?mode=ro", uri=True)
@@ -314,18 +318,25 @@ class Arquivo:
         por_contato = defaultdict(list)
         for t in tickets.values():
             por_contato[((t.get("contact") or {}).get("id") or f"t-{t['id']}", bool(t.get("isGroup")))].append(t)
-        destino, indice = self.raiz / "timeline", []
+        atual, marca = self.raiz / "timeline", time.strftime("%Y%m%d-%H%M%S")
+        destino, indice = self.raiz / f"timeline-nova-{marca}", []
+        destino.mkdir()
         for (cid, grupo), ts in por_contato.items():
             contato = {**(ts[0].get("contact") or {}), **contatos.get(cid, {})}
-            indice.append(escrever_contato(destino, contato, {t["id"]: self._ler(t["id"]) for t in ts}, usuarios, anexos, grupo))
+            indice.append(escrever_contato(destino, contato, {t["id"]: self._ler(t["id"]) for t in ts}, usuarios, anexos, grupo, nomes))
         com_ticket = {cid for cid, _ in por_contato}
         for cid, c in contatos.items():
             if cid not in com_ticket:
                 indice.append({"contato_id": cid, "numero": c.get("number") or "", "nome": c.get("name") or "", "grupo": False,
                                "md": "", "jsonl": "", "atendimentos": 0, "mensagens": 0, "anexos": 0, "primeira": "", "ultima": ""})
         escrever_indice(destino, indice)
-        return {"contatos_no_indice": len(indice), "timelines": len(por_contato),
-                "mensagens": sum(x["mensagens"] for x in indice)}
+        r = conferir(destino, atual)
+        if r["ok"]:
+            if atual.exists():
+                atual.rename(self.raiz / f"timeline-antes-{marca}")
+            destino.rename(atual)
+        return {"contatos_no_indice": len(indice), "timelines": len(por_contato), "trocada": r["ok"],
+                "pasta": str(atual if r["ok"] else destino), "conferencia": r, "mensagens": r["mensagens"]}
 
     def exportar_extrator(self, destino: Path) -> int:
         """Formato lido por scripts/conversas (FonteWhaticket): um registro por atendimento, sem grupos."""
