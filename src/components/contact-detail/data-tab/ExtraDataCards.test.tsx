@@ -26,4 +26,11 @@ describe('cartao de origem do cadastro (vinculo legado importado)', () => {
     expect(screen.getByText('Sem vínculo legado')).toBeVisible();
     expect(screen.getByText('42')).toBeVisible();
   });
+
+  it('mostra o nome do responsavel quando o nome dele foi carregado', () => {
+    render(<BitrixIntegrationCard contact={contato({ assigned_by_id: 42, assigned_by_name: 'Henrique Ferreira' })} />);
+    expect(screen.getByText('Responsável')).toBeVisible();
+    expect(screen.getByText('Henrique Ferreira')).toBeVisible();
+    expect(screen.queryByText('42')).not.toBeInTheDocument();
+  });
 });

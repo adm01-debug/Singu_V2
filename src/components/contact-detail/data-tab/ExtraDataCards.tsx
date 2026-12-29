@@ -54,6 +54,7 @@ export function BitrixIntegrationCard({ contact }: Props) {
   const bitrixId = raw.bitrix_contact_id as number | null;
   const bitrixCreatedAt = raw.bitrix_created_at as string | null;
   const assignedById = raw.assigned_by_id as number | null;
+  const assignedByName = (raw.assigned_by_name as string | null) ?? null;
 
   if (!bitrixId && !assignedById) return null;
 
@@ -85,8 +86,10 @@ export function BitrixIntegrationCard({ contact }: Props) {
         )}
         {assignedById && (
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">Atribuído por (ID)</span>
-            <Badge variant="outline" className="tabular-nums">{assignedById}</Badge>
+            <span className="text-muted-foreground">Responsável</span>
+            {assignedByName
+              ? <span className="text-foreground font-medium">{assignedByName}</span>
+              : <Badge variant="outline" className="tabular-nums">{assignedById}</Badge>}
           </div>
         )}
       </CardContent>

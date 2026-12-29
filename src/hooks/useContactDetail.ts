@@ -116,6 +116,20 @@ export function useContactDetail(contactId: string | undefined) {
         if (result.error) throw result.error;
       }
 
+      // 4. Nome do responsavel pelo contato (assigned_by_id). Sem ele o card do contato mostra
+      //    so o numero; 448 contatos tem responsavel e nenhum deles tinha o nome carregado aqui.
+      const responsavelId = contactData.assigned_by_id;
+      if (responsavelId) {
+        const { data: responsavel } = await supabase
+          .from('users_public')
+          .select('id, name')
+          .eq('id', responsavelId)
+          .maybeSingle();
+        if (responsavel?.name) {
+          contactData = { ...contactData, assigned_by_name: responsavel.name } as Contact;
+        }
+      }
+
       return {
         contact: contactData,
         company: companyData,
