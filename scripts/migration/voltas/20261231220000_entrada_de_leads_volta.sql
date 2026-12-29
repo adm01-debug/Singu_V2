@@ -17,7 +17,8 @@ END $cron$;
 
 DROP TRIGGER IF EXISTS trg_leads_acao_do_vendedor ON public.leads;
 DROP TRIGGER IF EXISTS trg_leads_guarda_entrada ON public.leads;
-DROP TRIGGER IF EXISTS trg_contato_nao_contatar_carimbo ON public.contato_nao_contatar;
+-- O gatilho cai junto com a tabela (CASCADE); este DROP só existe para a ida sem a tabela já criada.
+-- (mantido com IF EXISTS para rodar antes ou depois)
 DROP POLICY IF EXISTS leads_gestor_select ON public.leads;
 
 -- eventos_tratador_do_sistema e fn_evento_inbox_reprocessar voltam à versão do kit 0.23.0 (20261226190000).
@@ -76,6 +77,9 @@ BEGIN
 END;
 $fn$;
 
+DROP TABLE IF EXISTS public.contato_nao_contatar CASCADE;
+DROP TABLE IF EXISTS public.lead_entradas;
+-- Tabelas da ida caem primeiro (CASCADE leva gatilho, índice e view pendurados nelas).
 DROP FUNCTION IF EXISTS public.lead_triar(uuid, text, text);
 DROP FUNCTION IF EXISTS public.lead_distribuir(uuid, uuid);
 DROP FUNCTION IF EXISTS public.lead_vendedores();
@@ -98,6 +102,7 @@ DROP FUNCTION IF EXISTS public.fn_contato_nao_contatar_carimbo();
 DROP FUNCTION IF EXISTS public.fn_leads_cuida_da_fila();
 
 -- A view volta às colunas de antes: nome e tipo de cada coluna ficam iguais aos da versão anterior.
+-- ANTES das funções: solta o que depender delas (gatilho, view, índice).
 -- Remove coluna, por isso é DROP e não CREATE OR REPLACE: o Postgres recusa trocar a lista de colunas de uma view existente.
 DROP VIEW IF EXISTS public.vw_leads_full;
 CREATE OR REPLACE VIEW public.vw_leads_full WITH (security_invoker='true') AS
@@ -155,10 +160,9 @@ CREATE OR REPLACE VIEW public.vw_leads_full WITH (security_invoker='true') AS
   WHERE (l.deleted_at IS NULL);
 
 -- Os acessos da view somem junto com ela no DROP; aqui voltam iguais aos de antes.
+REVOKE ALL ON TABLE public.vw_leads_full FROM anon, authenticated, service_role;
 GRANT SELECT, INSERT, DELETE, MAINTAIN, UPDATE ON TABLE public.vw_leads_full TO authenticated;
 GRANT ALL ON TABLE public.vw_leads_full TO service_role;
-DROP TABLE IF EXISTS public.contato_nao_contatar;
-DROP TABLE IF EXISTS public.lead_entradas;
 DROP INDEX IF EXISTS public.idx_leads_contact;
 
 ALTER TABLE public.cadastro_triagem DROP CONSTRAINT IF EXISTS cadastro_triagem_origem_check;
