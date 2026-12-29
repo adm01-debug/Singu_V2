@@ -21,6 +21,12 @@ interface CronHealthRow {
   success_rate_pct: number | null;
 }
 
+/** Atraso máximo tolerado por job; espelha check_behavioral_regen_cron_staleness(). */
+const ATRASO_MAXIMO_MIN: Record<string, number> = {
+  "singu-edge-process-behavioral-regen-queue": 30,
+  "singu-edge-auto-regen-behavioral-profiles": 150,
+};
+
 function minutesSince(iso: string | null): number | null {
   if (!iso) return null;
   return Math.floor((Date.now() - new Date(iso).getTime()) / 60_000);
@@ -114,7 +120,7 @@ export function BehavioralRegenCronHealth() {
         ) : (
           data.map((row) => {
             const mins = minutesSince(row.last_run_at);
-            const expectedMax = row.jobname.includes("5min") ? 15 : 60 * 26;
+            const expectedMax = ATRASO_MAXIMO_MIN[row.jobname] ?? 60 * 26;
             const stale = mins !== null && mins > expectedMax;
             const failing = row.success_rate_pct !== null && row.success_rate_pct < 80;
             const critical = !row.active || stale || failing;

@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { statusGeral } from "../_shared/disponibilidade.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5 });
 
@@ -209,17 +210,7 @@ Deno.serve(async (req) => {
   const components = { database_local, database_external, whatsapp, email_pipeline, voice_ai, connections };
 
   // Determine overall status
-  const statuses = Object.values(components);
-  const hasDown = statuses.some(c => c.status === "down");
-  const hasDegraded = statuses.some(c => c.status === "degraded");
-  const hasUnavailable = statuses.some(c => c.status === "not_configured");
-  // "unavailable" nao existe no CHECK de system_health_snapshots nem na pagina de status:
-  // componente apenas nao configurado rebaixa para degraded.
-  const overallStatus: "healthy" | "degraded" | "unhealthy" = hasDown
-    ? "unhealthy"
-    : hasDegraded || hasUnavailable
-      ? "degraded"
-      : "healthy";
+  const overallStatus = statusGeral(components);
 
   const response = {
     status: overallStatus,

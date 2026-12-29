@@ -14,14 +14,15 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
  * estourava. Os três cartões do topo também eram número fixo no código
  * (99.9%, 142ms, 0.02%).
  *
- * O que o banco sustenta hoje: `system_health_snapshots` registra a execução
- * do cron de monitoramento (status + carimbo), e `total_latency_ms` vem nulo
- * em todas as linhas — por isso não há gráfico de latência aqui. O que existe
- * de verdade é a disponibilidade do monitoramento e as queries lentas
- * (`slow_queries_audit`).
+ * O que o banco sustenta hoje: `system_health_snapshots` guarda o resultado de
+ * cada verificação do `system-health` (status + carimbo) e não há gráfico de
+ * latência aqui. O que existe de verdade é a disponibilidade medida e as
+ * queries lentas (`slow_queries_audit`). Linhas com `components.source`
+ * (heartbeat de cron, trilha de MTTA) não são verificações e ficam de fora.
  */
 
 const JANELA_DIAS = 7;
+const PAGINA = 1000; // teto de linhas por requisição do PostgREST
 
 interface SlowQuery {
   query: string;
@@ -43,13 +44,19 @@ export default function Observability() {
     queryKey: ['system-health-snapshots', JANELA_DIAS],
     queryFn: async () => {
       const desde = new Date(Date.now() - JANELA_DIAS * 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('system_health_snapshots')
-        .select('timestamp, status')
-        .gte('timestamp', desde)
-        .order('timestamp', { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as Snapshot[];
+      const linhas: Snapshot[] = [];
+      for (let de = 0; ; de += PAGINA) {
+        const { data, error } = await supabase
+          .from('system_health_snapshots')
+          .select('timestamp, status')
+          .is('components->>source', null)
+          .gte('timestamp', desde)
+          .order('timestamp', { ascending: false })
+          .range(de, de + PAGINA - 1);
+        if (error) throw error;
+        linhas.push(...((data ?? []) as Snapshot[]));
+        if ((data?.length ?? 0) < PAGINA) return linhas;
+      }
     },
     staleTime: 2 * 60_000,
     refetchOnWindowFocus: false,
