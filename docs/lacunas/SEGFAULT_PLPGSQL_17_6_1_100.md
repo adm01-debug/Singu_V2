@@ -47,6 +47,19 @@ Nenhuma destas variaveis muda o resultado — o crash e da imagem, nao do schema
 | `plpgsql_check` instalada x ausente | cai igual |
 | funcao escalar negada (sem `SETOF`) | **erro limpo** |
 
+## Medicao das tres imagens no caso de conjunto
+
+Mesmo script, container limpo, --network none:
+
+| imagem | funcao escalar negada | RETURNS TABLE negada |
+| --- | --- | --- |
+| 17.6.1.100 | erro limpo | **conexao cai (segfault)** |
+| 17.6.1.159 | erro limpo | permission denied for function |
+| 17.12.0.012 | erro limpo | permission denied for function |
+
+A 17.6.1.159 e a mesma imagem que producao roda, por isso e a escolhida para o
+banco descartavel: mantem o gate julgando o mesmo binario da producao.
+
 ## Prova de que producao nao tem o defeito
 
 Mesma chamada pelo PostgREST de producao com a chave publica (role `anon`):
