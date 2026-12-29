@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
- import { Mail, Plus, Send, FileEdit, Trash2, Eye, Clock, CheckCircle2, Search, BarChart3, Megaphone } from 'lucide-react';
+ import { Mail, Plus, Send, FileEdit, Trash2, Eye, Clock, CheckCircle2, Search, BarChart3, Megaphone, AlertTriangle } from 'lucide-react';
  import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,7 @@ import { SegmentBuilderPanel } from '@/components/segmentation/SegmentBuilderPan
 import { useContactSegmentation } from '@/hooks/useContactSegmentation';
 import { Switch } from '@/components/ui/switch';
 import { CampaignDetailDrawer } from '@/components/campaigns/CampaignDetailDrawer';
+import { SendCampaignButton } from '@/components/campaigns/SendCampaignButton';
 import { EmailBuilder } from '@/components/email-builder/EmailBuilder';
 import type { EmailBlock } from '@/components/email-builder/types';
 import { renderBlocksToHtml, renderBlocksToText } from '@/lib/emailBuilderRenderer';
@@ -26,6 +27,8 @@ const STATUS_CONFIG = {
   sending: { label: 'Enviando', icon: Send, color: 'text-yellow-500' },
   sent: { label: 'Enviada', icon: CheckCircle2, color: 'text-green-500' },
   cancelled: { label: 'Cancelada', icon: Trash2, color: 'text-red-500' },
+  paused: { label: 'Pausada', icon: Clock, color: 'text-muted-foreground' },
+  failed: { label: 'Falhou', icon: AlertTriangle, color: 'text-destructive' },
 };
 
 export default function Campanhas() {
@@ -185,11 +188,12 @@ export default function Campanhas() {
                               onClick={() => sendCampaign.mutate(campaign.id)}
                               disabled={sendCampaign.isPending}
                             
-                              title="Prepara os destinatários da campanha. O disparo depende do serviço de entrega, que ainda não está integrado."
+                              title="Prepara os destinatários da campanha. Nada é enviado nesta etapa."
                             >
                               <Send className="h-3 w-3 mr-1" /> Preparar envio
                             </Button>
                           )}
+                          <SendCampaignButton campaign={campaign} compact />
                           <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive" aria-label="Excluir campanha" onClick={() => remove.mutate(campaign.id)}>
                             <Trash2 className="h-3 w-3" />
                           </Button>
@@ -260,7 +264,8 @@ export default function Campanhas() {
 
         {/* Detail Drawer */}
         <CampaignDetailDrawer
-          campaign={selectedCampaign}
+          // A linha atualizada da lista, para totais e status mudarem com o painel aberto.
+          campaign={campaigns.find(c => c.id === selectedCampaign?.id) ?? selectedCampaign}
           open={!!selectedCampaign}
           onOpenChange={(o) => { if (!o) setSelectedCampaign(null); }}
         />
