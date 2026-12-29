@@ -83,6 +83,11 @@ BEGIN
   INSERT INTO public.crm_consent_audit_logs(source, user_id, contact_id, consent_type, status, created_at) VALUES ('prova', v, ana, 'dados_pessoais', 'granted', now() + interval '1 year');
   PERFORM pg_temp.confere('autorização com data futura não vale', pg_temp.canais(ana), concat_ws(' ', dados, dados, dados));
 
+  -- o zero da ligação interurbana no cadastro de quem pediu não esconde o pedido dos outros com o mesmo número
+  UPDATE public.contact_phones SET numero_normalizado = '02033330001' WHERE contact_id = ana;
+  INSERT INTO public.crm_consent_audit_logs(source, user_id, contact_id, consent_type, status, created_at) VALUES ('prova', v, ana, 'dados_pessoais', 'revoked', now());
+  PERFORM pg_temp.confere('pedido gravado com o zero alcança o colega', pg_temp.canais(bruno), concat_ws(' ', p, dados, dados));
+
   -- saída por SMS, só pelo número, sem ligação com o contato
   INSERT INTO public.contact_phones(contact_id, numero, numero_normalizado) VALUES (e, '20991110005', '20991110005');
   INSERT INTO public.sms_opt_outs(user_id, phone_number, opted_out_at) VALUES (v, '+55 20 99111-0005', now());

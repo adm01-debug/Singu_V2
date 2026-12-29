@@ -12,6 +12,15 @@
 
 SET lock_timeout TO '5s';
 
+-- As buscas por número da função abaixo, com a mesma expressão: sem isto cada contato de um lote relê a tabela inteira.
+CREATE INDEX IF NOT EXISTS idx_contact_phones_chave_sem_zero ON public.contact_phones
+  (public.whatsapp_phone_key(ltrim(regexp_replace(numero_normalizado::text, '\D', '', 'g'), '0')));
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_chave_numero ON public.sms_opt_outs
+  (public.whatsapp_phone_key(ltrim(regexp_replace(phone_number, '\D', '', 'g'), '0')));
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_chave_telefone ON public.sms_opt_outs
+  (public.whatsapp_phone_key(ltrim(regexp_replace(phone, '\D', '', 'g'), '0')));
+CREATE INDEX IF NOT EXISTS idx_sms_opt_outs_contato ON public.sms_opt_outs (contact_id);
+
 CREATE OR REPLACE FUNCTION public.fn_contato_bloqueio_de_envio(p_contact_id uuid, p_canal text)
 RETURNS text
 LANGUAGE plpgsql
@@ -33,7 +42,7 @@ BEGIN
   ELSE
     -- o zero da ligação interurbana, na frente do número, não conta
     v_numeros := ARRAY(SELECT DISTINCT k FROM public.contact_phones t CROSS JOIN LATERAL public.whatsapp_phone_key(ltrim(regexp_replace(t.numero_normalizado::text, '\D', '', 'g'), '0')) k WHERE t.contact_id = p_contact_id AND k IS NOT NULL);
-    v_ids := ARRAY(SELECT p_contact_id UNION SELECT t.contact_id FROM public.contact_phones t WHERE public.whatsapp_phone_key(t.numero_normalizado::text) = ANY (v_numeros));
+    v_ids := ARRAY(SELECT p_contact_id UNION SELECT t.contact_id FROM public.contact_phones t WHERE public.whatsapp_phone_key(ltrim(regexp_replace(t.numero_normalizado::text, '\D', '', 'g'), '0')) = ANY (v_numeros));
   END IF;
 
   -- dados pessoais: a revogação fecha tudo até que este contato autorize de novo. Autorização com data futura não vale
@@ -54,7 +63,8 @@ BEGIN
     RETURN 'saiu_deste_canal';
   END IF;
   IF p_canal <> 'email' AND EXISTS (SELECT 1 FROM public.sms_opt_outs o WHERE o.opted_out_at >= coalesce(v_reabriu, '-infinity')
-       AND (o.contact_id = ANY (v_ids) OR EXISTS (SELECT 1 FROM unnest(ARRAY[o.phone_number, o.phone]) n WHERE public.whatsapp_phone_key(ltrim(regexp_replace(n, '\D', '', 'g'), '0')) = ANY (v_numeros)))) THEN
+       AND (o.contact_id = ANY (v_ids) OR public.whatsapp_phone_key(ltrim(regexp_replace(o.phone_number, '\D', '', 'g'), '0')) = ANY (v_numeros)
+         OR public.whatsapp_phone_key(ltrim(regexp_replace(o.phone, '\D', '', 'g'), '0')) = ANY (v_numeros))) THEN
     RETURN 'saiu_deste_canal';
   END IF;
   RETURN NULL;
