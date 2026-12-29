@@ -111,7 +111,7 @@ export default function AdminSchemaDrift() {
           <Database className="h-6 w-6" /> Schema Drift Monitor
         </h1>
         <p className="text-muted-foreground text-sm mt-1">
-          Monitora inconsistências entre o schema esperado e o banco externo.
+          Avisa quando tabela, coluna, tipo ou RLS do banco mudam. Verificação a cada hora.
         </p>
       </div>
 

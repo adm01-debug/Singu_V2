@@ -393,8 +393,8 @@ Constraints UNIQUE, `onConflict` correto em upserts, idempotência de webhooks (
 ### 8. Slow query >3s
 Badge global aparece (`useSlowQueryIndicator`). Confirmar índices e checar `query_telemetry`.
 
-### 9. Schema drift externo
-`schema-drift-observability` loga divergências e mostra em `/admin/schema-drift`. Resiliência: hooks retornam `data: null` graciosamente.
+### 9. Schema drift
+O cron `singu-schema-drift` (hora em hora) roda `detectar_schema_drift()` no banco do Singu e grava em `schema_drift_alerts` o que mudou em tabela, coluna, tipo ou RLS (tela `/admin/schema-drift`). Mudança esperada: clicar em Resolver.
 
 ### 10. Drift de mapping de campos
 Conferir `FIELD_MAPPING.md` e UI `/admin/field-mapping`. `ai-suggest-mapping` pode propor correções.
