@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 
 const ler = (nome: string) => readFileSync(resolve(__dirname, '../../supabase/migrations', nome), 'utf8');
 const PAPEIS = ler('20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql');
+const LEADS = ler('20261231220000_entrada_de_leads.sql');
 const CNPJ = ler('20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql');
 const partes = (sql: string) => {
   const i = sql.indexOf('-- DOWN MIGRATION');
@@ -11,7 +12,7 @@ const partes = (sql: string) => {
 };
 
 describe('migrations de papéis e de CNPJ', () => {
-  it.each([['papéis', PAPEIS], ['CNPJ', CNPJ]])('%s: limita a espera por trava antes do primeiro comando e devolve o padrão no fim', (_nome, sql) => {
+  it.each([['papéis', PAPEIS], ['CNPJ', CNPJ], ['entrada de leads', LEADS]])('%s: limita a espera por trava antes do primeiro comando e devolve o padrão no fim', (_nome, sql) => {
     const comandos = partes(sql).sobe.split('\n').filter((l) => /^(SET|RESET|CREATE|ALTER|DROP|INSERT|UPDATE|GRANT|REVOKE)\b/.test(l));
     expect(comandos[0]).toBe("SET lock_timeout TO '5s';");
     expect(comandos[comandos.length - 1]).toBe('RESET lock_timeout;');

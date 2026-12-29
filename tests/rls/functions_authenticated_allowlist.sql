@@ -108,6 +108,13 @@ INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
+-- Entrada de leads (20261231220000): distribuir, triar e a lista de vendedores exigem gestor ou admin na primeira linha;
+-- fn_leads_meus_contatos é helper da policy de contacts: só os contatos dos leads que o gestor entregou ao chamador.
+INSERT INTO _definer_auth(sig) VALUES
+  ('lead_distribuir(p_lead_id uuid, p_vendedor uuid)'),
+  ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
+  ('lead_vendedores()'),
+  ('fn_leads_meus_contatos()');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
