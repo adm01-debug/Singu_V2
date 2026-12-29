@@ -7,7 +7,6 @@ import { ErroDeRegra, exigirAlteracao } from '@/lib/erroDeRegra';
 import type { Tables } from '@/integrations/supabase/types';
 
 // ── Types ──────────────────────────────────────────
-
 export type WinLossOutcome = 'won' | 'lost' | 'no_decision' | 'pending';
 export type ReasonCategory = 'price' | 'product' | 'timing' | 'relationship' | 'competition' | 'budget' | 'authority' | 'need' | 'other';
 export type ReasonOutcomeType = 'won' | 'lost' | 'both';
@@ -46,12 +45,8 @@ export interface Competitor {
   id: string;
   name: string;
   website: string | null;
-  strengths: string[];
-  weaknesses: string[];
-  typical_price_range: string | null;
-  win_rate_against: number;
-  notes: string | null;
-  active: boolean;
+  strengths: string[]; weaknesses: string[]; typical_price_range: string | null;
+  win_rate_against: number; notes: string | null; active: boolean;
 }
 
 export interface WinLossInsight {
@@ -74,7 +69,6 @@ interface RecordsFilter {
 }
 
 // ── Records ──────────────────────────────────────────
-
 export function useWinLossRecords(filters: RecordsFilter = {}) {
   const { user } = useAuth();
   return useQuery({
@@ -169,7 +163,6 @@ export function useDeleteWinLossRecord() {
 }
 
 // ── Reasons ──────────────────────────────────────────
-
 export function useWinLossReasons(outcome?: ReasonOutcomeType) {
   const { user } = useAuth();
   return useQuery({
@@ -259,7 +252,6 @@ function normalizeCompetitor(row: Tables<'competitors'>, records: Array<{ compet
 }
 
 // ── Competitors ──────────────────────────────────────
-
 export function useCompetitors() {
   const { user } = useAuth();
   return useQuery({
@@ -338,7 +330,6 @@ export function useDeleteCompetitor() {
 }
 
 // ── Metrics ─────────────────────────────────────────
-
 export interface WinLossMetrics {
   total: number;
   won: number;
@@ -440,7 +431,6 @@ export function useWinLossMetrics(periodDays = 90) {
 }
 
 // ── Insights ────────────────────────────────────────
-
 export function useWinLossInsights() {
   const { user } = useAuth();
   return useQuery({
