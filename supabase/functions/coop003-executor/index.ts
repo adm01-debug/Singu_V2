@@ -1,5 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronSecret } from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecret, guardBody } from "../_shared/auth.ts";
+import { validateAll } from "../_shared/validate.ts";
+import { jsonValidationError } from "../_shared/contract-error.ts";
 
 /**
  * Preenche o CNPJ de empresas a partir de uma lista enviada no corpo da requisicao.
@@ -36,15 +38,16 @@ Deno.serve(async (req) => {
   const authError = await requireCronSecret(req);
   if (authError) return authError;
 
-  try {
-    const { data } = await req.json();
-    if (typeof data !== 'string' || data.trim() === '') {
-      return new Response(JSON.stringify({ error: 'missing data' }), {
-        status: 400,
-        headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
+  const { body, error: bodyError } = await guardBody(req, 8 * 1024 * 1024); // 8 MB — lista de CNPJs
+  if (bodyError) return bodyError;
 
+  const contrato = validateAll<{ data: string }>(body, {
+    data: { type: 'string', required: true },
+  });
+  if (!contrato.ok) return jsonValidationError(contrato.fields, req);
+  const { data } = contrato.data;
+
+  try {
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
