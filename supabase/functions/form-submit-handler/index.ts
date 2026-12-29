@@ -23,13 +23,10 @@ Deno.serve(async (req) => {
   if (bodyError) return bodyError;
 
   try {
-    const corpo = rawBody && typeof rawBody === "object" && !Array.isArray(rawBody)
-      ? rawBody as Record<string, unknown>
-      : {};
     // AUDC-06: honeypot invisivel preenchido = bot. Responde ok sem gravar para nao
     // ensinar o robo a detectar a armadilha. Vem antes do contrato de proposito:
     // 422 com a lista de campos entregaria a armadilha ao robo.
-    const honeypot = body["_hp"] ?? body["website_url"];
+    const honeypot = rawBody["_hp"] ?? rawBody["website_url"];
     if (typeof honeypot === "string" && honeypot.trim() !== "") {
       return new Response(JSON.stringify({ ok: true }), {
         headers: { ...cors, "Content-Type": "application/json" },
@@ -40,7 +37,7 @@ Deno.serve(async (req) => {
     const ver = resolveContractVersion(req, POLITICA_CONTRATO);
     if (ver instanceof Response) return ver;
 
-    const contrato = validarPayloadFormulario(ver, body, req, cors);
+    const contrato = validarPayloadFormulario(ver, rawBody, req, cors);
     if (contrato instanceof Response) return withVersionHeaders(contrato, ver);
     const { slug, data, utms, page_url, user_agent } = contrato.data;
 
