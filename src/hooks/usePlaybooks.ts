@@ -15,12 +15,13 @@ export type PlaybookScenario =
 
 export type PlaybookSectionType = "talktrack" | "questions" | "objections" | "next_steps" | "resources";
 
-export interface PlaybookSection {
+// `type`, não `interface`: assim o conteúdo cabe na coluna Json sem cast.
+export type PlaybookSection = {
   title: string;
   type: PlaybookSectionType;
   body: string;
   items: string[];
-}
+};
 
 export interface SalesPlaybook {
   id: string;
@@ -115,7 +116,7 @@ export function useUpsertPlaybook() {
         stage_target: input.stage_target,
         industry_target: input.industry_target,
         persona_target: input.persona_target,
-        content: (input.content as unknown as Json) ?? { sections: [] },
+        content: input.content ?? { sections: [] },
         tags: input.tags ?? [],
         active: input.active ?? true,
         user_id: user.id,
@@ -254,7 +255,7 @@ export function useLogPlaybookUsage() {
       contact_id?: string; 
       deal_id?: string;
       action: "opened" | "copied" | "shared" | "recommended" | "used_in_deal";
-      context?: Record<string, unknown>;
+      context?: Record<string, Json>;
     }) => {
       if (!user) throw new Error('Not authenticated');
       
@@ -265,7 +266,7 @@ export function useLogPlaybookUsage() {
         battle_card_id: input.battle_card_id ?? null,
         contact_id: input.contact_id ?? null,
         deal_id: input.deal_id ?? null,
-        context: (input.context as unknown as Json) ?? null,
+        context: input.context ?? null,
       });
       
       if (error) {

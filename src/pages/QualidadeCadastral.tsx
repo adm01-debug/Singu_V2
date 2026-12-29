@@ -14,8 +14,7 @@ import {
   useCnpjsDuplicados,
   useCnpjsInvalidos,
   useEmpresasIncompletas,
-  usePendenciasQualidade,
-  useCoberturaVinculoLegado,
+  usePendenciasQualidade, useCoberturaVinculoLegado,
 } from '@/hooks/useQualidadeCadastral';
 
 const POR_PAGINA = 25;
