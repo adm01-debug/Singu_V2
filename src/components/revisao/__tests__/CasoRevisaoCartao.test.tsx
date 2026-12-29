@@ -83,4 +83,13 @@ describe('Textos da fila de revisão', () => {
     expect(textoDoValor({})).toBe('');
     expect(textoDoValor({ a: 1 })).toBe('{"a":1}');
   });
+
+  it('avisa que aprovar junta as empresas só nos casos de cadastro repetido', () => {
+    renderizar({ ...caso, tipo: 'cnpj_repetido', payload: { ...caso.payload, referencias: { company_id: 'emp-1', arquiva_id: 'emp-2' } } });
+    expect(screen.getByText(/Aprovar arquiva a repetida/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Abrir a que seria arquivada' }).getAttribute('href')).toBe('/empresas/emp-2');
+    cleanup();
+    renderizar(caso);
+    expect(screen.queryByText(/Aprovar arquiva/)).toBeNull();
+  });
 });

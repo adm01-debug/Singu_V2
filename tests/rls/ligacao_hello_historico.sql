@@ -100,7 +100,7 @@ BEGIN
    WHERE x.source_system = 'hello' AND x.external_id IN (l5::text, l6::text);
   IF n <> 1 OR (SELECT count(*) FROM public.interactions WHERE source_system = 'hello' AND external_id IN (l5::text, l6::text)) <> 2 THEN
     RAISE EXCEPTION 'número desconhecido não virou um único cadastro pendente (%)',
-      (SELECT string_agg(DISTINCT error_message, '; ') FROM public.integration_logs WHERE action = 'evento_inbox:ligacao.registrada');
+      (SELECT string_agg(DISTINCT erro, '; ') FROM public.evento_inbox_erros WHERE tipo = 'ligacao.registrada');
   END IF;
   SELECT count(*) INTO n FROM public.tasks t JOIN public.interactions x ON x.contact_id = t.contact_id
    WHERE x.external_id = l6::text AND t.title LIKE 'Retornar ligação%';
@@ -126,8 +126,7 @@ BEGIN
   -- 8. status fora do contrato: pendente com log; corrigido, o reprocessamento grava
   ev := pg_temp.ligacao('2091110002', 'active', 'inbound', l9);
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev) IS NOT NULL
-     OR NOT EXISTS (SELECT 1 FROM public.integration_logs WHERE action = 'evento_inbox:ligacao.registrada'
-        AND error_message = 'STATUS_INVALIDO' AND request_data->>'evento_id' = ev::text) THEN
+     OR NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros WHERE evento_id = ev AND erro = 'STATUS_INVALIDO' AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'evento inválido não ficou pendente com log';
   END IF;
   UPDATE public.evento_inbox SET dados = dados || '{"status":"completed"}' WHERE evento_id = ev;

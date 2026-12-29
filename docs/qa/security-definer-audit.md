@@ -2,8 +2,20 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`)
-## Baseline atual — 210 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 verify_mcp_connection em 2026-12-26)
+## Baseline atual — 227 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26)
+
+Os +8 de 2026-12-26:
+
+- `empresa_contatos_vinculados(uuid)` (`20261226200000`): contatos ligados a uma empresa. Confere no corpo se quem chama
+  enxerga a empresa e devolve só nome, cargo, empresa, telefone e e-mail comerciais. `EXECUTE` para `authenticated`, sem `anon`.
+- `validate_entity_relationship()` e `fn_entity_relationships_um_principal()` (`20261226200000`): gatilhos de
+  `entity_relationships`; conferem existência das pontas e mantêm um só principal. Sem `EXECUTE` para `anon`/`authenticated`.
+- `trg_fn_sync_company_supplier()` e `trg_fn_sync_company_carrier()` (`20261226200000`): criam a ficha quando a empresa
+  ganha o papel. Quem pode mudar a empresa é a RLS de `companies`. Sem `EXECUTE` para `anon`/`authenticated`.
+- `fn_companies_cnpj_unico()` (`20261231210500`): gatilho da trava. DEFINER porque precisa enxergar o CNPJ de outra
+  carteira para recusar; a mensagem não diz de quem é. Sem `EXECUTE` para `anon`/`authenticated`.
+- `empresa_juntar_duplicada(uuid, uuid, text, uuid)` e `empresa_fusao_desfazer(uuid)` (`20261231210500`): `EXECUTE` só
+  para `service_role`; pela tela, só acontecem quando admin, gestor ou IC aprova o caso em `revisao_decidir`.
 
 Os +4 de 2026-12-22 desta rodada pertencem à A4-002/A4-016:
 
@@ -81,8 +93,8 @@ log de reset de senha. Roda pelo trigger; `EXECUTE` revogado de `PUBLIC`/`anon`/
 O +7 de 2026-12-11 é o painel do barramento
 (`20261209123000_barramento_painel_rpc.sql`): `eventos_painel_resumo`, `eventos_painel_destinos`,
 `eventos_painel_fila`, `eventos_painel_entrada`, `eventos_reenfileirar` (desde 20261213231500,
-`eventos_painel_reenfileirar`; o kit 0.15.5 usa o nome antigo para o RPC de service_role), `eventos_destino_salvar` e
-`eventos_destino_ativar`. Todas `SECURITY DEFINER` com `search_path` travado, `anon` revogado e
+`eventos_painel_reenfileirar`; o kit 0.15.5 usa o nome antigo para o RPC de service_role), `eventos_painel_destino_salvar` e
+`eventos_painel_destino_ativar`. Todas `SECURITY DEFINER` com `search_path` travado, `anon` revogado e
 `has_role_interno(auth.uid(),'admin')` na primeira linha; entram na allowlist de `authenticated`
 (`tests/rls/functions_authenticated_allowlist.sql`). Medido no banco do preview da PR #662 em
 2026-12-11: `count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` = **174**;

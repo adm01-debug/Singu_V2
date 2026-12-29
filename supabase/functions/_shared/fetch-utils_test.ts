@@ -313,9 +313,10 @@ Deno.test("withRetry: timeout nao e repetido", async () => {
 
 Deno.test("withRetry: Retry-After e respeitado e, acima do teto, nao ha nova tentativa", async () => {
   const curto = sequencia(new Response("x", { status: 429, headers: { "Retry-After": "1" } }), new Response("ok"));
-  const inicio = Date.now();
+  const inicio = performance.now();
   await (await withRetry(curto.chamar, { baseMs: 1 })).text();
-  assert(Date.now() - inicio >= 900, "esperou o Retry-After");
+  // performance.now() e monotonico: nao anda para tras com ajuste de relogio, ao contrario de Date.now().
+  assert(performance.now() - inicio >= 900, "esperou o Retry-After");
   assertEquals(curto.registro.chamadas, 2);
 
   for (const valor of ["3600", new Date(Date.now() + 3_600_000).toUTCString()]) {

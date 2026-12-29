@@ -51,9 +51,8 @@ BEGIN
      jsonb_build_object('supply_pedido_compra_id', 'OC-PROVA-1'),
      jsonb_build_object('parcela_numero', 1, 'pagamento_id', 'PAG-PROVA-1', 'valor', 400, 'comprovante', 'x'));
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_pag_cedo) IS NOT NULL
-     OR NOT EXISTS (SELECT 1 FROM public.integration_logs
-        WHERE action = 'evento_inbox:pagamento.efetuado' AND error_message = 'COMPRA_NAO_ENCONTRADA'
-          AND request_data->>'evento_id' = ev_pag_cedo::text) THEN
+     OR NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros
+        WHERE evento_id = ev_pag_cedo AND erro = 'COMPRA_NAO_ENCONTRADA' AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'pagamento sem compra não ficou pendente com log';
   END IF;
 
@@ -73,6 +72,7 @@ BEGIN
   END IF;
   -- 3. o pagamento que esperava foi resolvido junto
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_pag_cedo) IS NULL
+     OR EXISTS (SELECT 1 FROM public.evento_inbox_erros WHERE evento_id = ev_pag_cedo AND resolvido_em IS NULL)
      OR NOT EXISTS (SELECT 1 FROM public.supplier_purchase_events
         WHERE purchase_id = c.id AND tipo = 'PAGAMENTO' AND origem_ref = 'PAG-PROVA-1' AND valor = 400 AND parcela_numero = 1) THEN
     RAISE EXCEPTION 'pagamento pendente não foi resolvido quando a compra chegou';
@@ -124,9 +124,8 @@ BEGIN
      jsonb_build_object('numero', 'OC-0003', 'valor_total', 1, 'previsao_chegada', now()::text, 'itens', '[]'::jsonb));
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_desconhecido) IS NOT NULL
      OR EXISTS (SELECT 1 FROM public.supplier_purchases WHERE origem_compra_id = 'OC-PROVA-3')
-     OR NOT EXISTS (SELECT 1 FROM public.integration_logs
-        WHERE action = 'evento_inbox:compra.emitida' AND error_message = 'FORNECEDOR_NAO_ENCONTRADO'
-          AND request_data->>'evento_id' = ev_desconhecido::text) THEN
+     OR NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros
+        WHERE evento_id = ev_desconhecido AND erro = 'FORNECEDOR_NAO_ENCONTRADO' AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'compra de fornecedor desconhecido não ficou pendente com log';
   END IF;
 

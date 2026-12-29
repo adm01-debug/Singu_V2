@@ -51,6 +51,9 @@ As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SEC
 
 ### Fila de revisão dos casos duvidosos — atualização de 2026-12-25
 
+A migration `20261226200000` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+`empresa_contatos_vinculados(uuid)`, que confere no corpo se quem chama enxerga a empresa.
+
 A migration `20261231121500` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`). As
 leituras `revisao_fila_listar(text, text, integer, integer)` e `revisao_fila_contagem()` são `SECURITY
 INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
@@ -92,8 +95,8 @@ Sete RPCs do painel de operação do barramento são `SECURITY DEFINER` e recebe
 | `eventos_painel_fila(p_status text, p_limite integer)` | Admin; fila paginada por estado |
 | `eventos_painel_entrada(p_pendentes boolean, p_limite integer)` | Admin; entrada recente de eventos |
 | `eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila (era `eventos_reenfileirar` até 20261213231500) |
-| `eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
-| `eventos_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
+| `eventos_painel_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
+| `eventos_painel_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
 
 ## Categorias
 

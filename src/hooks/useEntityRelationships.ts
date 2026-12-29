@@ -70,6 +70,7 @@ export function useEntityRelationships(entityType?: EntityType, entityId?: strin
         .from('entity_relationships')
         .select('id, from_type, from_id, to_type, to_id, role, is_primary, started_at, ended_at, notes, created_at, updated_at, created_by')
         .eq('created_by', user!.id)
+        .is('ended_at', null)
         .order('created_at', { ascending: false })
         .limit(200);
       if (entityType && entityId) {
@@ -103,19 +104,25 @@ export function useCreateEntityRelationship() {
   });
 }
 
-export function useDeleteEntityRelationship() {
+/** Encerra o vínculo (a data fica gravada). Vínculo não se apaga: o histórico é da empresa. */
+export function useEndEntityRelationship() {
   const { user } = useAuth();
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
       if (!user) throw new Error('Não autenticado');
-      const { error } = await supabase.from('entity_relationships').delete().eq('created_by', user.id).eq('id', id);
+      const { data, error } = await supabase
+        .from('entity_relationships')
+        .update({ ended_at: new Date().toISOString().slice(0, 10) })
+        .eq('id', id)
+        .select('id');
       if (error) throw error;
+      if (data.length !== 1) throw new Error('Só quem criou o vínculo ou um administrador pode encerrar.');
     },
     onSuccess: () => {
-      toast.success('Vínculo removido');
+      toast.success('Vínculo encerrado');
       qc.invalidateQueries({ queryKey: ['entity-relationships'] });
     },
-    onError: (e: Error) => toast.error(`Falha ao remover vínculo: ${parseApiError(e)}`),
+    onError: (e: Error) => toast.error(`Falha ao encerrar vínculo: ${parseApiError(e)}`),
   });
 }
