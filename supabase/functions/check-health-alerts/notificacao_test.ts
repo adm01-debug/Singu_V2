@@ -136,6 +136,58 @@ Deno.test('e-mail do alerta sai pelo endereço do perfil quando a configuração
     `o canal de e-mail nem foi tentado: ${JSON.stringify(corpo)}`);
 });
 
+/** Roda um alerta critico com as preferencias dadas e devolve o que foi ao sino e ao e-mail. */
+async function rodarComPreferencias(canais: string[], urgenciaMinimaEmail: string) {
+  const notificacoes: unknown[] = [];
+  let corpo: { details?: { emailFailures?: string[] } } = {};
+  await withHandler('check-health-alerts', async (req) => {
+    const path = new URL(req.url).pathname;
+    if (path === '/rest/v1/health_alert_settings') {
+      return Response.json([{ user_id: usuario, email_notifications: true, push_notifications: false,
+        critical_threshold: 80, warning_threshold: 95, notify_on_critical: true, notify_on_warning: false,
+        email_address: 'dono@exemplo.invalid' }]);
+    }
+    if (path === '/rest/v1/notification_preferences') {
+      return Response.json([{ user_id: usuario, enabled_channels: canais, min_urgency_push: 'critical',
+        min_urgency_email: urgenciaMinimaEmail, quiet_hours_start: 22, quiet_hours_end: 8, weekend_silence: false }]);
+    }
+    if (path === '/rest/v1/contacts') {
+      return Response.json([{ id: contato, user_id: usuario, first_name: 'Ana', last_name: 'Souza',
+        full_name: 'Ana Souza', relationship_score: 10, sentiment: 'negative' }]);
+    }
+    if (path === '/rest/v1/interactions') {
+      return Response.json([{ contact_id: contato, user_id: usuario,
+        created_at: new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString() }]);
+    }
+    if (path === '/rest/v1/health_alerts') {
+      if (req.method === 'GET') return Response.json([]);
+      return Response.json([], { status: 201 });
+    }
+    if (path === '/rest/v1/notifications') {
+      notificacoes.push(await req.json());
+      return Response.json([], { status: 201 });
+    }
+    if (path.includes('/auth/v1/admin/users')) return Response.json({ user: { id: usuario } });
+    return Response.json([]);
+  }, async (submit) => {
+    const res = await submit({}, { 'x-cron-secret': 'cron-teste' });
+    assertEquals(res.status, 200);
+    corpo = await res.json();
+  });
+
+  // Sem RESEND_API_KEY qualquer tentativa de envio aparece em emailFailures.
+  return { sino: notificacoes.length, tentativasDeEmail: corpo.details?.emailFailures?.length };
+}
+
+/** Canal desligado na tela: o alerta fica no sino e nao tenta o provedor. */
+Deno.test('e-mail do alerta não sai quando o canal está desligado nas preferências', async () => {
+  assertEquals(await rodarComPreferencias(['in_app'], 'low'), { sino: 1, tentativasDeEmail: 0 });
+});
+
+Deno.test('e-mail de alerta crítico sai mesmo com urgência mínima crítica', async () => {
+  assertEquals(await rodarComPreferencias(['email'], 'critical'), { sino: 1, tentativasDeEmail: 1 });
+});
+
 /** A resposta traz nomes de clientes: quem chama logado só pode processar a própria conta. */
 Deno.test('chamada de usuário processa só a própria conta; o cron processa todas', async () => {
   const filtros: Array<string | null> = [];

@@ -45,3 +45,28 @@ Deno.test("weekly-digest não declara sucesso quando o provedor recusa o e-mail"
     assertEquals(lastSentUpdates, 0);
   }, false, (base) => ({ SUPABASE_URL: base, CRON_SECRET: "cron-teste" }));
 });
+
+Deno.test("weekly-digest guarda o resumo só no app quando o canal de e-mail está desligado", async () => {
+  const relatorios: Array<{ sent_via: string[] }> = [];
+  await withHandler("weekly-digest", async (req) => {
+    const url = new URL(req.url);
+    if (url.pathname === "/rest/v1/weekly_report_settings") return Response.json(req.method === "PATCH" ? [] : settings);
+    if (url.pathname === "/rest/v1/notification_preferences") {
+      return Response.json([{ user_id: owner, enabled_channels: ["in_app"], min_urgency_push: "critical",
+        min_urgency_email: "high", quiet_hours_start: 22, quiet_hours_end: 8, weekend_silence: false }]);
+    }
+    if (url.pathname === "/rest/v1/profiles") return Response.json([{ id: owner, first_name: "Ana", last_name: "Souza" }]);
+    if (url.pathname === "/rest/v1/weekly_reports") {
+      relatorios.push(...await req.json());
+      return Response.json([], { status: 201 });
+    }
+    if (url.pathname === "/auth/v1/admin/users") return Response.json({ users: [{ id: owner, email: "dono@exemplo.com" }] });
+    return Response.json([]);
+  }, async (submit) => {
+    const resposta = await submit({ source: "cron" }, { "x-cron-secret": "cron-teste" });
+    const corpo = await resposta.json();
+    assertEquals(resposta.status, 200);
+    assertEquals(corpo.deliveryFailures, []);
+    assertEquals(relatorios.map((r) => r.sent_via), [["system"]]);
+  }, false, (base) => ({ SUPABASE_URL: base, CRON_SECRET: "cron-teste" }));
+});

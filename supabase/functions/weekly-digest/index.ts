@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { sendResendEmail } from "../_shared/resend.ts";
+import { carregarPreferencias, decidirResumoAgendado } from "../_shared/preferencias-de-entrega.ts";
 import { guardBody, scopedCorsHeaders, requireCronSecret, authenticateRequest, jsonError } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
@@ -221,6 +222,9 @@ Deno.serve(async (req) => {
       recentContactsByUser.set(r.user_id, s);
     }
 
+    // Preferencias de notificacao so valem no envio automatico; o e-mail de teste e um pedido explicito.
+    const preferencias = await carregarPreferencias(supabase, isCronJob ? userIds : []);
+
     // --- COMPUTATION LOOP (pure in-memory, no DB calls) ---
     const digests: WeeklyDigestData[] = [];
     const reportRows: Array<Record<string, unknown>> = [];
@@ -248,13 +252,18 @@ Deno.serve(async (req) => {
           console.log(`[weekly-digest] usu?rio ${userId} desativou o Resumo Semanal ? pulando`);
           continue;
         }
+        const envio = isCronJob ? decidirResumoAgendado(preferencias.get(userId), now) : 'enviar';
+        // Horario de silencio: nada e gravado e uma execucao mais tarde no mesmo dia envia.
+        if (envio === 'adiar' && settings.email_address) continue;
         const digestData = buildDigest(settings, ctx);
         if (!digestData) continue;
         digests.push(digestData);
         // F/S5: só conta como enviado o que o provedor confirmou. 'system' é o
         // resumo gerado na tela, sem e-mail configurado; qualquer tentativa de
         // e-mail sem confirmação vira falha explícita e não atualiza last_sent_at.
-        const delivery = await deliverDigest(digestData, emailTarget(isCronJob, manualEmailKey, settings.email_address), now, manualEmailKey);
+        // Canal de e-mail desligado nas preferencias: o resumo fica so no app.
+        const destino = envio === 'so_no_app' ? null : emailTarget(isCronJob, manualEmailKey, settings.email_address);
+        const delivery = await deliverDigest(digestData, destino, now, manualEmailKey);
         if (delivery.channel) {
           reportRows.push({ user_id: userId, report_data: digestData, sent_via: [delivery.channel] });
           successUserIds.push(userId);
