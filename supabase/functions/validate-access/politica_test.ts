@@ -46,6 +46,12 @@ Deno.test("IP fora da whitelist e negado; dentro, liberado", () => {
   );
 });
 
+Deno.test("IPv6 liberado vale em maiusculas ou minusculas", () => {
+  const cfg = { enable_ip_restriction: true, enable_geo_blocking: false };
+  const entrada = { ip: "2001:db8::abcd", country: null };
+  assertEquals(avaliarAcesso(cfg, entrada, ["2001:DB8::ABCD"], []), { allowed: true });
+});
+
 Deno.test("politica ligada sem IP recusa (omitir o campo nao fura o bloqueio)", () => {
   const cfg = { enable_ip_restriction: true, enable_geo_blocking: false };
   assertEquals(

@@ -58,7 +58,9 @@ export function avaliarAcesso(
 ): ResultadoAcesso {
   if (config.enable_ip_restriction) {
     if (!entrada.ip) return { allowed: false, reason: "ip_indisponivel" };
-    if (whitelist.length > 0 && !whitelist.includes(entrada.ip)) {
+    // IPv6 pode estar salvo em maiusculas e chegar em minusculas, como na withAuth.
+    const ip = entrada.ip.toLowerCase();
+    if (whitelist.length > 0 && !whitelist.some((liberado) => liberado.toLowerCase() === ip)) {
       return { allowed: false, reason: "ip_blocked" };
     }
   }
