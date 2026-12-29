@@ -16,7 +16,8 @@ Simulação (padrão): não conecta em banco nenhum; escreve em --saida (chmod 7
 nome/e-mail/telefone: ficam só na máquina, 600) e RESUMO.md (só contagens por tipo e motivo).
 --aplicar: grava em lotes no banco de FILA_REVISAO_DB_URL (não usa SINGU_DB_URL de propósito). Recusa se a tabela não
 existe e recusa o banco de produção do Singu sem --confirmo-producao (que só vale com o ok do dono).
-Aprovar um caso na tela NÃO grava nada em contatos/empresas: aplicar os aprovados é outro script, em PR futura.
+Aprovar um caso lead_bitrix_vinculo liga o lead ao contato ou à empresa (migration 20270101180000), com volta por caso.
+Nos outros tipos daqui, aprovar só registra a decisão.
 """
 from __future__ import annotations
 

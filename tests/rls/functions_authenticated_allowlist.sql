@@ -108,6 +108,24 @@ INSERT INTO _definer_auth(sig) VALUES ('empresa_contatos_vinculados(p_company_id
 -- de leitura (revisao_fila_listar, revisao_fila_contagem) são SECURITY INVOKER e não entram aqui.
 INSERT INTO _definer_auth(sig) VALUES
   ('revisao_decidir(p_id uuid, p_decisao text, p_motivo text)');
+-- Entrada de leads (20261231220000): distribuir, triar e a lista de vendedores exigem gestor ou admin na primeira linha;
+-- lead_contato mostra a quem recebeu o lead só nome, cargo, empresa e contato comercial.
+INSERT INTO _definer_auth(sig) VALUES
+  ('lead_distribuir(p_lead_id uuid, p_vendedor uuid)'),
+  ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
+  ('lead_vendedores()'),
+  ('lead_contato(p_lead_id uuid)');
+-- Juntar cadastro pendente (20270101170000): as três exigem gestor, ou admin com segundo fator, na primeira linha.
+INSERT INTO _definer_auth(sig) VALUES
+  ('contato_pendente_parecidos(p_contact_id uuid)'),
+  ('contato_juntar_pendente(p_pendente uuid, p_certo uuid, p_motivo text, p_saida_vale boolean, p_saida_motivo text)'),
+  ('contato_fusao_desfazer(p_fusao_id uuid)');
+-- Fila de revisão que liga o lead (20270101180000): as quatro conferem quem decide a fila na primeira linha.
+INSERT INTO _definer_auth(sig) VALUES
+  ('revisao_lead_candidatos(p_caso_id uuid)'),
+  ('revisao_lead_vincular(p_caso_id uuid, p_escolha uuid, p_motivo text)'),
+  ('revisao_lead_nenhum(p_caso_id uuid, p_motivo text)'),
+  ('revisao_lead_desfazer(p_caso_id uuid)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda
