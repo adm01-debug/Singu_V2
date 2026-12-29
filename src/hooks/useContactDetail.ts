@@ -18,6 +18,9 @@ export type Interaction = Tables<'interactions'>;
 export type Insight = Tables<'insights'>;
 export type Alert = Tables<'alerts'>;
 
+/** Contato com o nome do responsável já resolvido — campo derivado, não persistido. */
+export type ContactWithOwner = Contact & { assigned_by_name?: string | null };
+
 export interface ContactDetailData {
   contact: Contact | null;
   company: Company | null;
@@ -76,7 +79,7 @@ export function useContactDetail(contactId: string | undefined) {
 
       if (contactError) throw contactError;
 
-      let contactData: Contact | null = null;
+      let contactData: ContactWithOwner | null = null;
       if (localContact) {
         contactData = normalizeExternalContact(localContact as unknown as Record<string, unknown>);
       } else {
@@ -116,18 +119,17 @@ export function useContactDetail(contactId: string | undefined) {
         if (result.error) throw result.error;
       }
 
-      // 4. Resolve o nome do responsável a partir do vínculo legado (assigned_by_id, numérico).
-      //    Sem vínculo não há responsável, então não há consulta extra.
-      const ownerId = (contactData as unknown as Record<string, unknown>).assigned_by_id as string | number | null;
-      if (ownerId && !((contactData as unknown as Record<string, unknown>).assigned_by_name)) {
+      // 4. Resolve o nome do responsável do vínculo legado. `assigned_by_name` é derivado
+      //    (não existe em `contacts`), então só é anexado ao retorno quando resolvido.
+      const ownerId = contactData.assigned_by_id;
+      const contactWithOwner: ContactWithOwner = contactData;
+      if (ownerId && !contactWithOwner.assigned_by_name) {
         const { data: owner } = await supabase
           .from('users_public')
           .select('id, name')
-          .eq('id', Number(ownerId))
+          .eq('id', ownerId)
           .maybeSingle();
-        if (owner?.name) {
-          (contactData as unknown as Record<string, unknown>).assigned_by_name = owner.name;
-        }
+        if (owner?.name) contactData = { ...contactData, assigned_by_name: owner.name };
       }
 
       return {
