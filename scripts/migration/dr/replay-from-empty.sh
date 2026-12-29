@@ -25,7 +25,9 @@
 # Saida: codigo 0 somente se todas as migrations aplicarem. Lista as falhas.
 set -uo pipefail
 
-IMAGEM="${1:-supabase/postgres:17.6.1.100}"
+# 17.6.1.159 = mesma imagem do banco de producao (a 17.6.1.100 tinha segfault em
+# funcao RETURNS TABLE/SETOF negada para authenticated/anon).
+IMAGEM="${1:-supabase/postgres:17.6.1.159}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
