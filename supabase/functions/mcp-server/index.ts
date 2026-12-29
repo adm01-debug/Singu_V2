@@ -6,7 +6,8 @@ import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
 
 /**
  * MCP Server v1.2.0 (Streamable HTTP, JSON-RPC 2.0).
- * Auth: X-MCP-Token (connection_configs.mcp_claude.config.token).
+ * Auth: X-MCP-Token validado por verify_mcp_connection() contra o segredo cifrado
+ * de connection_configs.mcp_claude (config.token fica mascarado como '***' no banco).
  * Rate limit: 120 req/min por token. Log de cada tool call em mcp_tool_calls.
  */
 
@@ -225,29 +226,45 @@ Deno.serve(async (req) => {
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  const { data: conn } = await admin
-    .from("connection_configs")
-    .select("id,is_active,config,created_by")
-    .eq("connection_type", "mcp_claude")
-    .eq("is_active", true)
-    .filter("config->>token", "eq", token)
-    .maybeSingle();
+  // O trigger de criptografia mascara config.token como '***': autenticar por config->>token
+  // aceitaria o literal '***'. O segredo real só é comparado dentro do banco.
+  if (token.trim() === "" || token === "***") {
+    return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token MCP inválido" }, id: null }), {
+      status: 403, headers: { ...cors, "Content-Type": "application/json" },
+    });
+  }
 
-  if (!conn) {
+  const { data: verified, error: verifyError } = await admin.rpc("verify_mcp_connection", { p_token: token });
+  if (verifyError) {
+    console.error("[mcp-server] verify_mcp_connection error:", verifyError.message);
+    return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Falha ao validar token MCP" }, id: null }), {
+      status: 500, headers: { ...cors, "Content-Type": "application/json" },
+    });
+  }
+  const match = (Array.isArray(verified) ? verified[0] : verified) as
+    | { id?: string; created_by?: string | null; allowed_tools?: string[] | null }
+    | null
+    | undefined;
+
+  if (!match?.id) {
     return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token MCP inválido" }, id: null }), {
       status: 403, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 
   // Null guard: created_by must exist — system-created configs without an owner cannot execute tools
-  if (!conn.created_by) {
+  if (!match.created_by) {
     return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32001, message: "Token configuration invalid" }, id: null }), {
       status: 403, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 
+  const conn = { id: match.id, created_by: match.created_by };
+
   // Optional per-connection tool allowlist from config (null = all tools permitted)
-  const allowedTools: string[] | null = Array.isArray(conn.config?.allowed_tools) ? conn.config.allowed_tools as string[] : null;
+  const allowedTools: string[] | null = Array.isArray(match.allowed_tools) && match.allowed_tools.length > 0
+    ? match.allowed_tools
+    : null;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 128 * 1024);
   if (bodyError) return bodyError;
