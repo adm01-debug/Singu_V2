@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "preview": "vite preview",
     "check:edge-imports": "node scripts/check-edge-imports.mjs",
+    "check:edge-contracts": "node scripts/check-edge-contracts.mjs && node --test scripts/check-edge-contracts.test.mjs",
     "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
     "check:providers": "node scripts/lint-providers.cjs && node --test scripts/lint-providers.test.mjs",
     "test": "vitest run",
