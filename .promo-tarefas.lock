@@ -1,7 +1,7 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
   "versao": "0.23.4",
-  "commit": "1e387847bf444128f3743d9d9b191c914728dbe5",
+  "commit": "003dff38f9f13533379abbbe8bfee349bcf0d1de",
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
