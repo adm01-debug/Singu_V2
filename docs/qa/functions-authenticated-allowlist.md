@@ -35,6 +35,7 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `fn_carteira_minhas_empresas()` | Helper de RLS: ids das empresas da carteira do próprio chamador (regra de 06/12/2026) |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
 | `fn_empresa_reprovada_ic(uuid)` / `fn_contato_de_empresa_reprovada_ic(uuid)` | Helpers de RLS (`20261206231000`): só sim/não se a empresa (ou a do contato) está reprovada pela IC |
+| `carteira_sem_dono_resumo()` | Contadores da fila de empresas sem carteira (`20261221140000`, A4-002); exige `has_role(auth.uid(), 'admin')` no corpo, `search_path` travado, `EXECUTE` só para `authenticated`/`service_role`. A irmã de escrita `carteira_materializar_empresas(p_limite)` é `service_role` only (fora desta allowlist) |
 
 ### Telas da carteira — atualização de 2026-12-06
 
@@ -51,6 +52,9 @@ As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SEC
 
 ### Fila de revisão dos casos duvidosos — atualização de 2026-12-25
 
+A migration `20261226200000` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+`empresa_contatos_vinculados(uuid)`, que confere no corpo se quem chama enxerga a empresa.
+
 A migration `20261231121500` acrescenta 1 assinatura `SECURITY DEFINER` (sem `EXECUTE` para `anon`). As
 leituras `revisao_fila_listar(text, text, integer, integer)` e `revisao_fila_contagem()` são `SECURITY
 INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
@@ -58,6 +62,17 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 | Assinatura | Validação |
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
+
+### Entrada de leads — atualização de 2026-12-27
+
+A migration `20261231220000` acrescenta 4 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `lead_distribuir(uuid, uuid)` | Só gestor, ou admin com segundo fator; só vendedor ativo; confere a carteira na hora e não tira cliente de quem já o atende |
+| `lead_triar(uuid, text, text)` | Só gestor, ou admin com segundo fator; só lead sem vendedor; descartar exige motivo |
+| `lead_vendedores()` | Só gestor, ou admin com segundo fator; id e nome de vendedor ativo |
+| `lead_contato(uuid)` | Só quem recebeu o lead; só nome, cargo, empresa e contato comercial |
 
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 
@@ -75,7 +90,7 @@ A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECU
 As categorias abaixo conservam o inventário histórico; a lista verificável atual está em `tests/rls/functions_authenticated_allowlist.sql`.
 
 - **Baseline atual**: lista exata de assinaturas autenticadas auditadas no teste. Novas funções nascem sem grant e devem ser explicitamente adicionadas via migração + PR revisado.
-- **anon** só recebe `EXECUTE` para as 12 RPCs públicas auditadas.
+- **anon** só recebe `EXECUTE` para as 13 RPCs públicas auditadas (12 + `fator_x_resumo_institucional`, desde 2026-12-24).
 - **service_role** tem grants explícitos conforme o contrato de cada função; não recebe EXECUTE nas cinco funções de mesclagem.
 
 ### Painel do barramento — atualização de 2026-12-09 (migration 20261209123000)
@@ -92,8 +107,18 @@ Sete RPCs do painel de operação do barramento são `SECURITY DEFINER` e recebe
 | `eventos_painel_fila(p_status text, p_limite integer)` | Admin; fila paginada por estado |
 | `eventos_painel_entrada(p_pendentes boolean, p_limite integer)` | Admin; entrada recente de eventos |
 | `eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila (era `eventos_reenfileirar` até 20261213231500) |
-| `eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
-| `eventos_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
+| `eventos_painel_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
+| `eventos_painel_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
+
+### Resumo institucional do Fator X — atualização de 2026-12-24 (migration 20261224190000)
+
+Decisão do dono (24/12/2026, "Contagem no Singu", acesso A): a aba Fatos do Super Cérebro do Fator X lê
+totais do Singu pela chave anon, que é pública. Entra na lista **pública** (`_public_rpc`; `anon` passa a
+executar 13 RPCs) e, por consequência, na de `authenticated`:
+
+| Assinatura | Validação |
+|---|---|
+| `fator_x_resumo_institucional()` | `SECURITY DEFINER`, `search_path = ''`, sem parâmetro, sem `auth.uid()` e sem SQL dinâmico. Devolve só 3 totais (clientes ativos = regra do card da Clientes 360 + `deleted_at`; fornecedores e transportadoras = flag + `status = 'ativo'` + `deleted_at`) e as 18 chaves fixas de `config_regras_negocio`; nenhum cadastro. `EXECUTE` para `anon`, `authenticated` e `service_role`. Contrato provado por `tests/rls/fator_x_resumo_institucional.sql` |
 
 ## Categorias
 

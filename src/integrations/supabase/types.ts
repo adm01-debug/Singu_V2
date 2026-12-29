@@ -9616,6 +9616,50 @@ export type Database = {
           },
         ]
       }
+      company_roles: {
+        Row: {
+          company_id: string
+          criado_por: string | null
+          encerrado_em: string | null
+          encerrado_por: string | null
+          id: string
+          iniciado_em: string
+          origem: string
+          papel: string
+          subtipo: string | null
+        }
+        Insert: {
+          company_id: string
+          criado_por?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          iniciado_em?: string
+          origem?: string
+          papel: string
+          subtipo?: string | null
+        }
+        Update: {
+          company_id?: string
+          criado_por?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          iniciado_em?: string
+          origem?: string
+          papel?: string
+          subtipo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_roles_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       company_social_media: {
         Row: {
           company_id: string
@@ -14085,6 +14129,9 @@ export type Database = {
           is_verified: boolean | null
           is_whatsapp: boolean | null
           numero: string
+          numero_da_empresa: boolean
+          numero_da_empresa_em: string | null
+          numero_da_empresa_por: string | null
           numero_e164: string | null
           numero_normalizado: string
           observacao: string | null
@@ -14102,6 +14149,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado: string
           observacao?: string | null
@@ -14119,6 +14169,9 @@ export type Database = {
           is_verified?: boolean | null
           is_whatsapp?: boolean | null
           numero?: string
+          numero_da_empresa?: boolean
+          numero_da_empresa_em?: string | null
+          numero_da_empresa_por?: string | null
           numero_e164?: string | null
           numero_normalizado?: string
           observacao?: string | null
@@ -16230,6 +16283,50 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_singu_rapport_intel"
             referencedColumns: ["contact_id"]
+          },
+        ]
+      }
+      contato_nao_contatar: {
+        Row: {
+          contact_id: string
+          created_at: string
+          decidido_em: string | null
+          decidido_por: string | null
+          id: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem: string
+          pedido_em: string
+          referencia: string
+          situacao: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          id?: string
+          origem?: string
+          pedido_em?: string
+          referencia?: string
+          situacao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contato_nao_contatar_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -27075,6 +27172,35 @@ export type Database = {
         }
         Relationships: []
       }
+      fornecedor_cadastro_publicado: {
+        Row: {
+          company_id: string
+          publicado_em: string
+          retrato: Json
+          versao: number
+        }
+        Insert: {
+          company_id: string
+          publicado_em?: string
+          retrato: Json
+          versao: number
+        }
+        Update: {
+          company_id?: string
+          publicado_em?: string
+          retrato?: Json
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_cadastro_publicado_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       geo_allowed_countries: {
         Row: {
           country_code: string
@@ -29897,6 +30023,108 @@ export type Database = {
             columns: ["routing_rule_id"]
             isOneToOne: false
             referencedRelation: "lead_routing_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_entradas: {
+        Row: {
+          aceita_contato: boolean | null
+          achado_por: string | null
+          alerta_parado_em: string | null
+          canal: string
+          captado_em: string
+          cidade: string | null
+          created_at: string
+          criterio: string | null
+          distribuido_em: string | null
+          distribuido_por: string | null
+          divergencias: string[]
+          evento_id: string | null
+          lead_captado_id: string
+          lead_id: string
+          motivo_fila: string | null
+          na_fila_desde: string | null
+          origem_sistema: string
+          prazo_em: string | null
+          prazo_estourado_em: string | null
+          publicado_em: string | null
+          triado_em: string | null
+          triado_por: string | null
+          triagem: string | null
+          uf: string | null
+          ultima_acao_em: string | null
+          vendedor_nome: string | null
+        }
+        Insert: {
+          aceita_contato?: boolean | null
+          achado_por?: string | null
+          alerta_parado_em?: string | null
+          canal: string
+          captado_em: string
+          cidade?: string | null
+          created_at?: string
+          criterio?: string | null
+          distribuido_em?: string | null
+          distribuido_por?: string | null
+          divergencias?: string[]
+          evento_id?: string | null
+          lead_captado_id: string
+          lead_id: string
+          motivo_fila?: string | null
+          na_fila_desde?: string | null
+          origem_sistema: string
+          prazo_em?: string | null
+          prazo_estourado_em?: string | null
+          publicado_em?: string | null
+          triado_em?: string | null
+          triado_por?: string | null
+          triagem?: string | null
+          uf?: string | null
+          ultima_acao_em?: string | null
+          vendedor_nome?: string | null
+        }
+        Update: {
+          aceita_contato?: boolean | null
+          achado_por?: string | null
+          alerta_parado_em?: string | null
+          canal?: string
+          captado_em?: string
+          cidade?: string | null
+          created_at?: string
+          criterio?: string | null
+          distribuido_em?: string | null
+          distribuido_por?: string | null
+          divergencias?: string[]
+          evento_id?: string | null
+          lead_captado_id?: string
+          lead_id?: string
+          motivo_fila?: string | null
+          na_fila_desde?: string | null
+          origem_sistema?: string
+          prazo_em?: string | null
+          prazo_estourado_em?: string | null
+          publicado_em?: string | null
+          triado_em?: string | null
+          triado_por?: string | null
+          triagem?: string | null
+          uf?: string | null
+          ultima_acao_em?: string | null
+          vendedor_nome?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_entradas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_entradas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "vw_leads_full"
             referencedColumns: ["id"]
           },
         ]
@@ -47112,6 +47340,7 @@ export type Database = {
           cargo: string | null
           created_at: string | null
           departamento: string | null
+          dp_colaborador_id: string | null
           email: string | null
           id: number
           is_active: boolean | null
@@ -47130,6 +47359,7 @@ export type Database = {
           cargo?: string | null
           created_at?: string | null
           departamento?: string | null
+          dp_colaborador_id?: string | null
           email?: string | null
           id: number
           is_active?: boolean | null
@@ -47148,6 +47378,7 @@ export type Database = {
           cargo?: string | null
           created_at?: string | null
           departamento?: string | null
+          dp_colaborador_id?: string | null
           email?: string | null
           id?: number
           is_active?: boolean | null
@@ -56434,7 +56665,11 @@ export type Database = {
       }
       vw_leads_full: {
         Row: {
+          aceita_contato: boolean | null
           campanha: string | null
+          canal: string | null
+          captado_em: string | null
+          cidade: string | null
           codigo: string | null
           company_id: string | null
           company_nome: string | null
@@ -56447,21 +56682,33 @@ export type Database = {
           convertido_para_deal_id: string | null
           created_at: string | null
           created_by_id: string | null
+          criterio: string | null
           dados_extras: Json | null
           data_conversao: string | null
           data_primeiro_contato: string | null
           data_qualificacao: string | null
           data_ultimo_contato: string | null
           deleted_at: string | null
+          distribuido_em: string | null
+          divergencias: string[] | null
           empresa_cnpj: string | null
           empresa_nome: string | null
           id: string | null
           interesse: string | null
+          lead_captado_id: string | null
           motivo_desqualificacao: string | null
+          motivo_fila: string | null
+          nao_contatar_id: string | null
+          nao_contatar_situacao: string | null
+          na_fila_desde: string | null
           observacoes: string | null
+          origem_sistema: string | null
           owner_id: string | null
+          pendencias: string[] | null
           pipeline_id: string | null
           pipeline_nome: string | null
+          prazo_em: string | null
+          prazo_estourado_em: string | null
           prioridade: Database["public"]["Enums"]["priority_level"] | null
           score: number | null
           sla_expira_em: string | null
@@ -56474,11 +56721,13 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"] | null
           tags_array: string[] | null
           temperatura: string | null
+          triagem: string | null
           updated_at: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
           valor_estimado: number | null
+          vendedor_nome: string | null
         }
         Relationships: []
       }
@@ -62024,6 +62273,42 @@ export type Database = {
         }
         Returns: boolean
       }
+      cadastro_meus_pedidos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cnpj: string | null
+          company_id: string | null
+          decidido_em: string | null
+          id: string
+          motivo: string | null
+          nome: string
+          papel: string
+          pedido_em: string
+          status: string
+        }[]
+      }
+      cadastro_pedido_parecidas: {
+        Args: { p_id: string }
+        Returns: {
+          arquivada: boolean
+          cnpj: string | null
+          company_id: string
+          nome: string
+          papeis: string | null
+          por: string[] | null
+          razao_social: string | null
+        }[]
+      }
+      cadastro_pedir: {
+        Args: {
+          p_cnpj?: string
+          p_email?: string
+          p_motivo?: string
+          p_nome: string
+          p_papel: string
+        }
+        Returns: Json
+      }
       calculate_all_rfm: { Args: never; Returns: number }
       calculate_cac_estimate: { Args: { p_days?: number }; Returns: Json }
       calculate_churn_risk: { Args: { p_company_id: string }; Returns: string }
@@ -62440,6 +62725,19 @@ export type Database = {
         Returns: Json
       }
       consolidate_daily_metrics: { Args: { p_date?: string }; Returns: Json }
+      contato_empresas: {
+        Args: { p_contact_id: string }
+        Returns: {
+          abre_ficha: boolean
+          cargo: string | null
+          company_id: string
+          desde: string | null
+          empresa: string
+          papel: string
+          principal: boolean
+          vinculo_id: string | null
+        }[]
+      }
       coop003_exec: { Args: { p_data: string }; Returns: Json }
       count_notifications_unread: {
         Args: { p_user_id?: string }
@@ -62990,6 +63288,34 @@ export type Database = {
         }
         Returns: string
       }
+      empresa_contatos_vinculados: {
+        Args: { p_company_id: string }
+        Returns: {
+          abre_ficha: boolean
+          cargo: string | null
+          contact_id: string
+          desde: string | null
+          email: string | null
+          empresa: string | null
+          nome: string
+          papel: string
+          telefone: string | null
+          vinculo_id: string
+        }[]
+      }
+      empresa_papel_definir: {
+        Args: {
+          p_ativo: boolean
+          p_company_id: string
+          p_papel: string
+          p_subtipo?: string
+        }
+        Returns: Json
+      }
+      empresas_cnpj_resumo: {
+        Args: Record<PropertyKey, never>
+        Returns: { classe: string; grupo: string; total: number }[]
+      }
       encerrar_vinculo_sdr_closer: {
         Args: { p_closer_id: number; p_sdr_id: number }
         Returns: Json
@@ -63061,6 +63387,21 @@ export type Database = {
         Returns: boolean
       }
       eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
+      eventos_painel_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_painel_destino_salvar: {
         Args: {
           p_ativo?: boolean
           p_max_tentativas?: number
@@ -67505,6 +67846,28 @@ export type Database = {
       is_valid_cnpj: { Args: { cnpj: string }; Returns: boolean }
       is_valid_cpf: { Args: { cpf: string }; Returns: boolean }
       is_valid_email: { Args: { email_input: string }; Returns: boolean }
+      lead_contato: {
+        Args: { p_lead_id: string }
+        Returns: {
+          cargo: string | null
+          email: string | null
+          empresa: string | null
+          nome: string | null
+          telefone: string | null
+        }[]
+      }
+      lead_distribuir: {
+        Args: { p_lead_id: string; p_vendedor: string }
+        Returns: undefined
+      }
+      lead_triar: {
+        Args: { p_destino: string; p_lead_id: string; p_motivo?: string }
+        Returns: undefined
+      }
+      lead_vendedores: {
+        Args: Record<PropertyKey, never>
+        Returns: { id: string; nome: string }[]
+      }
       list_automation_rules: {
         Args: { p_active_only?: boolean; p_trigger_type?: string }
         Returns: {

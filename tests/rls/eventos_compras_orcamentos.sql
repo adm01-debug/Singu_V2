@@ -103,15 +103,15 @@ BEGIN
      jsonb_build_object('formalizado_em', now()::text, 'valor_total', 10));
   IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_pendente) IS NOT NULL
      OR EXISTS (SELECT 1 FROM public.customer_purchases WHERE origem_pedido_id = 'PED-PROVA-2')
-     OR NOT EXISTS (SELECT 1 FROM public.integration_logs
-        WHERE action = 'evento_inbox:pedido.formalizado' AND error_message = 'EMPRESA_NAO_ENCONTRADA'
-          AND request_data->>'evento_id' = ev_pendente::text) THEN
+     OR NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros
+        WHERE evento_id = ev_pendente AND erro = 'EMPRESA_NAO_ENCONTRADA' AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'evento de empresa desconhecida não ficou pendente com log';
   END IF;
-  -- tipo que o Singu não transforma em registro: recebido e dado como tratado
+  -- tipo que o Singu não trata: recebido, sem erro, e visível como sem tratador (kit 0.23.0)
   INSERT INTO public.evento_inbox(evento_id, tipo, origem) VALUES (gen_random_uuid(), 'tarefa.criada', 'Zapp_Web_V2');
-  IF EXISTS (SELECT 1 FROM public.evento_inbox WHERE tipo = 'tarefa.criada' AND processado_em IS NULL) THEN
-    RAISE EXCEPTION 'tipo fora do escopo ficou pendente';
+  IF NOT EXISTS (SELECT 1 FROM public.evento_inbox_sem_tratador WHERE tipo = 'tarefa.criada')
+     OR EXISTS (SELECT 1 FROM public.evento_inbox_erros WHERE tipo = 'tarefa.criada') THEN
+    RAISE EXCEPTION 'tipo sem tratador sumiu em silêncio ou virou erro';
   END IF;
 
   -- 4. a empresa passa a existir -> reprocessamento resolve
@@ -119,7 +119,8 @@ BEGIN
   INSERT INTO public.customers(company_id, vendedor_id) VALUES (emp_futura, app_b);
   PERFORM 1 FROM public.fn_evento_inbox_reprocessar(50);
   IF NOT EXISTS (SELECT 1 FROM public.customer_purchases WHERE origem_pedido_id = 'PED-PROVA-2' AND company_id = emp_futura)
-     OR (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_pendente) IS NULL THEN
+     OR (SELECT processado_em FROM public.evento_inbox WHERE evento_id = ev_pendente) IS NULL
+     OR EXISTS (SELECT 1 FROM public.evento_inbox_erros WHERE evento_id = ev_pendente AND resolvido_em IS NULL) THEN
     RAISE EXCEPTION 'reprocessamento não resolveu o evento pendente';
   END IF;
 
