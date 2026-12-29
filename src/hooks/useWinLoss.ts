@@ -45,12 +45,8 @@ export interface Competitor {
   id: string;
   name: string;
   website: string | null;
-  strengths: string[];
-  weaknesses: string[];
-  typical_price_range: string | null;
-  win_rate_against: number;
-  notes: string | null;
-  active: boolean;
+  strengths: string[]; weaknesses: string[]; typical_price_range: string | null;
+  win_rate_against: number; notes: string | null; active: boolean;
 }
 
 export interface WinLossInsight {
@@ -334,7 +330,6 @@ export function useDeleteCompetitor() {
 }
 
 // ── Metrics ─────────────────────────────────────────
-
 export interface WinLossMetrics {
   total: number;
   won: number;
