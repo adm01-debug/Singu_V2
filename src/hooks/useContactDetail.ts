@@ -116,6 +116,20 @@ export function useContactDetail(contactId: string | undefined) {
         if (result.error) throw result.error;
       }
 
+      // 4. Resolve o nome do responsável a partir do vínculo legado (assigned_by_id, numérico).
+      //    Sem vínculo não há responsável, então não há consulta extra.
+      const ownerId = (contactData as unknown as Record<string, unknown>).assigned_by_id as string | number | null;
+      if (ownerId && !((contactData as unknown as Record<string, unknown>).assigned_by_name)) {
+        const { data: owner } = await supabase
+          .from('users_public')
+          .select('id, name')
+          .eq('id', Number(ownerId))
+          .maybeSingle();
+        if (owner?.name) {
+          (contactData as unknown as Record<string, unknown>).assigned_by_name = owner.name;
+        }
+      }
+
       return {
         contact: contactData,
         company: companyData,
