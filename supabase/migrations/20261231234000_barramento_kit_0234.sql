@@ -13,8 +13,8 @@
 --
 -- ORDEM: as FUNCOES novas primeiro (eventos-inbox e eventos-despachante com o kit 0.23.4), este arquivo depois.
 --
--- COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql (kit 0.23.4), mais o bloco final de prova. Nao
--- editar aqui: mudanca no modelo vem do kit, em nova migration. Idempotente. Nenhuma tabela nova.
+-- COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql (kit 0.23.4), mais o ajuste e a prova do fim.
+-- Nao editar o miolo: mudanca no modelo vem do kit, em nova migration. Idempotente. Nenhuma tabela nova.
 -- Volta: scripts/migration/voltas/20261231234000_barramento_kit_0230.sql.
 
 -- Espera no maximo 5 segundos por uma trava. Passando disso, nada e aplicado e o app segue.
@@ -1439,6 +1439,11 @@ do $$ begin
     perform public.promo_kit_ajustes_do_sistema();
   end if;
 end $$;
+
+-- -----------------------------------------------------------------------------
+-- Ajuste do Singu: funcao de gatilho nao fica executavel pelo app (tests/rls/functions_authenticated_allowlist.sql).
+-- -----------------------------------------------------------------------------
+revoke all on function public.evento_destino_ligou() from public, anon, authenticated;
 
 -- -----------------------------------------------------------------------------
 -- Prova: falha a transacao se faltar peca.
