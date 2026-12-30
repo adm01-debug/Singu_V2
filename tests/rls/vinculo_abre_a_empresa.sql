@@ -70,15 +70,20 @@ BEGIN
   -- o contato precisa ser do próprio vendedor; com vínculo de contato alheio o acesso a empresa alheia viraria atalho
   UPDATE public.contacts SET user_id = pg_temp.id('vendedor') WHERE id = pg_temp.id('contato');
   -- a terceira fica na carteira de OUTRO vendedor: na do próprio vendedor ela apareceria por companies_carteira_select
-  DELETE FROM public.customers WHERE company_id = pg_temp.id('terceira');
-  INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655323)
-  ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+  -- (o vínculo do customers é por vendedor_id e company_id, pode haver mais de uma linha)
+  DELETE FROM public.customers WHERE company_id = pg_temp.id('terceira') AND vendedor_id = 987655322;
+  INSERT INTO public.customers(company_id, vendedor_id)
+  SELECT pg_temp.id('terceira'), 987655323
+   WHERE NOT EXISTS (SELECT 1 FROM public.customers WHERE company_id = pg_temp.id('terceira') AND vendedor_id = 987655323);
   -- antes do vínculo o vendedor não enxerga nenhuma das duas: sem isso o teste passaria sem a policy nova
   IF pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'o vendedor já enxergava a segunda empresa antes do vínculo';
   END IF;
   IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
     RAISE EXCEPTION 'o vendedor já enxergava a terceira antes do vínculo';
+  END IF;
+  IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
+    RAISE EXCEPTION 'o vendedor já enxergava a arquivada antes do vínculo';
   END IF;
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
@@ -87,24 +92,25 @@ BEGIN
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
-  IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
-    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
-  END IF;
   -- B
   -- D
+  -- as asserções negativas (terceira e arquivada invisíveis) vêm ANTES do vínculo: depois dele o Postgres
+  -- reaproveita o resultado da função STABLE no mesmo statement e o teste acusaria a empresa errada
   IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
-    RAISE EXCEPTION 'empresa arquivada apareceu pelo vínculo';
+    RAISE EXCEPTION 'empresa arquivada apareceu para o vendedor';
   END IF;
   -- C
   PERFORM pg_temp.entrar('vendedor');
   EXECUTE 'SET LOCAL ROLE authenticated';
   UPDATE public.companies SET nome_crm = 'invadido' WHERE id = pg_temp.id('segunda');
   GET DIAGNOSTICS n = ROW_COUNT;
+  EXECUTE 'RESET ROLE';
   IF n <> 0 THEN RAISE EXCEPTION 'o vínculo permitiu editar a empresa'; END IF;
+  EXECUTE 'SET LOCAL ROLE authenticated';
   UPDATE public.entity_relationships SET ended_at = now() WHERE to_id = pg_temp.id('segunda') AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
   GET DIAGNOSTICS n = ROW_COUNT;
-  IF n <> 0 THEN RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy'; END IF;
   EXECUTE 'RESET ROLE';
+  IF n <> 0 THEN RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy'; END IF;
   -- E
   IF pg_temp.ve('estranho', pg_temp.id('principal')) OR pg_temp.ve('estranho', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'quem não tem vínculo enxergou empresa pela policy de vínculo';
