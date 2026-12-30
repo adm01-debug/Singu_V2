@@ -124,11 +124,14 @@ CREATE POLICY companies_vinculo_select ON public.companies FOR SELECT TO authent
   USING (public.fn_empresa_por_vinculo_do_contato((SELECT auth.uid())));
 
 -- ── B. desfazer a junção reabre os vínculos que a junção encerrou ──
--- Ao juntar, o vínculo contato↔empresa que viraria repetido é encerrado. Quando a junção é desfeita, a empresa
--- volta de pé com o papel encerrado: reabrir exige INSERT e a policy de vínculo encerrado não deixa (regra da
--- #1108: quem encerra não reabre). Estas duas funções são do sistema e mexem só no que a própria junção fez:
---   fn_juncao_guardar_encerrados — no fim da junção, anota os vínculos sem fim que apontam para a arquivada;
---   fn_juncao_reabrir_encerrados — na volta da junção, reabre só esses, enquanto a arquivada estiver voltando.
+-- Ao juntar, o vínculo contato↔empresa é movido da repetida para a que fica. O que já existia nas duas não pode ser
+-- movido (uq_entity_relationships_aberto) e fica apontando para a arquivada; quando a junção é desfeita, a empresa
+-- volta de pé com esse papel ainda na repetida, invisível para quem olha a que ficou. Reabrir pela tela exige INSERT e
+-- a policy de vínculo encerrado não deixa (regra da #1108: quem encerra não reabre). Estas funções são do sistema e
+-- mexem só no que a própria junção fez:
+--   fn_juncao_guardar_encerrados — no fim da junção, anota os vínculos sem fim repetidos que sobraram na arquivada;
+--   fn_juncao_reabrir_encerrados — na volta da junção, reabre só esses (se a junção os tiver fechado), enquanto a
+--   arquivada estiver voltando.
 CREATE OR REPLACE FUNCTION public.fn_juncao_guardar_encerrados(p_fusao_id uuid)
 RETURNS integer
 LANGUAGE plpgsql
@@ -142,12 +145,30 @@ BEGIN
   SELECT f.empresa_arquivada_id INTO v_arquivada
     FROM public.empresa_fusoes f
    WHERE f.id = p_fusao_id AND f.desfeita_em IS NULL;
-  IF v_arquivada IS NULL OR v_arquivada::text = coalesce(current_setting('singu.desfazendo_fusao', true), '') THEN
+  IF v_arquivada IS NULL THEN
     RETURN 0;
   END IF;
+  -- A junção não encerra vínculo: ela MOVE a linha. O vínculo que já existia nos dois cadastros não pode ser movido
+  -- (uq_entity_relationships_aberto) e fica apontando para a arquivada — é esse que a volta precisa reabrir/apontar de
+  -- novo. Sem registrar os ids, a volta devolvia a empresa de pé com o papel apontando para ela e ninguém via o papel
+  -- na empresa que ficou.
+  -- Duplicado = vínculo sem fim na arquivada com um gêmeo (mesmas pontas, mesmo papel) sem fim cujo outro lado é outra
+  -- empresa. A arquivada pode estar de qualquer lado da linha: empresa↔empresa entra pela ponta "to" e contato↔empresa
+  -- pela ponta "from".
   SELECT coalesce(jsonb_agg(r.id ORDER BY r.id), '[]'::jsonb) INTO v_ids
     FROM public.entity_relationships r
-   WHERE r.from_type = 'company' AND r.from_id = v_arquivada AND r.ended_at IS NULL;
+   WHERE r.ended_at IS NULL
+     AND (
+           (r.to_type = 'company'   AND r.to_id   = v_arquivada)
+        OR (r.from_type = 'company' AND r.from_id = v_arquivada)
+         )
+     AND EXISTS (SELECT 1 FROM public.entity_relationships v
+                  WHERE v.from_type = r.from_type AND v.from_id = r.from_id
+                    AND v.to_type = r.to_type     AND v.to_id   = r.to_id
+                    AND v.role = r.role AND v.ended_at IS NULL AND v.id <> r.id
+                    AND CASE WHEN r.to_type = 'company' AND r.to_id = v_arquivada
+                             THEN v.from_type = 'company' AND v.from_id <> v_arquivada
+                             ELSE v.to_type = 'company' AND v.to_id <> v_arquivada END);
   IF jsonb_array_length(v_ids) = 0 THEN
     RETURN 0;
   END IF;
@@ -157,7 +178,7 @@ BEGIN
 END;
 $fn$;
 COMMENT ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) IS
-  'Anota na junção os vínculos contato↔empresa sem fim que a junção encerrou, para a volta saber quais reabrir (E245).';
+  'Anota na junção os vínculos contato↔empresa repetidos que a junção não pôde mover, para a volta saber quais tocar (E245).';
 REVOKE ALL ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) TO service_role;
 
@@ -184,6 +205,7 @@ BEGIN
   IF v_ids IS NULL OR coalesce(jsonb_array_length(v_ids), 0) = 0 THEN
     RETURN NULL;
   END IF;
+  -- A linha fica onde ficou: o que estava aberto era o papel, não o vínculo. Só o que a junção fechou, se fechou.
   UPDATE public.entity_relationships r
      SET ended_at = NULL,
          updated_at = now()
