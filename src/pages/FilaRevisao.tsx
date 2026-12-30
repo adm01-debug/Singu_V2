@@ -23,8 +23,8 @@ const STATUS_OPCOES: { valor: StatusRevisao | typeof TODOS; texto: string }[] = 
 
 /**
  * Fila de revisão: casos duvidosos das importações (leads do Bitrix, empresas citadas no WhaTicket,
- * nomes de PA...) para a equipe aprovar ou recusar. Aprovar só registra a decisão, menos nos cadastros
- * repetidos (cnpj_repetido e empresa_sem_cnpj_repetida): neles o banco junta as duas na mesma transação.
+ * nomes de PA...) para a equipe aprovar ou recusar. Aprovar grava nos cadastros repetidos (junta as duas) e nos leads
+ * do Bitrix (liga ao contato ou à empresa, com volta). Nos demais, só registra a decisão.
  */
 export default function FilaRevisao() {
   const [tipo, setTipo] = useState<string>(TODOS);
@@ -48,7 +48,7 @@ export default function FilaRevisao() {
           <h1 className="text-2xl font-bold text-foreground">Fila de revisão</h1>
           <p className="text-sm text-muted-foreground">
             Casos que o sistema não pode decidir sozinho. Nos cadastros repetidos, aprovar junta as duas empresas na hora.
-            Nos demais, aprovar só registra a decisão.
+            Nos leads do Bitrix, liga o lead ao contato ou à empresa. Nos demais, só registra a decisão.
           </p>
         </div>
 

@@ -203,3 +203,23 @@ as invoca; só `service_role` (e o dono) mantêm `EXECUTE`.
 2. Para adicionar: (a) atualizar tabela acima; (b) atualizar array em `tests/rls/functions_authenticated_allowlist.sql`; (c) migração com `GRANT EXECUTE ON FUNCTION public.<fn>(<args>) TO authenticated`.
 3. Para remover: `REVOKE EXECUTE ... FROM authenticated` + remover dos dois locais acima.
 4. Teste automatizado falha se aparecer função fora da allowlist ou se faltar um grant declarado. O total de DEFINERs é verificado separadamente em `tests/rls/security_definer_hardening.sql`.
+
+### Entrada de leads e junção do cadastro pendente — atualização de 2026-12-27
+
+A migration `20270101170000` acrescenta 3 assinaturas `SECURITY DEFINER` (sem `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `contato_pendente_parecidos(uuid)` | Só gestor, ou admin com segundo fator; só para cadastro pendente; nome, empresa e vendedor de até 10 parecidos |
+| `contato_juntar_pendente(uuid, uuid, text, boolean, text)` | Só gestor, ou admin com segundo fator; só pendente com cadastro conferido; registra o que moveu em `contato_fusoes` |
+| `contato_fusao_desfazer(uuid)` | Só gestor, ou admin com segundo fator; devolve o que a junção moveu, uma vez |
+
+A `20270101180000` acrescenta as 4 da revisão que liga o lead:
+
+| Assinatura | Validação |
+|---|---|
+| `revisao_lead_candidatos(uuid)` | Só quem decide a fila de revisão; nome, empresa ou CNPJ/cidade e vendedor de até 10 candidatos do caso |
+| `revisao_lead_vincular(uuid, uuid, text)` | Só quem decide a fila; só caso pendente; guarda o valor anterior em `lead_vinculo_revisao` |
+| `revisao_lead_nenhum(uuid, text)` | Só quem decide a fila; exige motivo; o caso continua pendente |
+| `revisao_lead_desfazer(uuid)` | Só quem decide a fila; devolve o valor anterior e reabre o caso, uma vez |
+
