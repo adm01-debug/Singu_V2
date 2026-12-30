@@ -153,32 +153,25 @@ BEGIN
   -- novo. Sem registrar os ids, a volta devolvia a empresa de pé com o papel apontando para ela e ninguém via o papel
   -- na empresa que ficou.
   -- Duplicado = vínculo sem fim na arquivada com um gêmeo sem fim ligado a OUTRA empresa: mesma entidade do outro
-  -- lado e mesmo papel. A arquivada pode estar de qualquer lado da linha (empresa↔empresa entra pela ponta "to",
-  -- contato↔empresa pela ponta "from"), então o gêmeo é procurado na ponta oposta, com join explícito em ids.
-  -- A exclusão da própria linha usa "<> r.id" numa subconsulta aninhada: dentro de um único nível o Postgres trata as
-  -- duas linhas como a mesma e o gêmeo nunca casa — medido, a anotação voltava vazia.
-  SELECT coalesce(jsonb_agg(r.id ORDER BY r.id), '[]'::jsonb) INTO v_ids
-    FROM public.entity_relationships r
-   WHERE r.ended_at IS NULL
-     AND (
-           (r.to_type = 'company'   AND r.to_id   = v_arquivada)
-        OR (r.from_type = 'company' AND r.from_id = v_arquivada)
-         )
-     AND CASE WHEN r.to_type = 'company' AND r.to_id = v_arquivada THEN
-           EXISTS (SELECT 1 FROM public.entity_relationships g
-                    WHERE g.role = r.role AND g.ended_at IS NULL
-                      AND g.from_type = 'company' AND g.from_id = r.from_id
-                      AND g.from_id <> v_arquivada
-                      AND g.id <> r.id
-                      AND g.id IN (SELECT e.id FROM public.entity_relationships e WHERE e.id > r.id))
-         ELSE
-           EXISTS (SELECT 1 FROM public.entity_relationships g
-                    WHERE g.role = r.role AND g.ended_at IS NULL
-                      AND g.to_type = 'company' AND g.to_id = r.to_id
-                      AND g.to_id <> v_arquivada
-                      AND g.id <> r.id
-                      AND g.id IN (SELECT e.id FROM public.entity_relationships e WHERE e.id > r.id))
-         END;
+  -- lado e mesmo papel. A arquivada pode estar em qualquer ponta da linha (empresa↔empresa entra pela "to",
+  -- contato↔empresa pela "from"), então a mesma tabela é lida duas vezes: "d" é o vínculo da arquivada e "g" o gêmeo
+  -- na ponta oposta. Join explícito com "d.id <> g.id" resolve a linha; a versão anterior usava EXISTS correlacionado
+  -- com os ids comparados em colunas diferentes e voltava vazia (medido).
+  SELECT coalesce(jsonb_agg(DISTINCT d.id ORDER BY d.id), '[]'::jsonb) INTO v_ids
+    FROM public.entity_relationships d
+    JOIN public.entity_relationships g
+      ON g.role = d.role
+     AND g.ended_at IS NULL
+     -- arquivada como empresa que recebe o vínculo (contato→empresa, empresa→empresa): gêmeo sai da mesma origem
+     AND (d.to_type = 'company' AND d.to_id = v_arquivada
+          AND g.from_type = d.from_type AND g.from_id = d.from_id
+          AND g.to_type = 'company' AND g.to_id <> v_arquivada)
+     -- arquivada como empresa de origem: gêmeo chega na mesma outra entidade
+     OR (d.from_type = 'company' AND d.from_id = v_arquivada
+          AND g.to_type = d.to_type AND g.to_id = d.to_id
+          AND g.from_type = 'company' AND g.from_id <> v_arquivada)
+   WHERE d.ended_at IS NULL
+     AND d.id <> g.id;
   IF jsonb_array_length(v_ids) = 0 THEN
     RETURN 0;
   END IF;
