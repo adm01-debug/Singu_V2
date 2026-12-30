@@ -115,6 +115,11 @@ INSERT INTO _definer_auth(sig) VALUES
   ('lead_triar(p_lead_id uuid, p_destino text, p_motivo text)'),
   ('lead_vendedores()'),
   ('lead_contato(p_lead_id uuid)');
+-- Juntar cadastro pendente (20270101170000): as três exigem gestor, ou admin com segundo fator, na primeira linha.
+INSERT INTO _definer_auth(sig) VALUES
+  ('contato_pendente_parecidos(p_contact_id uuid)'),
+  ('contato_juntar_pendente(p_pendente uuid, p_certo uuid, p_motivo text, p_saida_vale boolean, p_saida_motivo text)'),
+  ('contato_fusao_desfazer(p_fusao_id uuid)');
 -- Empresas sem carteira (A4-002, 20261221140000_carteira_sem_dono_resumo): so contadores, exige
 -- has_role(auth.uid(),'admin') no corpo, search_path travado, EXECUTE so para authenticated/service_role.
 -- A irma de escrita, carteira_materializar_empresas(p_limite), fica FORA: e service_role only e roda

@@ -4,6 +4,7 @@
 import { createClient, FunctionsHttpError, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { scopedCorsHeaders, requireCronSecret, withAuthOrServiceRole, isServiceRoleCaller } from "../_shared/auth.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
+import { bloqueadosParaEnvio } from "../_shared/quem-pode-receber.ts";
 
 interface Sequence {
   id: string;
@@ -437,6 +438,12 @@ async function sendEmailStep(
       throw new Error('Contato arquivado ou indisponível antes do envio');
     }
     if (!activeContact.email) throw new Error('Contato sem email');
+    // Quem pediu para sair não recebe: a inscrição pausa com o motivo. O banco confere de novo ao reservar.
+    if ((await bloqueadosParaEnvio(supabase, [activeContact.id], 'email')).size > 0) {
+      return { sent: false, advanced: false, paused: await pauseForReview(supabase, enr, {
+        currentStep: enr.current_step, reason: 'O contato pediu para não receber mensagens por e-mail',
+      }) };
+    }
     const token = crypto.randomUUID();
     reservationToken = token;
     reservationRequested = true;
