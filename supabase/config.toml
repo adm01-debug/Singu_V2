@@ -162,3 +162,17 @@ verify_jwt = false
 
 [functions.zapp-messages-sync]
 verify_jwt = false
+
+# 4530/5354: intent-aggregator, abm-account-scorer e connection-anomaly-detector
+# sao chamadas pelo pg_cron (migration 20261214010000) sem JWT do Supabase, so com
+# x-cron-secret. Faltando aqui, o deploy subia com verify_jwt=true e o gateway
+# recusava antes do handler: 401 Missing authorization header de hora em hora
+# (medido: 13 recusas em 24h, nos minutos :12 e :42, 1:1 com os dois crons).
+[functions.intent-aggregator]
+verify_jwt = false
+
+[functions.abm-account-scorer]
+verify_jwt = false
+
+[functions.connection-anomaly-detector]
+verify_jwt = false
