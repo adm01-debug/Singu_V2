@@ -17,7 +17,7 @@ BEGIN
                    alvo.tablename);
     IF reg.valor IS NOT NULL THEN
       SELECT string_agg(quote_ident(r), ', ') INTO papeis
-        FROM json_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
+        FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
       EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
                      (reg.valor::jsonb) ->> 'origem', alvo.tablename, papeis,
                      coalesce((reg.valor::jsonb) ->> 'qual', 'true'),
@@ -34,7 +34,7 @@ BEGIN
     IF to_regclass('public.' || quote_ident(split_part(reg.alvo, '/', 1))) IS NULL THEN CONTINUE; END IF;
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', split_part(reg.alvo, '/', 2), split_part(reg.alvo, '/', 1));
     SELECT coalesce(string_agg(quote_ident(r), ', '), 'public') INTO papeis
-      FROM json_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
+      FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
     EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO %s USING (%s) WITH CHECK (%s)',
       split_part(reg.alvo, '/', 2),
       split_part(reg.alvo, '/', 1),
@@ -45,4 +45,16 @@ BEGIN
       coalesce((reg.valor::jsonb) ->> 'with_check', (reg.valor::jsonb) ->> 'qual', 'true'));
     RAISE NOTICE 'policy % % devolvida em %', (reg.valor::jsonb) ->> 'cmd', split_part(reg.alvo, '/', 2), split_part(reg.alvo, '/', 1);
   END LOOP;
+END $v$;
+
+-- A 20261224130100 tambem criou a tabela de registro public._historico_volta. Depois de
+-- as policies voltarem, ela sai: so sai VAZIA (com linha, para com erro e nada se apaga).
+DO $v$
+BEGIN
+  IF to_regclass('public._historico_volta') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public._historico_volta) THEN
+      RAISE EXCEPTION 'desfazer recusado: public._historico_volta tem dado (nada se apaga)';
+    END IF;
+    DROP TABLE public._historico_volta;
+  END IF;
 END $v$;
