@@ -5,10 +5,20 @@
 DO $v$
 DECLARE alvo record; papeis text; reg record;
 BEGIN
+  -- O par que a migration criou sai SEMPRE, mesmo sem registro em _historico_volta: se o
+  -- modelo ja chegou com o par (producao dividida pela 20261216234000 e depois reaplicada),
+  -- nao ha chave gravada e o par ficava para tras — insercao orfa se so a leitura existe.
   FOR alvo IN
-    SELECT tablename, policyname FROM pg_policies
-     WHERE schemaname = 'public' AND policyname LIKE 'historico_append_only_leitura_%'
+    SELECT tablename, policyname, cmd FROM pg_policies
+     WHERE schemaname = 'public'
+       AND (policyname LIKE 'historico\_append\_only\_leitura\_%'
+         OR policyname LIKE 'historico\_append\_only\_insercao\_%')
   LOOP
+    IF alvo.policyname LIKE 'historico\_append\_only\_insercao\_%' THEN
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
+      RAISE NOTICE 'par do historico append-only sai de %: %', alvo.tablename, alvo.policyname;
+      CONTINUE;
+    END IF;
     SELECT * INTO reg FROM public._historico_volta
      -- a chave gravada pela migration e 'policy_all:<tabela>/<nome ORIGINAL da policy>'.
      -- Se a 20261216234000 ja tinha criado uma policy com esse nome, a criacao da migration
