@@ -32,6 +32,15 @@ BEGIN
   EXECUTE 'RESET ROLE';
   RETURN r;
 END $$;
+-- Reescreve created_by de um vínculo como operador (sem RLS e sem o gatilho das pontas): o cenário precisa de um
+-- vínculo que o vendedor NÃO criou, e pela tela ele é quem cria.
+CREATE FUNCTION pg_temp.troca_criador(tab text, de uuid, para uuid, filtro text) RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE n bigint;
+BEGIN
+  EXECUTE format('UPDATE %s SET created_by = $1 WHERE created_by = $2 AND %s', tab, filtro) USING para, de;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  RETURN n;
+END $$;
 -- Executa a instrução no papel informado e devolve o número de linhas afetadas.
 CREATE FUNCTION pg_temp.conta(p text, cmd text) RETURNS bigint LANGUAGE plpgsql AS $$
 DECLARE n bigint;
@@ -118,11 +127,9 @@ BEGIN
   -- próprio vínculo: sem criador, nem dono do contato, nem admin, ele não encerra pela tela (UPDATE acima).
   -- Aqui interessa quem não é dono da empresa; a limpeza vale também para o vínculo da arquivada, que o
   -- gatilho do arquivamento já encerrou
-  UPDATE public.entity_relationships SET created_by = NULL
-   WHERE from_type = 'contact' AND from_id = pg_temp.id('contato')
-     AND to_id IN (pg_temp.id('segunda'), pg_temp.id('arquivada'));
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'o cenário não preparou o vínculo sem criador';
+  IF pg_temp.troca_criador('public.entity_relationships', pg_temp.id('dono'), NULL,
+       format('from_type = %L AND from_id = %L AND to_id IN (%L, %L)', 'contact', pg_temp.id('contato'), pg_temp.id('segunda'), pg_temp.id('arquivada'))) <> 2 THEN
+    RAISE EXCEPTION 'o cenário não preparou os vínculos sem criador';
   END IF;
   IF pg_temp.conta('vendedor', format('UPDATE public.companies SET nome_crm = %L WHERE id = %L', 'invadido', pg_temp.id('segunda'))) <> 0 THEN
     RAISE EXCEPTION 'o vínculo permitiu editar a empresa';
@@ -147,6 +154,11 @@ BEGIN
   END IF;
 END;
 $e245$;
+
+-- O vendedor criou o vínculo como um de seus contatos, mas o contato é da segunda empresa, que ele só vê pelo
+-- próprio vínculo: fora do papel dele, a linha volta ao criador original antes de F.
+SELECT pg_temp.troca_criador('public.entity_relationships', NULL, pg_temp.id('dono'),
+  format('from_type = %L AND from_id = %L', 'contact', pg_temp.id('contato')));
 
 -- F. junção e volta
 DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('contato');
