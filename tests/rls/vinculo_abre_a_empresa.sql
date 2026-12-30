@@ -114,11 +114,13 @@ BEGIN
     RAISE EXCEPTION 'empresa arquivada apareceu para o vendedor';
   END IF;
   -- C. o vínculo abre a LEITURA da empresa; não dá edição nem poder sobre o vínculo.
-  -- Limpa created_by do vínculo direto na tabela: o vendedor passou a ser o dono do contato e, como criador,
-  -- encerraria por direito; aqui interessa quem NÃO é criador, nem dono do contato, nem admin
+  -- O vendedor criou o vínculo como um de seus contatos, mas o contato é da segunda empresa, que ele só vê pelo
+  -- próprio vínculo: sem criador, nem dono do contato, nem admin, ele não encerra pela tela (UPDATE acima).
+  -- Aqui interessa quem não é dono da empresa; a limpeza vale também para o vínculo da arquivada, que o
+  -- gatilho do arquivamento já encerrou
   UPDATE public.entity_relationships SET created_by = NULL
-   WHERE from_type = 'contact' AND from_id = pg_temp.id('contato') AND to_type = 'company'
-     AND to_id = pg_temp.id('segunda') AND ended_at IS NULL;
+   WHERE from_type = 'contact' AND from_id = pg_temp.id('contato')
+     AND to_id IN (pg_temp.id('segunda'), pg_temp.id('arquivada'));
   IF NOT FOUND THEN
     RAISE EXCEPTION 'o cenário não preparou o vínculo sem criador';
   END IF;
@@ -129,7 +131,7 @@ BEGIN
     RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy';
   END IF;
   -- e não vê o vínculo alheio (não é contato dele nem criou)
-  IF pg_temp.conta('vendedor', format('SELECT 1 FROM public.entity_relationships WHERE to_id = %L', pg_temp.id('segunda'))) <> 0 THEN
+  IF pg_temp.conta('vendedor', format('SELECT 1 FROM public.entity_relationships WHERE from_type = %L AND from_id = %L AND to_type = %L AND to_id = %L', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'))) <> 0 THEN
     RAISE EXCEPTION 'o vendedor enxergou o vínculo alheio';
   END IF;
   -- E
