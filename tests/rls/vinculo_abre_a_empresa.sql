@@ -51,9 +51,7 @@ INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('principal'), 'E245 Principal', pg_temp.id('dono')),
   (pg_temp.id('segunda'), 'E245 Segunda', pg_temp.id('admin')),
   (pg_temp.id('terceira'), 'E245 Terceira', pg_temp.id('admin')),
-  (pg_temp.id('terceira2'), 'E245 Fora da Carteira', pg_temp.id('admin')),
   (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'));
-UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
 INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
 INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
   (pg_temp.id('contato'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
@@ -69,11 +67,13 @@ BEGIN
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
+  -- arquivada é arquivada DEPOIS do vínculo: arquivar com vínculo aberto faria o gatilho da fusão encerrá-lo
+  UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
   -- A
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
-  IF pg_temp.ve('vendedor', pg_temp.id('terceira2')) THEN
+  IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
     RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
   END IF;
   -- B
