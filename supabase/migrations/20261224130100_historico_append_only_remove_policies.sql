@@ -36,6 +36,15 @@ DECLARE
   insercao text;
   tabelas text[] := ARRAY['activities', 'weekly_reports', 'disc_analysis_history'];
 BEGIN
+  -- Registra, no primeiro aplicar, a definicao exata das policies ALL que vao ser divididas:
+  -- a volta recria com o mesmo USING/WITH CHECK e o mesmo comando.
+  CREATE TABLE IF NOT EXISTS public._historico_volta (chave text PRIMARY KEY, valor text, criado_em timestamptz DEFAULT now());
+  INSERT INTO public._historico_volta (chave, valor)
+  SELECT 'policy_all:' || tablename || '/' || policyname,
+         json_build_object('origem', policyname, 'roles', roles, 'qual', qual, 'with_check', with_check)::text
+    FROM pg_policies
+   WHERE schemaname = 'public' AND tablename = ANY (ARRAY['activities','weekly_reports','disc_analysis_history']) AND cmd = 'ALL'
+  ON CONFLICT (chave) DO NOTHING;
   -- 1. Policies ALL viram SELECT + INSERT (preserva leitura e gravacao, tira escrita)
   FOR alvo IN
     SELECT tablename, policyname, roles,
@@ -75,6 +84,11 @@ BEGIN
       )
     ORDER BY tablename, policyname
   LOOP
+    INSERT INTO public._historico_volta (chave, valor)
+    SELECT 'policy_drop:' || alvo.tablename || '/' || alvo.policyname,
+           json_build_object('cmd', cmd, 'roles', roles, 'qual', qual, 'with_check', with_check)::text
+      FROM pg_policies WHERE schemaname = 'public' AND tablename = alvo.tablename AND policyname = alvo.policyname
+    ON CONFLICT (chave) DO NOTHING;
     EXECUTE format('DROP POLICY %I ON public.%I', alvo.policyname, alvo.tablename);
     RAISE NOTICE 'historico append-only: % — removida policy % de %',
       alvo.tablename, alvo.policyname, alvo.cmd;
