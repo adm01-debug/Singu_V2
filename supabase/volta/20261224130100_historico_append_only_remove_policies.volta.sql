@@ -15,7 +15,9 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
                    replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
                    alvo.tablename);
-    IF reg.valor IS NOT NULL THEN
+    -- Recria a ALL original so quando ela existia antes ('origem' = nome dela). Se a migration
+    -- achou a tabela ja dividida (producao 2026-12), nao havia ALL nenhuma e o par so sai.
+    IF reg.valor IS NOT NULL AND (reg.valor::jsonb) ->> 'origem' NOT LIKE 'historico_append_only_leitura_%' THEN
       SELECT string_agg(quote_ident(r), ', ') INTO papeis
         FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
       EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
@@ -71,17 +73,16 @@ END $v$;
 -- So sai VAZIA de dado de negocio: linha que nao seja registro (policy_*) nem a marca do
 -- run_custom_report faz parar com erro. Se a 20261224210000 ja tiver gravado a marca, a
 -- tabela fica (ela ainda e necessaria) — e a #1154 que a remove depois de usar.
+-- A tabela NAO sai aqui: a volta da 20261224130500 (que vem depois, na ordem) ainda precisa da
+-- linha 'run_custom_report_execute' para devolver o EXECUTE, e e ela a dona da remocao. Dona-la
+-- aqui fazia o EXECUTE de authenticated nao voltar (a marca sumia junto).
 DO $v$
 BEGIN
-  IF to_regclass('public._historico_volta') IS NOT NULL AND NOT EXISTS (
-    SELECT 1 FROM public._historico_volta WHERE chave = 'run_custom_report_execute'
+  IF to_regclass('public._historico_volta') IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public._historico_volta
+     WHERE chave NOT LIKE 'policy\_all:%' AND chave NOT LIKE 'policy\_drop:%'
+       AND chave <> 'run_custom_report_execute'
   ) THEN
-    IF EXISTS (
-      SELECT 1 FROM public._historico_volta
-       WHERE chave NOT LIKE 'policy\_all:%' AND chave NOT LIKE 'policy\_drop:%'
-    ) THEN
-      RAISE EXCEPTION 'desfazer recusado: public._historico_volta tem dado (nada se apaga)';
-    END IF;
-    DROP TABLE public._historico_volta;
+    RAISE EXCEPTION 'desfazer recusado: public._historico_volta tem dado (nada se apaga)';
   END IF;
 END $v$;

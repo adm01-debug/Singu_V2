@@ -12,6 +12,14 @@
 -- abaixo vale so para `authenticated`, nao para anon.
 -- Registra, no primeiro aplicar, quem executava antes: a volta devolve exatamente isso.
 CREATE TABLE IF NOT EXISTS public._historico_volta (chave text PRIMARY KEY, valor text, criado_em timestamptz DEFAULT now());
+-- Tabela interna de registro da volta: so service_role enxerga. Fechada na criacao (o conferente
+-- acusa "tabela sem protecao de linha" quando ela nasce aberta).
+ALTER TABLE public._historico_volta ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS _historico_volta_servico ON public._historico_volta;
+CREATE POLICY _historico_volta_servico ON public._historico_volta
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+REVOKE ALL ON TABLE public._historico_volta FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public._historico_volta TO service_role;
 INSERT INTO public._historico_volta (chave, valor)
 SELECT 'run_custom_report_execute', coalesce(string_agg(DISTINCT quote_ident((g::regrole)::text), ',' ORDER BY quote_ident((g::regrole)::text)), '-')
   FROM aclexplode(coalesce((SELECT proacl FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure), acldefault('f', (SELECT proowner FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure)))) AS a(g)
