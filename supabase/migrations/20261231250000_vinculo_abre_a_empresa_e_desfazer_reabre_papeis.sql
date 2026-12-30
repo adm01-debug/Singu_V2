@@ -44,6 +44,61 @@ DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
 CREATE POLICY companies_vinculo_select ON public.companies FOR SELECT TO authenticated
   USING (public.fn_contato_em_alguma_empresa((SELECT auth.uid())));
 
+-- A policy é de SELECT, mas fn_vinculo_ponta_minha (20261226200000) pergunta "esta empresa é minha?" consultando
+-- public.companies sob a RLS: era por dono, carteira, gestor e admin. Com o vínculo aberto para leitura, o vendedor
+-- passaria a ser dono de TODA empresa do contato dele e conseguiria encerrar os vínculos — justamente o que a
+-- policy de leitura não dá. Restrito ao que a E245 abriu: o vínculo lê a empresa, não decide quem encerra vínculo.
+-- Dono do cadastro sem contar vínculo nem compartilhamento. O ramo 'company' lia public.companies sob a RLS,
+-- que agora inclui companies_vinculo_select: quem enxerga a empresa pelo vínculo passaria a contá-la como "minha"
+-- e, pela policy de encerrar (created_by OU admin OU contato meu), a única coisa que ele ganharia é ler o vínculo —
+-- mas a policy de criar (WITH CHECK nas duas pontas) fecharia e o critério ficaria ambíguo. Aqui fica explícito.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR CASE p_tipo
+         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c
+                                      WHERE c.id = p_id AND c.deleted_at IS NULL
+                                        AND ((SELECT auth.uid()) = c.user_id
+                                             OR c.id IN (SELECT public.fn_carteira_minhas_empresas())
+                                             OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
+         ELSE EXISTS (SELECT 1 FROM public.contacts c
+                       WHERE c.id = p_id AND c.deleted_at IS NULL
+                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
+                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
+       END
+$fn$;
+
+-- Quem liga o contato à empresa é quem responde por ele: encerrar fica com o dono do contato, com o criador do
+-- vínculo e com o admin — não com quem só passou a enxergar a empresa pelo vínculo.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_contato_e_meu(p_from_type public.entity_type, p_from_id uuid, p_to_type public.entity_type, p_to_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT EXISTS (SELECT 1 FROM public.contacts c
+                  WHERE c.user_id = auth.uid()
+                    AND c.id IN (CASE WHEN p_from_type = 'contact' THEN p_from_id END, CASE WHEN p_to_type = 'contact' THEN p_to_id END))
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_vinculo_contato_e_meu(public.entity_type, uuid, public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_contato_e_meu(public.entity_type, uuid, public.entity_type, uuid) TO authenticated, service_role;
+
+DROP POLICY IF EXISTS entity_relationships_leitura ON public.entity_relationships;
+CREATE POLICY entity_relationships_leitura ON public.entity_relationships FOR SELECT TO authenticated
+  USING (created_by = (SELECT auth.uid())
+    OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))
+    OR (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))
+    OR public.fn_vinculo_contato_e_meu(from_type, from_id, to_type, to_id)
+    OR (public.fn_vinculo_ponta_minha(from_type, from_id) AND public.fn_vinculo_ponta_minha(to_type, to_id)));
+REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
+
 -- ── B. desfazer a junção reabre os vínculos que a junção encerrou ──
 -- Ao juntar, o vínculo contato↔empresa que viraria repetido é encerrado. Quando a junção é desfeita, a empresa
 -- volta de pé com o papel encerrado: reabrir exige INSERT e a policy de vínculo encerrado não deixa (regra da
@@ -164,6 +219,24 @@ BEGIN
   END IF;
 END;
 $unpatch$;
+CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR CASE p_tipo
+         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = p_id AND c.deleted_at IS NULL)
+         ELSE EXISTS (SELECT 1 FROM public.contacts c
+                       WHERE c.id = p_id AND c.deleted_at IS NULL
+                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
+                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
+       END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
 DROP POLICY IF EXISTS companies_contato_vinculado_select ON public.companies;
 DROP FUNCTION IF EXISTS public.fn_eu_sou_contato_da_empresa(uuid);
 COMMENT ON TABLE public.companies IS NULL;

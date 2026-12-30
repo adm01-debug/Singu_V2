@@ -21,11 +21,14 @@ BEGIN
   PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', md5('e245-' || p)::uuid, 'role', 'authenticated', 'aal', 'aal2')::text, true);
 END $$;
 CREATE FUNCTION pg_temp.ve(p text, c uuid) RETURNS boolean LANGUAGE plpgsql AS $$
-DECLARE r boolean;
+DECLARE r boolean; v_sql text;
 BEGIN
   PERFORM pg_temp.entrar(p);
   EXECUTE 'SET LOCAL ROLE authenticated';
-  SELECT EXISTS (SELECT 1 FROM public.companies c WHERE c.id = ve.c) INTO r;
+  -- nome de parâmetro com o mesmo nome do alias da tabela (ve.c) confunde o plpgsql ao avaliar o RLS:
+  -- a linha da empresa aparecia mesmo com a policy negando
+  v_sql := format('SELECT EXISTS (SELECT 1 FROM public.companies c WHERE c.id = %L AND c.deleted_at IS NULL)', c);
+  EXECUTE v_sql || ' /* ' || p || ' */' INTO r;
   EXECUTE 'RESET ROLE';
   RETURN r;
 END $$;
