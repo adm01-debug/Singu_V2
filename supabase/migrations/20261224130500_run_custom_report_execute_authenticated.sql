@@ -10,5 +10,11 @@
 --
 -- A funcao e SECURITY DEFINER e confere o dono dentro do corpo (_user_id); o grant
 -- abaixo vale so para `authenticated`, nao para anon.
+-- Registra, no primeiro aplicar, quem executava antes: a volta devolve exatamente isso.
+CREATE TABLE IF NOT EXISTS public._historico_volta (chave text PRIMARY KEY, valor text, criado_em timestamptz DEFAULT now());
+INSERT INTO public._historico_volta (chave, valor)
+SELECT 'run_custom_report_execute', coalesce(string_agg(DISTINCT quote_ident((g::regrole)::text), ',' ORDER BY quote_ident((g::regrole)::text)), '-')
+  FROM aclexplode(coalesce((SELECT proacl FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure), acldefault('f', (SELECT proowner FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure)))) AS a(g)
+ ON CONFLICT (chave) DO NOTHING;
 REVOKE ALL ON FUNCTION public.run_custom_report(p_report_id uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.run_custom_report(p_report_id uuid) TO authenticated;  -- [singu-idem]
