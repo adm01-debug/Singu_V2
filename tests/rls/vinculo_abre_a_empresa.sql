@@ -81,7 +81,7 @@ BEGIN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
   IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
-    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado (ct=% rel=% arq=%)', pg_temp.id('contato'), (SELECT count(*) FROM public.entity_relationships), pg_temp.id('arquivada');
+    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
   END IF;
   -- B
   IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
