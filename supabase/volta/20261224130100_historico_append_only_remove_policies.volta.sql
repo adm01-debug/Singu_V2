@@ -30,35 +30,6 @@ BEGIN
       RAISE NOTICE 'par do historico append-only devolvido como no modelo em %: %', alvo.tablename, alvo.policyname;
     END IF;
   END LOOP;
-  FOR alvo IN
-    SELECT tablename, policyname FROM pg_policies
-     WHERE schemaname = 'public' AND policyname LIKE 'historico\_append\_only\_leitura\_%'
-  LOOP
-    SELECT * INTO reg FROM public._historico_volta
-     -- a chave gravada pela migration e 'policy_all:<tabela>/<nome ORIGINAL da policy>'.
-     -- Se a 20261216234000 ja tinha criado uma policy com esse nome, a criacao da migration
-     -- nao aconteceu e a chave gravada aponta para '<...>_%s' (a que sobrou): aceita as duas.
-     WHERE (chave LIKE 'policy\_all:' || alvo.tablename || '/%'
-         OR chave LIKE 'policy\_all:' || alvo.tablename || '/' || left(replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'), length(alvo.policyname) - length('_leitura') + length('_insercao')) || '%')
-     ORDER BY 1 DESC LIMIT 1;
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
-                   replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
-                   alvo.tablename);
-    -- Recria a policy ALL ORIGINAL so quando ela existia antes do primeiro aplicar
-    -- ('origem' guardado = nome dela). Se a migration ja achou a tabela dividida em SELECT+INSERT
-    -- (producao 2026-12, depois da 20261216234000), nao havia ALL nenhuma: o par que sobra e o que
-    -- a migration criou e ele sai sem nada voltar no lugar.
-    IF coalesce(reg.valor,'') <> '' AND (reg.valor::jsonb) ->> 'origem' NOT LIKE 'historico_append_only_leitura_%' THEN
-      SELECT string_agg(quote_ident(r), ', ') INTO papeis
-        FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
-      EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
-                     (reg.valor::jsonb) ->> 'origem', alvo.tablename, papeis,
-                     coalesce((reg.valor::jsonb) ->> 'qual', 'true'),
-                     coalesce((reg.valor::jsonb) ->> 'with_check', 'true'));
-      RAISE NOTICE 'policy ALL % devolvida em %', (reg.valor::jsonb) ->> 'origem', alvo.tablename;
-    END IF;
-  END LOOP;
   -- Policies de UPDATE/DELETE retiradas pela migration voltam com o mesmo nome e a mesma regra.
   IF to_regclass('public._historico_volta') IS NULL THEN
     RAISE NOTICE 'sem registro de desfazer: a volta das policies de UPDATE/DELETE ja foi feita';
