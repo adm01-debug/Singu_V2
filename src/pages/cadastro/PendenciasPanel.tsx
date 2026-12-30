@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { parseApiError } from '@/lib/errorMessages';
 import { useContatosSemEmpresa, useEmpresasSemCnpj } from '@/hooks/usePendenciasCadastro';
 import { useTriagemCadastros } from '@/hooks/useTriagemCadastros';
+import { JuncoesRecentes } from './JuntarPendente';
 import { TriagemFila } from './TriagemFila';
 
 const LIMITE = 20;
@@ -71,6 +72,7 @@ export function PendenciasPanel() {
       >
         <TriagemFila itens={triagem.data ?? []} />
       </Fila>
+      <JuncoesRecentes />
 
       <Fila
         titulo="Contatos sem empresa"
