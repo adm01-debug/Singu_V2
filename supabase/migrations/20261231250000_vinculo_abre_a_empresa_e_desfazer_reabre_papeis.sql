@@ -67,9 +67,9 @@ AS $fn$
                                              OR c.id IN (SELECT public.fn_carteira_minhas_empresas())
                                              OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
          ELSE EXISTS (SELECT 1 FROM public.contacts c
-                       WHERE c.id = p_id AND c.deleted_at IS NULL
-                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
-                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
+                       -- dono só da linha dele: contacts_carteira_select abre os contatos das empresas da
+                       -- carteira, e sem isto qualquer vendedor "seria" dono dos contatos dessas empresas
+                       WHERE c.id = p_id AND c.deleted_at IS NULL AND c.user_id = (SELECT auth.uid()))
        END
 $fn$;
 

@@ -32,6 +32,17 @@ BEGIN
   EXECUTE 'RESET ROLE';
   RETURN r;
 END $$;
+-- Executa a instrução no papel informado e devolve o número de linhas afetadas.
+CREATE FUNCTION pg_temp.conta(p text, cmd text) RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE n bigint;
+BEGIN
+  PERFORM pg_temp.entrar(p);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  EXECUTE cmd;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  EXECUTE 'RESET ROLE';
+  RETURN n;
+END $$;
 CREATE FUNCTION pg_temp.liga(p text, tabela text, id uuid) RETURNS boolean LANGUAGE plpgsql AS $$
 DECLARE r boolean;
 BEGIN
@@ -102,18 +113,25 @@ BEGIN
   IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
     RAISE EXCEPTION 'empresa arquivada apareceu para o vendedor';
   END IF;
-  -- C
-  PERFORM pg_temp.entrar('vendedor');
-  EXECUTE 'SET LOCAL ROLE authenticated';
-  UPDATE public.companies SET nome_crm = 'invadido' WHERE id = pg_temp.id('segunda');
-  GET DIAGNOSTICS n = ROW_COUNT;
-  EXECUTE 'RESET ROLE';
-  IF n <> 0 THEN RAISE EXCEPTION 'o vínculo permitiu editar a empresa'; END IF;
-  EXECUTE 'SET LOCAL ROLE authenticated';
-  UPDATE public.entity_relationships SET ended_at = now() WHERE to_id = pg_temp.id('segunda') AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
-  GET DIAGNOSTICS n = ROW_COUNT;
-  EXECUTE 'RESET ROLE';
-  IF n <> 0 THEN RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy'; END IF;
+  -- C. o vínculo abre a LEITURA da empresa; não dá edição nem poder sobre o vínculo.
+  -- Limpa created_by do vínculo direto na tabela: o vendedor passou a ser o dono do contato e, como criador,
+  -- encerraria por direito; aqui interessa quem NÃO é criador, nem dono do contato, nem admin
+  UPDATE public.entity_relationships SET created_by = NULL
+   WHERE from_type = 'contact' AND from_id = pg_temp.id('contato') AND to_type = 'company'
+     AND to_id = pg_temp.id('segunda') AND ended_at IS NULL;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'o cenário não preparou o vínculo sem criador';
+  END IF;
+  IF pg_temp.conta('vendedor', format('UPDATE public.companies SET nome_crm = %L WHERE id = %L', 'invadido', pg_temp.id('segunda'))) <> 0 THEN
+    RAISE EXCEPTION 'o vínculo permitiu editar a empresa';
+  END IF;
+  IF pg_temp.conta('vendedor', format('UPDATE public.entity_relationships SET ended_at = now() WHERE from_type = %L AND from_id = %L AND to_type = %L AND to_id = %L AND ended_at IS NULL', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'))) <> 0 THEN
+    RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy';
+  END IF;
+  -- e não vê o vínculo alheio (não é contato dele nem criou)
+  IF pg_temp.conta('vendedor', format('SELECT 1 FROM public.entity_relationships WHERE to_id = %L', pg_temp.id('segunda'))) <> 0 THEN
+    RAISE EXCEPTION 'o vendedor enxergou o vínculo alheio';
+  END IF;
   -- E
   IF pg_temp.ve('estranho', pg_temp.id('principal')) OR pg_temp.ve('estranho', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'quem não tem vínculo enxergou empresa pela policy de vínculo';
