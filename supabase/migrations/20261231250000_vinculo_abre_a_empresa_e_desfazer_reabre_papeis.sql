@@ -17,6 +17,7 @@
 -- Reversível: a seção DOWN no fim devolve o banco ao estado anterior.
 
 -- ── A. contato ligado enxerga a empresa ──
+DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
 DROP FUNCTION IF EXISTS public.fn_contato_em_alguma_empresa(uuid);
 CREATE FUNCTION public.fn_contato_em_alguma_empresa(p_uid uuid)
 RETURNS boolean

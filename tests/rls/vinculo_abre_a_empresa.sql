@@ -67,6 +67,8 @@ $arq$;
 DO $e245$
 DECLARE n integer;
 BEGIN
+  -- o contato precisa ser do próprio vendedor; com vínculo de contato alheio o acesso a empresa alheia viraria atalho
+  UPDATE public.contacts SET user_id = pg_temp.id('vendedor') WHERE id = pg_temp.id('contato');
   -- antes do vínculo o vendedor não encontra a segunda empresa: o teste teria passado sem a policy nova
   IF pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'o vendedor já enxergava a segunda empresa antes do vínculo';
@@ -74,12 +76,12 @@ BEGIN
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
-  -- A (vínculo real primeiro; depois o mesmo predicado da policy rodado como o usuário autenticado)
+  -- A
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
   IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
-    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
+    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado (ct=% rel=% arq=%)', pg_temp.id('contato'), (SELECT count(*) FROM public.entity_relationships), pg_temp.id('arquivada');
   END IF;
   -- B
   IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
