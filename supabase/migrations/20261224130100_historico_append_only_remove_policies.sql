@@ -39,6 +39,14 @@ BEGIN
   -- Registra, no primeiro aplicar, a definicao exata das policies ALL que vao ser divididas:
   -- a volta recria com o mesmo USING/WITH CHECK e o mesmo comando.
   CREATE TABLE IF NOT EXISTS public._historico_volta (chave text PRIMARY KEY, valor text, criado_em timestamptz DEFAULT now());
+  -- Tabela interna de registro da volta: so service_role enxerga. Fechada na criacao (o
+  -- conferente acusava "tabela sem protecao de linha" quando ela nascia aberta).
+  ALTER TABLE public._historico_volta ENABLE ROW LEVEL SECURITY;
+  DROP POLICY IF EXISTS _historico_volta_servico ON public._historico_volta;
+  CREATE POLICY _historico_volta_servico ON public._historico_volta
+    FOR ALL TO service_role USING (true) WITH CHECK (true);
+  REVOKE ALL ON TABLE public._historico_volta FROM PUBLIC, anon, authenticated;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public._historico_volta TO service_role;
   INSERT INTO public._historico_volta (chave, valor)
   SELECT 'policy_all:' || tablename || '/' || policyname,
          json_build_object('origem', policyname, 'roles', roles, 'qual', qual, 'with_check', with_check)::text
