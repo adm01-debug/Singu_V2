@@ -14,41 +14,25 @@
 --      pé com o papel encerrado, e reabrir exige INSERT que a policy de encerrado não deixa. Agora a junção anota os
 --      vínculos que encerrou em empresa_fusoes.retrato_arquivada.vinculos_encerrados e a volta reabre esses.
 --
--- Reversível: a seção DOWN no fim devolve o banco ao estado anterior.
+-- Reversível: a seção DOWN logo abaixo devolve o banco ao estado anterior.
 
--- ── A. contato ligado enxerga a empresa ──
-DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
-DROP FUNCTION IF EXISTS public.fn_contato_em_alguma_empresa(uuid);
-CREATE FUNCTION public.fn_contato_em_alguma_empresa(p_uid uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $fn$
-  SELECT EXISTS (
-    SELECT 1
-      FROM public.entity_relationships r
-      JOIN public.companies c ON c.id = r.to_id AND c.deleted_at IS NULL
-     WHERE p_uid IS NOT NULL
-       AND r.from_type = 'contact' AND r.to_type = 'company'
-       AND r.from_id IN (SELECT ct.id FROM public.contacts ct WHERE ct.user_id = p_uid AND ct.deleted_at IS NULL)
-       AND (r.ended_at IS NULL OR r.ended_at > current_date))
-$fn$;
-COMMENT ON FUNCTION public.fn_contato_em_alguma_empresa(uuid) IS
-  'RLS: responde sim/nao se o usuário tem contato próprio ligado a alguma empresa viva. Existe para a policy de companies nao ler contato_empresas sob RLS (ciclo de policies: contato_empresas le companies).';
-REVOKE ALL ON FUNCTION public.fn_contato_em_alguma_empresa(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.fn_contato_em_alguma_empresa(uuid) TO authenticated, service_role;
-
-DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
-CREATE POLICY companies_vinculo_select ON public.companies FOR SELECT TO authenticated
-  USING (public.fn_contato_em_alguma_empresa((SELECT auth.uid())));
-
--- Fecha o efeito colateral da policy acima. fn_vinculo_ponta_minha (20261226200000) responde "este cadastro é meu?"
--- lendo public.companies sob a RLS; com o vínculo abrindo a empresa, quem só tem vínculo passaria a contar como
--- dono dela e a policy de leitura/escrita de entity_relationships passaria a liberar os vínculos de qualquer
--- empresa ligada ao contato dele. O vínculo abre a empresa, não decide quem encerra vínculo: aqui o critério fica
--- explícito (dono, carteira, gestor, admin) e não cresce quando uma policy de companies muda.
+-- ── DOWN (volta): desfaz esta migration ──
+DROP TRIGGER IF EXISTS trg_companies_juncao_reabrir ON public.companies;
+DROP FUNCTION IF EXISTS public.fn_juncao_reabrir_encerrados();
+DROP FUNCTION IF EXISTS public.fn_juncao_guardar_encerrados(uuid);
+DO $unpatch$
+DECLARE
+  v_def text;
+BEGIN
+  SELECT pg_get_functiondef(p.oid) INTO v_def
+    FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname = 'public' AND p.proname = 'empresa_juntar_duplicada';
+  IF v_def IS NOT NULL THEN
+    v_def := replace(v_def, $i$  PERFORM public.fn_juncao_guardar_encerrados(v_fusao);  -- E245$i$ || chr(10), '');
+    EXECUTE v_def;
+  END IF;
+END;
+$unpatch$;
 CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -58,21 +42,87 @@ SET search_path TO 'public', 'pg_temp'
 AS $fn$
   SELECT public.has_role(auth.uid(), 'admin'::public.app_role)
     OR CASE p_tipo
-         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c
-                                      WHERE c.id = p_id AND c.deleted_at IS NULL
-                                        AND ((SELECT auth.uid()) = c.user_id
-                                             OR c.id IN (SELECT public.fn_carteira_minhas_empresas())
-                                             OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
+         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = p_id AND c.deleted_at IS NULL)
          ELSE EXISTS (SELECT 1 FROM public.contacts c
                        WHERE c.id = p_id AND c.deleted_at IS NULL
-                         AND (c.user_id = (SELECT auth.uid())
-                              OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
-                              OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
+                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
+                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
        END
 $fn$;
+REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
+DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
+DROP FUNCTION IF EXISTS public.fn_empresa_por_vinculo_do_contato(uuid);
 
+-- ── UP ──
 
+-- ── A. contato ligado enxerga a empresa ──
+DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
+DROP FUNCTION IF EXISTS public.fn_empresa_por_vinculo_do_contato(uuid);
 
+-- Fecha o efeito colateral da policy de vínculo. fn_vinculo_ponta_minha (20261226200000) responde "este cadastro é
+-- meu?"; ela roda como INVOKER, então a subconsulta em companies é filtrada pela RLS de QUEM CHAMA. Com a policy nova
+-- de companies, quem só tem vínculo passaria a "ser dono" da empresa, e a leitura/escrita de entity_relationships
+-- (que exige ponta minha nas duas pontas) liberaria os vínculos de qualquer empresa ligada ao contato dele — o
+-- vendedor enxergaria e encerraria o papel de outra pessoa. Aqui o critério fica escrito e não cresce com policy nova
+-- de companies: dono, carteira, gestor e admin. O ramo de contato é o mesmo de antes (user_id, carteira, gestor).
+-- SECURITY DEFINER é o que impede a subconsulta de ler companies pela RLS (e evita o ciclo de policy).
+-- O vínculo abre a empresa; não decide quem é dono dela nem encerra vínculo.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT p_id IS NOT NULL
+     AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
+          OR CASE p_tipo
+               WHEN 'company' THEN EXISTS (
+                 SELECT 1 FROM public.companies c
+                  WHERE c.id = p_id AND c.deleted_at IS NULL
+                    AND (c.user_id = (SELECT auth.uid())
+                         OR c.id IN (SELECT public.fn_carteira_minhas_empresas())
+                         OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
+               ELSE EXISTS (
+                 SELECT 1 FROM public.contacts c
+                  WHERE c.id = p_id AND c.deleted_at IS NULL
+                    AND (c.user_id = (SELECT auth.uid())
+                         OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
+                         OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)))
+             END)
+$fn$;
+COMMENT ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) IS
+  'Responde "este cadastro é meu?" para policy de vínculo: dono (user_id), carteira, gestor ou admin. SECURITY DEFINER para não herdar a RLS de companies (E245).';
+REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
+
+CREATE FUNCTION public.fn_empresa_por_vinculo_do_contato(p_uid uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+  SELECT EXISTS (
+    SELECT 1
+      FROM public.entity_relationships r
+      JOIN public.contacts ct ON ct.id = r.from_id
+      JOIN public.companies c ON c.id = r.to_id AND c.deleted_at IS NULL
+     WHERE p_uid IS NOT NULL
+       AND r.from_type = 'contact' AND r.to_type = 'company'
+       AND ct.user_id = p_uid AND ct.deleted_at IS NULL
+       AND (r.ended_at IS NULL OR r.ended_at > current_date))
+$fn$;
+COMMENT ON FUNCTION public.fn_empresa_por_vinculo_do_contato(uuid) IS
+  'RLS: sim/não se o usuário tem contato próprio ligado a alguma empresa viva. Lê entity_relationships e contacts sem a RLS, para a policy de companies não criar ciclo.';
+REVOKE ALL ON FUNCTION public.fn_empresa_por_vinculo_do_contato(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.fn_empresa_por_vinculo_do_contato(uuid) TO authenticated, service_role;
+
+-- Só leitura: o vínculo abre a EMPRESA; não edita, não abre contacts de outra pessoa, não encerra vínculo.
+CREATE POLICY companies_vinculo_select ON public.companies FOR SELECT TO authenticated
+  USING (public.fn_empresa_por_vinculo_do_contato((SELECT auth.uid())));
+  USING (public.fn_empresa_por_vinculo_do_contato((SELECT auth.uid())));
 
 -- ── B. desfazer a junção reabre os vínculos que a junção encerrou ──
 -- Ao juntar, o vínculo contato↔empresa que viraria repetido é encerrado. Quando a junção é desfeita, a empresa
@@ -176,41 +226,3 @@ END;
 $patch$;
 REVOKE ALL ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) TO service_role;
-
--- ── C. volta (down) ──
-DROP TRIGGER IF EXISTS trg_companies_juncao_reabrir ON public.companies;
-DROP FUNCTION IF EXISTS public.fn_juncao_reabrir_encerrados();
-DROP FUNCTION IF EXISTS public.fn_juncao_guardar_encerrados(uuid);
-DO $unpatch$
-DECLARE
-  v_def text;
-BEGIN
-  SELECT pg_get_functiondef(p.oid) INTO v_def
-    FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-   WHERE n.nspname = 'public' AND p.proname = 'empresa_juntar_duplicada';
-  IF v_def IS NOT NULL THEN
-    v_def := replace(v_def, $i$  PERFORM public.fn_juncao_guardar_encerrados(v_fusao);  -- E245$i$ || chr(10), '');
-    EXECUTE v_def;
-  END IF;
-END;
-$unpatch$;
-CREATE OR REPLACE FUNCTION public.fn_vinculo_ponta_minha(p_tipo public.entity_type, p_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY INVOKER
-SET search_path TO 'public', 'pg_temp'
-AS $fn$
-  SELECT public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR CASE p_tipo
-         WHEN 'company' THEN EXISTS (SELECT 1 FROM public.companies c WHERE c.id = p_id AND c.deleted_at IS NULL)
-         ELSE EXISTS (SELECT 1 FROM public.contacts c
-                       WHERE c.id = p_id AND c.deleted_at IS NULL
-                         AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas())
-                              OR public.has_role(auth.uid(), 'manager'::public.app_role)))
-       END
-$fn$;
-REVOKE ALL ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.fn_vinculo_ponta_minha(public.entity_type, uuid) TO authenticated, service_role;
-DROP POLICY IF EXISTS companies_vinculo_select ON public.companies;
-DROP FUNCTION IF EXISTS public.fn_contato_em_alguma_empresa(uuid);

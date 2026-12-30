@@ -83,7 +83,8 @@ INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'));
 INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
 INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
-  (pg_temp.id('contato'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
+  (pg_temp.id('ct_vend'), pg_temp.id('vendedor'), 'Bea', 'Do vendedor', pg_temp.id('principal')),
+  (pg_temp.id('ct_dono'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
   (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'));
 
 DO $arq$
@@ -96,9 +97,7 @@ $arq$;
 DO $e245$
 DECLARE n integer;
 BEGIN
-  -- o contato precisa ser do próprio vendedor; com vínculo de contato alheio o acesso a empresa alheia viraria atalho
-  UPDATE public.contacts SET user_id = pg_temp.id('vendedor') WHERE id = pg_temp.id('contato');
-  -- a terceira fica na carteira de OUTRO vendedor: na do próprio vendedor ela apareceria por companies_carteira_select
+    -- a terceira fica na carteira de OUTRO vendedor: na do próprio vendedor ela apareceria por companies_carteira_select
   -- (o vínculo do customers é por vendedor_id e company_id, pode haver mais de uma linha)
   DELETE FROM public.customers WHERE company_id = pg_temp.id('terceira') AND vendedor_id = 987655322;
   INSERT INTO public.customers(company_id, vendedor_id)
@@ -115,8 +114,8 @@ BEGIN
     RAISE EXCEPTION 'o vendedor já enxergava a arquivada antes do vínculo';
   END IF;
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
-    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
-    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
+    ('contact', pg_temp.id('ct_vend'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
+    ('contact', pg_temp.id('ct_vend'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
   -- A
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
@@ -134,7 +133,7 @@ BEGIN
   IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
     RAISE EXCEPTION 'o vínculo abriu o contato de outra pessoa';
   END IF;
-  IF pg_temp.encerra('vendedor', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda')) <> 0 THEN
+  IF pg_temp.encerra('vendedor', 'contact', pg_temp.id('ct_vend'), 'company', pg_temp.id('segunda')) <> 0 THEN
     RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy';
   END IF;
   -- E
@@ -145,24 +144,24 @@ BEGIN
   IF NOT pg_temp.ve('dono', pg_temp.id('principal')) THEN
     RAISE EXCEPTION 'o dono perdeu acesso à própria empresa';
   END IF;
-  IF NOT pg_temp.liga('dono', 'contacts', pg_temp.id('contato')) THEN
+  IF NOT pg_temp.liga('dono', 'contacts', pg_temp.id('ct_dono')) THEN
     RAISE EXCEPTION 'o dono perdeu acesso à linha do próprio contato';
   END IF;
 END;
 $e245$;
 
 -- F. junção e volta
-DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('contato');
+DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('ct_dono');
 DO $volta$
 DECLARE
   v_arq uuid; v_fica uuid; fus uuid; res jsonb; n integer; v_erro text;
 BEGIN
   v_arq := pg_temp.id('segunda'); v_fica := pg_temp.id('principal');
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
-    ('contact', pg_temp.id('contato'), 'company', v_arq, 'employee_of', pg_temp.id('dono')),
-    ('contact', pg_temp.id('contato'), 'company', v_fica, 'employee_of', pg_temp.id('dono'));
+    ('contact', pg_temp.id('ct_dono'), 'company', v_arq, 'employee_of', pg_temp.id('dono')),
+    ('contact', pg_temp.id('ct_dono'), 'company', v_fica, 'employee_of', pg_temp.id('dono'));
   SELECT count(DISTINCT r.id) INTO n FROM public.entity_relationships r
-   WHERE r.from_id = pg_temp.id('contato') AND r.to_id IN (v_arq, v_fica) AND r.ended_at IS NULL;
+   WHERE r.from_id = pg_temp.id('ct_dono') AND r.to_id IN (v_arq, v_fica) AND r.ended_at IS NULL;
   IF n <> 2 THEN RAISE EXCEPTION 'montagem da junção falhou (% vínculos vivos)', n; END IF;
   BEGIN
     EXECUTE 'SET LOCAL ROLE authenticated';
@@ -179,14 +178,14 @@ BEGIN
   IF fus IS NULL THEN RAISE EXCEPTION 'a junção não devolveu fusao_id: %', res; END IF;
   SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND ended_at IS NULL;
   IF n <> 0 THEN RAISE EXCEPTION 'a junção deixou vínculo vivo na empresa arquivada'; END IF;
-  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('ct_dono') AND ended_at IS NULL;
   IF n <> 1 THEN RAISE EXCEPTION 'a junção perdeu o vínculo da que fica'; END IF;
   SELECT jsonb_array_length(f.retrato_arquivada->'vinculos_encerrados') INTO n FROM public.empresa_fusoes f WHERE f.id = fus;
   IF coalesce(n, 0) <> 1 THEN RAISE EXCEPTION 'a junção não anotou o vínculo encerrado (% anotados)', n; END IF;
   res := public.empresa_fusao_desfazer(fus);
-  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND from_id = pg_temp.id('ct_dono') AND ended_at IS NULL;
   IF n <> 1 THEN RAISE EXCEPTION 'desfazer a junção não reabriu o vínculo da empresa arquivada'; END IF;
-  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('ct_dono') AND ended_at IS NULL;
   IF n <> 1 THEN RAISE EXCEPTION 'desfazer a junção mexeu no vínculo da que ficou'; END IF;
 END;
 $volta$;
