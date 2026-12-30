@@ -1,26 +1,48 @@
 -- Volta de 20261224130100_historico_append_only_remove_policies.
--- As policies de leitura/insercao que ela dividiu voltam a ser uma so (ALL) com a MESMA expressao,
--- lida de pg_policies no momento; as policies de UPDATE/DELETE que ela retirou nao voltam: ficam
--- registradas no NOTICE do proprio banco. Nenhuma linha de historico e apagada.
+-- Devolve as policies exatamente como estavam: a definicao original (roles, USING, WITH CHECK e
+-- comando) foi gravada pela propria migration em public._historico_volta no primeiro aplicar.
+-- As policies de UPDATE/DELETE que ela retirou voltam iguais. Nenhuma linha de historico e apagada.
 DO $v$
-DECLARE alvo record; papeis text;
+DECLARE alvo record; papeis text; reg record;
 BEGIN
   FOR alvo IN
-    SELECT tablename, policyname, qual, with_check
-      FROM pg_policies
-     WHERE schemaname = 'public'
-       AND policyname LIKE 'historico_append_only_leitura_%'
+    SELECT tablename, policyname FROM pg_policies
+     WHERE schemaname = 'public' AND policyname LIKE 'historico_append_only_leitura_%'
   LOOP
-    SELECT string_agg(quote_ident(r), ', ') INTO papeis
-      FROM pg_policies p, unnest(p.roles) r
-     WHERE p.schemaname = 'public' AND p.policyname = alvo.policyname;
-    EXECUTE format('DROP POLICY %I ON public.%I', alvo.policyname, alvo.tablename);
+    SELECT * INTO reg FROM public._historico_volta
+     WHERE chave = 'policy_all:' || alvo.tablename || '/' || replace(alvo.policyname, 'historico_append_only_leitura_', 'app_historico_');
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
                    replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
                    alvo.tablename);
-    EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
-                   'app_historico_' || left(md5(alvo.tablename), 8), alvo.tablename,
-                   papeis, coalesce(alvo.qual, 'true'), coalesce(alvo.with_check, 'true'));
-    RAISE NOTICE 'historico append-only desfeito em %: policy de leitura/insercao virou ALL', alvo.tablename;
+    IF reg.valor IS NOT NULL THEN
+      SELECT string_agg(quote_ident(r), ', ') INTO papeis
+        FROM json_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
+      EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
+                     (reg.valor::jsonb) ->> 'origem', alvo.tablename, papeis,
+                     coalesce((reg.valor::jsonb) ->> 'qual', 'true'),
+                     coalesce((reg.valor::jsonb) ->> 'with_check', 'true'));
+      RAISE NOTICE 'policy ALL % devolvida em %', (reg.valor::jsonb) ->> 'origem', alvo.tablename;
+    END IF;
+  END LOOP;
+  -- Policies de UPDATE/DELETE retiradas pela migration voltam com o mesmo nome e a mesma regra.
+  FOR reg IN
+    SELECT split_part(chave, ':', 2) AS alvo, valor
+      FROM public._historico_volta WHERE chave LIKE 'policy_drop:%'
+     ORDER BY 1
+  LOOP
+    IF to_regclass('public.' || quote_ident(split_part(reg.alvo, '/', 1))) IS NULL THEN CONTINUE; END IF;
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', split_part(reg.alvo, '/', 2), split_part(reg.alvo, '/', 1));
+    SELECT coalesce(string_agg(quote_ident(r), ', '), 'public') INTO papeis
+      FROM json_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
+    EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO %s USING (%s) WITH CHECK (%s)',
+      split_part(reg.alvo, '/', 2),
+      split_part(reg.alvo, '/', 1),
+      (reg.valor::jsonb) ->> 'cmd',
+      -- USING nao existe para INSERT e WITH CHECK nao existe para DELETE: passa a expressao que o comando aceita
+      CASE WHEN (reg.valor::jsonb) ->> 'cmd' = 'INSERT' THEN 'PUBLIC' ELSE papeis END,
+      coalesce((reg.valor::jsonb) ->> 'qual', 'true'),
+      coalesce((reg.valor::jsonb) ->> 'with_check', (reg.valor::jsonb) ->> 'qual', 'true'));
+    RAISE NOTICE 'policy % % devolvida em %', (reg.valor::jsonb) ->> 'cmd', split_part(reg.alvo, '/', 2), split_part(reg.alvo, '/', 1);
   END LOOP;
 END $v$;
