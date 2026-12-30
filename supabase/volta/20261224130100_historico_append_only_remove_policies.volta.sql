@@ -15,7 +15,9 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
                    replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
                    alvo.tablename);
-    IF reg.valor IS NOT NULL THEN
+    -- Recria a ALL original so quando ela existia antes ('origem' = nome dela). Se a migration
+    -- achou a tabela ja dividida (producao 2026-12), nao havia ALL nenhuma e o par so sai.
+    IF reg.valor IS NOT NULL AND (reg.valor::jsonb) ->> 'origem' NOT LIKE 'historico_append_only_leitura_%' THEN
       SELECT string_agg(quote_ident(r), ', ') INTO papeis
         FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
       EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
