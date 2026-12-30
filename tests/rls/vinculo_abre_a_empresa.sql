@@ -1,0 +1,151 @@
+-- Vínculo abre a empresa (E245, 20261231250000). Decisão: por causa do vínculo o contato VÊ a linha da empresa,
+-- sem ver a linha de contacts que não é dele, sem editar e sem encerrar o próprio vínculo.
+--   A. quem tem contato próprio ligado a uma empresa encontra a empresa; quem não tem continua sem encontrar;
+--   B. a linha de contacts de outra pessoa continua fechada;
+--   C. o vínculo não permite editar a empresa nem encerrar o vínculo;
+--   D. empresa arquivada não aparece pelo vínculo;
+--   E. a função não vira chave-mestra: sem vínculo, nada aparece.
+--
+-- Junção com volta (20261231210500 + E245): desfazer a junção reabre os vínculos que a junção encerrou.
+--   F. juntar encerra o vínculo repetido, desfazer reabre exatamente ele e mantém o vínculo da que ficou.
+BEGIN;
+INSERT INTO public.config_regras_negocio (chave, valor)
+VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'e245.example.invalid')
+ON CONFLICT (chave) DO UPDATE
+  SET valor = concat_ws(',', nullif(btrim(public.config_regras_negocio.valor), ''), 'e245.example.invalid'), updated_at = now();
+CREATE FUNCTION pg_temp.id(p text) RETURNS uuid LANGUAGE sql IMMUTABLE AS $$ SELECT md5('e245-' || p)::uuid $$;
+CREATE FUNCTION pg_temp.entrar(p text) RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', md5('e245-' || p)::uuid::text, true);
+  PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
+  PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', md5('e245-' || p)::uuid, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+END $$;
+CREATE FUNCTION pg_temp.ve(p text, c uuid) RETURNS boolean LANGUAGE plpgsql AS $$
+DECLARE r boolean;
+BEGIN
+  PERFORM pg_temp.entrar(p);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT EXISTS (SELECT 1 FROM public.companies c WHERE c.id = ve.c) INTO r;
+  EXECUTE 'RESET ROLE';
+  RETURN r;
+END $$;
+CREATE FUNCTION pg_temp.liga(p text, tabela text, id uuid) RETURNS boolean LANGUAGE plpgsql AS $$
+DECLARE r boolean;
+BEGIN
+  PERFORM pg_temp.entrar(p);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I WHERE id = $1)', tabela) USING id INTO r;
+  EXECUTE 'RESET ROLE';
+  RETURN r;
+END $$;
+INSERT INTO auth.users(id, email, raw_user_meta_data)
+SELECT pg_temp.id(u), u || '@e245.example.invalid', jsonb_build_object('first_name', 'Prova', 'last_name', u)
+  FROM unnest(ARRAY['dono', 'vendedor', 'estranho', 'admin']) u;
+INSERT INTO public.profiles(id, email, is_active) SELECT u.id, u.email, true FROM auth.users u WHERE u.email LIKE '%@e245.example.invalid'
+ON CONFLICT (id) DO UPDATE SET is_active = true;
+INSERT INTO public.users(id, name) VALUES (987655322, 'Prova e245 vendedor'), (987655323, 'Prova e245 estranho');
+UPDATE public.profiles SET bitrix_user_id = 987655322 WHERE id = pg_temp.id('vendedor');
+UPDATE public.profiles SET bitrix_user_id = 987655323 WHERE id = pg_temp.id('estranho');
+INSERT INTO public.user_roles(user_id, role) VALUES (pg_temp.id('vendedor'), 'salesperson'), (pg_temp.id('estranho'), 'salesperson'), (pg_temp.id('admin'), 'admin') ON CONFLICT DO NOTHING;
+INSERT INTO public.companies(id, nome_crm, user_id) VALUES
+  (pg_temp.id('principal'), 'E245 Principal', pg_temp.id('dono')),
+  (pg_temp.id('segunda'), 'E245 Segunda', pg_temp.id('admin')),
+  (pg_temp.id('terceira'), 'E245 Terceira', pg_temp.id('admin')),
+  (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'));
+UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
+INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('segunda'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
+  (pg_temp.id('contato'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
+  (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'));
+
+DO $e245$
+DECLARE n integer;
+BEGIN
+  -- antes do vínculo o vendedor não encontra a segunda empresa: o teste teria passado sem a policy nova
+  IF pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
+    RAISE EXCEPTION 'o vendedor já enxergava a segunda empresa antes do vínculo';
+  END IF;
+  INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
+    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'contato', pg_temp.id('dono')),
+    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'contato', pg_temp.id('dono'));
+  -- A
+  IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
+    RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
+  END IF;
+  IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
+    RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
+  END IF;
+  -- B
+  IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
+    RAISE EXCEPTION 'o vínculo abriu a linha do contato alheio';
+  END IF;
+  -- D
+  IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
+    RAISE EXCEPTION 'empresa arquivada apareceu pelo vínculo';
+  END IF;
+  -- C
+  PERFORM pg_temp.entrar('vendedor');
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  UPDATE public.companies SET nome_crm = 'invadido' WHERE id = pg_temp.id('segunda');
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n <> 0 THEN RAISE EXCEPTION 'o vínculo permitiu editar a empresa'; END IF;
+  UPDATE public.entity_relationships SET ended_at = now() WHERE to_id = pg_temp.id('segunda') AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n <> 0 THEN RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy'; END IF;
+  EXECUTE 'RESET ROLE';
+  -- E
+  IF pg_temp.ve('estranho', pg_temp.id('principal')) OR pg_temp.ve('estranho', pg_temp.id('segunda')) THEN
+    RAISE EXCEPTION 'quem não tem vínculo enxergou empresa pela policy de vínculo';
+  END IF;
+  -- o dono continua vendo o que já via
+  IF NOT pg_temp.ve('dono', pg_temp.id('principal')) THEN
+    RAISE EXCEPTION 'o dono perdeu acesso à própria empresa';
+  END IF;
+  IF NOT pg_temp.liga('dono', 'contacts', pg_temp.id('alheio')) THEN
+    RAISE EXCEPTION 'o dono perdeu acesso à linha do contato';
+  END IF;
+END;
+$e245$;
+
+-- F. junção e volta
+DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('contato');
+DO $volta$
+DECLARE
+  v_arq uuid; v_fica uuid; fus uuid; res jsonb; n integer; v_erro text;
+BEGIN
+  v_arq := pg_temp.id('segunda'); v_fica := pg_temp.id('principal');
+  INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
+    ('contact', pg_temp.id('contato'), 'company', v_arq, 'contato', pg_temp.id('dono')),
+    ('contact', pg_temp.id('contato'), 'company', v_fica, 'contato', pg_temp.id('dono'));
+  SELECT count(DISTINCT r.id) INTO n FROM public.entity_relationships r
+   WHERE r.from_id = pg_temp.id('contato') AND r.to_id IN (v_arq, v_fica) AND r.ended_at IS NULL;
+  IF n <> 2 THEN RAISE EXCEPTION 'montagem da junção falhou (% vínculos vivos)', n; END IF;
+  BEGIN
+    EXECUTE 'SET LOCAL ROLE authenticated';
+    PERFORM public.empresa_juntar_duplicada(v_fica, v_arq, 'prova e245');
+    RAISE EXCEPTION 'usuário comum juntou empresa';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+             WHEN OTHERS THEN v_erro := SQLERRM;
+  END;
+  EXECUTE 'RESET ROLE';
+  PERFORM pg_temp.entrar('dono');
+  EXECUTE 'RESET ROLE';
+  res := public.empresa_juntar_duplicada(v_fica, v_arq, 'prova e245');
+  fus := (res->>'fusao_id')::uuid;
+  IF fus IS NULL THEN RAISE EXCEPTION 'a junção não devolveu fusao_id: %', res; END IF;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND ended_at IS NULL;
+  IF n <> 0 THEN RAISE EXCEPTION 'a junção deixou vínculo vivo na empresa arquivada'; END IF;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  IF n <> 1 THEN RAISE EXCEPTION 'a junção perdeu o vínculo da que fica'; END IF;
+  SELECT jsonb_array_length(f.retrato_arquivada->'vinculos_encerrados') INTO n FROM public.empresa_fusoes f WHERE f.id = fus;
+  IF coalesce(n, 0) <> 1 THEN RAISE EXCEPTION 'a junção não anotou o vínculo encerrado (% anotados)', n; END IF;
+  res := public.empresa_fusao_desfazer(fus);
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  IF n <> 1 THEN RAISE EXCEPTION 'desfazer a junção não reabriu o vínculo da empresa arquivada'; END IF;
+  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('contato') AND ended_at IS NULL;
+  IF n <> 1 THEN RAISE EXCEPTION 'desfazer a junção mexeu no vínculo da que ficou'; END IF;
+END;
+$volta$;
+END;
+SELECT 'vinculo_abre_a_empresa: OK' AS result;
+ROLLBACK;
