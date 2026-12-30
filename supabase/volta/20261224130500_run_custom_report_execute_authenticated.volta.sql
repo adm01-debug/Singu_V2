@@ -24,8 +24,9 @@ BEGIN
 END $v$;
 
 -- A tabela de registro sai VAZIA ao fim do desfazer (com linha, para com erro e nada se apaga).
--- Ela nasceu na 20261224130100 e a volta dela e a dona; se esta volta rodar sozinha, tambem
--- limpa, para o original ficar byte a byte igual.
+-- Nesta entrega a 20261224130100 nao vem (a volta dela e da PR dos historicos), entao e esta
+-- volta a ultima a usar a tabela: ela pode apagar. Se a 130100 vier junto, as voltas rodam em
+-- ordem decrescente (esta antes) e o DROP IF EXISTS daquela volta so nao acha mais nada.
 DO $v$
 BEGIN
   IF to_regclass('public._historico_volta') IS NOT NULL THEN

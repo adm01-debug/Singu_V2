@@ -21,8 +21,15 @@ CREATE POLICY _historico_volta_servico ON public._historico_volta
 REVOKE ALL ON TABLE public._historico_volta FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public._historico_volta TO service_role;
 INSERT INTO public._historico_volta (chave, valor)
-SELECT 'run_custom_report_execute', coalesce(string_agg(DISTINCT quote_ident((g::regrole)::text), ',' ORDER BY quote_ident((g::regrole)::text)), '-')
-  FROM aclexplode(coalesce((SELECT proacl FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure), acldefault('f', (SELECT proowner FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure)))) AS a(g)
+-- So as entradas de EXECUTE (privilegiadof = 'EXECUTE'): aclexplode devolve tambem as linhas de
+-- REFERENCES/TRIGGER/MAINTAIN, e o GRANT da volta virava invalido. E agrega por papel, sem
+-- DISTINCT: com DISTINCT o string_agg sobre a mesma expressao descarta papel que repete nome,
+-- e o registro saia so com o dono ("postgres"), perdendo authenticated e service_role.
+SELECT 'run_custom_report_execute',
+       coalesce(string_agg(quote_ident((grantee::regrole)::text), ',' ORDER BY quote_ident((grantee::regrole)::text)), '-')
+  FROM aclexplode(coalesce((SELECT proacl FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure), acldefault('f', (SELECT proowner FROM pg_proc WHERE oid = 'public.run_custom_report(uuid)'::regprocedure)))) AS a(grantor, grantee, privilege_type, is_grantable)
+ WHERE privilege_type = 'EXECUTE'
+   AND grantee <> 0
  ON CONFLICT (chave) DO NOTHING;
 REVOKE ALL ON FUNCTION public.run_custom_report(p_report_id uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.run_custom_report(p_report_id uuid) TO authenticated;  -- [singu-idem]
