@@ -68,6 +68,20 @@ BEGIN
     leitura := format('historico_append_only_leitura_%s_%s', alvo.tablename, left(md5(alvo.policyname), 8));
     insercao := format('historico_append_only_insercao_%s_%s', alvo.tablename, left(md5(alvo.policyname), 8));
 
+    -- Grava o registro ANTES de criar o par: o segundo par da mesma tabela nasce depois e
+    -- sobrescreveria 'policy_all:<tabela>/<nome original>' com ele mesmo, deixando o primeiro
+    -- par orfao (a volta nao achava a definicao e deixava a policy inserida para tras).
+    -- 'origem' guarda o nome que a policy volta a ter: se ela ja existia com o sufixo do par
+    -- (execucao anterior desta migration), a volta respeita o nome atual.
+    INSERT INTO public._historico_volta (chave, valor)
+    SELECT 'policy_all:' || alvo.tablename || '/' || alvo.policyname,
+           json_build_object('origem',
+             CASE WHEN alvo.policyname = format('historico_append_only_leitura_%s_%s', alvo.tablename, left(md5(alvo.policyname), 8))
+                  THEN replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_')
+                  ELSE alvo.policyname END,
+             'roles', alvo.roles, 'qual', alvo.qual, 'with_check', alvo.with_check)::text
+    ON CONFLICT (chave) DO NOTHING;
+
     EXECUTE format('DROP POLICY %I ON public.%I', alvo.policyname, alvo.tablename);
     EXECUTE format(
       'CREATE POLICY %I ON public.%I FOR SELECT TO %s USING (%s)',

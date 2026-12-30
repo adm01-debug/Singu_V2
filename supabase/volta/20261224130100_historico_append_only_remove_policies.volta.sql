@@ -10,12 +10,17 @@ BEGIN
      WHERE schemaname = 'public' AND policyname LIKE 'historico_append_only_leitura_%'
   LOOP
     SELECT * INTO reg FROM public._historico_volta
-     WHERE chave = 'policy_all:' || alvo.tablename || '/' || replace(alvo.policyname, 'historico_append_only_leitura_', 'app_historico_');
+     -- a chave gravada pela migration e 'policy_all:<tabela>/<nome ORIGINAL da policy>'.
+     -- Se a 20261216234000 ja tinha criado uma policy com esse nome, a criacao da migration
+     -- nao aconteceu e a chave gravada aponta para '<...>_%s' (a que sobrou): aceita as duas.
+     WHERE (chave LIKE 'policy\_all:' || alvo.tablename || '/%'
+         OR chave LIKE 'policy\_all:' || alvo.tablename || '/' || left(replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'), length(alvo.policyname) - length('_leitura') + length('_insercao')) || '%')
+     ORDER BY 1 DESC LIMIT 1;
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
                    replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
                    alvo.tablename);
-    IF reg.valor IS NOT NULL THEN
+    IF coalesce(reg.valor,'') <> '' THEN
       SELECT string_agg(quote_ident(r), ', ') INTO papeis
         FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
       EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
@@ -26,6 +31,10 @@ BEGIN
     END IF;
   END LOOP;
   -- Policies de UPDATE/DELETE retiradas pela migration voltam com o mesmo nome e a mesma regra.
+  IF to_regclass('public._historico_volta') IS NULL THEN
+    RAISE NOTICE 'sem registro de desfazer: a volta das policies de UPDATE/DELETE ja foi feita';
+    RETURN;
+  END IF;
   FOR reg IN
     SELECT split_part(chave, ':', 2) AS alvo, valor
       FROM public._historico_volta WHERE chave LIKE 'policy_drop:%'
