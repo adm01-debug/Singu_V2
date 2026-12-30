@@ -37,8 +37,11 @@ END $$;
 CREATE FUNCTION pg_temp.troca_criador(tab text, de uuid, para uuid, filtro text) RETURNS bigint LANGUAGE plpgsql AS $$
 DECLARE n bigint;
 BEGIN
-  EXECUTE format('UPDATE %s SET created_by = $1 WHERE created_by = $2 AND %s', tab, filtro) USING para, de;
+  -- o gatilho das pontas recusa troca de criador em UPDATE de linha: desliga só ele, na transação do teste
+  EXECUTE 'SET LOCAL session_replication_role = replica';
+  EXECUTE format('UPDATE %s SET created_by = $1 WHERE created_by IS NOT DISTINCT FROM $2 AND %s', tab, filtro) USING para, de;
   GET DIAGNOSTICS n = ROW_COUNT;
+  EXECUTE 'RESET session_replication_role';
   RETURN n;
 END $$;
 -- Executa a instrução no papel informado e devolve o número de linhas afetadas.
