@@ -122,7 +122,6 @@ GRANT EXECUTE ON FUNCTION public.fn_empresa_por_vinculo_do_contato(uuid) TO auth
 -- Só leitura: o vínculo abre a EMPRESA; não edita, não abre contacts de outra pessoa, não encerra vínculo.
 CREATE POLICY companies_vinculo_select ON public.companies FOR SELECT TO authenticated
   USING (public.fn_empresa_por_vinculo_do_contato((SELECT auth.uid())));
-  USING (public.fn_empresa_por_vinculo_do_contato((SELECT auth.uid())));
 
 -- ── B. desfazer a junção reabre os vínculos que a junção encerrou ──
 -- Ao juntar, o vínculo contato↔empresa que viraria repetido é encerrado. Quando a junção é desfeita, a empresa
