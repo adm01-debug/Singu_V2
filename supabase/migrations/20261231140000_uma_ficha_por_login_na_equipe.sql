@@ -32,7 +32,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$function$
+$function$;
 
 DROP TRIGGER IF EXISTS trg_users_uma_ficha_por_login ON public.users;
 CREATE TRIGGER trg_users_uma_ficha_por_login BEFORE INSERT OR UPDATE OF email ON public.users FOR EACH ROW WHEN ((new.email IS NOT NULL)) EXECUTE FUNCTION fn_equipe_uma_ficha_por_login();
