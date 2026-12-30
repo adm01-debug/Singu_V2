@@ -67,12 +67,15 @@ BEGIN
   EXECUTE 'RESET ROLE';
   RETURN r;
 END $$;
+-- O teste roda como transação e não apaga o que criou; o ON CONFLICT deixa rodar duas vezes no mesmo banco sem quebrar.
 INSERT INTO auth.users(id, email, raw_user_meta_data)
 SELECT pg_temp.id(u), u || '@e245.example.invalid', jsonb_build_object('first_name', 'Prova', 'last_name', u)
-  FROM unnest(ARRAY['dono', 'vendedor', 'estranho', 'admin']) u;
+  FROM unnest(ARRAY['dono', 'vendedor', 'estranho', 'admin']) u
+ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.profiles(id, email, is_active) SELECT u.id, u.email, true FROM auth.users u WHERE u.email LIKE '%@e245.example.invalid'
 ON CONFLICT (id) DO UPDATE SET is_active = true;
-INSERT INTO public.users(id, name) VALUES (987655322, 'Prova e245 vendedor'), (987655323, 'Prova e245 estranho');
+INSERT INTO public.users(id, name) VALUES (987655322, 'Prova e245 vendedor'), (987655323, 'Prova e245 estranho')
+ON CONFLICT (id) DO NOTHING;
 UPDATE public.profiles SET bitrix_user_id = 987655322 WHERE id = pg_temp.id('vendedor');
 UPDATE public.profiles SET bitrix_user_id = 987655323 WHERE id = pg_temp.id('estranho');
 INSERT INTO public.user_roles(user_id, role) VALUES (pg_temp.id('vendedor'), 'salesperson'), (pg_temp.id('estranho'), 'salesperson'), (pg_temp.id('admin'), 'admin') ON CONFLICT DO NOTHING;
@@ -80,12 +83,14 @@ INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('principal'), 'E245 Principal', pg_temp.id('dono')),
   (pg_temp.id('segunda'), 'E245 Segunda', pg_temp.id('admin')),
   (pg_temp.id('terceira'), 'E245 Terceira', pg_temp.id('admin')),
-  (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'));
+  (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'))
+ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
 INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
   (pg_temp.id('ct_vend'), pg_temp.id('vendedor'), 'Bea', 'Do vendedor', pg_temp.id('principal')),
   (pg_temp.id('ct_dono'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
-  (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'));
+  (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'))
+ON CONFLICT (id) DO NOTHING;
 
 DO $arq$
 BEGIN
@@ -151,7 +156,9 @@ END;
 $e245$;
 
 -- F. junção e volta
-DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('ct_dono');
+-- O teste não apaga o que cria (cada rodada no mesmo banco deixa histórico), então o cenário é limpo antes: sem vínculo
+-- vivo do contato e com a segunda empresa de volta (rodada anterior pode ter deixado a fusão desfeita).
+DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('ct_dono') OR to_id = pg_temp.id('ct_dono');
 DO $volta$
 DECLARE
   v_arq uuid; v_fica uuid; fus uuid; res jsonb; n integer; v_erro text;
@@ -176,8 +183,25 @@ BEGIN
   res := public.empresa_juntar_duplicada(v_fica, v_arq, 'prova e245');
   fus := (res->>'fusao_id')::uuid;
   IF fus IS NULL THEN RAISE EXCEPTION 'a junção não devolveu fusao_id: %', res; END IF;
-  SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_arq AND ended_at IS NULL;
-  IF n <> 0 THEN RAISE EXCEPTION 'a junção deixou vínculo vivo na empresa arquivada'; END IF;
+  -- A arquivada fica só com o vínculo repetido que a junção não consegue mover (uq_entity_relationships_aberto); ele não
+  -- se perde: entra em retrato_arquivada.vinculos_encerrados e a volta reabre. Os demais vínculos são movidos.
+  SELECT count(*) INTO n FROM public.entity_relationships r
+   WHERE r.to_id = v_arq AND r.ended_at IS NULL
+     AND NOT EXISTS (
+       SELECT 1 FROM public.empresa_fusoes f
+        WHERE f.id = fus
+          AND f.retrato_arquivada->'vinculos_encerrados' @> to_jsonb(r.id));
+  IF n <> 0 THEN
+    RAISE EXCEPTION 'a junção deixou vínculo vivo na empresa arquivada (retrato=%)',
+      (SELECT f.retrato_arquivada->'vinculos_encerrados' FROM public.empresa_fusoes f WHERE f.id = fus);
+  END IF;
+  SELECT count(*) INTO n FROM public.entity_relationships r
+   WHERE r.to_id = v_arq AND r.ended_at IS NULL
+     AND EXISTS (
+       SELECT 1 FROM public.empresa_fusoes f
+        WHERE f.id = fus
+          AND f.retrato_arquivada->'vinculos_encerrados' @> to_jsonb(r.id));
+  IF n <> 1 THEN RAISE EXCEPTION 'a junção não guardou o vínculo repetido da arquivada (% vivos)', n; END IF;
   SELECT count(*) INTO n FROM public.entity_relationships WHERE to_id = v_fica AND from_id = pg_temp.id('ct_dono') AND ended_at IS NULL;
   IF n <> 1 THEN RAISE EXCEPTION 'a junção perdeu o vínculo da que fica'; END IF;
   SELECT jsonb_array_length(f.retrato_arquivada->'vinculos_encerrados') INTO n FROM public.empresa_fusoes f WHERE f.id = fus;
