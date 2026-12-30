@@ -5,10 +5,20 @@
 DO $v$
 DECLARE alvo record; papeis text; reg record;
 BEGIN
+  -- O par que a migration criou sai SEMPRE, mesmo sem registro em _historico_volta: se o
+  -- modelo ja chegou com o par (producao dividida pela 20261216234000 e depois reaplicada),
+  -- nao ha chave gravada e o par ficava para tras — insercao orfa se so a leitura existe.
   FOR alvo IN
-    SELECT tablename, policyname FROM pg_policies
-     WHERE schemaname = 'public' AND policyname LIKE 'historico_append_only_leitura_%'
+    SELECT tablename, policyname, cmd FROM pg_policies
+     WHERE schemaname = 'public'
+       AND (policyname LIKE 'historico\_append\_only\_leitura\_%'
+         OR policyname LIKE 'historico\_append\_only\_insercao\_%')
   LOOP
+    IF alvo.policyname LIKE 'historico\_append\_only\_insercao\_%' THEN
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
+      RAISE NOTICE 'par do historico append-only sai de %: %', alvo.tablename, alvo.policyname;
+      CONTINUE;
+    END IF;
     SELECT * INTO reg FROM public._historico_volta
      -- a chave gravada pela migration e 'policy_all:<tabela>/<nome ORIGINAL da policy>'.
      -- Se a 20261216234000 ja tinha criado uma policy com esse nome, a criacao da migration
@@ -20,7 +30,11 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I',
                    replace(alvo.policyname, 'historico_append_only_leitura_', 'historico_append_only_insercao_'),
                    alvo.tablename);
-    IF coalesce(reg.valor,'') <> '' THEN
+    -- Recria a policy ALL ORIGINAL so quando ela existia antes do primeiro aplicar
+    -- ('origem' guardado = nome dela). Se a migration ja achou a tabela dividida em SELECT+INSERT
+    -- (producao 2026-12, depois da 20261216234000), nao havia ALL nenhuma: o par que sobra e o que
+    -- a migration criou e ele sai sem nada voltar no lugar.
+    IF coalesce(reg.valor,'') <> '' AND (reg.valor::jsonb) ->> 'origem' NOT LIKE 'historico_append_only_leitura_%' THEN
       SELECT string_agg(quote_ident(r), ', ') INTO papeis
         FROM jsonb_array_elements_text((reg.valor::jsonb) -> 'roles') AS r;
       EXECUTE format('CREATE POLICY %I ON public.%I FOR ALL TO %s USING (%s) WITH CHECK (%s)',
