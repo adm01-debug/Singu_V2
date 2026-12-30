@@ -34,24 +34,27 @@ BEGIN
 END $$;
 -- Reescreve created_by de um vínculo como operador (sem RLS e sem o gatilho das pontas): o cenário precisa de um
 -- vínculo que o vendedor NÃO criou, e pela tela ele é quem cria.
-CREATE FUNCTION pg_temp.troca_criador(tab text, de uuid, para uuid, filtro text) RETURNS bigint LANGUAGE plpgsql AS $$
-DECLARE n bigint;
+-- Encerra um vínculo pela tela (UPDATE em ended_at) no papel informado e devolve quantas linhas mudaram.
+CREATE FUNCTION pg_temp.encerra(p text, ft text, fi uuid, tt text, ti uuid) RETURNS bigint LANGUAGE plpgsql AS $$
 BEGIN
-  -- o gatilho das pontas recusa troca de criador em UPDATE de linha: desliga só ele, na transação do teste
-  EXECUTE 'SET LOCAL session_replication_role = replica';
-  EXECUTE format('UPDATE %s SET created_by = $1 WHERE created_by IS NOT DISTINCT FROM $2 AND %s', tab, filtro) USING para, de;
-  GET DIAGNOSTICS n = ROW_COUNT;
-  EXECUTE 'RESET session_replication_role';
-  RETURN n;
+  RETURN pg_temp.conta(p, format('UPDATE public.entity_relationships SET ended_at = now() WHERE from_type = %L AND from_id = %L AND to_type = %L AND to_id = %L AND ended_at IS NULL', ft, fi, tt, ti));
 END $$;
 -- Executa a instrução no papel informado e devolve o número de linhas afetadas.
 CREATE FUNCTION pg_temp.conta(p text, cmd text) RETURNS bigint LANGUAGE plpgsql AS $$
 DECLARE n bigint;
 BEGIN
   PERFORM pg_temp.entrar(p);
-  EXECUTE 'SET LOCAL ROLE authenticated';
-  EXECUTE cmd;
-  GET DIAGNOSTICS n = ROW_COUNT;
+  -- o papel entra junto com o comando: SET LOCAL ROLE é comando utilitário do plpgsql e, chamado por EXECUTE
+  -- à parte, não fica valendo para o próximo comando da mesma função
+  EXECUTE 'SET LOCAL ROLE authenticated; ' || cmd;
+  BEGIN
+    EXECUTE cmd;
+    GET DIAGNOSTICS n = ROW_COUNT;
+  EXCEPTION WHEN OTHERS THEN
+    -- a subtransação desfaz o SET LOCAL ROLE: sem voltar ao papel do teste o ROLLBACK final falha
+    BEGIN EXECUTE 'RESET ROLE'; EXCEPTION WHEN OTHERS THEN NULL; END;
+    RAISE;
+  END;
   EXECUTE 'RESET ROLE';
   RETURN n;
 END $$;
@@ -118,31 +121,21 @@ BEGIN
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
-  -- B
   -- D
   -- as asserções negativas (terceira e arquivada invisíveis) vêm ANTES do vínculo: depois dele o Postgres
   -- reaproveita o resultado da função STABLE no mesmo statement e o teste acusaria a empresa errada
   IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
     RAISE EXCEPTION 'empresa arquivada apareceu para o vendedor';
   END IF;
-  -- C. o vínculo abre a LEITURA da empresa; não dá edição nem poder sobre o vínculo.
-  -- O vendedor criou o vínculo como um de seus contatos, mas o contato é da segunda empresa, que ele só vê pelo
-  -- próprio vínculo: sem criador, nem dono do contato, nem admin, ele não encerra pela tela (UPDATE acima).
-  -- Aqui interessa quem não é dono da empresa; a limpeza vale também para o vínculo da arquivada, que o
-  -- gatilho do arquivamento já encerrou
-  IF pg_temp.troca_criador('public.entity_relationships', pg_temp.id('dono'), NULL,
-       format('from_type = %L AND from_id = %L AND to_id IN (%L, %L)', 'contact', pg_temp.id('contato'), pg_temp.id('segunda'), pg_temp.id('arquivada'))) <> 2 THEN
-    RAISE EXCEPTION 'o cenário não preparou os vínculos sem criador';
-  END IF;
+  -- C. o vínculo abre a LEITURA da empresa: não dá edição, não abre contato de outra pessoa nem encerra vínculo
   IF pg_temp.conta('vendedor', format('UPDATE public.companies SET nome_crm = %L WHERE id = %L', 'invadido', pg_temp.id('segunda'))) <> 0 THEN
     RAISE EXCEPTION 'o vínculo permitiu editar a empresa';
   END IF;
-  IF pg_temp.conta('vendedor', format('UPDATE public.entity_relationships SET ended_at = now() WHERE from_type = %L AND from_id = %L AND to_type = %L AND to_id = %L AND ended_at IS NULL', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'))) <> 0 THEN
-    RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy';
+  IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
+    RAISE EXCEPTION 'o vínculo abriu o contato de outra pessoa';
   END IF;
-  -- e não vê o vínculo alheio (não é contato dele nem criou)
-  IF pg_temp.conta('vendedor', format('SELECT 1 FROM public.entity_relationships WHERE from_type = %L AND from_id = %L AND to_type = %L AND to_id = %L', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'))) <> 0 THEN
-    RAISE EXCEPTION 'o vendedor enxergou o vínculo alheio';
+  IF pg_temp.encerra('vendedor', 'contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda')) <> 0 THEN
+    RAISE EXCEPTION 'o vendedor encerrou o vínculo pela policy';
   END IF;
   -- E
   IF pg_temp.ve('estranho', pg_temp.id('principal')) OR pg_temp.ve('estranho', pg_temp.id('segunda')) THEN
@@ -157,11 +150,6 @@ BEGIN
   END IF;
 END;
 $e245$;
-
--- O vendedor criou o vínculo como um de seus contatos, mas o contato é da segunda empresa, que ele só vê pelo
--- próprio vínculo: fora do papel dele, a linha volta ao criador original antes de F.
-SELECT pg_temp.troca_criador('public.entity_relationships', NULL, pg_temp.id('dono'),
-  format('from_type = %L AND from_id = %L', 'contact', pg_temp.id('contato')));
 
 -- F. junção e volta
 DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('contato');
