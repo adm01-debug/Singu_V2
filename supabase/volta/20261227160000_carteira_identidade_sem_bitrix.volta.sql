@@ -20,7 +20,7 @@ BEGIN
   SELECT p.bitrix_user_id FROM public.profiles p WHERE p.id = auth.uid();
 $function$
   $f$;
-  EXECUTE 'REVOKE ALL ON FUNCTION public.fn_usuario_app_id() FROM PUBLIC, anon, authenticated';
-  GRANT EXECUTE ON FUNCTION public.fn_usuario_app_id() TO service_role;
+  EXECUTE 'REVOKE ALL ON FUNCTION public.fn_usuario_app_id() FROM PUBLIC, anon';
+  GRANT EXECUTE ON FUNCTION public.fn_usuario_app_id() TO authenticated, service_role;
   RAISE NOTICE 'fn_usuario_app_id: corpo anterior devolvido (ficha do Bitrix)';
 END $v$;

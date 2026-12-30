@@ -5,20 +5,35 @@
 DO $v$
 DECLARE alvo record; papeis text; reg record;
 BEGIN
-  -- O par que a migration criou sai SEMPRE, mesmo sem registro em _historico_volta: se o
-  -- modelo ja chegou com o par (producao dividida pela 20261216234000 e depois reaplicada),
-  -- nao ha chave gravada e o par ficava para tras — insercao orfa se so a leitura existe.
+  -- O par que a migration criou sai SEMPRE: se o modelo ja chegou com o par (producao dividida
+  -- pela 20261216234000 e depois reaplicada), nao ha chave gravada e o par ficava para tras.
+  -- Depois, se nao havia registro de onde ele veio, o par volta igual ao do modelo: SELECT/INSERT
+  -- PERMISSIVE so para service_role, USING (true) / WITH CHECK (true) — nada para usuario logado.
   FOR alvo IN
     SELECT tablename, policyname, cmd FROM pg_policies
      WHERE schemaname = 'public'
        AND (policyname LIKE 'historico\_append\_only\_leitura\_%'
          OR policyname LIKE 'historico\_append\_only\_insercao\_%')
   LOOP
-    IF alvo.policyname LIKE 'historico\_append\_only\_insercao\_%' THEN
-      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.policyname, alvo.tablename);
+    IF EXISTS (
+      SELECT 1 FROM public._historico_volta
+       WHERE chave LIKE 'policy\_all:' || alvo.tablename || '/%'
+    ) THEN
       RAISE NOTICE 'par do historico append-only sai de %: %', alvo.tablename, alvo.policyname;
-      CONTINUE;
+    ELSE
+      EXECUTE format(
+        CASE WHEN alvo.policyname LIKE 'historico\_append\_only\_leitura\_%'
+             THEN 'CREATE POLICY %I ON public.%I FOR SELECT TO service_role USING (true)'
+             ELSE 'CREATE POLICY %I ON public.%I FOR INSERT TO service_role WITH CHECK (true)' END,
+        alvo.policyname, alvo.tablename);
+      RAISE NOTICE 'par do historico append-only devolvido como no modelo em %: %', alvo.tablename, alvo.policyname;
     END IF;
+  END LOOP;
+  FOR alvo IN
+    SELECT tablename, policyname FROM pg_policies
+     WHERE schemaname = 'public' AND policyname LIKE 'historico\_append\_only\_leitura\_%'
+  LOOP
     SELECT * INTO reg FROM public._historico_volta
      -- a chave gravada pela migration e 'policy_all:<tabela>/<nome ORIGINAL da policy>'.
      -- Se a 20261216234000 ja tinha criado uma policy com esse nome, a criacao da migration
