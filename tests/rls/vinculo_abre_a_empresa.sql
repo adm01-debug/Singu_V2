@@ -57,6 +57,13 @@ INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALU
   (pg_temp.id('contato'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
   (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'));
 
+DO $arq$
+BEGIN
+  -- arquiva DEPOIS de montar o cenário: arquivar com vínculo aberto faria o gatilho da fusão encerrá-lo
+  UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
+END;
+$arq$;
+
 DO $e245$
 DECLARE n integer;
 BEGIN
@@ -67,9 +74,7 @@ BEGIN
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
-  -- arquivada é arquivada DEPOIS do vínculo: arquivar com vínculo aberto faria o gatilho da fusão encerrá-lo
-  UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
-  -- A
+  -- A (vínculo real primeiro; depois o mesmo predicado da policy rodado como o usuário autenticado)
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
