@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Filter, Inbox, RefreshCw, Search, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import {
   useAtualizarStatusLead, useLeads,
   type LeadLinha, type StatusLead,
 } from '@/hooks/useLeads';
+import { useGestorDeLeads } from '@/hooks/useFilaDeLeads';
 import { LeadCard } from '@/components/leads/LeadCard';
 
 type FiltroStatus = StatusLead | 'todos';
@@ -22,11 +24,15 @@ export default function Leads() {
   const [status, setStatus] = useState<FiltroStatus>('todos');
   const [pagina, setPagina] = useState(0);
   const buscaDebounced = useDebounce(busca, 400);
+  const { gestor, faltaSegundoFator } = useGestorDeLeads();
+  const [params, setParams] = useSearchParams();
+  const fila = gestor && params.get('fila') === '1';
 
   const { leads, total, paginas, carregando, atualizando, erro, recarregar } = useLeads({
     status,
     busca: buscaDebounced,
     pagina,
+    fila,
   });
   const atualizarStatus = useAtualizarStatusLead();
 
@@ -64,7 +70,21 @@ export default function Leads() {
         Leads captados pelas origens do sistema, antes de virarem contato ou negócio.
       </p>
 
+      {faltaSegundoFator && (
+        <p role="status" className="rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm">
+          Para ver os leads de todos e distribuir a fila, <Link to="/seguranca" className="font-medium underline">confirme o segundo fator</Link>.
+        </p>
+      )}
+
       <div className="flex items-center gap-2 flex-wrap">
+        {gestor && (
+          <Button
+            size="sm" className="h-9" variant={fila ? 'default' : 'outline'} aria-pressed={fila}
+            onClick={() => { setParams(fila ? {} : { fila: '1' }, { replace: true }); setPagina(0); }}
+          >
+            Para distribuir
+          </Button>
+        )}
         <div className="relative flex-1 min-w-[220px]">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
           <Input
@@ -107,7 +127,7 @@ export default function Leads() {
             <p className="text-sm">
               {buscaDebounced || status !== 'todos'
                 ? 'Nenhum lead com esse filtro.'
-                : 'Nenhum lead captado até agora.'}
+                : fila ? 'Nenhum lead esperando distribuição.' : 'Nenhum lead captado até agora.'}
             </p>
           </CardContent>
         </Card>
@@ -119,6 +139,7 @@ export default function Leads() {
                 key={lead.id}
                 lead={lead}
                 aoMudarStatus={aoMudarStatus}
+                gestor={gestor}
                 salvando={atualizarStatus.isPending && atualizarStatus.variables?.id === lead.id}
               />
             ))}
