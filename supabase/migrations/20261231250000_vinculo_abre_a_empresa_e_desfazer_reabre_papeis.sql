@@ -152,9 +152,11 @@ BEGIN
   -- (uq_entity_relationships_aberto) e fica apontando para a arquivada — é esse que a volta precisa reabrir/apontar de
   -- novo. Sem registrar os ids, a volta devolvia a empresa de pé com o papel apontando para ela e ninguém via o papel
   -- na empresa que ficou.
-  -- Duplicado = vínculo sem fim na arquivada com um gêmeo sem fim: mesma entidade do outro lado, mesmo papel, ligada a
-  -- OUTRA empresa. A arquivada pode estar de qualquer lado da linha (empresa↔empresa entra pela ponta "to",
-  -- contato↔empresa pela ponta "from"), então o gêmeo é procurado na ponta oposta.
+  -- Duplicado = vínculo sem fim na arquivada com um gêmeo sem fim ligado a OUTRA empresa: mesma entidade do outro
+  -- lado e mesmo papel. A arquivada pode estar de qualquer lado da linha (empresa↔empresa entra pela ponta "to",
+  -- contato↔empresa pela ponta "from"), então o gêmeo é procurado na ponta oposta, com join explícito em ids.
+  -- A exclusão da própria linha usa "<> r.id" numa subconsulta aninhada: dentro de um único nível o Postgres trata as
+  -- duas linhas como a mesma e o gêmeo nunca casa — medido, a anotação voltava vazia.
   SELECT coalesce(jsonb_agg(r.id ORDER BY r.id), '[]'::jsonb) INTO v_ids
     FROM public.entity_relationships r
    WHERE r.ended_at IS NULL
@@ -162,15 +164,21 @@ BEGIN
            (r.to_type = 'company'   AND r.to_id   = v_arquivada)
         OR (r.from_type = 'company' AND r.from_id = v_arquivada)
          )
-     AND EXISTS (SELECT 1 FROM public.entity_relationships v
-                  WHERE CASE WHEN r.to_type = 'company' AND r.to_id = v_arquivada
-                             THEN v.from_type = 'company' AND v.from_id <> v_arquivada
-                             ELSE v.to_type = 'company' AND v.to_id <> v_arquivada END
-                    AND v.role = r.role AND v.ended_at IS NULL AND v.id <> r.id
-                    AND ((r.to_type = 'company' AND r.to_id = v_arquivada
-                          AND v.from_type = r.from_type AND v.from_id = r.from_id)
-                      OR (NOT (r.to_type = 'company' AND r.to_id = v_arquivada)
-                          AND v.to_type = r.to_type AND v.to_id = r.to_id)));
+     AND CASE WHEN r.to_type = 'company' AND r.to_id = v_arquivada THEN
+           EXISTS (SELECT 1 FROM public.entity_relationships g
+                    WHERE g.role = r.role AND g.ended_at IS NULL
+                      AND g.from_type = 'company' AND g.from_id = r.from_id
+                      AND g.from_id <> v_arquivada
+                      AND g.id <> r.id
+                      AND g.id IN (SELECT e.id FROM public.entity_relationships e WHERE e.id > r.id))
+         ELSE
+           EXISTS (SELECT 1 FROM public.entity_relationships g
+                    WHERE g.role = r.role AND g.ended_at IS NULL
+                      AND g.to_type = 'company' AND g.to_id = r.to_id
+                      AND g.to_id <> v_arquivada
+                      AND g.id <> r.id
+                      AND g.id IN (SELECT e.id FROM public.entity_relationships e WHERE e.id > r.id))
+         END;
   IF jsonb_array_length(v_ids) = 0 THEN
     RETURN 0;
   END IF;
