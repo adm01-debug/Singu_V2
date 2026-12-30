@@ -256,3 +256,18 @@ BEGIN
 END;
 $function$;
 DROP FUNCTION IF EXISTS public.multiplix_destino(uuid, uuid, boolean);
+
+-- A 20270101110000 nao cria estrutura propria: ela so refaz funcoes que LEEM
+-- public.contato_nao_contatar. Esse par (tabela + fn_contato_nao_contatar) veio junto nesta
+-- parte 1, na 20261231223000, e e o que a volta precisa devolver ao original.
+-- A tabela so sai VAZIA: com linha, para com erro e nada se apaga; a funcao sai sempre.
+DO $v$
+BEGIN
+  IF to_regclass('public.contato_nao_contatar') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.contato_nao_contatar) THEN
+      RAISE EXCEPTION 'desfazer recusado: public.contato_nao_contatar tem dado (nada se apaga)';
+    END IF;
+    DROP TABLE public.contato_nao_contatar;
+  END IF;
+END $v$;
+DROP FUNCTION IF EXISTS public.fn_contato_nao_contatar(uuid);
