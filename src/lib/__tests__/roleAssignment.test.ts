@@ -83,6 +83,12 @@ describe('describeRoleError', () => {
     expect(describeRoleError({ code: '42501' })).toContain('apenas administradores');
   });
 
+  it('explica o segundo fator quando a recusa vem da guarda de papel', () => {
+    expect(
+      describeRoleError({ code: '42501', message: 'Para dar, mudar ou tirar papel e permissao, confirme o segundo fator' }),
+    ).toContain('segundo fator');
+  });
+
   it('usa a mensagem do erro quando o codigo e desconhecido', () => {
     expect(describeRoleError({ code: 'XX000', message: 'boom' })).toBe('Falha ao salvar: boom');
     expect(describeRoleError(null)).toBe('Falha ao salvar o papel.');
