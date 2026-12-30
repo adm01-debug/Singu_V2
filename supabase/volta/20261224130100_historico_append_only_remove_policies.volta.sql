@@ -52,7 +52,14 @@ END $v$;
 DO $v$
 BEGIN
   IF to_regclass('public._historico_volta') IS NOT NULL THEN
-    IF EXISTS (SELECT 1 FROM public._historico_volta) THEN
+    -- A tabela guarda SO o registro das policies (chave 'policy_all:%' / 'policy_drop:%') e de
+    -- quem executava run_custom_report. Linha de outro tipo e dado de negocio: ai para, nada se apaga.
+    IF EXISTS (
+      SELECT 1 FROM public._historico_volta
+       WHERE chave NOT LIKE 'policy\_all:%'
+         AND chave NOT LIKE 'policy\_drop:%'
+         AND chave <> 'run_custom_report_execute'
+    ) THEN
       RAISE EXCEPTION 'desfazer recusado: public._historico_volta tem dado (nada se apaga)';
     END IF;
     DROP TABLE public._historico_volta;
