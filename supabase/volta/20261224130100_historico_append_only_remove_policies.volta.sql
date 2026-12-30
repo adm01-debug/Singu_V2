@@ -65,3 +65,22 @@ BEGIN
     DROP TABLE public._historico_volta;
   END IF;
 END $v$;
+
+-- A 20261224130100 cria o registro em public._historico_volta. Quando esta volta roda sozinha
+-- (sem a #1154 junto), a tabela existe e fica para tras: sai aqui apos as policies voltarem.
+-- So sai VAZIA de dado de negocio: linha que nao seja registro (policy_*) nem a marca do
+-- run_custom_report faz parar com erro. Se a 20261224210000 ja tiver gravado a marca, a
+-- tabela fica (ela ainda e necessaria) — e a #1154 que a remove depois de usar.
+-- A tabela NAO sai aqui: a volta da 20261224130500 (que vem depois, na ordem) ainda precisa da
+-- linha 'run_custom_report_execute' para devolver o EXECUTE, e e ela a dona da remocao. Dona-la
+-- aqui fazia o EXECUTE de authenticated nao voltar (a marca sumia junto).
+DO $v$
+BEGIN
+  IF to_regclass('public._historico_volta') IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public._historico_volta
+     WHERE chave NOT LIKE 'policy\_all:%' AND chave NOT LIKE 'policy\_drop:%'
+       AND chave <> 'run_custom_report_execute'
+  ) THEN
+    RAISE EXCEPTION 'desfazer recusado: public._historico_volta tem dado (nada se apaga)';
+  END IF;
+END $v$;
