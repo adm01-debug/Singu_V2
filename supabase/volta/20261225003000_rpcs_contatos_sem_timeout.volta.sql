@@ -43,7 +43,7 @@ BEGIN
   ORDER BY d.grp, c.ct_full_name
   LIMIT p_limit;
 END;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.get_birthday_contacts(p_days_ahead integer DEFAULT 30)
@@ -69,7 +69,7 @@ BEGIN
            EXTRACT(DAY FROM ct.birthday)
   LIMIT 50;
 END;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.get_overdue_tasks(p_user_id uuid DEFAULT NULL::uuid, p_limit integer DEFAULT 50)
@@ -116,7 +116,7 @@ BEGIN
   ORDER BY days_overdue DESC
   LIMIT p_limit;
 END;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.fn_usuario_app_id()
@@ -126,7 +126,7 @@ CREATE OR REPLACE FUNCTION public.fn_usuario_app_id()
  SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
   SELECT p.bitrix_user_id FROM public.profiles p WHERE p.id = auth.uid();
-$function$
+$function$;
 
 
 DROP INDEX IF EXISTS public.idx_contact_emails_lower_email;
