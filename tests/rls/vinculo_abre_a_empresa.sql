@@ -51,9 +51,10 @@ INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('principal'), 'E245 Principal', pg_temp.id('dono')),
   (pg_temp.id('segunda'), 'E245 Segunda', pg_temp.id('admin')),
   (pg_temp.id('terceira'), 'E245 Terceira', pg_temp.id('admin')),
+  (pg_temp.id('terceira2'), 'E245 Fora da Carteira', pg_temp.id('admin')),
   (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'));
 UPDATE public.companies SET deleted_at = now() WHERE id = pg_temp.id('arquivada');
-INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('segunda'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
 INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
   (pg_temp.id('contato'), pg_temp.id('dono'), 'Bia', 'Prova', pg_temp.id('principal')),
   (pg_temp.id('alheio'), pg_temp.id('dono'), 'Carla', 'Alheia', pg_temp.id('segunda'));
@@ -66,13 +67,13 @@ BEGIN
     RAISE EXCEPTION 'o vendedor já enxergava a segunda empresa antes do vínculo';
   END IF;
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
-    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'contato', pg_temp.id('dono')),
-    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'contato', pg_temp.id('dono'));
+    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
+    ('contact', pg_temp.id('contato'), 'company', pg_temp.id('arquivada'), 'employee_of', pg_temp.id('dono'));
   -- A
   IF NOT pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'contato ligado não encontrou a empresa pela policy companies_vinculo_select';
   END IF;
-  IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
+  IF pg_temp.ve('vendedor', pg_temp.id('terceira2')) THEN
     RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
   END IF;
   -- B
@@ -115,8 +116,8 @@ DECLARE
 BEGIN
   v_arq := pg_temp.id('segunda'); v_fica := pg_temp.id('principal');
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
-    ('contact', pg_temp.id('contato'), 'company', v_arq, 'contato', pg_temp.id('dono')),
-    ('contact', pg_temp.id('contato'), 'company', v_fica, 'contato', pg_temp.id('dono'));
+    ('contact', pg_temp.id('contato'), 'company', v_arq, 'employee_of', pg_temp.id('dono')),
+    ('contact', pg_temp.id('contato'), 'company', v_fica, 'employee_of', pg_temp.id('dono'));
   SELECT count(DISTINCT r.id) INTO n FROM public.entity_relationships r
    WHERE r.from_id = pg_temp.id('contato') AND r.to_id IN (v_arq, v_fica) AND r.ended_at IS NULL;
   IF n <> 2 THEN RAISE EXCEPTION 'montagem da junção falhou (% vínculos vivos)', n; END IF;
