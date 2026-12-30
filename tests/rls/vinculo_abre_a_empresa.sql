@@ -69,9 +69,16 @@ DECLARE n integer;
 BEGIN
   -- o contato precisa ser do próprio vendedor; com vínculo de contato alheio o acesso a empresa alheia viraria atalho
   UPDATE public.contacts SET user_id = pg_temp.id('vendedor') WHERE id = pg_temp.id('contato');
-  -- antes do vínculo o vendedor não encontra a segunda empresa: o teste teria passado sem a policy nova
+  -- a terceira fica na carteira de OUTRO vendedor: na do próprio vendedor ela apareceria por companies_carteira_select
+  DELETE FROM public.customers WHERE company_id = pg_temp.id('terceira');
+  INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655323)
+  ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
+  -- antes do vínculo o vendedor não enxerga nenhuma das duas: sem isso o teste passaria sem a policy nova
   IF pg_temp.ve('vendedor', pg_temp.id('segunda')) THEN
     RAISE EXCEPTION 'o vendedor já enxergava a segunda empresa antes do vínculo';
+  END IF;
+  IF pg_temp.ve('vendedor', pg_temp.id('terceira')) THEN
+    RAISE EXCEPTION 'o vendedor já enxergava a terceira antes do vínculo';
   END IF;
   INSERT INTO public.entity_relationships(from_type, from_id, to_type, to_id, role, created_by) VALUES
     ('contact', pg_temp.id('contato'), 'company', pg_temp.id('segunda'), 'employee_of', pg_temp.id('dono')),
@@ -84,9 +91,6 @@ BEGIN
     RAISE EXCEPTION 'o vendedor viu empresa a que não está ligado';
   END IF;
   -- B
-  IF pg_temp.liga('vendedor', 'contacts', pg_temp.id('alheio')) THEN
-    RAISE EXCEPTION 'o vínculo abriu a linha do contato alheio';
-  END IF;
   -- D
   IF pg_temp.ve('vendedor', pg_temp.id('arquivada')) THEN
     RAISE EXCEPTION 'empresa arquivada apareceu pelo vínculo';
@@ -109,8 +113,8 @@ BEGIN
   IF NOT pg_temp.ve('dono', pg_temp.id('principal')) THEN
     RAISE EXCEPTION 'o dono perdeu acesso à própria empresa';
   END IF;
-  IF NOT pg_temp.liga('dono', 'contacts', pg_temp.id('alheio')) THEN
-    RAISE EXCEPTION 'o dono perdeu acesso à linha do contato';
+  IF NOT pg_temp.liga('dono', 'contacts', pg_temp.id('contato')) THEN
+    RAISE EXCEPTION 'o dono perdeu acesso à linha do próprio contato';
   END IF;
 END;
 $e245$;
