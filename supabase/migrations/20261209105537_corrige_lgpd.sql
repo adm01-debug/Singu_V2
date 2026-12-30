@@ -1,8 +1,8 @@
--- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide) e nao existia em nenhum arquivo do repositorio.
--- O conteudo abaixo foi copiado do proprio registro do banco, para que reconstruir o banco do zero chegue ao mesmo estado.
+-- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide)
+-- e nao existia em nenhum arquivo do repositorio. O conteudo foi copiado do registro do banco.
 -- Aplicar num banco novo reproduz o que a producao ja tem; nao muda a producao.
 
-{"CREATE OR REPLACE FUNCTION public.export_customer_data_lgpd(p_company_id uuid)
+CREATE OR REPLACE FUNCTION public.export_customer_data_lgpd(p_company_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path TO 'public'
@@ -96,4 +96,4 @@ $function$;
 REVOKE EXECUTE ON FUNCTION public.export_customer_data_lgpd(uuid) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.anonymize_customer_data_lgpd(uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.export_customer_data_lgpd(uuid) TO service_role;
-GRANT EXECUTE ON FUNCTION public.anonymize_customer_data_lgpd(uuid, text) TO service_role;"}
+GRANT EXECUTE ON FUNCTION public.anonymize_customer_data_lgpd(uuid, text) TO service_role;

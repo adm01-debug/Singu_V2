@@ -34,5 +34,7 @@ BEGIN
 END;
 $function$
 
+DROP TRIGGER IF EXISTS trg_users_uma_ficha_por_login ON BEFORE INSERT OR UPDATE OF email ON public.users FOR EACH ROW WHEN ((new.email IS NOT NULL)) ;
 CREATE TRIGGER trg_users_uma_ficha_por_login BEFORE INSERT OR UPDATE OF email ON public.users FOR EACH ROW WHEN ((new.email IS NOT NULL)) EXECUTE FUNCTION fn_equipe_uma_ficha_por_login();
+DROP TRIGGER IF EXISTS trg_profiles_uma_ficha_por_login ON BEFORE INSERT OR UPDATE OF bitrix_user_id ON public.profiles FOR EACH ROW WHEN ((new.bitrix_user_id IS NOT NULL)) ;
 CREATE TRIGGER trg_profiles_uma_ficha_por_login BEFORE INSERT OR UPDATE OF bitrix_user_id ON public.profiles FOR EACH ROW WHEN ((new.bitrix_user_id IS NOT NULL)) EXECUTE FUNCTION fn_equipe_uma_ficha_por_login();

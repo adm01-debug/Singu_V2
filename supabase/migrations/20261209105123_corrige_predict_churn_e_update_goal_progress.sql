@@ -1,8 +1,8 @@
--- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide) e nao existia em nenhum arquivo do repositorio.
--- O conteudo abaixo foi copiado do proprio registro do banco, para que reconstruir o banco do zero chegue ao mesmo estado.
+-- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide)
+-- e nao existia em nenhum arquivo do repositorio. O conteudo foi copiado do registro do banco.
 -- Aplicar num banco novo reproduz o que a producao ja tem; nao muda a producao.
 
-{"SET LOCAL lock_timeout = '5s';
+SET LOCAL lock_timeout = '5s';
 
 CREATE OR REPLACE FUNCTION public.assert_user_goal_access(p_goal_id uuid)
 RETURNS void
@@ -134,4 +134,4 @@ END;
 $function$;
 
 REVOKE ALL ON FUNCTION public.predict_churn(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.predict_churn(uuid) TO authenticated, service_role;"}
+GRANT EXECUTE ON FUNCTION public.predict_churn(uuid) TO authenticated, service_role;

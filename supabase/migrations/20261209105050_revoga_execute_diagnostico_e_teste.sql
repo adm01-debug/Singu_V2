@@ -1,8 +1,8 @@
--- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide) e nao existia em nenhum arquivo do repositorio.
--- O conteudo abaixo foi copiado do proprio registro do banco, para que reconstruir o banco do zero chegue ao mesmo estado.
+-- REGISTRO, NAO MIGRATION NOVA: esta versao ja esta aplicada em producao (pgxfvjmuubtbowutlide)
+-- e nao existia em nenhum arquivo do repositorio. O conteudo foi copiado do registro do banco.
 -- Aplicar num banco novo reproduz o que a producao ja tem; nao muda a producao.
 
-{"SET LOCAL lock_timeout = '5s';
+SET LOCAL lock_timeout = '5s';
 
 DO $$
 DECLARE
@@ -14,8 +14,8 @@ BEGIN
     FROM pg_proc p
     WHERE p.pronamespace = 'public'::regnamespace
       AND (
-        p.proname LIKE 'plpgsql\\_check%'
-        OR p.proname LIKE 'plpgsql\\_profiler%'
+        p.proname LIKE 'plpgsql\_check%'
+        OR p.proname LIKE 'plpgsql\_profiler%'
         OR p.proname IN ('seed_test_data', 'coop003_exec')
       )
       AND (
@@ -29,4 +29,4 @@ BEGIN
     RAISE NOTICE 'revogada: %', r.assinatura;
   END LOOP;
   RAISE NOTICE 'funcoes de diagnostico/teste revogadas: %', v_total;
-END $$;"}
+END $$;
