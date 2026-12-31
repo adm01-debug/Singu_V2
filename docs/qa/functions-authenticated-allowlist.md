@@ -35,6 +35,7 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `fn_carteira_minhas_empresas()` | Helper de RLS: ids das empresas da carteira do próprio chamador (regra de 06/12/2026) |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
 | `fn_empresa_reprovada_ic(uuid)` / `fn_contato_de_empresa_reprovada_ic(uuid)` | Helpers de RLS (`20261206231000`): só sim/não se a empresa (ou a do contato) está reprovada pela IC |
+| `carteira_sem_dono_resumo()` | Contadores da tela de empresas sem dono (`20261221140000`, A4-002): somente leitura; exige `has_role(auth.uid(), 'admin')` no corpo; `search_path` = `public, pg_catalog`; `EXECUTE` so para `authenticated` e `service_role` (sem `anon`) |
 
 ### Telas da carteira — atualização de 2026-12-06
 
