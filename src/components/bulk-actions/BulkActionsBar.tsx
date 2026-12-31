@@ -88,7 +88,7 @@ export function BulkActionsBar({
 
   const handleDelete = async () => {
     if (!onDelete) return;
-    
+
     setIsProcessing(true);
     try {
       await onDelete(selectedIds);
@@ -104,7 +104,7 @@ export function BulkActionsBar({
 
   const handleUpdateStage = async (stage: string) => {
     if (!onUpdateStage) return;
-    
+
     setIsProcessing(true);
     try {
       await onUpdateStage(selectedIds, stage);
@@ -118,7 +118,7 @@ export function BulkActionsBar({
 
   const handleAddTag = async (tag: string) => {
     if (!onAddTag) return;
-    
+
     setIsProcessing(true);
     try {
       await onAddTag(selectedIds, tag);
@@ -132,7 +132,7 @@ export function BulkActionsBar({
 
   const handleExport = async () => {
     if (!onExport) return;
-    
+
     setIsProcessing(true);
     try {
       await onExport(selectedIds);
@@ -146,7 +146,7 @@ export function BulkActionsBar({
 
   const handleToggleFavorite = async () => {
     if (!onToggleFavorite) return;
-    
+
     setIsProcessing(true);
     try {
       await onToggleFavorite(selectedIds);
@@ -207,7 +207,7 @@ export function BulkActionsBar({
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="center">
                       {commonTags.map(tag => (
-                        <DropdownMenuItem 
+                        <DropdownMenuItem
                           key={tag}
                           onClick={() => handleAddTag(tag)}
                         >
@@ -230,7 +230,7 @@ export function BulkActionsBar({
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="center" className="max-h-[300px] overflow-y-auto">
                       {relationshipStages.map(stage => (
-                        <DropdownMenuItem 
+                        <DropdownMenuItem
                           key={stage.value}
                           onClick={() => handleUpdateStage(stage.value)}
                         >
@@ -241,8 +241,8 @@ export function BulkActionsBar({
                   </DropdownMenu>
                 )}
                 {onToggleFavorite && (
-                  <Button 
-                    variant="ghost" 
+                  <Button
+                    variant="ghost"
                     size="sm"
                     onClick={handleToggleFavorite}
                     disabled={isProcessing}
@@ -254,8 +254,8 @@ export function BulkActionsBar({
 
                 {/* Send Email */}
                 {onSendEmail && (
-                  <Button 
-                    variant="ghost" 
+                  <Button
+                    variant="ghost"
                     size="sm"
                     onClick={() => onSendEmail(selectedIds)}
                     disabled={isProcessing}
@@ -267,8 +267,8 @@ export function BulkActionsBar({
 
                 {/* Export - Admin only */}
                 {isAdmin && onExport && (
-                  <Button 
-                    variant="ghost" 
+                  <Button
+                    variant="ghost"
                     size="sm"
                     onClick={handleExport}
                     disabled={isProcessing}
@@ -280,8 +280,8 @@ export function BulkActionsBar({
 
                 {/* Delete */}
                 {onDelete && (
-                  <Button 
-                    variant="ghost" 
+                  <Button
+                    variant="ghost"
                     size="sm"
                     onClick={() => setShowDeleteConfirm(true)}
                     disabled={isProcessing}
@@ -322,7 +322,7 @@ export function BulkActionsBar({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isProcessing}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction 
+            <AlertDialogAction
               onClick={handleDelete}
               disabled={isProcessing}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

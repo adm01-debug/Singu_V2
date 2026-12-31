@@ -1,10 +1,10 @@
 import { Fragment } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Gauge, 
-  TrendingUp, 
-  TrendingDown, 
-  Clock, 
+import {
+  Gauge,
+  TrendingUp,
+  TrendingDown,
+  Clock,
   AlertTriangle,
   Zap,
   Target,
@@ -177,13 +177,13 @@ export function DealVelocityPanel({ compact = false }: DealVelocityPanelProps) {
                     </span>
                     {getTrendIcon(stage.trend)}
                   </div>
-                  
+
                   <div className="flex-1 flex items-center gap-2">
-                    <Progress 
-                      value={stage.benchmark > 0 
+                    <Progress
+                      value={stage.benchmark > 0
                         ? Math.min(100, (stage.averageDays / stage.benchmark) * 50)
                         : 0
-                      } 
+                      }
                       className="h-2"
                     />
                     <div className={cn(
@@ -193,7 +193,7 @@ export function DealVelocityPanel({ compact = false }: DealVelocityPanelProps) {
                       {stage.averageDays}d
                     </div>
                   </div>
-                  
+
                   <Badge variant="outline" className="text-xs w-20 justify-center">
                     {stage.contactCount} contatos
                   </Badge>
@@ -222,7 +222,7 @@ export function DealVelocityPanel({ compact = false }: DealVelocityPanelProps) {
                       "flex flex-col items-center p-3 rounded-lg min-w-[100px]",
                       stage.stage === metrics.bottleneckStage && "bg-destructive/10",
                       stage.stage === metrics.fastestStage && "bg-success/10",
-                      stage.stage !== metrics.bottleneckStage && 
+                      stage.stage !== metrics.bottleneckStage &&
                       stage.stage !== metrics.fastestStage && "bg-secondary/30"
                     )}
                   >
@@ -257,10 +257,10 @@ export function DealVelocityPanel({ compact = false }: DealVelocityPanelProps) {
             <div className="flex items-end justify-between gap-2 h-20">
               {metrics.monthlyTrend.map((month, index) => {
                 const maxVelocity = Math.max(...metrics.monthlyTrend.map(m => m.velocity));
-                const height = maxVelocity > 0 
-                  ? (month.velocity / maxVelocity) * 100 
+                const height = maxVelocity > 0
+                  ? (month.velocity / maxVelocity) * 100
                   : 0;
-                
+
                 return (
                   <motion.div
                     key={month.month}
@@ -269,7 +269,7 @@ export function DealVelocityPanel({ compact = false }: DealVelocityPanelProps) {
                     transition={{ delay: index * 0.1, duration: 0.5 }}
                     className="flex-1 flex flex-col items-center"
                   >
-                    <div 
+                    <div
                       className={cn(
                         "w-full rounded-t",
                         month.velocity > 0 ? "bg-primary" : "bg-muted"
