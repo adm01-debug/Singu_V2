@@ -79,6 +79,22 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.fila_revisao_guarda() FROM PUBLIC, anon, authenticated;
 
+-- Só libera a troca de quem já travou a linha por SELECT FOR UPDATE (public.fila_revisao_travar): a coluna é escrita
+-- no mesmo comando da decisão, e o estado gravado aqui é o que a transação concorrente lê ao tentar escrever.
+CREATE OR REPLACE FUNCTION public.fila_revisao_guarda_trava() RETURNS trigger
+  LANGUAGE plpgsql SET search_path TO '' AS $function$
+BEGIN
+  IF OLD.status = 'pendente' AND NEW.status <> 'pendente' AND NEW.travada THEN
+    NEW.travada := false;
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION 'Caso % só muda por public.revisao_decidir, que trava a linha antes de decidir.', OLD.id
+    USING ERRCODE = 'insufficient_privilege';
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.fila_revisao_guarda_trava() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS trg_fila_revisao_guarda_linha ON public.fila_revisao;
 CREATE TRIGGER trg_fila_revisao_guarda_linha
   BEFORE UPDATE OR DELETE ON public.fila_revisao
@@ -87,6 +103,15 @@ DROP TRIGGER IF EXISTS trg_fila_revisao_sem_truncate ON public.fila_revisao;
 CREATE TRIGGER trg_fila_revisao_sem_truncate
   BEFORE TRUNCATE ON public.fila_revisao
   FOR EACH STATEMENT EXECUTE FUNCTION public.fila_revisao_guarda();
+
+-- A trava acima só vê a linha depois da troca, então não impede a segunda transação de escrever por cima do caso que
+-- já foi decidido (ela não vê a decisão da primeira, que ainda não fez commit). Quem lê a fila para decidir trava a
+-- linha antes; a coluna abaixo guarda essa trava e a linha não aceita troca que não a tenha pedido.
+ALTER TABLE public.fila_revisao ADD COLUMN IF NOT EXISTS travada boolean NOT NULL DEFAULT false;
+DROP TRIGGER IF EXISTS trg_fila_revisao_travada ON public.fila_revisao;
+CREATE TRIGGER trg_fila_revisao_travada
+  BEFORE UPDATE ON public.fila_revisao
+  FOR EACH ROW WHEN (NOT OLD.travada) EXECUTE FUNCTION public.fila_revisao_guarda_trava();
 
 -- Acesso: usuário só lê (policy por papel); a carga entra por service_role; decidir só pela RPC.
 ALTER TABLE public.fila_revisao ENABLE ROW LEVEL SECURITY;
@@ -197,7 +222,7 @@ BEGIN
   END IF;
 
   UPDATE public.fila_revisao
-     SET status = v_decisao, decidido_por = v_uid, decidido_em = now(), motivo = v_motivo
+     SET status = v_decisao, decidido_por = v_uid, decidido_em = now(), motivo = v_motivo, travada = true
    WHERE public.fila_revisao.id = p_id;
 
   RETURN jsonb_build_object('status', 'success', 'decisao', v_decisao);

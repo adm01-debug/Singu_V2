@@ -81,6 +81,13 @@ CREATE TABLE IF NOT EXISTS storage.objects (
   last_accessed_at timestamptz
 );
 
+-- O storage-api instala a troca crua na tabela: sem regra de fila, o Storage concede os privilegios direto e a
+-- regra de pasta (RLS) e o unico portao. A base de ensaio precisa disto, senao o 42501 vem do GRANT e nao da regra.
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.buckets TO anon, authenticated, service_role;
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY;
+
 -- realtime (created by realtime server)
 CREATE TABLE IF NOT EXISTS realtime.messages (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), topic text, extension text, payload jsonb,

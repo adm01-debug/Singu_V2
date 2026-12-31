@@ -41,6 +41,20 @@ UPDATE zapp_history.admin_grants g
 DROP POLICY IF EXISTS logos_authenticated_insert ON storage.objects;
 DROP POLICY IF EXISTS logos_authenticated_update ON storage.objects;
 
+-- A regra de pasta pergunta o papel por public.fn_chave_pix_tem_papel; ela é SECURITY DEFINER porque public.user_roles
+-- é fechada para leitura direta (em produção só service_role e a hibernação "dormant" existem). Sem definer, a regra
+-- via lista de papéis vazia e recusava o envio legítimo.
+CREATE OR REPLACE FUNCTION public.fn_chave_pix_tem_papel(p_papeis text[])
+ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
+AS $function$
+  SELECT EXISTS (
+    SELECT 1 FROM public.user_roles ur
+     WHERE ur.user_id = auth.uid() AND ur.role::text = ANY (p_papeis)
+  );
+$function$;
+REVOKE ALL ON FUNCTION public.fn_chave_pix_tem_papel(text[]) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.fn_chave_pix_tem_papel(text[]) TO authenticated, service_role;
+
 RESET lock_timeout;
 
 -- DOWN MIGRATION (manual):
