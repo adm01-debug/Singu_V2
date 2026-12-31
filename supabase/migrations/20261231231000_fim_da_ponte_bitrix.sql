@@ -270,10 +270,16 @@ BEGIN
     RAISE EXCEPTION 'carteira_gerar_alertas nao existe; a migration base nao foi aplicada';
   END IF;
   v_antes := v_def;
-  v_def := replace(v_def, 'JOIN public.profiles pr ON pr.bitrix_user_id = n.vendedor_id',
-                           'JOIN public.users pr ON pr.id = n.vendedor_id');
+  v_def := replace(v_def,
+                   'JOIN public.profiles pr ON pr.bitrix_user_id = n.vendedor_id',
+                   'JOIN public.profiles pr ON pr.equipe_user_id = n.vendedor_id');
   IF v_def = v_antes THEN
-    RAISE EXCEPTION 'carteira_gerar_alertas sem o JOIN esperado: revise antes de aplicar';
+    -- idempotencia: ja foi trocado numa execucao anterior deste arquivo.
+    IF v_def LIKE '%pr.equipe_user_id = n.vendedor_id%' THEN
+      RAISE NOTICE 'carteira_gerar_alertas ja fala pela ponte propria';
+    ELSE
+      RAISE EXCEPTION 'carteira_gerar_alertas sem o JOIN esperado: revise antes de aplicar';
+    END IF;
   END IF;
   EXECUTE v_def;
 END $patch$;
@@ -290,11 +296,17 @@ BEGIN
     RAISE EXCEPTION 'generate_auto_alerts nao existe; a migration base nao foi aplicada';
   END IF;
   v_antes := v_def;
-  -- profiles.id E o uuid do login e a ficha de equipe fica em users.id; o alerta
-  -- vai para o login do dono da carteira (customers.vendedor_id), igual antes.
-  v_def := replace(v_def, 'p.' || 'bitrix_user_id', 'p.' || 'equipe_user_id');
+  -- O alerta vai para o login do dono da carteira: o vendedor fica em
+  -- customers.vendedor_id (= users.id) e a ponte propria guarda esse mesmo id em
+  -- profiles.equipe_user_id. Le o alias que a funcao ja usa (`p` ou `profiles`).
+  v_def := replace(v_def, 'bitrix_user_id', 'equipe_user_id');
   IF v_def = v_antes THEN
-    RAISE EXCEPTION 'generate_auto_alerts sem leitura de bitrix_user_id: revise antes de aplicar';
+    -- idempotencia: ja foi trocado numa execucao anterior deste arquivo.
+    IF v_def LIKE '%equipe_user_id = cu.vendedor_id%' THEN
+      RAISE NOTICE 'generate_auto_alerts ja fala pela ponte propria';
+    ELSE
+      RAISE EXCEPTION 'generate_auto_alerts sem leitura de bitrix_user_id: revise antes de aplicar';
+    END IF;
   END IF;
   EXECUTE v_def;
 END $patch$;
