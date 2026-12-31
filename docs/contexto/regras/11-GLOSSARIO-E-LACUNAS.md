@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3cffe04b6` · branch `main` · 2026-12-26 20:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44bbb6687e` · branch `main` · 2026-12-31 12:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -24,7 +24,10 @@
 | `access_blocked_log` | SINGU: Log append-only de bloqueios de acesso (brute force, IP, geo, device). Base para dashboards de segurança. | 16 colunas | migration |
 | `access_denied_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `access_security_settings` | SINGU: Config de segurança por usuário (MFA, IP whitelist, device trust, password policy, brute force thresholds). | 19 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `active_power_ups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -113,6 +116,7 @@
 | `company_phones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `company_regime_tributario` | Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real,  | 12 colunas | migration |
 | `company_rfm_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `company_roles` | Papéis da empresa por período. Uma empresa pode ter vários abertos ao mesmo tempo. Encerrar grava encerrado_em; não se apaga. | 9 colunas | migration |
 | `company_social_media` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `company_stakeholder_map` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `company_territories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
@@ -148,7 +152,7 @@
 | `contact_notes` | ZAPP WEB: Notas rápidas de contato. Criadas pelo painel Contact 360° durante atendimento. FK contacts(id). | 9 colunas | migration |
 | `contact_objection_scripts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_personality` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
-| `contact_phones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `contact_phones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `contact_predictive_roadmap` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `contact_preferences_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -164,6 +168,8 @@
 | `contact_trigger_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `contact_values` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 41 colunas | migration |
+| `contato_nao_contatar` | Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga. | 9 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `conversation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `conversation_topics_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `conversational_search_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -248,6 +254,7 @@
 | `emotional_anchors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `emotional_states_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `emotional_trend_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `empresa_fusoes` | Junção de cadastros repetidos: quem ficou, quem foi arquivada, retrato das duas antes, o que mudou de lugar (tabela, coluna, chave, ids), os papéis que a junção abriu na que fica e o que não pôde mudar. | 18 colunas | migration |
 | `entity_change_logs` | Histórico de alterações por entidade (log_entity_change / get_entity_history / compare_entity_versions). Append-only; escrita só service_role; leitura só admin. user_id sem FK de propósito. | 9 colunas | migration |
 | `entity_relationships` | Relacionamentos polimórficos entre Empresa/Pessoa com papel (comprador, gerente, proprietário, ...). | 14 colunas | migration |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -256,8 +263,9 @@
 | `error_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `estados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evolution_webhook_dlq` | EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente. | 17 colunas | migration |
 | `external_data_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `favorite_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
@@ -299,15 +307,7 @@
 | `interaction_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `interactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `interactions_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `inventory_levels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `ip_whitelist` | SINGU: IPs/CIDRs permitidos por usuário. Usado se access_security_settings.ip_whitelist_enabled=true. | 12 colunas | migration |
-| `knowledge_base_articles` | SINGU: Artigos da base de conhecimento público/interno. search_vector para busca full-text. Workflow draft→published→archived. | 19 colunas | migration |
-| `known_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `kudos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `lalamove_dead_letter` | LALAMOVE PLUS: Eventos webhook sem match no B24 para reprocessamento | 9 colunas | migration |
-| `lalamove_drivers` | LALAMOVE PLUS: Histórico de motoristas com service_times e avg_rating | 14 colunas | migration |
-| `lalamove_position_log` | LALAMOVE PLUS: Posições do motorista em tempo real para proximidade e parada | 14 colunas | migration |
-| … +716 linhas — lista completa em `context.json` | | | |
+| … +739 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -625,8 +625,6 @@
 | status | valor `reprocessing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/CRMAutomationAuditLog.tsx`<br>`escreve:src/components/crm/CRMAutomationAuditLog.tsx` |
 | status | valor `presented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/commercial/OfferSuggestionsElite.tsx`<br>`escreve:src/components/crm/commercial/OfferSuggestionsElite.tsx` |
 | status | valor `granted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/consent/ConsentAuditLog.tsx` |
-| status | valor `Inativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm/copywriting/PerformanceHistory.tsx` |
-| status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/copywriting/PerformanceHistory.tsx`<br>`escreve:src/components/crm/copywriting/PerformanceHistory.tsx` |
 | status | valor `answered` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/csat/CSATPanel.tsx`<br>`compara:src/hooks/useCSATSurveys.ts`<br>`compara:src/hooks/useNpsSurveys.ts`<br>`compara:src/pages/NPS.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/enrichment/ValidateAllButton.tsx`<br>`compara:src/hooks/useMarkObjectionHandled.ts`<br>`compara:supabase/functions/process-behavioral-regen-queue/index.ts`<br>`compara:supabase/functions/sequence-processor/index.ts` |
 | status | valor `used` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/SleightOfMouthPanel.tsx`<br>`escreve:src/components/nlp/SleightOfMouthPanel.tsx` |
@@ -758,9 +756,7 @@
 | coluna | coluna `resolution_summary` usada no código não existe no schema de `contact_automation_settings` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `contact_predictive_roadmap` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `crm_objection_intelligence` |  |
-| coluna | coluna `enable_device_detection` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `enable_geo_blocking` usada no código não existe no schema de `access_security_settings` |  |
-| coluna | coluna `max_sessions` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `notify_new_device` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `actioned_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `message` usada no código não existe no schema de `alerts` |  |
@@ -913,7 +909,6 @@
 | rls | `customer_rotation_state`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioAcoes.ts` |
 | rls | `economic_group_members`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
 | rls | `economic_groups`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
-| rls | `entity_relationships`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/hooks/useEntityRelationships.ts` |
 | rls | `error_logs`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useErrorLogs.ts` |
 | rls | `message_templates`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useModelosNpsCusto.ts` |
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
@@ -921,7 +916,12 @@
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
 | rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
 | rls | `sales_opportunities`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts` |
-| … +102 linhas — lista completa em `context.json` | | |
+| rls | `secret_rotation_log`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useSecretRotation.ts` |
+| rls | `social_sync_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/commercial/useSocialSync.ts` |
+| rls | `social_sync_queue`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/commercial/useSocialSync.ts` |
+| rls | `staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `supplier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
+| … +97 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -1018,8 +1018,9 @@
 - `_dormant.deals.sla_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lead_history.stage_anterior_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 477/595 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 494/616 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

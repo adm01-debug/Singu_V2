@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1306,
+ "total": 1312,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -3177,6 +3177,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/cadastro/EntityPicker.tsx",
+   "exports": [
+    "EntityPicker"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/cadastro",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/cadencias-automacoes/CadenciaFormDialog.tsx",
    "exports": [
     "CadenciaFormDialog"
@@ -3253,7 +3267,7 @@
     "RegrasTab"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 73,
    "dominio": "components/cadencias-automacoes",
    "hooks_locais": [
     "useCriarRegraV2",
@@ -4395,7 +4409,7 @@
     "CompanyInteractionsTab"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 381,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useAuth"
@@ -4669,6 +4683,39 @@
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useOptimalContactWindows"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/papeis/ContatosVinculados.tsx",
+   "exports": [
+    "ContatosVinculados"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useContatosVinculados"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/papeis/PapeisDaEmpresaCard.tsx",
+   "exports": [
+    "PapeisDaEmpresaCard"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useDefinirPapel",
+    "usePapeisDaEmpresa"
    ],
    "tabelas": [],
    "edges": [],
@@ -5802,7 +5849,7 @@
     "ContactDataTab"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 183,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useCadenceMutation",
@@ -6221,6 +6268,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/data-tab/EmpresasDoContatoCard.tsx",
+   "exports": [
+    "EmpresasDoContatoCard"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useEmpresasDoContato",
+    "useEndEntityRelationship",
+    "useVincularContato"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
    "exports": [
     "BitrixIntegrationCard",
@@ -6335,7 +6400,7 @@
     "PhonesCard"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 214,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactValidationStatus",
@@ -6502,7 +6567,7 @@
     "EffectivenessWidget"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 42,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactEffectiveness"
@@ -7810,21 +7875,7 @@
     "CopyAnalyzer"
    ],
    "export_default": null,
-   "linhas": 311,
-   "dominio": "components/crm",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/crm/copywriting/PerformanceHistory.tsx",
-   "exports": [
-    "PerformanceHistory"
-   ],
-   "export_default": null,
-   "linhas": 175,
+   "linhas": 280,
    "dominio": "components/crm",
    "hooks_locais": [],
    "tabelas": [],
@@ -7853,7 +7904,7 @@
     "SalesScriptGenerator"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 222,
    "dominio": "components/crm",
    "hooks_locais": [],
    "tabelas": [],
@@ -10713,7 +10764,7 @@
     "CompanyFormStructureTab"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 105,
    "dominio": "components/forms",
    "hooks_locais": [],
    "tabelas": [],
@@ -12384,7 +12435,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 362,
+   "linhas": 358,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAiGatewayCriticalToast",
@@ -12392,7 +12443,8 @@
     "useGlobalSearch",
     "useKeyboardShortcutsEnhanced",
     "useSidebar",
-    "useTheme"
+    "useTheme",
+    "useTraceDaRota"
    ],
    "tabelas": [],
    "edges": [],
@@ -12850,9 +12902,28 @@
     "LeadCard"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 135,
    "dominio": "components/leads",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/leads/LeadEntrada.tsx",
+   "exports": [
+    "LeadEntrada"
+   ],
+   "export_default": null,
+   "linhas": 169,
+   "dominio": "components/leads",
+   "hooks_locais": [
+    "useAcaoDaFila",
+    "useContatoDoLead",
+    "useDecidirNaoContatar",
+    "useVendedoresParaLead"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -13652,7 +13723,7 @@
     "AnchorTrackingSystem"
    ],
    "export_default": "AnchorTrackingSystem",
-   "linhas": 390,
+   "linhas": 391,
    "dominio": "components/nlp",
    "hooks_locais": [],
    "tabelas": [],
@@ -14027,7 +14098,7 @@
     "PerceptualPositions"
    ],
    "export_default": "PerceptualPositions",
-   "linhas": 368,
+   "linhas": 369,
    "dominio": "components/nlp",
    "hooks_locais": [],
    "tabelas": [],
@@ -15110,6 +15181,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/qualidade-cadastro/CnpjCard.tsx",
+   "exports": [
+    "CnpjCard"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
    "exports": [
     "ContatoInteligenciaCard"
@@ -15652,7 +15739,7 @@
     "CasoRevisaoCartao"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 126,
    "dominio": "components/revisao",
    "hooks_locais": [
     "useDecisaoRevisao"
@@ -16021,7 +16108,7 @@
     "ActiveSessionsDialog"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 113,
    "dominio": "components/security",
    "hooks_locais": [
     "useKnownDevices"
@@ -16037,9 +16124,12 @@
     "ChangePasswordDialog"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 140,
    "dominio": "components/security",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "usePasswordBreachCheck"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -16180,7 +16270,7 @@
     "SecurityDashboard"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 58,
    "dominio": "components/security",
    "hooks_locais": [
     "useAccessSecurity",
@@ -16199,7 +16289,7 @@
     "SecuritySettings"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 56,
    "dominio": "components/security",
    "hooks_locais": [
     "useAccessSecurity"
@@ -17362,7 +17452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -17412,7 +17502,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 662,
+   "usado_por": 661,
    "orfao": false
   },
   {
@@ -17427,7 +17517,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 730,
+   "usado_por": 734,
    "orfao": false
   },
   {
@@ -17462,7 +17552,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 750,
+   "usado_por": 752,
    "orfao": false
   },
   {
@@ -17727,7 +17817,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 318,
+   "usado_por": 319,
    "orfao": false
   },
   {
@@ -17769,7 +17859,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -17904,7 +17994,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 114,
    "orfao": false
   },
   {
@@ -18042,7 +18132,7 @@
     "SearchableSelectWithApproval"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 301,
    "dominio": "components/ui",
    "hooks_locais": [
     "useAuth"
@@ -18074,7 +18164,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 224,
+   "usado_por": 226,
    "orfao": false
   },
   {
@@ -18234,7 +18324,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 311,
+   "usado_por": 314,
    "orfao": false
   },
   {
@@ -18327,7 +18417,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -18362,7 +18452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -18408,7 +18498,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -18821,7 +18911,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 430,
+   "usado_por": 434,
    "orfao": false
   },
   {
@@ -19642,20 +19732,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/cadastro/EntityPicker.tsx",
-   "exports": [
-    "EntityPicker"
-   ],
-   "export_default": null,
-   "linhas": 103,
-   "dominio": "pages/cadastro",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 5,
-   "orfao": false
-  },
-  {
    "arquivo": "src/pages/cadastro/PendenciasPanel.tsx",
    "exports": [
     "PendenciasPanel"
@@ -19698,7 +19774,7 @@
    "linhas": 135,
    "dominio": "pages/cadastro",
    "hooks_locais": [
-    "useDeleteEntityRelationship",
+    "useEndEntityRelationship",
     "useEntityRelationships"
    ],
    "tabelas": [],
@@ -19712,7 +19788,7 @@
     "TriagemFila"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 92,
    "dominio": "pages/cadastro",
    "hooks_locais": [
     "useActionToast",
@@ -20070,7 +20146,7 @@
     "CopywritingEnterprise"
    ],
    "export_default": "CopywritingEnterprise",
-   "linhas": 67,
+   "linhas": 55,
    "dominio": "pages/crm",
    "hooks_locais": [],
    "tabelas": [],
@@ -20850,11 +20926,12 @@
     "Leads"
    ],
    "export_default": "Leads",
-   "linhas": 160,
+   "linhas": 181,
    "dominio": "pages",
    "hooks_locais": [
     "useAtualizarStatusLead",
     "useDebounce",
+    "useGestorDeLeads",
     "useLeads"
    ],
    "tabelas": [],
@@ -21541,9 +21618,9 @@
    "hooks_locais": [
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
+    "useCoberturaVinculoLegado",
     "useEmpresasIncompletas",
-    "usePendenciasQualidade",
-    "useVinculoBitrix"
+    "usePendenciasQualidade"
    ],
    "tabelas": [],
    "edges": [],
@@ -21556,7 +21633,7 @@
     "QualidadeCadastro"
    ],
    "export_default": "QualidadeCadastro",
-   "linhas": 52,
+   "linhas": 54,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -21597,12 +21674,42 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/relatorio/ReportScriptsSection.tsx",
+   "arquivo": "src/pages/relatorio/InsightsHistorico.tsx",
    "exports": [
-    "ReportScriptsSection"
+    "InsightsHistorico",
+    "ReportInsights"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 144,
+   "dominio": "pages/relatorio",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/relatorio/ReportHistorySection.tsx",
+   "exports": [
+    "ReportHistorySection"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "dominio": "pages/relatorio",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/relatorio/SecoesComportamentais.tsx",
+   "exports": [
+    "LeituraVak",
+    "SecoesComportamentais"
+   ],
+   "export_default": null,
+   "linhas": 152,
    "dominio": "pages/relatorio",
    "hooks_locais": [],
    "tabelas": [],
@@ -21616,7 +21723,7 @@
     "RelatorioContato"
    ],
    "export_default": "RelatorioContato",
-   "linhas": 769,
+   "linhas": 372,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -21626,7 +21733,8 @@
     "contacts",
     "disc_analysis_history",
     "interactions",
-    "social_consent_audit"
+    "social_consent_audit",
+    "vak_analysis_history"
    ],
    "edges": [],
    "usado_por": 1,

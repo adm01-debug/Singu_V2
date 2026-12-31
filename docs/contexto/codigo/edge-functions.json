@@ -75,6 +75,7 @@
   "supabase/functions/_shared/cadencia-crm.ts",
   "supabase/functions/_shared/carteira-admin-schema.ts",
   "supabase/functions/_shared/carteira-admin-schema_test.ts",
+  "supabase/functions/_shared/colunas-webhook.ts",
   "supabase/functions/_shared/consent-log.ts",
   "supabase/functions/_shared/consent-log_test.ts",
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
@@ -109,16 +110,25 @@
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.ts",
   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+  "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
   "supabase/functions/_shared/promo-tarefas/http.ts",
   "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+  "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+  "supabase/functions/_shared/promo-tarefas/validacao.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts",
   "supabase/functions/_shared/push.ts",
   "supabase/functions/_shared/push_test.ts",
   "supabase/functions/_shared/query-telemetry.ts",
@@ -372,8 +382,8 @@
   {
    "nome": "ask-crm",
    "entrada": "supabase/functions/ask-crm/index.ts",
-   "arquivos": 3,
-   "linhas": 437,
+   "arquivos": 4,
+   "linhas": 741,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -465,12 +475,10 @@
     "rate-limit.ts",
     "tracing.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/useAuditAnalytics.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -905,7 +913,7 @@
    "nome": "connection-tester",
    "entrada": "supabase/functions/connection-tester/index.ts",
    "arquivos": 2,
-   "linhas": 349,
+   "linhas": 351,
    "verify_jwt": true,
    "metodos": [
     "GET"
@@ -1355,11 +1363,13 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 91,
+   "linhas": 129,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
+    "access_security_settings",
     "device_login_notifications",
+    "notifications",
     "user_known_devices"
    ],
    "rpcs": [],
@@ -1379,7 +1389,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "disc-analyzer",
@@ -1757,11 +1767,14 @@
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
    "arquivos": 1,
-   "linhas": 26,
+   "linhas": 42,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "eventos_cron_valido",
+    "eventos_segredo_destino"
+   ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1783,7 +1796,7 @@
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 1,
-   "linhas": 34,
+   "linhas": 39,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
@@ -1792,6 +1805,7 @@
     "PROMO_EVENTOS_ASSINATURA",
     "PROMO_EVENTOS_CONTRATO",
     "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_ENVELOPE_SUNSET",
     "PROMO_EVENTOS_WEBHOOK_SECRETS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1802,7 +1816,8 @@
    "usa_shared": [
     "assinatura.ts",
     "envelope.ts",
-    "eventos.ts"
+    "eventos.ts",
+    "versionamento.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/barramento/RotasBarramento.tsx"
@@ -1816,7 +1831,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 432,
+   "linhas": 430,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -1850,13 +1865,14 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 7,
-   "linhas": 905,
+   "linhas": 997,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "call_logs",
+    "companies",
     "contacts",
     "evolution_webhook_dlq",
     "interactions",
@@ -2086,12 +2102,10 @@
     "rate-limit.ts",
     "validate.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/useForecasting.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -2401,7 +2415,7 @@
    "nome": "incoming-webhook",
    "entrada": "supabase/functions/incoming-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 947,
+   "linhas": 999,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2429,6 +2443,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "colunas-webhook.ts",
     "edge-test-harness.ts",
     "rate-limit.ts",
     "tracing.ts",
@@ -2932,10 +2947,13 @@
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
    "arquivos": 2,
-   "linhas": 545,
+   "linhas": 592,
    "verify_jwt": false,
    "metodos": [
-    "OPTIONS"
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST"
    ],
    "tabelas": [
     "contact_phones",
@@ -2962,6 +2980,7 @@
     "admin-guard.ts",
     "auth.ts",
     "best-effort-write.ts",
+    "edge-test-harness.ts",
     "integration-flags.ts",
     "queue-claim.ts"
    ],
@@ -3108,12 +3127,10 @@
     "fetch-utils.ts",
     "rate-limit.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/usePlaybooks.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -3141,12 +3158,10 @@
     "auth.ts",
     "rate-limit.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/usePlaybooks.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -3222,7 +3237,7 @@
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
    "arquivos": 3,
-   "linhas": 266,
+   "linhas": 275,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3245,6 +3260,7 @@
    "usa_shared": [
     "admin-guard.ts",
     "auth.ts",
+    "colunas-webhook.ts",
     "validate.ts"
    ],
    "chamada_pelo_front": [
@@ -3853,12 +3869,13 @@
    "nome": "social-events-detector",
    "entrada": "supabase/functions/social-events-detector/index.ts",
    "arquivos": 1,
-   "linhas": 392,
+   "linhas": 421,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "contacts",
     "notifications",
     "social_life_events",
     "social_profiles",
@@ -3867,6 +3884,7 @@
    "rpcs": [],
    "env": [
     "FIRECRAWL_API_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -3876,6 +3894,7 @@
     "api.firecrawl.dev"
    ],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "fetch-utils.ts"
    ],
@@ -4033,7 +4052,7 @@
    "nome": "sync-social-interests",
    "entrada": "supabase/functions/sync-social-interests/index.ts",
    "arquivos": 3,
-   "linhas": 362,
+   "linhas": 426,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -4121,7 +4140,7 @@
    "nome": "template-success-notifications",
    "entrada": "supabase/functions/template-success-notifications/index.ts",
    "arquivos": 2,
-   "linhas": 303,
+   "linhas": 305,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4201,7 +4220,7 @@
    "nome": "validate-access",
    "entrada": "supabase/functions/validate-access/index.ts",
    "arquivos": 3,
-   "linhas": 259,
+   "linhas": 264,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

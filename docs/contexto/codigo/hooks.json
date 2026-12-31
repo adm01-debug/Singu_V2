@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 527,
+ "total": 530,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -712,7 +712,7 @@
    "hooks_exportados": [
     "useAccessSecurity"
    ],
-   "linhas": 59,
+   "linhas": 53,
    "dominio": "hooks",
    "tabelas": [
     "access_security_settings"
@@ -774,12 +774,13 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/barramento/FilaBarramento.tsx",
     "src/components/admin/barramento/RotasBarramento.tsx",
     "src/components/company-detail/pix/SupplierPixKeysCard.tsx",
+    "src/hooks/useEmpresaPapeis.ts",
     "src/hooks/useFilaIc.ts",
     "src/hooks/useFilaRevisao.ts",
     "src/hooks/useMinhaCarteira.ts",
@@ -997,7 +998,7 @@
    "hooks_exportados": [
     "useAiGatewayCriticalToast"
    ],
-   "linhas": 63,
+   "linhas": 65,
    "dominio": "hooks",
    "tabelas": [
     "system_alerts"
@@ -1014,7 +1015,7 @@
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAiGatewayHealth.ts",
@@ -1242,7 +1243,7 @@
    "hooks_exportados": [
     "useAskCrm"
    ],
-   "linhas": 97,
+   "linhas": 99,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1259,7 +1260,7 @@
     "src/components/ask-crm/AskCrmChat.tsx",
     "src/components/intelligence/AskTab.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAttribution.ts",
@@ -1301,20 +1302,18 @@
    "hooks_exportados": [
     "useAuditAnalytics"
    ],
-   "linhas": 34,
+   "linhas": 39,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
-   "edges": [
-    "audit-analytics"
-   ],
+   "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/admin/AuditAnalyticsPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -1341,7 +1340,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 430,
+   "usado_por": 434,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1490,8 +1489,8 @@
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
-    "eventos_destino_ativar",
-    "eventos_destino_salvar",
+    "eventos_painel_destino_ativar",
+    "eventos_painel_destino_salvar",
     "eventos_painel_destinos",
     "eventos_painel_entrada",
     "eventos_painel_fila",
@@ -2459,7 +2458,7 @@
     "useRegistrarGravacaoPix",
     "useValidarChavePix"
    ],
-   "linhas": 214,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -2482,7 +2481,7 @@
     "src/components/company-detail/pix/SupplierPixDialogs.tsx",
     "src/components/company-detail/pix/SupplierPixKeysCard.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useChurnPrediction.ts",
@@ -3981,7 +3980,7 @@
    "hooks_exportados": [
     "useContactEffectiveness"
    ],
-   "linhas": 32,
+   "linhas": 26,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4197,7 +4196,7 @@
     "usePreferencesMutation",
     "useRelativeMutations"
    ],
-   "linhas": 289,
+   "linhas": 291,
    "dominio": "hooks",
    "tabelas": [
     "communication_preferences",
@@ -4236,7 +4235,7 @@
    "hooks_exportados": [
     "useContacts"
    ],
-   "linhas": 395,
+   "linhas": 399,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -6012,6 +6011,43 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useEmpresaPapeis.ts",
+   "hooks_exportados": [
+    "useContatosVinculados",
+    "useDefinirPapel",
+    "useEmpresasDoContato",
+    "usePapeisDaEmpresa",
+    "useVincularContato"
+   ],
+   "linhas": 125,
+   "dominio": "hooks",
+   "tabelas": [
+    "company_roles",
+    "entity_relationships"
+   ],
+   "rpcs": [
+    "contato_empresas",
+    "empresa_contatos_vinculados",
+    "empresa_papel_definir"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActionToast",
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/company-detail/papeis/ContatosVinculados.tsx",
+    "src/components/company-detail/papeis/PapeisDaEmpresaCard.tsx",
+    "src/components/contact-detail/data-tab/EmpresasDoContatoCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useEmpresasExcluidas.ts",
    "hooks_exportados": [
     "useEmpresasExcluidas",
@@ -6308,10 +6344,10 @@
    "arquivo": "src/hooks/useEntityRelationships.ts",
    "hooks_exportados": [
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
+    "useEndEntityRelationship",
     "useEntityRelationships"
    ],
-   "linhas": 121,
+   "linhas": 129,
    "dominio": "hooks",
    "tabelas": [
     "entity_relationships"
@@ -6325,9 +6361,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
-    "src/pages/cadastro/EntityPicker.tsx",
+    "src/components/cadastro/EntityPicker.tsx",
+    "src/components/contact-detail/data-tab/EmpresasDoContatoCard.tsx",
     "src/pages/cadastro/RelationshipList.tsx",
     "src/pages/cadastro/VinculoForm.tsx"
    ],
@@ -6621,7 +6658,7 @@
    "hooks_exportados": [
     "useExternalRelationalMutations"
    ],
-   "linhas": 37,
+   "linhas": 47,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7081,6 +7118,43 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useFilaDeLeads.ts",
+   "hooks_exportados": [
+    "useAcaoDaFila",
+    "useContatoDoLead",
+    "useDecidirNaoContatar",
+    "useGestorDeLeads",
+    "useVendedoresParaLead"
+   ],
+   "linhas": 181,
+   "dominio": "hooks",
+   "tabelas": [
+    "contato_nao_contatar"
+   ],
+   "rpcs": [
+    "has_role",
+    "lead_contato",
+    "lead_distribuir",
+    "lead_triar",
+    "lead_vendedores"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/leads/LeadEntrada.tsx",
+    "src/hooks/useLeads.ts",
+    "src/pages/Leads.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useFilaIc.ts",
    "hooks_exportados": [
     "useDecisaoIc",
@@ -7201,7 +7275,7 @@
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
-   "linhas": 353,
+   "linhas": 361,
    "dominio": "hooks",
    "tabelas": [
     "deal_forecasts",
@@ -7214,8 +7288,7 @@
     "seed_forecast_period"
    ],
    "edges": [
-    "forecast-analyzer",
-    "forecast-narrative"
+    "forecast-analyzer"
    ],
    "hooks_internos": [
     "useAuth",
@@ -7235,7 +7308,7 @@
     "src/pages/Forecasting.tsx",
     "src/pages/ForecastingSetup.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFormDraft.ts",
@@ -8441,7 +8514,7 @@
    "hooks_exportados": [
     "useKnownDevices"
    ],
-   "linhas": 67,
+   "linhas": 71,
    "dominio": "hooks",
    "tabelas": [
     "user_known_devices"
@@ -8459,7 +8532,7 @@
    "usado_por_arquivos": [
     "src/components/security/ActiveSessionsDialog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLandingPages.ts",
@@ -8545,7 +8618,7 @@
     "useAtualizarStatusLead",
     "useLeads"
    ],
-   "linhas": 229,
+   "linhas": 246,
    "dominio": "hooks",
    "tabelas": [
     "leads",
@@ -8560,9 +8633,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/leads/LeadCard.tsx",
+    "src/components/leads/LeadEntrada.tsx",
     "src/pages/Leads.tsx"
    ],
    "coberto_por_testes": 2
@@ -10039,8 +10113,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/security/ChangePasswordDialog.tsx",
     "src/pages/ResetPassword.tsx"
    ],
    "coberto_por_testes": 1
@@ -10279,17 +10354,14 @@
     "useRecommendPlaybooks",
     "useUpsertPlaybook"
    ],
-   "linhas": 312,
+   "linhas": 323,
    "dominio": "hooks",
    "tabelas": [
     "playbook_usage_log",
     "sales_playbooks"
    ],
    "rpcs": [],
-   "edges": [
-    "playbook-generator",
-    "playbook-recommender"
-   ],
+   "edges": [],
    "hooks_internos": [
     "useAuth",
     "useMutation",
@@ -10308,7 +10380,7 @@
     "src/pages/PlaybookForm.tsx",
     "src/pages/Playbooks.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePortfolioCompatibility.ts",
@@ -10575,11 +10647,11 @@
    "hooks_exportados": [
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
+    "useCoberturaVinculoLegado",
     "useEmpresasIncompletas",
-    "usePendenciasQualidade",
-    "useVinculoBitrix"
+    "usePendenciasQualidade"
    ],
-   "linhas": 122,
+   "linhas": 123,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -13107,6 +13179,26 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useTraceDaRota.ts",
+   "hooks_exportados": [
+    "useTraceDaRota"
+   ],
+   "linhas": 16,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useLayoutEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/layout/AppLayout.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useTriagemCadastros.ts",
    "hooks_exportados": [
     "useConfirmarTriagem",
@@ -13759,7 +13851,7 @@
     "useImportWhatsAppMessages",
     "useWhatsAppMessages"
    ],
-   "linhas": 155,
+   "linhas": 158,
    "dominio": "hooks",
    "tabelas": [
     "whatsapp_messages",

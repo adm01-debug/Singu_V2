@@ -1,0 +1,28 @@
+-- CORE-002: `complete_task` tinha duas assinaturas em producao e a chamada do front
+-- (`src/hooks/useTasks.ts:269`, so `p_task_id`) casava com as duas, porque `p_notes`
+-- tem DEFAULT NULL. O PostgREST respondia HTTP 300 / PGRST203 e concluir tarefa
+-- nunca funcionava. Conferido ao vivo em 01/12/2026:
+--   POST /rest/v1/rpc/complete_task {"p_task_id":"..."} -> 300 PGRST203
+--   "Could not choose the best candidate function between:
+--    public.complete_task(p_task_id => uuid), public.complete_task(p_task_id => uuid, p_notes => text)"
+--
+-- A assinatura canonica do repositorio e a de 2 argumentos
+-- (supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql:930). Ela faz tudo
+-- o que a de 1 argumento fazia (assert_task_access + UPDATE status/completed_at/updated_at)
+-- e ainda grava as notas. Nenhuma funcao do banco chama `complete_task` (varrido em
+-- pg_proc.prosrc) e os grants das duas eram identicos (authenticated, service_role).
+--
+-- ROLLBACK:
+--   CREATE OR REPLACE FUNCTION public.complete_task(p_task_id uuid)
+--    RETURNS boolean LANGUAGE plpgsql SET search_path TO 'public'
+--   AS $function$
+--   BEGIN
+--     PERFORM public.assert_task_access(p_task_id);
+--     UPDATE tasks SET status = 'completed', completed_at = NOW(), updated_at = NOW()
+--     WHERE id = p_task_id AND status != 'completed';
+--     RETURN FOUND;
+--   END;
+--   $function$;
+--   GRANT EXECUTE ON FUNCTION public.complete_task(uuid) TO authenticated, service_role;
+
+DROP FUNCTION IF EXISTS public.complete_task(uuid);

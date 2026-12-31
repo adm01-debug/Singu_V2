@@ -6,29 +6,29 @@
    "src/pages (158)"
   ],
   "componentes": [
-   "src/components (1110)",
-   "src/pages (187)",
+   "src/components (1115)",
+   "src/pages (188)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (499)",
+   "src/hooks (502)",
    "src/components (17)",
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (110)",
+   "src/lib (113)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (295)",
-   "co-localizado (*.test) (183)",
+   "co-localizado (__tests__) (307)",
+   "co-localizado (*.test) (197)",
    "outro (39)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/migration (181)",
+   "scripts/migration (182)",
    "scripts/bitrix (17)",
    "scripts/conversas (16)"
   ],
@@ -38,15 +38,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (94%)",
+  "componentes": "PascalCase (95%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1306)"
+  ".tsx (1312)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "chore(db): pausa rotinas de expurgo (#1046)",
-   "fix(rls): reconstrói o que só existia em produção (#1092)",
-   "feat(whaticket): linha do tempo traz nome do atendente e só é trocada depois de conferida (#1093)",
-   "feat(revisao): fila genérica de casos duvidosos com tela de aprovação (#1047)",
-   "fix(whaticket): anexos deixam de somar a tabela inteira a cada arquivo e renovam vizinhas numa chamada (#1052)"
+   "feat(leads): lead do site na triagem, com volta completa (#1150)",
+   "feat(empresas): papéis, vínculos e CNPJ único, com o kit de eventos 0.23.0 (#1108)",
+   "ci: obrigatórias no executor próprio e testes de navegador fora da produção (#1114)",
+   "feat(bitrix): formulário de empresa sem o id legado do Bitrix (#1085)",
+   "fix(seguranca): pergunte ao crm deixa de aceitar sql que alcanca dado de outro usuario (#1096)"
   ]
  },
  "pr_template": null,

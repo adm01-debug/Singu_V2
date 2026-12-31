@@ -1681,6 +1681,16 @@
    "src/hooks/useIsAdmin.ts",
    "src/lib/errorMessages.ts"
   ],
+  "src/components/cadastro/EntityPicker.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/command.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/popover.tsx",
+   "src/hooks/useEntityRelationships.ts",
+   "src/lib/externalData.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/cadencias-automacoes/CadenciaFormDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2541,6 +2551,21 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
   ],
+  "src/components/company-detail/papeis/ContatosVinculados.tsx": [
+   "src/hooks/useEmpresaPapeis.ts"
+  ],
+  "src/components/company-detail/papeis/PapeisDaEmpresaCard.tsx": [
+   "src/components/company-detail/papeis/ContatosVinculados.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useEmpresaPapeis.ts",
+   "src/lib/carteiraTextos.ts"
+  ],
   "src/components/company-detail/pix/SupplierPixDialogs.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2827,6 +2852,7 @@
    "src/components/contact-detail/data-tab/DataSummaryStrip.tsx",
    "src/components/contact-detail/data-tab/EducationCard.tsx",
    "src/components/contact-detail/data-tab/EmailsCard.tsx",
+   "src/components/contact-detail/data-tab/EmpresasDoContatoCard.tsx",
    "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
    "src/components/contact-detail/data-tab/HistoricoDeAlteracoesCard.tsx",
    "src/components/contact-detail/data-tab/PhonesCard.tsx",
@@ -3042,10 +3068,8 @@
    "src/lib/logger.ts"
   ],
   "src/components/contact-detail/EffectivenessWidget.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/external-data-card.tsx",
-   "src/components/ui/progress.tsx",
    "src/hooks/useContactEffectiveness.ts"
   ],
   "src/components/contact-detail/EmotionalAnchorsPanel.tsx": [
@@ -3701,6 +3725,17 @@
    "src/hooks/useEnrichmentSuite.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/components/contact-detail/data-tab/EmpresasDoContatoCard.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useEmpresaPapeis.ts",
+   "src/hooks/useEntityRelationships.ts"
+  ],
   "src/components/contact-detail/data-tab/ExtraDataCards.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4338,11 +4373,6 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx"
-  ],
-  "src/components/crm/copywriting/PerformanceHistory.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/table.tsx"
   ],
   "src/components/crm/copywriting/PersuasionFrameworks.tsx": [
    "src/components/ui/badge.tsx",
@@ -6574,7 +6604,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useGlobalSearch.ts",
    "src/hooks/useKeyboardShortcutsEnhanced.ts",
-   "src/lib/logger.ts",
+   "src/hooks/useTraceDaRota.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/AppSidebar.tsx": [
@@ -6810,10 +6840,19 @@
    "src/hooks/useScoreAutomations.ts"
   ],
   "src/components/leads/LeadCard.tsx": [
+   "src/components/leads/LeadEntrada.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/useLeads.ts"
+  ],
+  "src/components/leads/LeadEntrada.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useFilaDeLeads.ts",
    "src/hooks/useLeads.ts"
   ],
   "src/components/lux/CompanyIntelligence.tsx": [
@@ -8076,6 +8115,13 @@
    "src/hooks/useContactsSemApelidoView.ts",
    "src/hooks/useQualidadeCadastro.ts"
   ],
+  "src/components/qualidade-cadastro/CnpjCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx": [
    "src/components/qualidade-cadastro/SeletorEntidade.tsx",
    "src/components/ui/badge.tsx",
@@ -8532,9 +8578,12 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/domain/validationSchemas.ts",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/usePasswordBreachCheck.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/verificarSenhaAtual.ts"
   ],
   "src/components/security/CityWhitelistManager.tsx": [
    "src/components/ui/badge.tsx",
@@ -8610,7 +8659,6 @@
   ],
   "src/components/security/SecuritySettings.tsx": [
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
@@ -9971,7 +10019,8 @@
   ],
   "src/hooks/useAskCrm.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/requestId.ts"
   ],
   "src/hooks/useAttribution.ts": [
    "src/hooks/useAuth.tsx",
@@ -9980,7 +10029,7 @@
    "src/lib/errorMessages.ts"
   ],
   "src/hooks/useAuditAnalytics.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/lib/invokeEdge.ts"
   ],
   "src/hooks/useAuth.tsx": [
    "src/components/feedback/PageLoadingFallback.tsx",
@@ -10194,7 +10243,8 @@
   ],
   "src/hooks/useChavesPix.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/fileValidation.ts"
   ],
   "src/hooks/useChurnPrediction.ts": [
    "src/hooks/useContacts.ts",
@@ -10834,6 +10884,12 @@
   "src/hooks/useEmotionalTrendView.ts": [
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useEmpresaPapeis.ts": [
+   "src/hooks/useActionToast.ts",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useEmpresasExcluidas.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -11019,6 +11075,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/hooks/useFilaDeLeads.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/useFilaIc.ts": [
    "src/hooks/useActionToast.ts",
    "src/hooks/useAuth.tsx",
@@ -11041,6 +11103,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
    "src/lib/forecastPipeline.ts",
+   "src/lib/invokeEdge.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useFormDraft.ts": [
@@ -11244,6 +11307,7 @@
   ],
   "src/hooks/useLeads.ts": [
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFilaDeLeads.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts"
@@ -11536,6 +11600,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/invokeEdge.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/usePortfolioCompatibility.ts": [
@@ -12020,6 +12085,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useTraceDaRota.ts": [
+   "src/lib/logger.ts",
+   "src/lib/requestId.ts"
+  ],
   "src/hooks/useTriagemCadastros.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12140,6 +12209,7 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/storageUrls.ts"
   ],
   "src/hooks/useWhatsappMessages.ts": [
@@ -12261,17 +12331,21 @@
   ],
   "src/lib/errorLogSink.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/urlSegura.ts"
   ],
   "src/lib/errorReporting.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/errorLogSink.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/requestId.ts",
+   "src/lib/urlSegura.ts"
   ],
   "src/lib/externalData.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/circuitBreaker.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/requestId.ts"
   ],
   "src/lib/filterProximosPassos.ts": [
    "src/domain/nextStepLogic.ts",
@@ -12286,6 +12360,10 @@
   ],
   "src/lib/insights/pickTopPassages.ts": [
    "src/lib/insights/extractExcerpts.ts"
+  ],
+  "src/lib/invokeEdge.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/lib/prontidaoTrendMilestones.ts": [
    "src/domain/churnRisk.ts",
@@ -12345,6 +12423,10 @@
   ],
   "src/lib/uxSignals.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/urlSegura.ts"
+  ],
+  "src/lib/verificarSenhaAtual.ts": [
    "src/lib/logger.ts"
   ],
   "src/main.tsx": [
@@ -13161,6 +13243,7 @@
    "src/components/company-detail/QuickFollowUpGenerator.tsx",
    "src/components/company-detail/contacts/RelatedContactsSection.tsx",
    "src/components/company-detail/cooperativa/CooperativaIndicadoresCard.tsx",
+   "src/components/company-detail/papeis/PapeisDaEmpresaCard.tsx",
    "src/components/company-detail/pix/SupplierPixKeysCard.tsx",
    "src/components/company-detail/pracas/CarrierPracasCard.tsx",
    "src/components/company-detail/regime/RegimeTributarioCard.tsx",
@@ -13412,6 +13495,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Historico.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -13421,8 +13505,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useUnifiedHistory.ts",
-   "src/lib/utils.ts",
-   "src/pages/cadastro/EntityPicker.tsx"
+   "src/lib/utils.ts"
   ],
   "src/pages/Inbox.tsx": [
    "src/components/feedback/index.ts",
@@ -13634,6 +13717,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDebounce.ts",
+   "src/hooks/useFilaDeLeads.ts",
    "src/hooks/useLeads.ts"
   ],
   "src/pages/MapaEmpresas.tsx": [
@@ -14015,6 +14099,7 @@
   ],
   "src/pages/QualidadeCadastro.tsx": [
    "src/components/qualidade-cadastro/ApelidosCard.tsx",
+   "src/components/qualidade-cadastro/CnpjCard.tsx",
    "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
    "src/components/qualidade-cadastro/EmpresaCard.tsx",
    "src/components/qualidade-cadastro/ImportarApelidosCard.tsx",
@@ -14039,17 +14124,16 @@
   "src/pages/RelatorioContato.tsx": [
    "src/components/crm/behavior/NeuromarketingTimeline.tsx",
    "src/components/navigation/BackButton.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/externalData.ts",
    "src/lib/logger.ts",
-   "src/pages/relatorio/ReportScriptsSection.tsx"
+   "src/pages/relatorio/InsightsHistorico.tsx",
+   "src/pages/relatorio/ReportHistorySection.tsx",
+   "src/pages/relatorio/SecoesComportamentais.tsx"
   ],
   "src/pages/RelatoriosAgendados.tsx": [
    "src/components/navigation/PageHeader.tsx",
@@ -14245,6 +14329,7 @@
    "src/hooks/useTerritoryOptimization.ts"
   ],
   "src/pages/WhatsAppImport.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -14255,8 +14340,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useWhatsAppImport.ts",
-   "src/lib/errorMessages.ts",
-   "src/pages/cadastro/EntityPicker.tsx"
+   "src/lib/errorMessages.ts"
   ],
   "src/pages/WinLoss.tsx": [
    "src/components/ui/button.tsx",
@@ -14436,16 +14520,6 @@
    "src/lib/errorMessages.ts",
    "src/lib/externalData.ts"
   ],
-  "src/pages/cadastro/EntityPicker.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/command.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/popover.tsx",
-   "src/hooks/useEntityRelationships.ts",
-   "src/lib/externalData.ts",
-   "src/lib/utils.ts"
-  ],
   "src/pages/cadastro/PendenciasPanel.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/card.tsx",
@@ -14457,14 +14531,14 @@
    "src/pages/cadastro/TriagemFila.tsx"
   ],
   "src/pages/cadastro/PessoaForm.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/lib/errorMessages.ts",
-   "src/lib/externalData.ts",
-   "src/pages/cadastro/EntityPicker.tsx"
+   "src/lib/externalData.ts"
   ],
   "src/pages/cadastro/RelationshipList.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -14475,15 +14549,16 @@
    "src/lib/externalData.ts"
   ],
   "src/pages/cadastro/TriagemFila.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useActionToast.ts",
    "src/hooks/useTriagemCadastros.ts",
-   "src/lib/errorMessages.ts",
-   "src/pages/cadastro/EntityPicker.tsx"
+   "src/lib/errorMessages.ts"
   ],
   "src/pages/cadastro/VinculoForm.tsx": [
+   "src/components/cadastro/EntityPicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -14491,8 +14566,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useEntityRelationships.ts",
-   "src/pages/cadastro/EntityPicker.tsx"
+   "src/hooks/useEntityRelationships.ts"
   ],
   "src/pages/calendario/CalendarioContent.tsx": [
    "src/components/ui/badge.tsx",
@@ -14552,7 +14626,6 @@
   ],
   "src/pages/crm/CopywritingEnterprise.tsx": [
    "src/components/crm/copywriting/CopyAnalyzer.tsx",
-   "src/components/crm/copywriting/PerformanceHistory.tsx",
    "src/components/crm/copywriting/PersuasionFrameworks.tsx",
    "src/components/crm/copywriting/SalesScriptGenerator.tsx",
    "src/components/ui/tabs.tsx"
@@ -14665,8 +14738,17 @@
    "src/components/ui/card.tsx",
    "src/components/ui/switch.tsx"
   ],
-  "src/pages/relatorio/ReportScriptsSection.tsx": [
+  "src/pages/relatorio/InsightsHistorico.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/textarea.tsx"
+  ],
+  "src/pages/relatorio/ReportHistorySection.tsx": [
+   "src/integrations/supabase/types.ts"
+  ],
+  "src/pages/relatorio/SecoesComportamentais.tsx": [
+   "src/data/discAdvancedData.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/pages/tarefas/CreateTaskDialog.tsx": [
@@ -14733,7 +14815,8 @@
    "supabase/functions/_shared/abm-scoring.ts"
   ],
   "supabase/functions/_shared/access-gate_test.ts": [
-   "supabase/functions/_shared/auth.ts"
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/edge-test-harness.ts"
   ],
   "supabase/functions/_shared/admin-guard.ts": [
    "supabase/functions/_shared/auth.ts"
@@ -14751,7 +14834,8 @@
    "supabase/functions/_shared/best-effort-write.ts"
   ],
   "supabase/functions/_shared/auth_test.ts": [
-   "supabase/functions/_shared/auth.ts"
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/elevenlabs-tts/index.ts"
   ],
   "supabase/functions/_shared/automation-runner.ts": [
    "supabase/functions/_shared/automation.ts",
@@ -14837,7 +14921,8 @@
   ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts"
@@ -14846,16 +14931,21 @@
    "supabase/functions/_shared/promo-tarefas/contrato.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/contrato.ts": [
-   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/envelope.ts": [
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/eventos.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/http.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
@@ -14863,8 +14953,14 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
   ],
   "supabase/functions/_shared/push_test.ts": [
    "supabase/functions/_shared/push.ts"
@@ -14986,6 +15082,9 @@
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/ask-crm/sql-guard.ts"
+  ],
+  "supabase/functions/ask-crm/sql-guard.ts": [
+   "supabase/functions/ask-crm/sql-estrutura.ts"
   ],
   "supabase/functions/ask-crm/sql-guard_test.ts": [
    "supabase/functions/ask-crm/sql-guard.ts"
@@ -15204,7 +15303,8 @@
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/evolution-api/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -15343,6 +15443,7 @@
   ],
   "supabase/functions/incoming-webhook/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/colunas-webhook.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/_shared/webhook-signature.ts"
@@ -15432,6 +15533,7 @@
    "supabase/functions/_shared/queue-claim.ts"
   ],
   "supabase/functions/nurturing-runner/pausa_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts",
    "supabase/functions/nurturing-runner/index.ts"
   ],
   "supabase/functions/objection-context-summary/index.ts": [
@@ -15478,6 +15580,7 @@
   "supabase/functions/process-webhook-dlq/index.ts": [
    "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/colunas-webhook.ts",
    "supabase/functions/_shared/validate.ts",
    "supabase/functions/process-webhook-dlq/destino.ts"
   ],
@@ -15576,6 +15679,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/social-events-detector/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
   ],

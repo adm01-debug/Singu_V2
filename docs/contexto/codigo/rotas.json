@@ -419,7 +419,7 @@
     "owner",
     "status"
    ],
-   "arquivos_puxados": 248
+   "arquivos_puxados": 250
   },
   {
    "protegida": false,
@@ -534,7 +534,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -622,7 +622,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -710,7 +710,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -776,7 +776,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -828,7 +828,6 @@
     "has_role"
    ],
    "edges": [
-    "audit-analytics",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -836,7 +835,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -871,7 +870,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -932,8 +931,8 @@
     "error_logs"
    ],
    "rpcs": [
-    "eventos_destino_ativar",
-    "eventos_destino_salvar",
+    "eventos_painel_destino_ativar",
+    "eventos_painel_destino_salvar",
     "eventos_painel_destinos",
     "eventos_painel_entrada",
     "eventos_painel_fila",
@@ -952,7 +951,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1015,7 +1014,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -1088,7 +1087,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -1143,7 +1142,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -1199,7 +1198,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -1281,7 +1280,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -1343,7 +1342,7 @@
     "list",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -1403,7 +1402,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -1457,7 +1456,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1583,7 +1582,7 @@
     "figure",
     "status"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -1636,7 +1635,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -1696,7 +1695,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1767,7 +1766,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": true,
@@ -1850,7 +1849,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -1905,7 +1904,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1985,7 +1984,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -2004,19 +2003,19 @@
    "hooks": [
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
+    "useCoberturaVinculoLegado",
     "useEmpresasIncompletas",
     "useMemo",
     "usePendenciasQualidade",
     "useQuery",
-    "useState",
-    "useVinculoBitrix"
+    "useState"
    ],
    "hooks_locais": [
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
+    "useCoberturaVinculoLegado",
     "useEmpresasIncompletas",
-    "usePendenciasQualidade",
-    "useVinculoBitrix"
+    "usePendenciasQualidade"
    ],
    "tabelas": [
     "activities"
@@ -2028,7 +2027,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2063,7 +2062,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -2120,7 +2119,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -2175,7 +2174,7 @@
     "admin",
     "status"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -2233,7 +2232,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -2287,7 +2286,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -2337,7 +2336,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -2434,7 +2433,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -2541,7 +2540,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2678,7 +2677,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -2977,6 +2976,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -3087,6 +3087,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -3393,6 +3394,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -3495,6 +3497,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -3707,8 +3710,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -3756,7 +3757,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -3809,7 +3810,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3863,7 +3864,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -3909,7 +3910,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -3996,7 +3997,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -4075,7 +4076,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -4173,7 +4174,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -4247,7 +4248,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -4272,10 +4273,10 @@
     "useContatosSemEmpresa",
     "useContext",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEffect",
     "useEmpresasSemCnpj",
+    "useEndEntityRelationship",
     "useEntityLabels",
     "useEntityRelationships",
     "useEntitySearch",
@@ -4296,9 +4297,9 @@
     "useConfirmarTriagem",
     "useContatosSemEmpresa",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEmpresasSemCnpj",
+    "useEndEntityRelationship",
     "useEntityRelationships",
     "useTriagemCadastros"
    ],
@@ -4324,7 +4325,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -4413,7 +4414,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -4711,6 +4712,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -4821,6 +4823,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -5127,6 +5130,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -5229,6 +5233,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -5441,8 +5446,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -5490,7 +5493,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -5548,7 +5551,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -5583,7 +5586,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -5726,7 +5729,7 @@
     "main",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -5800,7 +5803,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -5845,7 +5848,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -5915,7 +5918,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -6214,6 +6217,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -6324,6 +6328,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -6630,6 +6635,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -6732,6 +6738,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -6944,8 +6951,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -6993,7 +6998,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -7291,6 +7296,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -7401,6 +7407,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -7707,6 +7714,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -7809,6 +7817,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -8021,8 +8030,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -8070,7 +8077,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -8228,6 +8235,7 @@
     "useContactsCompletoView",
     "useContactsContatoView",
     "useContactsFullView",
+    "useContatosVinculados",
     "useContext",
     "useContextualSuggestions",
     "useConversationAnalyses",
@@ -8239,6 +8247,7 @@
     "useCreateABMAccount",
     "useCreateContactQuickInteraction",
     "useCreateDeal",
+    "useCreateEntityRelationship",
     "useCreateManualSignal",
     "useCreateMarketingRoi",
     "useCreateNeuroPnlSession",
@@ -8270,6 +8279,7 @@
     "useDealsPipeline",
     "useDebounce",
     "useDecideFollowUp",
+    "useDefinirPapel",
     "useDeleteABMAccount",
     "useDeleteBattleCard",
     "useDeleteCampaign",
@@ -8310,10 +8320,12 @@
     "useEmotionalTrend",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasDoContato",
     "useEmpresasInativas",
     "useEmpresasMaisEngajadas",
     "useEmpresasParadas",
     "useEmpresasPorScore",
+    "useEndEntityRelationship",
     "useEnrichSocialProfiles",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
@@ -8322,6 +8334,8 @@
     "useEntityBookmarks",
     "useEntityHistory",
     "useEntityNotes",
+    "useEntityRelationships",
+    "useEntitySearch",
     "useEnviarProposta",
     "useEqEvolution",
     "useEstiloComunicacao",
@@ -8467,8 +8481,10 @@
     "useOrphanContacts",
     "useOverdueTasks",
     "usePageTitle",
+    "usePapeisDaEmpresa",
     "useParams",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -8612,6 +8628,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -8646,6 +8663,7 @@
     "useValidationQueueStats",
     "useValoresDoContato",
     "useVelocityMetrics",
+    "useVincularContato",
     "useVinculosDoContato",
     "useVisitCheckins",
     "useVoiceAgent",
@@ -8804,6 +8822,7 @@
     "useContactsCompletoView",
     "useContactsContatoView",
     "useContactsFullView",
+    "useContatosVinculados",
     "useContextualSuggestions",
     "useConversationAnalyses",
     "useConversationAnalysis",
@@ -8814,6 +8833,7 @@
     "useCreateABMAccount",
     "useCreateContactQuickInteraction",
     "useCreateDeal",
+    "useCreateEntityRelationship",
     "useCreateManualSignal",
     "useCreateMarketingRoi",
     "useCreateNeuroPnlSession",
@@ -8845,6 +8865,7 @@
     "useDealsPipeline",
     "useDebounce",
     "useDecideFollowUp",
+    "useDefinirPapel",
     "useDeleteABMAccount",
     "useDeleteBattleCard",
     "useDeleteCampaign",
@@ -8884,10 +8905,12 @@
     "useEmotionalTrend",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasDoContato",
     "useEmpresasInativas",
     "useEmpresasMaisEngajadas",
     "useEmpresasParadas",
     "useEmpresasPorScore",
+    "useEndEntityRelationship",
     "useEnrichSocialProfiles",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
@@ -8896,6 +8919,7 @@
     "useEntityBookmarks",
     "useEntityHistory",
     "useEntityNotes",
+    "useEntityRelationships",
     "useEnviarProposta",
     "useEqEvolution",
     "useEstiloComunicacao",
@@ -9024,7 +9048,9 @@
     "useOrphanContacts",
     "useOverdueTasks",
     "usePageTitle",
+    "usePapeisDaEmpresa",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -9159,6 +9185,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -9192,6 +9219,7 @@
     "useValidationQueueStats",
     "useValoresDoContato",
     "useVelocityMetrics",
+    "useVincularContato",
     "useVinculosDoContato",
     "useVisitCheckins",
     "useVoiceAgent",
@@ -9236,6 +9264,7 @@
     "communication_preferences",
     "companies",
     "company_addresses",
+    "company_roles",
     "compatibility_alerts",
     "compatibility_settings",
     "competitors",
@@ -9287,6 +9316,7 @@
     "email_verifications",
     "emotional_anchors",
     "emotional_states_history",
+    "entity_relationships",
     "eq_analysis_history",
     "error_logs",
     "favorite_templates",
@@ -9388,6 +9418,9 @@
     "calculate_all_rfm",
     "calculate_closing_score",
     "compute_attribution",
+    "contato_empresas",
+    "empresa_contatos_vinculados",
+    "empresa_papel_definir",
     "enroll_contact_in_workflow",
     "evaluate_mql",
     "get_bottleneck_analysis",
@@ -9455,8 +9488,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -9491,6 +9522,7 @@
     "contact",
     "decision_maker",
     "dialog",
+    "employee_of",
     "group",
     "img",
     "inteligencia_comercial",
@@ -9508,7 +9540,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 1223
+   "arquivos_puxados": 1232
   },
   {
    "protegida": true,
@@ -9830,6 +9862,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -9948,6 +9981,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -10279,6 +10313,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -10389,6 +10424,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -10610,8 +10646,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -10662,7 +10696,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 957
+   "arquivos_puxados": 962
   },
   {
    "protegida": true,
@@ -10739,7 +10773,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -10816,7 +10850,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -10843,7 +10877,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 12
   },
   {
    "protegida": true,
@@ -10944,7 +10978,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -11027,7 +11061,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -11137,7 +11171,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -11243,7 +11277,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -11309,7 +11343,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -11606,6 +11640,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -11716,6 +11751,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -12022,6 +12058,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -12124,6 +12161,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -12336,8 +12374,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -12385,7 +12421,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 881
+   "arquivos_puxados": 886
   },
   {
    "protegida": true,
@@ -12443,7 +12479,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -12546,7 +12582,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -12596,7 +12632,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -12894,6 +12930,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -13004,6 +13041,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -13310,6 +13348,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -13412,6 +13451,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -13624,8 +13664,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -13673,7 +13711,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -13974,6 +14012,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -14086,6 +14125,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -14395,6 +14435,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -14499,6 +14540,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -14716,8 +14758,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -14765,7 +14805,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 888
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -14901,6 +14941,7 @@
     "useContactSegmentation",
     "useContactTasks",
     "useContacts",
+    "useContatosVinculados",
     "useContext",
     "useContextualSuggestions",
     "useConversationAnalyses",
@@ -14939,6 +14980,7 @@
     "useDealsPipeline",
     "useDebounce",
     "useDecideFollowUp",
+    "useDefinirPapel",
     "useDeleteABMAccount",
     "useDeleteBattleCard",
     "useDeleteCampaign",
@@ -14973,6 +15015,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasDoContato",
     "useEmpresasInativas",
     "useEmpresasMaisEngajadas",
     "useEmpresasParadas",
@@ -15117,8 +15160,10 @@
     "useOrphanContacts",
     "useOverdueTasks",
     "usePageTitle",
+    "usePapeisDaEmpresa",
     "useParams",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -15245,6 +15290,7 @@
     "useTornarEnderecoPrincipal",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -15280,6 +15326,7 @@
     "useVelocityMetrics",
     "useVendedorDaEmpresa",
     "useVendedores",
+    "useVincularContato",
     "useVoiceAgent",
     "useVoiceState",
     "useWatch",
@@ -15410,6 +15457,7 @@
     "useContactSegmentation",
     "useContactTasks",
     "useContacts",
+    "useContatosVinculados",
     "useContextualSuggestions",
     "useConversationAnalyses",
     "useConversationAnalysis",
@@ -15447,6 +15495,7 @@
     "useDealsPipeline",
     "useDebounce",
     "useDecideFollowUp",
+    "useDefinirPapel",
     "useDeleteABMAccount",
     "useDeleteBattleCard",
     "useDeleteCampaign",
@@ -15480,6 +15529,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasDoContato",
     "useEmpresasInativas",
     "useEmpresasMaisEngajadas",
     "useEmpresasParadas",
@@ -15607,7 +15657,9 @@
     "useOrphanContacts",
     "useOverdueTasks",
     "usePageTitle",
+    "usePapeisDaEmpresa",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -15726,6 +15778,7 @@
     "useTornarEnderecoPrincipal",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -15760,6 +15813,7 @@
     "useVelocityMetrics",
     "useVendedorDaEmpresa",
     "useVendedores",
+    "useVincularContato",
     "useVoiceAgent",
     "useVoiceState",
     "useWeeklyReport",
@@ -15796,6 +15850,7 @@
     "companies",
     "company_addresses",
     "company_regime_tributario",
+    "company_roles",
     "compatibility_alerts",
     "compatibility_settings",
     "competitors",
@@ -15825,6 +15880,7 @@
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
+    "entity_relationships",
     "error_logs",
     "favorite_templates",
     "favorites",
@@ -15919,8 +15975,11 @@
     "chave_pix_validar",
     "complete_visit",
     "compute_attribution",
+    "contato_empresas",
     "deactivate_customer",
     "definir_como_filial",
+    "empresa_contatos_vinculados",
+    "empresa_papel_definir",
     "enroll_contact_in_workflow",
     "evaluate_mql",
     "get_bottleneck_analysis",
@@ -15990,8 +16049,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -16022,6 +16079,8 @@
     "contact",
     "decision_maker",
     "dialog",
+    "employee_of",
+    "fornecedor",
     "group",
     "img",
     "inteligencia_comercial",
@@ -16040,7 +16099,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 990
+   "arquivos_puxados": 998
   },
   {
    "protegida": true,
@@ -16339,6 +16398,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -16450,6 +16510,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -16757,6 +16818,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -16860,6 +16922,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -17073,8 +17136,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -17122,7 +17183,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 880
+   "arquivos_puxados": 885
   },
   {
    "protegida": true,
@@ -17221,7 +17282,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -17260,7 +17321,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -17298,7 +17359,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -17410,7 +17471,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -17468,7 +17529,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -17557,7 +17618,7 @@
     "inteligencia_comercial",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -17624,7 +17685,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -17698,7 +17759,6 @@
    ],
    "edges": [
     "forecast-analyzer",
-    "forecast-narrative",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -17706,7 +17766,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -17780,7 +17840,6 @@
    ],
    "edges": [
     "forecast-analyzer",
-    "forecast-narrative",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -17789,7 +17848,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -18090,6 +18149,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -18200,6 +18260,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -18509,6 +18570,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -18611,6 +18673,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -18826,8 +18889,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -18875,7 +18936,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 882
+   "arquivos_puxados": 887
   },
   {
    "protegida": true,
@@ -18914,7 +18975,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -18935,9 +18996,9 @@
     "useCallback",
     "useContext",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEffect",
+    "useEndEntityRelationship",
     "useEntityRelationships",
     "useEntitySearch",
     "useLocation",
@@ -18953,8 +19014,8 @@
    "hooks_locais": [
     "useAuth",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
+    "useEndEntityRelationship",
     "useEntityRelationships",
     "useUnifiedHistory"
    ],
@@ -18977,7 +19038,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -19113,7 +19174,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -19411,6 +19472,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -19521,6 +19583,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -19827,6 +19890,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -19929,6 +19993,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -20141,8 +20206,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -20190,7 +20253,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -20489,6 +20552,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -20600,6 +20664,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -20907,6 +20972,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -21010,6 +21076,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -21222,8 +21289,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -21271,7 +21336,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 880
+   "arquivos_puxados": 885
   },
   {
    "protegida": true,
@@ -21380,7 +21445,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -21455,7 +21520,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -21506,7 +21571,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -21575,7 +21640,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -21648,7 +21713,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -21946,6 +22011,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -22056,6 +22122,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -22362,6 +22429,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -22464,6 +22532,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -22676,8 +22745,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -22725,7 +22792,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -22778,7 +22845,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -22832,7 +22899,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -22913,7 +22980,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -22975,7 +23042,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -23055,7 +23122,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -23072,13 +23139,17 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcaoDaFila",
     "useAtualizarStatusLead",
     "useAuth",
     "useCallback",
+    "useContatoDoLead",
     "useContext",
     "useDebounce",
+    "useDecidirNaoContatar",
     "useDeviceDetection",
     "useEffect",
+    "useGestorDeLeads",
     "useLeads",
     "useLocation",
     "useMemo",
@@ -23087,30 +23158,46 @@
     "useQuery",
     "useQueryClient",
     "useRef",
-    "useState"
+    "useSearchParams",
+    "useState",
+    "useVendedoresParaLead"
    ],
    "hooks_locais": [
+    "useAcaoDaFila",
     "useAtualizarStatusLead",
     "useAuth",
+    "useContatoDoLead",
     "useDebounce",
+    "useDecidirNaoContatar",
     "useDeviceDetection",
-    "useLeads"
+    "useGestorDeLeads",
+    "useLeads",
+    "useVendedoresParaLead"
    ],
    "tabelas": [
+    "contato_nao_contatar",
     "error_logs",
     "leads",
     "vw_leads_full"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "has_role",
+    "lead_contato",
+    "lead_distribuir",
+    "lead_triar",
+    "lead_vendedores"
+   ],
    "edges": [
     "validate-access"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -23166,7 +23253,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -23292,7 +23379,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -23412,7 +23499,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -23479,7 +23566,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -23532,7 +23619,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -23603,7 +23690,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -23752,7 +23839,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -23830,7 +23917,7 @@
     "search",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -23903,7 +23990,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -24201,6 +24288,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -24311,6 +24399,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -24617,6 +24706,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -24719,6 +24809,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -24931,8 +25022,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -24980,7 +25069,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -25279,6 +25368,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -25389,6 +25479,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTransform",
     "useTrendAnalysis",
@@ -25695,6 +25786,7 @@
     "useOverdueTasks",
     "usePageTitle",
     "useParetoCustomers",
+    "usePasswordBreachCheck",
     "usePendingTasks",
     "usePeopleIntelligenceEvents",
     "usePerformanceBenchmark",
@@ -25797,6 +25889,7 @@
     "useTopicsCatalog",
     "useTouchpointSummary",
     "useTouchpoints",
+    "useTraceDaRota",
     "useTranscriptProcessor",
     "useTrendAnalysis",
     "useTriggerAnalyticsData",
@@ -26009,8 +26102,6 @@
     "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
-    "playbook-generator",
-    "playbook-recommender",
     "semantic-search",
     "send-signature-email",
     "sequence-processor",
@@ -26058,7 +26149,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -26160,7 +26251,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -26222,7 +26313,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -26272,7 +26363,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -26335,7 +26426,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -26408,7 +26499,7 @@
     "group",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -26460,7 +26551,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -26543,7 +26634,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -26587,7 +26678,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -26663,7 +26754,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -26722,7 +26813,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -26816,7 +26907,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -26952,8 +27043,6 @@
    ],
    "edges": [
     "external-data",
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access",
     "win-loss-analyzer",
     "win-loss-record-deal"
@@ -26964,7 +27053,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -27032,8 +27121,6 @@
    ],
    "rpcs": [],
    "edges": [
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -27041,7 +27128,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -27112,8 +27199,6 @@
    ],
    "rpcs": [],
    "edges": [
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -27121,7 +27206,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -27192,8 +27277,6 @@
    ],
    "rpcs": [],
    "edges": [
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -27201,7 +27284,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -27272,8 +27355,6 @@
    ],
    "rpcs": [],
    "edges": [
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -27281,7 +27362,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -27341,7 +27422,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -27401,7 +27482,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -27472,8 +27553,6 @@
    ],
    "rpcs": [],
    "edges": [
-    "playbook-generator",
-    "playbook-recommender",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -27481,7 +27560,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -27568,6 +27647,7 @@
     "atualizar_apelidos_batch",
     "calculate_goal_progress",
     "deactivate_social_media",
+    "empresas_cnpj_resumo",
     "generate_pre_contact_briefing",
     "generate_rapport_suggestions",
     "remove_tag",
@@ -27583,9 +27663,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -27680,7 +27761,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -27725,7 +27806,8 @@
     "error_logs",
     "interactions",
     "neuro_behavioral_history",
-    "social_consent_audit"
+    "social_consent_audit",
+    "vak_analysis_history"
    ],
    "rpcs": [],
    "edges": [
@@ -27737,7 +27819,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -27819,7 +27901,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -27869,7 +27951,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -27959,7 +28041,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -28075,7 +28157,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -28184,7 +28266,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -28272,7 +28354,7 @@
     "sdr",
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -28342,7 +28424,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -28425,7 +28507,7 @@
     "group",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -28509,7 +28591,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -28623,7 +28705,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -28747,7 +28829,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -28826,7 +28908,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -28912,7 +28994,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -28990,9 +29072,9 @@
     "useCallback",
     "useContext",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEffect",
+    "useEndEntityRelationship",
     "useEntityRelationships",
     "useEntitySearch",
     "useImportWhatsAppMessages",
@@ -29009,8 +29091,8 @@
    "hooks_locais": [
     "useAuth",
     "useCreateEntityRelationship",
-    "useDeleteEntityRelationship",
     "useDeviceDetection",
+    "useEndEntityRelationship",
     "useEntityRelationships",
     "useImportWhatsAppMessages",
     "useWhatsAppMessages"
@@ -29033,7 +29115,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -29119,7 +29201,7 @@
     "group",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -29204,7 +29286,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   }
  ],
  "rotas_http_backend": [
