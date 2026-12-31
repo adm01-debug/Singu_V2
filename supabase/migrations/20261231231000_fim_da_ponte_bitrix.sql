@@ -282,6 +282,7 @@ DO $patch$
 DECLARE
   v_def text;
   v_antes text;
+  v_novo text;
 BEGIN
   SELECT pg_get_functiondef(p.oid) INTO v_def
     FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -290,17 +291,16 @@ BEGIN
     RAISE EXCEPTION 'generate_auto_alerts nao existe; a migration base nao foi aplicada';
   END IF;
   v_antes := v_def;
-  v_def := replace(v_def, format('JOIN profiles p ON p.bitrix_user_id = %s AND p.is_active IS TRUE', 'cu.vendedor_id'),
-                           format('JOIN users usr ON usr.id = %s AND usr.is_active IS TRUE', 'cu.vendedor_id'));
-  v_def := replace(v_def, format('SELECT DISTINCT ON (%s) p.id, %s', 'cu.company_id', 'cu.company_id'),
-                           format('SELECT DISTINCT ON (%s) %s, %s', 'cu.company_id',
-                                  '(SELECT pr.id FROM public.profiles pr WHERE pr.equipe_user_id = usr.id ORDER BY pr.is_active DESC LIMIT 1)',
-                                  'cu.company_id'));
-  v_def := replace(v_def, format('ORDER BY %s, p.created_at;', 'cu.company_id'), format('ORDER BY %s;', 'cu.company_id'));
-  IF v_def = v_antes THEN
+  -- profiles.id E o uuid do login (a ficha de equipe fica em users.id). O alerta
+  -- sempre foi para o dono da carteira: customers.vendedor_id e users.id e o uuid
+  -- do login e o mesmo das duas tabelas, entao o alerta nao muda de destinatario.
+  v_novo := replace(v_def,
+    format('JOIN profiles p ON p.%s = %s AND p.is_active IS TRUE', 'bitrix_user_id', 'cu.vendedor_id'),
+    format('JOIN profiles p ON p.id = (SELECT pr.id FROM public.profiles pr WHERE pr.equipe_user_id = %s ORDER BY pr.is_active DESC, pr.created_at LIMIT 1) AND p.is_active IS TRUE', 'cu.vendedor_id'));
+  IF v_novo = v_antes THEN
     RAISE EXCEPTION 'generate_auto_alerts sem o JOIN esperado: revise antes de aplicar';
   END IF;
-  EXECUTE v_def;
+  EXECUTE v_novo;
 END $patch$;
 
 -- DOWN (rollback)
