@@ -97,7 +97,8 @@ AS $fn$
 DECLARE
   v_uid uuid := auth.uid();
   v_nome text := nullif(btrim(regexp_replace(coalesce(p_nome, ''), '\s+', ' ', 'g')), '');
-  v_cnpj text := public.fn_cnpj_chave(p_cnpj);
+  -- Sem o "?": a trava de CNPJ aceita letra (CNPJ alfanum?rico) e esta fun??o recusaria o CNPJ que ela mesma aprova.
+  v_cnpj text := nullif(upper(regexp_replace(coalesce(p_cnpj, ''), '[^0-9A-Za-z]', '', 'g')), '');
   v_email text := nullif(lower(btrim(coalesce(p_email, ''))), '');
   v_motivo text := nullif(btrim(coalesce(p_motivo, '')), '');
   v_quem text;
@@ -185,6 +186,15 @@ BEGIN
     SELECT count(*) INTO v_parecidas FROM public.fn_cadastro_parecidas(d->>'nome', d->>'cnpj', d->>'email');
     IF v_parecidas > 0 AND length(btrim(coalesce(NEW.motivo, ''))) < 3 THEN
       RAISE EXCEPTION 'Há % empresa(s) parecida(s). Diga por que esta não é nenhuma delas.', v_parecidas USING ERRCODE = '22023';
+    END IF;
+    -- CNPJ que já está cadastrado não vira empresa: dizer onde ele está devolve o caso, e recusar sem enxergar
+    -- isso prendia o pedido, porque pedir de novo o mesmo CNPJ já está barrado.
+    -- (Em lista, "p.arquivada IS NOT TRUE" dentro de subconsulta deixava escapar a linha do CNPJ: conferido em ensaio.)
+    SELECT count(*) INTO v_parecidas FROM public.fn_cadastro_parecidas(d->>'nome', d->>'cnpj', d->>'email') p
+     WHERE 'CNPJ' = ANY (p.por) AND p.arquivada = false;
+    IF v_parecidas > 0 THEN
+      RAISE EXCEPTION 'Este CNPJ já está cadastrado em outra empresa. Pesquise pelo CNPJ ou fale com o gestor.'
+        USING ERRCODE = 'unique_violation', CONSTRAINT = 'companies_cnpj_unico', TABLE = 'companies';
     END IF;
     -- Sem dono: vai para o cadastro geral, como as empresas que já existem. A trava de CNPJ vale aqui também.
     INSERT INTO public.companies (nome_crm, cnpj, status) VALUES (d->>'nome', d->>'cnpj', 'ativo') RETURNING id INTO NEW.resultado_id;
