@@ -38,7 +38,7 @@ BEGIN
   INSERT INTO public.users(id, name) VALUES (app_vend, 'Prova papeis vendedor');
   INSERT INTO public.profiles(id, email, is_active) SELECT u.id, u.email, true FROM auth.users u WHERE u.id = vendedor
   ON CONFLICT (id) DO UPDATE SET is_active = true;
-  UPDATE public.profiles SET bitrix_user_id = app_vend WHERE id = vendedor;
+  UPDATE public.profiles SET equipe_user_id = app_vend WHERE id = vendedor;
   INSERT INTO public.user_roles(user_id, role) VALUES (vendedor, 'salesperson') ON CONFLICT DO NOTHING;
 
   -- 1. marcadores

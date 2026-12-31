@@ -23,8 +23,8 @@ SELECT pg_temp.id(u), u || '@vinculo.example.invalid', jsonb_build_object('first
 INSERT INTO public.profiles(id, email, is_active) SELECT u.id, u.email, true FROM auth.users u WHERE u.email LIKE '%@vinculo.example.invalid'
 ON CONFLICT (id) DO UPDATE SET is_active = true;
 INSERT INTO public.users(id, name) VALUES (987654322, 'Prova vinculo vendedor'), (987654323, 'Prova vinculo convidado');
-UPDATE public.profiles SET bitrix_user_id = 987654322 WHERE id = pg_temp.id('vendedor');
-UPDATE public.profiles SET bitrix_user_id = 987654323 WHERE id = pg_temp.id('convidado');
+UPDATE public.profiles SET equipe_user_id = 987654322 WHERE id = pg_temp.id('vendedor');
+UPDATE public.profiles SET equipe_user_id = 987654323 WHERE id = pg_temp.id('convidado');
 INSERT INTO public.user_roles(user_id, role) VALUES (pg_temp.id('vendedor'), 'salesperson'), (pg_temp.id('convidado'), 'salesperson'), (pg_temp.id('admin'), 'admin') ON CONFLICT DO NOTHING;
 INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('principal'), 'Prova Vinculo Principal', pg_temp.id('dono')), (pg_temp.id('segunda'), 'Prova Vinculo Segunda', pg_temp.id('dono')),
