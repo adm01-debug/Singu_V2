@@ -66,6 +66,20 @@ DO $g$ BEGIN
   END IF;
 END $g$;
 
+-- As policies de fallback (nome_all) nao existem na producao; retira-las devolve o estado de antes.
+DO $g$ DECLARE r record; BEGIN
+  FOR r IN SELECT tablename, policyname FROM pg_policies
+            WHERE schemaname='public' AND policyname ~ '_all$'
+              AND tablename IN ('achievements','badges','daily_challenges','weekly_challenges',
+                                'duplicate_candidates','inactivity_alerts','deal_competitors')
+  LOOP EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.policyname, r.tablename); END LOOP;
+  IF to_regclass('public.contact_report_overrides') IS NOT NULL THEN
+    DROP POLICY IF EXISTS "Users can view report overrides" ON public.contact_report_overrides;
+    DROP POLICY IF EXISTS "Users can insert report overrides" ON public.contact_report_overrides;
+    DROP POLICY IF EXISTS "Users can update report overrides" ON public.contact_report_overrides;
+  END IF;
+END $g$;
+
 -- A policy de criacao aponta para created_by; ela sai antes da coluna.
 DROP POLICY IF EXISTS sales_tasks_criar ON public.sales_tasks;
 DROP POLICY IF EXISTS clients_criar ON public.clients;
@@ -82,15 +96,44 @@ BEGIN
   END LOOP;
 END $g$;
 
+-- Gatilho que cite created_by sai antes da coluna (o de guarda de sales_tasks e um deles).
+DO $g$
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT c.relname AS tabela, g.tgname AS gatilho
+      FROM pg_trigger g
+      JOIN pg_class c ON c.oid = g.tgrelid
+     WHERE NOT g.tgisinternal
+       AND c.relnamespace = 'public'::regnamespace
+       AND pg_get_triggerdef(g.oid) LIKE '%created_by%'
+  LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON public.%I', r.gatilho, r.tabela);
+  END LOOP;
+END $g$;
+
 DO $g$ BEGIN
   IF to_regclass('public.sales_tasks') IS NOT NULL THEN
-    EXECUTE 'ALTER TABLE public.sales_tasks DROP COLUMN IF EXISTS created_by';
+    EXECUTE 'ALTER TABLE public.sales_tasks ADD COLUMN IF NOT EXISTS created_by uuid';
   END IF;
   IF to_regclass('public.clients') IS NOT NULL THEN
-    EXECUTE 'ALTER TABLE public.clients DROP COLUMN IF EXISTS created_by';
+    EXECUTE 'ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS created_by uuid';
   END IF;
   IF to_regclass('public.competitors') IS NOT NULL THEN
-    EXECUTE 'ALTER TABLE public.competitors DROP COLUMN IF EXISTS created_by';
+    EXECUTE 'ALTER TABLE public.competitors ADD COLUMN IF NOT EXISTS created_by uuid';
+  END IF;
+END $g$;
+
+-- A coluna created_by volta (a ida a criou) e, com ela, o gatilho de guarda que a vigiava.
+DO $g$ BEGIN
+  IF to_regclass('public.sales_tasks') IS NOT NULL
+     AND to_regprocedure('public.fn_sales_tasks_guarda()') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema='public' AND table_name='sales_tasks' AND column_name='created_by') THEN
+    DROP TRIGGER IF EXISTS trg_sales_tasks_guarda ON public.sales_tasks;
+    CREATE TRIGGER trg_sales_tasks_guarda
+      AFTER INSERT OR UPDATE OF created_by, salesperson_id, client_id ON public.sales_tasks
+      FOR EACH ROW EXECUTE FUNCTION public.fn_sales_tasks_guarda();
   END IF;
 END $g$;
 
