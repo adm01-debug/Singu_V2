@@ -364,19 +364,30 @@ Deno.serve(async (req) => {
     }
 
     // Send push notifications in parallel (can't be batched into a single payload)
+    // send-push-notification usa withAuthOrServiceRole, que recusa a anon key:
+    // com `supabase.functions.invoke` cada envio voltava 401 e nenhum push saia
+    // (~720 chamadas/dia). Edge que chama edge precisa da service role.
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const supabaseServiceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+
     const pushResults = await Promise.allSettled(
       pushTargets.map(async (t) => {
-        const { error: pushError } = await supabase.functions.invoke("send-push-notification", {
-          body: {
+        const response = await fetch(`${supabaseUrl}/functions/v1/send-push-notification`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${supabaseServiceRoleKey}`,
+            "x-trace-id": traceId,
+          },
+          body: JSON.stringify({
             userId: t.userId,
             title: t.title,
             body: t.body,
             data: { type: 'health_alert', contactId: t.contactId, url: t.contactId ? `/contatos/${t.contactId}` : '/' }
-          },
-          headers: { 'x-trace-id': traceId }
+          }),
         });
-        if (pushError) {
-          log.warn("push_notif_failed", { userId: t.userId, error: pushError.message });
+        if (!response.ok) {
+          log.warn("push_notif_failed", { userId: t.userId, status: response.status });
           return;
         }
         notificationsSent.push(`push:${t.contactId ?? 'resumo'}`);
