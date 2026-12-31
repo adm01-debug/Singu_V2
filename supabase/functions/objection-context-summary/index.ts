@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { withAuth, jsonError, jsonOk, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 /**
  * objection-context-summary
@@ -202,7 +203,7 @@ Gere o resumo do contexto.`;
 
     let parsedArgs: { summary?: string };
     try {
-      parsedArgs = JSON.parse(toolCall.function.arguments);
+      parsedArgs = parseToolArguments<{ summary?: string }>(toolCall.function.arguments);
     } catch {
       return jsonError("Não foi possível interpretar a resposta da IA", 502, req);
     }
