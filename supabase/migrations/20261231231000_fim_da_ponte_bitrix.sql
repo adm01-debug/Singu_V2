@@ -303,6 +303,34 @@ BEGIN
   EXECUTE v_novo;
 END $patch$;
 
+-- ---------------------------------------------------------------------------
+-- 9. Entrada de leads (#1150) também passa a falar pela ponte própria.
+--    As quatro funções usam bitrix_user_id só para ir de users.id ao login;
+--    equipe_user_id guarda exatamente o mesmo par (medido: 9 de 9 batem).
+-- ---------------------------------------------------------------------------
+DO $patch$
+DECLARE
+  v_def text;
+  v_antes text;
+  v_alvos text[] := ARRAY['fn_lead_vendedor', 'lead_vendedores', 'fn_lead_publicar'];
+  f text;
+BEGIN
+  FOREACH f IN ARRAY v_alvos LOOP
+    SELECT pg_get_functiondef(p.oid) INTO v_def
+      FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+     WHERE n.nspname = 'public' AND p.proname = f AND p.prokind = 'f';
+    IF v_def IS NULL THEN
+      RAISE EXCEPTION 'funcao % nao existe; a migration base nao foi aplicada', f;
+    END IF;
+    v_antes := v_def;
+    v_def := replace(v_def, 'p.' || 'bitrix_user_id', 'p.' || 'equipe_user_id');
+    IF v_def = v_antes THEN
+      RAISE EXCEPTION 'funcao % sem leitura de bitrix_user_id: revise antes de aplicar', f;
+    END IF;
+    EXECUTE v_def;
+  END LOOP;
+END $patch$;
+
 -- DOWN (rollback)
 -- ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_equipe_user_id_fkey;
 -- DROP INDEX IF EXISTS public.idx_profiles_equipe_user_id;
