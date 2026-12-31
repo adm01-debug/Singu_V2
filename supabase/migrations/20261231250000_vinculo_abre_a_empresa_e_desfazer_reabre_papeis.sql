@@ -249,6 +249,6 @@ BEGIN
   EXECUTE v_def;
 END;
 $patch$;
--- A permissão de chamada continua exatamente a que veio de 20261231210500 (o patch reconstrói o corpo).
-REVOKE ALL ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) TO authenticated, service_role;
+-- Só o servidor junta duplicadas: tests/rls/cnpj_unico_e_juncao.sql exige que usuário comum seja recusado.
+REVOKE ALL ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) TO service_role;
