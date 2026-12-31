@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95848456908c17dbb832d31e1a0d6b3e7f5f5f68",
+  "sha": "392fabc0384db9158277fd2ac5101252c2aed760",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 13:59 UTC",
+  "generated_at": "2026-12-31 14:10 UTC",
   "files_total": 5333,
   "code_files": 4774,
-  "code_lines": 677188
+  "code_lines": 677193
  },
  "version": "1.3.2",
- "facts_hash": "f223e93fb8141167",
+ "facts_hash": "f28e06e1fa461e3f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -213439,7 +213439,7 @@
   {
    "module": "src/components",
    "files": 1271,
-   "lines": 178505,
+   "lines": 178510,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -435202,7 +435202,7 @@
   },
   "src/components/abm/ABMAccountEditDialog.tsx": {
    "path": "src/components/abm/ABMAccountEditDialog.tsx",
-   "lines": 103,
+   "lines": 104,
    "exports": [
     "function ABMAccountEditDialog"
    ]
@@ -436803,7 +436803,7 @@
   },
   "src/components/analytics/EmotionalIntelligencePanel.tsx": {
    "path": "src/components/analytics/EmotionalIntelligencePanel.tsx",
-   "lines": 181
+   "lines": 182
   },
   "src/components/analytics/MonthlyReportWidget.tsx": {
    "path": "src/components/analytics/MonthlyReportWidget.tsx",
@@ -437174,7 +437174,7 @@
   },
   "src/components/auth/__tests__/RequirePermission.test.tsx": {
    "path": "src/components/auth/__tests__/RequirePermission.test.tsx",
-   "lines": 81,
+   "lines": 82,
    "is_test": true,
    "routes": [
     {
@@ -437478,7 +437478,7 @@
   },
   "src/components/bi/BiLayoutEditor.tsx": {
    "path": "src/components/bi/BiLayoutEditor.tsx",
-   "lines": 176,
+   "lines": 177,
    "exports": [
     "interface BitTabDefinition",
     "function BiLayoutEditor"
@@ -437744,7 +437744,7 @@
   },
   "src/components/carnegie/CarnegieExtendedLibrary.tsx": {
    "path": "src/components/carnegie/CarnegieExtendedLibrary.tsx",
-   "lines": 231,
+   "lines": 232,
    "exports": [
     "function CarnegieExtendedLibrary"
    ],
@@ -521560,10 +521560,38 @@
   }
  },
  "git": {
-  "sha": "95848456908c17dbb832d31e1a0d6b3e7f5f5f68",
+  "sha": "392fabc0384db9158277fd2ac5101252c2aed760",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "392fabc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: remove espaços no fim de linha em 20 arquivos (#1170)",
+    "files": [
+     "src/components/abm/ABMAccountEditDialog.tsx",
+     "src/components/analytics/ChurnPredictionPanel.tsx",
+     "src/components/analytics/ClosingScoreAlertsList.tsx",
+     "src/components/analytics/ClosingScoreRanking.tsx",
+     "src/components/analytics/DealVelocityPanel.tsx",
+     "src/components/analytics/EmotionalIntelligencePanel.tsx",
+     "src/components/analytics/PurchasePatternsPanel.tsx",
+     "src/components/ask-crm/AskCrmChat.tsx",
+     "src/components/auth/__tests__/RequirePermission.test.tsx",
+     "src/components/bi/BiLayoutEditor.tsx",
+     "src/components/bulk-actions/BulkActionsBar.tsx",
+     "src/components/carnegie/AppreciationPanel.tsx",
+     "src/components/carnegie/CarnegieDashboard.tsx",
+     "src/components/carnegie/CarnegieExtendedLibrary.tsx",
+     "src/components/carnegie/CarnegieQuickAccess.tsx",
+     "src/components/carnegie/CarnegieScorePanel.tsx",
+     "src/components/carnegie/FaceSavingPanel.tsx",
+     "src/components/carnegie/IdentityLabelingPanel.tsx",
+     "src/components/carnegie/NobleCausePanel.tsx",
+     "src/components/carnegie/ProgressCelebrationPanel.tsx"
+    ]
+   },
    {
     "sha": "9584845",
     "date": "2026-12-31",
@@ -522103,29 +522131,6 @@
     "files": [
      "e2e/support/contacts.ts"
     ]
-   },
-   {
-    "sha": "eba0c84",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: calcula horário, conversão DISC e eficácia por canal do histórico real (#1078)",
-    "files": [
-     "src/components/analytics/DISCConversionMetricsPanel.tsx",
-     "src/components/analytics/TriggerAnalyticsPanel.tsx",
-     "src/components/contact-detail/BestTimeToContactCard.tsx",
-     "src/components/contact-detail/ContactTimeHeatmap.tsx",
-     "src/hooks/__tests__/useContactTimeAnalysis.test.tsx",
-     "src/hooks/useContactRelationalData.ts",
-     "src/hooks/useContactTimeAnalysis.ts",
-     "src/hooks/useDISCConversionMetrics.ts",
-     "src/hooks/useTriggerAnalytics.ts",
-     "src/lib/__tests__/conversaoEEficacia.test.ts",
-     "src/lib/__tests__/horariosDeContato.test.ts",
-     "src/lib/conversaoPorDISC.ts",
-     "src/lib/eficaciaPorCanal.ts",
-     "src/lib/horariosDeContato.ts",
-     "src/lib/lerTodasAsPaginas.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -522170,10 +522175,6 @@
     2
    ],
    [
-    "src/hooks/useContactRelationalData.ts",
-    2
-   ],
-   [
     "src/pages/FilaRevisao.tsx",
     2
    ],
@@ -522206,7 +522207,11 @@
     2
    ],
    [
-    ".github/workflows/contexto.yml",
+    "src/components/abm/ABMAccountEditDialog.tsx",
+    1
+   ],
+   [
+    "src/components/analytics/ChurnPredictionPanel.tsx",
     1
    ]
   ]

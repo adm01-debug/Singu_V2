@@ -934,7 +934,7 @@
   {
    "arquivo": "src/components/auth/__tests__/RequirePermission.test.tsx",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 82,
    "testa": [
     "src/components/auth/RequirePermission.tsx"
    ],

@@ -845,7 +845,7 @@
     "ABMAccountEditDialog"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 104,
    "dominio": "components/abm",
    "hooks_locais": [
     "useUpdateABMAccount"
@@ -2533,7 +2533,7 @@
     "EmotionalIntelligencePanel"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "components/analytics",
    "hooks_locais": [
     "useEmotionalIntelligence"
@@ -3034,7 +3034,7 @@
     "BitTabDefinition"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 177,
    "dominio": "components/bi",
    "hooks_locais": [
     "useToast"
@@ -3368,7 +3368,7 @@
     "CarnegieExtendedLibrary"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 232,
    "dominio": "components/carnegie",
    "hooks_locais": [],
    "tabelas": [],

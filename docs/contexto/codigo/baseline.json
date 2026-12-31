@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95848456908c17dbb832d31e1a0d6b3e7f5f5f68",
+  "commit": "392fabc0384db9158277fd2ac5101252c2aed760",
   "branch": "main",
-  "data_commit": "2026-12-31T10:53:13-03:00",
+  "data_commit": "2026-12-31T11:00:13-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "392fabc",
+    "data": "2026-12-31",
+    "assunto": "chore: remove espaços no fim de linha em 20 arquivos (#1170)"
+   },
    {
     "sha": "9584845",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "84008e5",
     "data": "2026-12-26",
     "assunto": "ci(rls): matriz e cobertura de rls saem da producao e rodam so no banco descartavel (#1048)"
-   },
-   {
-    "sha": "fd4bbc2",
-    "data": "2026-12-26",
-    "assunto": "feat(contatos): ficha mostra e edita campos pessoais, documentos e saúde (#1091)"
    }
   ],
-  "arquivos_mudados_7d": 375,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -168,16 +168,16 @@
     "mudancas": 67
    },
    {
+    "pasta": "src/components/analytics",
+    "mudancas": 58
+   },
+   {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
    },
    {
     "pasta": "src/components/crm",
     "mudancas": 53
-   },
-   {
-    "pasta": "src/components/analytics",
-    "mudancas": 52
    },
    {
     "pasta": "src/components/company-detail",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 295
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },
  "contagens": {
   "arquivos_total": 5220,
   "arquivos_codigo": 3187,
-  "linhas_codigo": 550024,
+  "linhas_codigo": 550029,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 1271,
-   "linhas": 178505
+   "linhas": 178510
   },
   "src/config": {
    "arquivos": 1,
