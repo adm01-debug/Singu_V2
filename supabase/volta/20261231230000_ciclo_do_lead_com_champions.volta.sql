@@ -14,13 +14,17 @@ DROP FUNCTION IF EXISTS public.fn_evento_inbox_reprocessar(uuid);
 DROP FUNCTION IF EXISTS public.eventos_tratador_do_sistema();
 DROP FUNCTION IF EXISTS public.leads_publicar_pendentes();
 DROP FUNCTION IF EXISTS public.fn_lead_responder_repasse(text);
-DROP FUNCTION IF EXISTS public.fn_evento_inbox_aplicar_repasse();
+DROP FUNCTION IF EXISTS public.fn_evento_inbox_aplicar_repasse(evento_inbox);
 DROP FUNCTION IF EXISTS public.fn_lead_movimento_triagem();
 DROP FUNCTION IF EXISTS public.fn_lead_movimento_vendedor();
 DROP FUNCTION IF EXISTS public.fn_lead_movimento_entrada();
 DROP FUNCTION IF EXISTS public.fn_lead_publicar_atribuicao(uuid, text, boolean);
 DROP FUNCTION IF EXISTS public.fn_lead_publicar_fila(uuid, text, integer, text, uuid);
-DROP FUNCTION IF EXISTS public.fn_instante_iso();
+DO $g$ DECLARE r record; BEGIN
+  FOR r IN SELECT p.oid::regprocedure AS s FROM pg_proc p
+            WHERE p.pronamespace='public'::regnamespace AND p.proname='fn_instante_iso'
+  LOOP EXECUTE format('DROP FUNCTION IF EXISTS %s', r.s); END LOOP;
+END $g$;
 
 DROP POLICY IF EXISTS lead_repasses_servico ON public.lead_repasses;
 

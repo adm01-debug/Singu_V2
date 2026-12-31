@@ -2,6 +2,15 @@
 -- A ida so ALTERA policy de leitura: deixa o gestor (e o administrador com segundo fator) ler telefone, e-mail,
 -- contato, negocio e interacao de todos. A volta devolve as quatro tabelas de telefone e e-mail a regra anterior:
 -- so o dono do cadastro, o administrador e o servidor da carteira. Nenhuma linha muda.
+-- A ida criou tambem as regras _gestor_select e _admin_select; a volta derruba.
+DROP POLICY IF EXISTS company_phones_gestor_select ON public.company_phones;
+DROP POLICY IF EXISTS contact_phones_gestor_select ON public.contact_phones;
+DROP POLICY IF EXISTS contacts_admin_select ON public.contacts;
+DROP POLICY IF EXISTS deals_admin_select ON public.deals;
+DROP POLICY IF EXISTS interactions_admin_select ON public.interactions;
+DROP POLICY IF EXISTS company_emails_gestor_select ON public.company_emails;
+DROP POLICY IF EXISTS contact_emails_gestor_select ON public.contact_emails;
+
 -- Como rodar: psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>
 
 BEGIN;

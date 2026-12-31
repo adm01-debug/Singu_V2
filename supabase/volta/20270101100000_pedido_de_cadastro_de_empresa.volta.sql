@@ -20,7 +20,13 @@ DROP FUNCTION IF EXISTS public.fn_fila_revisao_aplicar_cadastro();
 DROP FUNCTION IF EXISTS public.cadastro_meus_pedidos();
 DROP FUNCTION IF EXISTS public.cadastro_pedir(text, text, text, text, text);
 DROP FUNCTION IF EXISTS public.cadastro_pedido_parecidas(uuid);
-DROP FUNCTION IF EXISTS public.fn_cadastro_parecidas(text, text);
+-- A ida criou esta funcao com tres argumentos; a de dois argumentos nao nasceu aqui.
+DO $g$ DECLARE r record; BEGIN
+  FOR r IN SELECT p.oid::regprocedure AS s FROM pg_proc p
+            WHERE p.pronamespace='public'::regnamespace AND p.proname='fn_cadastro_parecidas'
+              AND pg_get_function_identity_arguments(p.oid) LIKE '%p_nome%,%p_cnpj%,%p_email%'
+  LOOP EXECUTE format('DROP FUNCTION IF EXISTS %s', r.s); END LOOP;
+END $g$;
 
 DROP INDEX IF EXISTS public.idx_fila_revisao_solicitante;
 
