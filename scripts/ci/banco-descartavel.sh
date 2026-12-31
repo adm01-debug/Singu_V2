@@ -19,10 +19,21 @@
 set -uo pipefail
 
 NOME="${1:-singu-ci-descartavel}"
+<<<<<<< HEAD
 # Fixa o binario, nao so a versao: a 17.6.1.100 tem defeito medido (funcao RETURNS TABLE
 # negada para authenticated cai com signal 11 em vez de 42501). Producao roda 17.6.1.159.
 # Diagnostico: docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md
 IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.159}"
+||||||| parent of a05d8f1dd (fix(rls): matriz volta a rodar inteira (crash do Postgres 17.6, role vazando e fixture nova))
+IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.6.1.100}"
+=======
+# 17.6 segfaulta o backend quando um role nao-superuser chama qualquer funcao sem
+# EXECUTE (reproduzido em minima escala: CREATE FUNCTION + REVOKE EXECUTE + SET ROLE
+# authenticated). O sintoma no CI era a sessao do gate morrendo no meio e as fixtures
+# seguintes aparecendo como "NÃO EXECUTOU". Corrigido no 17.12, que devolve
+# "permission denied for function" como esperado.
+IMAGEM="${IMAGEM_DESCARTAVEL:-supabase/postgres:17.12.0.012}"
+>>>>>>> a05d8f1dd (fix(rls): matriz volta a rodar inteira (crash do Postgres 17.6, role vazando e fixture nova))
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
