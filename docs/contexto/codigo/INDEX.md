@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44bbb6687e7a8c4a951817ca6b04c8ac433299fc` (2026-12-30T11:36:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95848456908c17dbb832d31e1a0d6b3e7f5f5f68` (2026-12-31T10:53:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -543,7 +543,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 38581 nós · 62503 arestas · 3948 comunidades · grafo do commit `44bbb668`
+- 38581 nós · 62503 arestas · 3948 comunidades · grafo do commit `95848456`
 - comunidades maiores: ref_lib (822), ref_hooks (764), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), react (406), ref_types (394), Iniciado e parado no meio (360) (360), ref_components (344), functions/_shared/auth.ts (329), date-fns (298), framer-motion (295), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `9584845` fix(ci): índice de contexto busca a branch com o token do workflow (#1174)
 - 2026-12-30 `44bbb66` feat(leads): lead do site na triagem, com volta completa (#1150)
 - 2026-12-29 `29a59ff` feat(empresas): papéis, vínculos e CNPJ único, com o kit de eventos 0.23.0 (#1108)
 - 2026-12-29 `5a87a3c` ci: obrigatórias no executor próprio e testes de navegador fora da produção (#1114)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `ffd08d9` fix(seguranca): tela de seguranca faz o que promete e troca de senha pede a atual (#1100)
 - 2026-12-26 `44bc63e` fix(whatsapp): interacao nao se perde nem duplica na reentrega da evolution (#1097)
 - 2026-12-26 `3005b81` fix(seguranca): tira chave privada do google dos arquivos arquivados (#1094)
-- 2026-12-26 `9319223` fix(validacao): webhook grava so campos permitidos e erros chegam legiveis (#1102)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

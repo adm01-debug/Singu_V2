@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "44bbb6687e7a8c4a951817ca6b04c8ac433299fc",
+  "sha": "95848456908c17dbb832d31e1a0d6b3e7f5f5f68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 12:25 UTC",
+  "generated_at": "2026-12-31 13:59 UTC",
   "files_total": 5333,
   "code_files": 4774,
   "code_lines": 677188
@@ -521560,10 +521560,19 @@
   }
  },
  "git": {
-  "sha": "44bbb6687e7a8c4a951817ca6b04c8ac433299fc",
+  "sha": "95848456908c17dbb832d31e1a0d6b3e7f5f5f68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9584845",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ci): índice de contexto busca a branch com o token do workflow (#1174)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "44bbb66",
     "date": "2026-12-30",
@@ -522117,23 +522126,6 @@
      "src/lib/horariosDeContato.ts",
      "src/lib/lerTodasAsPaginas.ts"
     ]
-   },
-   {
-    "sha": "496fd14",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: detecção de duplicados cobre todos os registros do usuário (#1079)",
-    "files": [
-     "docs/estado/01_CORE_CRM.md",
-     "src/hooks/__tests__/dedup-relations.contract.test.ts",
-     "src/hooks/useDedupEngine.ts",
-     "src/hooks/useMergeRecords.ts",
-     "src/lib/__tests__/fuzzyDedup.test.ts",
-     "src/lib/fuzzyDedup.ts",
-     "src/lib/similarityJoin.ts",
-     "src/pages/Deduplicacao.tsx",
-     "src/pages/__tests__/Deduplicacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -522163,10 +522155,6 @@
    ],
    [
     "src/test/migrations-papeis-e-cnpj.test.ts",
-    2
-   ],
-   [
-    "docs/estado/01_CORE_CRM.md",
     2
    ],
    [
@@ -522216,6 +522204,10 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    1
    ]
   ]
  }
