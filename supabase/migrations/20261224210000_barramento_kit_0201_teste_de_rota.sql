@@ -53,8 +53,8 @@ begin
     v_faltando := v_faltando || 'fn_chave_pix_publicar_evento nao devolve text'::text;
   end if;
 
-  if not exists (select 1 from pg_trigger where tgname = 'trg_evento_inbox_singu_aplicar') then
-    v_faltando := v_faltando || 'gatilho trg_evento_inbox_singu_aplicar'::text;
+  if not exists (select 1 from pg_trigger where tgname = 'trg_evento_inbox_processar' and tgenabled <> 'D') then
+    v_faltando := v_faltando || 'gatilho trg_evento_inbox_processar ativo'::text;
   end if;
 
   if cardinality(v_faltando) > 0 then
