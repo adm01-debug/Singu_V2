@@ -14,8 +14,11 @@ import {
   buildFallbackOrder,
   buildKeywordIndex,
   candidatesFor,
+  CATALOG_DB_COLUMNS,
+  fromDbRow,
   keywordsFrom,
   normalizeText,
+  type CatalogDbRow,
   type CatalogItem,
   type ProductRow,
 } from "./catalog.ts";
@@ -64,14 +67,13 @@ async function loadCatalogRows(supabase: SupabaseClient): Promise<ProductRow[]> 
     for (let offset = 0; offset < CATALOG_MAX_ROWS; offset += CATALOG_PAGE_SIZE) {
       const { data, error } = await supabase
         .from('products')
-        .select('name, category_name, sale_price, suggested_price, stock_quantity, order_count, target_audience, use_cases, key_benefits, tags')
+        .select(CATALOG_DB_COLUMNS)
         .eq('is_active', true)
-        .eq('is_deleted', false)
-        .gt('sale_price', 0)
+        .gt('unit_price', 0)
         .order('sku', { ascending: true })
         .range(offset, offset + CATALOG_PAGE_SIZE - 1);
       if (error) throw error;
-      const page = (data ?? []) as ProductRow[];
+      const page = ((data ?? []) as CatalogDbRow[]).map(fromDbRow);
       rows.push(...page);
       if (page.length < CATALOG_PAGE_SIZE) break;
     }

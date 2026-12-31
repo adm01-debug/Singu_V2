@@ -16,10 +16,8 @@ export interface CatalogItem {
   keywords: string[];
 }
 
-// Espelha as colunas reais de public.products (o ERP Promo Gifts). Nomes de
-// coluna diferentes dos usados antes ("category", "unit_price", "stock_qty",
-// "metadata") faziam o select falhar em silencio e o motor caia no catalogo
-// SaaS legado mesmo com 8 mil produtos cadastrados.
+// Produto como o motor usa, com os nomes do ERP Promo Gifts. A tabela
+// public.products do Singu tem outros nomes: ver CatalogDbRow.
 export interface ProductRow {
   name: string | null;
   category_name: string | null;
@@ -32,6 +30,35 @@ export interface ProductRow {
   use_cases?: string[] | null;
   key_benefits?: string[] | null;
   tags?: unknown;
+}
+
+/**
+ * Linha de public.products no banco do Singu, como sync-product-catalog grava:
+ * o que nao tem coluna propria fica em `metadata`. Pedir aqui os nomes do ERP
+ * faz o select falhar e o motor cair no catalogo SaaS legado.
+ */
+export interface CatalogDbRow {
+  name: string | null;
+  category: string | null;
+  unit_price: number | null;
+  stock_qty: number | null;
+  metadata: Partial<Pick<ProductRow, 'order_count' | 'target_audience' | 'use_cases' | 'key_benefits' | 'tags'>> | null;
+}
+
+export const CATALOG_DB_COLUMNS = 'name, category, unit_price, stock_qty, metadata';
+
+export function fromDbRow(row: CatalogDbRow): ProductRow {
+  return {
+    name: row.name,
+    category_name: row.category,
+    sale_price: row.unit_price,
+    stock_quantity: row.stock_qty,
+    order_count: row.metadata?.order_count,
+    target_audience: row.metadata?.target_audience,
+    use_cases: row.metadata?.use_cases,
+    key_benefits: row.metadata?.key_benefits,
+    tags: row.metadata?.tags,
+  };
 }
 
 export const MAX_CANDIDATES_PER_CONTACT = 12;
