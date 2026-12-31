@@ -41,7 +41,6 @@ const COMPANY_MAPPINGS: FieldMapping[] = [
   { local: 'tipo_cooperativa', external: 'tipo_cooperativa', type: 'TEXT', transformation: '—', notes: '' },
   { local: 'website', external: 'website', type: 'TEXT', transformation: '—', notes: '' },
   { local: 'logo_url', external: 'logo_url', type: 'TEXT', transformation: '—', notes: '' },
-  { local: 'bitrix_company_id', external: 'bitrix_company_id', type: 'INTEGER', transformation: '—', notes: '' },
   { local: 'lead_score', external: 'lead_score', type: 'INTEGER', transformation: '—', notes: 'Só externo' },
   { local: 'lead_status', external: 'lead_status', type: 'TEXT', transformation: '—', notes: 'Só externo' },
 ];

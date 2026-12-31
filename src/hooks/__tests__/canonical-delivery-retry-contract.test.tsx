@@ -131,9 +131,13 @@ describe('Conclusão parcial não duplica a interação na mesma instância', ()
 });
 
 describe('Preparar destinatários não comprova envio de e-mail', () => {
-  function campaignQueries(existing: { contact_id: string }[] = [], insertError: Error | null = null) {
+  function campaignQueries(
+    existing: { contact_id: string }[] = [],
+    insertError: Error | null = null,
+    rows = [{ id: 'contato-1', email: 'contato@example.invalid' }],
+  ) {
     const campaigns = queryResult([]);
-    const contacts = queryResult([{ id: 'contato-1', email: 'contato@example.invalid', first_name: 'Contato', last_name: null }]);
+    const contacts = queryResult(rows);
     const recipients = queryResult(existing);
     const inserted = queryResult(null, insertError);
     let recipientCalls = 0;
@@ -171,6 +175,19 @@ describe('Preparar destinatários não comprova envio de e-mail', () => {
     });
     expect(inserted.insert).not.toHaveBeenCalled();
     expect(mocks.success).not.toHaveBeenCalled();
+  });
+
+  it('dois contatos com o mesmo e-mail viram um destinatário só', async () => {
+    const { inserted, campaigns } = campaignQueries([], null, [
+      { id: 'contato-1', email: 'Mesmo@example.invalid' },
+      { id: 'contato-2', email: 'mesmo@example.invalid' },
+    ]);
+    const { result } = renderHook(() => useEmailCampaigns(), { wrapper });
+    await act(async () => {
+      await expect(result.current.sendCampaign.mutateAsync('campanha-1')).resolves.toMatchObject({ recipientsCount: 1, newlyAdded: 1 });
+    });
+    expect(inserted.insert).toHaveBeenCalledWith([expect.objectContaining({ contact_id: 'contato-1' })]);
+    expect(campaigns.update).toHaveBeenCalledWith({ total_recipients: 1 });
   });
 
   it('propaga a falha do lote sem aviso de preparação concluída', async () => {

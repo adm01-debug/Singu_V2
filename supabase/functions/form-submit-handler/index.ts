@@ -1,6 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { resolveContractVersion, withVersionHeaders } from "../_shared/contract-version.ts";
+import { POLITICA_CONTRATO, validarPayloadFormulario } from "./payload.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5, message: "Too many form submissions. Please wait before trying again." });
 
@@ -21,32 +23,23 @@ Deno.serve(async (req) => {
   if (bodyError) return bodyError;
 
   try {
-    const body = rawBody && typeof rawBody === "object" && !Array.isArray(rawBody)
-      ? rawBody as Record<string, unknown>
-      : {};
-    const { slug, data, utms = {}, page_url, user_agent } = body || {};
-
     // AUDC-06: honeypot invisivel preenchido = bot. Responde ok sem gravar para nao
-    // ensinar o robo a detectar a armadilha.
-    const honeypot = body["_hp"] ?? body["website_url"];
+    // ensinar o robo a detectar a armadilha. Vem antes do contrato de proposito:
+    // 422 com a lista de campos entregaria a armadilha ao robo.
+    const honeypot = rawBody["_hp"] ?? rawBody["website_url"];
     if (typeof honeypot === "string" && honeypot.trim() !== "") {
       return new Response(JSON.stringify({ ok: true }), {
         headers: { ...cors, "Content-Type": "application/json" },
       });
     }
 
-    if (!slug || typeof slug !== "string" || slug.length > 128) {
-      return new Response(JSON.stringify({ error: "slug required (string ≤128 chars)" }), {
-        status: 400,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return new Response(JSON.stringify({ error: "data must be a plain object" }), {
-        status: 400,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
+    // Contrato versionado: sem x-contract-version o formulario fica no v1 de sempre.
+    const ver = resolveContractVersion(req, POLITICA_CONTRATO);
+    if (ver instanceof Response) return ver;
+
+    const contrato = validarPayloadFormulario(ver, rawBody, req, cors);
+    if (contrato instanceof Response) return withVersionHeaders(contrato, ver);
+    const { slug, data, utms, page_url, user_agent } = contrato.data;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -63,9 +56,12 @@ Deno.serve(async (req) => {
 
     if (error) throw error;
 
-    return new Response(JSON.stringify({ ok: true, ...result }), {
-      headers: { ...cors, "Content-Type": "application/json" },
-    });
+    return withVersionHeaders(
+      new Response(JSON.stringify({ ok: true, ...result }), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      }),
+      ver,
+    );
   } catch (e) {
     console.error("form-submit-handler error", e);
     return new Response(JSON.stringify({ error: "Internal server error" }), {

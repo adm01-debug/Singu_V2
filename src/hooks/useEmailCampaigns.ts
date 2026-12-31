@@ -13,7 +13,7 @@ export interface EmailCampaign {
   subject: string;
   content_html: string | null;
   content_text: string | null;
-  status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'cancelled';
+  status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'cancelled' | 'paused' | 'failed';
   segment_filter: Record<string, unknown>;
   tags: string[];
   scheduled_at: string | null;
@@ -86,7 +86,7 @@ export function useEmailCampaigns() {
 
   /**
    * Materializa destinatários a partir dos contatos do usuário com email válido,
-   * mantendo-os pendentes. Não existe neste contrato um produtor de entrega confirmado;
+   * mantendo-os pendentes. Quem envia é a edge `send-email-campaign` (`useDispatchCampaign`);
    * preparar destinatários não comprova envio e não deve alterar status/sent_at da campanha.
    */
   const sendCampaign = useMutation({
@@ -125,14 +125,20 @@ export function useEmailCampaigns() {
 
       let noSegmento = eligible;
       if (temSegmento) {
-        const { data: fullRows, error: fullErr } = await supabase
-          .from('contacts')
-          .select('*')
-          .eq('user_id', user.id)
-          .not('email', 'is', null);
-        if (fullErr) throw fullErr;
+        const fullRows: Record<string, unknown>[] = [];
+        for (let offset = 0; ; offset += PAGE) {
+          const { data: page, error: fullErr } = await supabase
+            .from('contacts')
+            .select('*')
+            .eq('user_id', user.id)
+            .not('email', 'is', null)
+            .range(offset, offset + PAGE - 1);
+          if (fullErr) throw fullErr;
+          fullRows.push(...((page ?? []) as Record<string, unknown>[]));
+          if (!page || page.length < PAGE) break;
+        }
         const permitidos = new Set(
-          ((fullRows ?? []) as Record<string, unknown>[])
+          fullRows
             .filter((row) => matchesSegment(row as unknown as FlattenedContactLike, segmentFilter!))
             .map((row) => row.id as string),
         );
@@ -142,13 +148,29 @@ export function useEmailCampaigns() {
         }
       }
 
-      const { data: existing, error: existingError } = await supabase.from('campaign_recipients')
-        .select('contact_id').eq('user_id', user.id).eq('campaign_id', campaignId).limit(10000);
-      if (existingError) throw existingError;
-      const existingIds = new Set((existing ?? []).map(r => r.contact_id));
+      // O PostgREST corta a resposta em 1.000 linhas: sem paginar, a repetição reinseriria
+      // destinatários e bateria no índice único.
+      const existingIds = new Set<string | null>();
+      const emails = new Set<string>();
+      let jaPreparados = 0;
+      for (let offset = 0; ; offset += PAGE) {
+        const { data: page, error: existingError } = await supabase.from('campaign_recipients')
+          .select('contact_id, email').eq('user_id', user.id).eq('campaign_id', campaignId)
+          .range(offset, offset + PAGE - 1);
+        if (existingError) throw existingError;
+        (page ?? []).forEach(r => { existingIds.add(r.contact_id); if (r.email) emails.add(r.email.toLowerCase()); });
+        jaPreparados += page?.length ?? 0;
+        if (!page || page.length < PAGE) break;
+      }
 
+      // Índice único (campaign_id, email): dois contatos com o mesmo e-mail derrubariam o lote.
       const toInsert = noSegmento
-        .filter(c => !existingIds.has(c.id))
+        .filter(c => {
+          const email = c.email!.toLowerCase();
+          if (existingIds.has(c.id) || emails.has(email)) return false;
+          emails.add(email);
+          return true;
+        })
         .map(c => ({
           campaign_id: campaignId,
           user_id: user.id,
@@ -165,17 +187,18 @@ export function useEmailCampaigns() {
         if (insError) throw insError;
       }
 
+      const total = jaPreparados + toInsert.length;
       const { error: updError } = await supabase.from('email_campaigns').update({
-        total_recipients: noSegmento.length,
+        total_recipients: total,
       }).eq('user_id', user.id).eq('id', campaignId);
       if (updError) throw updError;
 
-      return { recipientsCount: noSegmento.length, newlyAdded: toInsert.length, deliveryConfirmed: false };
+      return { recipientsCount: total, newlyAdded: toInsert.length, deliveryConfirmed: false };
     },
     onSuccess: ({ recipientsCount, newlyAdded }) => {
       qc.invalidateQueries({ queryKey: key });
       qc.invalidateQueries({ queryKey: ['campaign-recipients'] });
-      toast.warning(`${recipientsCount} destinatários preparados (${newlyAdded} novos). Nenhum envio foi confirmado: falta integrar o serviço de entrega.`);
+      toast.warning(`${recipientsCount} destinatários preparados (${newlyAdded} novos). Nenhum envio foi confirmado: use "Enviar agora" para disparar.`);
     },
     onError: (e: Error) => {
       toast.error(`Falha ao enviar: ${parseApiError(e)}`);
