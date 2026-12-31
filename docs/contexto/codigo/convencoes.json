@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)",
    "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)",
    "chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)",
    "chore: registra a auditoria de branches de 31/12/2026 (#1171)",
-   "chore: remove espaços no fim de linha em 20 arquivos (#1170)",
-   "fix(ci): índice de contexto busca a branch com o token do workflow (#1174)"
+   "chore: remove espaços no fim de linha em 20 arquivos (#1170)"
   ]
  },
  "pr_template": null,

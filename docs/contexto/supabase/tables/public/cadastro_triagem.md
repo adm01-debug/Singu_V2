@@ -44,7 +44,7 @@
 | cadastro_triagem_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | cadastro_triagem_confianca_check | CHECK | `CHECK (confianca = ANY (ARRAY['alta'::text, 'media'::text, 'baixa'::text]))` |  |  | sim |
 | cadastro_triagem_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| cadastro_triagem_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['zapp'::text, 'hello'::text, 'outro'::text]))` |  |  | sim |
+| cadastro_triagem_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['zapp'::text, 'hello'::text, 'site'::text, 'outro'::text]))` |  |  | sim |
 | cadastro_triagem_papel_check | CHECK | `CHECK (papel = ANY (ARRAY['cliente'::text, 'fornecedor'::text, 'prestador'::text, 'transportadora'::text, 'parceiro'::text, 'concorrente'::text, 'outro'::text]))` |  |  | sim |
 | cadastro_triagem_pkey | PRIMARY KEY | `PRIMARY KEY (contact_id)` |  |  | sim |
 | cadastro_triagem_status_check | CHECK | `CHECK (status = ANY (ARRAY['aguardando'::text, 'sugerido'::text, 'aplicado'::text, 'confirmado'::text]))` |  |  | sim |

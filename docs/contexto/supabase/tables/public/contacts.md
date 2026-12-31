@@ -219,6 +219,7 @@
 | public.contact_trigger_preferences | contact_trigger_preferences_contact_id_fkey | contact_id | CASCADE |
 | public.contact_values | contact_values_contact_id_fkey | contact_id | CASCADE |
 | public.contacts | contacts_duplicate_of_fkey | duplicate_of | NO ACTION |
+| public.contato_nao_contatar | contato_nao_contatar_contact_id_fkey | contact_id | RESTRICT |
 | public.crm_alerts | crm_alerts_contact_id_fkey | contact_id | CASCADE |
 | public.crm_automation_logs | crm_automation_logs_contact_id_fkey | contact_id | CASCADE |
 | public.crm_consent_audit_logs | crm_consent_audit_logs_contact_id_fkey | contact_id | CASCADE |

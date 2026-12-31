@@ -722,6 +722,9 @@ Uso e tamanho em `stats.md`.
 | public.contacts | idx_contacts_updated_at | btree | updated_at | não | sim |  |
 | public.contacts | idx_contacts_user_created | btree | user_id, created_at | não | sim |  |
 | public.contacts | idx_contacts_user_id | btree | user_id | não | sim |  |
+| public.contato_nao_contatar | contato_nao_contatar_pedido_unico | btree | origem, referencia | sim | sim |  |
+| public.contato_nao_contatar | contato_nao_contatar_pkey | btree | id | sim | sim |  |
+| public.contato_nao_contatar | idx_contato_nao_contatar_valendo | btree | contact_id | não | sim | `(situacao = 'valendo'::text)` |
 | public.contratos_produzidos | contratos_produzidos_pkey | btree | tipo | sim | sim |  |
 | public.conversation_analyses | conversation_analyses_pkey | btree | id | sim | sim |  |
 | public.conversation_analyses | conversation_analyses_user_id_interaction_id_key | btree | user_id, interaction_id | sim | sim |  |
@@ -1117,6 +1120,10 @@ Uso e tamanho em `stats.md`.
 | public.lead_assignments | idx_assignments_type | btree | assignment_type | não | sim |  |
 | public.lead_assignments | idx_lead_assignments_user_id | btree | user_id | não | sim |  |
 | public.lead_assignments | lead_assignments_pkey | btree | id | sim | sim |  |
+| public.lead_entradas | idx_lead_entradas_fila | btree | na_fila_desde | não | sim | `(na_fila_desde IS NOT NULL)` |
+| public.lead_entradas | idx_lead_entradas_prazo | btree | prazo_em | não | sim | `((prazo_em IS NOT NULL) AND (prazo_estourado_em IS NULL))` |
+| public.lead_entradas | lead_entradas_captado_unico | btree | origem_sistema, lead_captado_id | sim | sim |  |
+| public.lead_entradas | lead_entradas_pkey | btree | lead_id | sim | sim |  |
 | public.lead_history | idx_lead_history_lead_id | btree | lead_id | não | sim |  |
 | public.lead_history | lead_history_pkey | btree | id | sim | sim |  |
 | public.lead_magnet_downloads | idx_lmd_magnet | btree | magnet_id | não | sim |  |
@@ -1155,6 +1162,7 @@ Uso e tamanho em `stats.md`.
 | public.lead_sources | lead_sources_nome_key | btree | nome | sim | sim |  |
 | public.lead_sources | lead_sources_pkey | btree | id | sim | sim |  |
 | public.leads | idx_leads_company_id | btree | company_id | não | sim | `(company_id IS NOT NULL)` |
+| public.leads | idx_leads_contact | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.leads | idx_leads_criador_criado | btree | created_by_id, created_at | não | sim | `(deleted_at IS NULL)` |
 | public.leads | idx_leads_owner_criado | btree | owner_id, created_at | não | sim | `(deleted_at IS NULL)` |
 | public.leads | idx_leads_status_criado | btree | status, created_at | não | sim | `(deleted_at IS NULL)` |
@@ -1640,6 +1648,7 @@ Uso e tamanho em `stats.md`.
 | public.user_roles | user_roles_user_id_role_key | btree | user_id, role | sim | sim |  |
 | public.user_ui_preferences | user_ui_preferences_pkey | btree | id | sim | sim |  |
 | public.user_ui_preferences | user_ui_preferences_user_id_scope_key | btree | user_id, scope | sim | sim |  |
+| public.users | uq_users_dp_colaborador | btree | dp_colaborador_id | sim | sim | `(dp_colaborador_id IS NOT NULL)` |
 | public.users | uq_users_email | btree |  | sim | sim | `(NULLIF(btrim(email), ''::text) IS NOT NULL)` |
 | public.users | users_pkey | btree | id | sim | sim |  |
 | public.vak_analysis_history | idx_vak_analysis_contact | btree | contact_id | não | sim |  |

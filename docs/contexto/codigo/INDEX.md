@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9fc955f4478ac50fd1223b24fbfb38788d3519c` (2026-12-31T11:23:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170` (2026-12-31T12:55:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -543,8 +543,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 38587 nós · 62508 arestas · 3848 comunidades · grafo do commit `e9fc955f`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_components (405), @tanstack/react-query (394), functions/_shared/auth.ts (390), Iniciado e parado no meio (360) (360), vitest (346), react (334), framer-motion (300), react-router-dom (299), ref_hooks (299), date-fns (280)
+- 38588 nós · 62509 arestas · 3950 comunidades · grafo do commit `85170dc2`
+- comunidades maiores: @tanstack/react-query (836), Implementado OK (729) (730), ref_hooks (645), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_lib (368), react (366), Iniciado e parado no meio (360) (360), ref_types (337), framer-motion (316), date-fns (300), ref_components (279), withAuth (270)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,8 +554,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
 - docs/qa/security-definer-audit.md (13)
 - tests/rls/security_definer_hardening.sql (13)
-- tests/rls/functions_authenticated_allowlist.sql (11)
 - docs/RUNBOOK.md (10)
+- tests/rls/functions_authenticated_allowlist.sql (10)
 - e2e/support/contacts.ts (8)
 - supabase/functions/_shared/fetch-utils_test.ts (8)
 - deno.lock (7)
@@ -678,7 +678,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
 - `docs/TECH_DEBT.md` — 🚩 TECH DEBT BACKLOG — SINGU CRM (46 linhas)
 - `docs/audit_report.md` — 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM (88 linhas)
-- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (148 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (161 linhas)
 - `docs/data-dictionary.md` — 📖 Dicionário de Dados — SINGU CRM (4488 linhas)
 - `docs/er-diagram.md` — 📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM (226 linhas)
 - `docs/postmortem-example.md` — Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data) (99 linhas)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `85170dc` chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)
 - 2026-12-31 `e9fc955` chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)
 - 2026-12-31 `cfb6dc2` chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)
 - 2026-12-31 `5cf22c7` chore: registra a auditoria de branches de 31/12/2026 (#1171)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `92f646a` fix(telas): remove numero e analise inventados das telas de contato e copy (#1101)
 - 2026-12-26 `66fd509` fix(seguranca): restricao de IP/pais vale em toda edge com withAuth (#1106)
 - 2026-12-26 `4a4afc4` chore(qualidade): travas de tamanho, casts, migrations e segredos passam a valer (#1105)
-- 2026-12-26 `fd41415` fix(performance): contatos carregam em paginas maiores e respostas das edges sao validadas (#1104)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

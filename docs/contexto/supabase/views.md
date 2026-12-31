@@ -4239,7 +4239,7 @@ SELECT i.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.companies, public.contacts, public.lead_sources, public.leads, public.pipeline_stages, public.pipelines |
+| depende de | public.companies, public.contacts, public.contato_nao_contatar, public.lead_entradas, public.lead_sources, public.leads, public.pipeline_stages, public.pipelines |
 | populada | n/a |
 | comentário |  |
 
@@ -4289,13 +4289,56 @@ SELECT l.id,
     ps.cor AS stage_cor,
     ls.nome AS source_nome,
     c.nome_crm AS company_nome,
-    ct.full_name AS contact_nome_vinculado
+    ct.full_name AS contact_nome_vinculado,
+    e.origem_sistema,
+    e.lead_captado_id,
+    e.canal,
+    e.captado_em,
+    e.criterio,
+    e.vendedor_nome,
+    e.na_fila_desde,
+    e.motivo_fila,
+    e.distribuido_em,
+    e.prazo_em,
+    e.prazo_estourado_em,
+    e.triagem,
+    e.divergencias,
+    e.cidade,
+    e.aceita_contato,
+        CASE
+            WHEN e.lead_id IS NOT NULL THEN array_remove(ARRAY[
+            CASE
+                WHEN NULLIF(btrim(l.contato_nome::text), ''::text) IS NULL THEN 'nome'::text
+                ELSE NULL::text
+            END,
+            CASE
+                WHEN NULLIF(btrim(l.contato_telefone::text), ''::text) IS NULL THEN 'telefone'::text
+                ELSE NULL::text
+            END,
+            CASE
+                WHEN NULLIF(btrim(l.contato_email::text), ''::text) IS NULL THEN 'email'::text
+                ELSE NULL::text
+            END,
+            CASE
+                WHEN l.company_id IS NULL THEN 'empresa'::text
+                ELSE NULL::text
+            END,
+            CASE
+                WHEN 'cadastro_pendente'::text = ANY (ct.tags) THEN 'cadastro'::text
+                ELSE NULL::text
+            END], NULL::text)
+            ELSE NULL::text[]
+        END AS pendencias,
+    nc.id AS nao_contatar_id,
+    nc.situacao AS nao_contatar_situacao
    FROM leads l
      LEFT JOIN pipelines p ON l.pipeline_id = p.id
      LEFT JOIN pipeline_stages ps ON l.stage_id = ps.id
      LEFT JOIN lead_sources ls ON l.source_id = ls.id
      LEFT JOIN companies c ON l.company_id = c.id
      LEFT JOIN contacts ct ON l.contact_id = ct.id
+     LEFT JOIN lead_entradas e ON e.lead_id = l.id
+     LEFT JOIN contato_nao_contatar nc ON nc.origem = e.origem_sistema AND nc.referencia = e.lead_captado_id
   WHERE l.deleted_at IS NULL;
 ```
 

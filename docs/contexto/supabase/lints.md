@@ -281,7 +281,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.lead_magnets.lead_magnets_form_id_fkey | FK sem índice nas colunas ['form_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_routing_rules.lead_routing_rules_fallback_rule_id_fkey | FK sem índice nas colunas ['fallback_rule_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lead_score_threshold_log.lead_score_threshold_log_automation_id_fkey | FK sem índice nas colunas ['automation_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.leads.leads_contact_id_fkey | FK sem índice nas colunas ['contact_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.leads.leads_pipeline_id_fkey | FK sem índice nas colunas ['pipeline_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.leads.leads_source_id_fkey | FK sem índice nas colunas ['source_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.leads.leads_stage_id_fkey | FK sem índice nas colunas ['stage_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

@@ -11,7 +11,11 @@ BEGIN
   IF NOT FOUND THEN
     RETURN NULL;
   END IF;
-  v_resultado := public.fn_evento_inbox_aplicar(v_evento);
+  IF v_evento.tipo = 'lead.captado' THEN
+    v_resultado := public.fn_evento_inbox_aplicar_lead(v_evento);
+  ELSE
+    v_resultado := public.fn_evento_inbox_aplicar(v_evento);
+  END IF;
   IF v_resultado IS DISTINCT FROM 'OK' AND v_resultado IS DISTINCT FROM 'IGNORADO' THEN
     RAISE EXCEPTION '%', coalesce(v_resultado, 'SEM_RESULTADO');
   END IF;

@@ -394,6 +394,7 @@
 | public.contacts | assigned_by_id | public.users | id | NO ACTION | NO ACTION |
 | public.contacts | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.contacts | duplicate_of | public.contacts | id | NO ACTION | NO ACTION |
+| public.contato_nao_contatar | contact_id | public.contacts | id | RESTRICT | NO ACTION |
 | public.conversational_search_cache | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.coop_sistemas | grupo_economico_id | public.grupos_economicos | id | NO ACTION | NO ACTION |
 | public.cooperativa_indicadores_ifdata | company_id | public.companies | id | CASCADE | NO ACTION |
@@ -517,6 +518,7 @@
 | public.interactions | usuario_responsavel_id | public.users | id | NO ACTION | NO ACTION |
 | public.lead_assignments | previous_owner | public.sales_team_members | id | SET NULL | NO ACTION |
 | public.lead_assignments | routing_rule_id | public.lead_routing_rules | id | SET NULL | NO ACTION |
+| public.lead_entradas | lead_id | public.leads | id | RESTRICT | NO ACTION |
 | public.lead_history | lead_id | public.leads | id | CASCADE | NO ACTION |
 | public.lead_history | stage_anterior_id | public.pipeline_stages | id | NO ACTION | NO ACTION |
 | public.lead_history | stage_novo_id | public.pipeline_stages | id | NO ACTION | NO ACTION |

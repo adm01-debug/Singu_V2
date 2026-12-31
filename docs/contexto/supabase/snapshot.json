@@ -52644,6 +52644,123 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "referencia",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -77081,6 +77198,344 @@
         "schema": "public",
         "table": "lead_assignments",
         "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_sistema",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_captado_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "canal",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "captado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cidade",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uf",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceita_contato",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "achado_por",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "divergencias",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criterio",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_nome",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "na_fila_desde",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo_fila",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "distribuido_em",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "distribuido_por",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_em",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_estourado_em",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_acao_em",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alerta_parado_em",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triagem",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triado_em",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triado_por",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "publicado_em",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 26,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -111351,6 +111806,19 @@
         "type": "date"
       },
       {
+        "comment": "Id da pessoa no Departamento Pessoal V3. Só a carga de lá preenche.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dp_colaborador_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "users",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -129351,6 +129819,240 @@
         "name": "contact_nome_vinculado",
         "nullable": true,
         "position": 45,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_sistema",
+        "nullable": true,
+        "position": 46,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_captado_id",
+        "nullable": true,
+        "position": 47,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "canal",
+        "nullable": true,
+        "position": 48,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "captado_em",
+        "nullable": true,
+        "position": 49,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criterio",
+        "nullable": true,
+        "position": 50,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_nome",
+        "nullable": true,
+        "position": 51,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "na_fila_desde",
+        "nullable": true,
+        "position": 52,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo_fila",
+        "nullable": true,
+        "position": 53,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "distribuido_em",
+        "nullable": true,
+        "position": 54,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_em",
+        "nullable": true,
+        "position": 55,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_estourado_em",
+        "nullable": true,
+        "position": 56,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triagem",
+        "nullable": true,
+        "position": 57,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "divergencias",
+        "nullable": true,
+        "position": 58,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cidade",
+        "nullable": true,
+        "position": 59,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceita_contato",
+        "nullable": true,
+        "position": 60,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pendencias",
+        "nullable": true,
+        "position": 61,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nao_contatar_id",
+        "nullable": true,
+        "position": 62,
+        "schema": "public",
+        "table": "vw_leads_full",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nao_contatar_situacao",
+        "nullable": true,
+        "position": 63,
         "schema": "public",
         "table": "vw_leads_full",
         "type": "text"
@@ -167195,7 +167897,7 @@
           "origem"
         ],
         "deferrable": false,
-        "definition": "CHECK (origem = ANY (ARRAY['zapp'::text, 'hello'::text, 'outro'::text]))",
+        "definition": "CHECK (origem = ANY (ARRAY['zapp'::text, 'hello'::text, 'site'::text, 'outro'::text]))",
         "name": "cadastro_triagem_origem_check",
         "on_delete": null,
         "on_update": null,
@@ -174088,6 +174790,77 @@
         "ref_table": null,
         "schema": "public",
         "table": "contacts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE RESTRICT",
+        "name": "contato_nao_contatar_contact_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "referencia"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem, referencia)",
+        "name": "contato_nao_contatar_pedido_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "contato_nao_contatar_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao = ANY (ARRAY['a_confirmar'::text, 'valendo'::text, 'nao_procede'::text, 'autorizou_de_novo'::text]))",
+        "name": "contato_nao_contatar_situacao_valida",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_nao_contatar",
         "type": "CHECK",
         "validated": true
       },
@@ -182001,6 +182774,180 @@
         "ref_table": null,
         "schema": "public",
         "table": "lead_assignments",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "achado_por"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (achado_por = ANY (ARRAY['id'::text, 'email_e_telefone'::text, 'email'::text, 'telefone'::text]))",
+        "name": "lead_entradas_achado_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "canal"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (canal = ANY (ARRAY['whatsapp'::text, 'telefone'::text, 'email'::text, 'formulario'::text, 'rede_social'::text, 'indicacao'::text]))",
+        "name": "lead_entradas_canal_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem_sistema",
+          "lead_captado_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem_sistema, lead_captado_id)",
+        "name": "lead_entradas_captado_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "criterio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (criterio = ANY (ARRAY['carteira'::text, 'contato'::text, 'gestor'::text]))",
+        "name": "lead_entradas_criterio_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "na_fila_desde",
+          "motivo_fila"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((na_fila_desde IS NULL) = (motivo_fila IS NULL))",
+        "name": "lead_entradas_fila_tem_motivo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "lead_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE RESTRICT",
+        "name": "lead_entradas_lead_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "leads",
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo_fila"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (motivo_fila = ANY (ARRAY['sem_vendedor'::text, 'vendedor_sem_acesso'::text, 'cadastro_repetido'::text, 'empresa_reprovada'::text, 'parado_15_dias'::text]))",
+        "name": "lead_entradas_motivo_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem_sistema"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem_sistema = ANY (ARRAY['zapp'::text, 'hello'::text, 'site'::text, 'site_premium'::text, 'fuxico'::text, 'lux'::text]))",
+        "name": "lead_entradas_origem_valida",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "lead_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (lead_id)",
+        "name": "lead_entradas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "triagem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (triagem = ANY (ARRAY['cliente'::text, 'fornecedor'::text, 'sem_qualidade'::text]))",
+        "name": "lead_entradas_triagem_valida",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_entradas",
         "type": "CHECK",
         "validated": true
       },
@@ -196786,6 +197733,15 @@
           "jobname": "singu-edge-process-evolution-dlq",
           "schedule": "3-59/5 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.leads_verificar_prazos();",
+          "database": "postgres",
+          "jobid": 5072,
+          "jobname": "singu-leads-prazos",
+          "schedule": "*/15 11-21 * * 1-5",
+          "username": "postgres"
         }
       ]
     },
@@ -209456,6 +210412,7 @@
           "db": [
             "public.eventos_republicar_sem_destino",
             "public.fn_chave_pix_publicar_evento",
+            "public.fn_lead_publicar",
             "public.trg_companies_eventos_cadastro",
             "public.trg_contacts_eventos_cadastro"
           ],
@@ -209821,7 +210778,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "43da195aae7bbb30",
+        "definition_sha": "1db7bcfe1889d3d4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212375,7 +213332,8 @@
             "public.empresa_juntar_duplicada",
             "public.empresas_cnpj_resumo",
             "public.empresas_sem_cnpj_enfileirar",
-            "public.fn_companies_cnpj_unico"
+            "public.fn_companies_cnpj_unico",
+            "public.fn_evento_inbox_aplicar_lead"
           ],
           "triggers": [],
           "views": [
@@ -212670,6 +213628,78 @@
         "volatility": "stable"
       },
       {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a2a492e9d943d685",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_contato_nao_contatar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contato_nao_contatar.trg_contato_nao_contatar_carimbo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a001b67204d712e2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_contato_nao_contatar_carimbo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -212955,7 +213985,10 @@
           "code_total_files": 6,
           "cron": [],
           "db": [
-            "public.empresa_contatos_vinculados"
+            "public.empresa_contatos_vinculados",
+            "public.fn_lead_vendedor",
+            "public.lead_contato",
+            "public.lead_distribuir"
           ],
           "triggers": [],
           "views": []
@@ -213354,6 +214387,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_tratador_do_sistema"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tratador de lead.captado: acha ou abre o contato, cria o lead, define o vendedor ou a fila do gestor e publica lead.criado.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "81e5ccfa662f0f03",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_evento_inbox_aplicar_lead",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento evento_inbox",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261221171500_ligacao_hello_no_historico.sql",
               "hits": 1
             }
@@ -213443,7 +214513,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "2cd7af05003230b8",
+        "definition_sha": "51e869c17736b5c6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213675,6 +214745,421 @@
       {
         "args": "",
         "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.leads.trg_leads_acao_do_vendedor"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b9d20346f10148b7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_acao_do_vendedor",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_lead_id uuid, p_para uuid[], p_titulo text, p_texto text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.lead_distribuir",
+            "public.leads_verificar_prazos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5fe1efb5ceb81011",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_lead_avisar",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_email text, p_tel text, p_pendentes boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bffb674e6439f60a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_lead_candidatos",
+        "owner": "postgres",
+        "returns": "TABLE(contato uuid, por_email boolean, por_tel boolean)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.lead_distribuir",
+            "public.lead_triar",
+            "public.lead_vendedores"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "73e1c84b0e58197d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_exigir_gestor",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_lead_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.leads_verificar_prazos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ce8e787af15a18e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_publicar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_lead_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.leads_verificar_prazos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "98acf49126c32990",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_lead_ultima_acao",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_contato uuid, p_empresa uuid, OUT vendedor uuid, OUT nome text, OUT criterio text, OUT motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.lead_distribuir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "134c00f3cd553b96",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_vendedor",
+        "owner": "postgres",
+        "returns": "record",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_lead_id uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.lead_triar",
+            "public.leads_verificar_prazos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e0b6dc4f5dca8852",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_voltar_para_fila",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_lead_exigir_gestor"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "64cf309e33741d09",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_leads_cuida_da_fila",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.leads_verificar_prazos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3a88aa4f55cb38b4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_leads_gestores",
+        "owner": "postgres",
+        "returns": "SETOF uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.leads.trg_leads_guarda_entrada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7f1d60ffce56663c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_leads_guarda_entrada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [],
           "code_total_files": 0,
           "cron": [],
@@ -213757,7 +215242,8 @@
           "cron": [],
           "db": [
             "public.cnpj_repetido_pares",
-            "public.empresas_sem_cnpj_enfileirar"
+            "public.empresas_sem_cnpj_enfileirar",
+            "public.fn_evento_inbox_aplicar_lead"
           ],
           "triggers": [],
           "views": []
@@ -213864,6 +215350,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_inicio timestamp with time zone, p_horas numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.fn_lead_voltar_para_fila",
+            "public.lead_distribuir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Soma horas úteis: seg a sex, 8h às 18h de São Paulo (mesma régua do kit de tarefas). Não conhece feriado: o calendário é do DP.",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "89a11a4a71ff048a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_prazo_horas_uteis",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -236723,6 +238248,7 @@
             "public.encrypt_connection_config",
             "public.fn_dono_do_cadastro",
             "public.fn_gestao_com_segundo_fator",
+            "public.fn_leads_cuida_da_fila",
             "public.fn_profiles_campos_da_administracao",
             "public.fn_vinculo_ponta_minha",
             "public.get_ai_gateway_health",
@@ -237766,6 +239292,201 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_lead_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useFilaDeLeads.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Contato do lead para quem o recebeu: só nome, cargo, empresa e contato comercial. Única porta que o lead abre.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9c509e4d1f6bd166",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lead_contato",
+        "owner": "postgres",
+        "returns": "TABLE(nome text, cargo text, empresa text, telefone text, email text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_lead_id uuid, p_vendedor uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useFilaDeLeads.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "703568abcb3ac87b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_distribuir",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_lead_id uuid, p_destino text, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useFilaDeLeads.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "21a39c0e68719000",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_triar",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useFilaDeLeads.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.lead_distribuir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "614dd3910c75deeb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_vendedores",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, nome text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "5072:singu-leads-prazos"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "1b54eb92bd5464a4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "leads_verificar_prazos",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -252664,7 +254385,9 @@
           "code_total_files": 9,
           "cron": [],
           "db": [
+            "public.fn_evento_inbox_aplicar_lead",
             "public.fn_evento_inbox_aplicar_ligacao",
+            "public.fn_lead_candidatos",
             "public.ingest_zapp_whatsapp_messages",
             "public.sync_interaction_from_zapp",
             "public.zapp_criar_contatos_novos"
@@ -258406,6 +260129,13 @@
     "grants": {
       "columns": [
         {
+          "column": "situacao",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "contato_nao_contatar"
+        },
+        {
           "column": "description",
           "grantee": "anon",
           "privileges": "SELECT",
@@ -263881,6 +265611,18 @@
           "table": "contacts"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "contato_nao_contatar"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "contato_nao_contatar"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -265511,6 +267253,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lead_assignments"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_entradas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lead_entradas"
         },
         {
           "grantee": "authenticated",
@@ -280888,6 +282642,49 @@
       },
       {
         "columns": [
+          "origem",
+          "referencia"
+        ],
+        "definition": "CREATE UNIQUE INDEX contato_nao_contatar_pedido_unico ON public.contato_nao_contatar USING btree (origem, referencia)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contato_nao_contatar_pedido_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "contato_nao_contatar"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX contato_nao_contatar_pkey ON public.contato_nao_contatar USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contato_nao_contatar_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contato_nao_contatar"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_contato_nao_contatar_valendo ON public.contato_nao_contatar USING btree (contact_id) WHERE (situacao = 'valendo'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contato_nao_contatar_valendo",
+        "predicate": "(situacao = 'valendo'::text)",
+        "schema": "public",
+        "table": "contato_nao_contatar"
+      },
+      {
+        "columns": [
           "tipo"
         ],
         "definition": "CREATE UNIQUE INDEX contratos_produzidos_pkey ON public.contratos_produzidos USING btree (tipo)",
@@ -286512,6 +288309,63 @@
       },
       {
         "columns": [
+          "na_fila_desde"
+        ],
+        "definition": "CREATE INDEX idx_lead_entradas_fila ON public.lead_entradas USING btree (na_fila_desde) WHERE (na_fila_desde IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_lead_entradas_fila",
+        "predicate": "(na_fila_desde IS NOT NULL)",
+        "schema": "public",
+        "table": "lead_entradas"
+      },
+      {
+        "columns": [
+          "prazo_em"
+        ],
+        "definition": "CREATE INDEX idx_lead_entradas_prazo ON public.lead_entradas USING btree (prazo_em) WHERE ((prazo_em IS NOT NULL) AND (prazo_estourado_em IS NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_lead_entradas_prazo",
+        "predicate": "((prazo_em IS NOT NULL) AND (prazo_estourado_em IS NULL))",
+        "schema": "public",
+        "table": "lead_entradas"
+      },
+      {
+        "columns": [
+          "origem_sistema",
+          "lead_captado_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_entradas_captado_unico ON public.lead_entradas USING btree (origem_sistema, lead_captado_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_entradas_captado_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_entradas"
+      },
+      {
+        "columns": [
+          "lead_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_entradas_pkey ON public.lead_entradas USING btree (lead_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_entradas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_entradas"
+      },
+      {
+        "columns": [
           "lead_id"
         ],
         "definition": "CREATE INDEX idx_lead_history_lead_id ON public.lead_history USING btree (lead_id)",
@@ -287050,6 +288904,20 @@
         "method": "btree",
         "name": "idx_leads_company_id",
         "predicate": "(company_id IS NOT NULL)",
+        "schema": "public",
+        "table": "leads"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_leads_contact ON public.leads USING btree (contact_id) WHERE (contact_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_leads_contact",
+        "predicate": "(contact_id IS NOT NULL)",
         "schema": "public",
         "table": "leads"
       },
@@ -293977,6 +295845,20 @@
         "table": "user_ui_preferences"
       },
       {
+        "columns": [
+          "dp_colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_users_dp_colaborador ON public.users USING btree (dp_colaborador_id) WHERE (dp_colaborador_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_users_dp_colaborador",
+        "predicate": "(dp_colaborador_id IS NOT NULL)",
+        "schema": "public",
+        "table": "users"
+      },
+      {
         "columns": [],
         "definition": "CREATE UNIQUE INDEX uq_users_email ON public.users USING btree (lower(btrim(email))) WHERE (NULLIF(btrim(email), ''::text) IS NOT NULL)",
         "is_primary": false,
@@ -298335,12 +300217,6 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['automation_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.lead_score_threshold_log.lead_score_threshold_log_automation_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['contact_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.leads.leads_contact_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -308116,6 +309992,11 @@
         "name": "cnpj_unico_e_juncao_de_duplicadas",
         "statements": null,
         "version": "20261231210500"
+      },
+      {
+        "name": "entrada_de_leads",
+        "statements": null,
+        "version": "20261231220000"
       }
     ],
     "policies": [
@@ -317348,6 +319229,42 @@
         "with_check": null
       },
       {
+        "cmd": "UPDATE",
+        "name": "contato_nao_contatar_decisao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "using": "(EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE (c.id = contato_nao_contatar.contact_id)))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE (c.id = contato_nao_contatar.contact_id)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "contato_nao_contatar_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "using": "(EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE (c.id = contato_nao_contatar.contact_id)))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "contato_nao_contatar_servico",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "contato_nao_contatar",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
         "cmd": "ALL",
         "name": "contratos_produzidos_service_role",
         "permissive": "PERMISSIVE",
@@ -322932,6 +324849,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "lead_entradas_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_entradas",
+        "using": "(EXISTS ( SELECT 1\n   FROM leads l\n  WHERE (l.id = lead_entradas.lead_id)))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "lead_entradas_servico",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "lead_entradas",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
         "cmd": "INSERT",
         "name": "lead_history_insert",
         "permissive": "PERMISSIVE",
@@ -323578,6 +325519,18 @@
         "table": "lead_sources",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "leads_gestor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "leads",
+        "using": "( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -338210,6 +340163,21 @@
         "schema": "public"
       },
       {
+        "comment": "Pedidos para não receber contato comercial, com data e origem. Só \"valendo\" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contato_nao_contatar",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -340195,6 +342163,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "lead_assignments",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Lead que entrou pelo barramento (lead.captado): origem, fila do gestor, vendedor, prazo e triagem. Só o banco escreve.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lead_entradas",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -346143,6 +348126,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_contato_nao_contatar_carimbo BEFORE UPDATE OF situacao ON contato_nao_contatar FOR EACH ROW WHEN (new.situacao IS DISTINCT FROM old.situacao) EXECUTE FUNCTION fn_contato_nao_contatar_carimbo()",
+        "events": "UPDATE",
+        "function": "public.fn_contato_nao_contatar_carimbo",
+        "level": "ROW",
+        "name": "trg_contato_nao_contatar_carimbo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contato_nao_contatar",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_conv_analyses_audit AFTER INSERT OR DELETE OR UPDATE ON conversation_analyses FOR EACH ROW EXECUTE FUNCTION audit_trigger_fn()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.audit_trigger_fn",
@@ -347736,6 +349730,28 @@
         "status": "enabled",
         "table": "leads",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_leads_acao_do_vendedor AFTER UPDATE OF status ON leads FOR EACH ROW WHEN (new.owner_id IS NOT NULL AND new.status IS DISTINCT FROM old.status AND new.status IS DISTINCT FROM 'novo'::lead_status) EXECUTE FUNCTION fn_lead_acao_do_vendedor()",
+        "events": "UPDATE",
+        "function": "public.fn_lead_acao_do_vendedor",
+        "level": "ROW",
+        "name": "trg_leads_acao_do_vendedor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "leads",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_leads_guarda_entrada BEFORE UPDATE OF owner_id, created_by_id, deleted_at, contact_id ON leads FOR EACH ROW EXECUTE FUNCTION fn_leads_guarda_entrada()",
+        "events": "UPDATE",
+        "function": "public.fn_leads_guarda_entrada",
+        "level": "ROW",
+        "name": "trg_leads_guarda_entrada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "leads",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER set_updated_at BEFORE UPDATE ON life_events FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
@@ -352343,10 +354359,12 @@
       },
       {
         "comment": null,
-        "definition": " SELECT l.id,\n    l.codigo,\n    l.pipeline_id,\n    l.stage_id,\n    l.status,\n    l.company_id,\n    l.contact_id,\n    l.empresa_nome,\n    l.empresa_cnpj,\n    l.contato_nome,\n    l.contato_email,\n    l.contato_telefone,\n    l.contato_cargo,\n    l.source_id,\n    l.campanha,\n    l.utm_source,\n    l.utm_medium,\n    l.utm_campaign,\n    l.temperatura,\n    l.score,\n    l.prioridade,\n    l.valor_estimado,\n    l.owner_id,\n    l.created_by_id,\n    l.data_primeiro_contato,\n    l.data_ultimo_contato,\n    l.data_qualificacao,\n    l.data_conversao,\n    l.sla_expira_em,\n    l.sla_status,\n    l.interesse,\n    l.observacoes,\n    l.tags_array,\n    l.dados_extras,\n    l.convertido_para_deal_id,\n    l.motivo_desqualificacao,\n    l.created_at,\n    l.updated_at,\n    l.deleted_at,\n    p.nome AS pipeline_nome,\n    ps.nome AS stage_nome,\n    ps.cor AS stage_cor,\n    ls.nome AS source_nome,\n    c.nome_crm AS company_nome,\n    ct.full_name AS contact_nome_vinculado\n   FROM leads l\n     LEFT JOIN pipelines p ON l.pipeline_id = p.id\n     LEFT JOIN pipeline_stages ps ON l.stage_id = ps.id\n     LEFT JOIN lead_sources ls ON l.source_id = ls.id\n     LEFT JOIN companies c ON l.company_id = c.id\n     LEFT JOIN contacts ct ON l.contact_id = ct.id\n  WHERE l.deleted_at IS NULL;",
+        "definition": " SELECT l.id,\n    l.codigo,\n    l.pipeline_id,\n    l.stage_id,\n    l.status,\n    l.company_id,\n    l.contact_id,\n    l.empresa_nome,\n    l.empresa_cnpj,\n    l.contato_nome,\n    l.contato_email,\n    l.contato_telefone,\n    l.contato_cargo,\n    l.source_id,\n    l.campanha,\n    l.utm_source,\n    l.utm_medium,\n    l.utm_campaign,\n    l.temperatura,\n    l.score,\n    l.prioridade,\n    l.valor_estimado,\n    l.owner_id,\n    l.created_by_id,\n    l.data_primeiro_contato,\n    l.data_ultimo_contato,\n    l.data_qualificacao,\n    l.data_conversao,\n    l.sla_expira_em,\n    l.sla_status,\n    l.interesse,\n    l.observacoes,\n    l.tags_array,\n    l.dados_extras,\n    l.convertido_para_deal_id,\n    l.motivo_desqualificacao,\n    l.created_at,\n    l.updated_at,\n    l.deleted_at,\n    p.nome AS pipeline_nome,\n    ps.nome AS stage_nome,\n    ps.cor AS stage_cor,\n    ls.nome AS source_nome,\n    c.nome_crm AS company_nome,\n    ct.full_name AS contact_nome_vinculado,\n    e.origem_sistema,\n    e.lead_captado_id,\n    e.canal,\n    e.captado_em,\n    e.criterio,\n    e.vendedor_nome,\n    e.na_fila_desde,\n    e.motivo_fila,\n    e.distribuido_em,\n    e.prazo_em,\n    e.prazo_estourado_em,\n    e.triagem,\n    e.divergencias,\n    e.cidade,\n    e.aceita_contato,\n        CASE\n            WHEN e.lead_id IS NOT NULL THEN array_remove(ARRAY[\n            CASE\n                WHEN NULLIF(btrim(l.contato_nome::text), ''::text) IS NULL THEN 'nome'::text\n                ELSE NULL::text\n            END,\n            CASE\n                WHEN NULLIF(btrim(l.contato_telefone::text), ''::text) IS NULL THEN 'telefone'::text\n                ELSE NULL::text\n            END,\n            CASE\n                WHEN NULLIF(btrim(l.contato_email::text), ''::text) IS NULL THEN 'email'::text\n                ELSE NULL::text\n            END,\n            CASE\n                WHEN l.company_id IS NULL THEN 'empresa'::text\n                ELSE NULL::text\n            END,\n            CASE\n                WHEN 'cadastro_pendente'::text = ANY (ct.tags) THEN 'cadastro'::text\n                ELSE NULL::text\n            END], NULL::text)\n            ELSE NULL::text[]\n        END AS pendencias,\n    nc.id AS nao_contatar_id,\n    nc.situacao AS nao_contatar_situacao\n   FROM leads l\n     LEFT JOIN pipelines p ON l.pipeline_id = p.id\n     LEFT JOIN pipeline_stages ps ON l.stage_id = ps.id\n     LEFT JOIN lead_sources ls ON l.source_id = ls.id\n     LEFT JOIN companies c ON l.company_id = c.id\n     LEFT JOIN contacts ct ON l.contact_id = ct.id\n     LEFT JOIN lead_entradas e ON e.lead_id = l.id\n     LEFT JOIN contato_nao_contatar nc ON nc.origem = e.origem_sistema AND nc.referencia = e.lead_captado_id\n  WHERE l.deleted_at IS NULL;",
         "depends_on": [
           "public.companies",
           "public.contacts",
+          "public.contato_nao_contatar",
+          "public.lead_entradas",
           "public.lead_sources",
           "public.leads",
           "public.pipeline_stages",

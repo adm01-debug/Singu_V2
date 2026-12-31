@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
+  "commit": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
   "branch": "main",
-  "data_commit": "2026-12-31T11:23:36-03:00",
+  "data_commit": "2026-12-31T12:55:11-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "85170dc",
+    "data": "2026-12-31",
+    "assunto": "chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)"
+   },
    {
     "sha": "e9fc955",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "1689cf5",
     "data": "2026-12-26",
     "assunto": "fix(rls): reconstrói o que só existia em produção (#1092)"
-   },
-   {
-    "sha": "bca6afc",
-    "data": "2026-12-26",
-    "assunto": "feat(whaticket): linha do tempo traz nome do atendente e só é trocada depois de conferida (#1093)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -218,11 +218,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
+    "arquivo": "docs/RUNBOOK.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/RUNBOOK.md",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 10
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/orphan-modules-baseline.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/evolution-webhook/events.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 6
    }
   ],

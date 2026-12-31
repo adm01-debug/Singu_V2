@@ -35,6 +35,7 @@
 | 14 | `ordem_rodizio` | `integer` | sim |  |  |  |
 | 15 | `capacidade_max` | `integer` | sim |  |  |  |
 | 16 | `afastado_ate` | `date` | sim |  |  |  |
+| 17 | `dp_colaborador_id` | `text` | sim |  |  | Id da pessoa no Departamento Pessoal V3. Só a carga de lá preenche. |
 
 
 ## Constraints
@@ -88,6 +89,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| uq_users_dp_colaborador | btree | dp_colaborador_id | sim | sim | `(dp_colaborador_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_users_dp_colaborador ON public.users USING btree (dp_colaborador_id) WHERE (dp_colaborador_id IS NOT NULL)` |
 | uq_users_email | btree |  | sim | sim | `(NULLIF(btrim(email), ''::text) IS NOT NULL)` | `CREATE UNIQUE INDEX uq_users_email ON public.users USING btree (lower(btrim(email))) WHERE (NULLIF(btrim(email), ''::text) IS NOT NULL)` |
 | users_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)` |
 

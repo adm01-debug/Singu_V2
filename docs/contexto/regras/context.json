@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
+  "sha": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 15:17 UTC",
+  "generated_at": "2026-12-31 16:22 UTC",
   "files_total": 5334,
   "code_files": 4774,
   "code_lines": 677193
@@ -521560,10 +521560,19 @@
   }
  },
  "git": {
-  "sha": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
+  "sha": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "85170dc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "e9fc955",
     "date": "2026-12-31",
@@ -522116,15 +522125,6 @@
      "src/pages/ContatoDetalhe.errors.test.tsx",
      "src/pages/ContatoDetalhe.tsx"
     ]
-   },
-   {
-    "sha": "5ceb017",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(rls): banco descartável já nasce com o esquema do ledger (#1086)",
-    "files": [
-     "supabase/tests/replay/stub.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -522143,6 +522143,10 @@
    [
     "tests/rls/functions_authenticated_allowlist.sql",
     3
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    2
    ],
    [
     "package-lock.json",
@@ -522199,10 +522203,6 @@
    [
     "scripts/automation.config.json",
     2
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
-    1
    ],
    [
     "src/components/abm/ABMAccountEditDialog.tsx",

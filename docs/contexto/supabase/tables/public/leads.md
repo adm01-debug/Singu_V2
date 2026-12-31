@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -80,6 +80,7 @@
 | _dormant.deals | deals_lead_id_fkey | lead_id | NO ACTION |
 | _dormant.tasks | tasks_lead_id_fkey | lead_id | CASCADE |
 | _dormant.workflow_executions | workflow_executions_lead_id_fkey | lead_id | SET NULL |
+| public.lead_entradas | lead_entradas_lead_id_fkey | lead_id | RESTRICT |
 | public.lead_history | lead_history_lead_id_fkey | lead_id | CASCADE |
 
 
@@ -88,6 +89,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_leads_company_id | btree | company_id | não | sim | `(company_id IS NOT NULL)` | `CREATE INDEX idx_leads_company_id ON public.leads USING btree (company_id) WHERE (company_id IS NOT NULL)` |
+| idx_leads_contact | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` | `CREATE INDEX idx_leads_contact ON public.leads USING btree (contact_id) WHERE (contact_id IS NOT NULL)` |
 | idx_leads_criador_criado | btree | created_by_id, created_at | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_leads_criador_criado ON public.leads USING btree (created_by_id, created_at DESC) WHERE (deleted_at IS NULL)` |
 | idx_leads_owner_criado | btree | owner_id, created_at | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_leads_owner_criado ON public.leads USING btree (owner_id, created_at DESC) WHERE (deleted_at IS NULL)` |
 | idx_leads_status_criado | btree | status, created_at | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_leads_status_criado ON public.leads USING btree (status, created_at DESC) WHERE (deleted_at IS NULL)` |
@@ -97,6 +99,16 @@
 
 
 ## Policies (RLS)
+
+### `leads_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)` |
+| WITH CHECK |  |
 
 ### `leads_owner_access`
 
@@ -125,6 +137,8 @@
 |---|---|---|---|---|---|
 | tr_lead_codigo | BEFORE | INSERT | ROW | enabled | public.gerar_codigo_lead |
 | tr_lead_history | AFTER | UPDATE | ROW | enabled | public.registrar_lead_history |
+| trg_leads_acao_do_vendedor | AFTER | UPDATE | ROW | enabled | public.fn_lead_acao_do_vendedor |
+| trg_leads_guarda_entrada | BEFORE | UPDATE | ROW | enabled | public.fn_leads_guarda_entrada |
 
 
 ## Grants

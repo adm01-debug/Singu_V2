@@ -825,6 +825,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contact_values | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contacts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contacts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contato_nao_contatar | authenticated | SELECT |
+| public.contato_nao_contatar | service_role | INSERT, SELECT, UPDATE |
 | public.contratos_produzidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.conversation_analyses | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.conversation_analyses | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1097,6 +1099,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.landing_pages_public | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_assignments | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_assignments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lead_entradas | authenticated | SELECT |
+| public.lead_entradas | service_role | INSERT, SELECT, UPDATE |
 | public.lead_history | authenticated | INSERT, SELECT |
 | public.lead_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_magnet_downloads | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1962,6 +1966,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
+| public.contato_nao_contatar.situacao | authenticated | UPDATE |
 | public.forms.description | anon | SELECT |
 | public.forms.fields | anon | SELECT |
 | public.forms.id | anon | SELECT |

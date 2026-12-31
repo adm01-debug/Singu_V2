@@ -325,6 +325,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_trigger_preferences](tables/public/contact_trigger_preferences.md) | table | sim | 2 | 16 | não | SINGU: Preferências de gatilhos mentais aprendidas por contato |
 | [public.contact_values](tables/public/contact_values.md) | table | sim | 2 | 11 | não | SINGU: Valores pessoais e profissionais identificados |
 | [public.contacts](tables/public/contacts.md) | table | sim | 15 | 74 | sim | Cadastro de pessoas/contatos comerciais vinculados opcionalmente a uma empresa. Reúne identificação, canais de contato, papéis de compra, atributos comportamentais e dados derivados. PK: id. company_id referencia public.companies.id; duplicate_of referencia public.contacts.id; assigned_by_id referencia public.users.id. Preferir as tabelas contact_emails, contact_phones e contact_social_media para múltiplos canais quando apropriado; não assumir que os campos legados equivalem a essas tabelas. |
+| [public.contato_nao_contatar](tables/public/contato_nao_contatar.md) | table | sim | 3 | 9 | não | Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga. |
 | [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 1 | 5 | não |  |
 | [public.conversation_analyses](tables/public/conversation_analyses.md) | table | sim | 4 | 23 | não |  |
 | [public.conversation_topics_catalog](tables/public/conversation_topics_catalog.md) | table | sim | 4 | 10 | não |  |
@@ -458,6 +459,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.landing_page_submissions](tables/public/landing_page_submissions.md) | table | sim | 7 | 29 | não | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. |
 | [public.landing_pages](tables/public/landing_pages.md) | table | sim | 7 | 29 | não | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. |
 | [public.lead_assignments](tables/public/lead_assignments.md) | table | sim | 9 | 23 | não | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. |
+| [public.lead_entradas](tables/public/lead_entradas.md) | table | sim | 2 | 26 | não | Lead que entrou pelo barramento (lead.captado): origem, fila do gestor, vendedor, prazo e triagem. Só o banco escreve. |
 | [public.lead_history](tables/public/lead_history.md) | table | sim | 2 | 10 | não |  |
 | [public.lead_magnet_downloads](tables/public/lead_magnet_downloads.md) | table | sim | 3 | 10 | não |  |
 | [public.lead_magnets](tables/public/lead_magnets.md) | table | sim | 2 | 16 | não |  |
@@ -471,7 +473,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lead_score_thresholds](tables/public/lead_score_thresholds.md) | table | sim | 4 | 6 | não |  |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 8 | 23 | não | SINGU: Score atual de lead por contato. 4 dimensões ponderadas (Engagement 30%, Fit 20%, Intent 25%, Relationship 25%). Grade automática. 1 registro por contato. Série temporal em lead_score_history. |
 | [public.lead_sources](tables/public/lead_sources.md) | table | sim | 4 | 7 | não | Catálogo de origens de leads utilizado por entidades comerciais que guardam source_id. Mantém nome, categoria, descrição, custo por lead e estado ativo. PK: id; nome é UNIQUE. |
-| [public.leads](tables/public/leads.md) | table | sim | 2 | 40 | não |  |
+| [public.leads](tables/public/leads.md) | table | sim | 3 | 40 | não |  |
 | [public.life_events](tables/public/life_events.md) | table | sim | 8 | 13 | não | SINGU: Eventos importantes (aniversários, promoções) para oportunidades de rapport. |
 | [public.life_events_history](tables/public/life_events_history.md) | table | sim | 1 | 12 | não |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 4 | 15 | não | SINGU: Log de TODAS as tentativas de login (success=true/false) para detecção de brute force via query nos últimos N minutos. |
@@ -641,7 +643,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_known_devices](tables/public/user_known_devices.md) | table | sim | 5 | 18 | não | SINGU: Dispositivos conhecidos por usuário. Trust flag permite bypass de verificações extras. Revoke imediato em caso de comprometimento. |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 9 | 4 | não |  |
 | [public.user_ui_preferences](tables/public/user_ui_preferences.md) | table | sim | 4 | 6 | não |  |
-| [public.users](tables/public/users.md) | table | sim | 6 | 16 | não | Usuários/colaboradores sincronizados do Bitrix24 |
+| [public.users](tables/public/users.md) | table | sim | 6 | 17 | não | Usuários/colaboradores sincronizados do Bitrix24 |
 | [public.vak_analysis_history](tables/public/vak_analysis_history.md) | table | sim | 7 | 28 | não | SINGU: Histórico de análises VAK (Visual/Auditivo/Cinestésico/Digital) por contato. Cada registro = 1 análise (manual, AI automática via keyword_match em vak_keywords, ou voice_analysis). Espelha o padrão de disc_analysis_history e eq_analysis_history. |
 | [public.vak_keywords](tables/public/vak_keywords.md) | table | sim | 2 | 8 | não | Dicionário de palavras-chave por modalidade VAK para detecção automática |
 | [public.vak_profiles](tables/public/vak_profiles.md) | table | sim | 3 | 16 | não | SINGU: Perfis VAK (Visual, Auditivo, Cinestésico) dos contatos |

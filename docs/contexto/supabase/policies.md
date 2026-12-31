@@ -765,6 +765,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contacts | singu_contacts_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.contacts | singu_contacts_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contacts | singu_contacts_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.contato_nao_contatar | contato_nao_contatar_decisao | UPDATE | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` |
+| public.contato_nao_contatar | contato_nao_contatar_leitura | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` |  |
+| public.contato_nao_contatar | contato_nao_contatar_servico | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.contratos_produzidos | contratos_produzidos_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.conversation_analyses | conv_analyses_delete_own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.conversation_analyses | conv_analyses_insert_own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1230,6 +1233,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lead_assignments | Users can update their own assignments | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.lead_assignments | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.lead_assignments | Users can view their own assignments | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.lead_entradas | lead_entradas_leitura | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM leads l   WHERE (l.id = lead_entradas.lead_id)))` |  |
+| public.lead_entradas | lead_entradas_servico | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.lead_history | lead_history_insert | INSERT | PERMISSIVE | authenticated |  | `((EXISTS ( SELECT 1    FROM leads l   WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
 | public.lead_history | lead_history_select | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM leads l   WHERE ((l.id = lead_history.lead_id) AND ((l.owner_id = ( SELECT auth.uid() AS uid)) OR (l.created_by_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |  |
 | public.lead_magnet_downloads | lead_magnet_downloads_owner_all | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
@@ -1284,6 +1289,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lead_sources | lead_sources_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.lead_sources | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.lead_sources | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.leads | leads_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)` |  |
 | public.leads | leads_owner_access | ALL | PERMISSIVE | authenticated | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` |
 | public.leads | service_role_full_leads | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.life_events | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
