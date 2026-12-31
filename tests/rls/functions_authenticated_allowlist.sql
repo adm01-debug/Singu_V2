@@ -5,6 +5,8 @@
 --               com escopo por auth.uid() (20261006130000) + 2 RPCs admin do AI Gateway (20261006140000).
 --               Inclui a confirmação manual de sequência e a mesclagem com seus quatro aliases.
 --               Funções SECURITY INVOKER rodam sob RLS e não entram aqui.
+-- fator_x_resumo_institucional() (20261224190000) é pública por decisão do dono (24/12/2026): só totais e
+--               18 chaves fixas de config_regras_negocio, sem cadastro; chamada pela edge do Fator X com a chave anon.
 -- Falha se aparecer função extra ou se alguma da allowlist perder o grant.
 
 BEGIN;
@@ -13,6 +15,7 @@ CREATE TEMP TABLE _public_rpc(sig text PRIMARY KEY);
 INSERT INTO _public_rpc(sig) VALUES
   ('buyer_add_comment(_token text, _body text, _label text)'),
   ('buyer_toggle_milestone(_token text, _milestone_id uuid, _done boolean, _label text)'),
+  ('fator_x_resumo_institucional()'),
   ('get_buyer_document_path(_token text, _document_id uuid)'),
   ('get_deal_room_by_token(_token text)'),
   ('get_public_csat_survey(_token uuid)'),

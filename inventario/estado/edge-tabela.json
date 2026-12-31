@@ -3,10 +3,10 @@
   "fonte": "scripts/inventario/gerar-edge-tabela.mjs (le supabase/functions/<funcao>/**/*.ts, sem teste, seguindo _shared/ uma vez)",
   "limites": "leitura estatica: nome de tabela em variavel nao constante, concatenacao e SQL cru ficam de fora; alcance nao prova execucao",
   "resumo": {
-    "funcoes": 124,
-    "funcoes_sem_tabela": 9,
-    "tabelas_distintas": 153,
-    "rpcs_distintas": 37
+    "funcoes": 122,
+    "funcoes_sem_tabela": 2,
+    "tabelas_distintas": 155,
+    "rpcs_distintas": 40
   },
   "funcoes": {
     "abm-account-scorer": {
@@ -15,11 +15,14 @@
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts",
         "supabase/functions/_shared/tracing.ts",
+        "supabase/functions/_shared/upsert-parcial.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
         "abm_accounts",
         "abm_buying_committee",
+        "access_blocked_log",
+        "access_security_settings",
         "deals",
         "interactions"
       ],
@@ -42,6 +45,8 @@
         "abm_accounts",
         "abm_buying_committee",
         "abm_whitespace_opportunities",
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -60,6 +65,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_chat_messages",
         "ai_chat_threads",
         "ai_gateway_metrics",
@@ -80,6 +87,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -97,6 +106,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -113,6 +124,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -131,6 +144,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "user_roles"
       ],
@@ -150,7 +165,10 @@
         "supabase/functions/_shared/tracing.ts",
         "supabase/functions/_shared/validate.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
         "compute_attribution",
         "rate_limit_hit"
@@ -167,6 +185,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "audit_log"
       ],
       "rpcs": [
@@ -183,12 +203,14 @@
         "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "behavioral_insight_feedback",
         "contact_analytical_profiles"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": [
@@ -203,13 +225,15 @@
         "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "behavioral_profile_regen_queue",
         "system_alerts"
       ],
       "rpcs": [
         "claim_behavioral_profile_sla_batch",
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": [
@@ -225,6 +249,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "automation_logs",
         "automation_rules",
@@ -245,38 +271,6 @@
       "buckets": [],
       "invoca_edges": []
     },
-    "bitrix-outbound": {
-      "arquivos": 1,
-      "compartilhados": [
-        "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/fetch-utils.ts",
-        "supabase/functions/_shared/validate.ts"
-      ],
-      "tabelas": [
-        "ai_gateway_metrics",
-        "sync_log"
-      ],
-      "rpcs": [],
-      "buckets": [],
-      "invoca_edges": []
-    },
-    "bitrix24-webhook": {
-      "arquivos": 1,
-      "compartilhados": [
-        "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/rate-limit.ts",
-        "supabase/functions/_shared/tracing.ts"
-      ],
-      "tabelas": [
-        "contacts",
-        "interactions"
-      ],
-      "rpcs": [
-        "rate_limit_hit"
-      ],
-      "buckets": [],
-      "invoca_edges": []
-    },
     "bulk-revalidate": {
       "arquivos": 1,
       "compartilhados": [
@@ -284,6 +278,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "validation_queue"
       ],
@@ -301,9 +297,12 @@
         "supabase/functions/_shared/carteira-admin-schema.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
@@ -318,11 +317,14 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "health_alert_settings",
         "health_alerts",
         "interactions",
-        "notifications"
+        "notifications",
+        "profiles"
       ],
       "rpcs": [],
       "buckets": [],
@@ -334,16 +336,22 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/cadencia-crm.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_relatives",
         "contacts",
+        "crm_automation_logs",
+        "crm_cadence_rules",
         "insights",
         "interactions",
-        "life_events"
+        "life_events",
+        "tasks"
       ],
       "rpcs": [],
       "buckets": [],
@@ -368,6 +376,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "contacts",
         "interactions",
@@ -385,6 +395,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "commissions",
         "deals",
         "profiles",
@@ -405,6 +417,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "connection_anomalies",
         "incoming_webhook_logs",
@@ -424,10 +438,12 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "connection_configs"
       ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
@@ -443,6 +459,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "connection_configs",
         "connection_test_logs"
       ],
@@ -460,6 +478,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "conversation_analyses",
         "conversation_topics_catalog",
@@ -482,6 +502,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "conversation_analyses"
       ],
@@ -500,6 +522,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "conversational_search_cache"
       ],
@@ -514,7 +538,10 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
         "coop003_exec"
       ],
@@ -527,6 +554,8 @@
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "companies"
       ],
       "rpcs": [],
@@ -542,6 +571,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "crm_automation_logs"
       ],
@@ -556,15 +587,18 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/admin-guard.ts",
-        "supabase/functions/_shared/auth.ts"
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/upsert-parcial.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "cs_accounts",
         "cs_health_signals"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -576,7 +610,10 @@
         "supabase/functions/_shared/rate-limit.ts",
         "supabase/functions/_shared/validate.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
         "rate_limit_hit",
         "record_buyer_view"
@@ -593,6 +630,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "deal_room_milestones",
         "deal_room_stakeholders",
@@ -612,6 +651,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "deal_rooms"
       ],
       "rpcs": [
@@ -629,6 +670,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "interactions"
       ],
@@ -647,6 +690,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "churn_risk_scores",
         "contacts",
         "interactions"
@@ -665,6 +710,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "device_login_notifications",
         "user_known_devices"
       ],
@@ -683,6 +730,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contacts",
         "disc_analysis_history",
@@ -700,6 +749,8 @@
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "feature_flags"
       ],
       "rpcs": [],
@@ -714,6 +765,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -731,6 +784,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -748,6 +803,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "email_finder_results"
       ],
       "rpcs": [
@@ -764,6 +821,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -782,6 +841,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "email_thread_summaries",
         "interactions"
@@ -801,6 +862,8 @@
         "supabase/functions/_shared/validation-owner.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "email_verifications"
       ],
@@ -818,6 +881,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts"
       ],
       "rpcs": [
@@ -835,6 +900,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "feature_flags",
         "social_profiles"
@@ -852,6 +919,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "system_alerts",
         "system_health_snapshots"
       ],
@@ -896,40 +965,39 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/integration-flags.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
-        "ai_gateway_metrics"
+        "access_blocked_log",
+        "access_security_settings",
+        "ai_gateway_metrics",
+        "feature_flags"
       ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
     },
-    "evolution-bitrix-connector": {
-      "arquivos": 1,
-      "compartilhados": [],
-      "tabelas": [
-        "connector_log",
-        "oauth_tokens"
-      ],
-      "rpcs": [],
-      "buckets": [],
-      "invoca_edges": []
-    },
     "evolution-webhook": {
-      "arquivos": 5,
+      "arquivos": 7,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/best-effort-write.ts",
         "supabase/functions/_shared/consent-log.ts",
+        "supabase/functions/_shared/integration-flags.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
+        "call_logs",
         "contacts",
         "crm_consent_audit_logs",
+        "evolution_webhook_dlq",
+        "feature_flags",
         "interactions",
         "whatsapp_ingestion_logs",
         "whatsapp_instances",
@@ -963,12 +1031,14 @@
         "supabase/functions/_shared/write-error.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "external_data_audit_log",
         "query_telemetry"
       ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit",
         "soft_delete_company"
       ],
@@ -984,6 +1054,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "ficha360_conversation_summaries"
       ],
@@ -1002,6 +1074,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "feature_flags"
       ],
@@ -1020,6 +1094,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "deal_forecasts",
         "forecast_quota_settings"
@@ -1039,6 +1115,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "deal_forecasts",
         "forecast_periods"
@@ -1056,12 +1134,14 @@
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "deal_forecasts",
         "forecast_periods",
         "forecast_snapshots"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1072,7 +1152,10 @@
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
         "rate_limit_hit",
         "submit_public_form"
@@ -1089,6 +1172,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "behavioral_insight_feedback",
         "call_logs",
@@ -1112,6 +1197,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "insights"
       ],
@@ -1129,6 +1216,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contact_analytical_profiles",
         "contacts",
         "interactions",
@@ -1153,6 +1242,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "document_signatures",
         "document_views"
       ],
@@ -1169,6 +1260,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "companies",
         "profiles"
       ],
@@ -1185,6 +1278,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "companies",
         "connection_configs",
@@ -1208,13 +1303,15 @@
         "supabase/functions/_shared/webhook-signature.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "incoming_webhook_dlq",
         "incoming_webhook_logs",
         "incoming_webhook_nonces",
         "incoming_webhooks"
       ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "increment_webhook_quota",
         "rate_limit_hit"
       ],
@@ -1229,6 +1326,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "intent_scores",
         "intent_signals"
       ],
@@ -1244,7 +1343,10 @@
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
         "rate_limit_hit"
       ],
@@ -1261,6 +1363,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "intent_signals",
         "intent_tracking_pixels"
@@ -1278,11 +1382,13 @@
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "interactions",
         "lead_score_recompute_queue"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": [
@@ -1298,6 +1404,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "contacts",
         "lead_score_threshold_automations",
@@ -1320,6 +1428,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "intent_signals",
         "interactions",
@@ -1347,6 +1457,8 @@
         "supabase/functions/_shared/safe-http.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "lux_intelligence",
         "lux_webhook_config"
       ],
@@ -1366,6 +1478,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "lux_intelligence"
       ],
@@ -1383,6 +1497,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "companies",
         "connection_configs",
         "contacts",
@@ -1406,6 +1522,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "interactions",
         "meeting_summaries"
@@ -1423,6 +1541,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "lead_scores",
         "mql_classifications",
         "mql_criteria"
@@ -1442,6 +1562,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_analytical_profiles",
         "contact_next_actions",
@@ -1464,6 +1586,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "companies",
         "contacts",
         "emotional_states_history",
@@ -1483,18 +1607,22 @@
         "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/best-effort-write.ts",
+        "supabase/functions/_shared/integration-flags.ts",
         "supabase/functions/_shared/queue-claim.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contact_phones",
         "contacts",
+        "feature_flags",
         "interactions",
         "nurturing_executions",
         "nurturing_workflows",
         "tasks"
       ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "increment_workflow_completed"
       ],
       "buckets": [],
@@ -1510,6 +1638,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "interactions"
       ],
@@ -1529,6 +1659,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_behavior",
         "contact_objection_scripts",
@@ -1550,6 +1682,8 @@
         "supabase/functions/_shared/validation-owner.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "phone_validations"
       ],
@@ -1569,6 +1703,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "sales_playbooks"
       ],
@@ -1585,6 +1721,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "battle_cards",
         "sales_playbooks"
       ],
@@ -1601,6 +1739,8 @@
         "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "behavioral_profile_regen_queue"
       ],
@@ -1612,6 +1752,25 @@
         "generate-behavioral-profile"
       ]
     },
+    "process-evolution-dlq": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
+        "evolution_webhook_dlq"
+      ],
+      "rpcs": [
+        "claim_evolution_webhook_dlq_batch",
+        "has_role_interno"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
     "process-webhook-dlq": {
       "arquivos": 2,
       "compartilhados": [
@@ -1620,12 +1779,14 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "incoming_webhook_dlq",
         "incoming_webhooks"
       ],
       "rpcs": [
         "claim_webhook_dlq_batch",
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1637,6 +1798,8 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "custom_reports"
       ],
       "rpcs": [
@@ -1654,12 +1817,14 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "behavioral_profile_regen_queue"
       ],
       "rpcs": [
         "claim_behavioral_profile_retry",
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
@@ -1676,6 +1841,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "deal_forecasts",
         "mql_classifications",
@@ -1683,7 +1850,7 @@
         "revops_snapshots"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1695,6 +1862,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "interactions",
         "purchase_history"
@@ -1715,6 +1884,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "semantic_search_cache"
       ],
@@ -1728,11 +1899,15 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/preferencias-de-entrega.ts",
         "supabase/functions/_shared/push.ts",
         "supabase/functions/_shared/rate-limit.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
+        "notification_preferences",
         "notifications",
         "push_subscriptions"
       ],
@@ -1749,6 +1924,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "document_signatures"
       ],
       "rpcs": [],
@@ -1762,9 +1939,12 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/upsert-parcial.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contacts",
         "sms_campaign_recipients",
@@ -1782,6 +1962,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "csat_surveys",
         "whatsapp_instances"
@@ -1801,6 +1983,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [],
@@ -1816,6 +2000,9 @@
         "supabase/functions/_shared/queue-claim.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
+        "attribution_touchpoints",
         "contacts",
         "sequence_email_reservations",
         "sequence_enrollments",
@@ -1841,6 +2028,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "sequence_events",
         "sequence_send_log"
       ],
@@ -1858,9 +2047,12 @@
         "supabase/functions/_shared/rate-limit.ts",
         "supabase/functions/_shared/sistema-admin-schema.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "access_blocked_log",
+        "access_security_settings"
+      ],
       "rpcs": [
-        "has_role",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
@@ -1869,18 +2061,24 @@
     "smart-notify": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/notification-delivery.ts",
         "supabase/functions/_shared/whatsapp-channel.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contact_automation_settings",
         "contact_next_actions",
         "notification_logs",
         "profiles",
+        "smart_notifications",
         "user_roles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role_interno"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1893,6 +2091,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_automation_settings",
         "contact_next_actions",
@@ -1915,6 +2115,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_analytical_profiles",
         "contacts",
@@ -1935,6 +2137,8 @@
         "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "notifications",
         "social_life_events",
@@ -1954,6 +2158,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "social_life_events",
         "social_profiles",
@@ -1974,6 +2180,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "document_signatures"
       ],
       "rpcs": [
@@ -1990,6 +2198,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "contact_predictive_roadmap",
         "contacts",
@@ -2010,11 +2220,13 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "products"
       ],
       "rpcs": [
-        "has_role"
+        "has_role_interno"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -2026,6 +2238,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "interactions",
         "psychographic_audit_log",
@@ -2045,6 +2259,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "alerts",
         "companies",
         "connection_configs",
@@ -2068,6 +2284,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "alerts",
         "contacts",
@@ -2090,6 +2308,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "sales_team_members"
       ],
@@ -2123,16 +2343,20 @@
     "validation-queue-worker": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "validation_queue"
       ],
       "rpcs": [
         "claim_validation_batch",
+        "has_role_interno",
         "rate_limit_hit"
       ],
       "buckets": [],
@@ -2148,6 +2372,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -2166,6 +2392,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -2182,6 +2410,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics"
       ],
       "rpcs": [
@@ -2199,6 +2429,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "interactions",
         "whatsapp_messages"
@@ -2218,6 +2450,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "contacts",
         "interactions",
         "profiles",
@@ -2237,6 +2471,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "companies",
         "contacts",
         "whatsapp_ingestion_logs",
@@ -2261,6 +2497,8 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "ai_gateway_metrics",
         "win_loss_insights",
         "win_loss_records"
@@ -2278,6 +2516,8 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
         "win_loss_records"
       ],
       "rpcs": [
@@ -2287,17 +2527,23 @@
       "invoca_edges": []
     },
     "zapp-messages-sync": {
-      "arquivos": 2,
+      "arquivos": 3,
       "compartilhados": [
-        "supabase/functions/_shared/auth.ts"
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
+        "access_blocked_log",
+        "access_security_settings",
+        "ai_gateway_metrics",
         "contacts",
         "messages",
         "whatsapp_sync_cursor"
       ],
       "rpcs": [
         "ingest_zapp_whatsapp_messages",
+        "triagem_pendentes",
+        "triagem_registrar",
         "zapp_disc_concluir",
         "zapp_disc_pendentes"
       ],
@@ -2320,10 +2566,246 @@
       "abm-whitespace-analyzer"
     ],
     "access_blocked_log": [
-      "validate-access"
+      "abm-account-scorer",
+      "abm-whitespace-analyzer",
+      "ai-assistant",
+      "ai-email-refine",
+      "ai-suggest-mapping",
+      "ai-writing-assistant",
+      "ask-crm",
+      "attribution-calculator",
+      "audit-analytics",
+      "auto-rebatch-behavioral",
+      "auto-regen-behavioral-profiles",
+      "automation-runner",
+      "bulk-revalidate",
+      "carteira-admin",
+      "check-health-alerts",
+      "check-notifications",
+      "client-notifications",
+      "comissoes-gestao",
+      "connection-anomaly-detector",
+      "connection-introspect",
+      "connection-tester",
+      "conversation-analyzer",
+      "conversation-coaching-digest",
+      "conversational-search",
+      "coop003-executor",
+      "coop004-pacs-report",
+      "crm-automation-monitor",
+      "cs-health-recalc",
+      "deal-room-buyer-view",
+      "deal-room-health",
+      "deal-room-share",
+      "demand-forecast",
+      "detect-churn-risk",
+      "detect-new-device",
+      "disc-analyzer",
+      "dual-write-proxy",
+      "elevenlabs-scribe-token",
+      "elevenlabs-tts",
+      "email-finder",
+      "email-pipeline-health",
+      "email-thread-summary",
+      "email-verifier",
+      "enrich-contacts",
+      "enrichlayer-linkedin",
+      "error-budget",
+      "evolution-api",
+      "evolution-webhook",
+      "external-data",
+      "ficha360-conversation-summary",
+      "firecrawl-scrape",
+      "forecast-analyzer",
+      "forecast-narrative",
+      "forecast-snapshot-cron",
+      "form-submit-handler",
+      "generate-behavioral-profile",
+      "generate-insights",
+      "generate-offer-suggestions",
+      "get-signature",
+      "health",
+      "health-aggregate",
+      "incoming-webhook",
+      "intent-aggregator",
+      "intent-pixel-snippet",
+      "intent-tracker",
+      "lead-score-cron",
+      "lead-score-threshold-runner",
+      "lead-scorer",
+      "lux-trigger",
+      "lux-webhook",
+      "mcp-server",
+      "meeting-summary",
+      "mql-evaluator",
+      "next-best-action",
+      "nlp-analyzer",
+      "nurturing-runner",
+      "objection-context-summary",
+      "objection-handler",
+      "phone-validator",
+      "playbook-generator",
+      "playbook-recommender",
+      "process-behavioral-regen-queue",
+      "process-evolution-dlq",
+      "process-webhook-dlq",
+      "relatorios-agendados",
+      "retry-behavioral-profile",
+      "revops-snapshot-builder",
+      "rfm-analyzer",
+      "semantic-search",
+      "send-push-notification",
+      "send-signature-email",
+      "send-sms-campaign",
+      "send-survey",
+      "send-transactional-email",
+      "sequence-processor",
+      "sequence-track",
+      "sistema-admin",
+      "smart-notify",
+      "smart-reminders",
+      "social-behavior-analyzer",
+      "social-events-detector",
+      "social-profile-scraper",
+      "submit-signature",
+      "suggest-next-action",
+      "sync-product-catalog",
+      "sync-social-interests",
+      "system-health",
+      "template-success-notifications",
+      "territory-optimization",
+      "validate-access",
+      "validation-queue-worker",
+      "visual-search",
+      "voice-agent",
+      "voice-ai-health",
+      "voice-to-text",
+      "weekly-digest",
+      "whatsapp-import",
+      "win-loss-analyzer",
+      "win-loss-record-deal",
+      "zapp-messages-sync"
     ],
     "access_security_settings": [
-      "validate-access"
+      "abm-account-scorer",
+      "abm-whitespace-analyzer",
+      "ai-assistant",
+      "ai-email-refine",
+      "ai-suggest-mapping",
+      "ai-writing-assistant",
+      "ask-crm",
+      "attribution-calculator",
+      "audit-analytics",
+      "auto-rebatch-behavioral",
+      "auto-regen-behavioral-profiles",
+      "automation-runner",
+      "bulk-revalidate",
+      "carteira-admin",
+      "check-health-alerts",
+      "check-notifications",
+      "client-notifications",
+      "comissoes-gestao",
+      "connection-anomaly-detector",
+      "connection-introspect",
+      "connection-tester",
+      "conversation-analyzer",
+      "conversation-coaching-digest",
+      "conversational-search",
+      "coop003-executor",
+      "coop004-pacs-report",
+      "crm-automation-monitor",
+      "cs-health-recalc",
+      "deal-room-buyer-view",
+      "deal-room-health",
+      "deal-room-share",
+      "demand-forecast",
+      "detect-churn-risk",
+      "detect-new-device",
+      "disc-analyzer",
+      "dual-write-proxy",
+      "elevenlabs-scribe-token",
+      "elevenlabs-tts",
+      "email-finder",
+      "email-pipeline-health",
+      "email-thread-summary",
+      "email-verifier",
+      "enrich-contacts",
+      "enrichlayer-linkedin",
+      "error-budget",
+      "evolution-api",
+      "evolution-webhook",
+      "external-data",
+      "ficha360-conversation-summary",
+      "firecrawl-scrape",
+      "forecast-analyzer",
+      "forecast-narrative",
+      "forecast-snapshot-cron",
+      "form-submit-handler",
+      "generate-behavioral-profile",
+      "generate-insights",
+      "generate-offer-suggestions",
+      "get-signature",
+      "health",
+      "health-aggregate",
+      "incoming-webhook",
+      "intent-aggregator",
+      "intent-pixel-snippet",
+      "intent-tracker",
+      "lead-score-cron",
+      "lead-score-threshold-runner",
+      "lead-scorer",
+      "lux-trigger",
+      "lux-webhook",
+      "mcp-server",
+      "meeting-summary",
+      "mql-evaluator",
+      "next-best-action",
+      "nlp-analyzer",
+      "nurturing-runner",
+      "objection-context-summary",
+      "objection-handler",
+      "phone-validator",
+      "playbook-generator",
+      "playbook-recommender",
+      "process-behavioral-regen-queue",
+      "process-evolution-dlq",
+      "process-webhook-dlq",
+      "relatorios-agendados",
+      "retry-behavioral-profile",
+      "revops-snapshot-builder",
+      "rfm-analyzer",
+      "semantic-search",
+      "send-push-notification",
+      "send-signature-email",
+      "send-sms-campaign",
+      "send-survey",
+      "send-transactional-email",
+      "sequence-processor",
+      "sequence-track",
+      "sistema-admin",
+      "smart-notify",
+      "smart-reminders",
+      "social-behavior-analyzer",
+      "social-events-detector",
+      "social-profile-scraper",
+      "submit-signature",
+      "suggest-next-action",
+      "sync-product-catalog",
+      "sync-social-interests",
+      "system-health",
+      "template-success-notifications",
+      "territory-optimization",
+      "validate-access",
+      "validation-queue-worker",
+      "visual-search",
+      "voice-agent",
+      "voice-ai-health",
+      "voice-to-text",
+      "weekly-digest",
+      "whatsapp-import",
+      "win-loss-analyzer",
+      "win-loss-record-deal",
+      "zapp-messages-sync"
     ],
     "ai_chat_messages": [
       "ai-assistant"
@@ -2340,7 +2822,6 @@
       "ask-crm",
       "auto-rebatch-behavioral",
       "auto-regen-behavioral-profiles",
-      "bitrix-outbound",
       "check-notifications",
       "connection-anomaly-detector",
       "conversation-analyzer",
@@ -2385,7 +2866,8 @@
       "voice-agent",
       "voice-ai-health",
       "voice-to-text",
-      "win-loss-analyzer"
+      "win-loss-analyzer",
+      "zapp-messages-sync"
     ],
     "alerts": [
       "automation-runner",
@@ -2395,6 +2877,9 @@
       "lead-score-threshold-runner",
       "system-health",
       "template-success-notifications"
+    ],
+    "attribution_touchpoints": [
+      "sequence-processor"
     ],
     "audit_log": [
       "audit-analytics"
@@ -2421,6 +2906,7 @@
       "automation-runner"
     ],
     "call_logs": [
+      "evolution-webhook",
       "generate-behavioral-profile"
     ],
     "churn_risk_scores": [
@@ -2453,9 +2939,6 @@
       "connection-tester",
       "health-aggregate",
       "system-health"
-    ],
-    "connector_log": [
-      "evolution-bitrix-connector"
     ],
     "contact_analytical_profiles": [
       "auto-rebatch-behavioral",
@@ -2493,7 +2976,6 @@
     "contacts": [
       "ai-assistant",
       "automation-runner",
-      "bitrix24-webhook",
       "bulk-revalidate",
       "check-health-alerts",
       "check-notifications",
@@ -2541,7 +3023,11 @@
       "conversational-search"
     ],
     "crm_automation_logs": [
+      "check-notifications",
       "crm-automation-monitor"
+    ],
+    "crm_cadence_rules": [
+      "check-notifications"
     ],
     "crm_consent_audit_logs": [
       "evolution-webhook"
@@ -2618,6 +3104,10 @@
     "emotional_states_history": [
       "nlp-analyzer"
     ],
+    "evolution_webhook_dlq": [
+      "evolution-webhook",
+      "process-evolution-dlq"
+    ],
     "external_data_audit_log": [
       "external-data"
     ],
@@ -2627,7 +3117,10 @@
     "feature_flags": [
       "dual-write-proxy",
       "enrichlayer-linkedin",
-      "firecrawl-scrape"
+      "evolution-api",
+      "evolution-webhook",
+      "firecrawl-scrape",
+      "nurturing-runner"
     ],
     "ficha360_conversation_summaries": [
       "ficha360-conversation-summary"
@@ -2692,7 +3185,6 @@
     "interactions": [
       "abm-account-scorer",
       "automation-runner",
-      "bitrix24-webhook",
       "check-health-alerts",
       "check-notifications",
       "client-notifications",
@@ -2785,6 +3277,9 @@
     "notification_logs": [
       "smart-notify"
     ],
+    "notification_preferences": [
+      "send-push-notification"
+    ],
     "notifications": [
       "automation-runner",
       "check-health-alerts",
@@ -2797,9 +3292,6 @@
     "nurturing_workflows": [
       "nurturing-runner"
     ],
-    "oauth_tokens": [
-      "evolution-bitrix-connector"
-    ],
     "offer_suggestions": [
       "generate-offer-suggestions"
     ],
@@ -2811,6 +3303,7 @@
       "sync-product-catalog"
     ],
     "profiles": [
+      "check-health-alerts",
       "comissoes-gestao",
       "health",
       "health-aggregate",
@@ -2875,6 +3368,9 @@
       "automation-runner",
       "sequence-processor"
     ],
+    "smart_notifications": [
+      "smart-notify"
+    ],
     "sms_campaign_recipients": [
       "send-sms-campaign"
     ],
@@ -2915,9 +3411,6 @@
     "suggested_rapport_intel": [
       "social-profile-scraper"
     ],
-    "sync_log": [
-      "bitrix-outbound"
-    ],
     "system_alerts": [
       "auto-regen-behavioral-profiles",
       "error-budget"
@@ -2928,6 +3421,7 @@
     ],
     "tasks": [
       "automation-runner",
+      "check-notifications",
       "lead-score-threshold-runner",
       "nurturing-runner"
     ],
@@ -2997,6 +3491,9 @@
     "claim_behavioral_profile_sla_batch": [
       "auto-regen-behavioral-profiles"
     ],
+    "claim_evolution_webhook_dlq_batch": [
+      "process-evolution-dlq"
+    ],
     "claim_regen_batch": [
       "process-behavioral-regen-queue"
     ],
@@ -3046,7 +3543,7 @@
     "get_territory_performance": [
       "territory-optimization"
     ],
-    "has_role": [
+    "has_role_interno": [
       "auto-rebatch-behavioral",
       "auto-regen-behavioral-profiles",
       "carteira-admin",
@@ -3058,11 +3555,14 @@
       "incoming-webhook",
       "lead-score-cron",
       "nurturing-runner",
+      "process-evolution-dlq",
       "process-webhook-dlq",
       "retry-behavioral-profile",
       "revops-snapshot-builder",
       "sistema-admin",
-      "sync-product-catalog"
+      "smart-notify",
+      "sync-product-catalog",
+      "validation-queue-worker"
     ],
     "increment_webhook_quota": [
       "incoming-webhook"
@@ -3090,7 +3590,6 @@
       "attribution-calculator",
       "audit-analytics",
       "automation-runner",
-      "bitrix24-webhook",
       "bulk-revalidate",
       "carteira-admin",
       "comissoes-gestao",
@@ -3198,6 +3697,12 @@
     ],
     "submit_public_form": [
       "form-submit-handler"
+    ],
+    "triagem_pendentes": [
+      "zapp-messages-sync"
+    ],
+    "triagem_registrar": [
+      "zapp-messages-sync"
     ],
     "zapp_disc_concluir": [
       "zapp-messages-sync"

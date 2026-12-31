@@ -18,6 +18,9 @@ export type Interaction = Tables<'interactions'>;
 export type Insight = Tables<'insights'>;
 export type Alert = Tables<'alerts'>;
 
+/** Contato com o nome do responsável já resolvido — campo derivado, não persistido. */
+export type ContactWithOwner = Contact & { assigned_by_name?: string | null };
+
 export interface ContactDetailData {
   contact: Contact | null;
   company: Company | null;
@@ -76,7 +79,7 @@ export function useContactDetail(contactId: string | undefined) {
 
       if (contactError) throw contactError;
 
-      let contactData: Contact | null = null;
+      let contactData: ContactWithOwner | null = null;
       if (localContact) {
         contactData = normalizeExternalContact(localContact as unknown as Record<string, unknown>);
       } else {
@@ -116,6 +119,7 @@ export function useContactDetail(contactId: string | undefined) {
         if (result.error) throw result.error;
       }
 
+<<<<<<< HEAD
       // 4. Nome do responsavel pelo contato (assigned_by_id). Sem ele o card do contato mostra
       //    so o numero; 448 contatos tem responsavel e nenhum deles tinha o nome carregado aqui.
       const responsavelId = contactData.assigned_by_id;
@@ -130,6 +134,22 @@ export function useContactDetail(contactId: string | undefined) {
         }
       }
 
+||||||| 5a87a3c59
+=======
+      // 4. Resolve o nome do responsável do vínculo legado. `assigned_by_name` é derivado
+      //    (não existe em `contacts`), então só é anexado ao retorno quando resolvido.
+      const ownerId = contactData.assigned_by_id;
+      const contactWithOwner: ContactWithOwner = contactData;
+      if (ownerId && !contactWithOwner.assigned_by_name) {
+        const { data: owner } = await supabase
+          .from('users_public')
+          .select('id, name')
+          .eq('id', ownerId)
+          .maybeSingle();
+        if (owner?.name) contactData = { ...contactData, assigned_by_name: owner.name };
+      }
+
+>>>>>>> origin/claude/lote5-restante-261229-1800
       return {
         contact: contactData,
         company: companyData,
