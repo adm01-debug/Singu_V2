@@ -2262,7 +2262,7 @@
    "nome": "generate-offer-suggestions",
    "entrada": "supabase/functions/generate-offer-suggestions/index.ts",
    "arquivos": 2,
-   "linhas": 559,
+   "linhas": 588,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

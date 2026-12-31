@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85170dc2ee` · branch `main` · 2026-12-31 16:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6600eb1f0b` · branch `main` · 2026-12-31 16:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5662,7 +5662,7 @@ _nenhum item encontrado_
 | `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
 | `DEFAULT_EXCERPT_PRESET` | `"medium"` | `src/lib/insights/excerptWindow.ts` |
 | `MAX_TOTAL_CAP` | `5` | `src/lib/insights/pickTopPassages.ts` |
-| … +162 linhas — lista completa em `context.json` | | |
+| … +163 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6633,7 +6633,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5744 testes em 536 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5748 testes em 536 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6702,6 +6702,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/carnegieExtended.test.ts` | 20 | Carnegie Yes-Ladder Templates · has at least 3 templates · all templates have unique IDs · all templates have at least 2 steps … |
 | `src/lib/__tests__/fileValidation.test.ts` | 20 | validateFileUpload · aceita tipo permitido com magic bytes corretos · recusa tipo fora da allowlist · recusa arquivo sem tipo declarado … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
+| `tests/integration/offer-catalog.test.ts` | 20 | normalizeText e keywordsFrom · remove acento e caixa para o casamento entre nome de produto e conversa · descarta palavras curtas que nao discriminam produto · leitura de public.products … |
 | `scripts/hardening/hardening.test.mjs` | 19 | hardening: checks de catálogo · banco limpo: todos passam, com cabeçalho e linha final padronizados · objetos legítimos que a versão antiga acusava não geram achado · somente leitura: todos rodam com default_transaction_read_only=on … |
 | `src/hooks/__tests__/canonical-communication-contracts.test.tsx` | 19 | Contratos canônicos da comunicação WhatsApp · consulta mensagens e transcrições reais e normaliza os aliases virtuais · rejeita metadados de duração incompatíveis · não converte erro da consulta de transcrições em lista vazia … |
 | `src/hooks/__tests__/contact-cache-concurrency.test.tsx` | 19 | Confirmações de contato não regridem com respostas concorrentes · descarta refetch anterior à gravação da ficha · descarta SELECT paginado anterior à gravação da lista · falha de A preserva confirmação posterior de B e o contrato paginado … |
@@ -6724,7 +6725,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/emailEngajamento.test.ts` | 16 | lerEngajamento · lê abertura, clique e link do metadata · metadata %j vira tudo nulo · ignora datas inválidas e textos em branco … |
 | `src/hooks/__tests__/perfilRelacionamento.test.tsx` | 16 | Avaliação DISC gravada em disc_assessments · deriva primário, secundário e combinado do placar e manda confiança em 0–1 · vira a avaliação anterior para is_current false ANTES de inserir a nova · Estilo de comunicação gravado em contact_communication_style … |
 | `src/types/__tests__/rapportEDisc.test.ts` | 16 | score de rapport · é a média das quatro partes, para o total não contradizer o detalhe · arredonda · quatro em zero é formulário em branco, não medição … |
-| `tests/integration/offer-catalog.test.ts` | 16 | normalizeText e keywordsFrom · remove acento e caixa para o casamento entre nome de produto e conversa · descarta palavras curtas que nao discriminam produto · buildCatalog … |
 | `tests/integration/social-interests.test.ts` | 16 | tokenize · tira acento e caixa para a mesma palavra nao virar duas evidencias · descarta palavra curta, numero solto e ruido de conversa · rankTokens … |
 | `scripts/gen-supabase-types.test.mjs` | 15 | jsonSchemaToTs: mapeia os tipos do PostgREST para TypeScript válido · chaveTs: identificador fica cru, o resto vai entre aspas · gerarTypes: tabelas x views, nulabilidade, ordem estável e sem carimbo de data · gerarTypes: OpenAPI vazio ou torto é recusado (não grava types vazio) … |
 | `scripts/ci/branch-podaveis.test.mjs` | 15 | branch patch-equivalente, antiga e sem PR é elegível e vira comando · branch com PR aberta fica fora do comando · branch recente (7 dias ou menos) fica fora; o corte é estritamente maior que 7 dias · epoch ausente, zero ou inválido não prova idade: fica fora … |

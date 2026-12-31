@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
+  "sha": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 16:22 UTC",
+  "generated_at": "2026-12-31 16:39 UTC",
   "files_total": 5334,
   "code_files": 4774,
-  "code_lines": 677193
+  "code_lines": 677254
  },
  "version": "1.3.2",
- "facts_hash": "f28e06e1fa461e3f",
+ "facts_hash": "1d0ee6d79b70fee3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -214935,7 +214935,7 @@
   {
    "module": "supabase/functions",
    "files": 289,
-   "lines": 50180,
+   "lines": 50209,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -215374,7 +215374,7 @@
   {
    "module": "tests",
    "files": 128,
-   "lines": 13111,
+   "lines": 13143,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -215395,6 +215395,7 @@
     "node:assert",
     "node:crypto",
     "node:fs",
+    "node:path",
     "node:process",
     "node:test",
     "node:url",
@@ -221360,22 +221361,12 @@
    ],
    "products": [
     "category",
-    "category_name",
     "id",
     "is_active",
-    "is_deleted",
-    "key_benefits",
     "name",
-    "order_count",
-    "sale_price",
     "sku",
     "stock_qty",
-    "stock_quantity",
-    "suggested_price",
-    "tags",
-    "target_audience",
-    "unit_price",
-    "use_cases"
+    "unit_price"
    ],
    "profiles": [
     "avatar_url",
@@ -226187,46 +226178,6 @@
    {
     "table": "churn_risk_scores",
     "column": "sentiment_trend"
-   },
-   {
-    "table": "products",
-    "column": "category_name"
-   },
-   {
-    "table": "products",
-    "column": "is_deleted"
-   },
-   {
-    "table": "products",
-    "column": "key_benefits"
-   },
-   {
-    "table": "products",
-    "column": "order_count"
-   },
-   {
-    "table": "products",
-    "column": "sale_price"
-   },
-   {
-    "table": "products",
-    "column": "stock_quantity"
-   },
-   {
-    "table": "products",
-    "column": "suggested_price"
-   },
-   {
-    "table": "products",
-    "column": "tags"
-   },
-   {
-    "table": "products",
-    "column": "target_audience"
-   },
-   {
-    "table": "products",
-    "column": "use_cases"
    },
    {
     "table": "connection_configs",
@@ -270528,6 +270479,11 @@
     "file": "supabase/functions/external-data/telemetry.ts",
     "name": "LIMITE_MUITO_LENTO_MS",
     "value": "5000"
+   },
+   {
+    "file": "supabase/functions/generate-offer-suggestions/catalog.ts",
+    "name": "CATALOG_DB_COLUMNS",
+    "value": "'name, category, unit_price, stock_qty, metadata'"
    },
    {
     "file": "supabase/functions/generate-offer-suggestions/catalog.ts",
@@ -315971,6 +315927,22 @@
    {
     "file": "tests/integration/offer-catalog.test.ts",
     "name": "descarta palavras curtas que nao discriminam produto"
+   },
+   {
+    "file": "tests/integration/offer-catalog.test.ts",
+    "name": "leitura de public.products"
+   },
+   {
+    "file": "tests/integration/offer-catalog.test.ts",
+    "name": "só pede colunas que existem na tabela do Singu"
+   },
+   {
+    "file": "tests/integration/offer-catalog.test.ts",
+    "name": "leva preço, estoque e o que está em metadata para o motor"
+   },
+   {
+    "file": "tests/integration/offer-catalog.test.ts",
+    "name": "aceita produto sem metadata"
    },
    {
     "file": "tests/integration/offer-catalog.test.ts",
@@ -423909,56 +423881,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `category_name` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `is_deleted` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `key_benefits` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `order_count` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `sale_price` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `stock_quantity` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `suggested_price` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `tags` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `target_audience` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `use_cases` usada no código não existe no schema de `products`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `discovered_at` usada no código não existe no schema de `connection_configs`",
     "where": []
    },
@@ -507219,10 +507141,13 @@
   },
   "supabase/functions/generate-offer-suggestions/catalog.ts": {
    "path": "supabase/functions/generate-offer-suggestions/catalog.ts",
-   "lines": 195,
+   "lines": 222,
    "exports": [
     "interface CatalogItem",
     "interface ProductRow",
+    "interface CatalogDbRow",
+    "const CATALOG_DB_COLUMNS",
+    "function fromDbRow",
     "const MAX_CANDIDATES_PER_CONTACT",
     "const MIN_CANDIDATES_PER_CONTACT",
     "function priceOf",
@@ -507235,6 +507160,10 @@
     "function candidatesFor"
    ],
    "params": [
+    {
+     "name": "CATALOG_DB_COLUMNS",
+     "value": "'name, category, unit_price, stock_qty, metadata'"
+    },
     {
      "name": "MAX_CANDIDATES_PER_CONTACT",
      "value": "12"
@@ -507264,7 +507193,7 @@
   },
   "supabase/functions/generate-offer-suggestions/index.ts": {
    "path": "supabase/functions/generate-offer-suggestions/index.ts",
-   "lines": 364,
+   "lines": 366,
    "tables": [
     {
      "table": "products",
@@ -507305,18 +507234,8 @@
    ],
    "table_cols": {
     "products": [
-     "category_name",
      "is_active",
-     "is_deleted",
-     "key_benefits",
-     "name",
-     "order_count",
-     "sale_price",
-     "stock_quantity",
-     "suggested_price",
-     "tags",
-     "target_audience",
-     "use_cases"
+     "unit_price"
     ],
     "purchase_history": [
      "contact_id"
@@ -520677,12 +520596,16 @@
   },
   "tests/integration/offer-catalog.test.ts": {
    "path": "tests/integration/offer-catalog.test.ts",
-   "lines": 139,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "normalizeText e keywordsFrom",
     "remove acento e caixa para o casamento entre nome de produto e conversa",
     "descarta palavras curtas que nao discriminam produto",
+    "leitura de public.products",
+    "só pede colunas que existem na tabela do Singu",
+    "leva preço, estoque e o que está em metadata para o motor",
+    "aceita produto sem metadata",
     "buildCatalog",
     "mapeia produto real e ignora linha sem nome",
     "usa categoria neutra quando o ERP nao informa categoria",
@@ -521560,10 +521483,21 @@
   }
  },
  "git": {
-  "sha": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
+  "sha": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6600eb1",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ofertas): sugestão volta a ler o catálogo real de produtos (#1176)",
+    "files": [
+     "supabase/functions/generate-offer-suggestions/catalog.ts",
+     "supabase/functions/generate-offer-suggestions/index.ts",
+     "tests/integration/offer-catalog.test.ts"
+    ]
+   },
    {
     "sha": "85170dc",
     "date": "2026-12-31",
@@ -522106,25 +522040,6 @@
      "tests/rls/frontend_rpcs_authenticated.sql",
      "tests/rls/nota_fornecedor_dd137.sql"
     ]
-   },
-   {
-    "sha": "fd4bbc2",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): ficha mostra e edita campos pessoais, documentos e saúde (#1091)",
-    "files": [
-     "src/components/contact-detail/data-tab/ConsentedDataCard.tsx",
-     "src/components/contact-detail/data-tab/DocumentsDataCard.tsx",
-     "src/components/contact-detail/data-tab/HealthDataCard.tsx",
-     "src/components/contact-detail/data-tab/PersonalProfileCard.tsx",
-     "src/components/contact-detail/data-tab/PersonalProfileFields.tsx",
-     "src/components/contact-detail/data-tab/PersonalProfileSection.test.tsx",
-     "src/components/contact-detail/data-tab/PersonalProfileSection.tsx",
-     "src/components/contact-detail/data-tab/personalProfile.ts",
-     "src/hooks/useContactPersonalData.ts",
-     "src/pages/ContatoDetalhe.errors.test.tsx",
-     "src/pages/ContatoDetalhe.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -522205,7 +522120,7 @@
     2
    ],
    [
-    "src/components/abm/ABMAccountEditDialog.tsx",
+    "supabase/functions/generate-offer-suggestions/catalog.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85170dc2eecef5a2dcb4ddbed2cbcdffb6dfe170",
+  "commit": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
   "branch": "main",
-  "data_commit": "2026-12-31T12:55:11-03:00",
+  "data_commit": "2026-12-31T13:24:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6600eb1",
+    "data": "2026-12-31",
+    "assunto": "fix(ofertas): sugestão volta a ler o catálogo real de produtos (#1176)"
+   },
    {
     "sha": "85170dc",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "e3cffe0",
     "data": "2026-12-26",
     "assunto": "chore(db): pausa rotinas de expurgo (#1046)"
-   },
-   {
-    "sha": "1689cf5",
-    "data": "2026-12-26",
-    "assunto": "fix(rls): reconstrói o que só existia em produção (#1092)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 391,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5221,
   "arquivos_codigo": 3187,
-  "linhas_codigo": 550029,
+  "linhas_codigo": 550090,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 289,
-   "linhas": 50180
+   "linhas": 50209
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -784,7 +784,7 @@
   },
   "tests/integration": {
    "arquivos": 7,
-   "linhas": 559
+   "linhas": 591
   },
   "tests/load": {
    "arquivos": 4,

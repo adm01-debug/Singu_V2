@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85170dc2ee` · branch `main` · 2026-12-31 16:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6600eb1f0b` · branch `main` · 2026-12-31 16:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -781,16 +781,6 @@
 | coluna | coluna `recommendations` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `score_trend` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores` |  |
-| coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
-| coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
-| coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
-| coluna | coluna `order_count` usada no código não existe no schema de `products` |  |
-| coluna | coluna `sale_price` usada no código não existe no schema de `products` |  |
-| coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
-| coluna | coluna `suggested_price` usada no código não existe no schema de `products` |  |
-| coluna | coluna `tags` usada no código não existe no schema de `products` |  |
-| coluna | coluna `target_audience` usada no código não existe no schema de `products` |  |
-| coluna | coluna `use_cases` usada no código não existe no schema de `products` |  |
 | coluna | coluna `discovered_at` usada no código não existe no schema de `connection_configs` |  |
 | coluna | coluna `content_html` usada no código não existe no schema de `document_templates` |  |
 | coluna | coluna `merge_fields` usada no código não existe no schema de `document_templates` |  |
@@ -921,7 +911,17 @@
 | rls | `social_sync_queue`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/commercial/useSocialSync.ts` |
 | rls | `staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `supplier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
-| … +97 linhas — lista completa em `context.json` | | |
+| edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `envia-email` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-repo.test.mjs` |
+| edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
