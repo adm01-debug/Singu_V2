@@ -35365,6 +35365,7 @@ export type Database = {
           company_name: string | null
           created_at: string | null
           email: string
+          equipe_user_id: number | null
           first_name: string | null
           full_name: string | null
           id: string
@@ -35393,6 +35394,7 @@ export type Database = {
           company_name?: string | null
           created_at?: string | null
           email: string
+          equipe_user_id?: number | null
           first_name?: string | null
           full_name?: string | null
           id: string

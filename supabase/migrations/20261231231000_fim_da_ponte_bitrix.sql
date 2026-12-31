@@ -331,9 +331,14 @@ BEGIN
       RAISE EXCEPTION 'funcao % nao existe; a migration base nao foi aplicada', f;
     END IF;
     v_antes := v_def;
-    v_def := replace(v_def, 'p.' || 'bitrix_user_id', 'p.' || 'equipe_user_id');
+    v_def := replace(v_def, 'bitrix_user_id', 'equipe_user_id');
     IF v_def = v_antes THEN
-      RAISE EXCEPTION 'funcao % sem leitura de bitrix_user_id: revise antes de aplicar', f;
+      -- idempotencia: ja foi trocado numa execucao anterior deste arquivo.
+      IF v_def LIKE '%equipe_user_id%' THEN
+        RAISE NOTICE 'funcao % ja fala pela ponte propria', f;
+      ELSE
+        RAISE EXCEPTION 'funcao % sem leitura de bitrix_user_id: revise antes de aplicar', f;
+      END IF;
     END IF;
     EXECUTE v_def;
   END LOOP;
