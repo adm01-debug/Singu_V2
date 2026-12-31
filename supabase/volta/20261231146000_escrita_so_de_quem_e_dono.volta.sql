@@ -60,12 +60,27 @@ BEGIN
     IF to_regclass('public.' || quote_ident(r.tabela)) IS NOT NULL
        AND NOT EXISTS (SELECT 1 FROM pg_policies
                         WHERE schemaname = 'public' AND tablename = r.tabela AND policyname = r.regra) THEN
-      -- A ida trocou estas regras por outras mais finas. So devolve a larga quando as finas
-      -- estao aqui; se a tabela ja foi migrada por fora, deixa como esta (nunca alarga).
-      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_ver', r.tabela);
-      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_criar', r.tabela);
-      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_alterar', r.tabela);
-      EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO authenticated %s', r.regra, r.tabela, r.comando, r.resto);
+      -- So devolve a regra larga quando as quatro finas da ida estao presentes: e a marca de
+      -- que a ida trocou mesmo estas regras aqui. Se a tabela ja foi migrada por fora, deixa
+      -- como esta -- desfazer nunca alarga permissao.
+      IF (SELECT count(*) FROM pg_policies
+           WHERE schemaname = 'public' AND tablename = r.tabela
+             AND policyname IN (r.tabela || '_ver', r.tabela || '_criar', r.tabela || '_alterar',
+                                r.tabela || '_servico', r.tabela || '_leitura')) = 4 THEN
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_ver', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_criar', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_alterar', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_servico', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_leitura', r.tabela);
+        EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO authenticated %s', r.regra, r.tabela, r.comando, r.resto);
+      ELSIF (SELECT count(*) FROM pg_policies
+              WHERE schemaname = 'public' AND tablename = r.tabela
+                AND policyname IN (r.tabela || '_ver', r.tabela || '_criar', r.tabela || '_alterar')) = 3 THEN
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_ver', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_criar', r.tabela);
+        EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_alterar', r.tabela);
+        EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO authenticated %s', r.regra, r.tabela, r.comando, r.resto);
+      END IF;
     END IF;
   END LOOP;
 END $volta$;

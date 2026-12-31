@@ -24,6 +24,16 @@ END $g$;
 
 DROP TRIGGER IF EXISTS trg_contacts_dono_do_cadastro ON public.contacts;
 
-DROP FUNCTION IF EXISTS public.fn_dono_do_cadastro();
+-- A funcao pode ja ter sido derrubada por uma volta aplicada antes nesta rodada
+-- (a ida de escrita, por exemplo, recria as regras que a usam). Derubar de novo nao ofende,
+-- mas o DROP recusa se ainda houver gatilho ou regra pendurada nela: nesse caso ela fica.
+DO $f$
+BEGIN
+  BEGIN
+    DROP FUNCTION IF EXISTS public.fn_dono_do_cadastro();
+  EXCEPTION WHEN dependent_objects_still_exist THEN
+    RAISE NOTICE 'fn_dono_do_cadastro mantida: ainda ha gatilho ou regra que a usa';
+  END;
+END $f$;
 
 COMMIT;
