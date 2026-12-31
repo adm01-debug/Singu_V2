@@ -17,37 +17,6 @@ BEGIN;
 
 -- O que a ida criou cai.
 DROP TRIGGER IF EXISTS trg_sales_tasks_guarda ON public.sales_tasks;
-DROP POLICY IF EXISTS sales_tasks_ver ON public.sales_tasks;
-DROP POLICY IF EXISTS sales_tasks_criar ON public.sales_tasks;
-DROP POLICY IF EXISTS sales_tasks_alterar ON public.sales_tasks;
-DROP POLICY IF EXISTS clients_ver ON public.clients;
-DROP POLICY IF EXISTS clients_criar ON public.clients;
-DROP POLICY IF EXISTS clients_alterar ON public.clients;
-DROP POLICY IF EXISTS competitors_ver ON public.competitors;
-DROP POLICY IF EXISTS competitors_criar ON public.competitors;
-DROP POLICY IF EXISTS competitors_alterar ON public.competitors;
-DROP POLICY IF EXISTS deal_competitors_ver ON public.deal_competitors;
-DROP POLICY IF EXISTS deal_competitors_criar ON public.deal_competitors;
-DROP POLICY IF EXISTS deal_competitors_alterar ON public.deal_competitors;
-DROP POLICY IF EXISTS duplicate_candidates_ver ON public.duplicate_candidates;
-DROP POLICY IF EXISTS duplicate_candidates_alterar ON public.duplicate_candidates;
-DROP POLICY IF EXISTS inactivity_alerts_ver ON public.inactivity_alerts;
-DROP POLICY IF EXISTS inactivity_alerts_alterar ON public.inactivity_alerts;
-DROP POLICY IF EXISTS contact_report_overrides_ver ON public.contact_report_overrides;
-DROP POLICY IF EXISTS contact_report_overrides_criar ON public.contact_report_overrides;
-DROP POLICY IF EXISTS contact_report_overrides_alterar ON public.contact_report_overrides;
-DROP POLICY IF EXISTS achievements_ver ON public.achievements;
-DROP POLICY IF EXISTS achievements_criar ON public.achievements;
-DROP POLICY IF EXISTS achievements_alterar ON public.achievements;
-DROP POLICY IF EXISTS badges_ver ON public.badges;
-DROP POLICY IF EXISTS badges_criar ON public.badges;
-DROP POLICY IF EXISTS badges_alterar ON public.badges;
-DROP POLICY IF EXISTS daily_challenges_ver ON public.daily_challenges;
-DROP POLICY IF EXISTS daily_challenges_criar ON public.daily_challenges;
-DROP POLICY IF EXISTS daily_challenges_alterar ON public.daily_challenges;
-DROP POLICY IF EXISTS weekly_challenges_ver ON public.weekly_challenges;
-DROP POLICY IF EXISTS weekly_challenges_criar ON public.weekly_challenges;
-DROP POLICY IF EXISTS weekly_challenges_alterar ON public.weekly_challenges;
 DROP POLICY IF EXISTS email_logs_select ON public.email_logs;
 DROP POLICY IF EXISTS sync_log_select ON public.sync_log;
 DROP POLICY IF EXISTS guardrail_ml_logs_select ON public.guardrail_ml_logs;
@@ -91,6 +60,11 @@ BEGIN
     IF to_regclass('public.' || quote_ident(r.tabela)) IS NOT NULL
        AND NOT EXISTS (SELECT 1 FROM pg_policies
                         WHERE schemaname = 'public' AND tablename = r.tabela AND policyname = r.regra) THEN
+      -- A ida trocou estas regras por outras mais finas. So devolve a larga quando as finas
+      -- estao aqui; se a tabela ja foi migrada por fora, deixa como esta (nunca alarga).
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_ver', r.tabela);
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_criar', r.tabela);
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.tabela || '_alterar', r.tabela);
       EXECUTE format('CREATE POLICY %I ON public.%I FOR %s TO authenticated %s', r.regra, r.tabela, r.comando, r.resto);
     END IF;
   END LOOP;
@@ -110,10 +84,19 @@ BEGIN
   END LOOP;
 END $perm$;
 
--- As funcoes da ida caem.
+-- As funcoes da ida caem. fn_gestao_com_segundo_fator fica por ultimo: se outra migration
+-- posterior ja a usa (ou as regras finas acima ainda a referenciam), o DROP recusa e o bloco
+-- inteiro e desfeito, o que e o comportamento seguro.
 DROP FUNCTION IF EXISTS public.fn_sales_tasks_guarda();
 DROP FUNCTION IF EXISTS public.fn_contato_editavel(uuid);
 DROP FUNCTION IF EXISTS public.fn_tenho_papel();
-DROP FUNCTION IF EXISTS public.fn_gestao_com_segundo_fator();
+DO $fn_gestao$
+BEGIN
+  BEGIN
+    DROP FUNCTION IF EXISTS public.fn_gestao_com_segundo_fator();
+  EXCEPTION WHEN dependent_objects_still_exist THEN
+    RAISE NOTICE 'fn_gestao_com_segundo_fator mantida: ainda e usada por regra ou funcao posterior';
+  END;
+END $fn_gestao$;
 
 COMMIT;
