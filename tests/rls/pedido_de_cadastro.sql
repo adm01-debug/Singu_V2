@@ -88,14 +88,22 @@ BEGIN
   IF r->>'status' IS DISTINCT FROM 'success' OR (SELECT count(*) FROM public.companies) <> n + 1 THEN RAISE EXCEPTION 'filial não foi criada: %', r; END IF;
   -- 4c. o CNPJ entrou por outro caminho enquanto o pedido esperava: não nasce duplicada
   c := pg_temp.pede('compras', 'Prova Corrida', 'transportadora', '19.131.243/0001-97')->>'id';
-  INSERT INTO public.companies(nome_crm, cnpj) VALUES ('Prova Corrida Matriz', '19131243000197');
+  -- A matriz já existe (entrou por outro caminho) com o mesmo CNPJ do pedido: o gatilho de unicidade
+  -- barra o UPDATE (23505), então ela nasce pelo INSERT já com o CNPJ, que é o caminho de produção.
+  INSERT INTO public.companies (nome_crm, cnpj) VALUES ('Prova Corrida Matriz', '19.131.243/0001-97');
   r := pg_temp.decide('admin', c, 'aprovada', 'não é a mesma');
   IF r->>'erro' IS DISTINCT FROM '23505' OR (SELECT status FROM public.fila_revisao WHERE id = c::uuid) <> 'pendente' THEN RAISE EXCEPTION 'CNPJ repetido nasceu: %', r; END IF;
-  -- 4d. recusa: motivo obrigatório, avisado a quem pediu, nenhuma empresa
+  -- 4d. recusa: motivo obrigat?rio (e recusa sem motivo n?o fica gravada) e CNPJ que n?o ? a matriz, mas ainda sem dono.
+  -- Quem recusa recebe o pedido de volta para dizer o motivo; recusado, quem pediu ? avisado.
   SELECT count(*) INTO n FROM public.companies;
-  IF pg_temp.decide('admin', c, 'recusada')->>'code' IS DISTINCT FROM 'MOTIVO_OBRIGATORIO' OR pg_temp.decide('admin', c, 'recusada', 'Já existe a matriz')->>'status' IS DISTINCT FROM 'success'
+  r := pg_temp.decide('admin', c, 'recusada');
+  IF r->>'code' IS DISTINCT FROM 'MOTIVO_OBRIGATORIO' OR (SELECT status FROM public.fila_revisao WHERE id = c::uuid) <> 'pendente' THEN RAISE EXCEPTION 'recusa sem motivo ficou gravada: %', r; END IF;
+  r := pg_temp.decide('admin', c, 'recusada', 'CNPJ já cadastrado em outra empresa: confira com o gestor');
+  IF r->>'status' IS DISTINCT FROM 'success' OR (SELECT status FROM public.fila_revisao WHERE id = c::uuid) <> 'recusada'
      OR (SELECT count(*) FROM public.companies) <> n
-     OR (SELECT count(*) FROM public.notifications WHERE entity_id = c::uuid AND user_id = (SELECT id FROM gente WHERE papel = 'compras') AND message LIKE '%Já existe a matriz%') <> 1 THEN RAISE EXCEPTION 'recusa'; END IF;
+     OR NOT EXISTS (SELECT 1 FROM public.notifications WHERE entity_id = c::uuid AND user_id = (SELECT id FROM gente WHERE papel = 'compras')
+                    AND title = 'Pedido de cadastro recusado' AND message LIKE 'Prova Corrida: CNPJ já cadastrado%') THEN
+    RAISE EXCEPTION 'recusa: %', r; END IF;
   -- recusado pode ser pedido de novo; prestador nasce prestador, e não fornecedor
   SELECT f.id::text INTO a FROM public.fila_revisao f WHERE f.payload->'dados'->>'nome' = 'Prova de sem_papel';
   r := pg_temp.decide('admin', a, 'aprovada', 'conferi, é nova');
