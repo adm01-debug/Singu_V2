@@ -1,11 +1,18 @@
 -- Volta de 20261224190000_fator_x_resumo_institucional.
--- A ida troca a funcao e passa a permitir visitante sem login. A volta devolve a mesma funcao sem o acesso
--- de visitante: e o unico ponto que realmente muda para o atacante. O corpo fica, porque o dado nao muda.
+-- A ida cria a funcao de resumo institucional, libera para visitante sem login (chave anon) e depois a derruba no
+-- fim do proprio arquivo. A volta devolve o estado anterior: nenhuma funcao com esse nome.
 -- Como rodar: psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>
 
 BEGIN;
 
-REVOKE ALL ON FUNCTION public.fator_x_resumo_institucional() FROM anon;
-GRANT EXECUTE ON FUNCTION public.fator_x_resumo_institucional() TO authenticated;
+DO $g$
+BEGIN
+  IF to_regprocedure('public.fator_x_resumo_institucional()') IS NULL THEN
+    RETURN;
+  END IF;
+  REVOKE ALL ON FUNCTION public.fator_x_resumo_institucional() FROM PUBLIC, anon, authenticated;
+END $g$;
+
+DROP FUNCTION IF EXISTS public.fator_x_resumo_institucional();
 
 COMMIT;

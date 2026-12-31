@@ -13,7 +13,13 @@ DROP TRIGGER IF EXISTS zz_companies_fornecedor_cadastro_novo ON public.companies
 DROP FUNCTION IF EXISTS public.fornecedores_publicar_cadastro;
 DROP FUNCTION IF EXISTS public.fn_fornecedor_cadastro_mudou();
 DROP FUNCTION IF EXISTS public.fn_fornecedor_publicar_cadastro;
-DROP FUNCTION IF EXISTS public.fn_papeis_de_quem_recebe(uuid);
+-- A ida criou fn_papeis_de_quem_recebe(companies); a de uuid nao nasceu aqui.
+DO $g$ DECLARE r record; BEGIN
+  FOR r IN SELECT p.oid::regprocedure AS s FROM pg_proc p
+            WHERE p.pronamespace='public'::regnamespace AND p.proname='fn_papeis_de_quem_recebe'
+              AND pg_get_function_identity_arguments(p.oid) = 'p_empresa companies'
+  LOOP EXECUTE format('DROP FUNCTION IF EXISTS %s', r.s); END LOOP;
+END $g$;
 
 DROP POLICY IF EXISTS fornecedor_cadastro_publicado_servico ON public.fornecedor_cadastro_publicado;
 
