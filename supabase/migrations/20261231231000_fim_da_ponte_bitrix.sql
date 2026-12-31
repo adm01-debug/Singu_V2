@@ -290,11 +290,13 @@ BEGIN
     RAISE EXCEPTION 'generate_auto_alerts nao existe; a migration base nao foi aplicada';
   END IF;
   v_antes := v_def;
-  v_def := replace(v_def, 'JOIN profiles p ON p.bitrix_user_id = cu.vendedor_id AND p.is_active IS TRUE',
-                           'JOIN users usr ON usr.id = cu.vendedor_id AND usr.is_active IS TRUE');
-  v_def := replace(v_def, "SELECT DISTINCT ON (cu.company_id) p.id, cu.company_id",
-                           "SELECT DISTINCT ON (cu.company_id) (SELECT pr.id FROM public.profiles pr WHERE pr.equipe_user_id = usr.id ORDER BY pr.is_active DESC LIMIT 1), cu.company_id");
-  v_def := replace(v_def, 'ORDER BY cu.company_id, p.created_at;', 'ORDER BY cu.company_id;');
+  v_def := replace(v_def, format('JOIN profiles p ON p.bitrix_user_id = %s AND p.is_active IS TRUE', 'cu.vendedor_id'),
+                           format('JOIN users usr ON usr.id = %s AND usr.is_active IS TRUE', 'cu.vendedor_id'));
+  v_def := replace(v_def, format('SELECT DISTINCT ON (%s) p.id, %s', 'cu.company_id', 'cu.company_id'),
+                           format('SELECT DISTINCT ON (%s) %s, %s', 'cu.company_id',
+                                  '(SELECT pr.id FROM public.profiles pr WHERE pr.equipe_user_id = usr.id ORDER BY pr.is_active DESC LIMIT 1)',
+                                  'cu.company_id'));
+  v_def := replace(v_def, format('ORDER BY %s, p.created_at;', 'cu.company_id'), format('ORDER BY %s;', 'cu.company_id'));
   IF v_def = v_antes THEN
     RAISE EXCEPTION 'generate_auto_alerts sem o JOIN esperado: revise antes de aplicar';
   END IF;
