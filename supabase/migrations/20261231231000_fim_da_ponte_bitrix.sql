@@ -272,10 +272,10 @@ BEGIN
   v_antes := v_def;
   v_def := replace(v_def,
                    'JOIN public.profiles pr ON pr.bitrix_user_id = n.vendedor_id',
-                   'JOIN public.profiles pr ON pr.equipe_user_id = n.vendedor_id');
+                   'JOIN public.users pr ON pr.id = n.vendedor_id');
   IF v_def = v_antes THEN
     -- idempotencia: ja foi trocado numa execucao anterior deste arquivo.
-    IF v_def LIKE '%pr.equipe_user_id = n.vendedor_id%' THEN
+    IF v_def LIKE '%JOIN public.users pr ON pr.id = n.vendedor_id%' THEN
       RAISE NOTICE 'carteira_gerar_alertas ja fala pela ponte propria';
     ELSE
       RAISE EXCEPTION 'carteira_gerar_alertas sem o JOIN esperado: revise antes de aplicar';
