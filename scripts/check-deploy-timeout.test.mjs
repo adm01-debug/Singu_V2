@@ -25,7 +25,10 @@ const CASOS = TEMPO_REAL ? [18, 74, 76] : [18, 70, 80];
 const LIMITE = 75; // HEALTH_TIMEOUT_SECONDS do verify-deploy.sh
 const REF = 'fixtureprojectref000'; // ref de mentira no formato de um project-ref real (o script valida o formato)
 // Folga para o custo fixo do script (CLI falsa, 4 curls, 4 validações). Um retry somaria LIMITE/ESCALA inteiro.
+// O comparativo e com o relogio do processo filho: o tempo de arranque do node, que varia
+// demais na maquina de CI carregada, nao entra na conta do script.
 const TETO = LIMITE / ESCALA + (TEMPO_REAL ? 15 : 5);
+const RODAPE = 'FIM';
 
 // Curl real, somente loopback; provas independentes executadas em paralelo.
 describe('Prazo real dos health checks', { concurrency: true }, () => {
@@ -63,10 +66,13 @@ for (const seconds of CASOS) {
     // O script carrega a biblioteca comum da pasta de cima (scripts/migration/_lib.sh), quando ela existe.
     const lib = join(root, 'scripts/migration/_lib.sh');
     if (existsSync(lib)) cpSync(lib, join(dir, 'scripts/migration/_lib.sh'));
-    writeFileSync(join(bin, 'supabase'), `#!/usr/bin/env node
+    // .cjs = as CLI falsas sao CommonJS mesmo dentro de uma pasta com "type": "module" no package.json.
+    // .cjs = as duas CLI falsas sao CommonJS mesmo dentro da pasta, que herda
+    // o "type": "module" do package.json do repositorio (sem isso o node recusa require de ESM).
+    writeFileSync(join(bin, 'supabase.cjs'), `#!/usr/bin/env node
       process.stdout.write(${JSON.stringify(JSON.stringify(slugs.map(slug => ({ slug, status: 'ACTIVE' }))))});
-    `, { mode: 0o755 });
-    writeFileSync(join(bin, 'curl'), `#!/usr/bin/env node
+    `, { mode: 0o755, flag: 'wx' });
+    writeFileSync(join(bin, 'curl.cjs'), `#!/usr/bin/env node
       const { spawnSync } = require('node:child_process');
       const { existsSync } = require('node:fs');
       const args = process.argv.slice(2).map(arg => arg.replace(
@@ -83,8 +89,13 @@ for (const seconds of CASOS) {
       if (result.error) throw result.error;
       process.exit(result.status ?? 1);
     `, { mode: 0o755 });
+    // O bash grava a hora de parede do fim no proprio stderr; /usr/bin/time nao serve
+    // (nao esta em toda imagem) e o relogio do pai mede o arranque do node, que balanca na CI.
+    // -e desliga o exit ao primeiro erro do shell (a hora de fim e gravada mesmo quando o script falha);
+    // -f desliga a expansao de nome (nenhum glob, nenhuma leitura de diretorio no arranque).
     const start = performance.now();
-    const child = spawn('bash', [script, '--project-ref', REF], {
+    const child = spawn('bash', ['-c', `printf '${RODAPE} %s\\n' "$(date +%s.%N)" >&2; bash -ef "$1" --project-ref "$2"; s=$?; printf '${RODAPE} %s\\n' "$(date +%s.%N)" >&2; exit $s`,
+      'prova', script, REF], {
       env: { ...process.env, PATH: `${bin}:${process.env.PATH}`,
         HEALTH_JWT: 'fixture-user', SUPABASE_ANON_KEY: 'fixture-anon' },
     });
@@ -96,17 +107,25 @@ for (const seconds of CASOS) {
       child.on('error', reject);
       child.on('close', resolve);
     });
-    const elapsed = (performance.now() - start) / 1000;
+    const total = (performance.now() - start) / 1000;
+    const marcas = [...stderr.matchAll(new RegExp(`^${RODAPE} ([0-9.]+)$`, 'gm'))].map(m => Number(m[1]));
+    assert.equal(marcas.length, 2, `o filho nao gravou as duas horas; durou ${total}s\n${stdout}${stderr}`);
+    const [comeco, fim] = marcas;
+    assert.ok(fim > comeco, `hora de fim anterior ao comeco; durou ${total}s`);
+    const elapsed = fim - comeco;
+    // Curl e servidor rodam na mesma maquina: 2 s a menos que o esperado ja seria um --max-time errado.
+    const PISO = Math.max(0, seconds / ESCALA - (TEMPO_REAL ? 2 : 0.2));
     if (seconds < LIMITE) {
       assert.equal(status, 0, stdout + stderr);
       assert.equal((stdout.match(/HTTP 200, healthy/g) ?? []).length, 4);
-      assert.ok(elapsed >= seconds / ESCALA && elapsed < TETO, `Duração: ${elapsed}s`);
+      assert.ok(elapsed >= PISO && elapsed < TETO, `Duração: ${elapsed}s (relógio do pai: ${total}s)`);
     } else {
       assert.equal(status, 1, stdout + stderr);
       assert.match(stderr, /curl: \(28\)/);
       assert.match(stderr, /não consegui consultar email-pipeline-health/);
       assert.doesNotMatch(stdout, /^OK -/m);
-      assert.ok(elapsed >= LIMITE / ESCALA && elapsed < TETO, `Duração: ${elapsed}s`);
+      assert.ok(elapsed >= Math.max(0, LIMITE / ESCALA - (TEMPO_REAL ? 2 : 0.2)) && elapsed < TETO,
+        `Duração: ${elapsed}s (relógio do pai: ${total}s)`);
     }
   });
 }
