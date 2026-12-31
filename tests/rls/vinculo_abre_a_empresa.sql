@@ -85,6 +85,10 @@ INSERT INTO public.companies(id, nome_crm, user_id) VALUES
   (pg_temp.id('terceira'), 'E245 Terceira', pg_temp.id('admin')),
   (pg_temp.id('arquivada'), 'E245 Arquivada', pg_temp.id('admin'))
 ON CONFLICT (id) DO NOTHING;
+-- O teste roda como transação e não apaga o que cria: numa segunda rodada no mesmo banco o histórico fica.
+DELETE FROM public.entity_relationships
+ WHERE from_id IN (pg_temp.id('ct_dono'), pg_temp.id('ct_vend'), pg_temp.id('principal'))
+    OR to_id IN (pg_temp.id('ct_dono'), pg_temp.id('ct_vend'), pg_temp.id('principal'));
 INSERT INTO public.customers(company_id, vendedor_id) VALUES (pg_temp.id('terceira'), 987655322) ON CONFLICT (company_id) DO UPDATE SET vendedor_id = EXCLUDED.vendedor_id;
 INSERT INTO public.contacts(id, user_id, first_name, last_name, company_id) VALUES
   (pg_temp.id('ct_vend'), pg_temp.id('vendedor'), 'Bea', 'Do vendedor', pg_temp.id('principal')),
@@ -156,9 +160,6 @@ END;
 $e245$;
 
 -- F. junção e volta
--- O teste não apaga o que cria (cada rodada no mesmo banco deixa histórico), então o cenário é limpo antes: sem vínculo
--- vivo do contato e com a segunda empresa de volta (rodada anterior pode ter deixado a fusão desfeita).
-DELETE FROM public.entity_relationships WHERE from_id = pg_temp.id('ct_dono') OR to_id = pg_temp.id('ct_dono');
 DO $volta$
 DECLARE
   v_arq uuid; v_fica uuid; fus uuid; res jsonb; n integer; v_erro text;
