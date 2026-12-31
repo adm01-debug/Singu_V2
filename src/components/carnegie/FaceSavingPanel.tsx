@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
+import {
   Shield,
   Copy,
   ChevronDown,
@@ -22,10 +22,10 @@ import { useCarnegieAnalysis } from '@/hooks/useCarnegieAnalysis';
 import { cn } from '@/lib/utils';
 import { Contact } from '@/types';
 import { toast } from 'sonner';
-import { 
+import {
   Collapsible,
   CollapsibleContent,
-  CollapsibleTrigger 
+  CollapsibleTrigger
 } from '@/components/ui/collapsible';
 import {
   Select,
@@ -87,7 +87,7 @@ export function FaceSavingPanel({ contact = null, className }: FaceSavingPanelPr
           "Deixe a outra pessoa salvar a própria face" - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {/* Scenario Filter */}
         <Select value={selectedScenario || ''} onValueChange={(v) => setSelectedScenario(v || null)}>
@@ -108,7 +108,7 @@ export function FaceSavingPanel({ contact = null, className }: FaceSavingPanelPr
             const isExpanded = expandedTechnique === technique.id;
 
             return (
-              <Collapsible 
+              <Collapsible
                 key={technique.id}
                 open={isExpanded}
                 onOpenChange={() => setExpandedTechnique(isExpanded ? null : technique.id)}
