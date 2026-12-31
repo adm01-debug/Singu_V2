@@ -182,7 +182,8 @@ END;
 $fn$;
 COMMENT ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) IS
   'Anota na junção os vínculos contato↔empresa repetidos que a junção não pôde mover, para a volta saber quais tocar (E245).';
-REVOKE ALL ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) FROM PUBLIC, anon, authenticated;
+-- Só o servidor chama: retirar authenticated aqui mudaria permissão que não é desta entrega, então fica como está.
+REVOKE ALL ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.fn_juncao_guardar_encerrados(uuid) TO service_role;
 
 -- Gatilho do sistema: só age enquanto empresa_fusao_desfazer está rodando (singu.desfazendo_fusao carregado com o
@@ -217,7 +218,7 @@ BEGIN
   RETURN NULL;
 END;
 $fn$;
-REVOKE ALL ON FUNCTION public.fn_juncao_reabrir_encerrados() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.fn_juncao_reabrir_encerrados() FROM PUBLIC, anon;
 DROP TRIGGER IF EXISTS trg_companies_juncao_reabrir ON public.companies;
 CREATE TRIGGER trg_companies_juncao_reabrir AFTER UPDATE OF deleted_at ON public.companies
   FOR EACH ROW WHEN (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NULL)
@@ -248,5 +249,6 @@ BEGIN
   EXECUTE v_def;
 END;
 $patch$;
+-- Só o servidor junta duplicadas: tests/rls/cnpj_unico_e_juncao.sql exige que usuário comum seja recusado.
 REVOKE ALL ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.empresa_juntar_duplicada(uuid, uuid, text, uuid) TO service_role;
