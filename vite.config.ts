@@ -7,6 +7,21 @@ import { VitePWA } from "vite-plugin-pwa";
 // https://vitejs.dev/config/
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
 
+const SUPABASE_PRODUCAO = "https://pgxfvjmuubtbowutlide.supabase.co";
+
+/**
+ * Nos testes de navegador do CI (E2E_BACKEND_DESCARTAVEL=1) a política de segurança troca o Supabase de produção pelo
+ * backend descartável desta máquina. Ela continua valendo por inteiro, e a produção fica proibida também no navegador.
+ */
+function politicaDoAmbiente(texto: string): string {
+  if (process.env.E2E_BACKEND_DESCARTAVEL !== "1") return texto;
+  const local = new URL(process.env.VITE_SUPABASE_URL ?? "");
+  if (!["127.0.0.1", "localhost"].includes(local.hostname)) throw new Error(`backend descartável fora desta máquina: ${local.origin}`);
+  return texto
+    .replaceAll(SUPABASE_PRODUCAO.replace("https", "wss"), local.origin.replace("http", "ws"))
+    .replaceAll(SUPABASE_PRODUCAO, local.origin);
+}
+
 export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
@@ -27,11 +42,12 @@ export default defineConfig(({ mode }) => ({
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "Permissions-Policy": "camera=(), microphone=(self), geolocation=(self), payment=()",
-      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-sYJ822lRSbSbdIYbHjVFxkfTvz9XkoRhV95gVFkY4UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://pgxfvjmuubtbowutlide.supabase.co wss://pgxfvjmuubtbowutlide.supabase.co https://api.elevenlabs.io; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self';",
+      "Content-Security-Policy": politicaDoAmbiente("default-src 'self'; script-src 'self' 'sha256-sYJ822lRSbSbdIYbHjVFxkfTvz9XkoRhV95gVFkY4UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://pgxfvjmuubtbowutlide.supabase.co wss://pgxfvjmuubtbowutlide.supabase.co https://api.elevenlabs.io; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self';"),
     },
   },
   plugins: [
     react(),
+    { name: "politica-do-ambiente", transformIndexHtml: politicaDoAmbiente },
     mode === "production" &&
       VitePWA({
         registerType: "autoUpdate",

@@ -52,6 +52,34 @@ function readSession(): StorageState | null {
   }
 }
 
+interface SupabaseSession {
+  access_token?: string;
+  user?: { id?: string };
+}
+
+/**
+ * Tokens da sessão gravada pelo primeiro login do run.
+ *
+ * A limpeza pós-jornada fala com o PostgREST usando o JWT do próprio usuário
+ * de teste (as policies de `contacts` exigem `auth.uid()`): nada de
+ * service_role no CI.
+ */
+export function readSessionToken(): { accessToken?: string; userId?: string; supabaseUrl?: string } {
+  const items = readSession()?.origins?.find((origin) => origin.localStorage.length > 0)?.localStorage ?? [];
+  const chave = items.find((item) => item.name.startsWith('sb-') && item.name.endsWith('-auth-token'));
+  if (!chave) return {};
+  try {
+    const bruto = JSON.parse(chave.value) as SupabaseSession;
+    return {
+      accessToken: bruto.access_token,
+      userId: bruto.user?.id,
+      supabaseUrl: process.env.VITE_SUPABASE_URL,
+    };
+  } catch {
+    return {};
+  }
+}
+
 function writeSession(state: unknown): void {
   try {
     mkdirSync(SESSION_DIR, { recursive: true });

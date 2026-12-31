@@ -4,7 +4,7 @@
  * Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi, detectFunctionName, fetchAI } from "./fetch-utils.ts";
+import { fetchWithTimeout, AI_CHAT_URL, DEFAULT_AI_MODEL, aiModel, applyAiAuth, routeToAi, detectFunctionName, fetchAI, withRetry } from "./fetch-utils.ts";
 
 Deno.test("fetchWithTimeout: aborts with TimeoutError when deadline elapses", async () => {
   const ac = new AbortController();
@@ -262,4 +262,67 @@ Deno.test("fetchAI: RPC antiga sem _user_id mantem a chamada e a telemetria", OP
       assertEquals(registro.metrics[0].user_id, uid);
     },
   );
+});
+
+function sequencia(...passos: Array<Response | Error>) {
+  const registro = { chamadas: 0 };
+  const chamar = () => {
+    const passo = passos[Math.min(registro.chamadas++, passos.length - 1)];
+    return passo instanceof Error ? Promise.reject(passo) : Promise.resolve(passo.clone());
+  };
+  return { registro, chamar };
+}
+
+Deno.test("withRetry: 5xx, 408, 429 e erro de rede sao repetidos ate dar certo", async () => {
+  for (const falha of [500, 502, 503, 408, 429].map((status) => new Response("x", { status }))) {
+    const { registro, chamar } = sequencia(falha, new Response("ok"));
+    const res = await withRetry(chamar, { baseMs: 1 });
+    assertEquals(await res.text(), "ok");
+    assertEquals(registro.chamadas, 2);
+  }
+  const { registro, chamar } = sequencia(new TypeError("connection reset"), new Response("ok"));
+  assertEquals(await (await withRetry(chamar, { baseMs: 1 })).text(), "ok");
+  assertEquals(registro.chamadas, 2);
+});
+
+Deno.test("withRetry: sucesso e 4xx de cliente nao sao repetidos", async () => {
+  for (const status of [200, 400, 401, 404, 422]) {
+    const { registro, chamar } = sequencia(new Response("x", { status }));
+    const res = await withRetry(chamar, { baseMs: 1 });
+    await res.body?.cancel();
+    assertEquals(res.status, status);
+    assertEquals(registro.chamadas, 1);
+  }
+});
+
+Deno.test("withRetry: esgotadas as tentativas devolve a ultima resposta ou o erro", async () => {
+  const http = sequencia(new Response("indisponivel", { status: 503 }));
+  const res = await withRetry(http.chamar, { baseMs: 1 });
+  assertEquals([res.status, await res.text(), http.registro.chamadas], [503, "indisponivel", 3]);
+
+  const rede = sequencia(new TypeError("dns"));
+  await assertRejects(() => withRetry(rede.chamar, { baseMs: 1 }), TypeError);
+  assertEquals(rede.registro.chamadas, 3);
+});
+
+Deno.test("withRetry: timeout nao e repetido", async () => {
+  const { registro, chamar } = sequencia(new DOMException("prazo", "TimeoutError"));
+  await assertRejects(() => withRetry(chamar, { baseMs: 1 }), DOMException);
+  assertEquals(registro.chamadas, 1);
+});
+
+Deno.test("withRetry: Retry-After e respeitado e, acima do teto, nao ha nova tentativa", async () => {
+  const curto = sequencia(new Response("x", { status: 429, headers: { "Retry-After": "1" } }), new Response("ok"));
+  const inicio = performance.now();
+  await (await withRetry(curto.chamar, { baseMs: 1 })).text();
+  // performance.now() e monotonico: nao anda para tras com ajuste de relogio, ao contrario de Date.now().
+  assert(performance.now() - inicio >= 900, "esperou o Retry-After");
+  assertEquals(curto.registro.chamadas, 2);
+
+  for (const valor of ["3600", new Date(Date.now() + 3_600_000).toUTCString()]) {
+    const longo = sequencia(new Response("x", { status: 429, headers: { "Retry-After": valor } }));
+    const res = await withRetry(longo.chamar, { baseMs: 1 });
+    await res.body?.cancel();
+    assertEquals([res.status, longo.registro.chamadas], [429, 1]);
+  }
 });

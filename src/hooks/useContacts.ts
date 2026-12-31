@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react';
+import { aoAtualizarContato } from '@/lib/automationTriggers';
 import { useInfiniteQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -98,7 +99,11 @@ export function prepareContactWrite(input: ContactUpdate): Record<string, unknow
   );
 }
 
-const PAGE_SIZE = 50;
+/**
+ * Teto aceito pela edge `external-data`: a carteira inteira precisa caber no limite dela de 100 req/min.
+ * Um tamanho só, na mesma chave de cache: a tela de Contatos enxerga o que o `fetchAll` carrega.
+ */
+const PAGE_SIZE = 500;
 
 /** Lean select for listing — excludes heavy JSON blobs (behavior, life_events, extra_data) */
 const CONTACT_LISTING_SELECT = [
@@ -303,6 +308,7 @@ export function useContacts(
 
       const normalized = normalizeExternalContact(data);
       if (normalized) {
+        aoAtualizarContato(id, targetContact, cleanUpdates);
         await queryClient.cancelQueries({ queryKey, exact: true });
         if (!queryClient.getQueryData<InfiniteData<Page>>(queryKey)?.pages.length) {
           await queryClient.invalidateQueries({ queryKey, exact: true });

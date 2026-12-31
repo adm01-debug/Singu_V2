@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Loader2 } from 'lucide-react';
-import { EntityPicker } from './EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 import {
   useCreateEntityRelationship,
   ROLE_LABELS,

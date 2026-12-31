@@ -9,7 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 import { Loader2 } from 'lucide-react';
-import { EntityPicker } from './EntityPicker';
+import { EntityPicker } from '@/components/cadastro/EntityPicker';
 
 const schema = z.object({
   first_name: z.string().trim().min(1, 'Informe o nome').max(100),

@@ -69,7 +69,7 @@ describe('Carga inicial e paginação reais do hook durante gravações', () => 
     await waitFor(() => expect(result.current.contacts.map(c => c.id)).toEqual([created.id, old.id]));
     expect(result.current.totalCount).toBe(2);
     expect(state.query).toHaveBeenCalledTimes(2);
-    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 0, to: 49 }, countMethod: 'exact' }));
+    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 0, to: 499 }, countMethod: 'exact' }));
   });
 
   it('mantém a leitura inicial enquanto o INSERT está pendente e quando ele falha', async () => {
@@ -112,13 +112,13 @@ describe('Carga inicial e paginação reais do hook durante gravações', () => 
   });
 
   it.each(['criar', 'editar'])('cancela fetchNextPage real sem perder páginas nem a confirmação ao %s', async operation => {
-    const first = Array.from({ length: 50 }, (_, i) => ({ ...old, id: `contato-${i}` }));
+    const first = Array.from({ length: 500 }, (_, i) => ({ ...old, id: `contato-${i}` }));
     const next = deferred<ReturnType<typeof response>>();
     const tail = { ...old, id: 'ultima-pagina' };
     let rows = [...first, tail];
     let nextReads = 0;
     state.query.mockImplementation(({ range, countMethod }) => {
-      if (range.from === 50 && ++nextReads === 1) return next.promise;
+      if (range.from === 500 && ++nextReads === 1) return next.promise;
       return Promise.resolve(response(rows.slice(range.from, range.to + 1), countMethod === 'exact' ? rows.length : undefined));
     });
     state.insert.mockImplementation(async () => {
@@ -130,23 +130,23 @@ describe('Carga inicial e paginação reais do hook durante gravações', () => 
       return { data: saved, error: null };
     });
     const { result } = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(50));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(500));
     await act(async () => { result.current.loadMore(); });
     await waitFor(() => expect(state.query).toHaveBeenCalledTimes(2));
-    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 50, to: 99 } }));
+    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 500, to: 999 } }));
     await act(async () => {
       if (operation === 'criar') await result.current.createContact({ first_name: 'Novo' });
       else await result.current.updateContact(old.id, { first_name: saved.first_name }, 1);
     });
     await act(async () => { next.resolve(response([tail])); });
-    const expected = operation === 'criar' ? [created, ...first.slice(0, 49)] : first.map(c => c.id === saved.id ? saved : c);
+    const expected = operation === 'criar' ? [created, ...first.slice(0, 499)] : first.map(c => c.id === saved.id ? saved : c);
     expect(cache.getQueryData<{ pages: { items: unknown[] }[] }>(listKey)?.pages.flatMap(page => page.items)).toEqual(expected);
     await waitFor(() => expect(result.current.contacts).toEqual(expected));
-    expect(result.current.totalCount).toBe(operation === 'criar' ? 52 : 51);
+    expect(result.current.totalCount).toBe(operation === 'criar' ? 502 : 501);
     await act(async () => { result.current.loadMore(); });
     await waitFor(() => expect(result.current.contacts).toEqual(rows));
     expect(new Set(result.current.contacts.map(c => c.id)).size).toBe(rows.length);
-    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 50, to: 99 } }));
+    expect(state.query).toHaveBeenLastCalledWith(expect.objectContaining({ range: { from: 500, to: 999 } }));
   });
 
   it('permite repetir a leitura após falha na recarga, sem repetir o INSERT confirmado', async () => {
@@ -169,21 +169,21 @@ describe('Carga inicial e paginação reais do hook durante gravações', () => 
 
 describe('Redistribuição das páginas carregadas após criação', () => {
   it('mantém a próxima página quando uma exclusão local encurta uma página antes cheia', async () => {
-    const first = Array.from({ length: 50 }, (_, i) => ({ ...old, id: `contato-${i}` }));
-    state.query.mockResolvedValue(response(first, 100));
+    const first = Array.from({ length: 500 }, (_, i) => ({ ...old, id: `contato-${i}` }));
+    state.query.mockResolvedValue(response(first, 1000));
     vi.mocked(deleteExternalData).mockResolvedValueOnce({ success: true, error: null });
     const { result } = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(50));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(500));
     await act(async () => { expect(await result.current.deleteContact(first[0].id)).toBe(true); });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(49));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(499));
     expect(result.current.hasMore).toBe(true);
   });
 
-  it.each([0, 1, 49])('encerra fetchAll após página final de %i registros com total desatualizado', async size => {
-    const first = Array.from({ length: 50 }, (_, i) => ({ ...old, id: `contato-${i}` }));
+  it.each([0, 1, 499])('encerra fetchAll após página final de %i registros com total desatualizado', async size => {
+    const first = Array.from({ length: 500 }, (_, i) => ({ ...old, id: `contato-${i}` }));
     const last = Array.from({ length: size }, (_, i) => ({ ...old, id: `final-${i}` }));
-    state.query.mockImplementation(({ range }) => Promise.resolve(range.from === 0 ? response(first, 200)
-      : range.from === 50 ? response(last, undefined)
+    state.query.mockImplementation(({ range }) => Promise.resolve(range.from === 0 ? response(first, 2000)
+      : range.from === 500 ? response(last, undefined)
       : { data: null, error: new Error('Consulta além do fim real') }));
     const { result } = renderHook(() => useContacts(undefined, { fetchAll: true }), { wrapper });
     await waitFor(() => expect(state.query.mock.calls.length).toBeGreaterThanOrEqual(2));
@@ -192,10 +192,10 @@ describe('Redistribuição das páginas carregadas após criação', () => {
     expect(result.current.loading).toBe(false);
     expect(result.current.error).toBeNull();
     await act(async () => { await result.current.loadMore(); });
-    expect(state.query.mock.calls.map(([query]) => query.range.from)).toEqual([0, 50]);
+    expect(state.query.mock.calls.map(([query]) => query.range.from)).toEqual([0, 500]);
   });
 
-  it.each([49, 51, 99, 100, 101])('preserva contagem e offsets num total inicial de %i contatos', async total => {
+  it.each([499, 501, 999, 1000, 1001])('preserva contagem e offsets num total inicial de %i contatos', async total => {
     let rows = Array.from({ length: total }, (_, i) => ({ ...old, id: `contato-${i}` }));
     state.query.mockImplementation(({ range, countMethod }) => Promise.resolve(
       response(rows.slice(range.from, range.to + 1), countMethod === 'exact' ? rows.length : undefined),
@@ -205,24 +205,24 @@ describe('Redistribuição das páginas carregadas após criação', () => {
       return { data: created, error: null };
     });
     const { result } = renderHook(() => useContacts(), { wrapper });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(Math.min(total, 50)));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(Math.min(total, 500)));
     await act(async () => { result.current.loadMore(); });
-    await waitFor(() => expect(result.current.contacts).toHaveLength(Math.min(total, 100)));
+    await waitFor(() => expect(result.current.contacts).toHaveLength(Math.min(total, 1000)));
     await act(async () => { await result.current.createContact({ first_name: 'Novo' }); });
-    await waitFor(() => expect(result.current.contacts).toEqual(rows.slice(0, 100)));
+    await waitFor(() => expect(result.current.contacts).toEqual(rows.slice(0, 1000)));
     expect(result.current.totalCount).toBe(total + 1);
-    if (total < 100) {
+    if (total < 1000) {
       expect(result.current.hasMore).toBe(false);
       const reads = state.query.mock.calls.length;
       await act(async () => { result.current.loadMore(); });
       expect(state.query).toHaveBeenCalledTimes(reads);
-      expect(state.query).not.toHaveBeenCalledWith(expect.objectContaining({ range: { from: 100, to: 149 } }));
+      expect(state.query).not.toHaveBeenCalledWith(expect.objectContaining({ range: { from: 1000, to: 1499 } }));
     }
-    expect(cache.getQueryData<{ pages: { items: unknown[] }[] }>(listKey)?.pages.every(page => page.items.length <= 50)).toBe(true);
-    if (total >= 100) await act(async () => { result.current.loadMore(); });
+    expect(cache.getQueryData<{ pages: { items: unknown[] }[] }>(listKey)?.pages.every(page => page.items.length <= 500)).toBe(true);
+    if (total >= 1000) await act(async () => { result.current.loadMore(); });
     await waitFor(() => expect(result.current.contacts).toEqual(rows));
     expect(new Set(result.current.contacts.map(c => c.id)).size).toBe(rows.length);
-    if (total === 49 || total === 99) {
+    if (total === 499 || total === 999) {
       const next = { ...created, id: 'segundo-novo' };
       state.insert.mockImplementationOnce(async () => { rows = [next, ...rows]; return { data: next, error: null }; });
       await act(async () => { await result.current.createContact({ first_name: next.first_name }); });

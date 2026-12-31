@@ -76,7 +76,8 @@ export async function withHandler(
     const writer = child.stdin.getWriter();
     await writer.write(new TextEncoder().encode(source));
     await writer.close();
-    for (let attempt = 0; attempt < 100; attempt++) {
+    // Até 40 s para o processo subir: em máquina carregada, 10 s reprovavam o teste antes de ele começar.
+    for (let attempt = 0; attempt < 400; attempt++) {
       if (port) break;
       await new Promise(resolve => setTimeout(resolve, 100));
     }

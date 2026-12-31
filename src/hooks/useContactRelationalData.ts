@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryExternalData } from '@/lib/externalData';
@@ -5,6 +6,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import type { Tables } from '@/integrations/supabase/types';
 import { parseApiError } from '@/lib/errorMessages';
+import { horariosDeContatoQueryOptions } from '@/hooks/useContactTimeAnalysis';
+import type { HorarioDeContato } from '@/lib/horariosDeContato';
 
 // ─── External DB Types ────────────────────────────────────────
 
@@ -18,6 +21,8 @@ export interface ExternalPhone {
   is_primary?: boolean;
   is_whatsapp?: boolean;
   is_verified?: boolean;
+  /** Uma pessoa confirmou que o número é da empresa (quem e quando ficam no banco). */
+  numero_da_empresa?: boolean;
   confiabilidade?: number;
   contexto?: string;
   fonte?: string;
@@ -94,17 +99,19 @@ export interface ContactRelationalData {
   cadence: Tables<'contact_cadence'> | null;
   preferences: Tables<'contact_preferences'> | null;
   commPreferences: Tables<'communication_preferences'> | null;
-  timeAnalysis: Tables<'contact_time_analysis'>[];
+  timeAnalysis: HorarioDeContato[];
 }
 
 // ─── Main Hook ────────────────────────────────────────────────
 
 export function useContactRelationalData(contactId: string | undefined) {
   const { user } = useAuth();
+  // Calculado do histórico real; consulta à parte para não segurar o restante da ficha.
+  const { data: timeAnalysis } = useQuery(horariosDeContatoQueryOptions(contactId, user?.id));
 
-  return useQuery({
+  const relational = useQuery({
     queryKey: ['contact-relational-data', contactId, user?.id],
-    queryFn: async (): Promise<ContactRelationalData> => {
+    queryFn: async (): Promise<Omit<ContactRelationalData, 'timeAnalysis'>> => {
       if (!contactId) throw new Error('No contact ID');
 
       const contactFilter = [{ type: 'eq' as const, column: 'contact_id', value: contactId }];
@@ -120,21 +127,18 @@ export function useContactRelationalData(contactId: string | undefined) {
       let cadence: Tables<'contact_cadence'> | null = null;
       let preferences: Tables<'contact_preferences'> | null = null;
       let commPreferences: Tables<'communication_preferences'> | null = null;
-      let timeAnalysis: Tables<'contact_time_analysis'>[] = [];
 
       if (user) {
-        const [relRes, cadRes, prefRes, commPrefRes, timeRes] = await Promise.all([
+        const [relRes, cadRes, prefRes, commPrefRes] = await Promise.all([
           supabase.from('contact_relatives').select('id, age, birthday, company, contact_id, created_at, email, is_decision_influencer, name, notes, occupation, phone, relationship_type, updated_at, user_id').eq('contact_id', contactId).eq('user_id', user.id).order('name'),
           supabase.from('contact_cadence').select('id, auto_remind, cadence_days, contact_id, created_at, last_contact_at, next_contact_due, notes, priority, updated_at, user_id').eq('contact_id', contactId).eq('user_id', user.id).maybeSingle(),
           supabase.from('contact_preferences').select('id, avoid_days, avoid_times, communication_tips, contact_id, created_at, personal_notes, preferred_channel, preferred_days, preferred_times, restrictions, updated_at, user_id').eq('contact_id', contactId).eq('user_id', user.id).maybeSingle(),
           supabase.from('communication_preferences').select('id, avoid_days, contact_frequency, contact_id, created_at, notes, preferred_channel, preferred_days, preferred_time_end, preferred_time_start, response_rate_by_channel, updated_at, user_id').eq('contact_id', contactId).eq('user_id', user.id).maybeSingle(),
-          supabase.from('contact_time_analysis').select('id, avg_response_time_minutes, contact_id, day_of_week, hour_of_day, last_updated, success_count, total_attempts, user_id').eq('contact_id', contactId).eq('user_id', user.id).limit(100),
         ]);
         relatives = relRes.data || [];
         cadence = cadRes.data;
         preferences = prefRes.data;
         commPreferences = commPrefRes.data;
-        timeAnalysis = timeRes.data || [];
       }
 
       return {
@@ -146,7 +150,6 @@ export function useContactRelationalData(contactId: string | undefined) {
         cadence,
         preferences,
         commPreferences,
-        timeAnalysis,
       };
     },
     enabled: !!contactId && !!user,
@@ -154,6 +157,13 @@ export function useContactRelationalData(contactId: string | undefined) {
     refetchOnWindowFocus: false,
     gcTime: 10 * 60 * 1000,
   });
+
+  const data = useMemo<ContactRelationalData | undefined>(
+    () => relational.data && { ...relational.data, timeAnalysis: timeAnalysis ?? [] },
+    [relational.data, timeAnalysis],
+  );
+
+  return { data, isLoading: relational.isLoading, error: relational.error, refetch: relational.refetch };
 }
 
 // ─── Relatives CRUD Mutations ─────────────────────────────────

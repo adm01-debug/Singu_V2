@@ -26,6 +26,7 @@ interface Construtor extends PromiseLike<typeof mocks.resposta> {
   select: (...args: unknown[]) => Construtor;
   is: (...args: unknown[]) => Construtor;
   eq: (...args: unknown[]) => Construtor;
+  not: (...args: unknown[]) => Construtor;
   or: (...args: unknown[]) => Construtor;
   order: (...args: unknown[]) => Construtor;
   range: (...args: unknown[]) => Construtor;
@@ -41,6 +42,7 @@ function construtor(tabela: string): Construtor {
     select: registrar('select'),
     is: registrar('is'),
     eq: registrar('eq'),
+    not: registrar('not'),
     or: registrar('or'),
     order: registrar('order'),
     range: registrar('range'),
@@ -66,6 +68,7 @@ const linhaDaView = (extra: Record<string, unknown> = {}) => ({
   temperatura: 'morno', score: 0, valor_estimado: null,
   company_id: null, contact_id: null,
   created_at: '2026-12-08T13:17:41+00:00', data_ultimo_contato: null, motivo_desqualificacao: null,
+  owner_id: 'usuario-A', created_by_id: null,
   ...extra,
 });
 
@@ -94,6 +97,26 @@ describe('useLeads', () => {
     expect(result.current.leads[0]).toMatchObject({
       id: 'l1', status: 'novo', empresaNome: 'Padaria do Zé', origem: 'WhatsApp', etapa: 'Novo Lead',
     });
+  });
+
+  it('a fila traz só o que espera distribuição, do mais antigo para o mais novo', async () => {
+    mocks.resposta = {
+      data: [
+        linhaDaView({ owner_id: null, origem_sistema: 'site', lead_captado_id: 'ped-1', na_fila_desde: '2026-12-27T13:00:00Z', motivo_fila: 'sem_vendedor', aceita_contato: null, pendencias: ['empresa', 'email'], divergencias: ['telefone'] }),
+        linhaDaView({ id: 'l2' }),
+      ],
+      error: null, count: 2,
+    };
+    const { result } = renderHook(() => useLeads({ status: 'todos', busca: '', pagina: 0, fila: true }), { wrapper: envolver() });
+    await waitFor(() => expect(result.current.leads).toHaveLength(2));
+    expect(argumentos('vw_leads_full.not')).toEqual([['na_fila_desde', 'is', null]]);
+    expect(argumentos('vw_leads_full.order')[0]).toEqual(['na_fila_desde', { ascending: true }]);
+    expect(result.current.leads[0]).toMatchObject({
+      meu: false, nomeInformado: 'Ze da Silva',
+      entrada: { leadCaptadoId: 'ped-1', semVendedor: true, naoQuerMensagem: false, pendencias: ['empresa no cadastro', 'e-mail'], divergencias: ['telefone'] },
+    });
+    // lead antigo do Bitrix: sem entrada, e o dono continua mudando o status
+    expect(result.current.leads[1]).toMatchObject({ meu: true, entrada: null });
   });
 
   it('filtra por status só quando o filtro não é "todos"', async () => {
@@ -144,7 +167,7 @@ describe('nomeDoLead', () => {
     id: 'l1', codigo: 'B24-1', status: 'novo', empresaNome: null, empresaCnpj: null,
     contatoNome: null, contatoEmail: null, contatoTelefone: null, origem: null, etapa: null,
     temperatura: null, score: null, valorEstimado: null, companyId: null, contactId: null,
-    criadoEm: null, ultimoContatoEm: null, motivoDesqualificacao: null,
+    criadoEm: null, ultimoContatoEm: null, motivoDesqualificacao: null, meu: true, nomeInformado: null, abreContato: true, entrada: null,
   };
 
   it('cai do contato para a empresa, telefone e código antes de desistir', () => {

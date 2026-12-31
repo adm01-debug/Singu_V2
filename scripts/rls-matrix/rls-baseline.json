@@ -11,7 +11,8 @@
     "alvo_fase_3": "customers/contact_phones/company_phones concluido em 2026-09-25 (policy admin_select via has_role, mesmo padrao do rodizio) — authenticated_sem_role agora 0. suppliers/carriers seguem pendentes (liberado_comercial).",
     "user_roles_1": "2026-12-06: 0 -> 1 aceito. Nao e vazamento: as policies de SELECT de user_roles (20260323155106, 20260405111318, 20260417104948) so liberam a propria linha (user_id = auth.uid()) ou tudo para admin; useRBAC.tsx depende de ler a propria linha. O que mudou foi a conta de CI, que ganhou 1 papel entre 2026-12-01 12:45 e 17:37 UTC sem migration (run 46705367041). Nao e admin: admin veria todas as linhas e customers/contact_phones/company_phones subiriam. Prova de que ninguem le papel alheio: tests/rls/user_roles_own_row.sql. Tirar o papel da conta de CI faz voltar a 0 (o guard aponta como melhoria).",
     "cobertura_20261205": "2026-12-05: a migration 20261205220000_rls_cobertura_tabelas_sem_rls criou policies *_read_authenticated (SELECT USING true) em tabelas que ja tinham RLS. O baseline nao foi regravado naquele PR e o guard passou a acusar 0 -> N em users, users_public, proposals, company_rfm_scores, workspace_accounts, customer_ownership_history e feature_flags. Regravado em 2026-12-07 com os numeros medidos pelo job rls-baseline. Revisar caso a caso se a leitura ampla e intencional (proposals e historico de carteira merecem escopo por carteira/gestor).",
-    "user_roles_0": "2026-12-07: 1 -> 0. A conta de CI voltou a nao ter papel em user_roles, que e o estado exigido pelo perfil authenticated_sem_role; o guard trata como melhoria."
+    "user_roles_0": "2026-12-07: 1 -> 0. A conta de CI voltou a nao ter papel em user_roles, que e o estado exigido pelo perfil authenticated_sem_role; o guard trata como melhoria.",
+    "ignora_arquivado_proprio": ["contacts"]
   },
   "tabelas": {
     "customers": {

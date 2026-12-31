@@ -37,6 +37,8 @@ REGRAS:
 4. Use ILIKE %termo% para buscas textuais.
 5. Limite a 20 rows.
 5a. Nunca use subconsultas, UNION/INTERSECT/EXCEPT nem OR fora de parênteses — a consulta é recusada.
+5b. Junte tabelas só com JOIN ou LEFT JOIN ... ON, sem vírgula no FROM e sem apelidos (escreva contacts.name).
+5c. Em JOIN, filtre CADA tabela de CRM: contacts.user_id = '{USER_ID}' AND companies.user_id = '{USER_ID}'. No LEFT JOIN, o filtro da tabela juntada vai no ON.
 6. Datas relativas: NOW() - INTERVAL.
 7. Retorne JSON: {"sql":"...", "explanation":"...", "display_type":"table|number|list"}.
    Se não puder responder: {"sql":null, "explanation":"...", "display_type":"text"}.`;
@@ -78,7 +80,7 @@ Deno.serve(async (req) => {
     if (!orcamento.allowed) {
       return jsonError("Orcamento de IA esgotado para esta janela. Tente mais tarde.", 429, req);
     }
-    const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
+    const prompt = SYSTEM_PROMPT.replaceAll("{USER_ID}", userId);
 
     const model = aiModel();
     // Step 1: Generate SQL from question
@@ -124,11 +126,11 @@ Deno.serve(async (req) => {
       return jsonOk({ answer: parsed_ai.explanation, data: null, display_type: "text", sql: null }, req);
     }
 
-    // Tabelas de integrações são globais (admin) — não exigem filtro user_id
+    // Tabelas de integrações são globais: só administrador consulta
     const sqlLower = parsed_ai.sql.toLowerCase();
     const isAdminQuery = CONNECTION_TABLES.some(t => sqlLower.includes(t));
 
-    const guard = validarSqlGerado(parsed_ai.sql, { userId, exigirFiltroDeUsuario: !isAdminQuery });
+    const guard = validarSqlGerado(parsed_ai.sql, { userId });
     if (!guard.ok) {
       log.warn("sql_rejeitado_pelo_guard", { motivo: guard.motivo, sql: parsed_ai.sql });
       return jsonError(guard.motivo, guard.status, req);

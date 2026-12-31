@@ -55,17 +55,6 @@ export async function hasRelationAccess(
     .eq('id', relationId)
     .eq('user_id', userId)
     .maybeSingle();
-  if (error) {
-    // O chamador responde 403 genérico; sem o motivo a falha vira "permissão
-    // negada" indistinguível de erro de infraestrutura (timeout, rede, 5xx).
-    console.warn('hasRelationAccess_failed', {
-      parent_table: scope.parentTable,
-      relation_id: relationId,
-      user_id: userId,
-      code: error.code,
-      message: error.message,
-    });
-  }
   return !error && Boolean(data);
 }
 

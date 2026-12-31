@@ -14,8 +14,7 @@ import {
   useCnpjsDuplicados,
   useCnpjsInvalidos,
   useEmpresasIncompletas,
-  usePendenciasQualidade,
-  useVinculoBitrix,
+  usePendenciasQualidade, useCoberturaVinculoLegado,
 } from '@/hooks/useQualidadeCadastral';
 
 const POR_PAGINA = 25;
@@ -265,8 +264,8 @@ function CnpjDuplicadoTab() {
   );
 }
 
-function VinculoBitrixTab() {
-  const { data, isLoading, error } = useVinculoBitrix();
+function CoberturaVinculoLegadoTab() {
+  const { data, isLoading, error } = useCoberturaVinculoLegado();
   const comVinculo = data?.com_vinculo ?? 0;
   const semVinculo = data?.sem_vinculo ?? 0;
   const total = data?.total ?? 0;
@@ -290,10 +289,11 @@ function VinculoBitrixTab() {
       <CardHeader className="gap-1">
         <CardTitle className="flex items-center gap-2 text-base">
           <RefreshCw className="h-4 w-4 text-muted-foreground" />
-          Vinculo legado (Bitrix24)
+          Vinculo legado
         </CardTitle>
         <CardDescription>
-          Dado historico da migracao: contatos com e sem bitrix_contact_id. O Bitrix24 nao e mais usado pelo sistema.
+          Dado historico da migracao do antigo CRM: contatos com e sem identificador de origem.
+          O sistema nao depende mais de nenhum fornecedor externo de CRM para este indicador.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -494,7 +494,7 @@ export default function QualidadeCadastral() {
             <TabsTrigger value="cnpj-invalido">CNPJ inválido</TabsTrigger>
             <TabsTrigger value="cnpj-duplicado">CNPJ repetido</TabsTrigger>
             <TabsTrigger value="incompletas">Cadastro incompleto</TabsTrigger>
-            <TabsTrigger value="vinculo-bitrix">Vinculo legado</TabsTrigger>
+            <TabsTrigger value="vinculo-legado">Vinculo legado</TabsTrigger>
           </TabsList>
 
           <TabsContent value="cnpj-invalido" className="mt-4">
@@ -506,8 +506,8 @@ export default function QualidadeCadastral() {
           <TabsContent value="incompletas" className="mt-4">
             <IncompletasTab />
           </TabsContent>
-          <TabsContent value="vinculo-bitrix" className="mt-4">
-            <VinculoBitrixTab />
+          <TabsContent value="vinculo-legado" className="mt-4">
+            <CoberturaVinculoLegadoTab />
           </TabsContent>
         </Tabs>
       </div>

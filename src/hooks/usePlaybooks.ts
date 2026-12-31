@@ -2,6 +2,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { z } from 'zod';
+import { invokeEdge } from '@/lib/invokeEdge';
 import { Database, Json } from "@/integrations/supabase/types";
 import { type BattleCard } from "@/hooks/useBattleCards";
 import { logger } from "@/lib/logger";
@@ -13,12 +15,13 @@ export type PlaybookScenario =
 
 export type PlaybookSectionType = "talktrack" | "questions" | "objections" | "next_steps" | "resources";
 
-export interface PlaybookSection {
+// `type`, não `interface`: assim o conteúdo cabe na coluna Json sem cast.
+export type PlaybookSection = {
   title: string;
   type: PlaybookSectionType;
   body: string;
   items: string[];
-}
+};
 
 export interface SalesPlaybook {
   id: string;
@@ -113,7 +116,7 @@ export function useUpsertPlaybook() {
         stage_target: input.stage_target,
         industry_target: input.industry_target,
         persona_target: input.persona_target,
-        content: (input.content as unknown as Json) ?? { sections: [] },
+        content: input.content ?? { sections: [] },
         tags: input.tags ?? [],
         active: input.active ?? true,
         user_id: user.id,
@@ -185,6 +188,17 @@ export function useDeletePlaybook() {
   });
 }
 
+// looseObject: confere o que a tela usa e mantém o resto da linha como veio do banco.
+const geradoSchema = z.object({ playbook: z.looseObject({ id: z.string() }) });
+const recomendacoesSchema = z.object({
+  recommendations: z.array(z.object({
+    playbook: z.looseObject({ id: z.string(), name: z.string(), scenario: z.string() }),
+    score: z.number(),
+    reasons: z.array(z.string()),
+  })),
+  battle_card: z.looseObject({ id: z.string(), competitor_name: z.string() }).nullish(),
+});
+
 export function useGeneratePlaybook() {
   const qc = useQueryClient();
   return useMutation({
@@ -194,12 +208,11 @@ export function useGeneratePlaybook() {
       industry?: string;
       persona?: string;
       product_context?: string;
-      save?: boolean;
+      save?: true;
     }) => {
-      const { data, error } = await supabase.functions.invoke("playbook-generator", { body: input });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
-      return data as SalesPlaybook;
+      // A function devolve { playbook, generated }: o playbook salvo vem dentro de `playbook`.
+      const { playbook } = await invokeEdge("playbook-generator", input, geradoSchema);
+      return playbook as unknown as SalesPlaybook;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["playbooks"] });
@@ -223,10 +236,8 @@ export function useRecommendPlaybooks() {
       persona?: string;
       competitor_mentioned?: string;
     }) => {
-      const { data, error } = await supabase.functions.invoke("playbook-recommender", { body: input });
-      if (error) throw error;
-
-      return data as {
+      const data = await invokeEdge("playbook-recommender", input, recomendacoesSchema);
+      return data as unknown as {
         recommendations: Array<{ playbook: SalesPlaybook; score: number; reasons: string[] }>;
         battle_card?: BattleCard;
       };
@@ -244,7 +255,7 @@ export function useLogPlaybookUsage() {
       contact_id?: string; 
       deal_id?: string;
       action: "opened" | "copied" | "shared" | "recommended" | "used_in_deal";
-      context?: Record<string, unknown>;
+      context?: Record<string, Json>;
     }) => {
       if (!user) throw new Error('Not authenticated');
       
@@ -255,7 +266,7 @@ export function useLogPlaybookUsage() {
         battle_card_id: input.battle_card_id ?? null,
         contact_id: input.contact_id ?? null,
         deal_id: input.deal_id ?? null,
-        context: (input.context as unknown as Json) ?? null,
+        context: input.context ?? null,
       });
       
       if (error) {

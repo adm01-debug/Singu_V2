@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecret, jsonError, jsonOk } from "../_shared/auth.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
+import { executarCadenciasCrm } from "../_shared/cadencia-crm.ts";
 
 Deno.serve(async (req) => {
   const traceId = extractTraceId(req);
@@ -202,6 +203,13 @@ Deno.serve(async (req) => {
 
     log.info("check_complete", { sentCount, total: notifications.length });
 
+    // Regras da aba "Cadências CRM": só criam tarefas internas. Falha aqui não derruba os avisos.
+    const cadencias = await executarCadenciasCrm(supabaseClient).catch((error: unknown) => (
+      { regras: 0, tarefas: 0, erros: [error instanceof Error ? error.message : String(error)] }
+    ));
+    if (cadencias.erros.length) log.error("cadencias_crm_failed", { erros: cadencias.erros });
+    else log.info("cadencias_crm_done", { regras: cadencias.regras, tarefas: cadencias.tarefas });
+
     return jsonOk({
       success: true,
       checked: {
@@ -217,6 +225,7 @@ Deno.serve(async (req) => {
       },
       notificationsSent: sentCount,
       totalNotifications: notifications.length,
+      cadencias,
       traceId
     }, req);
   } catch (error: unknown) {

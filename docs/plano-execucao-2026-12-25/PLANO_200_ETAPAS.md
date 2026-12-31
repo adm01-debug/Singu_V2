@@ -2225,7 +2225,7 @@ _Objetivo: a tela para de mostrar número falso, vazio no lugar de erro, ou de p
   2. Em `PerformanceHistory`, alimentar com dado real ou retirar a aba.
   3. No gerador de scripts, enviar o perfil completo do contato e usar o nome verdadeiro em vez de "Contato".
 - **Escopo — NÃO fazer:** não criar tabela nova de histórico nesta etapa; não manter número de exemplo sem rótulo.
-- **Arquivos/objetos esperados:** `src/components/crm/copywriting/CopyAnalyzer.tsx`, `src/components/crm/copywriting/PerformanceHistory.tsx`, `src/pages/crm/CopywritingEnterprise.tsx`, `src/components/contact-detail/behavioral-tab/DiscSubTab.tsx`.
+- **Arquivos/objetos esperados:** `src/components/crm/copywriting/CopyAnalyzer.tsx`, `PerformanceHistory.tsx` (retirado na #1101), `src/pages/crm/CopywritingEnterprise.tsx`, `src/components/contact-detail/behavioral-tab/DiscSubTab.tsx`.
 - **Checklist de conclusão:**
   - [ ] `rg -n "Mock analysis engine" src/components/crm/copywriting/CopyAnalyzer.tsx` → 0 linhas, ou rótulo visível de exemplo (print)
   - [ ] `rg -n "2024" src/components/crm/copywriting` → 0 dados fixos exibidos
