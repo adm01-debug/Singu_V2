@@ -4,12 +4,25 @@ Base da análise: `main` em `44bbb6687`, clone completo, 106 branches além da `
 
 ## Resultado
 
-- **11 branches de outros agentes excluídas**, com o SHA da ponta guardado abaixo. PRs fechadas com a prova: #1040, #1084, #1014 e #1015.
+- **10 branches de outros agentes excluídas**, com o SHA da ponta guardado abaixo. PRs fechadas com a prova: #1040, #1084, #1014 e #1015.
 - **1 pendência portada** antes da exclusão: #1170.
-- **80 mantidas**: 76 com trabalho que não está na `main`, 3 de bot e a `contexto`.
+- **81 mantidas**: 1 restaurada (ver Reauditoria), 76 com trabalho que não está na `main`, 3 de bot e a `contexto`.
 - **17 ativas** não foram tocadas: 15 com commit nas 24 h anteriores a 31/12/2026 11:27 UTC e 2 do dependabot, criadas depois (#1172 e #1173).
 
 Para restaurar uma branch excluída: `git push origin <SHA>:refs/heads/<nome>`.
+
+## Reauditoria das exclusões (31/12/2026, à tarde)
+
+Cada commit das 11 branches excluídas foi relido, inclusive o que o autor escreveu e depois trocou, contra a `main` em `e9fc955f4`.
+
+- **Uma exclusão teve efeito colateral e foi desfeita.** Apagar `claude/feat-lead-do-site-261227-0105` fechou sozinho a #1115, que estava aberta e se apoiava nela. A branch voltou no mesmo SHA (`6dd3841b7`) e a #1115 foi reaberta. Nenhuma outra PR se apoiava nas branches excluídas.
+- **Nenhuma função, tabela, política, tela ou teste se perdeu.** De todos os símbolos escritos nesses commits, 7 não existem na `main`: 3 são títulos de teste reescritos e 4 são duas funções e duas políticas que o próprio autor trocou antes de terminar (`936688ce6` e `393e58834`).
+- **Os 11 SHAs continuam no GitHub**, então qualquer uma pode ser restaurada.
+
+Trabalho entregue por essas branches que ainda não chegou à produção:
+
+- **Leads do site (#1150).** `supabase/migrations/20261231220000_entrada_de_leads.sql` está na `main` e não foi aplicada. `src/hooks/useLeads.ts` já pede colunas que só ela cria em `vw_leads_full`; se o site for publicado antes dela, a tela de leads inteira falha.
+- **Funções de servidor.** 121 das 122 do repositório têm código mais novo na `main` do que o publicado, quase todas por causa da restrição de IP e país (`66fd50914`). A última publicação, em 28/12, falhou.
 
 ## Como cada branch foi provada
 
@@ -38,7 +51,7 @@ Quando aparece "`arquivo` em `pasta/`", o arquivo só existe na branch.
 | `claude/chore-auditoria-branches-261231-0845` | `ver PR` | 2026-12-31 | esta sessão | n/d | EXCLUÍDA | criada nesta sessão para este relatório; excluída após o merge | PR deste relatório |
 | `claude/chore-espacos-fim-de-linha-261231-0832` | `1f2fee3dc0fc9cc818ab851aa5f4a6117c1f883c` | 2026-12-31T08:34 | esta sessão | n/d | EXCLUÍDA | criada nesta sessão para portar a #1015; excluída após o merge | #1170 mergeada |
 | `claude/chore-kit-0220-261226-1845` | `d2380391c31567180e692da45b44bc36614d5705` | 2026-12-29T16:27 | Copilot | +16/-2 | EXCLUÍDA | `merge-tree` contra `29a59ffae` (#1108) = mesma árvore: entrou inteira ali. O que difere hoje são contagens 227 que `44bbb6687` (#1150) trocou por 232 (`tests/rls/security_definer_hardening.sql:136`) | #1108 mergeada |
-| `claude/feat-lead-do-site-261227-0105` | `6dd3841b734d3d71978c466b49181b550c0d18bf` | 2026-12-29T13:38 | Copilot | +21/-2 | EXCLUÍDA | `git merge-tree --write-tree main B` = árvore da `main` (`63655643c`) | #1109 fechada |
+| `claude/feat-lead-do-site-261227-0105` | `6dd3841b734d3d71978c466b49181b550c0d18bf` | 2026-12-29T13:38 | Copilot | +21/-2 | MANTIDA | `git merge-tree --write-tree main B` = árvore da `main` (`63655643c`). Excluída às 11:37 UTC e restaurada: é a base da #1115 | #1109 fechada |
 | `claude/feat-lead-do-site-recuper-261229-1745` | `afe78df8a1f24389629fd635c19a8788324ff641` | 2026-12-29T18:14 | Copilot | +5/-1 | EXCLUÍDA | `git merge-tree --write-tree main B` = árvore da `main` (`63655643c`) | #1150 mergeada |
 | `claude/fix-ledger-migrations-261225-0440` | `d3d53137c6d8d0f94a90839d3332bea2c43f0c5f` | 2026-12-29T04:19 | Copilot | +2/-46 | EXCLUÍDA | `git merge-tree --write-tree main B` = árvore da `main` (`63655643c`) | #1040 fechada |
 | `claude/fix-urls-assinadas-curtas-261226-0300` | `036adf2659dc788035c97aeb13aad3d093f3c2da` | 2026-12-29T00:35 | Copilot | +2/-27 | EXCLUÍDA | 0 linhas a acrescentar, 14 a remover. Link de 300 s já em `src/lib/storageUrls.ts:4`, `src/hooks/useDocuments.ts:52-53` e `src/hooks/useUnifiedHistory.ts:178-179`; as remoções desfariam `21333447e` (#1007) e `59f081241` (#916) | #1084 fechada |
@@ -57,7 +70,7 @@ Quando aparece "`arquivo` em `pasta/`", o arquivo só existe na branch.
 | `claude/feat-cadastro-para-o-finance-261227-1015` | `125dbcdb1a67540895541d126a199ac38969c32b` | 2026-12-29T02:16 | Copilot | +17/-3 | MANTIDA | `merge-tree` com conflito: 28 arquivo(s) diferem, 671 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20270101090000, 20270101100000. Código: `PedirCadastro.tsx` em `src/components/cadastro/`, `src/components/forms/CompanyForm.tsx`, `src/components/leads/LeadEntrada.tsx` e mais 16. Conteúdo também em #1169 (83%) e #1168 (70%) | #1133 fechada |
 | `claude/feat-campanhas-envio-261225-2355` | `0a73bd359c0cda0263bbe3130117619f5998d5f8` | 2026-12-29T00:52 | Copilot | +4/-39 | MANTIDA | `merge-tree` sem conflito: 19 arquivo(s) diferem, 593 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20261226233000. Mexe na CI. Código: `.github/workflows/ci.yml`, `descadastro.html` em `public/`, `descadastro.js` em `public/` e mais 15. Conteúdo também em #1169 (99%) e #1168 (89%) | #1072 aberta |
 | `claude/feat-campanhas-envio-resgate-261229-1340` | `a1290bd47a4474aca00c85bd536cd4d9a3c7471e` | 2026-12-29T10:51 | Copilot App | +5/-39 | MANTIDA | `merge-tree` sem conflito: 30 arquivo(s) diferem, 1021 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20261226233000. Mexe na CI. Código: `.github/workflows/ci.yml`, `descadastro.html` em `public/`, `descadastro.js` em `public/` e mais 26. Conteúdo também em #1169 (98%) e #1168 (90%) | #1140 fechada |
-| `claude/feat-ciclo-lead-champions-261227-0155` | `e24896e1213c1cab32ac0ec77db4ea44b318413a` | 2026-12-29T03:43 | Copilot | +17/-3 | MANTIDA | `merge-tree` com conflito: 17 arquivo(s) diferem, 472 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20261231230000. Código: `src/components/leads/LeadEntrada.tsx`, `src/hooks/__tests__/leads.test.tsx`, `src/hooks/__tests__/useFilaDeLeads.test.tsx` e mais 6. Conteúdo também em #1168 (67%) e #1169 (67%) | #1115 fechada |
+| `claude/feat-ciclo-lead-champions-261227-0155` | `e24896e1213c1cab32ac0ec77db4ea44b318413a` | 2026-12-29T03:43 | Copilot | +17/-3 | MANTIDA | `merge-tree` com conflito: 17 arquivo(s) diferem, 472 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20261231230000. Código: `src/components/leads/LeadEntrada.tsx`, `src/hooks/__tests__/leads.test.tsx`, `src/hooks/__tests__/useFilaDeLeads.test.tsx` e mais 6. Conteúdo também em #1168 (67%) e #1169 (67%) | #1115 aberta |
 | `claude/feat-contato-nao-contatar-261228-2340` | `c6719ebb26ad92221b9533a14ada21c02f5378f2` | 2026-12-29T02:13 | Copilot | +2/-3 | MANTIDA | `merge-tree` sem conflito: 2 arquivo(s) diferem, 143 linha(s) nunca estiveram na `main`. DDL sem registro em produção: 20261231220000. Conteúdo também em #1144 (100%) | #1134 fechada |
 | `claude/feat-contratos-edge-422-261225-2314` | `1b28b499fb4789f3e07d34c0886b4719723519e3` | 2026-12-27T13:09 | Claude | +2/-3 | MANTIDA | `merge-tree` sem conflito: 22 arquivo(s) diferem, 1335 linha(s) nunca estiveram na `main`. Mexe na CI. Código: `.github/workflows/ci.yml`, `package.json`, `scripts/automation.config.json` e mais 18. Conteúdo também em #1169 (96%) e #1168 (86%) | #1064 aberta |
 | `claude/feat-contratos-edge-422-resgate-261229-1230` | `382532a9ff110bc957c3385da4c2d3b8d787daa4` | 2026-12-29T10:09 | Copilot App | +3/-3 | MANTIDA | `merge-tree` sem conflito: 23 arquivo(s) diferem, 1335 linha(s) nunca estiveram na `main`. Mexe na CI. Código: `.github/workflows/ci.yml`, `package.json`, `scripts/automation.config.json` e mais 19. Conteúdo também em #1169 (96%) e #1168 (86%) | #1139 fechada |
@@ -143,5 +156,5 @@ Quando aparece "`arquivo` em `pasta/`", o arquivo só existe na branch.
 | `copilot/fix-prazo-do-health-check-311230-0130` | `7699a55570f9bb61270b3d52aa7c963d081229ba` | 2026-12-31T02:06 | Copilot | +1/-0 | ATIVA | commit nas últimas 24 h na hora da auditoria | #1165 aberta |
 | `copilot/fix-resgate-ctrl-s-e-semente-261230-1330` | `5003b647605b763acb39a676994900e77fe1ec2c` | 2026-12-30T09:52 | Copilot | +1/-0 | ATIVA | commit nas últimas 24 h na hora da auditoria | #1158 aberta |
 | `copilot/resgate-lotes-4-e-5-311230-0640` | `1a18c3385bc84cc517cf68e7019c1ae55d88340c` | 2026-12-31T08:08 | copilot-singu | +10/-0 | ATIVA | commit nas últimas 24 h na hora da auditoria | #1168 aberta |
-| `dependabot/npm_and_yarn/js-yaml-3.15.3` | `be9d7ddf0451528856f3ece37d9ff500e167b810` | 2026-12-31T12:03 | dependabot[bot] | +1/-2 | ATIVA | branch de bot, criada durante a auditoria | #1173 aberta |
-| `dependabot/npm_and_yarn/ws-8.23.4` | `68a2552056c86c40c5aa1f038a90668de97e9fa0` | 2026-12-31T12:01 | dependabot[bot] | +1/-2 | ATIVA | branch de bot, criada durante a auditoria | #1172 aberta |
+| `dependabot/npm_and_yarn/js-yaml-3.15.3` | `be9d7ddf0451528856f3ece37d9ff500e167b810` | 2026-12-31T12:03 | dependabot[bot] | +1/-2 | ATIVA | branch de bot, criada durante a auditoria | #1173 mergeada |
+| `dependabot/npm_and_yarn/ws-8.23.4` | `68a2552056c86c40c5aa1f038a90668de97e9fa0` | 2026-12-31T12:01 | dependabot[bot] | +1/-2 | ATIVA | branch de bot, criada durante a auditoria | #1172 mergeada |
