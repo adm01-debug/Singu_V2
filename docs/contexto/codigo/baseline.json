@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "392fabc0384db9158277fd2ac5101252c2aed760",
+  "commit": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
   "branch": "main",
-  "data_commit": "2026-12-31T11:00:13-03:00",
+  "data_commit": "2026-12-31T11:23:36-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e9fc955",
+    "data": "2026-12-31",
+    "assunto": "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)"
+   },
+   {
+    "sha": "cfb6dc2",
+    "data": "2026-12-31",
+    "assunto": "chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)"
+   },
+   {
+    "sha": "5cf22c7",
+    "data": "2026-12-31",
+    "assunto": "chore: registra a auditoria de branches de 31/12/2026 (#1171)"
+   },
    {
     "sha": "392fabc",
     "data": "2026-12-31",
@@ -116,24 +131,9 @@
     "sha": "bca6afc",
     "data": "2026-12-26",
     "assunto": "feat(whaticket): linha do tempo traz nome do atendente e só é trocada depois de conferida (#1093)"
-   },
-   {
-    "sha": "1cca283",
-    "data": "2026-12-26",
-    "assunto": "feat(revisao): fila genérica de casos duvidosos com tela de aprovação (#1047)"
-   },
-   {
-    "sha": "60098bf",
-    "data": "2026-12-26",
-    "assunto": "fix(whaticket): anexos deixam de somar a tabela inteira a cada arquivo e renovam vizinhas numa chamada (#1052)"
-   },
-   {
-    "sha": "84008e5",
-    "data": "2026-12-26",
-    "assunto": "ci(rls): matriz e cobertura de rls saem da producao e rodam so no banco descartavel (#1048)"
    }
   ],
-  "arquivos_mudados_7d": 395,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 185
+    "mudancas": 182
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 70
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 67
+    "mudancas": 69
    },
    {
     "pasta": "src/components/interactions",
     "mudancas": 67
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 66
    },
    {
     "pasta": "src/components/analytics",
@@ -211,30 +211,22 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/RUNBOOK.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "e2e/support/contacts.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
@@ -246,19 +238,19 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -270,11 +262,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "arquivo": "scripts/orphan-modules-baseline.json",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/orphan-modules-baseline.json",
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 6
    },
    {
@@ -296,21 +292,25 @@
    {
     "arquivo": "supabase/functions/ask-crm/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evolution-webhook/events.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 293
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 7
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5220,
+  "arquivos_total": 5221,
   "arquivos_codigo": 3187,
   "linhas_codigo": 550029,
   "rotas": 162,
@@ -327,7 +327,7 @@
   "testes": 583,
   "workflows": 14,
   "scripts": 357,
-  "docs_md": 212
+  "docs_md": 213
  },
  "por_pasta": {
   "commitlint.config.cjs": {

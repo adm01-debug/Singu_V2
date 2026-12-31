@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2954)",
    "SQL (1591)",
-   "Markdown (212)",
+   "Markdown (213)",
    "Shell (157)",
    "JavaScript (151)",
    "Python (83)",
@@ -870,6 +870,11 @@
    "arquivo": "docs/audit_report.md",
    "titulo": "🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM",
    "linhas": 88
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches remotas e PRs abertas — 31/12/2026",
+   "linhas": 148
   },
   {
    "arquivo": "docs/data-dictionary.md",

@@ -33,7 +33,7 @@
    "scripts/conversas (16)"
   ],
   "docs": [
-   "docs (44)",
+   "docs (45)",
    "(raiz) (17)"
   ]
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)",
+   "chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)",
+   "chore: registra a auditoria de branches de 31/12/2026 (#1171)",
    "chore: remove espaços no fim de linha em 20 arquivos (#1170)",
-   "fix(ci): índice de contexto busca a branch com o token do workflow (#1174)",
-   "feat(leads): lead do site na triagem, com volta completa (#1150)",
-   "feat(empresas): papéis, vínculos e CNPJ único, com o kit de eventos 0.23.0 (#1108)",
-   "ci: obrigatórias no executor próprio e testes de navegador fora da produção (#1114)"
+   "fix(ci): índice de contexto busca a branch com o token do workflow (#1174)"
   ]
  },
  "pr_template": null,

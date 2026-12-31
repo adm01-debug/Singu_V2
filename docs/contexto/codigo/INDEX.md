@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `392fabc0384db9158277fd2ac5101252c2aed760` (2026-12-31T11:00:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9fc955f4478ac50fd1223b24fbfb38788d3519c` (2026-12-31T11:23:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2954), SQL (1591), Markdown (212), Shell (157), JavaScript (151), Python (83), JSON (27), YAML (20)
+- linguagens: TypeScript (2954), SQL (1591), Markdown (213), Shell (157), JavaScript (151), Python (83), JSON (27), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5220 |
+| arquivos_total | 5221 |
 | arquivos_codigo | 3187 |
 | linhas_codigo | 550029 |
 | rotas | 162 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 583 |
 | workflows | 14 |
 | scripts | 357 |
-| docs_md | 212 |
+| docs_md | 213 |
 
 ## Onde ficam as coisas
 - telas: src/pages (158)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (182), scripts/bitrix (17), scripts/conversas (16)
-- docs: docs (44), (raiz) (17)
+- docs: docs (45), (raiz) (17)
 - nomenclatura: {"componentes":"PascalCase (95%)","hooks":"use + PascalCase","servicos":"camelCase (74%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -543,8 +543,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 38581 nós · 62503 arestas · 3948 comunidades · grafo do commit `392fabc0`
-- comunidades maiores: ref_lib (822), ref_hooks (764), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), react (406), ref_types (394), Iniciado e parado no meio (360) (360), ref_components (344), functions/_shared/auth.ts (329), date-fns (298), framer-motion (295), Planejado, nunca iniciado (263) (264)
+- 38587 nós · 62508 arestas · 3848 comunidades · grafo do commit `e9fc955f`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (543), ref_components (405), @tanstack/react-query (394), functions/_shared/auth.ts (390), Iniciado e parado no meio (360) (360), vitest (346), react (334), framer-motion (300), react-router-dom (299), ref_hooks (299), date-fns (280)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -552,18 +552,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/atualizacao-2026-12-14/itens.csv (32)
 - .github/workflows/ci.yml (23)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (16)
-- docs/qa/security-definer-audit.md (14)
-- tests/rls/security_definer_hardening.sql (14)
-- tests/rls/functions_authenticated_allowlist.sql (12)
+- docs/qa/security-definer-audit.md (13)
+- tests/rls/security_definer_hardening.sql (13)
+- tests/rls/functions_authenticated_allowlist.sql (11)
 - docs/RUNBOOK.md (10)
-- docs/qa/functions-authenticated-allowlist.md (8)
 - e2e/support/contacts.ts (8)
-- src/integrations/supabase/types.ts (8)
 - supabase/functions/_shared/fetch-utils_test.ts (8)
 - deno.lock (7)
-- src/app/AppRoutes.tsx (7)
-- src/app/lazyPages.tsx (7)
+- docs/qa/functions-authenticated-allowlist.md (7)
+- package-lock.json (7)
+- src/integrations/supabase/types.ts (7)
 - src/pages/AdminAuditTrail.tsx (7)
+- supabase/functions/automation-runner/index.ts (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -678,6 +678,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
 - `docs/TECH_DEBT.md` — 🚩 TECH DEBT BACKLOG — SINGU CRM (46 linhas)
 - `docs/audit_report.md` — 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM (88 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (148 linhas)
 - `docs/data-dictionary.md` — 📖 Dicionário de Dados — SINGU CRM (4488 linhas)
 - `docs/er-diagram.md` — 📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM (226 linhas)
 - `docs/postmortem-example.md` — Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data) (99 linhas)
@@ -688,6 +689,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `e9fc955` chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)
+- 2026-12-31 `cfb6dc2` chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)
+- 2026-12-31 `5cf22c7` chore: registra a auditoria de branches de 31/12/2026 (#1171)
 - 2026-12-31 `392fabc` chore: remove espaços no fim de linha em 20 arquivos (#1170)
 - 2026-12-31 `9584845` fix(ci): índice de contexto busca a branch com o token do workflow (#1174)
 - 2026-12-30 `44bbb66` feat(leads): lead do site na triagem, com volta completa (#1150)
@@ -700,9 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `66fd509` fix(seguranca): restricao de IP/pais vale em toda edge com withAuth (#1106)
 - 2026-12-26 `4a4afc4` chore(qualidade): travas de tamanho, casts, migrations e segredos passam a valer (#1105)
 - 2026-12-26 `fd41415` fix(performance): contatos carregam em paginas maiores e respostas das edges sao validadas (#1104)
-- 2026-12-26 `78a4171` fix(seguranca): registro de erros deixa de gravar token e liga tela e servidor (#1103)
-- 2026-12-26 `ffd08d9` fix(seguranca): tela de seguranca faz o que promete e troca de senha pede a atual (#1100)
-- 2026-12-26 `44bc63e` fix(whatsapp): interacao nao se perde nem duplica na reentrega da evolution (#1097)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

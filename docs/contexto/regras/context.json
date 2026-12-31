@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "392fabc0384db9158277fd2ac5101252c2aed760",
+  "sha": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 14:10 UTC",
-  "files_total": 5333,
+  "generated_at": "2026-12-31 15:17 UTC",
+  "files_total": 5334,
   "code_files": 4774,
   "code_lines": 677193
  },
@@ -521560,10 +521560,37 @@
   }
  },
  "git": {
-  "sha": "392fabc0384db9158277fd2ac5101252c2aed760",
+  "sha": "e9fc955f4478ac50fd1223b24fbfb38788d3519c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e9fc955",
+    "date": "2026-12-31",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "cfb6dc2",
+    "date": "2026-12-31",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "5cf22c7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: registra a auditoria de branches de 31/12/2026 (#1171)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "392fabc",
     "date": "2026-12-31",
@@ -522098,39 +522125,6 @@
     "files": [
      "supabase/tests/replay/stub.sql"
     ]
-   },
-   {
-    "sha": "2c86f68",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(empresas): situação na receita aparece com a data e ativa deixa de sair em vermelho (#1090)",
-    "files": [
-     "src/components/companies/CompaniesTableView.tsx",
-     "src/components/companies/CompanyListItem.tsx",
-     "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
-     "src/components/company-detail/profile/FiscalDataCard.tsx",
-     "src/lib/__tests__/situacaoReceita.test.tsx",
-     "src/lib/situacaoReceita.ts"
-    ]
-   },
-   {
-    "sha": "a4a26bd",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(bitrix): importador não preenche cnpj que já está em outra empresa (#1088)",
-    "files": [
-     "scripts/bitrix/cadastro_bitrix_plano.py",
-     "scripts/bitrix/test_importar_cadastro_bitrix.py"
-    ]
-   },
-   {
-    "sha": "8a50c36",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): helper de semente mostra o motivo real quando nao grava (#1082)",
-    "files": [
-     "e2e/support/contacts.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -522149,6 +522143,10 @@
    [
     "tests/rls/functions_authenticated_allowlist.sql",
     3
+   ],
+   [
+    "package-lock.json",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -522195,10 +522193,6 @@
     2
    ],
    [
-    "e2e/support/contacts.ts",
-    2
-   ],
-   [
     "scripts/whaticket/test_baixar_conversas_whaticket.py",
     2
    ],
@@ -522207,11 +522201,11 @@
     2
    ],
    [
-    "src/components/abm/ABMAccountEditDialog.tsx",
+    "docs/auditoria-branches-261231.md",
     1
    ],
    [
-    "src/components/analytics/ChurnPredictionPanel.tsx",
+    "src/components/abm/ABMAccountEditDialog.tsx",
     1
    ]
   ]
