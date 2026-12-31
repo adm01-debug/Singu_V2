@@ -20,6 +20,10 @@ import unittest
 from unittest import mock
 
 
+class _FalhaDeConexao(OSError):
+    """Falha de conexão do pooler (o `Error` do psycopg real)."""
+
+
 class OfflineConnection:
     def __enter__(self):
         return self
@@ -68,6 +72,7 @@ class SnapshotFixture(unittest.TestCase):
         # Nem driver instalado nem credenciais são necessários. Qualquer tentativa real falha.
         driver = types.ModuleType("psycopg")
         driver.connect = mock.Mock(side_effect=AssertionError("Conexão real proibida no teste"))
+        driver.Error = _FalhaDeConexao  # como no psycopg real: falha de conexão é capturável
         rows = types.ModuleType("psycopg.rows")
         rows.dict_row = object()
         spec = importlib.util.spec_from_file_location("snapshot_tested", pathlib.Path(__file__).with_name("snapshot.py"))
@@ -871,6 +876,31 @@ for _auth_error in (False, True):
     for _empty in (False, True):
         setattr(SnapshotDBStatsTests, f"test_recovery_auth_{_auth_error}_empty_{_empty}",
                 db_stats_case("exercise_recovery", _auth_error, _empty))
+
+
+
+class SnapshotConnectRetryTests(SnapshotFixture):
+    """O pooler de produção recusa conexão por ~15s quando vários runs disputam; repetir é inócuo."""
+
+    def test_recusa_temporaria_do_pooler_e_repetida_ate_conectar(self):
+        conn = object()
+        erro = _FalhaDeConexao  # mesma exceção que conectar() captura (psycopg.Error no real)
+        recusas = [erro("authentication did not complete within 15000ms"),
+                   erro("ECHECKOUTTIMEOUT: unable to check out connection")]
+        # Usa as constantes reais do módulo: o padrão precisa tolerar a recusa do pooler.
+        with mock.patch.object(self.snapshot.psycopg, "connect", side_effect=recusas + [conn]) as connect, \
+             mock.patch.object(self.snapshot, "CONNECT_WAIT_S", 0):
+            self.assertIs(self.snapshot.conectar(), conn)
+        self.assertEqual(connect.call_count, 3)
+
+    def test_desiste_depois_das_tentativas_e_propaga_o_erro(self):
+        erro = _FalhaDeConexao("authentication did not complete within 15000ms")
+        with mock.patch.object(self.snapshot.psycopg, "connect", side_effect=erro) as connect, \
+             mock.patch.object(self.snapshot, "CONNECT_ATTEMPTS", 2), \
+             mock.patch.object(self.snapshot, "CONNECT_WAIT_S", 0):
+            with self.assertRaises(_FalhaDeConexao):
+                self.snapshot.conectar()
+        self.assertEqual(connect.call_count, 2)
 
 
 if __name__ == "__main__":

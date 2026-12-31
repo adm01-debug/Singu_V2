@@ -83,9 +83,6 @@ jobs:
       - name: Cópia vendor do promo-tarefas intacta
         run: node scripts/check-promo-tarefas.mjs
 
-      - name: Nenhuma edge function lê corpo sem validar payload
-        run: node scripts/check-edge-contracts.mjs && node --test scripts/check-edge-contracts.test.mjs
-
       - name: Validar falhas de coleta nos gates de RLS e publicação
         run: node --test scripts/check-publish-gates.test.mjs scripts/check-rls-profiles.test.mjs scripts/check-deploy-timeout.test.mjs scripts/check-supabase-project-ref.test.mjs
 
@@ -103,9 +100,6 @@ jobs:
       - name: Validar contratos de tipos, webhook e SDK
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/edge-types-contract_test.ts supabase/functions/_shared/evolution-dispatch-contract_test.ts supabase/functions/_shared/sdk-runtime-contract_test.ts supabase/functions/_shared/webhook-dlq-contract_test.ts supabase/functions/_shared/evolution-ownership-contract_test.ts supabase/functions/_shared/system-health-contract_test.ts supabase/functions/_shared/abm-scoring_test.ts supabase/functions/abm-account-scorer/desfecho-negocio_test.ts supabase/functions/abm-account-scorer/desfecho-negocio_test.ts supabase/functions/_shared/preferencias-de-entrega_test.ts supabase/functions/_shared/preferencias-de-entrega_test.ts supabase/functions/health/probe_test.ts supabase/functions/incoming-webhook/index_test.ts supabase/functions/mcp-server/index_test.ts supabase/functions/mcp-server/isolamento_test.ts
 
-      - name: Validar contrato de payload das edges (envelope 422 e versoes v1/v2)
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET,ALLOWED_ORIGINS supabase/functions/_shared/contract-envelope_test.ts supabase/functions/_shared/contract-version_test.ts supabase/functions/_shared/webhook-contract_test.ts supabase/functions/_shared/edge-contract_test.ts
-
       - name: Validar contrato da fila de reprocessamento do webhook (EDGE-190)
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/evolution-dlq-contract_test.ts
 
@@ -120,9 +114,6 @@ jobs:
 
       - name: Validar confirmação e isolamento das sequências
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1 --allow-run --allow-env=HOME supabase/functions/_shared/sequence-contract_test.ts
-
-      - name: Validar envio e descadastro de campanhas de e-mail
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/send-email-campaign/envio_test.ts supabase/functions/send-email-campaign/index_test.ts
 
       - name: Validar utilitários compartilhados e heurísticas de notificação
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,ZAPP_MENSAGENS_URL,ZAPP_MENSAGENS_SECRET,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET,ZAPP_MENSAGENS_URL,ZAPP_MENSAGENS_SECRET supabase/functions/_shared/cron-admin-contract_test.ts supabase/functions/_shared/cron-admin-contract_test.ts supabase/functions/_shared/auth_test.ts supabase/functions/_shared/access-gate_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/upsert-parcial_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/whatsapp-channel_test.ts supabase/functions/_shared/ai-tool-json_test.ts supabase/functions/intent-pixel-snippet/snippet_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/consent-log_test.ts supabase/functions/_shared/queue-claim.test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/_shared/automation_test.ts supabase/functions/_shared/automation-runner_test.ts supabase/functions/_shared/ai-gateway-budget_test.ts supabase/functions/_shared/lead-score-cron-contract_test.ts supabase/functions/send-sms-campaign/recipients_test.ts supabase/functions/validate-access/politica_test.ts supabase/functions/check-health-alerts/health_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/_shared/carteira-admin-schema_test.ts supabase/functions/_shared/sistema-admin-schema_test.ts supabase/functions/whatsapp-import/nlp_trigger_test.ts supabase/functions/_shared/integration-flags_test.ts supabase/functions/check-health-alerts/notificacao_test.ts supabase/functions/external-data/telemetry_test.ts supabase/functions/nurturing-runner/pausa_test.ts

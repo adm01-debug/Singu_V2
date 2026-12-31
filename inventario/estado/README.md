@@ -5,11 +5,11 @@ function: eles dizem o que existe hoje, não o que as migrations pretendiam.
 
 | Arquivo | O que é | Fonte |
 |---|---|---|
-| `banco.json` | 406 tabelas com RLS/policies/triggers/linhas/bytes, 20 cron jobs com taxa de falha, tabelas órfãs e alertas | consulta de leitura `scripts/inventario/banco.sql` no banco oficial `pgxfvjmuubtbowutlide` |
-| `edges.json` | 108 edge functions: linhas, segredos lidos (`Deno.env.get`) e quem invoca cada uma | código do repositório |
+| `banco.json` | tabelas (total em `resumo.tabelas_public`) com RLS/policies/triggers/linhas/bytes, cron jobs (`resumo.cron_jobs`) com taxa de falha, tabelas órfãs e alertas | consulta de leitura `scripts/inventario/banco.sql` no banco oficial `pgxfvjmuubtbowutlide` |
+| `edges.json` | edge functions (total em `total`): linhas, segredos lidos (`Deno.env.get`) e quem invoca cada uma | código do repositório |
 | `tabelas-uso.json` | quantos `.from('tabela')` cada tabela tem em `src/` e `supabase/functions/` | código do repositório |
-| `edge-tabela.json` | o outro lado do `edges.json`: quais tabelas, RPCs, buckets e outras edges cada uma das 108 edge functions alcança, mais o índice inverso (dada a tabela, quais edges mexem nela) | código do repositório (`supabase/functions/<função>/**/*.ts`, seguindo `_shared/`) |
-| `rotas.json` | 114 rotas do front: componente, arquivo, nível de acesso (pública/autenticada/protegida/admin), item de menu, e as tabelas, RPCs, edge functions, buckets e hooks que cada rota alcança | código do repositório (`AppRoutes.tsx`, `lazyPages.tsx`, `AppSidebar.tsx`, `MobileBottomNav.tsx` + imports de cada página) |
+| `edge-tabela.json` | o outro lado do `edges.json`: quais tabelas, RPCs, buckets e outras edges cada edge function alcança, mais o índice inverso (dada a tabela, quais edges mexem nela) | código do repositório (`supabase/functions/<função>/**/*.ts`, seguindo `_shared/`) |
+| `rotas.json` | rotas do front (total em `resumo.urls`): componente, arquivo, nível de acesso (pública/autenticada/protegida/admin), item de menu, e as tabelas, RPCs, edge functions, buckets e hooks que cada rota alcança | código do repositório (`AppRoutes.tsx`, `lazyPages.tsx`, `navegacao.ts`, `MobileBottomNav.tsx` + imports de cada página) |
 
 Regerado toda segunda pelo workflow [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml),
 que abre PR em `automation/inventario-estado` **só quando o conteúdo muda** (carimbo de data não conta).

@@ -7,12 +7,14 @@ const NOMES_TIPO: Record<string, string> = {
   pa_nome_padrao: 'Nome de PA',
   cnpj_repetido: 'CNPJ repetido',
   empresa_sem_cnpj_repetida: 'Sem CNPJ, parece repetida',
+  cadastro_empresa: 'Pedido de cadastro',
 };
 
-/** Tipos em que aprovar já muda o cadastro (migration 20261231210500); nos demais, só registra a decisão. */
+/** Tipos em que aprovar já muda o cadastro (migrations 20261231210500 e 20270101100000); nos demais, só registra a decisão. */
 const AVISO_AO_APROVAR: Record<string, string> = {
   cnpj_repetido: 'Aprovar arquiva a repetida e leva contatos e conversas para a que fica. Recusar exige o motivo.',
   empresa_sem_cnpj_repetida: 'Aprovar arquiva a sem CNPJ e leva contatos e conversas para a que tem CNPJ. Recusar exige o motivo.',
+  cadastro_empresa: 'Aprovar cria a empresa na hora. Recusar exige o motivo. Quem pediu é avisado nos dois casos.',
 };
 
 export function avisoAoAprovar(tipo: string): string | null {

@@ -5921,6 +5921,21 @@
       "reason": "Copia vendor do promo-tarefas (vendor-sync); roda direto no ci.yml e na suite check-promo-tarefas.unit.mjs, fora do motor de automacao"
     },
     {
+      "id": "check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Trava de ledger de migrations (versao duplicada, arquivo orfao). Roda no job de CI e na verificacao local; nunca pelo motor de automacao."
+    },
+    {
       "id": "psql-com-retry",
       "kind": "legacy",
       "files": [

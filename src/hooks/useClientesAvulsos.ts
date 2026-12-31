@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
-import { ErroDeRegra } from '@/lib/erroDeRegra';
+import { ErroDeRegra, exigirAlteracao } from '@/lib/erroDeRegra';
 import { logger } from '@/lib/logger';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -86,8 +86,9 @@ export function useClientesAvulsosActions() {
     mutationFn: async ({ id, c }: { id: string; c: ClienteInput }) => {
       const erro = validarCliente(c);
       if (erro) throw new ErroDeRegra(erro);
-      const { error } = await supabase.from('clients').update(paraLinha(c)).eq('id', id);
+      const { data, error } = await supabase.from('clients').update(paraLinha(c)).eq('id', id).select('id');
       if (error) throw error;
+      exigirAlteracao(data);
     },
     onSuccess: () => { toast.success('Cliente atualizado.'); refresh(); },
     onError: falha('atualizar o cliente'),
@@ -98,9 +99,10 @@ export function useClientesAvulsosActions() {
       const erro = validarMotivoExclusao(motivo);
       if (erro) throw new ErroDeRegra(erro);
       if (!user) throw new Error('Faça login.');
-      const { error } = await supabase.from('clients')
-        .update({ deleted_at: new Date().toISOString(), deleted_by: user.id, delete_reason: motivo.trim() }).eq('id', id);
+      const { data, error } = await supabase.from('clients')
+        .update({ deleted_at: new Date().toISOString(), deleted_by: user.id, delete_reason: motivo.trim() }).eq('id', id).select('id');
       if (error) throw error;
+      exigirAlteracao(data);
     },
     onSuccess: () => { toast.success('Cliente excluído.'); refresh(); },
     onError: falha('excluir o cliente'),
