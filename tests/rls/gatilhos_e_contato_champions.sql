@@ -18,7 +18,7 @@ BEGIN
   NEW.full_name := btrim(coalesce(NEW.first_name, '') || ' ' || coalesce(NEW.last_name, ''));
   RETURN NEW;
 END $$;
-SELECT is_generated = 'NEVER' AS rls_comum FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'contacts' AND column_name = 'full_name' \gset
+SELECT (SELECT is_generated = 'NEVER' FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'contacts' AND column_name = 'full_name') AS rls_comum \gset
 \if :rls_comum
 CREATE TRIGGER aaa_full_name_calculada BEFORE INSERT OR UPDATE ON public.contacts FOR EACH ROW EXECUTE FUNCTION pg_temp.full_name_calculada();
 \endif
