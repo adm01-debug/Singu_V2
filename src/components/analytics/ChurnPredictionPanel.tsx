@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  AlertTriangle, 
-  TrendingDown, 
-  UserX, 
+import {
+  AlertTriangle,
+  TrendingDown,
+  UserX,
   Clock,
   ArrowRight,
   Phone,
@@ -29,12 +29,12 @@ interface ChurnPredictionPanelProps {
 
 
 export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPredictionPanelProps) {
-  const { 
-    atRiskContacts, 
-    criticalCount, 
-    highRiskCount, 
+  const {
+    atRiskContacts,
+    criticalCount,
+    highRiskCount,
     averageRiskScore,
-    loading 
+    loading
   } = useChurnPrediction();
   const criarTarefa = useCreateTask();
   // Qual contato esta salvando: a mutation e uma so, entao `isPending` sozinho
@@ -143,7 +143,7 @@ export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPre
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
-                      <Link 
+                      <Link
                         to={`/contatos/${contact.contactId}`}
                         className="font-medium text-foreground hover:text-primary transition-colors truncate"
                       >
@@ -157,7 +157,7 @@ export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPre
                         </span>
                       </Badge>
                     </div>
-                    
+
                     <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                       <div className="flex items-center gap-1">
                         <Clock className="h-3 w-3" />
@@ -209,8 +209,8 @@ export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPre
                         Risco
                       </div>
                     </div>
-                    <Progress 
-                      value={contact.riskScore} 
+                    <Progress
+                      value={contact.riskScore}
                       className="w-20 h-2"
                     />
                   </div>

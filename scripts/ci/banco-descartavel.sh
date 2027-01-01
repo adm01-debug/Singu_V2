@@ -60,13 +60,24 @@ docker exec "$NOME" mkdir -p /tmp/migrations && docker cp "$MIGRATIONS/." "$NOME
 while IFS='|' read -r situacao arquivo erro; do
   case "$situacao" in
     ok) total=$((total + 1)); versoes+=("${arquivo%%_*}") ;;
+    passo) ;; # particoes-mensais: passo do laço, não migration
     falha) total=$((total + 1)); versoes+=("${arquivo%%_*}"); falhas+=("$arquivo"); echo "  FALHA $arquivo: $erro" ;;
   esac
 done < <(docker exec -i "$NOME" env PGPASSWORD=pw LC_ALL=C bash -s <<'LACO'
+# Garante as partições mensais de ai_gateway_metrics até o mês corrente: as migrations de 23/07/2026 criam só
+# de now()-3 a now()+3 meses (e a 20261216235000 cita 2026_09..2027_01 pelo nome); sem isto o banco do zero
+# quebra a cada virada de mês.
+particoes_sql="select public.ensure_ai_gateway_metrics_partition(d::date) from generate_series('2026-07-01'::date, date_trunc('month', now())::date, interval '1 month') d"
 for m in /tmp/migrations/*.sql; do
   if ! psql -h 127.0.0.1 -U supabase_admin -d postgres -X -q -v ON_ERROR_STOP=1 < "$m" > /tmp/m.log 2>&1 || grep -q 'ERROR:' /tmp/m.log; then
     echo "falha|$(basename "$m")|$(grep -m1 ERROR /tmp/m.log | tr '|' ' ')"
   else echo "ok|$(basename "$m")|"; fi
+  case "$(basename "$m")" in
+    20260723154140_*.sql)
+      if ! psql -h 127.0.0.1 -U supabase_admin -d postgres -X -q -v ON_ERROR_STOP=1 -c "$particoes_sql" > /tmp/m.log 2>&1 || grep -q 'ERROR:' /tmp/m.log; then
+        echo "falha|particoes-mensais|$(grep -m1 ERROR /tmp/m.log | tr '|' ' ')"
+      else echo "passo|particoes-mensais|"; fi ;;
+  esac
 done
 LACO
 )
