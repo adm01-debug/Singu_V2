@@ -6,6 +6,7 @@ import { isPreviewLocal, logger, setErrorSink } from '@/lib/logger';
 import { persistErrorToDatabase } from '@/lib/errorLogSink';
 import { sanitizarUrl, semTokenPublico } from '@/lib/urlSegura';
 import { currentTraceId } from '@/lib/requestId';
+import { avisarSentry } from '@/lib/sentry';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 
