@@ -254,7 +254,9 @@ BEGIN
     RETURN jsonb_build_object('status', 'desligado', 'comeca_em', v_desde);
   END IF;
 
-  CREATE TEMP TABLE _receita_novos (vendedor_id integer) ON COMMIT DROP;
+  DROP TABLE IF EXISTS pg_temp._receita_novos;
+  CREATE TEMP TABLE _receita_novos ON COMMIT DROP AS SELECT null::integer AS vendedor_id WHERE false;
+
   WITH novos AS (
     INSERT INTO public.carteira_alertas (customer_id, company_id, vendedor_id, tipo, marco, referencia)
     SELECT c.id, c.company_id, c.vendedor_id, 'RECEITA', 0, coalesce(co.situacao_rf_data::date, DATE '1900-01-01')
