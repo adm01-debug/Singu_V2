@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 15:13 UTC
+
+- **functions** alterado (21): `public.anonymize_customer_data_lgpd(p_company_id uuid, p_reason text)`, `public.assert_contact_access(p_contact_id uuid)`, `public.assert_user_goal_access(p_goal_id uuid)`, `public.export_customer_data_lgpd(p_company_id uuid)`, `public.fn_carteira_minhas_empresas()`, `public.fn_chave_pix_tem_papel(p_papeis text[])`, `public.fn_contato_editavel(p_contact_id uuid)`, `public.fn_dono_do_cadastro()`, `public.fn_eh_gestor_ou_admin()`, `public.fn_equipe_uma_ficha_por_login()`, `public.fn_gestao_com_segundo_fator()`, `public.fn_pode_ver_reprovadas_ic()`, `public.fn_profiles_campos_da_administracao()`, `public.fn_sales_tasks_guarda()`, `public.fn_sou_dono_do_contato(p_contact_id uuid)`, `public.fn_tenho_papel()`, `public.handle_new_user()`, `public.has_role(_user_id uuid, _role app_role)`, `public.predict_churn(p_contact_id uuid)`, `public.update_goal_progress(p_goal_id uuid, p_new_value numeric)`, `zapp_history.user_can_access_contact(p_contact_id uuid, p_user_id uuid)`
+
 ## 2027-01-01 13:13 UTC
 
 - **functions** alterado (11): `public.fn_lead_candidatos(p_email text, p_tel text, p_pendentes boolean)`, `public.fn_lead_exigir_gestor()`, `public.fn_lead_vendedor(p_contato uuid, p_empresa uuid, OUT vendedor uuid, OUT nome text, OUT criterio text, OUT motivo text)`, `public.fn_leads_cuida_da_fila()`, `public.fn_nome_chave(p_nome text)`, `public.fn_pode_ver_reprovadas_ic()`, `public.has_role(_user_id uuid, _role app_role)`, `public.immutable_unaccent(text)`, `public.lead_distribuir(p_lead_id uuid, p_vendedor uuid)`, `public.lead_vendedores()`, `public.whatsapp_phone_key(p_phone text)`

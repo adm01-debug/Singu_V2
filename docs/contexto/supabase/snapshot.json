@@ -198587,8 +198587,13 @@
       {
         "args": "p_company_id uuid, p_reason text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199175,6 +199180,10 @@
               "hits": 5
             },
             {
+              "file": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
               "hits": 1
             },
@@ -199187,7 +199196,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.calculate_client_health_score",
@@ -200105,11 +200114,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.update_goal_progress"
@@ -211616,8 +211633,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -213073,9 +213095,17 @@
             {
               "file": "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.empresa_contatos_vinculados",
@@ -213328,11 +213358,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql",
               "hits": 12
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.chave_pix_bloquear",
@@ -213808,8 +213842,17 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -214012,8 +214055,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -214057,9 +214109,13 @@
             {
               "file": "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.carteira_alertas_listar",
@@ -214298,8 +214354,21 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231142000_ficha_da_equipe_nasce_com_o_login.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -214776,8 +214845,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 22
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_contato_editavel",
@@ -215549,6 +215627,10 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
               "hits": 1
             },
@@ -215557,7 +215639,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.empresa_contatos_vinculados",
@@ -215629,8 +215711,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -216368,8 +216459,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -216543,11 +216643,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261231143000_compartilhar_contato.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -216849,8 +216957,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238187,9 +238304,13 @@
             {
               "file": "supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227143000_equipe_backfill_usuarios_do_auth.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [],
           "triggers": [
@@ -238473,7 +238594,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 135,
+          "code_total_files": 138,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -242706,6 +242827,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useCalcularChurn.ts",
               "hits": 1
             },
@@ -242714,7 +242839,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -252805,6 +252930,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useMetasPessoais.ts",
               "hits": 1
             },
@@ -252817,7 +252946,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calculate_goal_progress"
@@ -260317,9 +260446,13 @@
             {
               "file": "supabase/migrations/20261216200000_lote2_auditoria_alertas_acesso_kpis.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "zapp_history.get_contact_intelligence_v2"
