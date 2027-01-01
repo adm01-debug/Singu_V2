@@ -4,7 +4,7 @@
 > este arquivo divergir do bloco `# docs:` de cada workflow. Para mudar o texto daqui, mude o
 > bloco no YAML.
 
-**14 workflows, 12 com bloco `# docs:`.**
+**15 workflows, 12 com bloco `# docs:`.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -132,3 +132,4 @@
 
 - [`ci.yml`](../../.github/workflows/ci.yml) — CI
 - [`dependency-review.yml`](../../.github/workflows/dependency-review.yml) — Dependency Review
+- [`full-audit-diario.yml`](../../.github/workflows/full-audit-diario.yml) — Full audit diario
