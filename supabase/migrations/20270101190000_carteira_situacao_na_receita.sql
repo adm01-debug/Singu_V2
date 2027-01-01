@@ -50,7 +50,7 @@ CREATE OR REPLACE FUNCTION public.carteira_minha_listar(p_busca text DEFAULT NUL
  RETURNS TABLE(customer_id uuid, company_id uuid, nome text, situacao text, dias_sem_compra integer, dias_na_carteira integer, protegida boolean, protecao_expira_em date, saida_em date, dias_para_sair integer, saida_tipo text, rodizio_trava text, total_count bigint)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
- SET search_path TO 'public', 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
 DECLARE
   v_vendedor integer := public.fn_usuario_app_id();
@@ -265,14 +265,14 @@ BEGIN
   ), avisos AS (
     INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
     SELECT p.id, 'Carteira: clientes com problema na Receita',
-           count(*) || ' cliente(s) da sua carteira não estão ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
+           count(*) || ' cliente(s) da sua carteira nao estao ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
       FROM novos n JOIN public.profiles p ON p.bitrix_user_id = n.vendedor_id AND p.is_active
      GROUP BY p.id
     RETURNING 1
   ), resumo AS (
     INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
     SELECT g.user_id, 'Carteiras: clientes com problema na Receita',
-           (SELECT count(*) FROM novos) || ' cliente(s) das carteiras não estão ativos na Receita. Tirar da carteira é decisão sua.', 'action_required', 'carteira', '/minha-carteira#receita'
+           (SELECT count(*) FROM novos) || ' cliente(s) das carteiras nao estao ativos na Receita. Tirar da carteira e decisao sua.', 'action_required', 'carteira', '/minha-carteira#receita'
       FROM (SELECT DISTINCT r.user_id FROM public.user_roles r WHERE r.role::text = CASE WHEN EXISTS (SELECT 1 FROM public.user_roles m WHERE m.role::text = 'manager') THEN 'manager' ELSE 'admin' END) g
      WHERE (SELECT count(*) FROM novos) > 0
     RETURNING 1
