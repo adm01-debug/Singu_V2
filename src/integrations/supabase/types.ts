@@ -35365,6 +35365,7 @@ export type Database = {
           company_name: string | null
           created_at: string | null
           email: string
+          equipe_user_id: number | null
           first_name: string | null
           full_name: string | null
           id: string
@@ -35393,6 +35394,7 @@ export type Database = {
           company_name?: string | null
           created_at?: string | null
           email: string
+          equipe_user_id?: number | null
           first_name?: string | null
           full_name?: string | null
           id: string
@@ -35421,6 +35423,7 @@ export type Database = {
           company_name?: string | null
           created_at?: string | null
           email?: string
+          equipe_user_id?: number | null
           first_name?: string | null
           full_name?: string | null
           id?: string
@@ -35443,6 +35446,20 @@ export type Database = {
           whatsapp?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "profiles_equipe_user_id_fkey"
+            columns: ["equipe_user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_equipe_user_id_fkey"
+            columns: ["equipe_user_id"]
+            isOneToOne: false
+            referencedRelation: "users_public"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "profiles_bitrix_user_id_fkey"
             columns: ["bitrix_user_id"]
