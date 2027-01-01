@@ -348,6 +348,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ai_gateway_metrics_2026_11 | Service role manages ai_gateway_metrics | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ai_gateway_metrics_2026_12 | Service role manages ai_gateway_metrics | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ai_gateway_metrics_2027_01 | Service role manages ai_gateway_metrics | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.ai_gateway_metrics_2027_02 | Service role manages ai_gateway_metrics | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ai_recommendation_audit_logs | Users can insert their own recommendation audit logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.ai_recommendation_audit_logs | Users can update their own recommendation audit logs | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.ai_recommendation_audit_logs | Users can view their own recommendation audit logs | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |

@@ -340,6 +340,10 @@ Uso e tamanho em `stats.md`.
 | public.ai_gateway_metrics_2027_01 | ai_gateway_metrics_2027_01_function_name_created_at_idx | btree | function_name, created_at | não | sim |  |
 | public.ai_gateway_metrics_2027_01 | ai_gateway_metrics_2027_01_pkey | btree | id, created_at | sim | sim |  |
 | public.ai_gateway_metrics_2027_01 | ai_gateway_metrics_2027_01_user_id_created_at_idx | btree | user_id, created_at | não | sim | `(user_id IS NOT NULL)` |
+| public.ai_gateway_metrics_2027_02 | ai_gateway_metrics_2027_02_created_at_idx | btree | created_at | não | sim |  |
+| public.ai_gateway_metrics_2027_02 | ai_gateway_metrics_2027_02_function_name_created_at_idx | btree | function_name, created_at | não | sim |  |
+| public.ai_gateway_metrics_2027_02 | ai_gateway_metrics_2027_02_pkey | btree | id, created_at | sim | sim |  |
+| public.ai_gateway_metrics_2027_02 | ai_gateway_metrics_2027_02_user_id_created_at_idx | btree | user_id, created_at | não | sim | `(user_id IS NOT NULL)` |
 | public.ai_recommendation_audit_logs | ai_recommendation_audit_logs_pkey | btree | id | sim | sim |  |
 | public.ai_recommendation_audit_logs_v2 | ai_recommendation_audit_logs_v2_pkey | btree | id | sim | sim |  |
 | public.ai_recommendation_logs | ai_recommendation_logs_pkey | btree | id | sim | sim |  |

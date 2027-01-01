@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 04:15 UTC
+
+- **colunas** adicionado (12): `public.ai_gateway_metrics_2027_02.created_at`, `public.ai_gateway_metrics_2027_02.duration_ms`, `public.ai_gateway_metrics_2027_02.error_code`, `public.ai_gateway_metrics_2027_02.error_message`, `public.ai_gateway_metrics_2027_02.function_name`, `public.ai_gateway_metrics_2027_02.http_status`, `public.ai_gateway_metrics_2027_02.id`, `public.ai_gateway_metrics_2027_02.model`, `public.ai_gateway_metrics_2027_02.status`, `public.ai_gateway_metrics_2027_02.tokens_in`, `public.ai_gateway_metrics_2027_02.tokens_out`, `public.ai_gateway_metrics_2027_02.user_id`
+- **constraints** adicionado (3): `public.ai_gateway_metrics_2027_02.ai_gateway_metrics_2027_02_pkey`, `public.ai_gateway_metrics_2027_02.ai_gateway_metrics_duration_ms_check`, `public.ai_gateway_metrics_2027_02.ai_gateway_metrics_status_check`
+- **grants** adicionado (1): `public.ai_gateway_metrics_2027_02:service_role`
+- **indexes** adicionado (4): `public.ai_gateway_metrics_2027_02_created_at_idx`, `public.ai_gateway_metrics_2027_02_function_name_created_at_idx`, `public.ai_gateway_metrics_2027_02_pkey`, `public.ai_gateway_metrics_2027_02_user_id_created_at_idx`
+- **policies (RLS)** adicionado (1): `public.ai_gateway_metrics_2027_02.Service role manages ai_gateway_metrics`
+- **tabelas** adicionado (1): `public.ai_gateway_metrics_2027_02`
+
 ## 2026-12-31 16:21 UTC
 
 - **colunas** adicionado (54): `public.contato_nao_contatar.contact_id`, `public.contato_nao_contatar.created_at`, `public.contato_nao_contatar.decidido_em`, `public.contato_nao_contatar.decidido_por`, `public.contato_nao_contatar.id`, `public.contato_nao_contatar.origem`, `public.contato_nao_contatar.pedido_em`, `public.contato_nao_contatar.referencia`, `public.contato_nao_contatar.situacao`, `public.lead_entradas.aceita_contato`, `public.lead_entradas.achado_por`, `public.lead_entradas.alerta_parado_em`, `public.lead_entradas.canal`, `public.lead_entradas.captado_em`, `public.lead_entradas.cidade`, `public.lead_entradas.created_at`, `public.lead_entradas.criterio`, `public.lead_entradas.distribuido_em`, `public.lead_entradas.distribuido_por`, `public.lead_entradas.divergencias`, `public.lead_entradas.evento_id`, `public.lead_entradas.lead_captado_id`, `public.lead_entradas.lead_id`, `public.lead_entradas.motivo_fila`, `public.lead_entradas.na_fila_desde`, `public.lead_entradas.origem_sistema`, `public.lead_entradas.prazo_em`, `public.lead_entradas.prazo_estourado_em`, `public.lead_entradas.publicado_em`, `public.lead_entradas.triado_em`, `public.lead_entradas.triado_por`, `public.lead_entradas.triagem`, `public.lead_entradas.uf`, `public.lead_entradas.ultima_acao_em`, `public.lead_entradas.vendedor_nome`, `public.users.dp_colaborador_id`, `public.vw_leads_full.aceita_contato`, `public.vw_leads_full.canal`, `public.vw_leads_full.captado_em`, `public.vw_leads_full.cidade` … (+14)

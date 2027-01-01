@@ -212,6 +212,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ai_gateway_metrics_2026_11](tables/public/ai_gateway_metrics_2026_11.md) | table (partição) | sim | 1 | 12 | não |  |
 | [public.ai_gateway_metrics_2026_12](tables/public/ai_gateway_metrics_2026_12.md) | table (partição) | sim | 1 | 12 | não |  |
 | [public.ai_gateway_metrics_2027_01](tables/public/ai_gateway_metrics_2027_01.md) | table (partição) | sim | 1 | 12 | não |  |
+| [public.ai_gateway_metrics_2027_02](tables/public/ai_gateway_metrics_2027_02.md) | table (partição) | sim | 1 | 12 | não |  |
 | [public.ai_recommendation_audit_logs](tables/public/ai_recommendation_audit_logs.md) | table | sim | 3 | 9 | não |  |
 | [public.ai_recommendation_audit_logs_v2](tables/public/ai_recommendation_audit_logs_v2.md) | table | sim | 1 | 9 | não |  |
 | [public.ai_recommendation_logs](tables/public/ai_recommendation_logs.md) | table | sim | 3 | 9 | não |  |
