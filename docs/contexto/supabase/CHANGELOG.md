@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 13:13 UTC
+
+- **functions** alterado (11): `public.fn_lead_candidatos(p_email text, p_tel text, p_pendentes boolean)`, `public.fn_lead_exigir_gestor()`, `public.fn_lead_vendedor(p_contato uuid, p_empresa uuid, OUT vendedor uuid, OUT nome text, OUT criterio text, OUT motivo text)`, `public.fn_leads_cuida_da_fila()`, `public.fn_nome_chave(p_nome text)`, `public.fn_pode_ver_reprovadas_ic()`, `public.has_role(_user_id uuid, _role app_role)`, `public.immutable_unaccent(text)`, `public.lead_distribuir(p_lead_id uuid, p_vendedor uuid)`, `public.lead_vendedores()`, `public.whatsapp_phone_key(p_phone text)`
+
 ## 2027-01-01 04:15 UTC
 
 - **colunas** adicionado (12): `public.ai_gateway_metrics_2027_02.created_at`, `public.ai_gateway_metrics_2027_02.duration_ms`, `public.ai_gateway_metrics_2027_02.error_code`, `public.ai_gateway_metrics_2027_02.error_message`, `public.ai_gateway_metrics_2027_02.function_name`, `public.ai_gateway_metrics_2027_02.http_status`, `public.ai_gateway_metrics_2027_02.id`, `public.ai_gateway_metrics_2027_02.model`, `public.ai_gateway_metrics_2027_02.status`, `public.ai_gateway_metrics_2027_02.tokens_in`, `public.ai_gateway_metrics_2027_02.tokens_out`, `public.ai_gateway_metrics_2027_02.user_id`

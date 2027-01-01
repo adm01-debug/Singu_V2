@@ -215033,9 +215033,17 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar_lead"
@@ -215070,9 +215078,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.lead_distribuir",
@@ -215184,9 +215196,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar_lead",
@@ -215260,9 +215276,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_lead_exigir_gestor"
@@ -215444,9 +215464,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.cnpj_repetido_pares",
@@ -215527,9 +215551,13 @@
             {
               "file": "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.empresa_contatos_vinculados",
@@ -238341,6 +238369,14 @@
               "hits": 2
             },
             {
+              "file": "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "src/components/admin/RequireAdmin.tsx",
               "hits": 1
             },
@@ -238435,17 +238471,9 @@
             {
               "file": "supabase/migrations/20260507194929_8a897147-414a-4dff-ad62-bf627f7d8dad.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260513143103_c834a03b-5b1e-41c7-a213-eea176782e00.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260513143442_29ae388a-6dff-4a07-b25c-8d2b70aec893.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 132,
+          "code_total_files": 135,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -238811,9 +238839,13 @@
             {
               "file": "supabase/migrations/20261212190000_busca_semantica_nao_derruba_o_gate.sql",
               "hits": 29
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.search_companies_semantic",
@@ -239553,9 +239585,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -239631,9 +239667,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.lead_distribuir"
@@ -254588,9 +254628,13 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.fn_evento_inbox_aplicar_lead",
