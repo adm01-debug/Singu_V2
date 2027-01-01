@@ -61,6 +61,18 @@ INVOKER` e ficam sob a policy de `fila_revisao` (só admin, gestor e IC leem).
 | Assinatura | Validação |
 |---|---|
 | `revisao_decidir(uuid, text, text)` | Só admin, gestor e IC; só caso pendente; recusa exige motivo; não aplica a proposta em outras tabelas |
+### Situa??o na Receita ? atualiza??o de 2027-01-01 (E244)
+
+A migration `20270101190000` acrescenta 3 assinaturas `SECURITY DEFINER` com `EXECUTE` para `authenticated` (sem `anon`):
+
+| Assinatura | Valida??o |
+|---|---|
+| `carteira_receita_listar(boolean, integer, integer)` | O vendedor v? os clientes dele que n?o est?o ativos na Receita; gestor e admin veem todos |
+| `carteira_receita_cnpj_novo(uuid)` | S? o vendedor do cliente, gestor ou admin; empresas ativas parecidas, com o nome do vendedor |
+| `carteira_receita_decidir(uuid, text, text, uuid)` | Vendedor do cliente ou gestor, com motivo; tirar e devolver s? gestor, ou admin com segundo fator |
+
+As irm?s `fn_carteira_receita_cliente(uuid)` e `carteira_avisar_receita()` ficam com `EXECUTE` s? de `service_role` e n?o entram aqui.
+
 
 ### Entrada de leads — atualização de 2026-12-27
 

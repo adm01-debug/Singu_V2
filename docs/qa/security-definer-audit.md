@@ -385,3 +385,9 @@ irmãs `fn_*`), com `EXECUTE` só para quem decide a fila e sem `anon`.
 - ❌ DEFINER que lê `auth.uid()` e cai em NULL quando chamado por `anon` sem JWT → escreve linhas órfãs.
 - ❌ DEFINER que insere sem validar ownership do token → escrita cross-tenant.
 - ❌ Novo DEFINER adicionado sem revoke de `PUBLIC` → escalada silenciosa.
+
+Os +5 de 2027-01-01 (E244, `20270101190000`): `carteira_receita_listar(p_pendentes boolean, p_limite integer, p_offset integer)`,
+`carteira_receita_cnpj_novo(p_customer_id uuid)`, `carteira_receita_decidir(p_customer_id uuid, p_acao text, p_motivo text, p_nova_empresa_id uuid)`,
+`fn_carteira_receita_cliente(p_customer_id uuid)` e `carteira_avisar_receita()` — as tres RPCs e o helper checam o vendedor/gestor
+no corpo ou tem `EXECUTE` so para `service_role`; `carteira_avisar_receita` roda pelo cron. Todas com `search_path` travado, sem `anon`.
+`fn_receita_com_problema(text)` e `IMMUTABLE` (INVOKER) e por isso fica fora da contagem.
