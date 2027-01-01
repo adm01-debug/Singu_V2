@@ -9,7 +9,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { InlineEmptyState } from '@/components/ui/empty-state';
 import { SelosDaLinha } from '@/components/carteira/CarteiraSeloBadges';
+import { SeloReceita } from '@/components/carteira/SeloReceita';
 import { ProtegerEmpresaButton } from '@/components/carteira/ProtegerEmpresaButton';
+import { useCadastroNaReceita } from '@/hooks/useCarteiraReceita';
 import { useDebounce } from '@/hooks/useDebounce';
 import { TAMANHO_PAGINA_CARTEIRA, useMinhaCarteiraLista, useMinhasVagas, type FiltroCarteira } from '@/hooks/useMinhaCarteira';
 
@@ -21,6 +23,7 @@ export function MinhaCarteiraTabela() {
   const buscaAtiva = useDebounce(busca, 400);
   const { data: vagas } = useMinhasVagas();
   const { data: linhas = [], isLoading, isError, isFetching, refetch } = useMinhaCarteiraLista(buscaAtiva, filtro, pagina);
+  const { data: cadastro } = useCadastroNaReceita(linhas.map((l) => l.company_id));
   const total = linhas[0]?.total_count ?? 0;
   const paginas = Math.max(1, Math.ceil(total / TAMANHO_PAGINA_CARTEIRA));
 
@@ -59,6 +62,8 @@ export function MinhaCarteiraTabela() {
               <TabsTrigger value="TODOS">Todos</TabsTrigger>
               <TabsTrigger value="SAINDO">Saindo em 90 dias</TabsTrigger>
               <TabsTrigger value="PROTEGIDAS">Protegidas</TabsTrigger>
+              <TabsTrigger value="RECEITA">Receita</TabsTrigger>
+              <TabsTrigger value="SEM_CNPJ">Falta o CNPJ</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -91,6 +96,9 @@ export function MinhaCarteiraTabela() {
                   <TableRow key={l.customer_id}>
                     <TableCell className="font-medium">
                       <Link to={`/empresas/${l.company_id}`} className="hover:underline">{l.nome ?? 'Empresa sem nome'}</Link>
+                      {cadastro?.get(l.company_id) && (
+                        <span className="ml-2"><SeloReceita cnpj={cadastro.get(l.company_id)?.cnpj} situacao={cadastro.get(l.company_id)?.situacao_rf} data={cadastro.get(l.company_id)?.situacao_rf_data} /></span>
+                      )}
                     </TableCell>
                     <TableCell><SelosDaLinha selo={{ ...l, eh_sua: true }} compacto /></TableCell>
                     <TableCell className="text-right">
