@@ -1,10 +1,13 @@
-﻿import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   MARCADOR, beforeBreadcrumbSeguro, beforeSendSeguro, filtrarEvento, mascararTexto, nomesParaMascarar,
 } from '@/lib/sentryScrub';
 import { avisarSentry, iniciarCom, resetSentryParaTestes } from '@/lib/sentry';
 
 const DSN_FALSA = 'https://chave-falsa@exemplo.invalido/1';
+type EventoDeTeste = Parameters<typeof filtrarEvento>[0];
+type PaoDeTeste = Parameters<typeof beforeBreadcrumbSeguro>[0];
+
 const OPCOES = { nomes: ['Maria Aparecida da Silva'] };
 const CPF = '529.982.247-25';
 const TEL = '(11) 98888-7777';
@@ -13,11 +16,9 @@ const EMAIL = 'maria.silva@exemplo.com';
 const NOME = 'Maria Aparecida da Silva';
 const IP_DO_USUARIO = ['10', '0', '0', '1'].join('.');
 
-type EventoDeTeste = ReturnType<typeof eventoComPii>;
-type ClienteFake = Pick<Parameters<typeof iniciarCom>[1], 'init' | 'captureException'>;
-
-function eventoComPii() {
+function eventoComPii(): EventoDeTeste {
   return {
+    type: undefined,
     message: `Falha ao falar com ${NOME} <${EMAIL}> tel ${TEL} / ${TEL55} cpf ${CPF}`,
     exception: { values: [{ value: `Erro de ${EMAIL}`, stacktrace: { frames: [{ filename: 'src/x.ts', vars: { email: EMAIL } }] } }] },
     breadcrumbs: [{ category: 'ui.click', message: `Clicou em ${NOME}`, data: { telefone: TEL, email: EMAIL } }],
@@ -79,20 +80,20 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
   });
 
   it('Erro: filtro que lança exceção descarta o evento inteiro (null)', () => {
-    const malicioso: EventoDeTeste = { message: 'oi' };
+    const malicioso = { message: 'oi' } as EventoDeTeste;
     Object.defineProperty(malicioso, 'extra', { enumerable: true, get() { throw new Error('boom'); } });
     expect(beforeSendSeguro(malicioso)).toBeNull();
     expect(beforeSendSeguro(null)).toBeNull();
-    const pao = { message: 'ok' };
+    const pao = { message: 'ok' } as PaoDeTeste;
     Object.defineProperty(pao, 'data', { enumerable: true, get() { throw new Error('boom'); } });
     expect(beforeBreadcrumbSeguro(pao)).toBeNull();
   });
 
   it('Vazio: evento vazio, nulo e string vazia não quebram', () => {
-    expect(beforeSendSeguro({})).toEqual({});
+    expect(beforeSendSeguro({} as EventoDeTeste)).toEqual({});
     expect(beforeSendSeguro(null)).toBeNull();
     expect(mascararTexto('')).toBe('');
-    expect(beforeBreadcrumbSeguro({})).toEqual({});
+    expect(beforeBreadcrumbSeguro({} as PaoDeTeste)).toEqual({});
   });
 
   it('Sem DSN: não inicia, tela funciona e nada é enviado', () => {
@@ -112,8 +113,8 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
     const circular: { email: string; self?: unknown } = { email: EMAIL };
     circular.self = circular;
     const longo = `${'a'.repeat(50_000)} ${EMAIL} ${CPF} ${TEL}`;
-    const saida = filtrarEvento({ message: longo, extra: { profundo, circular } });
-    expect(saida.message.length).toBeLessThan(50_000 + 100);
+    const saida = filtrarEvento({ type: undefined, message: longo, extra: { profundo, circular } } as EventoDeTeste);
+    expect((saida.message ?? '').length).toBeLessThan(50_000 + 100);
     expect(textoDe(saida)).not.toContain(EMAIL);
     expect(textoDe(saida)).not.toContain(CPF);
     expect(textoDe(saida)).toContain('"self":"[circular]"');
@@ -122,6 +123,7 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
 
   it('Sem permissão: erro de acesso negado não identifica usuário', () => {
     const saida = filtrarEvento({
+      type: undefined,
       message: 'permission denied for table contacts (user maria.silva@exemplo.com)',
       user: { id: 'u-1', email: EMAIL, ip_address: IP_DO_USUARIO },
       exception: { values: [{ value: `negado para ${NOME}` }] },
@@ -140,7 +142,7 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
   it('Dois ao mesmo tempo: filtros concorrentes não misturam estado', async () => {
     const [a, b] = await Promise.all([
       Promise.resolve().then(() => filtrarEvento(eventoComPii(), { nomes: [NOME] })),
-      Promise.resolve().then(() => filtrarEvento({ message: `Outro ${EMAIL}` })),
+      Promise.resolve().then(() => filtrarEvento({ type: undefined, message: `Outro ${EMAIL}` } as EventoDeTeste)),
     ]);
     semPii(a);
     expect(textoDe(b)).not.toContain(EMAIL);
@@ -160,7 +162,7 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
     expect(cfg.replaysOnErrorSampleRate).toBe(0);
     // Sem nomes carregados: o campo de nome ainda é removido pelo próprio campo.
     (globalThis as Record<string, unknown>).__SINGU_NOMES_PARA_MASCARAR__ = [];
-    const semLista = cfg.beforeSend?.({ message: 'erro', extra: { nome_completo: NOME, dados: { email: EMAIL } } }, {});
+    const semLista = cfg.beforeSend?.({ type: undefined, message: 'erro', extra: { nome_completo: NOME, dados: { email: EMAIL } } } as EventoDeTeste, {});
     expect(textoDe(semLista)).not.toContain(EMAIL);
     expect((semLista?.extra as { nome_completo: string }).nome_completo).toBe(MARCADOR);
     (globalThis as Record<string, unknown>).__SINGU_NOMES_PARA_MASCARAR__ = [NOME];

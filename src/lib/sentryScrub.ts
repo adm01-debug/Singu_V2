@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Filtro de dados pessoais para o aviso de erro (Sentry).
  *
  * Tudo que sai para o Sentry passa antes por `filtrarEvento`/`filtrarBreadcrumb`.
@@ -10,16 +10,10 @@ export const MARCADOR = '[removido]';
 
 type Registro = Record<string, unknown>;
 
-const RE_EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const RE_CNPJ = /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g;
-// CPF (11 dígitos, com ou sem pontuação) e telefone fixo/celular são mascarados pelo
-// bloco de dígitos abaixo: 8 a 14 caracteres contínuos, ou o mesmo com pontos/traços/espaços.
-const RE_DIGITOS = /\d{8,14}\b/g;
-// Sequência numérica separada (ex.: 529.982.247-25, (11) 98888-7777, +55 11 99999-8888).
-const RE_SEQUENCIA_NUMERICA = /(?:\+?55[\s.-]?)?\(?\d{2,3}\)?[\s.-]?\d{4,5}[\s.-]?\d{4}\b/g;
-// Número curto solto que não faz parte de um trecho maior (ex.: "cpf 52998224725" ou "12345678901").
+// E-mail: letra/número + @ + domínio com ponto. O {1,64} evita o backtracking super-linear.
+const RE_EMAIL = /[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,3}/g;
+// Número solto com 8 a 14 dígitos (CPF, CNPJ, telefone sem pontuação, cartão, protocolo).
 const RE_SEQUENCIA_LONGA = /\d{8,14}/g;
-
 // Chaves cujo valor nunca sai (inteira ou parcialmente) para o aviso de erro.
 const CHAVES_PROIBIDAS = new Set([
   'user', 'user_id', 'email', 'e-mail', 'phone', 'telefone', 'celular', 'whatsapp',
@@ -62,18 +56,100 @@ function mascararNome(texto: string, nome: string): string {
   return texto.replace(new RegExp(escapar(limpo), 'gi'), MARCADOR);
 }
 
+/**
+ * Mascara sequências numéricas com pontuação: junta grupos vizinhos separados só
+ * por pontuação/espaço, tira os separadores e só esconde quando sobram de 8 a 14
+ * dígitos (telefone, CPF, CNPJ, cartão). Um grupo curto como "2-3" ou "2026-01" fica.
+ */
+function mascararTelefones(texto: string): string {
+  // Scanner de números compostos: grupos de dígitos separados por [.()-/ e espaço].
+  // Qualquer outro caractere (letra, ",", ":", "+" no meio) fecha o número.
+  // Um número pode ter até 4 trechos (ex.: DDD + 9 + 8888 + 7777); no fim, só se
+  // esconde quando a soma dos trechos consumidos fica entre 8 e 14 dígitos.
+  const n = texto.length;
+  const ehDigito = (c: string): boolean => c >= '0' && c <= '9';
+  const ehSeparador = (c: string): boolean => ' \t\n\r()./-'.includes(c);
+  const lerTrecho = (pos: number) => {
+    let j = pos;
+    let digitos = 0;
+    let fim = pos;
+    while (j < n && j - pos < 40) {
+      if (ehDigito(texto[j])) { digitos += 1; j += 1; fim = j; continue; }
+      if (!ehSeparador(texto[j])) break;
+      let k = j;
+      while (k < n && ehSeparador(texto[k]) && k - pos < 40) k += 1;
+      if (k < n && ehDigito(texto[k])) j = k;
+      else break;
+    }
+    return { fim, j, digitos };
+  };
+  const consumir = (inicio: number): { texto: string; proximo: number } => {
+    const primeiro = lerTrecho(inicio);
+    if (primeiro.digitos === 0) return { texto: texto[inicio], proximo: inicio + 1 };
+    // O primeiro trecho sozinho já é um número válido (CPF, CNPJ, telefone fixo)?
+    if (primeiro.digitos >= 8 && primeiro.digitos <= 14) {
+      return { texto: MARCADOR + texto.slice(primeiro.fim, primeiro.j), proximo: primeiro.j };
+    }
+    // Senão tenta o composto: primeiro trecho + até 3 trechos seguintes (DDD "(11)",
+    // nono dígito "9", sufixo). O trecho seguinte entra na máscara enquanto a soma
+    // couber em 14; o que não couber fica de fora (e pode formar o número seguinte).
+    const trechos: { fim: number; digitos: number }[] = [primeiro];
+    let total = primeiro.digitos;
+    let ultimoFim = primeiro.fim;
+    let j = primeiro.j;
+    let esperandoDdd = true;
+    while (j < n && trechos.length < 4) {
+      let k = j;
+      while (k < n && ehSeparador(texto[k]) && k - inicio < 80) k += 1;
+      if (k >= n || !ehDigito(texto[k])) break;
+      const t = lerTrecho(k);
+      if (t.digitos === 0) break;
+      if (esperandoDdd && t.digitos === 2) {
+        esperandoDdd = false;
+        let kk = t.j;
+        while (kk < n && ehSeparador(texto[kk]) && kk - inicio < 80) kk += 1;
+        if (kk < n && ehDigito(texto[kk])) {
+          const prox = lerTrecho(kk);
+          if (prox.digitos > 0 && total + t.digitos + prox.digitos <= 14) {
+            trechos.push(t);
+            total += t.digitos;
+            ultimoFim = t.fim;
+            j = t.j;
+            continue;
+          }
+        }
+        break;
+      }
+      if (total + t.digitos > 14) break;
+      trechos.push(t);
+      total += t.digitos;
+      ultimoFim = t.fim;
+      j = t.j;
+      if (total >= 8) break;
+    }
+    if (total < 8 || total > 14) return { texto: texto[inicio], proximo: inicio + 1 };
+    return { texto: MARCADOR + texto.slice(ultimoFim, j), proximo: j };
+  };  let saida = '';
+  let i = 0;
+  while (i < n) {
+    const c = texto[i];
+    if (!ehDigito(c)) { saida += c; i += 1; continue; }
+    const comMais = i > 0 && texto[i - 1] === '+' && (i === 1 || !ehDigito(texto[i - 2]));
+    const r = consumir(i);
+    if (comMais && r.texto.startsWith(MARCADOR)) saida = saida.slice(0, -1);
+    saida += r.texto;
+    i = r.proximo;
+  }
+  return saida;
+}
 /** Mascara e-mail, telefone (com/sem pontuação e +55), CPF, CNPJ e nomes conhecidos. */
 export function mascararTexto(texto: string, opcoes: OpcoesFiltro = {}): string {
   if (!texto) return texto;
-  let saida = texto
-    .replace(RE_EMAIL, MARCADOR)
-    .replace(RE_CNPJ, MARCADOR)
-    .replace(RE_SEQUENCIA_NUMERICA, MARCADOR)
-    .replace(RE_SEQUENCIA_LONGA, MARCADOR);
+  let saida = mascararTelefones(texto.replace(RE_EMAIL, MARCADOR));
+  saida = saida.replace(RE_SEQUENCIA_LONGA, MARCADOR);
   for (const nome of opcoes.nomes ?? []) saida = mascararNome(saida, nome);
   return saida;
 }
-
 function mascararDesconhecido(valor: unknown, opcoes: OpcoesFiltro, vistos: WeakSet<object>): unknown {
   if (valor == null) return valor;
   if (typeof valor === 'string') return mascararTexto(valor, opcoes);
@@ -175,7 +251,7 @@ function filtrarExcecoes(excecoes: ErrorEvent['exception'], opcoes: OpcoesFiltro
 
 function filtrarPedido(pedido: ErrorEvent['request'], opcoes: OpcoesFiltro): ErrorEvent['request'] {
   if (!pedido) return pedido;
-  const copia: Registro = { ...(pedido as unknown as Registro) };
+  const copia: Registro = { ...(pedido as Registro) };
   if (typeof pedido.url === 'string') copia.url = mascararUrl(pedido.url, opcoes);
   const headers = copia.headers;
   if (headers && typeof headers === 'object') {
@@ -188,7 +264,7 @@ function filtrarPedido(pedido: ErrorEvent['request'], opcoes: OpcoesFiltro): Err
       ? mascararTexto(pedido.query_string, opcoes)
       : mascararDesconhecido(pedido.query_string, opcoes, new WeakSet());
   }
-  return copia as unknown as ErrorEvent['request'];
+  return copia as ErrorEvent['request'];
 }
 
 function filtrarTags(tags: ErrorEvent['tags'], opcoes: OpcoesFiltro): ErrorEvent['tags'] {
@@ -197,7 +273,7 @@ function filtrarTags(tags: ErrorEvent['tags'], opcoes: OpcoesFiltro): ErrorEvent
   for (const [k, v] of Object.entries(tags as Registro)) {
     limpas[k] = chaveProibida(k) ? MARCADOR : mascararTexto(String(v), opcoes);
   }
-  return limpas as unknown as ErrorEvent['tags'];
+  return limpas as ErrorEvent['tags'];
 }
 
 /**
@@ -224,7 +300,7 @@ export function filtrarEvento(evento: ErrorEvent, opcoes: OpcoesFiltro = {}): Er
     saida.breadcrumbs = (saida.breadcrumbs as Breadcrumb[]).map((b) => filtrarBreadcrumb(b, opcoes));
   }
   if (saida.request) saida.request = filtrarPedido(saida.request, opcoes);
-  if (saida.user) saida.user = MARCADOR as unknown as ErrorEvent['user'];
+  if (saida.user) saida.user = { id: MARCADOR, email: MARCADOR, username: MARCADOR, ip_address: MARCADOR };
   if (Array.isArray(saida.fingerprint)) {
     saida.fingerprint = saida.fingerprint.map((f) => mascararTexto(String(f), opcoes));
   }
