@@ -97,6 +97,12 @@ INSERT INTO _definer_auth(sig) VALUES
   ('carteira_protecoes_listar(p_incluir_encerradas boolean)'),
   ('ic_fila_listar(p_incluir_decididas boolean)'),
   ('carteira_alertas_listar()');
+-- Cliente com problema na Receita (20270101190000): vendedor ve e decide os dele (manter/CNPJ novo);
+-- gestor ve todos; sair/devolver so gestor (ou admin com segundo fator). Search_path travado; anon fora.
+INSERT INTO _definer_auth(sig) VALUES
+  ('carteira_receita_listar(p_pendentes boolean, p_limite integer, p_offset integer)'),
+  ('carteira_receita_cnpj_novo(p_customer_id uuid)'),
+  ('carteira_receita_decidir(p_customer_id uuid, p_acao text, p_motivo text, p_nova_empresa_id uuid)');
 -- Visibilidade por carteira (20261216220000): helper de RLS que devolve só os ids das empresas da
 -- carteira do próprio chamador (fn_usuario_app_id()); as policies de companies/contacts precisam dele.
 INSERT INTO _definer_auth(sig) VALUES

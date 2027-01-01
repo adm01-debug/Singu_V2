@@ -1,0 +1,40 @@
+-- E244 - a empresa com problema na Receita sai do rodizio automatico.
+-- Decisao do dono (secao 4 da ordem): a baixada/inapta/suspensa/nula SAI do rodizio, mas CONTINUA
+-- visivel nas listas com o motivo (situacao + data da Receita); nada e escondido e nada e inativado em lote.
+-- Ponto unico: fn_rodizio_cliente_retido (usada por rodizio_closer_executar e rodizio_sdr_executar).
+-- Reaproveita fn_receita_com_problema, criada na 20270101190000 (mesma etapa).
+SET lock_timeout = '5s';
+
+CREATE OR REPLACE FUNCTION public.fn_rodizio_cliente_retido(p_customer_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  SELECT EXISTS (
+      SELECT 1 FROM public.carteira_protecoes p
+      WHERE p.customer_id = p_customer_id AND p.encerrada_em IS NULL
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.customers c
+      JOIN public.companies co ON co.id = c.company_id
+      WHERE c.id = p_customer_id AND co.ic_reprovada_em IS NOT NULL
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.customers c
+      JOIN public.companies co ON co.id = c.company_id
+      WHERE c.id = p_customer_id AND public.fn_receita_com_problema(co.situacao_rf::text)
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.customers c
+      WHERE c.id = p_customer_id
+        AND c.origem_cadastro = 'CADASTRO_VENDEDOR'
+        AND NOT EXISTS (SELECT 1 FROM public.customer_purchases cp WHERE cp.customer_id = c.id)
+        AND NOT EXISTS (SELECT 1 FROM public.validacoes_ic v
+                        WHERE v.customer_id = c.id AND v.status = 'APROVADA')
+    );
+$function$;
+
+-- Desfazer (manual): recriar fn_rodizio_cliente_retido com o corpo de 20261206210500
+-- (sem o trecho "public.fn_receita_com_problema(co.situacao_rf::text)").
+RESET lock_timeout;
