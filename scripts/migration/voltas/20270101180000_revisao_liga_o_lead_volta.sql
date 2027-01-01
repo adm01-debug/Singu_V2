@@ -76,7 +76,7 @@ BEGIN
 END;
 $function$;
 
--- ===== 20270101171000_volta_da_juncao_com_empresa_trocada =====
+-- ===== 20270101171000_juncao_guarda_empresa_do_certo =====
 
 DROP INDEX IF EXISTS public.idx_contact_emails_email_minusculo;
 DROP TRIGGER IF EXISTS trg_contato_fusao_empresa_volta ON public.contato_fusoes;
