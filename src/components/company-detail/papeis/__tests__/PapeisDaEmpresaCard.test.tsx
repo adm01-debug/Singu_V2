@@ -28,6 +28,19 @@ describe('Papéis da empresa', () => {
     expect(screen.getByRole('switch', { name: /Transportadora/ }).getAttribute('aria-checked')).toBe('false');
   });
 
+  it('uma empresa com cliente, fornecedor e transportadora marcados mantem os tres depois de recarregar', () => {
+    com([papel('cliente'), papel('fornecedor'), papel('transportadora')]);
+    const { unmount } = render(<PapeisDaEmpresaCard companyId="e1" />);
+    for (const nome of [/Cliente/, /Fornecedor/, /Transportadora/]) {
+      expect(screen.getByRole('switch', { name: nome }).getAttribute('aria-checked')).toBe('true');
+    }
+    unmount();
+    render(<PapeisDaEmpresaCard companyId="e1" />);
+    for (const nome of [/Cliente/, /Fornecedor/, /Transportadora/]) {
+      expect(screen.getByRole('switch', { name: nome }).getAttribute('aria-checked')).toBe('true');
+    }
+  });
+
   it('só muda o papel depois de confirmar', () => {
     com([papel('cliente')]);
     render(<PapeisDaEmpresaCard companyId="e1" />);
