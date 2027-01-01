@@ -123,13 +123,16 @@ BEGIN
   --   trg_fn_sync_company_supplier() e trg_fn_sync_company_carrier() (gatilhos que criam a ficha, sem EXECUTE),
   --   fn_companies_cnpj_unico() (gatilho da trava de CNPJ), empresa_juntar_duplicada(uuid, uuid, text, uuid) e
   --   empresa_fusao_desfazer(uuid) (20261231210500; EXECUTE so para service_role). Todas com search_path travado.
+  -- +1 em 2026-12-22: alert_negative_whatsapp_via_bitrix() (20261222200000_bitrix_substitui_alerta_pedido_urgente),
+  --   substitui o alerta de pedido urgente que saia pelo Bitrix; trigger em public.interactions, search_path travado,
+  --   EXECUTE revogado de PUBLIC/anon/authenticated.
   -- +5 em 2026-12-27 (20261231220000_entrada_de_leads): lead_distribuir(uuid, uuid), lead_triar(uuid, text, text) e
   --   lead_vendedores() (gestor, ou admin com segundo fator, na primeira linha), lead_contato(uuid) (so o dono do lead; so nome,
   --   cargo, empresa e contato comercial) e fn_lead_acao_do_vendedor() (gatilho, sem EXECUTE). Todas com search_path travado e sem anon.
-  RAISE NOTICE 'DEFINER total = % (baseline 232).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 233).', total;
 
-  IF total <> 232 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 232; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 233 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 233; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
   RAISE NOTICE 'OK - 232/232 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
