@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1312,
+ "total": 1314,
  "orfaos": 1,
  "nomes_duplicados": {
   "ABM": [
@@ -3187,7 +3187,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -15739,10 +15739,30 @@
     "CasoRevisaoCartao"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 160,
    "dominio": "components/revisao",
    "hooks_locais": [
-    "useDecisaoRevisao"
+    "useDecisaoRevisao",
+    "useDesfazerCaso",
+    "useHistoricoDoCaso"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/revisao/EscolherCadastro.tsx",
+   "exports": [
+    "EscolherCadastro"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "dominio": "components/revisao",
+   "hooks_locais": [
+    "useCandidatosDoCaso",
+    "useEscolherNoCaso",
+    "useNenhumServe"
    ],
    "tabelas": [],
    "edges": [],
@@ -17517,7 +17537,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 734,
+   "usado_por": 736,
    "orfao": false
   },
   {
@@ -17566,7 +17586,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -17817,7 +17837,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 319,
+   "usado_por": 321,
    "orfao": false
   },
   {
@@ -17859,7 +17879,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -19732,12 +19752,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/cadastro/JuntarPendente.tsx",
+   "exports": [
+    "JuncoesRecentes",
+    "JuntarPendente"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "pages/cadastro",
+   "hooks_locais": [
+    "useDesfazerJuncao",
+    "useGestorDeLeads",
+    "useJuncoesRecentes",
+    "useJuntarPendente",
+    "useParecidosDoPendente",
+    "usePedidoDeSaida"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/cadastro/PendenciasPanel.tsx",
    "exports": [
     "PendenciasPanel"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 139,
    "dominio": "pages/cadastro",
    "hooks_locais": [
     "useContatosSemEmpresa",

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2954)",
-   "SQL (1591)",
+   "TypeScript (2960)",
+   "SQL (1601)",
    "Markdown (213)",
    "Shell (157)",
    "JavaScript (151)",
@@ -1711,7 +1711,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 75
+    "ocorrencias": 77
    },
    {
     "papel": "user",
@@ -1802,6 +1802,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "note",
+    "ocorrencias": 3
+   },
+   {
     "papel": "radio",
     "ocorrencias": 3
    },
@@ -1831,10 +1835,6 @@
    },
    {
     "papel": "menuitemcheckbox",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "note",
     "ocorrencias": 2
    },
    {

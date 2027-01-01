@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1351,
+ "migrations": 1355,
  "seeds": [],
  "avisos": [
-  "4904 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "4910 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -700,6 +700,9 @@
   "consolidate_daily_metrics",
   "contacts_evaluate_nurturing_triggers",
   "contato_empresas",
+  "contato_fusao_desfazer",
+  "contato_juntar_pendente",
+  "contato_pendente_parecidos",
   "coop003_exec",
   "count_notifications_unread",
   "count_segment_companies",
@@ -895,8 +898,11 @@
   "fn_company_roles_guarda",
   "fn_contact_phones_numero_da_empresa",
   "fn_contato_de_empresa_reprovada_ic",
+  "fn_contato_fusao_empresa",
   "fn_contato_nao_contatar",
   "fn_contato_nao_contatar_carimbo",
+  "fn_contato_referencias",
+  "fn_contato_retrato",
   "fn_contatos_de_empresa_reprovada_ic",
   "fn_cooperativa_indicadores_append_only",
   "fn_cron_daily_endpoint",
@@ -917,6 +923,7 @@
   "fn_evento_inbox_fechar_erro",
   "fn_evento_inbox_reprocessar",
   "fn_fila_revisao_aplicar_juncao",
+  "fn_fila_revisao_ligar_lead",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
@@ -924,10 +931,12 @@
   "fn_lead_acao_do_vendedor",
   "fn_lead_avisar",
   "fn_lead_candidatos",
+  "fn_lead_do_caso",
   "fn_lead_exigir_gestor",
   "fn_lead_publicar",
   "fn_lead_ultima_acao",
   "fn_lead_vendedor",
+  "fn_lead_vinculo_aplicar",
   "fn_lead_voltar_para_fila",
   "fn_leads_cuida_da_fila",
   "fn_leads_gestores",
@@ -943,6 +952,7 @@
   "fn_recalcular_carrier_score",
   "fn_recalcular_supplier_score",
   "fn_regime_tributario_label",
+  "fn_revisao_lead_abrir",
   "fn_revisao_payload_juncao",
   "fn_rodizio_cliente_retido",
   "fn_rodizio_sem_vaga_teto",
@@ -1797,6 +1807,10 @@
   "revisao_decidir",
   "revisao_fila_contagem",
   "revisao_fila_listar",
+  "revisao_lead_candidatos",
+  "revisao_lead_desfazer",
+  "revisao_lead_nenhum",
+  "revisao_lead_vincular",
   "rodizio_aplicar_onda",
   "rodizio_aprovar_bloqueio",
   "rodizio_bloquear_cliente",
@@ -2982,6 +2996,20 @@
    "funcao": "trg_contacts_eventos_cadastro"
   },
   {
+   "nome": "trg_contato_fusao_empresa",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "contato_fusoes",
+   "funcao": "fn_contato_fusao_empresa"
+  },
+  {
+   "nome": "trg_contato_fusao_empresa_volta",
+   "quando": "before",
+   "evento": "update of desfeita_em",
+   "tabela": "contato_fusoes",
+   "funcao": "fn_contato_fusao_empresa"
+  },
+  {
    "nome": "trg_contato_nao_contatar_carimbo",
    "quando": "before",
    "evento": "update of situacao",
@@ -3365,6 +3393,13 @@
    "evento": "update or delete",
    "tabela": "fila_revisao",
    "funcao": "fila_revisao_guarda"
+  },
+  {
+   "nome": "trg_fila_revisao_ligar_lead",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "fila_revisao",
+   "funcao": "fn_fila_revisao_ligar_lead"
   },
   {
    "nome": "trg_fila_revisao_sem_truncate",
@@ -24849,6 +24884,11 @@
      "unico": false
     },
     {
+     "nome": "idx_contact_emails_email_minusculo",
+     "colunas": "lower(email::text",
+     "unico": false
+    },
+    {
      "nome": "idx_contact_emails_primary",
      "colunas": "contact_id",
      "unico": false
@@ -29262,6 +29302,199 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "contato_fusoes": {
+   "colunas": {
+    "contato_arquivado_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "contato_fica_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "desfeita_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "desfeita_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_do_certo": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "feita_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "feita_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "leads_antes": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "movidos": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "nao_movidos": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "nome_arquivado": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_fica": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "principais_desmarcados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "saida_antes": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "saida_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saida_vale": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefas_fechadas": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "contato_fusoes_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_contato_fusoes_recentes",
+     "colunas": "feita_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "uq_contato_fusoes_ativa",
+     "colunas": "contato_arquivado_id",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270101170000_juntar_cadastro_pendente.sql",
+   "colunas_types": {
+    "contato_arquivado_id": "string",
+    "contato_fica_id": "string",
+    "desfeita_em": "string | null",
+    "desfeita_por": "string | null",
+    "empresa_do_certo": "string | null",
+    "feita_em": "string",
+    "feita_por": "string | null",
+    "id": "string",
+    "leads_antes": "Json",
+    "motivo": "string",
+    "movidos": "Json",
+    "nao_movidos": "Json",
+    "nome_arquivado": "string | null",
+    "nome_fica": "string | null",
+    "principais_desmarcados": "Json",
+    "saida_antes": "Json",
+    "saida_motivo": "string | null",
+    "saida_vale": "boolean | null",
+    "tarefas_fechadas": "Json"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_contato_fusao_empresa",
+    "trg_contato_fusao_empresa_volta"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contato_nao_contatar": {
    "colunas": {
     "contact_id": {
@@ -29375,7 +29608,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_contato_nao_contatar_carimbo"
@@ -44972,6 +45205,7 @@
    "triggers": [
     "trg_fila_revisao_aplicar_juncao",
     "trg_fila_revisao_guarda_linha",
+    "trg_fila_revisao_ligar_lead",
     "trg_fila_revisao_sem_truncate"
    ],
    "sem_rls": false,
@@ -54586,6 +54820,157 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "lead_vinculo_revisao": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "campo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "caso_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "como_nasceu": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "contato_criado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "desfeito_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "desfeito_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "feito_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "feito_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "lead_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_anterior": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_novo": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lead_vinculo_revisao_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_lead_vinculo_revisao_caso",
+     "colunas": "caso_id, feito_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "uq_lead_vinculo_revisao_ativo",
+     "colunas": "caso_id",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270101180000_revisao_liga_o_lead.sql",
+   "colunas_types": {
+    "acao": "string",
+    "campo": "string | null",
+    "caso_id": "string",
+    "contato_criado": "boolean",
+    "desfeito_em": "string | null",
+    "desfeito_por": "string | null",
+    "feito_em": "string",
+    "feito_por": "string | null",
+    "id": "string",
+    "lead_id": "string | null",
+    "motivo": "string | null",
+    "valor_anterior": "string | null",
+    "valor_novo": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [
+     "como_nasceu"
+    ],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "leads": {
    "colunas": {
@@ -96082,6 +96467,21 @@
    "usada_em": 1
   },
   {
+   "nome": "contato_fusao_desfazer",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "contato_juntar_pendente",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "contato_pendente_parecidos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "coop003_exec",
    "definida": true,
    "usada_em": 1
@@ -96958,6 +97358,26 @@
   },
   {
    "nome": "restore_contact",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "revisao_lead_candidatos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "revisao_lead_desfazer",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "revisao_lead_nenhum",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "revisao_lead_vincular",
    "definida": true,
    "usada_em": 1
   },

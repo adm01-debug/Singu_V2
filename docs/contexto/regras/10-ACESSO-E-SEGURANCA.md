@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8fc2c0a65` · branch `main` · 2027-01-01 11:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2a36c1d87` · branch `main` · 2027-01-01 12:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -177,6 +177,7 @@
 | `contact_trigger_preferences` | enabled | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true |
 | `contact_values` | enabled | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true |
 | `contacts` | enabled | public: true<br>authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())<br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas())<br>authenticated: (SELECT auth.uid()) = user_id<br>authenticated: (SELECT auth.uid()) = user_id | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())<br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas()) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) |
+| `contato_fusoes` | enabled | authenticated: (SELECT public.fn_leads_cuida_da_fila()) | — | — | — |
 | `contato_nao_contatar` | enabled | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id)<br>service_role: true | service_role: true | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id)<br>service_role: true | service_role: true |
 | `contratos_produzidos` | enabled | — | — | — | — |
 | `conversation_analyses` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
@@ -315,12 +316,11 @@
 | `interaction_summaries` | enabled | public: ((select auth.uid()) = user_id)<br>public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `interaction_templates` | enabled | authenticated: user_id = (SELECT auth.uid())<br>authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: user_id = (SELECT auth.uid())<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: user_id = (SELECT auth.uid())<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: user_id = (SELECT auth.uid())<br>authenticated: public.has_role(auth.uid(), 'admin') |
 | `interactions` | enabled | public: ((select auth.uid()) = user_id)<br>public: true<br>public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)) | public: ((select auth.uid()) = user_id)<br>public: true<br>public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id)<br>public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id)<br>public: ((select auth.uid()) = user_id) |
-| `interactions_audit` | enabled | public: ((select auth.uid()) = user_id)<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | — | — | — |
-| … +316 linhas — lista completa em `context.json` | | | | | |
+| … +318 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 617 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 623 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -393,6 +393,8 @@
 - `scripts/migration/verify/storage-bytes_test.ts`
 - `scripts/migration/verify/storage-public-guard.ts`
 - `scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql`
+- `scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql`
+- `scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql`
 - `scripts/recreate_data_health_view.sql`
 - `scripts/recreate_unified_comm.sql`
 - `scripts/regras_negocio/generate.py`
@@ -470,9 +472,7 @@
 - `supabase/functions/disc-analyzer/index.ts`
 - `supabase/functions/dual-write-proxy/index.ts`
 - `supabase/functions/email-finder/index.ts`
-- `supabase/functions/enrich-contacts/index.ts`
-- `supabase/functions/error-budget/index.ts`
-- … +467 (lista completa em `context.json`)
+- … +473 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -559,6 +559,9 @@
 - `connection_configs_encrypt_trigger`
 - `connector_log_search`
 - `contacts_evaluate_nurturing_triggers`
+- `contato_fusao_desfazer`
+- `contato_juntar_pendente`
+- `contato_pendente_parecidos`
 - `create_economic_group`
 - `create_template`
 - `dashboard_summary`
@@ -625,12 +628,15 @@
 - `fn_eh_inteligencia_comercial`
 - `fn_empresa_reprovada_ic`
 - `fn_entity_relationships_um_principal`
+- `fn_fila_revisao_ligar_lead`
 - `fn_get_product_ai_context`
 - `fn_ingest_asia_hg_batch`
 - `fn_lead_acao_do_vendedor`
+- `fn_lead_vinculo_aplicar`
 - `fn_listar_colegas`
 - `fn_pode_ver_reprovadas_ic`
 - `fn_promote_kit_components_batch`
+- `fn_revisao_lead_abrir`
 - `fn_rodizio_teto_pode_alterar`
 - `fn_sales_activities_xp`
 - `fn_sales_desfecho_e_xp`
@@ -758,6 +764,10 @@
 - `restore_company`
 - `restore_contact`
 - `revisao_decidir`
+- `revisao_lead_candidatos`
+- `revisao_lead_desfazer`
+- `revisao_lead_nenhum`
+- `revisao_lead_vincular`
 - `rodizio_definir_liberado`
 - `rodizio_teto_definir`
 - `rollback_v6_enforcement`
@@ -1084,9 +1094,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select,maintain | `vw_cliente_completo`, `vw_cooperativas_estrutura`, `vw_empresa_historico_completo`, `vw_empresas_hierarquia`, `vw_recommended_scripts`, `vw_reframe_suggestions`, `vw_status_clientes`, `vw_timeline_cliente`, `vw_workspace_overview` |
 | grant | authenticated | update, delete | `rfm_history` |
 | grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +879 |
-| grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual`, `v_cobertura_vinculo_legado`, `empresa_fusoes`, `vw_empresas_sem_cnpj` |
+| grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual`, `v_cobertura_vinculo_legado`, `empresa_fusoes`, `vw_empresas_sem_cnpj`, `contato_fusoes`, `lead_vinculo_revisao` |
 | grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +422 |
-| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +393 |
+| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +394 |
 | grant | service_role | insert | `connector_log` |
 | grant | service_role | select | `vw_timeline_cliente`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `vw_chaves_sem_dono`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `tarefa_inbox_sem_tratador` |
 | grant | service_role | select, insert | `pix_accounts_historico`, `rodizio_teto_historico`, `fila_revisao` |
@@ -1101,11 +1111,11 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | select | `mv_daily_kpis`, `mv_daily_stats`, `mv_daily_kpis`, `mv_daily_stats` |
 | revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +116 |
 | revoke | PUBLIC, anon | execute | `ensure_audit_log_partition`, `ensure_audit_log_partition`, `get_ai_gateway_health`, `has_role`, `ativar_cliente`, `inativar_cliente`, `transferir_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `search_companies`, `search_contacts`, `rodizio_sugerir_distribuicao`, `rodizio_sugerir_distribuicao`, `create_notification` |
-| revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +207 |
+| revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +208 |
 | revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd`, `create_notification_legado`, `refresh_daily_kpis`, `refresh_daily_stats` |
 | revoke | PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated | update | `validation_queue`, `behavioral_profile_regen_queue` |
-| revoke | PUBLIC, anon, authenticated, service_role | all | `guard_contact_relation_write`, `activate_customer`, `add_company_note`, `add_company_tag`, `add_quick_note`, `add_to_economic_group`, `advance_cadence_step`, `advance_lead_status`, `analyze_churn_risk`, `analyze_churn_risk`, `analyze_data_quality`, `analyze_loss_patterns`, `anonymize_customer_data_lgpd`, `api_error`, `api_success` … +811 |
+| revoke | PUBLIC, anon, authenticated, service_role | all | `guard_contact_relation_write`, `activate_customer`, `add_company_note`, `add_company_tag`, `add_quick_note`, `add_to_economic_group`, `advance_cadence_step`, `advance_lead_status`, `analyze_churn_risk`, `analyze_churn_risk`, `analyze_data_quality`, `analyze_loss_patterns`, `anonymize_customer_data_lgpd`, `api_error`, `api_success` … +813 |
 | revoke | PUBLIC, anon, service_role | all | `resume_sequence_email`, `merge_records_atomically`, `merge_records_atomically` |
 | revoke | PUBLIC, authenticated | all | `cron_secrets` |
 | revoke | PUBLIC, authenticated | execute | `ativar_cliente`, `inativar_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `transferir_cliente` |
@@ -1816,4 +1826,6 @@ Middleware matcher (Next.js): nenhum
 | `customer_quotes` | `valor_total` | `numeric(14,2)` |
 | `supplier_purchases` | `valor_total` | `numeric(14,2)` |
 | `supplier_purchase_events` | `valor` | `numeric(14,2)` |
+| `lead_vinculo_revisao` | `valor_anterior` | `uuid` |
+| `lead_vinculo_revisao` | `valor_novo` | `uuid` |
 | `tarefa_config` | `valor` | `jsonb` |

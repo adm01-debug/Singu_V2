@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8fc2c0a65` · branch `main` · 2027-01-01 11:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2a36c1d87` · branch `main` · 2027-01-01 12:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `user_roles` | Admins can insert roles | INSERT | authenticated | permissive |  | `has_role((select auth.uid()), 'admin'::app_role)` |
 | `user_roles` | Admins can update roles | UPDATE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
 | `user_roles` | Admins can delete roles | DELETE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
-| … +1276 linhas — lista completa em `context.json` | | | | | | |
+| … +1278 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5390 linhas — lista completa em `context.json` | | |
+| … +5410 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +87 linhas — lista completa em `context.json` | | | | |
+| … +90 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1253,8 +1253,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_quick_interaction` | Invalid interaction | `supabase/migrations/20261028224000_contact_quick_interaction.sql` |
 | `create_quick_interaction` | Contact unavailable | `supabase/migrations/20261028224000_contact_quick_interaction.sql` |
 | `cleanup_cron_job_run_details` | retencao minima de 1 dia (recebido: %) | `supabase/migrations/20261108190000_cron_job_run_details_retention.sql` |
-| `guard_contact_relation_write` | Contact relation write forbidden | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
-| `guard_contact_relation_write` | Contact relation write forbidden | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `claim_behavioral_profile_retry` | Reanálise exclusiva de administrador autenticado | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 | `claim_behavioral_profile_retry` | Contato não encontrado | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 | `claim_behavioral_profile_retry` | Proprietário da reserva divergente | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
@@ -1388,7 +1386,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_custom_field_value` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `transfer_portfolio` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `update_campaign_metrics` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +193 linhas — lista completa em `context.json` | | |
+| `update_import_progress` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `update_product_stock` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| … +214 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1907,14 +1907,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `already_complete` | escreve | `supabase/functions/enrich-contacts/index.ts` |
 | `status` | `answered` | compara, escreve | `src/components/csat/CSATPanel.tsx`<br>`src/hooks/useCSATSurveys.ts`<br>`src/hooks/useNpsSurveys.ts`<br>`src/pages/NPS.tsx`<br>`src/pages/PublicSurvey.tsx` |
 | `status` | `approved` | compara, escreve, filtra | `src/components/comissoes/ComissoesGestaoTable.tsx`<br>`src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useRapportSources.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
+| `status` | `aprovada` | compara | `src/components/revisao/CasoRevisaoCartao.tsx` |
 | `status` | `archived` | compara | `src/components/sequences/SequenceCard.tsx` |
 | `status` | `arquivado` | compara, escreve | `supabase/functions/mcp-server/index.ts`<br>`supabase/functions/mcp-server/index_test.ts` |
 | `status` | `ativo` | compara, filtra | `src/components/company-detail/CompanyProfileCard.tsx`<br>`supabase/functions/coop004-pacs-report/index.ts` |
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
-| … +289 linhas — lista completa em `context.json` | | | |
+| … +290 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2113,6 +2113,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EvidenceSource | whatsapp \| call \| interaction | `src/hooks/useEvidenceForLabel.ts` |
 | FavoriteEntityType | company \| contact | `src/hooks/useFavoriteEntities.ts` |
 | Ficha360Sort | recente \| relevante | `src/hooks/useFicha360Sort.ts` |
+| CHAVE_FILA_REVISAO | 'fila-revisao' | `src/hooks/useFilaRevisao.ts` |
 | FollowUpDecision | approved \| rejected | `src/hooks/useFollowUpApprovals.ts` |
 | ForecastCategory | commit \| best_case \| pipeline \| omitted | `src/hooks/useForecasting.ts` |
 | GlobalDensity | comfortable \| compact | `src/hooks/useGlobalDensity.ts` |
@@ -2219,8 +2220,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SentimentTone | positivo \| neutro \| negativo \| misto | `src/lib/scriptGenerator.ts` |
 | SearchScope | all \| contacts \| companies \| interactions | `src/lib/searchPrefixes.ts` |
 | SecretHealthStatus | healthy \| warning \| critical | `src/lib/secretRotation.ts` |
-| SocialScrapePlatform | linkedin \| twitter \| instagram | `src/lib/socialPlatform.ts` |
-| … +123 linhas — lista completa em `context.json` | | |
+| … +124 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2554,6 +2554,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **trechoScriptSchema** (`src/hooks/useInteligenciaRelacionamento.ts`, z.object):
   ```ts
   { script_name: z.string().nullable(), section_name: z.string().nullable(), section_order: z.number().nullable(), adapted_content: z.string().nullable(), delivery_tips: z.array(z.string()).nullable(), estimated_duration: z.number().nullable(), }
+  ```
+- **RespostaSchema** (`src/hooks/useJuntarPendente.ts`, z.object):
+  ```ts
+  { fusao_id: z.string(), nao_movidos: z.number().optional(), leads_entregues: z.number().optional(), vendedor: z.string().nullish(), leads_na_fila: z.number().optional(), nao_devolvidos: z.array(z.object({ tabela: z.string() }).passthrough()).optional(), }
   ```
 - **rows** (`src/hooks/useMarketingInsights.ts`, z.array):
   ```ts
@@ -5576,6 +5580,7 @@ _nenhum item encontrado_
 | `STALE` | `5` | `src/hooks/useIntent.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useInteractions.ts` |
 | `DEFAULT_PER_PAGE` | `25` | `src/hooks/useInteractionsAdvancedFilter.ts` |
+| `CHAVE` | `'juncoes-de-pendente'` | `src/hooks/useJuntarPendente.ts` |
 | `STALE` | `5` | `src/hooks/useLeadScoring.ts` |
 | `TAMANHO_PAGINA` | `25` | `src/hooks/useLeads.ts` |
 | `CHAVE_LEADS` | `'leads-lista'` | `src/hooks/useLeads.ts` |
@@ -5607,6 +5612,7 @@ _nenhum item encontrado_
 | `INFINITE_SCROLL_CLEAR_EVENT` | `'infinite-scroll-clear'` | `src/hooks/useReportInfiniteScrollProgress.ts` |
 | `CINCO_MIN` | `5` | `src/hooks/useReportWidgets.ts` |
 | `CHAVE` | `'resumo-operacional'` | `src/hooks/useResumoOperacional.ts` |
+| `TIPO_LEAD` | `'lead_bitrix_vinculo'` | `src/hooks/useRevisaoLead.ts` |
 | `MOTIVO_PADRAO` | `'RODIZIO_MANUAL'` | `src/hooks/useRodizioAcoes.ts` |
 | `MAX` | `20` | `src/hooks/useSavedAskViews.ts` |
 | `STALE` | `60` | `src/hooks/useScoreAutomations.ts` |
@@ -5660,9 +5666,7 @@ _nenhum item encontrado_
 | `UX_SIGNAL_LEVEL` | `"ux_signal"` | `src/lib/uxSignals.ts` |
 | `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
 | `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
-| `DEFAULT_EXCERPT_PRESET` | `"medium"` | `src/lib/insights/excerptWindow.ts` |
-| `MAX_TOTAL_CAP` | `5` | `src/lib/insights/pickTopPassages.ts` |
-| … +163 linhas — lista completa em `context.json` | | |
+| … +165 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6144,6 +6148,8 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useIncomingWebhooks.ts` |
 | 50 | `src/hooks/useIncomingWebhooks.ts` |
 | 500 | `src/hooks/useIntent.ts` |
+| 1 | `src/hooks/useJuntarPendente.ts` |
+| 5 | `src/hooks/useJuntarPendente.ts` |
 | 200 | `src/hooks/useKnowledgeBase.ts` |
 | 50 | `src/hooks/useKnownDevices.ts` |
 | 100 | `src/hooks/useLandingPages.ts` |
@@ -6272,9 +6278,7 @@ _nenhum item encontrado_
 | 1 | `src/hooks/commercial/useSocialSync.ts` |
 | 100 | `src/hooks/commercial/useSocialSync.ts` |
 | 1000 | `src/lib/admin-audit-trail.ts` |
-| 400 | `src/lib/admin-audit-trail.ts` |
-| 500 | `src/lib/contactBehaviorAudit.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +84 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6580,7 +6584,7 @@ _nenhum item encontrado_
 | Não foi possível registrar | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
 | Não foi possível salvar o desfecho | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
 | Diga qual é o interesse. | `src/components/contact-detail/relacionamento/InteressesEmComumCard.tsx` |
-| … +1157 linhas — lista completa em `context.json` | |
+| … +1162 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6632,8 +6636,9 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
+| `admin` | `supabase/migrations/20270101170000_juntar_cadastro_pendente.sql` |
 
-## K. Testes como especificação (5748 testes em 536 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5761 testes em 538 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6898,6 +6903,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/fuzzyDedup.test.ts` | 7 | similarPairs · acha exatamente os pares da comparação todos contra todos (%s) · detectDuplicates · encontra nome e email parecidos sem nenhum identificador em comum … |
 | `src/lib/__tests__/uxSignals.test.ts` | 7 | uxSignals · resume a busca sem expor o termo digitado · reconhece prefixo de escopo conhecido · prefere data-testid e id para identificar o elemento clicado … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
+| `src/pages/cadastro/__tests__/JuntarPendente.test.tsx` | 7 | juntar cadastro pendente · só procura quando o gestor pede, junta com o parecido e oferece desfazer · pedido de saída: vale por padrão, e dizer que não é da pessoa exige o motivo · sem parecido, deixa buscar outra pessoa … |
 | `src/types/__tests__/relacionamento.test.ts` | 7 | Perfil DISC derivado do placar · para %o devolve primário %s, secundário %s e combinado %s · resolve empate total na ordem D, I, S, C, sem depender da ordem do objeto · só devolve letras que o CHECK de produção aceita … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/atividades/__tests__/TrilhaAtividadesCard.test.tsx` | 6 | TrilhaAtividadesCard · mostra o que foi registrado, com autor e rótulo em português · mostra estado vazio quando nada foi registrado · mostra o erro e o botão de tentar de novo … |
@@ -6913,6 +6919,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileSidebarDrawer.test.tsx` | 6 | gaveta de menu no celular · mostra as telas que antes só abriam pelo Ctrl+K · mostra as 4 seções do menu do desktop · esconde o item com papel exigido de quem não tem o papel … |
 | `src/components/layout/__tests__/navegacao.cobertura.test.ts` | 6 | cobertura de navegação · lê as rotas protegidas de AppRoutes.tsx · toda rota protegida tem entrada de navegação ou motivo declarado · não aponta para rota que não existe … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
+| `src/components/revisao/__tests__/EscolherCadastro.test.tsx` | 6 | caso de lead na fila de revisão · sem proposta não oferece aprovar às cegas: a pessoa escolhe, com volta · erro na busca não vira  · com proposta, aprova ou escolhe outro, e avisa quando parece divulgação … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
 | `src/components/team/__tests__/TeamDashboardPanel.test.tsx` | 6 | painel de performance do time · gestor vê a equipe vinda dos perfis, com totais além de uma página · admin que também é gestor não lista conta sem papel e sem atividade · admin sem papel de gestor recebe a explicação, sem números que a RLS zeraria … |
 | `src/domain/__tests__/carteiraAdminSchema.test.ts` | 6 | carteira-admin: contrato das ações administrativas · transferir_carteira exige vendedores diferentes · transferir_carteira inteira só com confirmação · rejeita ação desconhecida e nome curto … |
@@ -6935,9 +6942,7 @@ _nenhum item encontrado_
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
 | `src/lib/rodizioRpc.test.ts` | 6 | callRodizioRpc valida a assinatura antes de chegar ao banco · aceita os argumentos reais de cada RPC usada pelas telas · recusa argumento em RPC que nao recebe parametro · recusa modo inexistente sem chamar o banco … |
-| `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
-| `src/lib/__tests__/rpcChurn.test.ts` | 6 | parseChurnWindow · aceita janelas válidas · cai no default para valores inválidos, nulos ou maliciosos · churnToCsv … |
-| … +236 linhas — lista completa em `context.json` | | |
+| … +238 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

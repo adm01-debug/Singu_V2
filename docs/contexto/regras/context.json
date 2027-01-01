@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
+  "sha": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2027-01-01 11:10 UTC",
-  "files_total": 5334,
-  "code_files": 4774,
-  "code_lines": 677254
+  "generated_at": "2027-01-01 12:47 UTC",
+  "files_total": 5350,
+  "code_files": 4790,
+  "code_lines": 679445
  },
  "version": "1.3.2",
- "facts_hash": "1d0ee6d79b70fee3",
+ "facts_hash": "8ba0ce0f045e7efa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1591,
-   ".tsx": 1558,
-   ".ts": 1396,
+   ".sql": 1601,
+   ".tsx": 1562,
+   ".ts": 1398,
    ".mjs": 131,
    ".py": 83,
    ".js": 18,
@@ -58503,7 +58503,259 @@
      "CONSTRAINT contato_nao_contatar_pedido_unico UNIQUE (origem, referencia)"
     ],
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql",
-    "comment": "Pedidos para não receber contato comercial, com data e origem. Só \"valendo\" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.",
+    "comment": "Pedidos para não receber contato comercial, com data e origem. \"valendo\" e \"a_confirmar\" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga.",
+    "origin": "migration"
+   },
+   "contato_fusoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "contato_arquivado_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "contato_fica_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "nome_arquivado",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "nome_fica",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL CONSTRAINT contato_fusoes_motivo CHECK (length(btrim(motivo)) >= 3)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "feita_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "feita_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "movidos",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "nao_movidos",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "principais_desmarcados",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "tarefas_fechadas",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "leads_antes",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "saida_vale",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "saida_motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "saida_antes",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "desfeita_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "desfeita_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+     },
+     {
+      "name": "empresa_do_certo",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT contato_fusoes_diferentes CHECK (contato_arquivado_id <> contato_fica_id)",
+     "CONSTRAINT contato_fusoes_saida_negada_com_motivo CHECK (saida_vale IS NOT FALSE OR length(btrim(coalesce(saida_motivo, ''))) >= 3)"
+    ],
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "comment": "Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve.",
+    "origin": "migration"
+   },
+   "lead_vinculo_revisao": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "caso_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "acao",
+      "type": "text NOT NULL CONSTRAINT lead_vinculo_revisao_acao CHECK (acao IN ('ligou', 'nenhum'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "lead_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "campo",
+      "type": "text CONSTRAINT lead_vinculo_revisao_campo CHECK (campo IN ('contact_id', 'company_id'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "valor_anterior",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "valor_novo",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "contato_criado",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "como_nasceu",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "feito_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "feito_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "desfeito_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     },
+     {
+      "name": "desfeito_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT lead_vinculo_revisao_coerente CHECK ( (acao = 'ligou' AND lead_id IS NOT NULL AND campo IS NOT NULL AND valor_novo IS NOT NULL) OR (acao = 'nenhum' AND valor_novo IS NULL AND length(btrim(coalesce(motivo, ''))) >= 3))"
+    ],
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "comment": "O que cada caso de lead da fila de revisão gravou: campo, valor de antes e de depois, quem e quando; ou \"nenhum destes\", com o motivo. Só o banco escreve.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -76245,6 +76497,26 @@
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
    },
    {
+    "name": "contato_fusoes_leitura",
+    "table": "contato_fusoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_leads_cuida_da_fila())",
+    "check": "",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "name": "lead_vinculo_revisao_leitura",
+    "table": "lead_vinculo_revisao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -79930,6 +80202,33 @@
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
    },
    {
+    "name": "trg_contato_fusao_empresa",
+    "when": "BEFORE INSERT",
+    "table": "contato_fusoes",
+    "function": "fn_contato_fusao_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "name": "trg_contato_fusao_empresa_volta",
+    "when": "BEFORE UPDATE OF DESFEITA_EM",
+    "table": "contato_fusoes",
+    "function": "fn_contato_fusao_empresa",
+    "condition": "OLD.desfeita_em IS NULL AND NEW.desfeita_em IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "name": "trg_fila_revisao_ligar_lead",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "fila_revisao",
+    "function": "fn_fila_revisao_ligar_lead",
+    "condition": "OLD.status = 'pendente' AND NEW.status = 'aprovada' AND NEW.tipo = 'lead_bitrix_vinculo'",
+    "each": "row",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -81653,6 +81952,72 @@
     "tables": [
      "evento_inbox",
      "evento_inbox_erros"
+    ]
+   },
+   "guard_contact_relation_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE parent_ids uuid[] := ARRAY[]::uuid[]; parent_id uuid; owner_id uuid; archived_at timestamptz; actor_id uuid := auth.uid(); juntando uuid[] := string_to_array(nullif(current_setting('singu.juntando_contatos', true), ''), ',')::uuid[]; trusted_service boolean := current_setting('role', true) = 'service_role' OR (current_setting('role', true) = 'none' AND session_user IN ('postgres', 'supabase_admin')); admin_aal2 boolean; BEGIN IF TG_OP <> 'INSERT' THEN parent_ids := array_append(parent_ids, OLD.contact_id); END IF; IF TG_OP <> 'DELETE' THEN parent_ids := array_append(parent_ids, NEW.contact_id); END IF; IF NOT trusted_service AND actor_id IS NULL THEN RAISE EXCEPTION 'Contact relation …",
+    "raises": [
+     "Contact relation write forbidden",
+     "Contact relation write forbidden"
+    ],
+    "tables": [
+     "actor_id",
+     "contacts",
+     "owner_id",
+     "unnest"
+    ]
+   },
+   "revisao_fila_listar": {
+    "args": "p_tipo text DEFAULT NULL, p_status text DEFAULT 'pendente', p_limite integer DEFAULT 100, p_offset integer DEFAULT 0",
+    "returns": "TABLE (\n  id uuid,\n  tipo text,\n  chave_origem text,\n  origem text,\n  payload jsonb,\n  status text,\n  decidido_por uuid,\n  decidido_em timestamptz,\n  motivo text,\n  created_at timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT f.id, f.tipo, f.chave_origem, f.origem, f.payload, f.status, f.decidido_por, f.decidido_em, f.motivo, f.created_at FROM public.fila_revisao f WHERE (p_tipo IS NULL OR f.tipo = p_tipo) AND (p_status IS NULL OR f.status = p_status) ORDER BY (f.status = 'pendente') DESC, (f.status = 'pendente' AND EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = f.id AND v.acao = 'nenhum')), f.created_at ASC, f.id LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500) OFFSET GREATEST(COALESCE(p_offset, 0), 0);",
+    "raises": [],
+    "tables": [
+     "fila_revisao",
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fila_revisao_guarda": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP IN ('DELETE', 'TRUNCATE') THEN RAISE EXCEPTION 'Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).' USING ERRCODE = 'insufficient_privilege'; END IF; IF OLD.status <> 'pendente' AND NOT (OLD.status = 'aprovada' AND NEW.status = 'pendente' AND OLD.tipo = 'lead_bitrix_vinculo' AND EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = OLD.id AND v.acao = 'ligou' AND v.desfeito_em = now())) THEN RAISE EXCEPTION 'Caso % já foi decidido (%); a decisão é definitiva.', OLD.id, OLD.status USING ERRCODE = 'insufficient_privilege'; END IF; IF NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.chave_origem IS DISTINCT FROM OLD.chave_origem OR NEW.origem IS DISTINCT …",
+    "raises": [
+     "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
+     "Caso % já foi decidido (%); a decisão é definitiva.",
+     "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram."
+    ],
+    "tables": [
+     "OLD",
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fn_contato_nao_contatar": {
+    "args": "p_contact_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.contato_nao_contatar n WHERE n.situacao IN ('valendo', 'a_confirmar') AND n.contact_id IN ( SELECT p_contact_id UNION ALL SELECT o.contact_id FROM public.contact_phones m JOIN public.contact_phones o ON public.whatsapp_phone_key(o.numero_normalizado::text) = public.whatsapp_phone_key(m.numero_normalizado::text) WHERE m.contact_id = p_contact_id UNION ALL SELECT o.contact_id FROM public.contact_emails m JOIN public.contact_emails o ON lower(o.email::text) = lower(m.email::text) WHERE m.contact_id = p_contact_id))",
+    "raises": [],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contato_nao_contatar"
     ]
    },
    "trg_normalizar_telefone_contact": {
@@ -87627,25 +87992,6 @@
      "lead_score_threshold_automations",
      "lead_score_threshold_log",
      "sequence_enrollments"
-    ]
-   },
-   "guard_contact_relation_write": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE parent_ids uuid[] := ARRAY[]::uuid[]; parent_id uuid; owner_id uuid; archived_at timestamptz; actor_id uuid := auth.uid(); trusted_service boolean := current_setting('role', true) = 'service_role' OR (current_setting('role', true) = 'none' AND session_user IN ('postgres', 'supabase_admin')); admin_aal2 boolean; BEGIN IF TG_OP <> 'INSERT' THEN parent_ids := array_append(parent_ids, OLD.contact_id); END IF; IF TG_OP <> 'DELETE' THEN parent_ids := array_append(parent_ids, NEW.contact_id); END IF; IF NOT trusted_service AND actor_id IS NULL THEN RAISE EXCEPTION 'Contact relation write forbidden' USING ERRCODE = '42501'; END IF; admin_aal2 := coalesce(auth.jwt() ->> 'aal' = 'aal2' AND pub …",
-    "raises": [
-     "Contact relation write forbidden",
-     "Contact relation write forbidden"
-    ],
-    "tables": [
-     "actor_id",
-     "contacts",
-     "owner_id",
-     "unnest"
     ]
    },
    "cleanup_cron_job_run_details": {
@@ -104738,36 +105084,6 @@
      "minhas"
     ]
    },
-   "fila_revisao_guarda": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF TG_OP IN ('DELETE', 'TRUNCATE') THEN RAISE EXCEPTION 'Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).' USING ERRCODE = 'insufficient_privilege'; END IF; IF OLD.status <> 'pendente' THEN RAISE EXCEPTION 'Caso % já foi decidido (%); a decisão é definitiva.', OLD.id, OLD.status USING ERRCODE = 'insufficient_privilege'; END IF; IF NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.chave_origem IS DISTINCT FROM OLD.chave_origem OR NEW.origem IS DISTINCT FROM OLD.origem OR NEW.payload IS DISTINCT FROM OLD.payload OR NEW.created_at IS DISTINCT FROM OLD.created_at OR NEW.id IS DISTINCT FROM OLD.id THEN RAISE EXCEPTION 'Na fila de revisão só a decisão muda; tipo, chave, origem e p …",
-    "raises": [
-     "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
-     "Caso % já foi decidido (%); a decisão é definitiva.",
-     "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram."
-    ],
-    "tables": [
-     "OLD"
-    ]
-   },
-   "revisao_fila_listar": {
-    "args": "p_tipo text DEFAULT NULL, p_status text DEFAULT 'pendente', p_limite integer DEFAULT 100, p_offset integer DEFAULT 0",
-    "returns": "TABLE (\n  id uuid,\n  tipo text,\n  chave_origem text,\n  origem text,\n  payload jsonb,\n  status text,\n  decidido_por uuid,\n  decidido_em timestamptz,\n  motivo text,\n  created_at timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT f.id, f.tipo, f.chave_origem, f.origem, f.payload, f.status, f.decidido_por, f.decidido_em, f.motivo, f.created_at FROM public.fila_revisao f WHERE (p_tipo IS NULL OR f.tipo = p_tipo) AND (p_status IS NULL OR f.status = p_status) ORDER BY (f.status = 'pendente') DESC, f.created_at ASC, f.id LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500) OFFSET GREATEST(COALESCE(p_offset, 0), 0);",
-    "raises": [],
-    "tables": [
-     "fila_revisao"
-    ]
-   },
    "revisao_fila_contagem": {
     "args": "",
     "returns": "TABLE (tipo text, pendentes bigint, aprovadas bigint, recusadas bigint)",
@@ -105050,19 +105366,6 @@
     "body": "BEGIN NEW.decidido_por := auth.uid(); NEW.decidido_em := now(); RETURN NEW; END;",
     "raises": [],
     "tables": []
-   },
-   "fn_contato_nao_contatar": {
-    "args": "p_contact_id uuid",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20261231220000_entrada_de_leads.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT EXISTS (SELECT 1 FROM public.contato_nao_contatar n WHERE n.contact_id = p_contact_id AND n.situacao = 'valendo')",
-    "raises": [],
-    "tables": [
-     "contato_nao_contatar"
-    ]
    },
    "fn_prazo_horas_uteis": {
     "args": "p_inicio timestamptz, p_horas numeric",
@@ -105385,6 +105688,303 @@
      "OF",
      "lead_entradas",
      "leads"
+    ]
+   },
+   "fn_contato_referencias": {
+    "args": "",
+    "returns": "TABLE (tabela text, coluna text, tipo text, filtro text, chave text)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT c.relname::text, a.attname::text, a.atttypid::regtype::text, CASE WHEN a.attname = 'entity_id' THEN 'entity_type::text IN (''contact'', ''contacts'')' WHEN c.relname = 'entity_relationships' AND a.attname = 'from_id' THEN 'from_type = ''contact''' WHEN c.relname = 'entity_relationships' AND a.attname = 'to_id' THEN 'to_type = ''contact''' ELSE 'true' END, CASE WHEN EXISTS (SELECT 1 FROM pg_attribute i WHERE i.attrelid = c.oid AND i.attname = 'id' AND NOT i.attisdropped) THEN 'id' ELSE (SELECT pk.attname::text FROM pg_index x JOIN pg_attribute pk ON pk.attrelid = c.oid AND pk.attnum = x.indkey[0] WHERE x.indrelid = c.oid AND x.indisprimary AND x.indnkeyatts = 1) END FROM pg_class c JOI …",
+    "raises": [],
+    "tables": [
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_index"
+    ]
+   },
+   "contato_pendente_parecidos": {
+    "args": "p_contact_id uuid",
+    "returns": "TABLE (contact_id uuid, nome text, empresa text, vendedor text, por text[])",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.fn_lead_exigir_gestor(); RETURN QUERY WITH p AS ( SELECT c.id, public.fn_nome_chave(concat_ws(' ', c.first_name, c.last_name)) AS chave, c.last_name FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (coalesce(c.tags, '{}')) ), achados AS ( SELECT x.contato AS id, 'e-mail'::text AS motivo FROM p JOIN public.contact_emails m ON m.contact_id = p.id CROSS JOIN LATERAL public.fn_lead_candidatos(lower(m.email::text), NULL, false) x UNION SELECT x.contato, 'telefone' FROM p JOIN public.contact_phones t ON t.contact_id = p.id CROSS JOIN LATERAL public.fn_lead_candidatos(NULL, regexp_replace(t.numero_normalizado, '^55(\\d{10,11 …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "achados",
+     "companies",
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "customers",
+     "p",
+     "users"
+    ]
+   },
+   "contato_juntar_pendente": {
+    "args": "p_pendente uuid, p_certo uuid, p_motivo text DEFAULT 'mesma pessoa', p_saida_vale boolean DEFAULT true, p_saida_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pend public.contacts; v_certo public.contacts; v_movidos jsonb := '[]'::jsonb; v_parados jsonb := '[]'::jsonb; v_desmarcados jsonb; v_tarefas jsonb; v_ids text[]; v_id text; v_set text; v_tem boolean; v_fusao uuid := gen_random_uuid(); v_entregues integer := 0; v_dono record; v_leads jsonb; v_saida jsonb; r record; BEGIN PERFORM public.fn_lead_exigir_gestor(); IF p_pendente IS NULL OR p_certo IS NULL OR p_pendente = p_certo OR length(btrim(coalesce(p_motivo, ''))) < 3 THEN RAISE EXCEPTION 'Escolha o cadastro certo e diga o motivo' USING ERRCODE = '22023'; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); PERFORM 1 FROM public.contacts WHERE id IN (p_pend …",
+    "raises": [
+     "Escolha o cadastro certo e diga o motivo",
+     "Os dois cadastros precisam existir e estar ativos",
+     "Este cadastro já foi conferido: só cadastro pendente se junta por aqui",
+     "O cadastro escolhido também está pendente: confira um deles antes",
+     "Diga por que o pedido de não receber contato não é desta pessoa"
+    ],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "contato_fusoes",
+     "contato_nao_contatar",
+     "fn_contato_referencias",
+     "fn_lead_vendedor",
+     "jsonb_array_elements",
+     "lead_entradas",
+     "lead_vendedores",
+     "leads",
+     "m",
+     "public",
+     "t",
+     "tasks",
+     "v_certo",
+     "v_desmarcados",
+     "v_dono",
+     "v_ids",
+     "v_leads",
+     "v_pend",
+     "v_saida",
+     "v_tarefas",
+     "v_tem"
+    ]
+   },
+   "contato_fusao_desfazer": {
+    "args": "p_fusao_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE f public.contato_fusoes; m jsonb; v_n integer; v_faltam jsonb := '[]'::jsonb; v_empresa uuid; v_fila integer := 0; BEGIN PERFORM public.fn_lead_exigir_gestor(); PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO f FROM public.contato_fusoes WHERE id = p_fusao_id AND desfeita_em IS NULL FOR UPDATE; IF f.id IS NULL THEN RAISE EXCEPTION 'Junção não encontrada ou já desfeita' USING ERRCODE = '55000'; END IF; PERFORM 1 FROM public.contacts WHERE id IN (f.contato_arquivado_id, f.contato_fica_id) ORDER BY id FOR UPDATE; IF EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = f.contato_fica_id AND c.deleted_at IS NOT NULL) THEN RAISE EXCEPTION 'O contato que …",
+    "raises": [
+     "Junção não encontrada ou já desfeita",
+     "O contato que ficou foi arquivado ou juntado a outro depois. Restaure-o antes de desfazer"
+    ],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "contato_fusoes",
+     "contato_nao_contatar",
+     "crm_consent_audit_logs",
+     "f",
+     "jsonb_array_elements",
+     "jsonb_populate_record",
+     "lead_entradas",
+     "leads",
+     "public",
+     "tasks",
+     "v_empresa"
+    ]
+   },
+   "fn_contato_fusao_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'INSERT' THEN NEW.empresa_do_certo := (SELECT c.company_id FROM public.contacts c WHERE c.id = NEW.contato_fica_id); ELSE UPDATE public.leads l SET company_id = (x->>'company_id')::uuid FROM jsonb_array_elements(NEW.leads_antes) x WHERE l.id = (x->>'id')::uuid AND l.contact_id = NEW.contato_arquivado_id AND l.company_id = NEW.empresa_do_certo AND l.company_id IS DISTINCT FROM (x->>'company_id')::uuid; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "jsonb_array_elements",
+     "leads"
+    ]
+   },
+   "fn_lead_do_caso": {
+    "args": "p_caso_id uuid",
+    "returns": "TABLE (lead_id uuid, campo text, emails text[], telefones text[], acao text)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT l.id, CASE WHEN 'contato' IN (split_part(f.chave_origem, ':', 3), split_part(f.payload->>'motivo_revisao', '_', 1)) THEN 'contact_id' ELSE 'company_id' END, ARRAY(SELECT DISTINCT e FROM regexp_split_to_table(lower(concat_ws(' ', f.payload->'prova'->>'Emails', l.contato_email)), '[\\s,;|]+') e WHERE e ~ '^[^@]+@[^@]+\\.[a-z]+$'), ARRAY(SELECT DISTINCT regexp_replace(regexp_replace(t, '\\D', '', 'g'), '^55(\\d{10,11})$', '\\1') FROM regexp_split_to_table(concat_ws('|', replace(f.payload->'prova'->>'Telefones', ' ', '|'), l.contato_telefone), '[,;|]+') t WHERE length(regexp_replace(t, '\\D', '', 'g')) >= 10), lower(f.payload->'proposta'->>'Acao') FROM public.fila_revisao f JOIN public.leads l …",
+    "raises": [],
+    "tables": [
+     "fila_revisao",
+     "leads",
+     "regexp_split_to_table"
+    ]
+   },
+   "revisao_lead_candidatos": {
+    "args": "p_caso_id uuid",
+    "returns": "TABLE (id uuid, nome text, detalhe text, vendedor text, por text[], total integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c record; v_empresa text; v_contato uuid; v_dominios text[]; BEGIN IF NOT public.fn_pode_ver_reprovadas_ic() THEN RAISE EXCEPTION 'Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão' USING ERRCODE = '42501'; END IF; SELECT * INTO c FROM public.fn_lead_do_caso(p_caso_id); IF c.lead_id IS NULL THEN RETURN; END IF; SELECT immutable_unaccent(lower(nullif(btrim(l.empresa_nome), ''))), l.contact_id INTO v_empresa, v_contato FROM public.leads l WHERE l.id = c.lead_id; IF c.campo = 'contact_id' THEN RETURN QUERY WITH achados AS ( SELECT x.contato AS quem, 'e-mail'::text AS motivo FROM unnest(c.emails) e CROSS JOIN LATERAL public.fn_lead_candidatos(e, NULL, false) x U …",
+    "raises": [
+     "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão"
+    ],
+    "tables": [
+     "LATERAL",
+     "achados",
+     "c",
+     "companies",
+     "company_addresses",
+     "company_emails",
+     "company_phones",
+     "contacts",
+     "customers",
+     "fn_lead_do_caso",
+     "leads",
+     "numeros",
+     "unnest",
+     "users",
+     "v_empresa"
+    ]
+   },
+   "fn_contato_retrato": {
+    "args": "p_contact_id uuid, p_lead_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE r record; n bigint; v_usos jsonb := '{}'; BEGIN FOR r IN SELECT x.tabela, x.coluna, x.tipo, x.filtro FROM public.fn_contato_referencias() x WHERE (x.tabela, x.coluna) <> ('leads', 'contact_id') UNION ALL SELECT 'user_contacts_link', 'contact_id', 'uuid', 'true' LOOP EXECUTE format('SELECT count(*) FROM public.%I WHERE %I = $1::text::%s AND %s', r.tabela, r.coluna, r.tipo, r.filtro) INTO n USING p_contact_id; IF n > 0 THEN v_usos := v_usos || jsonb_build_object(r.tabela || '.' || r.coluna, n); END IF; END LOOP; RETURN jsonb_build_object('usos', v_usos, 'cadastro', (SELECT md5((to_jsonb(p) - 'updated_at')::text) FROM public.contacts p WHERE p.id = p_contact_id), 'lead', (SELECT jsonb_b …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "fn_contato_referencias",
+     "leads",
+     "n",
+     "public"
+    ]
+   },
+   "fn_lead_vinculo_aplicar": {
+    "args": "p_caso_id uuid, p_escolha uuid, p_motivo text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c record; l public.leads; v_antes uuid; v_novo uuid := p_escolha; v_criado boolean := false; v_achados uuid[]; v_nome text; BEGIN SELECT * INTO c FROM public.fn_lead_do_caso(p_caso_id); IF c.lead_id IS NULL THEN RAISE EXCEPTION 'O lead deste caso não existe mais' USING ERRCODE = '55000'; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO l FROM public.leads WHERE id = c.lead_id FOR UPDATE; v_antes := CASE c.campo WHEN 'contact_id' THEN l.contact_id ELSE l.company_id END; IF v_novo IS NULL THEN IF c.acao IS DISTINCT FROM 'criar contato' AND c.acao IS DISTINCT FROM 'ligar contato' THEN RAISE EXCEPTION 'Este caso não traz proposta: escolha qual c …",
+    "raises": [
+     "O lead deste caso não existe mais",
+     "Este caso não traz proposta: escolha qual cadastro é o certo",
+     "Já existe mais de um contato com este e-mail: escolha qual é",
+     "O lead não tem nome e e-mail para criar o contato",
+     "Este lead já foi ligado a outro cadastro depois que o caso entrou na fila: escolha qual vale",
+     "O cadastro escolhido não existe ou foi arquivado"
+    ],
+    "tables": [
+     "LATERAL",
+     "c",
+     "companies",
+     "contact_emails",
+     "contacts",
+     "fila_revisao",
+     "fn_lead_do_caso",
+     "l",
+     "lead_vinculo_revisao",
+     "leads",
+     "profiles",
+     "unnest",
+     "v_novo"
+    ]
+   },
+   "fn_fila_revisao_ligar_lead": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = NEW.id AND v.acao = 'ligou' AND v.desfeito_em IS NULL) THEN PERFORM public.fn_lead_vinculo_aplicar(NEW.id, NULL, NEW.motivo); END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fn_revisao_lead_abrir": {
+    "args": "p_caso_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NOT public.fn_pode_ver_reprovadas_ic() THEN RAISE EXCEPTION 'Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão' USING ERRCODE = '42501'; END IF; SELECT f.status INTO v_status FROM public.fila_revisao f WHERE f.id = p_caso_id AND f.tipo = 'lead_bitrix_vinculo' FOR UPDATE; IF v_status IS NULL THEN RAISE EXCEPTION 'Caso não encontrado' USING ERRCODE = '22023'; END IF; RETURN v_status; END;",
+    "raises": [
+     "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+     "Caso não encontrado"
+    ],
+    "tables": [
+     "fila_revisao",
+     "v_status"
+    ]
+   },
+   "revisao_lead_vincular": {
+    "args": "p_caso_id uuid, p_escolha uuid, p_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF public.fn_revisao_lead_abrir(p_caso_id) <> 'pendente' THEN RAISE EXCEPTION 'Este caso já foi decidido' USING ERRCODE = '55000'; END IF; IF p_escolha IS NULL THEN RAISE EXCEPTION 'Escolha qual cadastro é o certo' USING ERRCODE = '22023'; END IF; PERFORM public.fn_lead_vinculo_aplicar(p_caso_id, p_escolha, p_motivo); UPDATE public.fila_revisao SET status = 'aprovada', decidido_por = auth.uid(), decidido_em = now(), motivo = nullif(btrim(coalesce(p_motivo, '')), '') WHERE id = p_caso_id; RETURN jsonb_build_object('status', 'success'); END;",
+    "raises": [
+     "Este caso já foi decidido",
+     "Escolha qual cadastro é o certo"
+    ],
+    "tables": [
+     "fila_revisao"
+    ]
+   },
+   "revisao_lead_nenhum": {
+    "args": "p_caso_id uuid, p_motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF public.fn_revisao_lead_abrir(p_caso_id) <> 'pendente' THEN RAISE EXCEPTION 'Este caso já foi decidido' USING ERRCODE = '55000'; END IF; IF length(btrim(coalesce(p_motivo, ''))) NOT BETWEEN 3 AND 1000 THEN RAISE EXCEPTION 'Diga por que nenhum destes serve' USING ERRCODE = '22023'; END IF; INSERT INTO public.lead_vinculo_revisao (caso_id, acao, motivo, feito_por) VALUES (p_caso_id, 'nenhum', btrim(p_motivo), auth.uid()); RETURN jsonb_build_object('status', 'success'); END;",
+    "raises": [
+     "Este caso já foi decidido",
+     "Diga por que nenhum destes serve"
+    ],
+    "tables": [
+     "lead_vinculo_revisao"
+    ]
+   },
+   "revisao_lead_desfazer": {
+    "args": "p_caso_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v public.lead_vinculo_revisao; v_linhas integer; v_intocado boolean := false; v_arquivado boolean := false; BEGIN PERFORM public.fn_revisao_lead_abrir(p_caso_id); PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO v FROM public.lead_vinculo_revisao x WHERE x.caso_id = p_caso_id AND x.acao = 'ligou' AND x.desfeito_em IS NULL FOR UPDATE; IF v.id IS NULL THEN RAISE EXCEPTION 'Não há ligação para desfazer neste caso' USING ERRCODE = '55000'; END IF; IF v.contato_criado THEN PERFORM 1 FROM public.contacts p WHERE p.id = v.valor_novo AND p.deleted_at IS NULL FOR UPDATE; v_intocado := FOUND AND public.fn_contato_retrato(v.valor_novo, v.lead_id) = v.como_nasc …",
+    "raises": [
+     "Não há ligação para desfazer neste caso"
+    ],
+    "tables": [
+     "contacts",
+     "fila_revisao",
+     "lead_vinculo_revisao",
+     "leads",
+     "v"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -123050,6 +123650,46 @@
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
    },
    {
+    "name": "uq_contato_fusoes_ativa",
+    "table": "contato_fusoes",
+    "columns": "contato_arquivado_id",
+    "unique": true,
+    "where": "WHERE desfeita_em IS NULL",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "name": "idx_contato_fusoes_recentes",
+    "table": "contato_fusoes",
+    "columns": "feita_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "name": "idx_contact_emails_email_minusculo",
+    "table": "contact_emails",
+    "columns": "lower(email::text",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "name": "uq_lead_vinculo_revisao_ativo",
+    "table": "lead_vinculo_revisao",
+    "columns": "caso_id",
+    "unique": true,
+    "where": "WHERE acao = 'ligou' AND desfeito_em IS NULL",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "name": "idx_lead_vinculo_revisao_caso",
+    "table": "lead_vinculo_revisao",
+    "columns": "caso_id, feito_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -124626,6 +125266,10 @@
    "scripts/migration/verify/wal-level-logical-guard.sql",
    "scripts/migration/verify/wal-sender-timeout-guard.sql",
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
+   "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+   "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
+   "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
+   "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
    "supabase/migration_template.sql",
    "supabase/migrations/20260109144944_1cfd4579-a713-4b94-89fc-38494c14566f.sql",
    "supabase/migrations/20260109144945_baseline_tabelas_fundadoras.sql",
@@ -125978,6 +126622,10 @@
    "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
    "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
    "supabase/migrations/20261231220000_entrada_de_leads.sql",
+   "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+   "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+   "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+   "supabase/migrations/20270101191000_cron_rotinas_que_se_recusavam.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -126558,6 +127206,8 @@
    "empresa_fusoes": "enabled",
    "lead_entradas": "enabled",
    "contato_nao_contatar": "enabled",
+   "contato_fusoes": "enabled",
+   "lead_vinculo_revisao": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -159567,6 +160217,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contato_fusoes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "contato_fusoes",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_contato_fusao_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_contato_fusao_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lead_vinculo_revisao",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lead_vinculo_revisao",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -161904,16 +162602,6 @@
     "src": "supabase/migrations/20261108190000_cron_job_run_details_retention.sql"
    },
    {
-    "function": "guard_contact_relation_write",
-    "msg": "Contact relation write forbidden",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql"
-   },
-   {
-    "function": "guard_contact_relation_write",
-    "msg": "Contact relation write forbidden",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql"
-   },
-   {
     "function": "claim_behavioral_profile_retry",
     "msg": "Reanálise exclusiva de administrador autenticado",
     "src": "supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql"
@@ -163104,21 +163792,6 @@
     "src": "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql"
    },
    {
-    "function": "fila_revisao_guarda",
-    "msg": "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
-    "function": "fila_revisao_guarda",
-    "msg": "Caso % já foi decidido (%); a decisão é definitiva.",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
-    "function": "fila_revisao_guarda",
-    "msg": "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram.",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
     "function": "fn_companies_cnpj_unico",
     "msg": "Este CNPJ já está cadastrado em outra empresa. Pesquise pelo CNPJ ou fale com o gestor.",
     "src": "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql"
@@ -163242,6 +163915,136 @@
     "function": "leads_verificar_prazos",
     "msg": "Operação reservada ao servidor",
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
+   },
+   {
+    "function": "guard_contact_relation_write",
+    "msg": "Contact relation write forbidden",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "guard_contact_relation_write",
+    "msg": "Contact relation write forbidden",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Escolha o cadastro certo e diga o motivo",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Os dois cadastros precisam existir e estar ativos",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Este cadastro já foi conferido: só cadastro pendente se junta por aqui",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "O cadastro escolhido também está pendente: confira um deles antes",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Diga por que o pedido de não receber contato não é desta pessoa",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_fusao_desfazer",
+    "msg": "Junção não encontrada ou já desfeita",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_fusao_desfazer",
+    "msg": "O contato que ficou foi arquivado ou juntado a outro depois. Restaure-o antes de desfazer",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Caso % já foi decidido (%); a decisão é definitiva.",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram.",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_candidatos",
+    "msg": "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O lead deste caso não existe mais",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Este caso não traz proposta: escolha qual cadastro é o certo",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Já existe mais de um contato com este e-mail: escolha qual é",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O lead não tem nome e e-mail para criar o contato",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Este lead já foi ligado a outro cadastro depois que o caso entrou na fila: escolha qual vale",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O cadastro escolhido não existe ou foi arquivado",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_revisao_lead_abrir",
+    "msg": "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_revisao_lead_abrir",
+    "msg": "Caso não encontrado",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_vincular",
+    "msg": "Este caso já foi decidido",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_vincular",
+    "msg": "Escolha qual cadastro é o certo",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_nenhum",
+    "msg": "Este caso já foi decidido",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_nenhum",
+    "msg": "Diga por que nenhum destes serve",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_desfazer",
+    "msg": "Não há ligação para desfazer neste caso",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
    },
    {
     "function": "acesso_pode",
@@ -199165,7 +199968,10 @@
    "table:empresa_fusoes": "Junção de cadastros repetidos: quem ficou, quem foi arquivada, retrato das duas antes, o que mudou de lugar (tabela, coluna, chave, ids), os papéis que a junção abriu na que fica e o que não pôde mudar.",
    "table:lead_entradas": "Lead que entrou pelo barramento (lead.captado): origem, fila do gestor, vendedor, prazo e triagem. Só o banco escreve.",
    "column:users.dp_colaborador_id": "Id da pessoa no Departamento Pessoal V3. Só a carga de lá preenche.",
-   "table:contato_nao_contatar": "Pedidos para não receber contato comercial, com data e origem. Só \"valendo\" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.",
+   "table:contato_nao_contatar": "Pedidos para não receber contato comercial, com data e origem. \"valendo\" e \"a_confirmar\" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga.",
+   "table:contato_fusoes": "Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve.",
+   "column:contato_fusoes.empresa_do_certo": "Empresa do cadastro certo na hora da junção. Preenchida pelo banco.",
+   "table:lead_vinculo_revisao": "O que cada caso de lead da fila de revisão gravou: campo, valor de antes e de depois, quem e quando; ou \"nenhum destes\", com o motivo. Só o banco escreve.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -199875,6 +200681,8 @@
     "component": "Cadastro",
     "tables_transitive": [
      "activities",
+     "contato_fusoes",
+     "contato_nao_contatar",
      "entity_relationships",
      "error_logs"
     ],
@@ -199883,12 +200691,20 @@
      "validate-access"
     ],
     "rpc_transitive": [
+     "contato_fusao_desfazer",
+     "contato_juntar_pendente",
+     "contato_pendente_parecidos",
      "get_companies_without_cnpj",
      "get_orphan_contacts",
      "get_triagem_cadastros",
+     "has_role",
+     "lead_contato",
+     "lead_distribuir",
+     "lead_triar",
+     "lead_vendedores",
      "triagem_confirmar"
     ],
-    "deps_count": 42
+    "deps_count": 46
    },
    {
     "path": "",
@@ -201237,7 +202053,10 @@
     "file": "src/pages/FilaRevisao.tsx",
     "component": "FilaRevisao",
     "tables_transitive": [
+     "activities",
+     "entity_relationships",
      "error_logs",
+     "lead_vinculo_revisao",
      "role_permissions",
      "user_roles"
     ],
@@ -201245,8 +202064,13 @@
      "detect-new-device",
      "validate-access"
     ],
-    "rpc_transitive": [],
-    "deps_count": 28
+    "rpc_transitive": [
+     "revisao_lead_candidatos",
+     "revisao_lead_desfazer",
+     "revisao_lead_nenhum",
+     "revisao_lead_vincular"
+    ],
+    "deps_count": 37
    },
    {
     "path": "",
@@ -208152,7 +208976,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1271,
+  "components_count": 1273,
   "hooks": [
    {
     "name": "useContacts",
@@ -210607,6 +211431,26 @@
     "file": "src/hooks/useIsAdmin.ts"
    },
    {
+    "name": "useParecidosDoPendente",
+    "file": "src/hooks/useJuntarPendente.ts"
+   },
+   {
+    "name": "usePedidoDeSaida",
+    "file": "src/hooks/useJuntarPendente.ts"
+   },
+   {
+    "name": "useJuncoesRecentes",
+    "file": "src/hooks/useJuntarPendente.ts"
+   },
+   {
+    "name": "useDesfazerJuncao",
+    "file": "src/hooks/useJuntarPendente.ts"
+   },
+   {
+    "name": "useJuntarPendente",
+    "file": "src/hooks/useJuntarPendente.ts"
+   },
+   {
     "name": "useKeyboardShortcutsEnhanced",
     "file": "src/hooks/useKeyboardShortcutsEnhanced.ts"
    },
@@ -211689,6 +212533,26 @@
    {
     "name": "useTriggerRevOpsSnapshot",
     "file": "src/hooks/useRevOps.ts"
+   },
+   {
+    "name": "useCandidatosDoCaso",
+    "file": "src/hooks/useRevisaoLead.ts"
+   },
+   {
+    "name": "useHistoricoDoCaso",
+    "file": "src/hooks/useRevisaoLead.ts"
+   },
+   {
+    "name": "useDesfazerCaso",
+    "file": "src/hooks/useRevisaoLead.ts"
+   },
+   {
+    "name": "useEscolherNoCaso",
+    "file": "src/hooks/useRevisaoLead.ts"
+   },
+   {
+    "name": "useNenhumServe",
+    "file": "src/hooks/useRevisaoLead.ts"
    },
    {
     "name": "useRiscoChurn",
@@ -213117,8 +213981,8 @@
   },
   {
    "module": "scripts",
-   "files": 383,
-   "lines": 66907,
+   "files": 387,
+   "lines": 67200,
    "tables": [
     "__proto__",
     "a",
@@ -213438,8 +214302,8 @@
   },
   {
    "module": "src/components",
-   "files": 1271,
-   "lines": 178510,
+   "files": 1273,
+   "lines": 178712,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -213899,8 +214763,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 710,
-   "lines": 91400,
+   "files": 712,
+   "lines": 91586,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -213974,6 +214838,7 @@
     "contact_sensitive_personal_data",
     "contact_social_media",
     "contacts",
+    "contato_fusoes",
     "contato_nao_contatar",
     "conversation_analyses",
     "conversation_topics_catalog",
@@ -214054,6 +214919,7 @@
     "lead_score_threshold_log",
     "lead_score_thresholds",
     "lead_scores",
+    "lead_vinculo_revisao",
     "leads",
     "life_events",
     "lux_intelligence",
@@ -214543,8 +215409,8 @@
   },
   {
    "module": "src/pages",
-   "files": 220,
-   "lines": 39845,
+   "files": 222,
+   "lines": 40038,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -214935,7 +215801,7 @@
   {
    "module": "supabase/functions",
    "files": 289,
-   "lines": 50209,
+   "lines": 50212,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -215245,8 +216111,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1346,
-   "lines": 162049,
+   "files": 1350,
+   "lines": 162988,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -215373,8 +216239,8 @@
   },
   {
    "module": "tests",
-   "files": 128,
-   "lines": 13143,
+   "files": 130,
+   "lines": 13518,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -216585,9 +217451,15 @@
      "scripts/inventario/gerar-repo.test.mjs"
     ]
    },
+   "contato_fusoes": {
+    "select": [
+     "src/hooks/useJuntarPendente.ts"
+    ]
+   },
    "contato_nao_contatar": {
     "select": [
-     "src/hooks/useFilaDeLeads.ts"
+     "src/hooks/useFilaDeLeads.ts",
+     "src/hooks/useJuntarPendente.ts"
     ],
     "update": [
      "src/hooks/useFilaDeLeads.ts"
@@ -217720,6 +218592,11 @@
      "src/hooks/useLeadScoring.ts",
      "supabase/functions/lead-scorer/index.ts",
      "supabase/functions/mql-evaluator/index.ts"
+    ]
+   },
+   "lead_vinculo_revisao": {
+    "select": [
+     "src/hooks/useRevisaoLead.ts"
     ]
    },
    "leads": {
@@ -220035,8 +220912,18 @@
     "vak_profile",
     "whatsapp"
    ],
+   "contato_fusoes": [
+    "contato_fica_id",
+    "desfeita_em",
+    "feita_em",
+    "id",
+    "nome_arquivado",
+    "nome_fica"
+   ],
    "contato_nao_contatar": [
-    "id"
+    "contact_id",
+    "id",
+    "situacao"
    ],
    "conversation_analyses": [
     "analyzed_at",
@@ -221026,6 +221913,14 @@
     "score_factors",
     "total_score",
     "user_id"
+   ],
+   "lead_vinculo_revisao": [
+    "acao",
+    "caso_id",
+    "desfeito_em",
+    "feito_em",
+    "id",
+    "motivo"
    ],
    "leads": [
     "id"
@@ -223606,6 +224501,15 @@
    "contato_empresas": [
     "src/hooks/useEmpresaPapeis.ts"
    ],
+   "contato_fusao_desfazer": [
+    "src/hooks/useJuntarPendente.ts"
+   ],
+   "contato_juntar_pendente": [
+    "src/hooks/useJuntarPendente.ts"
+   ],
+   "contato_pendente_parecidos": [
+    "src/hooks/useJuntarPendente.ts"
+   ],
    "coop003_exec": [
     "supabase/functions/coop003-executor/index.ts"
    ],
@@ -224173,6 +225077,18 @@
    ],
    "restore_contact": [
     "src/hooks/useRestoreEntity.ts"
+   ],
+   "revisao_lead_candidatos": [
+    "src/hooks/useRevisaoLead.ts"
+   ],
+   "revisao_lead_desfazer": [
+    "src/hooks/useRevisaoLead.ts"
+   ],
+   "revisao_lead_nenhum": [
+    "src/hooks/useRevisaoLead.ts"
+   ],
+   "revisao_lead_vincular": [
+    "src/hooks/useRevisaoLead.ts"
    ],
    "rodizio_closer_rotacionar_cliente": [
     "src/hooks/useRodizioAcoes.ts"
@@ -227159,6 +228075,14 @@
     "chain": []
    },
    {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "name": "RespostaSchema",
+    "kind": "object",
+    "body": "{ fusao_id: z.string(), nao_movidos: z.number().optional(), leads_entregues: z.number().optional(), vendedor: z.string().nullish(), leads_na_fila: z.number().optional(), nao_devolvidos: z.array(z.object({ tabela: z.string() }).passthrough()).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "src/hooks/useMarketingInsights.ts",
     "name": "rows",
     "kind": "array",
@@ -229975,6 +230899,11 @@
     "file": "src/hooks/useFicha360Sort.ts",
     "name": "Ficha360Sort",
     "values": "recente | relevante"
+   },
+   {
+    "file": "src/hooks/useFilaRevisao.ts",
+    "name": "CHAVE_FILA_REVISAO",
+    "values": "'fila-revisao'"
    },
    {
     "file": "src/hooks/useFollowUpApprovals.ts",
@@ -233085,6 +234014,10 @@
     "msg": ">\n            <AlertCircle className="
    },
    {
+    "file": "src/components/revisao/EscolherCadastro.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/revops/RevOpsAlertList.tsx",
     "msg": ";\nimport { Button } from "
    },
@@ -234593,6 +235526,14 @@
     "msg": "Usuário não autenticado"
    },
    {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "msg": "Este cadastro tem histórico demais para juntar pela tela. Nada foi alterado."
+   },
+   {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "msg": "Junção desfeita, com uma ressalva"
+   },
+   {
     "file": "src/hooks/useKnowledgeBase.ts",
     "msg": "Não autenticado"
    },
@@ -235035,6 +235976,10 @@
    {
     "file": "src/hooks/useRevOps.ts",
     "msg": "Não autenticado"
+   },
+   {
+    "file": "src/hooks/useRevisaoLead.ts",
+    "msg": "O caso voltou para a fila"
    },
    {
     "file": "src/hooks/useRodizioLiberado.ts",
@@ -235875,6 +236820,10 @@
    {
     "file": "src/pages/cadastro/EmpresaForm.tsx",
     "msg": "Resposta sem ID"
+   },
+   {
+    "file": "src/pages/cadastro/JuntarPendente.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/cadastro/PendenciasPanel.tsx",
@@ -237140,6 +238089,10 @@
    },
    {
     "file": "supabase/migrations/20261206153000_users_select_autenticado.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
     "value": "admin"
    }
   ],
@@ -267294,6 +268247,106 @@
     "rule": "CONSTRAINT contato_nao_contatar_pedido_unico UNIQUE (origem, referencia)"
    },
    {
+    "table": "contato_fusoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "contato_arquivado_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "contato_fica_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "feita_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "movidos",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "nao_movidos",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "principais_desmarcados",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "tarefas_fechadas",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "leads_antes",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "saida_antes",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT contato_fusoes_diferentes CHECK (contato_arquivado_id <> contato_fica_id)"
+   },
+   {
+    "table": "contato_fusoes",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT contato_fusoes_saida_negada_com_motivo CHECK (saida_vale IS NOT FALSE OR length(btrim(coalesce(saida_motivo, ''))) >= 3)"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "caso_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "acao",
+    "rule": "obrigatório; CHECK acao IN ('ligou', 'nenhum')"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "campo",
+    "rule": "CHECK campo IN ('contact_id', 'company_id')"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "contato_criado",
+    "rule": "default false"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "feito_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "lead_vinculo_revisao",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT lead_vinculo_revisao_coerente CHECK ( (acao = 'ligou' AND lead_id IS NOT NULL AND campo IS NOT NULL AND valor_novo IS NOT NULL) OR (acao = 'nenhum' AND valor_novo IS NULL AND length(btrim(coalesce(motivo, ''))) >= 3))"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -269501,6 +270554,11 @@
     "value": "25"
    },
    {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "name": "CHAVE",
+    "value": "'juncoes-de-pendente'"
+   },
+   {
     "file": "src/hooks/useLeadScoring.ts",
     "name": "STALE",
     "value": "5"
@@ -269654,6 +270712,11 @@
     "file": "src/hooks/useResumoOperacional.ts",
     "name": "CHAVE",
     "value": "'resumo-operacional'"
+   },
+   {
+    "file": "src/hooks/useRevisaoLead.ts",
+    "name": "TIPO_LEAD",
+    "value": "'lead_bitrix_vinculo'"
    },
    {
     "file": "src/hooks/useRodizioAcoes.ts",
@@ -274183,6 +275246,36 @@
    {
     "file": "src/components/revisao/CasoRevisaoCartao.tsx",
     "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/revisao/CasoRevisaoCartao.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/revisao/CasoRevisaoCartao.tsx",
+    "field": "status",
+    "value": "aprovada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/revisao/CasoRevisaoCartao.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/revisao/CasoRevisaoCartao.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/revisao/CasoRevisaoCartao.tsx",
+    "field": "status",
     "value": "success",
     "kind": "compara"
    },
@@ -277833,6 +278926,12 @@
     "field": "type",
     "value": "created",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "field": "situacao",
+    "value": "valendo",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useLeadMagnets.ts",
@@ -299193,6 +300292,30 @@
     "name": "avisa que aprovar junta as empresas só nos casos de cadastro repetido"
    },
    {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "caso de lead na fila de revisão"
+   },
+   {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "sem proposta não oferece aprovar às cegas: a pessoa escolhe, com volta"
+   },
+   {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "erro na busca não vira "
+   },
+   {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "com proposta, aprova ou escolhe outro, e avisa quando parece divulgação"
+   },
+   {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "caso aprovado oferece a volta; caso já olhado mostra por quê"
+   },
+   {
+    "file": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+    "name": "reconhece divulgação sem acusar pessoa"
+   },
+   {
     "file": "src/components/revops/__tests__/BenchmarkConfigForm.exclusao.test.tsx",
     "name": "BenchmarkConfigForm — exclusão"
    },
@@ -312683,6 +313806,34 @@
    {
     "file": "src/pages/__tests__/docs-template-edge.test.tsx",
     "name": "usa npm: para dependencia e scopedCorsHeaders para CORS"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "juntar cadastro pendente"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "só procura quando o gestor pede, junta com o parecido e oferece desfazer"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "pedido de saída: vale por padrão, e dizer que não é da pessoa exige o motivo"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "sem parecido, deixa buscar outra pessoa"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "erro na busca não vira "
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "as últimas junções têm volta, e a ressalva aparece"
+   },
+   {
+    "file": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+    "name": "quem não é gestor não vê as junções"
    },
    {
     "file": "src/pages/mapa/MapMarkerCluster.security.test.ts",
@@ -332617,6 +333768,26 @@
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
    },
    {
+    "name": "contato_fusoes_leitura",
+    "table": "contato_fusoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_leads_cuida_da_fila())",
+    "check": "",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "name": "lead_vinculo_revisao_leitura",
+    "table": "lead_vinculo_revisao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -336302,6 +337473,33 @@
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
    },
    {
+    "name": "trg_contato_fusao_empresa",
+    "when": "BEFORE INSERT",
+    "table": "contato_fusoes",
+    "function": "fn_contato_fusao_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "name": "trg_contato_fusao_empresa_volta",
+    "when": "BEFORE UPDATE OF DESFEITA_EM",
+    "table": "contato_fusoes",
+    "function": "fn_contato_fusao_empresa",
+    "condition": "OLD.desfeita_em IS NULL AND NEW.desfeita_em IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "name": "trg_fila_revisao_ligar_lead",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "fila_revisao",
+    "function": "fn_fila_revisao_ligar_lead",
+    "condition": "OLD.status = 'pendente' AND NEW.status = 'aprovada' AND NEW.tipo = 'lead_bitrix_vinculo'",
+    "each": "row",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -338025,6 +339223,72 @@
     "tables": [
      "evento_inbox",
      "evento_inbox_erros"
+    ]
+   },
+   "guard_contact_relation_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE parent_ids uuid[] := ARRAY[]::uuid[]; parent_id uuid; owner_id uuid; archived_at timestamptz; actor_id uuid := auth.uid(); juntando uuid[] := string_to_array(nullif(current_setting('singu.juntando_contatos', true), ''), ',')::uuid[]; trusted_service boolean := current_setting('role', true) = 'service_role' OR (current_setting('role', true) = 'none' AND session_user IN ('postgres', 'supabase_admin')); admin_aal2 boolean; BEGIN IF TG_OP <> 'INSERT' THEN parent_ids := array_append(parent_ids, OLD.contact_id); END IF; IF TG_OP <> 'DELETE' THEN parent_ids := array_append(parent_ids, NEW.contact_id); END IF; IF NOT trusted_service AND actor_id IS NULL THEN RAISE EXCEPTION 'Contact relation …",
+    "raises": [
+     "Contact relation write forbidden",
+     "Contact relation write forbidden"
+    ],
+    "tables": [
+     "actor_id",
+     "contacts",
+     "owner_id",
+     "unnest"
+    ]
+   },
+   "revisao_fila_listar": {
+    "args": "p_tipo text DEFAULT NULL, p_status text DEFAULT 'pendente', p_limite integer DEFAULT 100, p_offset integer DEFAULT 0",
+    "returns": "TABLE (\n  id uuid,\n  tipo text,\n  chave_origem text,\n  origem text,\n  payload jsonb,\n  status text,\n  decidido_por uuid,\n  decidido_em timestamptz,\n  motivo text,\n  created_at timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT f.id, f.tipo, f.chave_origem, f.origem, f.payload, f.status, f.decidido_por, f.decidido_em, f.motivo, f.created_at FROM public.fila_revisao f WHERE (p_tipo IS NULL OR f.tipo = p_tipo) AND (p_status IS NULL OR f.status = p_status) ORDER BY (f.status = 'pendente') DESC, (f.status = 'pendente' AND EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = f.id AND v.acao = 'nenhum')), f.created_at ASC, f.id LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500) OFFSET GREATEST(COALESCE(p_offset, 0), 0);",
+    "raises": [],
+    "tables": [
+     "fila_revisao",
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fila_revisao_guarda": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP IN ('DELETE', 'TRUNCATE') THEN RAISE EXCEPTION 'Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).' USING ERRCODE = 'insufficient_privilege'; END IF; IF OLD.status <> 'pendente' AND NOT (OLD.status = 'aprovada' AND NEW.status = 'pendente' AND OLD.tipo = 'lead_bitrix_vinculo' AND EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = OLD.id AND v.acao = 'ligou' AND v.desfeito_em = now())) THEN RAISE EXCEPTION 'Caso % já foi decidido (%); a decisão é definitiva.', OLD.id, OLD.status USING ERRCODE = 'insufficient_privilege'; END IF; IF NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.chave_origem IS DISTINCT FROM OLD.chave_origem OR NEW.origem IS DISTINCT …",
+    "raises": [
+     "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
+     "Caso % já foi decidido (%); a decisão é definitiva.",
+     "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram."
+    ],
+    "tables": [
+     "OLD",
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fn_contato_nao_contatar": {
+    "args": "p_contact_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.contato_nao_contatar n WHERE n.situacao IN ('valendo', 'a_confirmar') AND n.contact_id IN ( SELECT p_contact_id UNION ALL SELECT o.contact_id FROM public.contact_phones m JOIN public.contact_phones o ON public.whatsapp_phone_key(o.numero_normalizado::text) = public.whatsapp_phone_key(m.numero_normalizado::text) WHERE m.contact_id = p_contact_id UNION ALL SELECT o.contact_id FROM public.contact_emails m JOIN public.contact_emails o ON lower(o.email::text) = lower(m.email::text) WHERE m.contact_id = p_contact_id))",
+    "raises": [],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contato_nao_contatar"
     ]
    },
    "trg_normalizar_telefone_contact": {
@@ -343999,25 +345263,6 @@
      "lead_score_threshold_automations",
      "lead_score_threshold_log",
      "sequence_enrollments"
-    ]
-   },
-   "guard_contact_relation_write": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE parent_ids uuid[] := ARRAY[]::uuid[]; parent_id uuid; owner_id uuid; archived_at timestamptz; actor_id uuid := auth.uid(); trusted_service boolean := current_setting('role', true) = 'service_role' OR (current_setting('role', true) = 'none' AND session_user IN ('postgres', 'supabase_admin')); admin_aal2 boolean; BEGIN IF TG_OP <> 'INSERT' THEN parent_ids := array_append(parent_ids, OLD.contact_id); END IF; IF TG_OP <> 'DELETE' THEN parent_ids := array_append(parent_ids, NEW.contact_id); END IF; IF NOT trusted_service AND actor_id IS NULL THEN RAISE EXCEPTION 'Contact relation write forbidden' USING ERRCODE = '42501'; END IF; admin_aal2 := coalesce(auth.jwt() ->> 'aal' = 'aal2' AND pub …",
-    "raises": [
-     "Contact relation write forbidden",
-     "Contact relation write forbidden"
-    ],
-    "tables": [
-     "actor_id",
-     "contacts",
-     "owner_id",
-     "unnest"
     ]
    },
    "cleanup_cron_job_run_details": {
@@ -361110,36 +362355,6 @@
      "minhas"
     ]
    },
-   "fila_revisao_guarda": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF TG_OP IN ('DELETE', 'TRUNCATE') THEN RAISE EXCEPTION 'Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).' USING ERRCODE = 'insufficient_privilege'; END IF; IF OLD.status <> 'pendente' THEN RAISE EXCEPTION 'Caso % já foi decidido (%); a decisão é definitiva.', OLD.id, OLD.status USING ERRCODE = 'insufficient_privilege'; END IF; IF NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.chave_origem IS DISTINCT FROM OLD.chave_origem OR NEW.origem IS DISTINCT FROM OLD.origem OR NEW.payload IS DISTINCT FROM OLD.payload OR NEW.created_at IS DISTINCT FROM OLD.created_at OR NEW.id IS DISTINCT FROM OLD.id THEN RAISE EXCEPTION 'Na fila de revisão só a decisão muda; tipo, chave, origem e p …",
-    "raises": [
-     "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
-     "Caso % já foi decidido (%); a decisão é definitiva.",
-     "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram."
-    ],
-    "tables": [
-     "OLD"
-    ]
-   },
-   "revisao_fila_listar": {
-    "args": "p_tipo text DEFAULT NULL, p_status text DEFAULT 'pendente', p_limite integer DEFAULT 100, p_offset integer DEFAULT 0",
-    "returns": "TABLE (\n  id uuid,\n  tipo text,\n  chave_origem text,\n  origem text,\n  payload jsonb,\n  status text,\n  decidido_por uuid,\n  decidido_em timestamptz,\n  motivo text,\n  created_at timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT f.id, f.tipo, f.chave_origem, f.origem, f.payload, f.status, f.decidido_por, f.decidido_em, f.motivo, f.created_at FROM public.fila_revisao f WHERE (p_tipo IS NULL OR f.tipo = p_tipo) AND (p_status IS NULL OR f.status = p_status) ORDER BY (f.status = 'pendente') DESC, f.created_at ASC, f.id LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500) OFFSET GREATEST(COALESCE(p_offset, 0), 0);",
-    "raises": [],
-    "tables": [
-     "fila_revisao"
-    ]
-   },
    "revisao_fila_contagem": {
     "args": "",
     "returns": "TABLE (tipo text, pendentes bigint, aprovadas bigint, recusadas bigint)",
@@ -361422,19 +362637,6 @@
     "body": "BEGIN NEW.decidido_por := auth.uid(); NEW.decidido_em := now(); RETURN NEW; END;",
     "raises": [],
     "tables": []
-   },
-   "fn_contato_nao_contatar": {
-    "args": "p_contact_id uuid",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20261231220000_entrada_de_leads.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT EXISTS (SELECT 1 FROM public.contato_nao_contatar n WHERE n.contact_id = p_contact_id AND n.situacao = 'valendo')",
-    "raises": [],
-    "tables": [
-     "contato_nao_contatar"
-    ]
    },
    "fn_prazo_horas_uteis": {
     "args": "p_inicio timestamptz, p_horas numeric",
@@ -361757,6 +362959,303 @@
      "OF",
      "lead_entradas",
      "leads"
+    ]
+   },
+   "fn_contato_referencias": {
+    "args": "",
+    "returns": "TABLE (tabela text, coluna text, tipo text, filtro text, chave text)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT c.relname::text, a.attname::text, a.atttypid::regtype::text, CASE WHEN a.attname = 'entity_id' THEN 'entity_type::text IN (''contact'', ''contacts'')' WHEN c.relname = 'entity_relationships' AND a.attname = 'from_id' THEN 'from_type = ''contact''' WHEN c.relname = 'entity_relationships' AND a.attname = 'to_id' THEN 'to_type = ''contact''' ELSE 'true' END, CASE WHEN EXISTS (SELECT 1 FROM pg_attribute i WHERE i.attrelid = c.oid AND i.attname = 'id' AND NOT i.attisdropped) THEN 'id' ELSE (SELECT pk.attname::text FROM pg_index x JOIN pg_attribute pk ON pk.attrelid = c.oid AND pk.attnum = x.indkey[0] WHERE x.indrelid = c.oid AND x.indisprimary AND x.indnkeyatts = 1) END FROM pg_class c JOI …",
+    "raises": [],
+    "tables": [
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_index"
+    ]
+   },
+   "contato_pendente_parecidos": {
+    "args": "p_contact_id uuid",
+    "returns": "TABLE (contact_id uuid, nome text, empresa text, vendedor text, por text[])",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.fn_lead_exigir_gestor(); RETURN QUERY WITH p AS ( SELECT c.id, public.fn_nome_chave(concat_ws(' ', c.first_name, c.last_name)) AS chave, c.last_name FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND 'cadastro_pendente' = ANY (coalesce(c.tags, '{}')) ), achados AS ( SELECT x.contato AS id, 'e-mail'::text AS motivo FROM p JOIN public.contact_emails m ON m.contact_id = p.id CROSS JOIN LATERAL public.fn_lead_candidatos(lower(m.email::text), NULL, false) x UNION SELECT x.contato, 'telefone' FROM p JOIN public.contact_phones t ON t.contact_id = p.id CROSS JOIN LATERAL public.fn_lead_candidatos(NULL, regexp_replace(t.numero_normalizado, '^55(\\d{10,11 …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "achados",
+     "companies",
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "customers",
+     "p",
+     "users"
+    ]
+   },
+   "contato_juntar_pendente": {
+    "args": "p_pendente uuid, p_certo uuid, p_motivo text DEFAULT 'mesma pessoa', p_saida_vale boolean DEFAULT true, p_saida_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pend public.contacts; v_certo public.contacts; v_movidos jsonb := '[]'::jsonb; v_parados jsonb := '[]'::jsonb; v_desmarcados jsonb; v_tarefas jsonb; v_ids text[]; v_id text; v_set text; v_tem boolean; v_fusao uuid := gen_random_uuid(); v_entregues integer := 0; v_dono record; v_leads jsonb; v_saida jsonb; r record; BEGIN PERFORM public.fn_lead_exigir_gestor(); IF p_pendente IS NULL OR p_certo IS NULL OR p_pendente = p_certo OR length(btrim(coalesce(p_motivo, ''))) < 3 THEN RAISE EXCEPTION 'Escolha o cadastro certo e diga o motivo' USING ERRCODE = '22023'; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); PERFORM 1 FROM public.contacts WHERE id IN (p_pend …",
+    "raises": [
+     "Escolha o cadastro certo e diga o motivo",
+     "Os dois cadastros precisam existir e estar ativos",
+     "Este cadastro já foi conferido: só cadastro pendente se junta por aqui",
+     "O cadastro escolhido também está pendente: confira um deles antes",
+     "Diga por que o pedido de não receber contato não é desta pessoa"
+    ],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "contato_fusoes",
+     "contato_nao_contatar",
+     "fn_contato_referencias",
+     "fn_lead_vendedor",
+     "jsonb_array_elements",
+     "lead_entradas",
+     "lead_vendedores",
+     "leads",
+     "m",
+     "public",
+     "t",
+     "tasks",
+     "v_certo",
+     "v_desmarcados",
+     "v_dono",
+     "v_ids",
+     "v_leads",
+     "v_pend",
+     "v_saida",
+     "v_tarefas",
+     "v_tem"
+    ]
+   },
+   "contato_fusao_desfazer": {
+    "args": "p_fusao_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE f public.contato_fusoes; m jsonb; v_n integer; v_faltam jsonb := '[]'::jsonb; v_empresa uuid; v_fila integer := 0; BEGIN PERFORM public.fn_lead_exigir_gestor(); PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO f FROM public.contato_fusoes WHERE id = p_fusao_id AND desfeita_em IS NULL FOR UPDATE; IF f.id IS NULL THEN RAISE EXCEPTION 'Junção não encontrada ou já desfeita' USING ERRCODE = '55000'; END IF; PERFORM 1 FROM public.contacts WHERE id IN (f.contato_arquivado_id, f.contato_fica_id) ORDER BY id FOR UPDATE; IF EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = f.contato_fica_id AND c.deleted_at IS NOT NULL) THEN RAISE EXCEPTION 'O contato que …",
+    "raises": [
+     "Junção não encontrada ou já desfeita",
+     "O contato que ficou foi arquivado ou juntado a outro depois. Restaure-o antes de desfazer"
+    ],
+    "tables": [
+     "contact_emails",
+     "contact_phones",
+     "contacts",
+     "contato_fusoes",
+     "contato_nao_contatar",
+     "crm_consent_audit_logs",
+     "f",
+     "jsonb_array_elements",
+     "jsonb_populate_record",
+     "lead_entradas",
+     "leads",
+     "public",
+     "tasks",
+     "v_empresa"
+    ]
+   },
+   "fn_contato_fusao_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'INSERT' THEN NEW.empresa_do_certo := (SELECT c.company_id FROM public.contacts c WHERE c.id = NEW.contato_fica_id); ELSE UPDATE public.leads l SET company_id = (x->>'company_id')::uuid FROM jsonb_array_elements(NEW.leads_antes) x WHERE l.id = (x->>'id')::uuid AND l.contact_id = NEW.contato_arquivado_id AND l.company_id = NEW.empresa_do_certo AND l.company_id IS DISTINCT FROM (x->>'company_id')::uuid; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "jsonb_array_elements",
+     "leads"
+    ]
+   },
+   "fn_lead_do_caso": {
+    "args": "p_caso_id uuid",
+    "returns": "TABLE (lead_id uuid, campo text, emails text[], telefones text[], acao text)",
+    "lang": "sql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT l.id, CASE WHEN 'contato' IN (split_part(f.chave_origem, ':', 3), split_part(f.payload->>'motivo_revisao', '_', 1)) THEN 'contact_id' ELSE 'company_id' END, ARRAY(SELECT DISTINCT e FROM regexp_split_to_table(lower(concat_ws(' ', f.payload->'prova'->>'Emails', l.contato_email)), '[\\s,;|]+') e WHERE e ~ '^[^@]+@[^@]+\\.[a-z]+$'), ARRAY(SELECT DISTINCT regexp_replace(regexp_replace(t, '\\D', '', 'g'), '^55(\\d{10,11})$', '\\1') FROM regexp_split_to_table(concat_ws('|', replace(f.payload->'prova'->>'Telefones', ' ', '|'), l.contato_telefone), '[,;|]+') t WHERE length(regexp_replace(t, '\\D', '', 'g')) >= 10), lower(f.payload->'proposta'->>'Acao') FROM public.fila_revisao f JOIN public.leads l …",
+    "raises": [],
+    "tables": [
+     "fila_revisao",
+     "leads",
+     "regexp_split_to_table"
+    ]
+   },
+   "revisao_lead_candidatos": {
+    "args": "p_caso_id uuid",
+    "returns": "TABLE (id uuid, nome text, detalhe text, vendedor text, por text[], total integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c record; v_empresa text; v_contato uuid; v_dominios text[]; BEGIN IF NOT public.fn_pode_ver_reprovadas_ic() THEN RAISE EXCEPTION 'Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão' USING ERRCODE = '42501'; END IF; SELECT * INTO c FROM public.fn_lead_do_caso(p_caso_id); IF c.lead_id IS NULL THEN RETURN; END IF; SELECT immutable_unaccent(lower(nullif(btrim(l.empresa_nome), ''))), l.contact_id INTO v_empresa, v_contato FROM public.leads l WHERE l.id = c.lead_id; IF c.campo = 'contact_id' THEN RETURN QUERY WITH achados AS ( SELECT x.contato AS quem, 'e-mail'::text AS motivo FROM unnest(c.emails) e CROSS JOIN LATERAL public.fn_lead_candidatos(e, NULL, false) x U …",
+    "raises": [
+     "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão"
+    ],
+    "tables": [
+     "LATERAL",
+     "achados",
+     "c",
+     "companies",
+     "company_addresses",
+     "company_emails",
+     "company_phones",
+     "contacts",
+     "customers",
+     "fn_lead_do_caso",
+     "leads",
+     "numeros",
+     "unnest",
+     "users",
+     "v_empresa"
+    ]
+   },
+   "fn_contato_retrato": {
+    "args": "p_contact_id uuid, p_lead_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE r record; n bigint; v_usos jsonb := '{}'; BEGIN FOR r IN SELECT x.tabela, x.coluna, x.tipo, x.filtro FROM public.fn_contato_referencias() x WHERE (x.tabela, x.coluna) <> ('leads', 'contact_id') UNION ALL SELECT 'user_contacts_link', 'contact_id', 'uuid', 'true' LOOP EXECUTE format('SELECT count(*) FROM public.%I WHERE %I = $1::text::%s AND %s', r.tabela, r.coluna, r.tipo, r.filtro) INTO n USING p_contact_id; IF n > 0 THEN v_usos := v_usos || jsonb_build_object(r.tabela || '.' || r.coluna, n); END IF; END LOOP; RETURN jsonb_build_object('usos', v_usos, 'cadastro', (SELECT md5((to_jsonb(p) - 'updated_at')::text) FROM public.contacts p WHERE p.id = p_contact_id), 'lead', (SELECT jsonb_b …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "fn_contato_referencias",
+     "leads",
+     "n",
+     "public"
+    ]
+   },
+   "fn_lead_vinculo_aplicar": {
+    "args": "p_caso_id uuid, p_escolha uuid, p_motivo text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c record; l public.leads; v_antes uuid; v_novo uuid := p_escolha; v_criado boolean := false; v_achados uuid[]; v_nome text; BEGIN SELECT * INTO c FROM public.fn_lead_do_caso(p_caso_id); IF c.lead_id IS NULL THEN RAISE EXCEPTION 'O lead deste caso não existe mais' USING ERRCODE = '55000'; END IF; PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO l FROM public.leads WHERE id = c.lead_id FOR UPDATE; v_antes := CASE c.campo WHEN 'contact_id' THEN l.contact_id ELSE l.company_id END; IF v_novo IS NULL THEN IF c.acao IS DISTINCT FROM 'criar contato' AND c.acao IS DISTINCT FROM 'ligar contato' THEN RAISE EXCEPTION 'Este caso não traz proposta: escolha qual c …",
+    "raises": [
+     "O lead deste caso não existe mais",
+     "Este caso não traz proposta: escolha qual cadastro é o certo",
+     "Já existe mais de um contato com este e-mail: escolha qual é",
+     "O lead não tem nome e e-mail para criar o contato",
+     "Este lead já foi ligado a outro cadastro depois que o caso entrou na fila: escolha qual vale",
+     "O cadastro escolhido não existe ou foi arquivado"
+    ],
+    "tables": [
+     "LATERAL",
+     "c",
+     "companies",
+     "contact_emails",
+     "contacts",
+     "fila_revisao",
+     "fn_lead_do_caso",
+     "l",
+     "lead_vinculo_revisao",
+     "leads",
+     "profiles",
+     "unnest",
+     "v_novo"
+    ]
+   },
+   "fn_fila_revisao_ligar_lead": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = NEW.id AND v.acao = 'ligou' AND v.desfeito_em IS NULL) THEN PERFORM public.fn_lead_vinculo_aplicar(NEW.id, NULL, NEW.motivo); END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "lead_vinculo_revisao"
+    ]
+   },
+   "fn_revisao_lead_abrir": {
+    "args": "p_caso_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NOT public.fn_pode_ver_reprovadas_ic() THEN RAISE EXCEPTION 'Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão' USING ERRCODE = '42501'; END IF; SELECT f.status INTO v_status FROM public.fila_revisao f WHERE f.id = p_caso_id AND f.tipo = 'lead_bitrix_vinculo' FOR UPDATE; IF v_status IS NULL THEN RAISE EXCEPTION 'Caso não encontrado' USING ERRCODE = '22023'; END IF; RETURN v_status; END;",
+    "raises": [
+     "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+     "Caso não encontrado"
+    ],
+    "tables": [
+     "fila_revisao",
+     "v_status"
+    ]
+   },
+   "revisao_lead_vincular": {
+    "args": "p_caso_id uuid, p_escolha uuid, p_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF public.fn_revisao_lead_abrir(p_caso_id) <> 'pendente' THEN RAISE EXCEPTION 'Este caso já foi decidido' USING ERRCODE = '55000'; END IF; IF p_escolha IS NULL THEN RAISE EXCEPTION 'Escolha qual cadastro é o certo' USING ERRCODE = '22023'; END IF; PERFORM public.fn_lead_vinculo_aplicar(p_caso_id, p_escolha, p_motivo); UPDATE public.fila_revisao SET status = 'aprovada', decidido_por = auth.uid(), decidido_em = now(), motivo = nullif(btrim(coalesce(p_motivo, '')), '') WHERE id = p_caso_id; RETURN jsonb_build_object('status', 'success'); END;",
+    "raises": [
+     "Este caso já foi decidido",
+     "Escolha qual cadastro é o certo"
+    ],
+    "tables": [
+     "fila_revisao"
+    ]
+   },
+   "revisao_lead_nenhum": {
+    "args": "p_caso_id uuid, p_motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF public.fn_revisao_lead_abrir(p_caso_id) <> 'pendente' THEN RAISE EXCEPTION 'Este caso já foi decidido' USING ERRCODE = '55000'; END IF; IF length(btrim(coalesce(p_motivo, ''))) NOT BETWEEN 3 AND 1000 THEN RAISE EXCEPTION 'Diga por que nenhum destes serve' USING ERRCODE = '22023'; END IF; INSERT INTO public.lead_vinculo_revisao (caso_id, acao, motivo, feito_por) VALUES (p_caso_id, 'nenhum', btrim(p_motivo), auth.uid()); RETURN jsonb_build_object('status', 'success'); END;",
+    "raises": [
+     "Este caso já foi decidido",
+     "Diga por que nenhum destes serve"
+    ],
+    "tables": [
+     "lead_vinculo_revisao"
+    ]
+   },
+   "revisao_lead_desfazer": {
+    "args": "p_caso_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v public.lead_vinculo_revisao; v_linhas integer; v_intocado boolean := false; v_arquivado boolean := false; BEGIN PERFORM public.fn_revisao_lead_abrir(p_caso_id); PERFORM pg_advisory_xact_lock(hashtext('zapp_criar_contatos_novos')); SELECT * INTO v FROM public.lead_vinculo_revisao x WHERE x.caso_id = p_caso_id AND x.acao = 'ligou' AND x.desfeito_em IS NULL FOR UPDATE; IF v.id IS NULL THEN RAISE EXCEPTION 'Não há ligação para desfazer neste caso' USING ERRCODE = '55000'; END IF; IF v.contato_criado THEN PERFORM 1 FROM public.contacts p WHERE p.id = v.valor_novo AND p.deleted_at IS NULL FOR UPDATE; v_intocado := FOUND AND public.fn_contato_retrato(v.valor_novo, v.lead_id) = v.como_nasc …",
+    "raises": [
+     "Não há ligação para desfazer neste caso"
+    ],
+    "tables": [
+     "contacts",
+     "fila_revisao",
+     "lead_vinculo_revisao",
+     "leads",
+     "v"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -364239,16 +365738,6 @@
     "src": "supabase/migrations/20261108190000_cron_job_run_details_retention.sql"
    },
    {
-    "function": "guard_contact_relation_write",
-    "msg": "Contact relation write forbidden",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql"
-   },
-   {
-    "function": "guard_contact_relation_write",
-    "msg": "Contact relation write forbidden",
-    "src": "supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql"
-   },
-   {
     "function": "claim_behavioral_profile_retry",
     "msg": "Reanálise exclusiva de administrador autenticado",
     "src": "supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql"
@@ -365439,21 +366928,6 @@
     "src": "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql"
    },
    {
-    "function": "fila_revisao_guarda",
-    "msg": "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
-    "function": "fila_revisao_guarda",
-    "msg": "Caso % já foi decidido (%); a decisão é definitiva.",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
-    "function": "fila_revisao_guarda",
-    "msg": "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram.",
-    "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
-   },
-   {
     "function": "fn_companies_cnpj_unico",
     "msg": "Este CNPJ já está cadastrado em outra empresa. Pesquise pelo CNPJ ou fale com o gestor.",
     "src": "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql"
@@ -365577,6 +367051,136 @@
     "function": "leads_verificar_prazos",
     "msg": "Operação reservada ao servidor",
     "src": "supabase/migrations/20261231220000_entrada_de_leads.sql"
+   },
+   {
+    "function": "guard_contact_relation_write",
+    "msg": "Contact relation write forbidden",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "guard_contact_relation_write",
+    "msg": "Contact relation write forbidden",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Escolha o cadastro certo e diga o motivo",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Os dois cadastros precisam existir e estar ativos",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Este cadastro já foi conferido: só cadastro pendente se junta por aqui",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "O cadastro escolhido também está pendente: confira um deles antes",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_juntar_pendente",
+    "msg": "Diga por que o pedido de não receber contato não é desta pessoa",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_fusao_desfazer",
+    "msg": "Junção não encontrada ou já desfeita",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "contato_fusao_desfazer",
+    "msg": "O contato que ficou foi arquivado ou juntado a outro depois. Restaure-o antes de desfazer",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Caso % já foi decidido (%); a decisão é definitiva.",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fila_revisao_guarda",
+    "msg": "Na fila de revisão só a decisão muda; tipo, chave, origem e proposta ficam como chegaram.",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_candidatos",
+    "msg": "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O lead deste caso não existe mais",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Este caso não traz proposta: escolha qual cadastro é o certo",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Já existe mais de um contato com este e-mail: escolha qual é",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O lead não tem nome e e-mail para criar o contato",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "Este lead já foi ligado a outro cadastro depois que o caso entrou na fila: escolha qual vale",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_lead_vinculo_aplicar",
+    "msg": "O cadastro escolhido não existe ou foi arquivado",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_revisao_lead_abrir",
+    "msg": "Só admin, gestor ou Inteligência Comercial decidem casos da fila de revisão",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "fn_revisao_lead_abrir",
+    "msg": "Caso não encontrado",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_vincular",
+    "msg": "Este caso já foi decidido",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_vincular",
+    "msg": "Escolha qual cadastro é o certo",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_nenhum",
+    "msg": "Este caso já foi decidido",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_nenhum",
+    "msg": "Diga por que nenhum destes serve",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "function": "revisao_lead_desfazer",
+    "msg": "Não há ligação para desfazer neste caso",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
    },
    {
     "function": "acesso_pode",
@@ -367453,6 +369057,14 @@
    {
     "file": "src/hooks/useIntent.ts",
     "limit": "500"
+   },
+   {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "limit": "1"
+   },
+   {
+    "file": "src/hooks/useJuntarPendente.ts",
+    "limit": "5"
    },
    {
     "file": "src/hooks/useKnowledgeBase.ts",
@@ -372525,6 +374137,9 @@
      "pendente": [
       "compara:src/components/revisao/CasoRevisaoCartao.tsx"
      ],
+     "aprovada": [
+      "compara:src/components/revisao/CasoRevisaoCartao.tsx"
+     ],
      "archived": [
       "compara:src/components/sequences/SequenceCard.tsx"
      ],
@@ -373429,7 +375044,8 @@
      "valendo": [
       "compara:src/hooks/useFilaDeLeads.ts",
       "escreve:src/components/leads/LeadEntrada.tsx",
-      "escreve:src/hooks/useFilaDeLeads.ts"
+      "escreve:src/hooks/useFilaDeLeads.ts",
+      "filtra:src/hooks/useJuntarPendente.ts"
      ],
      "nao_procede": [
       "compara:src/components/leads/LeadEntrada.tsx",
@@ -376038,6 +377654,15 @@
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)"
     ]
    },
+   "contato_fusoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (SELECT public.fn_leads_cuida_da_fila())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "contato_nao_contatar": {
     "rls": "enabled",
     "SELECT": [
@@ -378387,6 +380012,15 @@
     "DELETE": [
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
+   },
+   "lead_vinculo_revisao": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "leads": {
     "rls": "enabled",
@@ -382655,6 +384289,8 @@
    "scripts/migration/verify/storage-bytes_test.ts",
    "scripts/migration/verify/storage-public-guard.ts",
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
+   "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+   "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
    "scripts/recreate_data_health_view.sql",
    "scripts/recreate_unified_comm.sql",
    "scripts/regras_negocio/generate.py",
@@ -383165,6 +384801,9 @@
    "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
    "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
    "supabase/migrations/20261231220000_entrada_de_leads.sql",
+   "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+   "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+   "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -383187,6 +384826,7 @@
    "tests/rls/eventos_compras_orcamentos.sql",
    "tests/rls/fixtures/contact-relation-version-fixture.sql",
    "tests/rls/functions_authenticated_allowlist.sql",
+   "tests/rls/juntar_cadastro_pendente.sql",
    "tests/rls/lead_score_persistence_contract.sql",
    "tests/rls/legacy_sales_owner_scope.sql",
    "tests/rls/ligacao_hello_historico.sql",
@@ -383286,6 +384926,9 @@
    "connection_configs_encrypt_trigger",
    "connector_log_search",
    "contacts_evaluate_nurturing_triggers",
+   "contato_fusao_desfazer",
+   "contato_juntar_pendente",
+   "contato_pendente_parecidos",
    "create_economic_group",
    "create_template",
    "dashboard_summary",
@@ -383352,12 +384995,15 @@
    "fn_eh_inteligencia_comercial",
    "fn_empresa_reprovada_ic",
    "fn_entity_relationships_um_principal",
+   "fn_fila_revisao_ligar_lead",
    "fn_get_product_ai_context",
    "fn_ingest_asia_hg_batch",
    "fn_lead_acao_do_vendedor",
+   "fn_lead_vinculo_aplicar",
    "fn_listar_colegas",
    "fn_pode_ver_reprovadas_ic",
    "fn_promote_kit_components_batch",
+   "fn_revisao_lead_abrir",
    "fn_rodizio_teto_pode_alterar",
    "fn_sales_activities_xp",
    "fn_sales_desfecho_e_xp",
@@ -383485,6 +385131,10 @@
    "restore_company",
    "restore_contact",
    "revisao_decidir",
+   "revisao_lead_candidatos",
+   "revisao_lead_desfazer",
+   "revisao_lead_nenhum",
+   "revisao_lead_vincular",
    "rodizio_definir_liberado",
    "rodizio_teto_definir",
    "rollback_v6_enforcement",
@@ -416651,6 +418301,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contato_fusoes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "contato_fusoes",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_contato_fusao_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_contato_fusao_empresa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lead_vinculo_revisao",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lead_vinculo_revisao",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -421831,6 +423529,8 @@
    "contato_nao_contatar": [
     "created_at"
    ],
+   "contato_fusoes": [],
+   "lead_vinculo_revisao": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -422910,6 +424610,16 @@
     "supplier_purchase_events",
     "valor",
     "numeric(14,2)"
+   ],
+   [
+    "lead_vinculo_revisao",
+    "valor_anterior",
+    "uuid"
+   ],
+   [
+    "lead_vinculo_revisao",
+    "valor_novo",
+    "uuid"
    ],
    [
     "tarefa_config",
@@ -425439,7 +427149,7 @@
    "`lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "494/616 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "494/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -432648,6 +434358,30 @@
    "lines": 177,
    "uses_service_role": true
   },
+  "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql": {
+   "path": "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+   "lines": 57,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql": {
+   "path": "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
+   "lines": 30
+  },
+  "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql": {
+   "path": "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
+   "lines": 160,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql": {
+   "path": "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
+   "lines": 45
+  },
   "scripts/receita/preencher_receita_bigquery.py": {
    "path": "scripts/receita/preencher_receita_bigquery.py",
    "lines": 265,
@@ -432925,7 +434659,7 @@
   },
   "scripts/revisao/carregar_fila_revisao.py": {
    "path": "scripts/revisao/carregar_fila_revisao.py",
-   "lines": 291,
+   "lines": 292,
    "exports": [
     "def slug",
     "def curto",
@@ -450921,7 +452655,7 @@
   },
   "src/components/revisao/CasoRevisaoCartao.tsx": {
    "path": "src/components/revisao/CasoRevisaoCartao.tsx",
-   "lines": 126,
+   "lines": 160,
    "exports": [
     "function CasoRevisaoCartao"
    ],
@@ -450943,16 +452677,52 @@
     },
     {
      "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aprovada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "success",
      "kind": "compara"
     }
    ]
   },
+  "src/components/revisao/EscolherCadastro.tsx": {
+   "path": "src/components/revisao/EscolherCadastro.tsx",
+   "lines": 56,
+   "exports": [
+    "function EscolherCadastro"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/revisao/revisaoTextos.ts": {
    "path": "src/components/revisao/revisaoTextos.ts",
-   "lines": 37,
+   "lines": 50,
    "exports": [
     "function avisoAoAprovar",
+    "function pareceDivulgacao",
     "function nomeDoTipo",
     "function textoDoValor"
    ],
@@ -450960,7 +452730,7 @@
   },
   "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx": {
    "path": "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
-   "lines": 96,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "Cartão da fila de revisão",
@@ -450971,6 +452741,22 @@
     "nomeia tipos conhecidos e novos",
     "resume valores do payload",
     "avisa que aprovar junta as empresas só nos casos de cadastro repetido"
+   ]
+  },
+  "src/components/revisao/__tests__/EscolherCadastro.test.tsx": {
+   "path": "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "caso de lead na fila de revisão",
+    "sem proposta não oferece aprovar às cegas: a pessoa escolhe, com volta",
+    "erro na busca não vira ",
+    "com proposta, aprova ou escolhe outro, e avisa quando parece divulgação",
+    "caso aprovado oferece a volta; caso já olhado mostra por quê",
+    "reconhece divulgação sem acusar pessoa"
    ]
   },
   "src/components/revops/BenchmarkConfigForm.tsx": {
@@ -471193,7 +472979,7 @@
   },
   "src/hooks/useFilaRevisao.ts": {
    "path": "src/hooks/useFilaRevisao.ts",
-   "lines": 130,
+   "lines": 132,
    "exports": [
     "const StatusRevisaoSchema",
     "type StatusRevisao",
@@ -471202,6 +472988,7 @@
     "const CasoRevisaoSchema",
     "type CasoRevisao",
     "type ContagemRevisao",
+    "const CHAVE_FILA_REVISAO",
     "const LIMITE_PAGINA",
     "function useFilaRevisao",
     "function useContagemRevisao",
@@ -471245,6 +473032,12 @@
      "body": "{ status: z.string(), code: z.string().optional(), message: z.string().optional(), }",
      "refines": [],
      "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_FILA_REVISAO",
+     "values": "'fila-revisao'"
     }
    ],
    "params": [
@@ -473106,6 +474899,84 @@
    ],
    "hooks": [
     "useIsAdmin"
+   ]
+  },
+  "src/hooks/useJuntarPendente.ts": {
+   "path": "src/hooks/useJuntarPendente.ts",
+   "lines": 109,
+   "exports": [
+    "function useParecidosDoPendente",
+    "function usePedidoDeSaida",
+    "function useJuncoesRecentes",
+    "function useDesfazerJuncao",
+    "function useJuntarPendente"
+   ],
+   "tables": [
+    {
+     "table": "contato_nao_contatar",
+     "op": "select"
+    },
+    {
+     "table": "contato_fusoes",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contato_nao_contatar": [
+     "contact_id",
+     "id",
+     "situacao"
+    ],
+    "contato_fusoes": [
+     "contato_fica_id",
+     "desfeita_em",
+     "feita_em",
+     "id",
+     "nome_arquivado",
+     "nome_fica"
+    ]
+   },
+   "rpc": [
+    "contato_fusao_desfazer",
+    "contato_juntar_pendente",
+    "contato_pendente_parecidos"
+   ],
+   "errors": [
+    "Este cadastro tem histórico demais para juntar pela tela. Nada foi alterado.",
+    "Junção desfeita, com uma ressalva"
+   ],
+   "zod": [
+    {
+     "name": "RespostaSchema",
+     "kind": "object",
+     "body": "{ fusao_id: z.string(), nao_movidos: z.number().optional(), leads_entregues: z.number().optional(), vendedor: z.string().nullish(), leads_na_fila: z.number().optional(), nao_devolvidos: z.array(z.object({ tabela: z.string() }).passthrough()).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'juncoes-de-pendente'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "valendo",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "useParecidosDoPendente",
+    "usePedidoDeSaida",
+    "useJuncoesRecentes",
+    "useDesfazerJuncao",
+    "useJuntarPendente"
+   ],
+   "pagination": [
+    "1",
+    "5"
    ]
   },
   "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx": {
@@ -479105,6 +480976,56 @@
    ],
    "pagination": [
     "20"
+   ]
+  },
+  "src/hooks/useRevisaoLead.ts": {
+   "path": "src/hooks/useRevisaoLead.ts",
+   "lines": 75,
+   "exports": [
+    "const TIPO_LEAD",
+    "function useCandidatosDoCaso",
+    "function useHistoricoDoCaso",
+    "function useDesfazerCaso",
+    "function useEscolherNoCaso",
+    "function useNenhumServe"
+   ],
+   "tables": [
+    {
+     "table": "lead_vinculo_revisao",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lead_vinculo_revisao": [
+     "acao",
+     "caso_id",
+     "desfeito_em",
+     "feito_em",
+     "id",
+     "motivo"
+    ]
+   },
+   "rpc": [
+    "revisao_lead_candidatos",
+    "revisao_lead_desfazer",
+    "revisao_lead_nenhum",
+    "revisao_lead_vincular"
+   ],
+   "errors": [
+    "O caso voltou para a fila"
+   ],
+   "params": [
+    {
+     "name": "TIPO_LEAD",
+     "value": "'lead_bitrix_vinculo'"
+    }
+   ],
+   "hooks": [
+    "useCandidatosDoCaso",
+    "useHistoricoDoCaso",
+    "useDesfazerCaso",
+    "useEscolherNoCaso",
+    "useNenhumServe"
    ]
   },
   "src/hooks/useRiscoChurn.ts": {
@@ -494716,9 +496637,20 @@
     }
    ]
   },
+  "src/pages/cadastro/JuntarPendente.tsx": {
+   "path": "src/pages/cadastro/JuntarPendente.tsx",
+   "lines": 88,
+   "exports": [
+    "function JuntarPendente",
+    "function JuncoesRecentes"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/pages/cadastro/PendenciasPanel.tsx": {
    "path": "src/pages/cadastro/PendenciasPanel.tsx",
-   "lines": 137,
+   "lines": 139,
    "exports": [
     "function PendenciasPanel"
    ],
@@ -494794,6 +496726,23 @@
    "errors": [
     "Não é possível vincular a mesma entidade",
     "Selecione as duas entidades"
+   ]
+  },
+  "src/pages/cadastro/__tests__/JuntarPendente.test.tsx": {
+   "path": "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "juntar cadastro pendente",
+    "só procura quando o gestor pede, junta com o parecido e oferece desfazer",
+    "pedido de saída: vale por padrão, e dizer que não é da pessoa exige o motivo",
+    "sem parecido, deixa buscar outra pessoa",
+    "erro na busca não vira ",
+    "as últimas junções têm volta, e a ressalva aparece",
+    "quem não é gestor não vê as junções"
    ]
   },
   "src/pages/calendario/CalendarioContent.tsx": {
@@ -501946,7 +503895,7 @@
   },
   "supabase/functions/abm-account-scorer/index.ts": {
    "path": "supabase/functions/abm-account-scorer/index.ts",
-   "lines": 235,
+   "lines": 238,
    "exports": [
     "const DESFECHOS_FECHADOS",
     "function negocioAberto"
@@ -520353,6 +522302,28 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql": {
+   "path": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+   "lines": 395,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql": {
+   "path": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+   "lines": 49,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270101180000_revisao_liga_o_lead.sql": {
+   "path": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+   "lines": 426,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270101191000_cron_rotinas_que_se_recusavam.sql": {
+   "path": "supabase/migrations/20270101191000_cron_rotinas_que_se_recusavam.sql",
+   "lines": 69
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -521018,7 +522989,7 @@
   },
   "tests/rls/entrada_de_leads.sql": {
    "path": "tests/rls/entrada_de_leads.sql",
-   "lines": 347,
+   "lines": 353,
    "is_test": true,
    "temporal": [
     "INSERT INTO public.interactions(contact_id, type, title, channel, direction, data_interacao) VALUES (c3, 'note', 'Prova lead', 'note', 'outbound', now() - inter …",
@@ -521084,7 +523055,7 @@
   },
   "tests/rls/functions_authenticated_allowlist.sql": {
    "path": "tests/rls/functions_authenticated_allowlist.sql",
-   "lines": 255,
+   "lines": 266,
    "is_test": true,
    "uses_service_role": true
   },
@@ -521121,6 +523092,12 @@
     "(pg_temp.id('terceira'), 'Prova Volta Terceira', '11222333000181', pg_temp.id('dono'), true, false, now() - interval '1 day');",
     "INSERT INTO public.customers(company_id, vendedor_id, deleted_at) VALUES (pg_temp.id('fica'), NULL, now() - interval '1 day'), (pg_temp.id('arquiva'), 987654321 …"
    ]
+  },
+  "tests/rls/juntar_cadastro_pendente.sql": {
+   "path": "tests/rls/juntar_cadastro_pendente.sql",
+   "lines": 187,
+   "is_test": true,
+   "uses_service_role": true
   },
   "tests/rls/lead_score_persistence_contract.sql": {
    "path": "tests/rls/lead_score_persistence_contract.sql",
@@ -521296,6 +523273,11 @@
    "lines": 64,
    "is_test": true
   },
+  "tests/rls/revisao_liga_o_lead.sql": {
+   "path": "tests/rls/revisao_liga_o_lead.sql",
+   "lines": 166,
+   "is_test": true
+  },
   "tests/rls/rfm_atomicity.sql": {
    "path": "tests/rls/rfm_atomicity.sql",
    "lines": 123,
@@ -521310,7 +523292,7 @@
   },
   "tests/rls/security_definer_hardening.sql": {
    "path": "tests/rls/security_definer_hardening.sql",
-   "lines": 140,
+   "lines": 145,
    "is_test": true,
    "uses_service_role": true
   },
@@ -521483,10 +523465,48 @@
   }
  },
  "git": {
-  "sha": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
+  "sha": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e2a36c1",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)",
+    "files": [
+     "docs/qa/functions-authenticated-allowlist.md",
+     "docs/qa/security-definer-audit.md",
+     "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+     "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
+     "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
+     "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
+     "scripts/revisao/carregar_fila_revisao.py",
+     "src/components/revisao/CasoRevisaoCartao.tsx",
+     "src/components/revisao/EscolherCadastro.tsx",
+     "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
+     "src/components/revisao/__tests__/EscolherCadastro.test.tsx",
+     "src/components/revisao/revisaoTextos.ts",
+     "src/hooks/useFilaRevisao.ts",
+     "src/hooks/useJuntarPendente.ts",
+     "src/hooks/useRevisaoLead.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/FilaRevisao.tsx",
+     "src/pages/cadastro/JuntarPendente.tsx",
+     "src/pages/cadastro/PendenciasPanel.tsx",
+     "src/pages/cadastro/__tests__/JuntarPendente.test.tsx",
+     "supabase/functions/abm-account-scorer/index.ts",
+     "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+     "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+     "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+     "supabase/migrations/20270101191000_cron_rotinas_que_se_recusavam.sql",
+     "tests/rls/entrada_de_leads.sql",
+     "tests/rls/functions_authenticated_allowlist.sql",
+     "tests/rls/juntar_cadastro_pendente.sql",
+     "tests/rls/revisao_liga_o_lead.sql",
+     "tests/rls/security_definer_hardening.sql"
+    ]
+   },
    {
     "sha": "b8fc2c0",
     "date": "2027-01-01",
@@ -522025,34 +524045,56 @@
      "tests/rls/functions_authenticated_allowlist.sql",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "60098bf",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(whaticket): anexos deixam de somar a tabela inteira a cada arquivo e renovam vizinhas numa chamada (#1052)",
-    "files": [
-     "scripts/whaticket/midia_whaticket.py",
-     "scripts/whaticket/test_baixar_conversas_whaticket.py"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/security-definer-audit.md",
-    4
+    5
    ],
    [
     "tests/rls/security_definer_hardening.sql",
-    4
+    5
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
-    3
+    4
    ],
    [
     "tests/rls/functions_authenticated_allowlist.sql",
+    4
+   ],
+   [
+    "src/components/revisao/CasoRevisaoCartao.tsx",
     3
+   ],
+   [
+    "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
+    3
+   ],
+   [
+    "src/components/revisao/revisaoTextos.ts",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "src/pages/FilaRevisao.tsx",
+    3
+   ],
+   [
+    "scripts/revisao/carregar_fila_revisao.py",
+    2
+   ],
+   [
+    "src/hooks/useFilaRevisao.ts",
+    2
+   ],
+   [
+    "tests/rls/entrada_de_leads.sql",
+    2
    ],
    [
     "scripts/ci/banco-descartavel.sh",
@@ -522071,31 +524113,11 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "src/pages/cadastro/TriagemFila.tsx",
     2
    ],
    [
     "src/test/migrations-papeis-e-cnpj.test.ts",
-    2
-   ],
-   [
-    "src/components/revisao/CasoRevisaoCartao.tsx",
-    2
-   ],
-   [
-    "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
-    2
-   ],
-   [
-    "src/components/revisao/revisaoTextos.ts",
-    2
-   ],
-   [
-    "src/pages/FilaRevisao.tsx",
     2
    ],
    [
@@ -522105,18 +524127,6 @@
    [
     "src/hooks/usePlaybooks.ts",
     2
-   ],
-   [
-    "src/pages/QualidadeCadastral.tsx",
-    2
-   ],
-   [
-    "scripts/whaticket/test_baixar_conversas_whaticket.py",
-    2
-   ],
-   [
-    "supabase/functions/generate-offer-suggestions/catalog.ts",
-    1
    ]
   ]
  }

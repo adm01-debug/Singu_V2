@@ -1739,7 +1739,7 @@
     "sql_insert",
     "validar"
    ],
-   "linhas": 291,
+   "linhas": 292,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3909,7 +3909,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 443,
+   "usado_por": 445,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3965,7 +3965,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 70558,
+   "linhas": 70713,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4872,7 +4872,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 158,
+   "usado_por": 160,
    "usado_por_modulos": [
     "components/admin",
     "components/auth",

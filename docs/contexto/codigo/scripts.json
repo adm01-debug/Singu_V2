@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 357,
+ "total": 361,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -3176,6 +3176,42 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+   "descricao": null,
+   "linhas": 57,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
+   "descricao": null,
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
+   "descricao": null,
+   "linhas": 160,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
+   "descricao": null,
+   "linhas": 45,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/monitoring/ai-gateway-partitions-exporter.sh",
    "descricao": "ai-gateway-partitions-exporter.sh — Rodada 59/10 Emite metricas Prometheus (textfile collector) sobre as particoes de",
    "linhas": 180,
@@ -3325,7 +3361,7 @@
   {
    "arquivo": "scripts/revisao/carregar_fila_revisao.py",
    "descricao": "Carrega na fila de revisão do Singu (public.fila_revisao, migration 20261231121500) os casos duvidosos das",
-   "linhas": 291,
+   "linhas": 292,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

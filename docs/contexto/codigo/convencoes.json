@@ -6,12 +6,12 @@
    "src/pages (158)"
   ],
   "componentes": [
-   "src/components (1115)",
-   "src/pages (188)",
+   "src/components (1116)",
+   "src/pages (189)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (502)",
+   "src/hooks (504)",
    "src/components (17)",
    "src/stores (4)"
   ],
@@ -21,14 +21,14 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (307)",
+   "co-localizado (__tests__) (309)",
    "co-localizado (*.test) (197)",
    "outro (39)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/migration (182)",
+   "scripts/migration (186)",
    "scripts/bitrix (17)",
    "scripts/conversas (16)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1312)"
+  ".tsx (1314)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)",
    "fix(ci): banco descartavel cria particoes mensais antes da 20261216235000 (#1179)",
    "fix(ofertas): sugestão volta a ler o catálogo real de produtos (#1176)",
    "chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)",
-   "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)",
-   "chore(deps-dev): bump ws from 8.23.1 to 8.23.4 (#1172)"
+   "chore(deps-dev): bump js-yaml from 3.15.2 to 3.15.3 (#1173)"
   ]
  },
  "pr_template": null,

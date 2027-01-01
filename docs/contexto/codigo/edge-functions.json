@@ -174,7 +174,7 @@
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
    "arquivos": 2,
-   "linhas": 260,
+   "linhas": 263,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

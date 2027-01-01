@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
+  "commit": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
   "branch": "main",
-  "data_commit": "2027-01-01T07:45:15-03:00",
+  "data_commit": "2027-01-01T09:46:57-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e2a36c1",
+    "data": "2027-01-01",
+    "assunto": "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)"
+   },
    {
     "sha": "b8fc2c0",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "d636e7d",
     "data": "2026-12-26",
     "assunto": "fix: áudio volta a tocar, retentativa segura e sem mensagem repetida (#1098)"
-   },
-   {
-    "sha": "4297494",
-    "data": "2026-12-26",
-    "assunto": "fix(contatos): dono volta a arquivar e restaurar o próprio contato (#1107)"
    }
   ],
-  "arquivos_mudados_7d": 379,
+  "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -226,7 +226,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "e2e/support/contacts.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
@@ -238,15 +246,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5221,
-  "arquivos_codigo": 3187,
-  "linhas_codigo": 550090,
+  "arquivos_total": 5237,
+  "arquivos_codigo": 3193,
+  "linhas_codigo": 550830,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 127,
   "modulos": 180,
-  "componentes": 1312,
-  "hooks": 530,
+  "componentes": 1314,
+  "hooks": 532,
   "edge_functions": 122,
-  "tabelas": 605,
-  "migrations": 1351,
+  "tabelas": 607,
+  "migrations": 1355,
   "cron_jobs": 69,
-  "testes": 583,
+  "testes": 585,
   "workflows": 14,
-  "scripts": 357,
+  "scripts": 361,
   "docs_md": 213
  },
  "por_pasta": {
@@ -656,7 +656,7 @@
   },
   "scripts/revisao": {
    "arquivos": 2,
-   "linhas": 492
+   "linhas": 493
   },
   "scripts/rls-matrix": {
    "arquivos": 2,
@@ -699,8 +699,8 @@
    "linhas": 1016
   },
   "src/components": {
-   "arquivos": 1271,
-   "linhas": 178510
+   "arquivos": 1273,
+   "linhas": 178712
   },
   "src/config": {
    "arquivos": 1,
@@ -719,12 +719,12 @@
    "linhas": 1874
   },
   "src/hooks": {
-   "arquivos": 710,
-   "linhas": 91400
+   "arquivos": 712,
+   "linhas": 91586
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70620
+   "linhas": 70775
   },
   "src/lib": {
    "arquivos": 182,
@@ -735,8 +735,8 @@
    "linhas": 110
   },
   "src/pages": {
-   "arquivos": 220,
-   "linhas": 39845
+   "arquivos": 222,
+   "linhas": 40038
   },
   "src/store": {
    "arquivos": 1,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 289,
-   "linhas": 50209
+   "linhas": 50212
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -818,7 +818,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 70558
+   "linhas": 70713
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1059,6 +1059,7 @@
    "lead_score_rules",
    "lead_score_threshold_automations",
    "lead_scores",
+   "lead_vinculo_revisao",
    "mql_criteria",
    "notification_logs",
    "notifications",
@@ -1245,7 +1246,10 @@
    "scripts/hardening/check-indexes-unused.sql",
    "scripts/hardening/check-publication-without-pk.sql",
    "scripts/hardening/check-replication-config.sql",
-   "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql"
+   "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
+   "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
+   "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
+   "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

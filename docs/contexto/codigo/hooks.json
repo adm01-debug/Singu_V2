@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 530,
+ "total": 532,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -7146,11 +7146,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/leads/LeadEntrada.tsx",
     "src/hooks/useLeads.ts",
-    "src/pages/Leads.tsx"
+    "src/pages/Leads.tsx",
+    "src/pages/cadastro/JuntarPendente.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -7187,7 +7188,7 @@
     "useDecisaoRevisao",
     "useFilaRevisao"
    ],
-   "linhas": 130,
+   "linhas": 132,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7200,12 +7201,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/revisao/CasoRevisaoCartao.tsx",
+    "src/hooks/useRevisaoLead.ts",
     "src/pages/FilaRevisao.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFocusTrap.ts",
@@ -8456,6 +8458,40 @@
     "src/pages/empresas/EmpresasContent.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useJuntarPendente.ts",
+   "hooks_exportados": [
+    "useDesfazerJuncao",
+    "useJuncoesRecentes",
+    "useJuntarPendente",
+    "useParecidosDoPendente",
+    "usePedidoDeSaida"
+   ],
+   "linhas": 109,
+   "dominio": "hooks",
+   "tabelas": [
+    "contato_fusoes",
+    "contato_nao_contatar"
+   ],
+   "rpcs": [
+    "contato_fusao_desfazer",
+    "contato_juntar_pendente",
+    "contato_pendente_parecidos"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useDepoisDeMudar",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/cadastro/JuntarPendente.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useKeyboardShortcutsEnhanced.ts",
@@ -11442,6 +11478,41 @@
     "src/components/dashboard/ResumoOperacionalCard.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRevisaoLead.ts",
+   "hooks_exportados": [
+    "useCandidatosDoCaso",
+    "useDesfazerCaso",
+    "useEscolherNoCaso",
+    "useHistoricoDoCaso",
+    "useNenhumServe"
+   ],
+   "linhas": 75,
+   "dominio": "hooks",
+   "tabelas": [
+    "lead_vinculo_revisao"
+   ],
+   "rpcs": [
+    "revisao_lead_candidatos",
+    "revisao_lead_desfazer",
+    "revisao_lead_nenhum",
+    "revisao_lead_vincular"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMudarCaso",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/revisao/CasoRevisaoCartao.tsx",
+    "src/components/revisao/EscolherCadastro.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useRevOps.ts",
