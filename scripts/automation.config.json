@@ -5918,6 +5918,21 @@
         "manual"
       ],
       "reason": "Teste do wrapper psql-com-retry: prova que so falha de infraestrutura repete a tentativa e que erro de SQL ou guarda nao repete. Chamado pelo passo \"Validar o comportamento dos gates de banco sem banco nenhum\" no ci.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-6882ab13faad482f",
+      "kind": "legacy",
+      "files": [
+        "scripts/migration/reconcile-ledger.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/migration/reconcile-ledger.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de reconciliacao de ledger; execucao manual controlada pelo operador com PGHOST definido. Suporta --dry-run; nao roda sozinho."
     }
   ],
   "ci": [
