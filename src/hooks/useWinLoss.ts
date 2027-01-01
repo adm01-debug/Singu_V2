@@ -3,10 +3,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { z } from 'zod';
+import { ErroDeRegra, exigirAlteracao } from '@/lib/erroDeRegra';
 import type { Tables } from '@/integrations/supabase/types';
 
 // ── Types ──────────────────────────────────────────
-
 export type WinLossOutcome = 'won' | 'lost' | 'no_decision' | 'pending';
 export type ReasonCategory = 'price' | 'product' | 'timing' | 'relationship' | 'competition' | 'budget' | 'authority' | 'need' | 'other';
 export type ReasonOutcomeType = 'won' | 'lost' | 'both';
@@ -45,12 +45,8 @@ export interface Competitor {
   id: string;
   name: string;
   website: string | null;
-  strengths: string[];
-  weaknesses: string[];
-  typical_price_range: string | null;
-  win_rate_against: number;
-  notes: string | null;
-  active: boolean;
+  strengths: string[]; weaknesses: string[]; typical_price_range: string | null;
+  win_rate_against: number; notes: string | null; active: boolean;
 }
 
 export interface WinLossInsight {
@@ -73,7 +69,6 @@ interface RecordsFilter {
 }
 
 // ── Records ──────────────────────────────────────────
-
 export function useWinLossRecords(filters: RecordsFilter = {}) {
   const { user } = useAuth();
   return useQuery({
@@ -168,7 +163,6 @@ export function useDeleteWinLossRecord() {
 }
 
 // ── Reasons ──────────────────────────────────────────
-
 export function useWinLossReasons(outcome?: ReasonOutcomeType) {
   const { user } = useAuth();
   return useQuery({
@@ -258,7 +252,6 @@ function normalizeCompetitor(row: Tables<'competitors'>, records: Array<{ compet
 }
 
 // ── Competitors ──────────────────────────────────────
-
 export function useCompetitors() {
   const { user } = useAuth();
   return useQuery({
@@ -327,16 +320,16 @@ export function useDeleteCompetitor() {
   return useMutation({
     mutationFn: async (id: string) => {
       if (!user) throw new Error('Não autenticado');
-      const { error } = await supabase.from('competitors').update({ is_active: false }).eq('id', id);
+      const { data, error } = await supabase.from('competitors').update({ is_active: false }).eq('id', id).select('id');
       if (error) throw error;
+      exigirAlteracao(data, 'Só quem cadastrou o concorrente, ou a gestão, pode remover.');
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['competitors'] }),
-    onError: () => toast.error('Erro ao remover concorrente'),
+    onError: (e) => toast.error(e instanceof ErroDeRegra ? e.message : 'Erro ao remover concorrente'),
   });
 }
 
 // ── Metrics ─────────────────────────────────────────
-
 export interface WinLossMetrics {
   total: number;
   won: number;
@@ -438,7 +431,6 @@ export function useWinLossMetrics(periodDays = 90) {
 }
 
 // ── Insights ────────────────────────────────────────
-
 export function useWinLossInsights() {
   const { user } = useAuth();
   return useQuery({

@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCampaignRecipients } from '@/hooks/useCampaignRecipients';
 import { useEmailCampaigns, type EmailCampaign } from '@/hooks/useEmailCampaigns';
+import { SendCampaignButton } from './SendCampaignButton';
 import { Mail, Eye, MousePointerClick, AlertTriangle, Send, CheckCircle2, Clock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -22,6 +23,9 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
   clicked:   { label: 'Clicado',    cls: 'bg-success text-success-foreground' },
   bounced:   { label: 'Bounce',     cls: 'bg-destructive/10 text-destructive' },
   unsubscribed: { label: 'Cancelou', cls: 'bg-warning/10 text-warning' },
+  delivered: { label: 'Entregue', cls: 'bg-success/10 text-success' },
+  complained: { label: 'Reclamou', cls: 'bg-destructive/10 text-destructive' },
+  failed:    { label: 'Não enviado', cls: 'bg-destructive/10 text-destructive' },
 };
 
 export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
@@ -64,8 +68,8 @@ export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
           {campaign.status === 'draft' && (
             <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-3">
               <p className="text-xs text-muted-foreground mb-2">
-                Esta campanha ainda é um rascunho. Ao enviar, todos os contatos com email válido
-                serão materializados como destinatários.
+                Esta campanha ainda é um rascunho. Primeiro prepare os destinatários (contatos com
+                email válido); depois use "Enviar agora".
               </p>
               <Button
                 size="sm"
@@ -77,6 +81,8 @@ export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
               </Button>
             </div>
           )}
+
+          <SendCampaignButton campaign={campaign} />
 
           {campaign.status === 'sent' && campaign.sent_at && (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -102,7 +108,7 @@ export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
                 <div className="p-8 text-center">
                   <Clock className="w-8 h-8 mx-auto text-muted-foreground mb-2" />
                   <p className="text-xs text-muted-foreground">
-                    Nenhum destinatário ainda. {campaign.status === 'draft' && 'Envie a campanha para materializar.'}
+                    Nenhum destinatário ainda. {campaign.status === 'draft' && 'Prepare os destinatários para enviar.'}
                   </p>
                 </div>
               ) : (
@@ -117,6 +123,9 @@ export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
                             <p className="text-[10px] text-muted-foreground">
                               {formatDistanceToNow(new Date(r.sent_at), { addSuffix: true, locale: ptBR })}
                             </p>
+                          )}
+                          {r.bounce_reason && (
+                            <p className="text-[10px] text-destructive truncate">{r.bounce_reason}</p>
                           )}
                         </div>
                         <Badge className={`text-[10px] ${badge.cls}`} variant="secondary">

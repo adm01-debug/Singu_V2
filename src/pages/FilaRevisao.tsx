@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ListChecks } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,10 +25,12 @@ const STATUS_OPCOES: { valor: StatusRevisao | typeof TODOS; texto: string }[] = 
 /**
  * Fila de revisão: casos duvidosos das importações (leads do Bitrix, empresas citadas no WhaTicket,
  * nomes de PA...) para a equipe aprovar ou recusar. Aprovar só registra a decisão, menos nos cadastros
- * repetidos (cnpj_repetido e empresa_sem_cnpj_repetida): neles o banco junta as duas na mesma transação.
+ * repetidos (cnpj_repetido e empresa_sem_cnpj_repetida), em que o banco junta as duas na mesma transação, e nos
+ * pedidos de cadastro (cadastro_empresa), em que ele cria a empresa.
  */
 export default function FilaRevisao() {
-  const [tipo, setTipo] = useState<string>(TODOS);
+  const [params] = useSearchParams();
+  const [tipo, setTipo] = useState<string>(() => params.get('tipo') || TODOS);
   const [status, setStatus] = useState<StatusRevisao | typeof TODOS>('pendente');
   const { hasRole } = useRBAC();
   const podeDecidir = hasRole('admin') || hasRole('manager') || hasRole('inteligencia_comercial');
@@ -47,8 +50,8 @@ export default function FilaRevisao() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Fila de revisão</h1>
           <p className="text-sm text-muted-foreground">
-            Casos que o sistema não pode decidir sozinho. Nos cadastros repetidos, aprovar junta as duas empresas na hora.
-            Nos demais, aprovar só registra a decisão.
+            Casos que o sistema não pode decidir sozinho. Nos cadastros repetidos, aprovar junta as duas empresas na hora; nos
+            pedidos de cadastro, cria a empresa. Nos demais, aprovar só registra a decisão.
           </p>
         </div>
 
@@ -95,6 +98,7 @@ export default function FilaRevisao() {
                   <SelectTrigger id="revisao-tipo" className="w-56"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value={TODOS}>Todos os tipos</SelectItem>
+                    {tipo !== TODOS && !tipos.some((t) => t.tipo === tipo) && <SelectItem value={tipo}>{nomeDoTipo(tipo)}</SelectItem>}
                     {tipos.map((t) => <SelectItem key={t.tipo} value={t.tipo}>{nomeDoTipo(t.tipo)}</SelectItem>)}
                   </SelectContent>
                 </Select>

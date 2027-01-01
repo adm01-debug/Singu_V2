@@ -11,6 +11,7 @@ export interface CampaignRecipient {
   sent_at: string | null;
   opened_at: string | null;
   clicked_at: string | null;
+  bounce_reason?: string | null;
   created_at: string;
 }
 
@@ -24,7 +25,7 @@ export function useCampaignRecipients(campaignId?: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('campaign_recipients')
-        .select('id, campaign_id, contact_id, email, status, sent_at, opened_at, clicked_at, created_at')
+        .select('id, campaign_id, contact_id, email, status, sent_at, opened_at, clicked_at, bounce_reason, created_at')
         .eq('campaign_id', campaignId!)
         .order('created_at', { ascending: false })
         .limit(500);

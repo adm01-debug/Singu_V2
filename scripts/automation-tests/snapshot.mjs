@@ -99,3 +99,103 @@ test("hashes da ponte protegem helpers cached contra alteração de terceiro", (
   assert.notEqual(uninstall.status, 0);
   assert.match(uninstall.stdout + uninstall.stderr, /terceiro/);
 });
+
+/** Hook instalado: runtime e registro vêm da cópia aprovada (main); a raiz é o ramo que está sendo enviado. */
+function installedRuntime(t) {
+  const f = fixture(t);
+  const home = join(f.root, "fixture-home"),
+    store = join(home, ".local/share/repo-maintenance"),
+    snapshot = join(store, "snapshots/fixture"),
+    installed = join(store, "profiles/fixture.json");
+  mkdirSync(snapshot, { recursive: true });
+  for (const rel of [
+    "scripts",
+    ".github",
+    "package.json",
+    "graphify.local.json",
+  ])
+    cpSync(join(f.root, rel), join(snapshot, rel), { recursive: true });
+  mkdirSync(dirname(installed), { recursive: true });
+  writeFileSync(
+    installed,
+    JSON.stringify({
+      ...f.config,
+      snapshot: { root: snapshot, ref: "1".repeat(40) },
+    }),
+  );
+  const doctor = () => {
+    const r = f.run(
+      process.execPath,
+      [
+        join(snapshot, "scripts/automation.mjs"),
+        "--root",
+        f.root,
+        "--config",
+        installed,
+        "doctor",
+        "--static",
+      ],
+      { env: { ...process.env, HOME: home } },
+    );
+    return {
+      status: r.status,
+      issues: JSON.parse(r.stdout).issues || [],
+      raw: r.stderr + r.stdout,
+    };
+  };
+  const registro = (extra = {}) => ({
+    id: "manual-novo",
+    kind: "legacy",
+    files: ["scripts/novo.py"],
+    manual: ["python3", "scripts/novo.py"],
+    triggers: ["manual"],
+    reason: "Carga única, executada à mão com o ok do dono.",
+    ...extra,
+  });
+  return { f, doctor, registro };
+}
+
+test("programa novo registrado no próprio ramo passa no hook instalado", (t) => {
+  const { f, doctor, registro } = installedRuntime(t);
+  assert.equal(doctor().status, 0, "sem mudança o ramo passa");
+  f.write("scripts/novo.py", "print('novo')\n");
+  f.config.registrations.push(registro());
+  f.save();
+  const r = doctor();
+  assert.equal(r.status, 0, r.raw);
+});
+
+test("programa novo sem registro no ramo continua recusado", (t) => {
+  const { f, doctor } = installedRuntime(t);
+  f.write("scripts/novo.py", "print('novo')\n");
+  const r = doctor();
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.issues, ["script sem registro/gatilho: scripts/novo.py"]);
+});
+
+test("registro do ramo segue as mesmas regras: catch-all, arquivo ausente e JSON quebrado reprovam", (t) => {
+  const { f, doctor, registro } = installedRuntime(t);
+  f.write("scripts/novo.py", "print('novo')\n");
+  f.config.registrations.push(registro({ files: ["scripts/**"] }));
+  f.save();
+  let r = doctor();
+  assert.equal(r.status, 1);
+  assert.match(r.issues.join("\n"), /arquivos exatos/);
+  assert.match(
+    r.issues.join("\n"),
+    /script sem registro\/gatilho: scripts\/novo\.py/,
+  );
+  f.config.registrations.pop();
+  f.config.registrations.push(
+    registro({ files: ["scripts/novo.py", "scripts/sumiu.py"] }),
+  );
+  f.save();
+  r = doctor();
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.issues, [
+    "arquivo ausente: scripts/sumiu.py",
+    "registro sem arquivo: manual-novo/scripts/sumiu.py",
+  ]);
+  f.write("scripts/automation.config.json", "{ quebrado");
+  assert.equal(doctor().status, 1);
+});

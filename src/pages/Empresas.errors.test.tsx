@@ -22,6 +22,7 @@ vi.mock('@/hooks/useCompanies', () => ({ useCompanies: () => ({
 vi.mock('@/hooks/useContacts', () => ({ useContacts: () => ({ contacts: [] }) }));
 vi.mock('@/hooks/useInteractions', () => ({ useInteractions: () => ({ interactions: [] }) }));
 vi.mock('@/hooks/useCompanyFilterOptions', () => ({ useCompanyFilterOptions: () => ({}) }));
+vi.mock('@/hooks/useRBAC', () => ({ useRBAC: () => ({ hasRole: () => true, isLoading: false }) }));
 vi.mock('@/hooks/useKeyboardShortcutsEnhanced', () => ({
   useListNavigation: () => ({ selectedIndex: -1 }), useKeyboardShortcutsEnhanced: vi.fn(),
 }));
