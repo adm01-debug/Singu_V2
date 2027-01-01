@@ -33,6 +33,11 @@ MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
 CONTAINER="sing-${REPLAY_NOME:-replay}-$$"
 
+# Garante as partições mensais de ai_gateway_metrics até o mês corrente: as migrations de 23/07/2026 criam só
+# de now()-3 a now()+3 meses, e a 20261216235000 cita 2026_09..2027_01 pelo nome; sem isto o banco do zero
+# quebra a cada virada de mês.
+PARTICOES_SQL="select public.ensure_ai_gateway_metrics_partition(d::date) from generate_series('2026-07-01'::date, date_trunc('month', now())::date, interval '1 month') d;"
+
 if ! command -v docker >/dev/null 2>&1; then
   echo "SKIP: Docker nao disponivel ? drill de replay exige container efemero." >&2
   exit 0
@@ -97,6 +102,15 @@ while IFS= read -r arquivo; do
     echo "  FALHA $(basename "$arquivo")"
     grep -i 'ERROR:' /tmp/replay-um.log | head -2 | sed 's/^/    /'
   fi
+  case "$(basename "$arquivo")" in
+    20260723154140_*.sql)
+      ${EXEC[@]} "$CONN -v ON_ERROR_STOP=1 -q -c \"$PARTICOES_SQL\"" >/tmp/replay-part.log 2>&1
+      if grep -qi 'ERROR:' /tmp/replay-part.log; then
+        falhas+=("particoes-mensais")
+        echo "  FALHA particoes-mensais"
+        grep -i 'ERROR:' /tmp/replay-part.log | head -2 | sed 's/^/    /'
+      fi ;;
+  esac
 done < <(find "$MIGRATIONS" -maxdepth 1 -name '*.sql' | sort)
 
 echo "== resultado: $((total-${#falhas[@]}))/$total aplicadas, ${#falhas[@]} falha(s)"
