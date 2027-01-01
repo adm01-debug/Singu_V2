@@ -177,11 +177,32 @@ if ! FORA_DE_SINCRONIA="$(verificar_lista)"; then
   echo "WARNING: listas do full-audit.sh fora de sincronia: ${FORA_DE_SINCRONIA//$'\n'/; }"
 fi
 
+# Aceites: condições que o provedor não permite corrigir. Ver full-audit-aceites.txt.
+declare -A ACEITO=()
+ACEITES_FILE="$SCRIPT_DIR/full-audit-aceites.txt"
+if [[ -f "$ACEITES_FILE" ]]; then
+  while IFS='|' read -r _f _motivo _evid _acao; do
+    [[ -z "${_f// }" || "${_f:0:1}" == "#" ]] && continue
+    ACEITO[$_f]="${_motivo}"
+  done < "$ACEITES_FILE"
+fi
+
 FAILED=0
+ACEITOS=0
+ACEITES_OBSOLETOS=()
 for f in "${FATAL[@]}"; do
   log "FATAL: $f"
   if ! psql "$DEST_DB_URL" -X -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/$f"; then
-    log "FAIL: $f"; FAILED=$((FAILED+1))
+    if [[ -n "${ACEITO[$f]:-}" ]]; then
+      log "ACEITO: $f — ${ACEITO[$f]}"
+      ACEITOS=$((ACEITOS+1))
+    else
+      log "FAIL: $f"; FAILED=$((FAILED+1))
+    fi
+  elif [[ -n "${ACEITO[$f]:-}" ]]; then
+    # Passou mesmo tendo aceite: a condicao sumiu, o aceite virou divida morta.
+    log "ACEITE OBSOLETO: $f passou — remover a linha de full-audit-aceites.txt"
+    ACEITES_OBSOLETOS+=("$f")
   fi
 done
 
@@ -194,7 +215,8 @@ for f in "${WARN[@]}"; do
 done
 
 if [[ "$FAILED" -gt 0 ]]; then
-  log "AUDIT FAILED: $FAILED check(s) fatal(is), $WARNED warn(s) com saida != 0"
+  log "AUDIT FAILED: $FAILED check(s) fatal(is), $WARNED warn(s) com saida != 0, $ACEITOS aceito(s)"
   exit 1
 fi
-log "OK Audit completo (SQL): 0 fatal, $WARNED warn(s) com saida != 0. Rode pitr-window-verifier.sh, connection-pool-exhaustion-canary.sh e timeline-divergence-guard.sh separadamente."
+log "OK Audit completo (SQL): 0 fatal, $WARNED warn(s) com saida != 0, $ACEITOS aceito(s) documentado(s) em full-audit-aceites.txt. Rode pitr-window-verifier.sh, connection-pool-exhaustion-canary.sh e timeline-divergence-guard.sh separadamente."
+[[ ${#ACEITES_OBSOLETOS[@]} -eq 0 ]] || log "LIMPEZA: ${#ACEITES_OBSOLETOS[@]} aceite(s) obsoleto(s): ${ACEITES_OBSOLETOS[*]}"

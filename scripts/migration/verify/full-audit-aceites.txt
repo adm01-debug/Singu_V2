@@ -1,0 +1,6 @@
+# EXCEÇÕES DOCUMENTADAS do full-audit — condições que o provedor não permite corrigir.
+# Formato: <arquivo-do-guard>|<motivo>|evidência verificada|ação do dono
+# Um por linha. Linha vazia e linha com # são ignoradas.
+# Remover a linha assim que a condição deixar de existir (o full-audit avisa se o aceite ficou obsoleto).
+collation-version-mismatch.sql|glibc do host foi atualizado e o Supabase não expõe ALTER DATABASE ... REFRESH COLLATION VERSION nem REINDEX de sistema; a ordem de strings é do provedor|drift 153.120 -> 153.121 apenas em postgres e template1 (bases de sistema). Nossas bases e collations de usuário: 0 drift|pedir ao suporte Supabase o REFRESH COLLATION VERSION ou aguardar manutenção do provedor
+checksum-failures-guard.sql|data_checksums=off é decisão de cluster do Supabase, sem pg_checksums/restart acessível|zero falhas de checksum registradas (pg_stat_database.checksum_failures = 0 em todos os bancos)|solicitar ao Supabase cluster com data checksums
