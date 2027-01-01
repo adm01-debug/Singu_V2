@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
+  "sha": "a58a431e46826cf2569cd99faf2097dbbb7ffab9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2027-01-01 12:47 UTC",
-  "files_total": 5350,
-  "code_files": 4790,
-  "code_lines": 679445
+  "generated_at": "2027-01-01 14:33 UTC",
+  "files_total": 5374,
+  "code_files": 4814,
+  "code_lines": 680606
  },
  "version": "1.3.2",
- "facts_hash": "8ba0ce0f045e7efa",
+ "facts_hash": "a714049f1786c360",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1601,
+   ".sql": 1625,
    ".tsx": 1562,
    ".ts": 1398,
    ".mjs": 131,
@@ -4018,6 +4018,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261207250000_recupera_colunas_somente_producao.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
      }
     ],
     "constraints": [
@@ -30427,7 +30434,7 @@
     "columns": [
      {
       "name": "id",
-      "type": "int4 NOT NULL",
+      "type": "int4 NOT NULL SET DEFAULT NULL",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260110000002_baseline_compat_idempotente.sql"
@@ -30549,7 +30556,7 @@
      "CONSTRAINT users_pkey PRIMARY KEY (id)"
     ],
     "src": "supabase/migrations/20260110000002_baseline_compat_idempotente.sql",
-    "comment": "",
+    "comment": "Equipe operacional (rodizio, carteira, avaliacao de parceiros). Chave e o e-mail do Auth; sem Bitrix.",
     "origin": "migration"
    },
    "workspace_accounts": {
@@ -34202,6 +34209,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
      }
     ],
     "constraints": [],
@@ -35160,6 +35174,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
      }
     ],
     "constraints": [],
@@ -43175,43 +43196,57 @@
    "zapp_history.admin_grants": {
     "columns": [
      {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+     },
+     {
       "name": "user_id",
-      "type": "UUID PRIMARY KEY",
-      "fk": "",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql"
-     },
-     {
-      "name": "granted_by",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql"
-     },
-     {
-      "name": "granted_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql"
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
      },
      {
       "name": "note",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql"
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
      },
      {
-      "name": "source",
-      "type": "TEXT DEFAULT 'manual'",
+      "name": "granted_by",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260409133139_zapp_history_41_bootstrap_admin_grants.sql"
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+     },
+     {
+      "name": "encerrada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+     },
+     {
+      "name": "encerrada_motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
     "comment": "Usuários com acesso total ao histórico (override do ownership). Popular manualmente pelo service_role.",
     "origin": "migration"
    },
@@ -51927,7 +51962,6 @@
     "constraints": [
      "CONSTRAINT user_contacts_link_permission_check CHECK ((permission = ANY (ARRAY['view'::text, 'edit'::text, 'admin'::text])))",
      "constraint user_contacts_link_pkey PRIMARY KEY (id)",
-     "constraint user_contacts_link_user_id_contact_id_key UNIQUE (user_id, contact_id)",
      "constraint user_contacts_link_contact_id_fkey FOREIGN KEY (contact_id) REFERENCES public.contacts(id) ON DELETE CASCADE",
      "constraint user_contacts_link_shared_by_fkey FOREIGN KEY (shared_by) REFERENCES public.profiles(id)",
      "constraint user_contacts_link_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id) ON DELETE CASCADE"
@@ -62207,16 +62241,6 @@
     "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
    },
    {
-    "name": "clients_all",
-    "table": "clients",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
     "name": "teams_select",
     "table": "teams",
     "cmd": "SELECT",
@@ -62267,16 +62291,6 @@
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
    },
    {
-    "name": "sales_tasks_all",
-    "table": "sales_tasks",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
     "name": "playbooks_all",
     "table": "playbooks",
     "cmd": "ALL",
@@ -62295,36 +62309,6 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
-    "name": "achievements_all",
-    "table": "achievements",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "challenges_all",
-    "table": "weekly_challenges",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "daily_challenges_all",
-    "table": "daily_challenges",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
    },
    {
     "name": "badges_all",
@@ -64247,16 +64231,6 @@
     "src": "supabase/migrations/20260408200219_zapp_history_08_helpers_and_rls.sql"
    },
    {
-    "name": "ag_admin_read",
-    "table": "zapp_history.admin_grants",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "user_id = auth.uid() OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260408200219_zapp_history_08_helpers_and_rls.sql"
-   },
-   {
     "name": "acl_admin_read",
     "table": "zapp_history.ai_cost_log",
     "cmd": "SELECT",
@@ -64277,16 +64251,6 @@
     "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
    },
    {
-    "name": "wm_authenticated_read",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'whatsapp-media' AND auth.uid() IS NOT NULL AND ( EXISTS ( SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid() ) OR ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact( ((storage.foldername(name))[2])::uuid, auth.uid() ) ) )",
-    "check": "",
-    "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
-   },
-   {
     "name": "am_service_all",
     "table": "storage.objects",
     "cmd": "ALL",
@@ -64294,16 +64258,6 @@
     "mode": "permissive",
     "using": "bucket_id = 'audio-messages' AND auth.role() = 'service_role'",
     "check": "bucket_id = 'audio-messages' AND auth.role() = 'service_role'",
-    "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
-   },
-   {
-    "name": "am_authenticated_read",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'audio-messages' AND auth.uid() IS NOT NULL AND ( EXISTS ( SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid() ) OR ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact( ((storage.foldername(name))[2])::uuid, auth.uid() ) ) )",
-    "check": "",
     "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
    },
    {
@@ -69107,36 +69061,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Users can view report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
-    "name": "Users can insert report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((select auth.uid()) IS NOT NULL)",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can update report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) IS NOT NULL)",
-    "check": "((select auth.uid()) IS NOT NULL)",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
     "name": "Users can view their own notification logs",
     "table": "notification_logs",
     "cmd": "SELECT",
@@ -69745,26 +69669,6 @@
     "using": "public_token IS NOT NULL AND status = 'pending'",
     "check": "public_token IS NOT NULL",
     "src": "supabase/migrations/20260720000001_sec1_fix_public_views_token_exposure.sql"
-   },
-   {
-    "name": "logos_authenticated_insert",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "src": "supabase/migrations/20260721000043_harden_logos_bucket.sql"
-   },
-   {
-    "name": "logos_authenticated_update",
-    "table": "storage.objects",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "check": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "src": "supabase/migrations/20260721000043_harden_logos_bucket.sql"
    },
    {
     "name": "tasks_select",
@@ -72417,26 +72321,6 @@
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
-    "name": "badges_read_authenticated",
-    "table": "badges",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "badges_admin_all",
-    "table": "badges",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
     "name": "battle_participants_read_authenticated",
     "table": "battle_participants",
     "cmd": "SELECT",
@@ -72944,16 +72828,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "deal_competitors_admin_all",
-    "table": "deal_competitors",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "public.has_role(auth.uid(), 'admin')",
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
@@ -74917,16 +74791,6 @@
     "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
    },
    {
-    "name": "duplicate_candidates_all",
-    "table": "duplicate_candidates",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
-   },
-   {
     "name": "emotional_trend_snapshots_owner_access",
     "table": "emotional_trend_snapshots",
     "cmd": "ALL",
@@ -75697,16 +75561,6 @@
     "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
    },
    {
-    "name": "user_contacts_link_owner_access",
-    "table": "user_contacts_link",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(user_id = ( SELECT auth.uid() AS uid))",
-    "check": "(user_id = ( SELECT auth.uid() AS uid))",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
     "name": "vak_profiles_owner_access",
     "table": "vak_profiles",
     "cmd": "ALL",
@@ -75762,9 +75616,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) )",
+    "using": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id)",
     "check": "",
-    "src": "supabase/migrations/20261209173000_habilita_compartilhamento_de_contato.sql"
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
    },
    {
     "name": "contacts_compartilhado_update",
@@ -75772,9 +75626,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.permission IN ('edit', 'admin') )",
-    "check": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.permission IN ('edit', 'admin') )",
-    "src": "supabase/migrations/20261209173000_habilita_compartilhamento_de_contato.sql"
+    "using": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id AND ucl.permission IN ('edit', 'admin'))",
+    "check": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id AND ucl.permission IN ('edit', 'admin'))",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
    },
    {
     "name": "salesperson_xp_dono",
@@ -75863,8 +75717,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
-    "check": "shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
-    "src": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql"
+    "check": "shared_by = (SELECT auth.uid()) AND user_id <> (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(user_contacts_link.contact_id))",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
    },
    {
     "name": "contact_relatives_audit_select_admin",
@@ -76425,6 +76279,246 @@
     "using": "public.fn_pode_ver_reprovadas_ic()",
     "check": "",
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
+   },
+   {
+    "name": "ag_admin_read",
+    "table": "zapp_history.admin_grants",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid()) AND encerrada_em IS NULL",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "wm_authenticated_read",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'whatsapp-media' AND (SELECT auth.uid()) IS NOT NULL AND ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact(((storage.foldername(name))[2])::uuid, (SELECT auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "am_authenticated_read",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'audio-messages' AND (SELECT auth.uid()) IS NOT NULL AND ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact(((storage.foldername(name))[2])::uuid, (SELECT auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "user_contacts_link_recebido_le",
+    "table": "user_contacts_link",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
+   },
+   {
+    "name": "user_contacts_link_recebido_sai",
+    "table": "user_contacts_link",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
+   },
+   {
+    "name": "sales_tasks_ver",
+    "table": "sales_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "sales_tasks_criar",
+    "table": "sales_tasks",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel()) AND (salesperson_id IS NULL OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid())))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "sales_tasks_alterar",
+    "table": "sales_tasks",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_ver",
+    "table": "clients",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.sales_tasks t WHERE t.client_id = clients.id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_criar",
+    "table": "clients",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_alterar",
+    "table": "clients",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_ver",
+    "table": "competitors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_criar",
+    "table": "competitors",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_alterar",
+    "table": "competitors",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_ver",
+    "table": "deal_competitors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_criar",
+    "table": "deal_competitors",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_alterar",
+    "table": "deal_competitors",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "duplicate_candidates_ver",
+    "table": "duplicate_candidates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "duplicate_candidates_alterar",
+    "table": "duplicate_candidates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "inactivity_alerts_ver",
+    "table": "inactivity_alerts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "inactivity_alerts_alterar",
+    "table": "inactivity_alerts",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_contato_editavel(contact_id)",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_ver",
+    "table": "contact_report_overrides",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_criar",
+    "table": "contact_report_overrides",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_alterar",
+    "table": "contact_report_overrides",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.fn_contato_editavel(contact_id)",
+    "check": "public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "name": "empresa_fusoes_leitura_por_papel",
@@ -80175,6 +80269,42 @@
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
    },
    {
+    "name": "trg_users_uma_ficha_por_login",
+    "when": "BEFORE INSERT OR UPDATE OF EMAIL",
+    "table": "users",
+    "function": "fn_equipe_uma_ficha_por_login",
+    "condition": "(new.email IS NOT NULL)",
+    "each": "row",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "name": "trg_profiles_uma_ficha_por_login",
+    "when": "BEFORE INSERT OR UPDATE OF BITRIX_USER_ID",
+    "table": "profiles",
+    "function": "fn_equipe_uma_ficha_por_login",
+    "condition": "(new.bitrix_user_id IS NOT NULL)",
+    "each": "row",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "name": "trg_profiles_campos_da_administracao",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "profiles",
+    "function": "fn_profiles_campos_da_administracao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "name": "trg_companies_dono_do_cadastro",
+    "when": "BEFORE UPDATE OF USER_ID",
+    "table": "companies",
+    "function": "fn_dono_do_cadastro",
+    "condition": "NEW.user_id IS DISTINCT FROM OLD.user_id",
+    "each": "row",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
     "name": "trg_fila_revisao_aplicar_juncao",
     "when": "AFTER UPDATE OF STATUS",
     "table": "fila_revisao",
@@ -81922,6 +82052,20 @@
      "information_schema"
     ]
    },
+   "user_can_access_contact": {
+    "args": "p_contact_id uuid, p_user_id uuid DEFAULT auth.uid(",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND ( c.user_id = p_user_id OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = p_user_id AND g.encerrada_em IS NULL) ) );",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "zapp_history"
+    ]
+   },
    "eventos_tratador_do_sistema": {
     "args": "p_evento_id uuid",
     "returns": "jsonb",
@@ -83246,20 +83390,6 @@
     "raises": [],
     "tables": [
      "model_pricing_v2"
-    ]
-   },
-   "user_can_access_contact": {
-    "args": "p_contact_id UUID, p_user_id UUID DEFAULT auth.uid(",
-    "returns": "BOOLEAN",
-    "lang": "sql",
-    "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND ( c.user_id = p_user_id OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = p_user_id) ) );",
-    "raises": [],
-    "tables": [
-     "contacts",
-     "zapp_history"
     ]
    },
    "bump_conversation_on_message": {
@@ -89036,7 +89166,7 @@
     "args": "p_papeis text[]",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = ANY (p_papeis) );",
@@ -103511,6 +103641,21 @@
     "raises": [],
     "tables": []
    },
+   "assert_user_goal_access": {
+    "args": "p_goal_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND p_goal_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM user_goals WHERE id = p_goal_id AND user_id = auth.uid()) THEN RAISE EXCEPTION 'Unauthorized: goal % does not belong to the current user', p_goal_id USING ERRCODE = 'insufficient_privilege'; END IF; END;",
+    "raises": [
+     "Unauthorized: goal % does not belong to the current user"
+    ],
+    "tables": [
+     "user_goals"
+    ]
+   },
    "eventos_painel_resumo": {
     "args": "",
     "returns": "jsonb",
@@ -103613,21 +103758,6 @@
     ],
     "tables": [
      "evento_destinos"
-    ]
-   },
-   "assert_user_goal_access": {
-    "args": "p_goal_id uuid",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NOT NULL AND p_goal_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM user_goals WHERE id = p_goal_id AND user_id = auth.uid()) THEN RAISE EXCEPTION 'Unauthorized: goal % does not belong to the current user', p_goal_id USING ERRCODE = 'insufficient_privilege'; END IF; END;",
-    "raises": [
-     "Unauthorized: goal % does not belong to the current user"
-    ],
-    "tables": [
-     "user_goals"
     ]
    },
    "search_contacts_semantic": {
@@ -105109,6 +105239,116 @@
     "tables": [
      "fila_revisao",
      "v_status"
+    ]
+   },
+   "fn_equipe_uma_ficha_por_login": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_ficha integer; BEGIN IF TG_TABLE_NAME = 'users' THEN SELECT p.bitrix_user_id INTO v_ficha FROM public.profiles p WHERE lower(btrim(p.email)) = lower(btrim(NEW.email)) AND p.bitrix_user_id IS NOT NULL AND p.bitrix_user_id <> NEW.id LIMIT 1; ELSE SELECT u.id INTO v_ficha FROM public.users u WHERE lower(btrim(u.email)) = lower(btrim(NEW.email)) AND u.id <> NEW.bitrix_user_id LIMIT 1; IF v_ficha IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id = v_ficha AND (u.is_vendedor OR u.is_sdr OR u.participa_rodizio_closer OR u.participa_rodizio_sdr)) AND NOT EXISTS (SELECT 1 FROM public.customers c WHERE c.vendedor_id = v_ficha OR c.sdr_id = v_ficha) AND NOT EXISTS (SELECT 1 …",
+    "raises": [
+     "Este login já tem a ficha % na equipe. Use essa ficha, ou solte antes o e-mail dela."
+    ],
+    "tables": [
+     "customer_ownership_history",
+     "customers",
+     "equipe_trilha",
+     "profiles",
+     "users",
+     "v_ficha"
+    ]
+   },
+   "fn_profiles_campos_da_administracao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL OR (auth.jwt()->>'aal' = 'aal2' AND public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF NEW.bitrix_user_id IS NOT NULL THEN RAISE EXCEPTION 'A ficha da equipe é definida pelo administrador' USING ERRCODE = '42501'; END IF; ELSIF NEW.bitrix_user_id IS DISTINCT FROM OLD.bitrix_user_id OR NEW.is_active IS DISTINCT FROM OLD.is_active OR lower(NEW.email) IS DISTINCT FROM lower(OLD.email) OR NEW.plan IS DISTINCT FROM OLD.plan OR NEW.plan_expires_at IS DISTINCT FROM OLD.plan_expires_at THEN RAISE EXCEPTION 'Ficha da equipe, situação, e-mail e plano são definidos pelo administrador' USING ERRCODE = '42501'; END IF; R …",
+    "raises": [
+     "A ficha da equipe é definida pelo administrador",
+     "Ficha da equipe, situação, e-mail e plano são definidos pelo administrador"
+    ],
+    "tables": [
+     "OLD",
+     "lower"
+    ]
+   },
+   "fn_dono_do_cadastro": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user <> 'authenticated' OR OLD.user_id = auth.uid() OR (auth.jwt()->>'aal' = 'aal2' AND public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN RAISE EXCEPTION 'Só o dono do cadastro ou o administrador passa a outra pessoa' USING ERRCODE = '42501'; END IF; IF OLD.company_id IN (SELECT public.fn_carteira_minhas_empresas()) THEN RETURN NEW; END IF; RAISE EXCEPTION 'Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "Só o dono do cadastro ou o administrador passa a outra pessoa",
+     "Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "fn_gestao_com_segundo_fator": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT public.has_role(auth.uid(), 'manager'::public.app_role) OR (public.has_role(auth.uid(), 'admin'::public.app_role) AND coalesce(auth.jwt()->>'aal', '') = 'aal2')",
+    "raises": [],
+    "tables": []
+   },
+   "fn_tenho_papel": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = auth.uid())",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "fn_contato_editavel": {
+    "args": "p_contact_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_gestao_com_segundo_fator() OR EXISTS (SELECT 1 FROM public.user_contacts_link l WHERE l.contact_id = c.id AND l.user_id = auth.uid() AND l.shared_by = c.user_id AND l.permission IN ('edit', 'admin'))))",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "user_contacts_link"
+    ]
+   },
+   "fn_sales_tasks_guarda": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_novo boolean := TG_OP = 'INSERT'; BEGIN IF current_user <> 'authenticated' OR public.fn_gestao_com_segundo_fator() THEN RETURN NEW; END IF; IF NOT v_novo AND NEW.created_by IS DISTINCT FROM OLD.created_by THEN RAISE EXCEPTION 'Quem criou a tarefa não muda' USING ERRCODE = '42501'; END IF; IF NEW.salesperson_id IS NOT NULL AND (v_novo OR NEW.salesperson_id IS DISTINCT FROM OLD.salesperson_id) AND NOT EXISTS (SELECT 1 FROM public.salespeople s WHERE s.id = NEW.salesperson_id AND s.auth_user_id = auth.uid()) THEN RAISE EXCEPTION 'Só a gestão passa a tarefa a outro vendedor' USING ERRCODE = '42501'; END IF; IF NEW.client_id IS NOT NULL AND (v_novo OR NEW.client_id IS DISTINCT FROM OLD. …",
+    "raises": [
+     "Quem criou a tarefa não muda",
+     "Só a gestão passa a tarefa a outro vendedor",
+     "Escolha um cliente seu para a tarefa"
+    ],
+    "tables": [
+     "OLD",
+     "clients",
+     "salespeople"
     ]
    },
    "fn_cnpj_chave": {
@@ -123570,6 +123810,22 @@
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
    },
    {
+    "name": "admin_grants_user_id_uidx",
+    "table": "zapp_history.admin_grants",
+    "columns": "user_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "uq_user_contacts_link_por_dono",
+    "table": "user_contacts_link",
+    "columns": "user_id, contact_id, shared_by",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
     "name": "idx_companies_cnpj_chave",
     "table": "companies",
     "columns": "public.fn_cnpj_chave(cnpj",
@@ -125265,6 +125521,18 @@
    "scripts/migration/verify/unused-indexes.sql",
    "scripts/migration/verify/wal-level-logical-guard.sql",
    "scripts/migration/verify/wal-sender-timeout-guard.sql",
+   "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+   "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+   "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+   "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql",
+   "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql",
+   "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+   "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+   "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+   "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql",
+   "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+   "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+   "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
    "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
    "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
@@ -126528,6 +126796,9 @@
    "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
    "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
+   "supabase/migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql",
+   "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+   "supabase/migrations/20261209105537_corrige_lgpd.sql",
    "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
    "supabase/migrations/20261209122000_remove_duplicate_index_health_snapshots.sql",
    "supabase/migrations/20261209123000_barramento_painel_rpc.sql",
@@ -126613,13 +126884,22 @@
    "supabase/migrations/20261223184000_hardening_buckets_mime.sql",
    "supabase/migrations/20261224130000_registra_migrations_aplicadas_no_schema.sql",
    "supabase/migrations/20261225182000_substitui_v_bitrix_coverage.sql",
+   "supabase/migrations/20261225235600_reset_senha_admin_volta_a_ler_a_fila.sql",
    "supabase/migrations/20261226180000_verify_mcp_connection_no_ledger.sql",
    "supabase/migrations/20261226181000_restaura_policy_contatos_producao.sql",
    "supabase/migrations/20261226183500_contacts_dono_arquiva_e_restaura.sql",
    "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
    "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261227143000_equipe_backfill_usuarios_do_auth.sql",
    "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
+   "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+   "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+   "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+   "supabase/migrations/20261231142000_ficha_da_equipe_nasce_com_o_login.sql",
+   "supabase/migrations/20261231143000_compartilhar_contato.sql",
+   "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+   "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
    "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
    "supabase/migrations/20261231220000_entrada_de_leads.sql",
    "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
@@ -131437,6 +131717,78 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "scripts/migration/verify/schema-freeze-guard.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql"
    },
    {
     "kind": "revoke",
@@ -157033,6 +157385,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_painel_resumo",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -159933,6 +160349,102 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "zapp_history.admin_grants",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_history.admin_grants",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_equipe_uma_ficha_por_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_equipe_uma_ficha_por_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_profiles_campos_da_administracao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_profiles_campos_da_administracao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_dono_do_cadastro",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_dono_do_cadastro",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_sales_tasks_guarda",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_sales_tasks_guarda",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "kind": "revoke",
@@ -163790,6 +164302,46 @@
     "function": "trg_normalizar_telefone_contact",
     "msg": "Número de telefone inválido: \"%\" — deve ter entre 8 e 13 dígitos (recebido: % dígitos)",
     "src": "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql"
+   },
+   {
+    "function": "fn_equipe_uma_ficha_por_login",
+    "msg": "Este login já tem a ficha % na equipe. Use essa ficha, ou solte antes o e-mail dela.",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "function": "fn_profiles_campos_da_administracao",
+    "msg": "A ficha da equipe é definida pelo administrador",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "function": "fn_profiles_campos_da_administracao",
+    "msg": "Ficha da equipe, situação, e-mail e plano são definidos pelo administrador",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "function": "fn_dono_do_cadastro",
+    "msg": "Só o dono do cadastro ou o administrador passa a outra pessoa",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "function": "fn_dono_do_cadastro",
+    "msg": "Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Quem criou a tarefa não muda",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Só a gestão passa a tarefa a outro vendedor",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Escolha um cliente seu para a tarefa",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "function": "fn_companies_cnpj_unico",
@@ -199960,11 +200512,13 @@
    "table:evolution_webhook_dlq": "EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente.",
    "table:company_roles": "Papéis da empresa por período. Uma empresa pode ter vários abertos ao mesmo tempo. Encerrar grava encerrado_em; não se apaga.",
    "column:contact_phones.numero_da_empresa": "Uma pessoa confirmou que o número é da empresa. É o que libera celular para quem atende o contato por outra empresa.",
+   "table:users": "Equipe operacional (rodizio, carteira, avaliacao de parceiros). Chave e o e-mail do Auth; sem Bitrix.",
    "table:fila_revisao": "Fila genérica de casos duvidosos para a equipe aprovar ou recusar (dono, 25/12/2026). Aprovar NÃO aplica a proposta: só registra a decisão. Ninguém apaga linha.",
    "column:fila_revisao.tipo": "Fluxo do caso, em snake_case (ex.: lead_bitrix_vinculo, empresa_conversa_whaticket, pa_nome_padrao).",
    "column:fila_revisao.chave_origem": "Identificador estável do caso na origem; único por tipo (a carga é idempotente).",
    "column:fila_revisao.payload": "Objeto: titulo, motivo_revisao (código), motivo_texto, proposta {rótulo: valor}, prova {rótulo: valor}, referencias {company_id, contact_id, ...}.",
    "column:fila_revisao.motivo": "Motivo da decisão (obrigatório na recusa, opcional na aprovação).",
+   "column:zapp_history.admin_grants.encerrada_em": "Quando a concessão deixou de valer. Nulo = valendo. A linha não se apaga.",
    "table:empresa_fusoes": "Junção de cadastros repetidos: quem ficou, quem foi arquivada, retrato das duas antes, o que mudou de lugar (tabela, coluna, chave, ids), os papéis que a junção abriu na que fica e o que não pôde mudar.",
    "table:lead_entradas": "Lead que entrou pelo barramento (lead.captado): origem, fila do gestor, vendedor, prazo e triagem. Só o banco escreve.",
    "column:users.dp_colaborador_id": "Id da pessoa no Departamento Pessoal V3. Só a carga de lá preenche.",
@@ -213981,8 +214535,8 @@
   },
   {
    "module": "scripts",
-   "files": 387,
-   "lines": 67200,
+   "files": 399,
+   "lines": 67376,
    "tables": [
     "__proto__",
     "a",
@@ -216111,8 +216665,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1350,
-   "lines": 162988,
+   "files": 1362,
+   "lines": 163973,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -225949,6 +226503,7 @@
     "webauthn_challenges",
     "dashboard_layouts",
     "push_subscriptions",
+    "zapp_history.admin_grants",
     "notification_preferences",
     "pipelines",
     "pipeline_stages",
@@ -240926,6 +241481,14 @@
     "text": "&limit=1001` em `contact_phones` como `authenticated` SEM role"
    },
    {
+    "file": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+    "text": "dava: so a regra ag_admin_read"
+   },
+   {
+    "file": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "text": "Concorrente do negócio, alerta de inatividade e ajuste do relatório do contato seguem o dono do negócio ou do contato."
+   },
+   {
     "file": "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
     "text": "FROM public.cnpj_repetido_pares() p WHERE p.classe = 'claro' ORDER BY p.cnpj LIMIT greatest(coalesce(p_limite, 20), 1) LOOP"
    }
@@ -242655,6 +243218,11 @@
     "table": "competitors",
     "column": "metadata",
     "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "competitors",
+    "column": "created_by",
+    "rule": "default auth.uid()"
    },
    {
     "table": "competitors",
@@ -255269,7 +255837,7 @@
    {
     "table": "users",
     "column": "id",
-    "rule": "obrigatório"
+    "rule": "default NULL"
    },
    {
     "table": "users",
@@ -256772,6 +257340,11 @@
     "rule": "default now()"
    },
    {
+    "table": "clients",
+    "column": "created_by",
+    "rule": "default auth.uid()"
+   },
+   {
     "table": "products",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -257280,6 +257853,11 @@
     "table": "sales_tasks",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "sales_tasks",
+    "column": "created_by",
+    "rule": "default auth.uid()"
    },
    {
     "table": "cadences",
@@ -261273,18 +261851,18 @@
    },
    {
     "table": "zapp_history.admin_grants",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "zapp_history.admin_grants",
     "column": "user_id",
-    "rule": "PK"
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
    },
    {
     "table": "zapp_history.admin_grants",
-    "column": "granted_at",
-    "rule": "default NOW()"
-   },
-   {
-    "table": "zapp_history.admin_grants",
-    "column": "source",
-    "rule": "default 'manual'"
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "zapp_history.whatsapp_connections",
@@ -265005,11 +265583,6 @@
     "table": "user_contacts_link",
     "column": "(tabela)",
     "rule": "constraint user_contacts_link_pkey PRIMARY KEY (id)"
-   },
-   {
-    "table": "user_contacts_link",
-    "column": "(tabela)",
-    "rule": "constraint user_contacts_link_user_id_contact_id_key UNIQUE (user_id, contact_id)"
    },
    {
     "table": "user_contacts_link",
@@ -319478,16 +320051,6 @@
     "src": "supabase/migrations/20260321125638_salespro_mig_002_core_sales_complete.sql"
    },
    {
-    "name": "clients_all",
-    "table": "clients",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125705_salespro_mig_003_teams_clients_products.sql"
-   },
-   {
     "name": "teams_select",
     "table": "teams",
     "cmd": "SELECT",
@@ -319538,16 +320101,6 @@
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
    },
    {
-    "name": "sales_tasks_all",
-    "table": "sales_tasks",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
     "name": "playbooks_all",
     "table": "playbooks",
     "cmd": "ALL",
@@ -319566,36 +320119,6 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-   },
-   {
-    "name": "achievements_all",
-    "table": "achievements",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "challenges_all",
-    "table": "weekly_challenges",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
-   },
-   {
-    "name": "daily_challenges_all",
-    "table": "daily_challenges",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260321125811_salespro_mig_005_gamification.sql"
    },
    {
     "name": "badges_all",
@@ -321518,16 +322041,6 @@
     "src": "supabase/migrations/20260408200219_zapp_history_08_helpers_and_rls.sql"
    },
    {
-    "name": "ag_admin_read",
-    "table": "zapp_history.admin_grants",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "user_id = auth.uid() OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260408200219_zapp_history_08_helpers_and_rls.sql"
-   },
-   {
     "name": "acl_admin_read",
     "table": "zapp_history.ai_cost_log",
     "cmd": "SELECT",
@@ -321548,16 +322061,6 @@
     "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
    },
    {
-    "name": "wm_authenticated_read",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'whatsapp-media' AND auth.uid() IS NOT NULL AND ( EXISTS ( SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid() ) OR ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact( ((storage.foldername(name))[2])::uuid, auth.uid() ) ) )",
-    "check": "",
-    "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
-   },
-   {
     "name": "am_service_all",
     "table": "storage.objects",
     "cmd": "ALL",
@@ -321565,16 +322068,6 @@
     "mode": "permissive",
     "using": "bucket_id = 'audio-messages' AND auth.role() = 'service_role'",
     "check": "bucket_id = 'audio-messages' AND auth.role() = 'service_role'",
-    "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
-   },
-   {
-    "name": "am_authenticated_read",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "bucket_id = 'audio-messages' AND auth.uid() IS NOT NULL AND ( EXISTS ( SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid() ) OR ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact( ((storage.foldername(name))[2])::uuid, auth.uid() ) ) )",
-    "check": "",
     "src": "supabase/migrations/20260408201156_zapp_history_20_storage_buckets_and_policies.sql"
    },
    {
@@ -326378,36 +326871,6 @@
     "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
    },
    {
-    "name": "Users can view report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) IS NOT NULL)",
-    "check": "",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
-    "name": "Users can insert report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((select auth.uid()) IS NOT NULL)",
-    "src": "supabase/migrations/20260926200026_wave_rls_initplan_batch2.sql"
-   },
-   {
-    "name": "Users can update report overrides",
-    "table": "contact_report_overrides",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((select auth.uid()) IS NOT NULL)",
-    "check": "((select auth.uid()) IS NOT NULL)",
-    "src": "supabase/migrations/20260926200153_wave_rls_initplan_batch3.sql"
-   },
-   {
     "name": "Users can view their own notification logs",
     "table": "notification_logs",
     "cmd": "SELECT",
@@ -327016,26 +327479,6 @@
     "using": "public_token IS NOT NULL AND status = 'pending'",
     "check": "public_token IS NOT NULL",
     "src": "supabase/migrations/20260720000001_sec1_fix_public_views_token_exposure.sql"
-   },
-   {
-    "name": "logos_authenticated_insert",
-    "table": "storage.objects",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "src": "supabase/migrations/20260721000043_harden_logos_bucket.sql"
-   },
-   {
-    "name": "logos_authenticated_update",
-    "table": "storage.objects",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "check": "bucket_id = 'logos' AND (SELECT auth.uid()) IS NOT NULL",
-    "src": "supabase/migrations/20260721000043_harden_logos_bucket.sql"
    },
    {
     "name": "tasks_select",
@@ -329688,26 +330131,6 @@
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
-    "name": "badges_read_authenticated",
-    "table": "badges",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "badges_admin_all",
-    "table": "badges",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
     "name": "battle_participants_read_authenticated",
     "table": "battle_participants",
     "cmd": "SELECT",
@@ -330215,16 +330638,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
-   },
-   {
-    "name": "deal_competitors_admin_all",
-    "table": "deal_competitors",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "public.has_role(auth.uid(), 'admin')",
     "src": "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql"
    },
    {
@@ -332188,16 +332601,6 @@
     "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
    },
    {
-    "name": "duplicate_candidates_all",
-    "table": "duplicate_candidates",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "check": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-    "src": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql"
-   },
-   {
     "name": "emotional_trend_snapshots_owner_access",
     "table": "emotional_trend_snapshots",
     "cmd": "ALL",
@@ -332968,16 +333371,6 @@
     "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
    },
    {
-    "name": "user_contacts_link_owner_access",
-    "table": "user_contacts_link",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(user_id = ( SELECT auth.uid() AS uid))",
-    "check": "(user_id = ( SELECT auth.uid() AS uid))",
-    "src": "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql"
-   },
-   {
     "name": "vak_profiles_owner_access",
     "table": "vak_profiles",
     "cmd": "ALL",
@@ -333033,9 +333426,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) )",
+    "using": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id)",
     "check": "",
-    "src": "supabase/migrations/20261209173000_habilita_compartilhamento_de_contato.sql"
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
    },
    {
     "name": "contacts_compartilhado_update",
@@ -333043,9 +333436,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.permission IN ('edit', 'admin') )",
-    "check": "EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.permission IN ('edit', 'admin') )",
-    "src": "supabase/migrations/20261209173000_habilita_compartilhamento_de_contato.sql"
+    "using": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id AND ucl.permission IN ('edit', 'admin'))",
+    "check": "EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) AND ucl.shared_by = contacts.user_id AND ucl.permission IN ('edit', 'admin'))",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
    },
    {
     "name": "salesperson_xp_dono",
@@ -333134,8 +333527,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
-    "check": "shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
-    "src": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql"
+    "check": "shared_by = (SELECT auth.uid()) AND user_id <> (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(user_contacts_link.contact_id))",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
    },
    {
     "name": "contact_relatives_audit_select_admin",
@@ -333696,6 +334089,246 @@
     "using": "public.fn_pode_ver_reprovadas_ic()",
     "check": "",
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
+   },
+   {
+    "name": "ag_admin_read",
+    "table": "zapp_history.admin_grants",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid()) AND encerrada_em IS NULL",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "wm_authenticated_read",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'whatsapp-media' AND (SELECT auth.uid()) IS NOT NULL AND ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact(((storage.foldername(name))[2])::uuid, (SELECT auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "am_authenticated_read",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'audio-messages' AND (SELECT auth.uid()) IS NOT NULL AND ( (storage.foldername(name))[1] = 'contacts' AND zapp_history.user_can_access_contact(((storage.foldername(name))[2])::uuid, (SELECT auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "name": "user_contacts_link_recebido_le",
+    "table": "user_contacts_link",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
+   },
+   {
+    "name": "user_contacts_link_recebido_sai",
+    "table": "user_contacts_link",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261231143000_compartilhar_contato.sql"
+   },
+   {
+    "name": "sales_tasks_ver",
+    "table": "sales_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "sales_tasks_criar",
+    "table": "sales_tasks",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel()) AND (salesperson_id IS NULL OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid())))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "sales_tasks_alterar",
+    "table": "sales_tasks",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM public.salespeople s WHERE s.auth_user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_ver",
+    "table": "clients",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.sales_tasks t WHERE t.client_id = clients.id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_criar",
+    "table": "clients",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "clients_alterar",
+    "table": "clients",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_ver",
+    "table": "competitors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_criar",
+    "table": "competitors",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "competitors_alterar",
+    "table": "competitors",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "check": "created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_ver",
+    "table": "deal_competitors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_criar",
+    "table": "deal_competitors",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "deal_competitors_alterar",
+    "table": "deal_competitors",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "duplicate_candidates_ver",
+    "table": "duplicate_candidates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "duplicate_candidates_alterar",
+    "table": "duplicate_candidates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "inactivity_alerts_ver",
+    "table": "inactivity_alerts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "inactivity_alerts_alterar",
+    "table": "inactivity_alerts",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_contato_editavel(contact_id)",
+    "check": "(SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_ver",
+    "table": "contact_report_overrides",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_criar",
+    "table": "contact_report_overrides",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "name": "contact_report_overrides_alterar",
+    "table": "contact_report_overrides",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.fn_contato_editavel(contact_id)",
+    "check": "public.fn_contato_editavel(contact_id)",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "name": "empresa_fusoes_leitura_por_papel",
@@ -337446,6 +338079,42 @@
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
    },
    {
+    "name": "trg_users_uma_ficha_por_login",
+    "when": "BEFORE INSERT OR UPDATE OF EMAIL",
+    "table": "users",
+    "function": "fn_equipe_uma_ficha_por_login",
+    "condition": "(new.email IS NOT NULL)",
+    "each": "row",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "name": "trg_profiles_uma_ficha_por_login",
+    "when": "BEFORE INSERT OR UPDATE OF BITRIX_USER_ID",
+    "table": "profiles",
+    "function": "fn_equipe_uma_ficha_por_login",
+    "condition": "(new.bitrix_user_id IS NOT NULL)",
+    "each": "row",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "name": "trg_profiles_campos_da_administracao",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "profiles",
+    "function": "fn_profiles_campos_da_administracao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "name": "trg_companies_dono_do_cadastro",
+    "when": "BEFORE UPDATE OF USER_ID",
+    "table": "companies",
+    "function": "fn_dono_do_cadastro",
+    "condition": "NEW.user_id IS DISTINCT FROM OLD.user_id",
+    "each": "row",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
     "name": "trg_fila_revisao_aplicar_juncao",
     "when": "AFTER UPDATE OF STATUS",
     "table": "fila_revisao",
@@ -339193,6 +339862,20 @@
      "information_schema"
     ]
    },
+   "user_can_access_contact": {
+    "args": "p_contact_id uuid, p_user_id uuid DEFAULT auth.uid(",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND ( c.user_id = p_user_id OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = p_user_id AND g.encerrada_em IS NULL) ) );",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "zapp_history"
+    ]
+   },
    "eventos_tratador_do_sistema": {
     "args": "p_evento_id uuid",
     "returns": "jsonb",
@@ -340517,20 +341200,6 @@
     "raises": [],
     "tables": [
      "model_pricing_v2"
-    ]
-   },
-   "user_can_access_contact": {
-    "args": "p_contact_id UUID, p_user_id UUID DEFAULT auth.uid(",
-    "returns": "BOOLEAN",
-    "lang": "sql",
-    "src": "supabase/migrations/20260408195848_zapp_history_01_extensions_and_schema.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND ( c.user_id = p_user_id OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = p_user_id) ) );",
-    "raises": [],
-    "tables": [
-     "contacts",
-     "zapp_history"
     ]
    },
    "bump_conversation_on_message": {
@@ -346307,7 +346976,7 @@
     "args": "p_papeis text[]",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = ANY (p_papeis) );",
@@ -360782,6 +361451,21 @@
     "raises": [],
     "tables": []
    },
+   "assert_user_goal_access": {
+    "args": "p_goal_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND p_goal_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM user_goals WHERE id = p_goal_id AND user_id = auth.uid()) THEN RAISE EXCEPTION 'Unauthorized: goal % does not belong to the current user', p_goal_id USING ERRCODE = 'insufficient_privilege'; END IF; END;",
+    "raises": [
+     "Unauthorized: goal % does not belong to the current user"
+    ],
+    "tables": [
+     "user_goals"
+    ]
+   },
    "eventos_painel_resumo": {
     "args": "",
     "returns": "jsonb",
@@ -360884,21 +361568,6 @@
     ],
     "tables": [
      "evento_destinos"
-    ]
-   },
-   "assert_user_goal_access": {
-    "args": "p_goal_id uuid",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NOT NULL AND p_goal_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM user_goals WHERE id = p_goal_id AND user_id = auth.uid()) THEN RAISE EXCEPTION 'Unauthorized: goal % does not belong to the current user', p_goal_id USING ERRCODE = 'insufficient_privilege'; END IF; END;",
-    "raises": [
-     "Unauthorized: goal % does not belong to the current user"
-    ],
-    "tables": [
-     "user_goals"
     ]
    },
    "search_contacts_semantic": {
@@ -362380,6 +363049,116 @@
     "tables": [
      "fila_revisao",
      "v_status"
+    ]
+   },
+   "fn_equipe_uma_ficha_por_login": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_ficha integer; BEGIN IF TG_TABLE_NAME = 'users' THEN SELECT p.bitrix_user_id INTO v_ficha FROM public.profiles p WHERE lower(btrim(p.email)) = lower(btrim(NEW.email)) AND p.bitrix_user_id IS NOT NULL AND p.bitrix_user_id <> NEW.id LIMIT 1; ELSE SELECT u.id INTO v_ficha FROM public.users u WHERE lower(btrim(u.email)) = lower(btrim(NEW.email)) AND u.id <> NEW.bitrix_user_id LIMIT 1; IF v_ficha IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id = v_ficha AND (u.is_vendedor OR u.is_sdr OR u.participa_rodizio_closer OR u.participa_rodizio_sdr)) AND NOT EXISTS (SELECT 1 FROM public.customers c WHERE c.vendedor_id = v_ficha OR c.sdr_id = v_ficha) AND NOT EXISTS (SELECT 1 …",
+    "raises": [
+     "Este login já tem a ficha % na equipe. Use essa ficha, ou solte antes o e-mail dela."
+    ],
+    "tables": [
+     "customer_ownership_history",
+     "customers",
+     "equipe_trilha",
+     "profiles",
+     "users",
+     "v_ficha"
+    ]
+   },
+   "fn_profiles_campos_da_administracao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL OR (auth.jwt()->>'aal' = 'aal2' AND public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF NEW.bitrix_user_id IS NOT NULL THEN RAISE EXCEPTION 'A ficha da equipe é definida pelo administrador' USING ERRCODE = '42501'; END IF; ELSIF NEW.bitrix_user_id IS DISTINCT FROM OLD.bitrix_user_id OR NEW.is_active IS DISTINCT FROM OLD.is_active OR lower(NEW.email) IS DISTINCT FROM lower(OLD.email) OR NEW.plan IS DISTINCT FROM OLD.plan OR NEW.plan_expires_at IS DISTINCT FROM OLD.plan_expires_at THEN RAISE EXCEPTION 'Ficha da equipe, situação, e-mail e plano são definidos pelo administrador' USING ERRCODE = '42501'; END IF; R …",
+    "raises": [
+     "A ficha da equipe é definida pelo administrador",
+     "Ficha da equipe, situação, e-mail e plano são definidos pelo administrador"
+    ],
+    "tables": [
+     "OLD",
+     "lower"
+    ]
+   },
+   "fn_dono_do_cadastro": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user <> 'authenticated' OR OLD.user_id = auth.uid() OR (auth.jwt()->>'aal' = 'aal2' AND public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN RAISE EXCEPTION 'Só o dono do cadastro ou o administrador passa a outra pessoa' USING ERRCODE = '42501'; END IF; IF OLD.company_id IN (SELECT public.fn_carteira_minhas_empresas()) THEN RETURN NEW; END IF; RAISE EXCEPTION 'Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "Só o dono do cadastro ou o administrador passa a outra pessoa",
+     "Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "fn_gestao_com_segundo_fator": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT public.has_role(auth.uid(), 'manager'::public.app_role) OR (public.has_role(auth.uid(), 'admin'::public.app_role) AND coalesce(auth.jwt()->>'aal', '') = 'aal2')",
+    "raises": [],
+    "tables": []
+   },
+   "fn_tenho_papel": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = auth.uid())",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "fn_contato_editavel": {
+    "args": "p_contact_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.deleted_at IS NULL AND (c.user_id = auth.uid() OR c.company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_gestao_com_segundo_fator() OR EXISTS (SELECT 1 FROM public.user_contacts_link l WHERE l.contact_id = c.id AND l.user_id = auth.uid() AND l.shared_by = c.user_id AND l.permission IN ('edit', 'admin'))))",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "user_contacts_link"
+    ]
+   },
+   "fn_sales_tasks_guarda": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_novo boolean := TG_OP = 'INSERT'; BEGIN IF current_user <> 'authenticated' OR public.fn_gestao_com_segundo_fator() THEN RETURN NEW; END IF; IF NOT v_novo AND NEW.created_by IS DISTINCT FROM OLD.created_by THEN RAISE EXCEPTION 'Quem criou a tarefa não muda' USING ERRCODE = '42501'; END IF; IF NEW.salesperson_id IS NOT NULL AND (v_novo OR NEW.salesperson_id IS DISTINCT FROM OLD.salesperson_id) AND NOT EXISTS (SELECT 1 FROM public.salespeople s WHERE s.id = NEW.salesperson_id AND s.auth_user_id = auth.uid()) THEN RAISE EXCEPTION 'Só a gestão passa a tarefa a outro vendedor' USING ERRCODE = '42501'; END IF; IF NEW.client_id IS NOT NULL AND (v_novo OR NEW.client_id IS DISTINCT FROM OLD. …",
+    "raises": [
+     "Quem criou a tarefa não muda",
+     "Só a gestão passa a tarefa a outro vendedor",
+     "Escolha um cliente seu para a tarefa"
+    ],
+    "tables": [
+     "OLD",
+     "clients",
+     "salespeople"
     ]
    },
    "fn_cnpj_chave": {
@@ -366926,6 +367705,46 @@
     "function": "trg_normalizar_telefone_contact",
     "msg": "Número de telefone inválido: \"%\" — deve ter entre 8 e 13 dígitos (recebido: % dígitos)",
     "src": "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql"
+   },
+   {
+    "function": "fn_equipe_uma_ficha_por_login",
+    "msg": "Este login já tem a ficha % na equipe. Use essa ficha, ou solte antes o e-mail dela.",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "function": "fn_profiles_campos_da_administracao",
+    "msg": "A ficha da equipe é definida pelo administrador",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "function": "fn_profiles_campos_da_administracao",
+    "msg": "Ficha da equipe, situação, e-mail e plano são definidos pelo administrador",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "function": "fn_dono_do_cadastro",
+    "msg": "Só o dono do cadastro ou o administrador passa a outra pessoa",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "function": "fn_dono_do_cadastro",
+    "msg": "Quem recebeu o contato edita os dados. Trocar de empresa ou arquivar é do dono",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Quem criou a tarefa não muda",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Só a gestão passa a tarefa a outro vendedor",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "function": "fn_sales_tasks_guarda",
+    "msg": "Escolha um cliente seu para a tarefa",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "function": "fn_companies_cnpj_unico",
@@ -375341,13 +376160,16 @@
    "fn_carteira_minhas_empresas",
    "fn_chave_pix_tem_papel",
    "fn_contato_de_empresa_reprovada_ic",
+   "fn_contato_editavel",
    "fn_contatos_de_empresa_reprovada_ic",
    "fn_eh_gestor_ou_admin",
    "fn_eh_inteligencia_comercial",
    "fn_empresa_reprovada_ic",
+   "fn_gestao_com_segundo_fator",
    "fn_leads_cuida_da_fila",
    "fn_pode_ver_reprovadas_ic",
    "fn_sou_dono_do_contato",
+   "fn_tenho_papel",
    "fn_usuario_app_id",
    "fn_vendas_meu_vendedor",
    "fn_vinculo_contato_e_meu",
@@ -375590,18 +376412,10 @@
    },
    "achievements": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "active_power_ups": {
     "rls": "enabled",
@@ -375965,19 +376779,10 @@
    },
    "badges": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "battle_cards": {
     "rls": "enabled",
@@ -376523,17 +377328,15 @@
    "clients": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.sales_tasks"
     ],
     "INSERT": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())"
     ],
     "UPDATE": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())"
     ],
-    "DELETE": [
-     "public: true"
-    ]
+    "DELETE": []
    },
    "closing_moment_analysis": {
     "rls": "enabled",
@@ -376982,9 +377785,15 @@
    },
    "competitors": {
     "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
-    "UPDATE": [],
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [
+     "authenticated: created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel())"
+    ],
+    "UPDATE": [
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator())"
+    ],
     "DELETE": []
    },
    "config_regras_negocio": {
@@ -377523,13 +378332,13 @@
    "contact_report_overrides": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) IS NOT NULL)"
+     "authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id)"
     ],
     "INSERT": [
-     "public: ((select auth.uid()) IS NOT NULL)"
+     "authenticated: public.fn_contato_editavel(contact_id)"
     ],
     "UPDATE": [
-     "public: ((select auth.uid()) IS NOT NULL)"
+     "authenticated: public.fn_contato_editavel(contact_id)"
     ],
     "DELETE": []
    },
@@ -377632,7 +378441,7 @@
      "public: true",
      "authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())",
+     "authenticated: EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) ",
      "authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas())",
      "authenticated: (SELECT auth.uid()) = user_id",
      "authenticated: (SELECT auth.uid()) = user_id"
@@ -377646,7 +378455,7 @@
      "public: ((select auth.uid()) = user_id)",
      "public: true",
      "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())",
+     "authenticated: EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) ",
      "authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas())"
     ],
     "DELETE": [
@@ -378150,18 +378959,10 @@
    },
    "daily_challenges": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "daily_metrics": {
     "rls": "enabled",
@@ -378252,17 +379053,15 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id)"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (S"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (S"
     ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
+    "DELETE": []
    },
    "deal_forecasts": {
     "rls": "enabled",
@@ -378710,17 +379509,13 @@
    "duplicate_candidates": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic())"
     ],
-    "INSERT": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
-    ],
+    "INSERT": [],
     "UPDATE": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
+     "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic())"
     ],
-    "DELETE": [
-     "authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)"
-    ]
+    "DELETE": []
    },
    "economic_group_members": {
     "rls": "não encontrado",
@@ -379401,9 +380196,13 @@
    },
    "inactivity_alerts": {
     "rls": "enabled",
-    "SELECT": [],
+    "SELECT": [
+     "authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR EXISTS (SELEC"
+    ],
     "INSERT": [],
-    "UPDATE": [],
+    "UPDATE": [
+     "authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_con"
+    ],
     "DELETE": []
    },
    "incoming_webhook_dlq": {
@@ -381584,17 +382383,15 @@
    "sales_tasks": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM publ"
     ],
     "INSERT": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel()) AND (salesperson_id IS NULL OR (SELECT public.fn_gestao"
     ],
     "UPDATE": [
-     "public: true"
+     "authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR salesperson_id IN (SELECT s.id FROM publ"
     ],
-    "DELETE": [
-     "public: true"
-    ]
+    "DELETE": []
    },
    "sales_team_members": {
     "rls": "enabled",
@@ -383294,23 +384091,21 @@
     "rls": "enabled",
     "SELECT": [
      "service_role: true",
-     "authenticated: (user_id = ( SELECT auth.uid() AS uid))",
-     "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))"
+     "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
+     "authenticated: user_id = (SELECT auth.uid())"
     ],
     "INSERT": [
      "service_role: true",
-     "authenticated: (user_id = ( SELECT auth.uid() AS uid))",
      "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))"
     ],
     "UPDATE": [
      "service_role: true",
-     "authenticated: (user_id = ( SELECT auth.uid() AS uid))",
      "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))"
     ],
     "DELETE": [
      "service_role: true",
-     "authenticated: (user_id = ( SELECT auth.uid() AS uid))",
-     "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))"
+     "authenticated: shared_by = (SELECT auth.uid()) AND (SELECT public.fn_sou_dono_do_contato(contact_id))",
+     "authenticated: user_id = (SELECT auth.uid())"
     ]
    },
    "user_disc_profile": {
@@ -383607,18 +384402,10 @@
    },
    "weekly_challenges": {
     "rls": "enabled",
-    "SELECT": [
-     "public: true"
-    ],
-    "INSERT": [
-     "public: true"
-    ],
-    "UPDATE": [
-     "public: true"
-    ],
-    "DELETE": [
-     "public: true"
-    ]
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "weekly_matchups": {
     "rls": "enabled",
@@ -383869,7 +384656,7 @@
    "zapp_history.admin_grants": {
     "rls": "enabled",
     "SELECT": [
-     "public: user_id = auth.uid() OR EXISTS (SELECT 1 FROM zapp_history.admin_grants g WHERE g.user_id = auth.uid())"
+     "public: user_id = (SELECT auth.uid()) AND encerrada_em IS NULL"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -384057,14 +384844,6 @@
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
      "src/hooks/useQualidadeCadastro.ts"
-    ]
-   },
-   {
-    "table": "competitors",
-    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
-    "files": [
-     "src/hooks/useOportunidades.ts",
-     "src/hooks/useWinLoss.ts"
     ]
    },
    {
@@ -384288,6 +385067,10 @@
    "scripts/migration/verify/storage-bytes.ts",
    "scripts/migration/verify/storage-bytes_test.ts",
    "scripts/migration/verify/storage-public-guard.ts",
+   "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+   "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+   "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+   "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
    "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
    "scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql",
@@ -384756,6 +385539,9 @@
    "supabase/migrations/20261207290000_reconcilia_colunas_consumidas_pela_ui.sql",
    "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql",
    "supabase/migrations/20261207320000_rls_geo_paridade_producao.sql",
+   "supabase/migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql",
+   "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+   "supabase/migrations/20261209105537_corrige_lgpd.sql",
    "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
    "supabase/migrations/20261209123000_barramento_painel_rpc.sql",
    "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
@@ -384799,6 +385585,11 @@
    "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
    "supabase/migrations/20261226200000_papeis_da_empresa_e_contato_em_varias_empresas.sql",
    "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
+   "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+   "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+   "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+   "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+   "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
    "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql",
    "supabase/migrations/20261231220000_entrada_de_leads.sql",
    "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
@@ -389521,6 +390312,78 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "scripts/migration/verify/schema-freeze-guard.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql"
    },
    {
     "kind": "revoke",
@@ -415117,6 +415980,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_user_goal_access",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "predict_churn",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anonymize_customer_data_lgpd",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209105537_corrige_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_painel_resumo",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -418017,6 +418944,102 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "zapp_history.admin_grants",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_history.admin_grants",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_chave_pix_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231130000_regras_de_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_equipe_uma_ficha_por_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_equipe_uma_ficha_por_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_profiles_campos_da_administracao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_profiles_campos_da_administracao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_dono_do_cadastro",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_dono_do_cadastro",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231144000_dono_do_cadastro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_sales_tasks_guarda",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_sales_tasks_guarda",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
    },
    {
     "kind": "revoke",
@@ -421702,6 +422725,7 @@
    ],
    "competitors": [
     "created_at",
+    "created_by",
     "updated_at"
    ],
    "connection_anomalies": [
@@ -422701,6 +423725,7 @@
    ],
    "clients": [
     "created_at",
+    "created_by",
     "deleted_by",
     "updated_at"
    ],
@@ -422745,6 +423770,7 @@
    ],
    "sales_tasks": [
     "created_at",
+    "created_by",
     "deleted_by",
     "updated_at"
    ],
@@ -423086,7 +424112,9 @@
    "model_pricing_v2": [
     "created_at"
    ],
-   "zapp_history.admin_grants": [],
+   "zapp_history.admin_grants": [
+    "created_at"
+   ],
    "zapp_history.whatsapp_connections": [
     "created_at",
     "updated_at"
@@ -426217,14 +427245,6 @@
    },
    {
     "kind": "rls",
-    "msg": "`competitors`: RLS ligado sem nenhuma política → só service_role acessa",
-    "where": [
-     "src/hooks/useOportunidades.ts",
-     "src/hooks/useWinLoss.ts"
-    ]
-   },
-   {
-    "kind": "rls",
     "msg": "`config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": [
      "src/hooks/useRodizioEquipe.ts",
@@ -427149,7 +428169,7 @@
    "`lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "494/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "493/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -434352,6 +435372,58 @@
    "path": "scripts/migration/verify/tests/fixtures/dados.sql",
    "lines": 108,
    "is_test": true
+  },
+  "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql": {
+   "path": "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql": {
+   "path": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+   "lines": 11,
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql": {
+   "path": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+   "lines": 11,
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql": {
+   "path": "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql",
+   "lines": 8
+  },
+  "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql": {
+   "path": "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql",
+   "lines": 10
+  },
+  "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql": {
+   "path": "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+   "lines": 51,
+   "uses_service_role": true
+  },
+  "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql": {
+   "path": "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+   "lines": 8
+  },
+  "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql": {
+   "path": "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+   "lines": 7
+  },
+  "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql": {
+   "path": "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql",
+   "lines": 5
+  },
+  "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql": {
+   "path": "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+   "lines": 16
+  },
+  "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql": {
+   "path": "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+   "lines": 16
+  },
+  "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql": {
+   "path": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+   "lines": 10
   },
   "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql": {
    "path": "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
@@ -521803,6 +522875,21 @@
    "path": "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
    "lines": 41
   },
+  "supabase/migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql": {
+   "path": "supabase/migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql",
+   "lines": 33,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql": {
+   "path": "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+   "lines": 138,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261209105537_corrige_lgpd.sql": {
+   "path": "supabase/migrations/20261209105537_corrige_lgpd.sql",
+   "lines": 100,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql": {
    "path": "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
    "lines": 55,
@@ -522244,6 +523331,10 @@
    "lines": 22,
    "uses_service_role": true
   },
+  "supabase/migrations/20261225235600_reset_senha_admin_volta_a_ler_a_fila.sql": {
+   "path": "supabase/migrations/20261225235600_reset_senha_admin_volta_a_ler_a_fila.sql",
+   "lines": 13
+  },
   "supabase/migrations/20261226180000_verify_mcp_connection_no_ledger.sql": {
    "path": "supabase/migrations/20261226180000_verify_mcp_connection_no_ledger.sql",
    "lines": 74,
@@ -522278,9 +523369,52 @@
     "-- capture_degraded_rpc_plans: DELETE FROM public.rpc_plan_snapshots WHERE captured_at < now() - interval '30 days';"
    ]
   },
+  "supabase/migrations/20261227143000_equipe_backfill_usuarios_do_auth.sql": {
+   "path": "supabase/migrations/20261227143000_equipe_backfill_usuarios_do_auth.sql",
+   "lines": 74
+  },
   "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql": {
    "path": "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
    "lines": 219,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231130000_regras_de_arquivo.sql": {
+   "path": "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+   "lines": 147,
+   "rule_comments": [
+    "dava: so a regra ag_admin_read"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql": {
+   "path": "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+   "lines": 47,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql": {
+   "path": "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+   "lines": 38,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231142000_ficha_da_equipe_nasce_com_o_login.sql": {
+   "path": "supabase/migrations/20261231142000_ficha_da_equipe_nasce_com_o_login.sql",
+   "lines": 16
+  },
+  "supabase/migrations/20261231143000_compartilhar_contato.sql": {
+   "path": "supabase/migrations/20261231143000_compartilhar_contato.sql",
+   "lines": 31
+  },
+  "supabase/migrations/20261231144000_dono_do_cadastro.sql": {
+   "path": "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql": {
+   "path": "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql",
+   "lines": 285,
+   "rule_comments": [
+    "Concorrente do negócio, alerta de inatividade e ajuste do relatório do contato seguem o dono do negócio ou do contato."
+   ],
    "uses_service_role": true
   },
   "supabase/migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql": {
@@ -523465,10 +524599,42 @@
   }
  },
  "git": {
-  "sha": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
+  "sha": "a58a431e46826cf2569cd99faf2097dbbb7ffab9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a58a431",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): registra na main versoes ja aplicadas (#1180)",
+    "files": [
+     "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+     "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+     "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+     "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql",
+     "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql",
+     "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+     "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+     "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+     "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql",
+     "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+     "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+     "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+     "supabase/migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql",
+     "supabase/migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql",
+     "supabase/migrations/20261209105537_corrige_lgpd.sql",
+     "supabase/migrations/20261225235600_reset_senha_admin_volta_a_ler_a_fila.sql",
+     "supabase/migrations/20261227143000_equipe_backfill_usuarios_do_auth.sql",
+     "supabase/migrations/20261231130000_regras_de_arquivo.sql",
+     "supabase/migrations/20261231140000_uma_ficha_por_login_na_equipe.sql",
+     "supabase/migrations/20261231141000_campos_administrados_do_perfil.sql",
+     "supabase/migrations/20261231142000_ficha_da_equipe_nasce_com_o_login.sql",
+     "supabase/migrations/20261231143000_compartilhar_contato.sql",
+     "supabase/migrations/20261231144000_dono_do_cadastro.sql",
+     "supabase/migrations/20261231146000_escrita_so_de_quem_e_dono.sql"
+    ]
+   },
    {
     "sha": "e2a36c1",
     "date": "2027-01-01",
@@ -524019,61 +525185,19 @@
      "scripts/whaticket/test_baixar_conversas_whaticket.py",
      "scripts/whaticket/whaticket_timeline.py"
     ]
-   },
-   {
-    "sha": "1cca283",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(revisao): fila genérica de casos duvidosos com tela de aprovação (#1047)",
-    "files": [
-     "docs/qa/functions-authenticated-allowlist.md",
-     "docs/qa/security-definer-audit.md",
-     "scripts/automation.config.json",
-     "scripts/revisao/carregar_fila_revisao.py",
-     "scripts/revisao/test_carregar_fila_revisao.py",
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/navegacao.ts",
-     "src/components/layout/pageTitles.ts",
-     "src/components/revisao/CasoRevisaoCartao.tsx",
-     "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
-     "src/components/revisao/revisaoTextos.ts",
-     "src/hooks/useFilaRevisao.ts",
-     "src/pages/FilaRevisao.tsx",
-     "supabase/migrations/20261231121500_fila_revisao_casos_duvidosos.sql",
-     "tests/rls/fila_revisao.sql",
-     "tests/rls/functions_authenticated_allowlist.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/security-definer-audit.md",
-    5
+    4
    ],
    [
     "tests/rls/security_definer_hardening.sql",
-    5
+    4
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
-    4
-   ],
-   [
-    "tests/rls/functions_authenticated_allowlist.sql",
-    4
-   ],
-   [
-    "src/components/revisao/CasoRevisaoCartao.tsx",
-    3
-   ],
-   [
-    "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
-    3
-   ],
-   [
-    "src/components/revisao/revisaoTextos.ts",
     3
    ],
    [
@@ -524081,15 +525205,23 @@
     3
    ],
    [
-    "src/pages/FilaRevisao.tsx",
+    "tests/rls/functions_authenticated_allowlist.sql",
     3
    ],
    [
-    "scripts/revisao/carregar_fila_revisao.py",
+    "src/components/revisao/CasoRevisaoCartao.tsx",
     2
    ],
    [
-    "src/hooks/useFilaRevisao.ts",
+    "src/components/revisao/__tests__/CasoRevisaoCartao.test.tsx",
+    2
+   ],
+   [
+    "src/components/revisao/revisaoTextos.ts",
+    2
+   ],
+   [
+    "src/pages/FilaRevisao.tsx",
     2
    ],
    [
@@ -524127,6 +525259,14 @@
    [
     "src/hooks/usePlaybooks.ts",
     2
+   ],
+   [
+    "src/pages/QualidadeCadastral.tsx",
+    2
+   ],
+   [
+    "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+    1
    ]
   ]
  }

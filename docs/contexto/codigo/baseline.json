@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2a36c1d875b5a93ce3229b074ba23c518882cf2",
+  "commit": "a58a431e46826cf2569cd99faf2097dbbb7ffab9",
   "branch": "main",
-  "data_commit": "2027-01-01T09:46:57-03:00",
+  "data_commit": "2027-01-01T11:33:01-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a58a431",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): registra na main versoes ja aplicadas (#1180)"
+   },
    {
     "sha": "e2a36c1",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "9319223",
     "data": "2026-12-26",
     "assunto": "fix(validacao): webhook grava so campos permitidos e erros chegam legiveis (#1102)"
-   },
-   {
-    "sha": "d636e7d",
-    "data": "2026-12-26",
-    "assunto": "fix: áudio volta a tocar, retentativa segura e sem mensagem repetida (#1098)"
    }
   ],
-  "arquivos_mudados_7d": 397,
+  "arquivos_mudados_7d": 421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5237,
+  "arquivos_total": 5261,
   "arquivos_codigo": 3193,
   "linhas_codigo": 550830,
   "rotas": 162,
@@ -322,11 +322,11 @@
   "hooks": 532,
   "edge_functions": 122,
   "tabelas": 607,
-  "migrations": 1355,
+  "migrations": 1367,
   "cron_jobs": 69,
   "testes": 585,
   "workflows": 14,
-  "scripts": 361,
+  "scripts": 373,
   "docs_md": 213
  },
  "por_pasta": {
@@ -1032,6 +1032,7 @@
    "alert_rules",
    "behavioral_profile_regen_queue",
    "campaigns",
+   "clients",
    "coaching_scorecards",
    "companies",
    "competitors",
@@ -1071,6 +1072,7 @@
    "proposals",
    "role_permissions",
    "sales_goals",
+   "sales_tasks",
    "sequence_enrollments",
    "sequences",
    "supplier_evaluations",
@@ -1246,6 +1248,18 @@
    "scripts/hardening/check-indexes-unused.sql",
    "scripts/hardening/check-publication-without-pk.sql",
    "scripts/hardening/check-replication-config.sql",
+   "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+   "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+   "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+   "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql",
+   "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql",
+   "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+   "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+   "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+   "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql",
+   "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+   "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+   "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
    "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
    "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",

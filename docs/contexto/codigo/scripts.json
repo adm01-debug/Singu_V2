@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 361,
+ "total": 373,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -3165,6 +3165,114 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql",
+   "descricao": null,
+   "linhas": 23,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql",
+   "descricao": null,
+   "linhas": 11,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql",
+   "descricao": null,
+   "linhas": 11,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261225235600_reset_senha_admin_volta_a_ler_a_fila_volta.sql",
+   "descricao": null,
+   "linhas": 8,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261227143000_equipe_backfill_usuarios_do_auth_volta.sql",
+   "descricao": null,
+   "linhas": 10,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql",
+   "descricao": null,
+   "linhas": 51,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231140000_uma_ficha_por_login_na_equipe_volta.sql",
+   "descricao": null,
+   "linhas": 8,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231141000_campos_administrados_do_perfil_volta.sql",
+   "descricao": null,
+   "linhas": 7,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231142000_ficha_da_equipe_nasce_com_o_login_volta.sql",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231143000_compartilhar_contato_volta.sql",
+   "descricao": null,
+   "linhas": 16,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231144000_dono_do_cadastro_volta.sql",
+   "descricao": null,
+   "linhas": 16,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
+   "descricao": null,
+   "linhas": 10,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",

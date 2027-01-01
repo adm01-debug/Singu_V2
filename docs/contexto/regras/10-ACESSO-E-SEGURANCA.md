@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2a36c1d87` · branch `main` · 2027-01-01 12:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58a431e46` · branch `main` · 2027-01-01 14:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -10,7 +10,7 @@
 - Tabelas de perfil/permissão: `sales_team_members`, `campaign_members`, `economic_group_members`, `user_roles`, `permissions`, `role_permissions`, `company_roles`
 - Colunas de perfil: `ai_chat_messages.role` (text NOT NULL CHECK (role IN ('user','assistant','system','function','tool'))), `contacts.role` (TEXT CHECK (role IN ('owner', 'manager', 'buyer', 'contact', 'decision_maker', 'influencer')) DEFAULT 'contact'), `entity_relationships.role` (public.entity_relationship_role NOT NULL), `sales_team_members.role` (text NOT NULL CHECK (role IN ('sdr','closer','manager','admin'))), `cadastro_triagem.papel` (text CHECK (papel IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro', 'concorrente', 'outro'))), `workspace_accounts.is_admin` (bool NOT NULL DEFAULT false), `economic_group_members.role` (text DEFAULT 'member'::text), `salespeople.role` (public.salesperson_role NOT NULL DEFAULT 'hybrid'), `user_roles.role` (app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `chat_messages.role` (TEXT NOT NULL CHECK (role IN ('user','assistant'))), `company_roles.papel` (text NOT NULL CONSTRAINT company_roles_papel_valido CHECK (papel IN ('cliente', 'fornecedor', 'prestador', 'transportadora', 'parceiro'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `aal`, `email`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `fn_carteira_minhas_empresas`, `fn_chave_pix_tem_papel`, `fn_contato_de_empresa_reprovada_ic`, `fn_contatos_de_empresa_reprovada_ic`, `fn_eh_gestor_ou_admin`, `fn_eh_inteligencia_comercial`, `fn_empresa_reprovada_ic`, `fn_leads_cuida_da_fila`, `fn_pode_ver_reprovadas_ic`, `fn_sou_dono_do_contato`, `fn_usuario_app_id`, `fn_vendas_meu_vendedor`, `fn_vinculo_contato_e_meu`, `fn_vinculo_ponta_minha`, `has_role`, `has_role_interno`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `user_can_access_contact`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `fn_carteira_minhas_empresas`, `fn_chave_pix_tem_papel`, `fn_contato_de_empresa_reprovada_ic`, `fn_contato_editavel`, `fn_contatos_de_empresa_reprovada_ic`, `fn_eh_gestor_ou_admin`, `fn_eh_inteligencia_comercial`, `fn_empresa_reprovada_ic`, `fn_gestao_com_segundo_fator`, `fn_leads_cuida_da_fila`, `fn_pode_ver_reprovadas_ic`, `fn_sou_dono_do_contato`, `fn_tenho_papel`, `fn_usuario_app_id`, `fn_vendas_meu_vendedor`, `fn_vinculo_contato_e_meu`, `fn_vinculo_ponta_minha`, `has_role`, `has_role_interno`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `user_can_access_contact`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -37,7 +37,7 @@
 | `acesso_delegacao` | enabled | authenticated: para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id() | — | — | — |
 | `acesso_papeis` | enabled | authenticated: colaborador_id = public.acesso_meu_colaborador_id() | — | — | — |
 | `acesso_usuario` | enabled | authenticated: user_id = auth.uid() or auth_user_id = auth.uid()<br>authenticated: time_id is not null and time_id = public.acesso_meu_time_id() | — | authenticated: user_id = auth.uid() or auth_user_id = auth.uid() | — |
-| `achievements` | enabled | public: true | public: true | public: true | public: true |
+| `achievements` | enabled | — | — | — | — |
 | `active_power_ups` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `active_sessions` | enabled | authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `activities` | enabled | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | public: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) |
@@ -63,7 +63,7 @@
 | `automation_rules` | enabled | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) |
 | `automations` | enabled | public: auth.uid() = created_by<br>authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = created_by<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = created_by<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = created_by<br>authenticated: public.has_role(auth.uid(), 'admin') |
 | `available_spins` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `badges` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
+| `badges` | enabled | — | — | — | — |
 | `battle_cards` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `battle_participants` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `behavioral_insight_feedback` | enabled | authenticated: ((select auth.uid()) = user_id)<br>authenticated: has_role((select auth.uid()), 'admin'::app_role) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) |
@@ -106,7 +106,7 @@
 | `city_whitelist` | enabled | authenticated: (user_id = (select auth.uid())) | authenticated: (user_id = (select auth.uid())) | authenticated: (user_id = (select auth.uid())) | authenticated: (user_id = (select auth.uid())) |
 | `client_portfolio` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `client_values` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
-| `clients` | enabled | public: true | public: true | public: true | public: true |
+| `clients` | enabled | authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.sales_tasks | authenticated: created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel()) | authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) | — |
 | `closing_moment_analysis` | enabled | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true |
 | `closing_score_config` | enabled | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `cnaes` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
@@ -134,7 +134,7 @@
 | `competitive_chat_messages` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `competitive_losses` | enabled | authenticated: ((((company_id IS NOT NULL) OR (reported_by = ( SELECT auth.uid() AS uid))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1 F | — | — | — |
 | `competitive_seasons` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `competitors` | enabled | — | — | — | — |
+| `competitors` | enabled | authenticated: true | authenticated: created_by = (SELECT auth.uid()) AND (SELECT public.fn_tenho_papel()) | authenticated: created_by = (SELECT auth.uid()) OR (SELECT public.fn_gestao_com_segundo_fator()) | — |
 | `config_regras_negocio` | enabled | — | — | — | — |
 | `connection_anomalies` | enabled | public: has_role((select auth.uid()), 'admin'::app_role) | service_role: true | public: has_role((select auth.uid()), 'admin'::app_role) | public: has_role((select auth.uid()), 'admin'::app_role) |
 | `connection_configs` | enabled | authenticated: has_role((select auth.uid()), 'admin'::app_role) | authenticated: has_role((select auth.uid()), 'admin'::app_role) | authenticated: has_role((select auth.uid()), 'admin'::app_role) | authenticated: has_role((select auth.uid()), 'admin'::app_role) |
@@ -169,14 +169,14 @@
 | `contact_rapport_strategy` | enabled | authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))<br>authenticated: true | authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))<br>authenticated: true | authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))<br>authenticated: true | authenticated: ((EXISTS ( SELECT 1 FROM contacts c WHERE ((c.id = contact_rapport_strategy.contact_id) AND (c.user_id = (select auth.uid()))<br>authenticated: true |
 | `contact_relatives` | enabled | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) |
 | `contact_relatives_audit` | enabled | public: ((select auth.uid()) = user_id)<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | — | — | — |
-| `contact_report_overrides` | enabled | public: ((select auth.uid()) IS NOT NULL) | public: ((select auth.uid()) IS NOT NULL) | public: ((select auth.uid()) IS NOT NULL) | — |
+| `contact_report_overrides` | enabled | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_id) | authenticated: public.fn_contato_editavel(contact_id) | authenticated: public.fn_contato_editavel(contact_id) | — |
 | `contact_sensitive_personal_data` | enabled | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_sensitive_personal_data.contact_id AND c.deleted_at IS NULL AND <br>authenticated: has_role((SELECT auth.uid()), 'manager'::app_role) AND (fn_pode_ver_reprovadas_ic() OR NOT fn_contato_de_empresa_reprovada_ic | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_sensitive_personal_data.contact_id AND c.deleted_at IS NULL AND  | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_sensitive_personal_data.contact_id AND c.deleted_at IS NULL AND  | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contact_sensitive_personal_data.contact_id AND c.deleted_at IS NULL AND  |
 | `contact_social_media` | enabled | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR (contact_id NOT IN (SELECT public.fn_contatos_de_empresa_reprovada_ic())) |
 | `contact_time_analysis` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `contact_time_analysis_audit` | enabled | public: ((select auth.uid()) = user_id) | — | — | — |
 | `contact_trigger_preferences` | enabled | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true |
 | `contact_values` | enabled | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true | authenticated: (contact_id IN ( SELECT c.id FROM public.contacts c WHERE (c.user_id = ( SELECT auth.uid() AS uid))))<br>service_role: true |
-| `contacts` | enabled | public: true<br>authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())<br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas())<br>authenticated: (SELECT auth.uid()) = user_id<br>authenticated: (SELECT auth.uid()) = user_id | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS ( SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid())<br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas()) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) |
+| `contacts` | enabled | public: true<br>authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) <br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas())<br>authenticated: (SELECT auth.uid()) = user_id<br>authenticated: (SELECT auth.uid()) = user_id | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) | public: ((select auth.uid()) = user_id)<br>public: true<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id)<br>authenticated: EXISTS (SELECT 1 FROM public.user_contacts_link ucl WHERE ucl.contact_id = contacts.id AND ucl.user_id = (SELECT auth.uid()) <br>authenticated: deleted_at IS NULL AND company_id IN (SELECT public.fn_carteira_minhas_empresas()) | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) OR NOT public.fn_empresa_reprovada_ic(company_id) |
 | `contato_fusoes` | enabled | authenticated: (SELECT public.fn_leads_cuida_da_fila()) | — | — | — |
 | `contato_nao_contatar` | enabled | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id)<br>service_role: true | service_role: true | authenticated: EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = contato_nao_contatar.contact_id)<br>service_role: true | service_role: true |
 | `contratos_produzidos` | enabled | — | — | — | — |
@@ -213,14 +213,14 @@
 | `customer_surveys` | enabled | authenticated: ((((company_id IS NOT NULL) OR (contact_id IS NOT NULL)) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1 FROM public.companie | — | — | — |
 | `customers` | enabled | public: true<br>public: true<br>authenticated: (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)) | public: true | public: true | public: true |
 | `daily_challenge_progress` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `daily_challenges` | enabled | public: true | public: true | public: true | public: true |
+| `daily_challenges` | enabled | — | — | — | — |
 | `daily_metrics` | enabled | public: true | — | — | — |
 | `daily_streak_achievements` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `dashboard_layouts` | enabled | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id |
 | `data_quality_audits` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `data_retention_policies` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true |
 | `deal_chat_history` | enabled | authenticated: salesperson_id = public.fn_vendas_meu_vendedor() or exists ( select 1 from public.sales s where s.id = deal_chat_history.deal | — | — | — |
-| `deal_competitors` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
+| `deal_competitors` | enabled | authenticated: true<br>authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id) | authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (S | authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR EXISTS (SELECT 1 FROM public.deals d WHERE d.id = deal_id AND d.user_id = (S | — |
 | `deal_forecasts` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `deal_items` | enabled | authenticated: ((EXISTS ( SELECT 1 FROM public.deals d WHERE ((d.id = deal_items.deal_id) AND (d.user_id = ( SELECT auth.uid() AS uid))))) O | — | — | — |
 | `deal_outcomes` | enabled | authenticated: salesperson_id = public.fn_vendas_meu_vendedor() or exists ( select 1 from public.sales s where s.id = deal_outcomes.sale_id  | — | — | — |
@@ -251,7 +251,7 @@
 | `document_templates` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `document_views` | enabled | public: (EXISTS ( SELECT 1 FROM document_signatures s WHERE ((s.id = document_views.signature_id) AND (s.user_id = (select auth.uid()))))) | authenticated: false | — | — |
 | `documents` | enabled | public: ((select auth.uid()) = user_id)<br>public: auth.uid() = user_id | public: ((select auth.uid()) = user_id)<br>public: auth.uid() = user_id | public: ((select auth.uid()) = user_id)<br>public: auth.uid() = user_id | public: ((select auth.uid()) = user_id)<br>public: auth.uid() = user_id |
-| `duplicate_candidates` | enabled | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL) | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL) | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL) | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL) |
+| `duplicate_candidates` | enabled | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) | — | authenticated: (SELECT public.fn_pode_ver_reprovadas_ic()) | — |
 | `economic_group_members` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `economic_groups` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `email_campaigns` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
@@ -302,7 +302,7 @@
 | `hidden_objections` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `icp_data` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `import_jobs` | enabled | authenticated: ((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_rol | authenticated: ((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_rol | authenticated: ((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_rol | authenticated: ((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_rol |
-| `inactivity_alerts` | enabled | — | — | — | — |
+| `inactivity_alerts` | enabled | authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR EXISTS (SELEC | — | authenticated: (SELECT public.fn_gestao_com_segundo_fator()) OR company_id IN (SELECT public.fn_carteira_minhas_empresas()) OR public.fn_con | — |
 | `incoming_webhook_dlq` | enabled | public: has_role((select auth.uid()), 'admin'::app_role) | public: has_role((select auth.uid()), 'admin'::app_role) | public: has_role((select auth.uid()), 'admin'::app_role) | public: has_role((select auth.uid()), 'admin'::app_role) |
 | `incoming_webhook_logs` | enabled | authenticated: has_role((select auth.uid()), 'admin'::app_role) | authenticated: false | — | — |
 | `incoming_webhook_nonces` | enabled | service_role: true | service_role: true | service_role: true | service_role: true |
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 623 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 635 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -392,6 +392,10 @@
 - `scripts/migration/verify/storage-bytes.ts`
 - `scripts/migration/verify/storage-bytes_test.ts`
 - `scripts/migration/verify/storage-public-guard.ts`
+- `scripts/migration/voltas/20261209105050_revoga_execute_diagnostico_e_teste_volta.sql`
+- `scripts/migration/voltas/20261209105123_corrige_predict_churn_e_update_goal_progress_volta.sql`
+- `scripts/migration/voltas/20261209105537_corrige_lgpd_volta.sql`
+- `scripts/migration/voltas/20261231130000_regras_de_arquivo_volta.sql`
 - `scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql`
 - `scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql`
 - `scripts/migration/voltas/20270101180000_revisao_liga_o_lead_volta.sql`
@@ -468,11 +472,7 @@
 - `supabase/functions/deal-room-health/index.ts`
 - `supabase/functions/deal-room-share/index.ts`
 - `supabase/functions/detect-churn-risk/index.ts`
-- `supabase/functions/detect-new-device/index.ts`
-- `supabase/functions/disc-analyzer/index.ts`
-- `supabase/functions/dual-write-proxy/index.ts`
-- `supabase/functions/email-finder/index.ts`
-- … +473 (lista completa em `context.json`)
+- … +485 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -1067,8 +1067,9 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
-| grant | PUBLIC | execute | `buyer_add_comment`, `buyer_toggle_milestone`, `get_buyer_document_path`, `get_deal_room_by_token`, `increment_form_view`, `increment_magnet_view`, `record_buyer_view`, `submit_public_form`, `track_magnet_download` |
+| grant | PUBLIC | execute | `assert_user_goal_access`, `predict_churn`, `buyer_add_comment`, `buyer_toggle_milestone`, `get_buyer_document_path`, `get_deal_room_by_token`, `increment_form_view`, `increment_magnet_view`, `record_buyer_view`, `submit_public_form`, `track_magnet_download` |
 | grant | PUBLIC, anon | execute | `submit_public_form`, `get_deal_room_by_token`, `record_buyer_view`, `buyer_add_comment`, `buyer_toggle_milestone`, `get_buyer_document_path`, `increment_form_view`, `increment_magnet_view`, `immutable_unaccent` |
+| grant | PUBLIC, anon, authenticated | execute | `export_customer_data_lgpd`, `anonymize_customer_data_lgpd` |
 | grant | anon | execute | `get_contact_360_by_phone`, `search_contacts_advanced`, `get_companies_by_phones_batch`, `sync_interaction_from_zapp`, `get_contact_intelligence_by_phone`, `recalculate_rfm_for_company`, `get_deal_room_by_token`, `get_buyer_document_path`, `buyer_add_comment`, `buyer_toggle_milestone`, `record_buyer_view`, `submit_public_form`, `track_magnet_download`, `increment_form_view`, `increment_magnet_view` … +1 |
 | grant | anon | insert | `deal_room_activities`, `landing_page_submissions`, `landing_page_submissions` |
 | grant | anon | insert,references,delete,trigger,truncate,maintain,update | `reporting.mv_daily_stats` |
@@ -1084,7 +1085,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | insert, select, delete | `behavioral_profile_regen_queue`, `validation_queue` |
 | grant | authenticated | insert, select, update, delete | `crm_consent_audit_logs`, `life_events_history`, `incoming_webhooks`, `connection_test_logs`, `user_known_devices`, `system_health_snapshots`, `crm_automation_logs`, `system_alerts`, `notification_logs`, `nurturing_executions`, `sequence_send_log`, `contact_cadence_audit`, `incoming_webhook_dlq`, `contact_time_analysis_audit`, `lead_score_recompute_queue` … +35 |
 | grant | authenticated | insert, update, delete | `badges`, `cnaes`, `sdr_alert_history`, `estados`, `sla_rules`, `grupos_economicos`, `company_cnaes`, `cidades`, `daily_challenges`, `sync_log`, `email_logs`, `vw_singu_data_health`, `loss_reasons`, `commission_rules` |
-| grant | authenticated | select | `_dormant`, `zapp_history`, `connector_log`, `zapp_history.v_runtime_config_safe`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_funil_origem`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_funil_vendas`, `zapp_history.v_objecoes_recorrentes`, `zapp_history.v_sla_atendimento`, `zapp_history.v_conversas_aguardando` … +103 |
+| grant | authenticated | select | `_dormant`, `zapp_history`, `connector_log`, `zapp_history.v_runtime_config_safe`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_funil_origem`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_funil_vendas`, `zapp_history.v_objecoes_recorrentes`, `zapp_history.v_sla_atendimento`, `zapp_history.v_conversas_aguardando` … +104 |
 | grant | authenticated | select, insert | `audit_log`, `rfm_history`, `cooperativa_indicadores_ifdata`, `lead_history`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, delete, maintain, update | `vw_leads_full` |
 | grant | authenticated | select, insert, update | `migration_password_reset_log`, `migration_password_reset_log`, `cadastro_triagem`, `company_roles` |
@@ -1093,10 +1094,10 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select,insert,delete,update | `closing_moment_analysis`, `contact_trigger_preferences`, `contact_values`, `digest_history`, `emotional_trend_snapshots`, `leads`, `notification_settings`, `objections`, `pre_contact_briefings`, `satisfaction_scores`, `smart_reminders`, `trigger_usage_log`, `user_disc_profile` |
 | grant | authenticated | select,maintain | `vw_cliente_completo`, `vw_cooperativas_estrutura`, `vw_empresa_historico_completo`, `vw_empresas_hierarquia`, `vw_recommended_scripts`, `vw_reframe_suggestions`, `vw_status_clientes`, `vw_timeline_cliente`, `vw_workspace_overview` |
 | grant | authenticated | update, delete | `rfm_history` |
-| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +879 |
+| grant | authenticated, service_role | execute | `fn_chave_pix_tem_papel`, `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections` … +883 |
 | grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual`, `v_cobertura_vinculo_legado`, `empresa_fusoes`, `vw_empresas_sem_cnpj`, `contato_fusoes`, `lead_vinculo_revisao` |
-| grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +422 |
-| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +394 |
+| grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +423 |
+| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +400 |
 | grant | service_role | insert | `connector_log` |
 | grant | service_role | select | `vw_timeline_cliente`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `vw_chaves_sem_dono`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `tarefa_inbox_sem_tratador` |
 | grant | service_role | select, insert | `pix_accounts_historico`, `rodizio_teto_historico`, `fila_revisao` |
@@ -1106,13 +1107,13 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role, authenticated | execute | `fn_apply_auto_tag_rules`, `ensure_audit_log_partition`, `ensure_audit_log_partition` |
 | grant | service_role, authenticated | select | `zapp_history.v_audit_intelligence` |
-| revoke | PUBLIC | all | `_migration_schema_snapshot`, `zapp_history.get_runtime_secret`, `get_connection_metrics`, `cleanup_behavioral_regen_queue`, `cleanup_simulated_alerts`, `assert_self_user_id`, `assert_self_user_id`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_self_user_id`, `assert_self_user_id` … +33 |
+| revoke | PUBLIC | all | `_migration_schema_snapshot`, `zapp_history.get_runtime_secret`, `get_connection_metrics`, `cleanup_behavioral_regen_queue`, `cleanup_simulated_alerts`, `assert_self_user_id`, `assert_self_user_id`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_self_user_id`, `assert_self_user_id` … +34 |
 | revoke | PUBLIC | execute | `execute_readonly_query`, `handle_new_user`, `publish_mtta_sla_breach_alert`, `execute_readonly_query`, `claim_validation_batch`, `claim_regen_batch`, `net`, `net`, `update_company_fields`, `update_company_fields`, `execute_readonly_query`, `execute_readonly_query` |
 | revoke | PUBLIC | select | `mv_daily_kpis`, `mv_daily_stats`, `mv_daily_kpis`, `mv_daily_stats` |
-| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +116 |
+| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +118 |
 | revoke | PUBLIC, anon | execute | `ensure_audit_log_partition`, `ensure_audit_log_partition`, `get_ai_gateway_health`, `has_role`, `ativar_cliente`, `inativar_cliente`, `transferir_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `search_companies`, `search_contacts`, `rodizio_sugerir_distribuicao`, `rodizio_sugerir_distribuicao`, `create_notification` |
-| revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +208 |
-| revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd`, `create_notification_legado`, `refresh_daily_kpis`, `refresh_daily_stats` |
+| revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +212 |
+| revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd`, `create_notification_legado`, `refresh_daily_kpis`, `refresh_daily_stats` |
 | revoke | PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated | update | `validation_queue`, `behavioral_profile_regen_queue` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `guard_contact_relation_write`, `activate_customer`, `add_company_note`, `add_company_tag`, `add_quick_note`, `add_to_economic_group`, `advance_cadence_step`, `advance_lead_status`, `analyze_churn_risk`, `analyze_churn_risk`, `analyze_data_quality`, `analyze_loss_patterns`, `anonymize_customer_data_lgpd`, `api_error`, `api_success` … +813 |
@@ -1121,7 +1122,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, authenticated | execute | `ativar_cliente`, `inativar_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `transferir_cliente` |
 | revoke | PUBLIC, authenticated | insert, update, delete | `login_attempts` |
 | revoke | PUBLIC, authenticated, anon | execute | `public` |
-| revoke | anon | all | `_dormant`, `public`, `assert_self_user_id`, `assert_self_user_id`, `public`, `assert_self_user_id`, `assert_self_user_id`, `get_contact_sidebar_by_phone`, `get_contact_sidebar_by_phone`, `public`, `public`, `get_contact_sidebar_by_phone`, `sync_social_insight_from_analysis`, `vw_timeline_cliente`, `zz_rt_pol` … +22 |
+| revoke | anon | all | `assert_user_goal_access`, `predict_churn`, `_dormant`, `public`, `assert_self_user_id`, `assert_self_user_id`, `public`, `assert_self_user_id`, `assert_self_user_id`, `get_contact_sidebar_by_phone`, `get_contact_sidebar_by_phone`, `public`, `public`, `get_contact_sidebar_by_phone`, `sync_social_insight_from_analysis` … +24 |
 | revoke | anon | execute | `execute_readonly_query`, `handle_new_user`, `publish_mtta_sla_breach_alert`, `execute_readonly_query`, `net`, `create_deal`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_ingest_asia_hg_batch`, `fn_set_novelty_updated_at`, `fn_sm_promote_images_to_gold`, `fn_sync_novelty_to_product`, `net`, `check_behavioral_regen_cron_staleness`, `cleanup_behavioral_regen_queue` … +31 |
 | revoke | anon | insert, update, delete | `deal_rooms`, `deal_room_milestones`, `deal_room_stakeholders`, `deal_room_documents`, `deal_room_comments`, `forms`, `lead_magnets`, `landing_pages` |
 | revoke | anon | select | `document_signatures_public`, `csat_surveys_public` |
@@ -1154,7 +1155,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public, anon | all | `acesso_auditar`, `acesso_meu_time_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis`, `tarefas_somar_dias_uteis`, `tarefas_subtrair_dias_uteis` … +8 |
 | revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar` … +80 |
 | revoke | service_role | all | `fila_revisao` |
-| revoke | service_role | execute | `confirm_sequence_manual_step` |
+| revoke | service_role | execute | `export_customer_data_lgpd`, `anonymize_customer_data_lgpd`, `confirm_sequence_manual_step` |
 
 ## Riscos de acesso detectados
 
@@ -1164,7 +1165,6 @@ Middleware matcher (Next.js): nenhum
 | `calendar_events` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
 | `carrier_qualification_config` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
 | `company_social_media` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeCadastro.ts` |
-| `competitors` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts`<br>`src/hooks/useWinLoss.ts` |
 | `config_regras_negocio` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts`<br>`src/hooks/useRodizioTetos.ts` |
 | `contact_family_history` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useFamilyHistory.ts` |
 | `crm_automation_logs` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
@@ -1332,7 +1332,7 @@ Middleware matcher (Next.js): nenhum
 | `companies` | `created_at`, `updated_at` |
 | `compatibility_alerts` | `created_at` |
 | `compatibility_settings` | `created_at`, `updated_at` |
-| `competitors` | `created_at`, `updated_at` |
+| `competitors` | `created_at`, `created_by`, `updated_at` |
 | `connection_anomalies` | `created_at` |
 | `connection_configs` | `created_at`, `created_by`, `updated_at` |
 | `connection_quotas` | `created_at`, `updated_at` |
@@ -1598,7 +1598,7 @@ Middleware matcher (Next.js): nenhum
 | `salespeople` | `created_at`, `updated_at` |
 | `sales` | `created_at`, `deleted_by`, `updated_at` |
 | `daily_metrics` | `created_at` |
-| … +251 linhas — lista completa em `context.json` | |
+| … +252 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

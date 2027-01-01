@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2a36c1d87` · branch `main` · 2027-01-01 12:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58a431e46` · branch `main` · 2027-01-01 14:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -97,7 +97,7 @@
 | `city_whitelist` | SINGU: Cidades permitidas (mais granular que country). Para ambientes corporativos restritos. | 8 colunas | migration |
 | `client_portfolio` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `client_values` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `closing_moment_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `closing_score_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -125,7 +125,7 @@
 | `competitive_chat_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `competitive_losses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `competitive_seasons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `competitors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `competitors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `config_regras_negocio` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `connection_anomalies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `connection_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -889,7 +889,6 @@
 | rls | `calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
 | rls | `carrier_qualification_config`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useParceirosRotinas.ts` |
 | rls | `company_social_media`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeCadastro.ts` |
-| rls | `competitors`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts`<br>`src/hooks/useWinLoss.ts` |
 | rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts`<br>`src/hooks/useRodizioTetos.ts` |
 | rls | `contact_family_history`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useFamilyHistory.ts` |
 | rls | `crm_automation_logs`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
@@ -921,7 +920,8 @@
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| … +87 linhas — lista completa em `context.json` | | |
+| edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| … +86 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -1020,7 +1020,7 @@
 - `lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 494/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 493/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1355,
+ "migrations": 1367,
  "seeds": [],
  "avisos": [
-  "4910 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "4914 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -898,6 +898,7 @@
   "fn_company_roles_guarda",
   "fn_contact_phones_numero_da_empresa",
   "fn_contato_de_empresa_reprovada_ic",
+  "fn_contato_editavel",
   "fn_contato_fusao_empresa",
   "fn_contato_nao_contatar",
   "fn_contato_nao_contatar_carimbo",
@@ -906,12 +907,14 @@
   "fn_contatos_de_empresa_reprovada_ic",
   "fn_cooperativa_indicadores_append_only",
   "fn_cron_daily_endpoint",
+  "fn_dono_do_cadastro",
   "fn_eh_gestor_ou_admin",
   "fn_eh_inteligencia_comercial",
   "fn_empresa_referencias",
   "fn_empresa_reprovada_ic",
   "fn_entity_relationships_pontas_fixas",
   "fn_entity_relationships_um_principal",
+  "fn_equipe_uma_ficha_por_login",
   "fn_etapa_slug",
   "fn_evento_cadastro_em_carga",
   "fn_evento_contato_dados",
@@ -924,6 +927,7 @@
   "fn_evento_inbox_reprocessar",
   "fn_fila_revisao_aplicar_juncao",
   "fn_fila_revisao_ligar_lead",
+  "fn_gestao_com_segundo_fator",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
@@ -946,6 +950,7 @@
   "fn_nome_chave",
   "fn_pode_ver_reprovadas_ic",
   "fn_prazo_horas_uteis",
+  "fn_profiles_campos_da_administracao",
   "fn_promote_kit_components_batch",
   "fn_proximo_closer",
   "fn_proximo_sdr",
@@ -961,6 +966,7 @@
   "fn_sales_activities_xp",
   "fn_sales_desfecho_e_xp",
   "fn_sales_historico_estagio",
+  "fn_sales_tasks_guarda",
   "fn_segmento_cliente",
   "fn_set_novelty_updated_at",
   "fn_sm_promote_images_to_gold",
@@ -972,6 +978,7 @@
   "fn_suspend_carrier",
   "fn_suspend_supplier",
   "fn_sync_novelty_to_product",
+  "fn_tenho_papel",
   "fn_trigger_sync_product_status_fields",
   "fn_update_contact_notes_updated_at",
   "fn_usuario_app_id",
@@ -2448,6 +2455,13 @@
    "evento": "insert or update of user_id",
    "tabela": "companies",
    "funcao": "user_id_existente"
+  },
+  {
+   "nome": "trg_companies_dono_do_cadastro",
+   "quando": "before",
+   "evento": "update of user_id",
+   "tabela": "companies",
+   "funcao": "fn_dono_do_cadastro"
   },
   {
    "nome": "trg_companies_empresa_nova_vendedor",
@@ -3983,6 +3997,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_profiles_campos_da_administracao",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "profiles",
+   "funcao": "fn_profiles_campos_da_administracao"
+  },
+  {
+   "nome": "trg_profiles_uma_ficha_por_login",
+   "quando": "before",
+   "evento": "insert or update of bitrix_user_id",
+   "tabela": "profiles",
+   "funcao": "fn_equipe_uma_ficha_por_login"
+  },
+  {
    "nome": "trg_proposals_updated_at",
    "quando": "before",
    "evento": "update",
@@ -4457,6 +4485,13 @@
    "evento": "update",
    "tabela": "user_ui_preferences",
    "funcao": "set_user_ui_preferences_updated_at"
+  },
+  {
+   "nome": "trg_users_uma_ficha_por_login",
+   "quando": "before",
+   "evento": "insert or update of email",
+   "tabela": "users",
+   "funcao": "fn_equipe_uma_ficha_por_login"
   },
   {
    "nome": "tr_sync_vak_to_contact",
@@ -7681,14 +7716,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "achievements_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_achievements_salesperson_id",
@@ -11369,20 +11397,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "badges_admin_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "badges_read_authenticated",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -16808,6 +16823,13 @@
      "default": "now()",
      "ref": null
     },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
     "delete_reason": {
      "tipo": "text",
      "nn": false,
@@ -16875,9 +16897,21 @@
    "rls": true,
    "policies": [
     {
-     "nome": "clients_all",
-     "comando": "all",
-     "para": "public",
+     "nome": "clients_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "clients_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "clients_ver",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -16906,7 +16940,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "created_by"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -19467,6 +19503,7 @@
     "companies_increment_version",
     "set_updated_at_companies",
     "tr_user_id_existente",
+    "trg_companies_dono_do_cadastro",
     "trg_companies_empresa_nova_vendedor",
     "trg_companies_papeis_novo",
     "trg_company_insert_sync_carrier",
@@ -21948,6 +21985,13 @@
      "default": "now()",
      "ref": null
     },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
     "description": {
      "tipo": "text",
      "nn": false,
@@ -22055,7 +22099,26 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "competitors_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "competitors_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "competitors_ver",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_competitors_user",
@@ -22085,7 +22148,8 @@
      "typical_price_range",
      "win_rate_against",
      "notes",
-     "active"
+     "active",
+     "created_by"
     ],
     "so_no_types": []
    },
@@ -27482,21 +27546,21 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert report overrides",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update report overrides",
+     "nome": "contact_report_overrides_alterar",
      "comando": "update",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Users can view report overrides",
+     "nome": "contact_report_overrides_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contact_report_overrides_ver",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -34950,14 +35014,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "daily_challenges_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125811_salespro_mig_005_gamification.sql",
@@ -35642,13 +35699,25 @@
    "rls": true,
    "policies": [
     {
-     "nome": "deal_competitors_admin_all",
-     "comando": "all",
+     "nome": "deal_competitors_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "deal_competitors_criar",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "deal_competitors_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "deal_competitors_ver",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -41055,8 +41124,14 @@
    "rls": true,
    "policies": [
     {
-     "nome": "duplicate_candidates_all",
-     "comando": "all",
+     "nome": "duplicate_candidates_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "duplicate_candidates_ver",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -47938,7 +48013,20 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "inactivity_alerts_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "inactivity_alerts_ver",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260720145800_create_production_baseline_tables.sql",
@@ -64277,7 +64365,9 @@
    ],
    "triggers": [
     "on_profile_created_seed_playbooks",
-    "set_updated_at_profiles"
+    "set_updated_at_profiles",
+    "trg_profiles_campos_da_administracao",
+    "trg_profiles_uma_ficha_por_login"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -71159,6 +71249,13 @@
      "default": "now()",
      "ref": null
     },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
     "delete_reason": {
      "tipo": "text",
      "nn": false,
@@ -71254,9 +71351,21 @@
    "rls": true,
    "policies": [
     {
-     "nome": "sales_tasks_all",
-     "comando": "all",
-     "para": "public",
+     "nome": "sales_tasks_alterar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_tasks_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_tasks_ver",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -71303,7 +71412,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "created_by"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -80722,7 +80833,7 @@
     {
      "nome": "am_authenticated_read",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -80770,18 +80881,6 @@
     {
      "nome": "fornecedor_gravacoes_pix_leitura",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "logos_authenticated_insert",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "logos_authenticated_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -80884,7 +80983,7 @@
     {
      "nome": "wm_authenticated_read",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -87285,13 +87384,25 @@
      "tipo": "permissive"
     },
     {
-     "nome": "user_contacts_link_owner_access",
-     "comando": "all",
+     "nome": "user_contacts_link_recebido_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_contacts_link_recebido_sai",
+     "comando": "delete",
      "para": "authenticated",
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "uq_user_contacts_link_por_dono",
+     "colunas": "user_id, contact_id, shared_by",
+     "unico": true
+    }
+   ],
    "fks": [
     "contact_id->contacts",
     "shared_by->profiles",
@@ -88166,7 +88277,7 @@
      "tipo": "int4",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "NULL",
      "ref": null
     },
     "is_active": {
@@ -88293,7 +88404,9 @@
    },
    "usada_no_front": 4,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_users_uma_ficha_por_login"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -90036,14 +90149,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "challenges_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125811_salespro_mig_005_gamification.sql",
@@ -92591,6 +92697,27 @@
   },
   "zapp_history.admin_grants": {
    "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "granted_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -92603,6 +92730,13 @@
      "nn": false,
      "pk": false,
      "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
      "ref": null
     },
     "note": {
@@ -92622,9 +92756,9 @@
     "user_id": {
      "tipo": "uuid",
      "nn": true,
-     "pk": true,
+     "pk": false,
      "default": null,
-     "ref": null
+     "ref": "auth.users"
     }
    },
    "rls": true,
@@ -92636,8 +92770,16 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
-   "fks": [],
+   "indices": [
+    {
+     "nome": "admin_grants_user_id_uidx",
+     "colunas": "user_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "user_id->auth.users"
+   ],
    "criada_em": "20260408195848_zapp_history_01_extensions_and_schema.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],

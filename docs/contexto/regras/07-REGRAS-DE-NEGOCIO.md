@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2a36c1d87` · branch `main` · 2027-01-01 12:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58a431e46` · branch `main` · 2027-01-01 14:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -288,18 +288,13 @@ Prospects e ex-clientes entram no **rodízio**:
 | `sales` | Allow authenticated update to sales | UPDATE | public | permissive | `true` |  |
 | `sales` | Allow authenticated delete on sales | DELETE | public | permissive | `true` |  |
 | `daily_metrics` | Allow public read access to daily_metrics | SELECT | public | permissive | `true` |  |
-| `clients` | clients_all | ALL | public | permissive | `true` |  |
 | `teams` | teams_select | SELECT | public | permissive | `true` |  |
 | `teams` | teams_all | ALL | public | permissive | `true` |  |
 | `team_closers` | team_closers_select | SELECT | public | permissive | `true` |  |
 | `team_closers` | team_closers_all | ALL | public | permissive | `true` |  |
 | `sales_activities` | sales_activities_all | ALL | public | permissive | `true` |  |
-| `sales_tasks` | sales_tasks_all | ALL | public | permissive | `true` |  |
 | `playbooks` | playbooks_all | ALL | public | permissive | `true` |  |
 | `cadences` | cadences_all | ALL | public | permissive | `true` |  |
-| `achievements` | achievements_all | ALL | public | permissive | `true` |  |
-| `weekly_challenges` | challenges_all | ALL | public | permissive | `true` |  |
-| `daily_challenges` | daily_challenges_all | ALL | public | permissive | `true` |  |
 | `collectible_badges` | badges_all | ALL | public | permissive | `true` |  |
 | `victory_feed` | victory_all | ALL | public | permissive | `true` |  |
 | `trigger_usage_history` | Users can view their own trigger usage history | SELECT | public | permissive | `((select auth.uid()) = user_id)` |  |
@@ -470,7 +465,12 @@ Prospects e ex-clientes entram no **rodízio**:
 | `user_roles` | Admins can insert roles | INSERT | authenticated | permissive |  | `has_role((select auth.uid()), 'admin'::app_role)` |
 | `user_roles` | Admins can update roles | UPDATE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
 | `user_roles` | Admins can delete roles | DELETE | authenticated | permissive | `has_role((select auth.uid()), 'admin'::app_role)` |  |
-| … +1278 linhas — lista completa em `context.json` | | | | | | |
+| `push_subscriptions` | Users can view own subscriptions limited | SELECT | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `disc_conversion_metrics` | Users can view their own DISC conversion metrics | SELECT | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `disc_conversion_metrics` | Users can insert their own DISC conversion metrics | INSERT | authenticated | permissive |  | `((select auth.uid()) = user_id)` |
+| `disc_conversion_metrics` | Users can update their own DISC conversion metrics | UPDATE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| `disc_conversion_metrics` | Users can delete their own DISC conversion metrics | DELETE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
+| … +1284 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5410 linhas — lista completa em `context.json` | | |
+| … +5412 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +90 linhas — lista completa em `context.json` | | | | |
+| … +94 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1388,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `update_campaign_metrics` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `update_import_progress` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `update_product_stock` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +222 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -7491,4 +7491,4 @@ _nenhum item encontrado_
 | * Validação de upload: o tipo MIME precisa estar na allowlist do chamador e o | `src/lib/fileValidation.ts` |
 | FNC-024: a tela de Forecasting nunca recebia negócio nenhum. | `src/lib/forecastPipeline.ts` |
 | * Status que significam negócio encerrado — os únicos que saem do forecast. */ | `src/lib/forecastPipeline.ts` |
-| … +408 linhas — lista completa em `context.json` | |
+| … +410 linhas — lista completa em `context.json` | |
