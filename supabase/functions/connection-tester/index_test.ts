@@ -27,13 +27,16 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
       }
       return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
-    // Politica de IP/pais da conta (SEGU-063), consultada pela withAuth: sem linha, nada muda.
-    if (url.pathname === "/rest/v1/access_security_settings") return Response.json([]);
     if (url.pathname === "/rest/v1/connection_configs" && request.method === "GET") {
       reads.push(url.search);
       const found = url.searchParams.get("created_by") === `eq.${userId}`
         && url.searchParams.get("id") === `eq.${ownedId}`;
       return Response.json(found ? [{ id: ownedId }] : []);
+    }
+    // Infra do proprio Supabase (withAuth consulta a politica de acesso antes de
+    // autorizar), nao destino externo: sem esta rota o GET caia no contador de SSRF.
+    if (url.pathname === "/rest/v1/access_security_settings" && request.method === "GET") {
+      return Response.json([]);
     }
     if (url.pathname.startsWith("/rest/v1/") && ["PATCH", "POST"].includes(request.method)) {
       const body = await request.json();
@@ -45,6 +48,12 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
       if (rejectAudit && url.pathname.endsWith("connection_test_logs")) {
         return Response.json({ code: "PGRST", message: "auditoria indisponível" }, { status: 503 });
       }
+      return new Response(null, { status: 204 });
+    }
+    // OPTIONS na raiz: o laco de readiness abaixo sonda http://127.0.0.1:8000/ antes do
+    // handler subir e, enquanto ele nao escuta, quem atende e este fake. Nao e o destino
+    // externo — contar aqui tornava o teste um flake conforme a velocidade do runner.
+    if (url.pathname === "/" && request.method === "OPTIONS") {
       return new Response(null, { status: 204 });
     }
     outsideRequests++;
