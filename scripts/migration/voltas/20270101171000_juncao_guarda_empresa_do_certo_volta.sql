@@ -1,4 +1,4 @@
--- Volta da 20270101171000_volta_da_juncao_com_empresa_trocada.sql.
+-- Volta da 20270101171000_juncao_guarda_empresa_do_certo.sql.
 -- Derruba o que a ida criou. Nada se apaga: se houver valor guardado em empresa_do_certo a volta para com erro.
 SET lock_timeout TO '5s';
 BEGIN;

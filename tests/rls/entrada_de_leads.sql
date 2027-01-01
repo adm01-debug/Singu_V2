@@ -215,7 +215,12 @@ BEGIN
   -- 5j. não quer mensagem: cadastro novo vale na hora; contato que já existia espera uma pessoa confirmar
   lb := pg_temp.chega('atq-11', '{"nome":"Nova Recusa","email":"recusa@lead.example.invalid","aceita_contato":false}');
   l9 := pg_temp.chega('atq-12', '{"nome":"Ana Lead","email":"ana@lead.example.invalid","aceita_contato":false}');
-  IF NOT public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = lb)) OR public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'não contatar valeu no contato errado'; END IF;
+  -- atq-12 caiu no cadastro que j? existia (mesmo e-mail): o pedido vale na ficha dele, esperando confirma??o, e n?o decide
+  -- pelo telefone/e-mail da ficha certa at? algu?m confirmar.
+  IF public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = lb)) IS NOT TRUE
+     OR (SELECT situacao FROM public.contato_nao_contatar WHERE referencia = 'atq-11' LIMIT 1) IS DISTINCT FROM 'valendo'
+     OR (SELECT situacao FROM public.contato_nao_contatar WHERE referencia = 'atq-12' LIMIT 1) IS DISTINCT FROM 'a_confirmar'
+     OR public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'n?o contatar valeu no contato errado'; END IF;
   -- de fora não decide (nada muda); quem atende o cliente confirma, com autor e data, e só a situação muda
   PERFORM pg_temp.tenta(vb, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
   IF public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'vendedor de fora confirmou'; END IF;
