@@ -51,7 +51,7 @@ BEGIN
     END IF;
 
     v_url := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/' || r.funcao;
-    v_headers := 'jsonb_build_object(''Content-Type'', ''application/json'', ''Authorization'', ''Bearer '' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = ''singu_cron_secret''), ''''), ''x-cron-secret'', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = ''singu_cron_secret''), ''''))';
+    v_headers := E'jsonb_build_object(\n      ''Content-Type'', ''application/json'',\n      ''Authorization'', ''Bearer '' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = ''singu_cron_secret''), ''''),\n      ''x-cron-secret'', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = ''singu_cron_secret''), '''')\n    )';
     v_body := r.corpo;
     v_timeout := r.timeout;
     comando := 'SELECT net.http_post(url := ' || quote_literal(v_url) || ', headers := ' || v_headers || ', body := ' || v_body || ', timeout_milliseconds := ' || v_timeout || ');';

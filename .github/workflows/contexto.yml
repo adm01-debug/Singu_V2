@@ -91,10 +91,13 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           head="$(git rev-parse HEAD)"
+          # O checkout não grava credencial: em repositório privado o fetch por `origin` falha.
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           last_codigo=""; last_regras=""
-          if git fetch -q --depth=1 origin "$CONTEXTO_BRANCH" 2>/dev/null; then
+          if git fetch -q --depth=1 "$REMOTE" "$CONTEXTO_BRANCH" 2>/dev/null; then
             last_codigo="$(git show "FETCH_HEAD:$CONTEXTO_DIR/codigo/manifest.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")"
             last_regras="$(git show "FETCH_HEAD:$CONTEXTO_DIR/regras/manifest.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")"
           fi
@@ -194,9 +197,11 @@ jobs:
       - name: Recuperar snapshot anterior da branch contexto (CHANGELOG precisa do estado anterior)
         env:
           FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$SNAPSHOT_DIR"
-          if git fetch --quiet --depth 1 origin "$CONTEXTO_BRANCH" 2>/dev/null; then
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch --quiet --depth 1 "$REMOTE" "$CONTEXTO_BRANCH" 2>/dev/null; then
             git archive FETCH_HEAD -- "$SNAPSHOT_DIR" 2>/dev/null | tar -x || echo "::warning::branch existe mas sem $SNAPSHOT_DIR — recomeçando do zero"
           else
             echo "Branch $CONTEXTO_BRANCH ainda não existe: primeira coleta."
@@ -359,7 +364,7 @@ jobs:
           git worktree remove --force "$PUB" 2>/dev/null || true
           rm -rf "$PUB"; git worktree prune
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git fetch --quiet --depth 1 origin "$CONTEXTO_BRANCH" 2>/dev/null; then
+          if git fetch --quiet --depth 1 "$REMOTE" "$CONTEXTO_BRANCH" 2>/dev/null; then
             git worktree add --quiet --detach "$PUB" FETCH_HEAD
             ( cd "$PUB" && git checkout --quiet -B "$CONTEXTO_BRANCH" )
           else

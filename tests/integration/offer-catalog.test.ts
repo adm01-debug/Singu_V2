@@ -1,11 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  CATALOG_DB_COLUMNS,
   MAX_CANDIDATES_PER_CONTACT,
   MIN_CANDIDATES_PER_CONTACT,
   buildCatalog,
   buildFallbackOrder,
   buildKeywordIndex,
   candidatesFor,
+  fromDbRow,
   keywordsFrom,
   normalizeText,
   priceOf,
@@ -34,6 +38,34 @@ describe('normalizeText e keywordsFrom', () => {
     expect(tokens).not.toContain('de');
     expect(tokens).not.toContain('kit');
     expect(tokens).toContain('caneca');
+  });
+});
+
+describe('leitura de public.products', () => {
+  it('só pede colunas que existem na tabela do Singu', () => {
+    const tipos = readFileSync(resolve(__dirname, '../../src/integrations/supabase/types.ts'), 'utf8');
+    const inicio = tipos.indexOf('\n      products: {\n        Row: {');
+    const existentes = tipos.slice(inicio, tipos.indexOf('}', inicio)).split('\n').map((l) => l.trim().split(':')[0]);
+    expect(existentes).toContain('sku');
+    for (const coluna of CATALOG_DB_COLUMNS.split(', ')) expect(existentes).toContain(coluna);
+  });
+
+  it('leva preço, estoque e o que está em metadata para o motor', () => {
+    const lido = fromDbRow({
+      name: 'Squeeze Inox', category: 'Squeeze | Garrafas', unit_price: 42, stock_qty: 7,
+      metadata: { order_count: 3, target_audience: ['academias'], use_cases: null, key_benefits: null, tags: [{ name: 'fitness' }] },
+    });
+    expect(priceOf(lido)).toBe(42);
+    expect(lido.stock_quantity).toBe(7);
+    expect(buildFallbackOrder([lido])).toEqual([0]);
+    const [item] = buildCatalog([lido]);
+    expect(item.category).toBe('Squeeze | Garrafas');
+    expect(item.keywords).toEqual(expect.arrayContaining(['squeeze', 'garrafas', 'academias', 'fitness']));
+  });
+
+  it('aceita produto sem metadata', () => {
+    const lido = fromDbRow({ name: 'Caneta', category: null, unit_price: 2, stock_qty: null, metadata: null });
+    expect(buildCatalog([lido])).toHaveLength(1);
   });
 });
 
