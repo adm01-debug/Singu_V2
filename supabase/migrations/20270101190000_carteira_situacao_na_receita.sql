@@ -238,11 +238,11 @@ CREATE OR REPLACE FUNCTION public.carteira_avisar_receita()
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
+SET search_path TO 'public'
 AS $fn$
 DECLARE
   v_desde date;
-  v_novos integer;
+  v_novos integer := 0;
   v_avisos integer := 0;
   v_n integer;
 BEGIN
@@ -254,8 +254,9 @@ BEGIN
     RETURN jsonb_build_object('status', 'desligado', 'comeca_em', v_desde);
   END IF;
 
-  CREATE TEMP TABLE IF NOT EXISTS _receita_novos (vendedor_id integer) ON COMMIT DROP;
-  TRUNCATE _receita_novos;
+  DROP TABLE IF EXISTS pg_temp._receita_novos;
+  CREATE TEMP TABLE _receita_novos ON COMMIT DROP AS SELECT null::integer AS vendedor_id WHERE false;
+
   WITH novos AS (
     INSERT INTO public.carteira_alertas (customer_id, company_id, vendedor_id, tipo, marco, referencia)
     SELECT c.id, c.company_id, c.vendedor_id, 'RECEITA', 0, coalesce(co.situacao_rf_data::date, DATE '1900-01-01')
@@ -268,16 +269,18 @@ BEGIN
   INSERT INTO _receita_novos SELECT n.vendedor_id FROM novos n;
   GET DIAGNOSTICS v_novos = ROW_COUNT;
 
-  INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
-  SELECT p.id, 'Carteira: clientes com problema na Receita',
-         count(*) || ' cliente(s) da sua carteira não estão ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
-    FROM _receita_novos n JOIN public.profiles p ON p.bitrix_user_id = n.vendedor_id AND p.is_active
-   GROUP BY p.id;
-  GET DIAGNOSTICS v_avisos = ROW_COUNT;
-  -- Um resumo por gestor. Sem ninguém com o papel de gestor, vai para o administrador.
+  IF v_novos > 0 THEN
+    INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
+    SELECT p.id, 'Carteira: clientes com problema na Receita',
+           count(*) || ' cliente(s) da sua carteira n?o est?o ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
+      FROM _receita_novos n JOIN public.profiles p ON p.bitrix_user_id = n.vendedor_id AND p.is_active
+     GROUP BY p.id;
+    GET DIAGNOSTICS v_avisos = ROW_COUNT;
+  END IF;
+  -- Um resumo por gestor. Sem ningu?m com o papel de gestor, vai para o administrador.
   INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
   SELECT g.user_id, 'Carteiras: clientes com problema na Receita',
-         v_novos || ' cliente(s) das carteiras não estão ativos na Receita. Tirar da carteira é decisão sua.', 'action_required', 'carteira', '/minha-carteira#receita'
+         v_novos || ' cliente(s) das carteiras n?o est?o ativos na Receita. Tirar da carteira ? decis?o sua.', 'action_required', 'carteira', '/minha-carteira#receita'
     FROM (SELECT DISTINCT r.user_id FROM public.user_roles r WHERE r.role::text = CASE WHEN EXISTS (SELECT 1 FROM public.user_roles m WHERE m.role::text = 'manager') THEN 'manager' ELSE 'admin' END) g
    WHERE v_novos > 0;
   GET DIAGNOSTICS v_n = ROW_COUNT;
