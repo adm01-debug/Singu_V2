@@ -30,6 +30,10 @@ INSERT INTO _definer_auth SELECT sig FROM _public_rpc;
 -- fica na lista apenas para nao regredir caso alguem a torne DEFINER de novo, e continua
 -- exigindo EXECUTE para authenticated.
 INSERT INTO _definer_auth(sig) VALUES ('has_role(_user_id uuid, _role app_role)');
+-- SEGU-067 (20261222181000): a matriz permissions/role_permissions ganhou quem a
+-- responda. As duas variantes sao DEFINER e policies precisam de EXECUTE nelas.
+INSERT INTO _definer_auth(sig) VALUES ('has_permission(_user_id uuid, _permission text)');
+INSERT INTO _definer_auth(sig) VALUES ('has_permission(_permission text)');
 -- has_role_interno e o DEFINER que as policies usam. A condicao da policy e avaliada
 -- com o privilegio de quem consulta, entao authenticated precisa de EXECUTE.
 INSERT INTO _definer_auth(sig) VALUES ('has_role_interno(_user_id uuid, _role app_role)');
