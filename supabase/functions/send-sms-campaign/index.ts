@@ -9,6 +9,7 @@ import {
   type ContatoSms,
 } from "./recipients.ts";
 import { planejarPatches } from "../_shared/upsert-parcial.ts";
+import { bloqueadosParaEnvio } from "../_shared/quem-pode-receber.ts";
 
 
 const TWILIO_GATEWAY = "https://connector-gateway.lovable.dev/twilio";
@@ -103,7 +104,20 @@ Deno.serve(async (req) => {
 
     // EF-7: falha de leitura de contatos precisa abortar, nao virar campanha
     // vazia ou parcial com status "sent".
-    const contacts = await carregarContatosSms(admin, userId);
+    // Quem pediu para sair, por qualquer caminho, não entra na campanha. Sem a resposta do banco, a campanha não sai:
+    // volta a como estava, para tentar de novo.
+    let todos: ContatoSms[], bloqueados: Map<string, string>;
+    try {
+      todos = await carregarContatosSms(admin, userId);
+      bloqueados = await bloqueadosParaEnvio(admin, todos.map((c) => c.id), "sms");
+    } catch (erro) {
+      console.error("send-sms-campaign:", (erro as Error).message);
+      const { error: voltaErr } = await admin.from("sms_campaigns").update({ status: campaign.scheduled_at ? "scheduled" : "draft" }).eq("id", campaignId).eq("status", "sending");
+      if (voltaErr) console.error("send-sms-campaign: a campanha ficou em envio:", voltaErr.message);
+      return new Response(JSON.stringify({ error: "Não foi possível conferir quem pode receber. Nada foi enviado" }), { status: 503, headers: { ...cors, "Content-Type": "application/json" } });
+    }
+    const contacts = todos.filter((c) => !bloqueados.has(c.id));
+    if (bloqueados.size > 0) console.log(`send-sms-campaign: ${bloqueados.size} contato(s) fora por pedido de saida`);
 
     const { data: optOuts, error: optOutErr } = await admin
       .from("sms_opt_outs").select("phone").eq("user_id", userId);
@@ -209,7 +223,13 @@ Deno.serve(async (req) => {
       const now = new Date().toISOString();
 
       for (const r of (storedRecipients || []) as Array<{ id: string; contact_id: string; phone_number: string }>) {
-        const body = renderedByContact.get(r.contact_id) || campaign.message;
+        // Destinatário gravado numa tentativa anterior e que saiu desde então.
+        if (!renderedByContact.has(r.contact_id)) {
+          failedRows.push({ id: r.id, status: "failed", error_message: "Contato fora do envio: pediu para não receber ou foi arquivado", failed_at: now });
+          failed++;
+          continue;
+        }
+        const body = renderedByContact.get(r.contact_id)!;
         try {
           const resp = await fetchAPI(`${TWILIO_GATEWAY}/Messages.json`, {
             method: "POST",

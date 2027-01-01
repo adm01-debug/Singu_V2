@@ -1,4 +1,4 @@
-import { assertEquals } from "jsr:@std/assert@1";
+import { assertEquals, assertRejects } from "jsr:@std/assert@1";
 import { buildOptOutConsentRow, detectOptOutKeyword, normalizeOptOutText, registrarOptOutDoWhatsApp } from "./consent-log.ts";
 
 Deno.test("normaliza acento, caixa e pontuacao", () => {
@@ -67,4 +67,9 @@ Deno.test("registra revogacao apenas quando a mensagem e termo de descadastro", 
   });
   assertEquals(ignorado, null);
   assertEquals(linhas.length, 1);
+});
+
+Deno.test("pedido de saída que o banco não gravou vira erro, para a mensagem ser tentada de novo", async () => {
+  const fora = { from: () => ({ insert: () => Promise.resolve({ error: { message: "fora" } }) }) };
+  await assertRejects(() => registrarOptOutDoWhatsApp(fora, { text: "PARAR", userId: "u1", contactId: "c1" }), Error, "não registrado");
 });

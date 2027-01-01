@@ -14,6 +14,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handleCorsAndMethod, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { validate } from "../_shared/validate.ts";
+import { bloqueadosParaEnvio, type CanalDeEnvio } from "../_shared/quem-pode-receber.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -119,6 +120,15 @@ Deno.serve(async (req) => {
   if (!contato) return jsonError("Contato da pesquisa não existe mais", 422, req);
 
   const canal = (survey.channel || "email").toLowerCase();
+  if (canal === "email" || canal === "whatsapp") {
+    try {
+      const bloqueados = await bloqueadosParaEnvio(admin, [survey.contact_id], canal as CanalDeEnvio);
+      if (bloqueados.size > 0) return jsonError("Este contato pediu para não receber mensagens por este canal", 409, req);
+    } catch (erro) {
+      console.error("send-survey:", (erro as Error).message);
+      return jsonError("Não foi possível conferir se o contato pode receber. Nada foi enviado", 503, req);
+    }
+  }
   const link = `${APP_URL}/survey/${survey.public_token}`;
   const { assunto, corpo } = montarMensagem(survey.survey_type, contato.first_name, link);
   // Uma pesquisa = um envio: a chave repete se alguem clicar duas vezes.

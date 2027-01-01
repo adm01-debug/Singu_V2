@@ -16,14 +16,13 @@ interface Props {
 
 export function ConsentAuditLog({ contactId }: Props) {
   const { user } = useAuth();
-  const { data: logs, isLoading } = useQuery({
+  const { data: logs, isLoading, isError } = useQuery({
     queryKey: ["consent-audit-logs", contactId, user?.id],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("crm_consent_audit_logs")
         .select("id, consent_type, status, platform, source, ip_address, created_at")
         .eq("contact_id", contactId)
-        .eq("user_id", user!.id)
         .order("created_at", { ascending: false })
         .limit(500);
       if (error) throw error;
@@ -56,7 +55,9 @@ export function ConsentAuditLog({ contactId }: Props) {
         </div>
       </CardHeader>
       <CardContent className="pt-4">
-        {!logs || logs.length === 0 ? (
+        {isError ? (
+          <p className="text-center py-4 text-xs text-destructive">Não foi possível carregar o histórico de consentimento.</p>
+        ) : !logs || logs.length === 0 ? (
           <p className="text-center py-4 text-xs text-muted-foreground italic">
             Nenhum registro de consentimento encontrado.
           </p>
