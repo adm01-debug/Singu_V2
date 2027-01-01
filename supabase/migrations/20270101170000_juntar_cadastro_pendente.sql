@@ -95,8 +95,12 @@ $function$;
 -- Quem envia mensagem automática pergunta aqui: verdadeiro = não enviar. O pedido segura o telefone e o e-mail, não só o
 -- cadastro em que chegou, e já vale enquanto ninguém confirmou (coordenador, 27/12/2026). O "a_confirmar" de outro cadastro
 -- (ficha nova do formulário, ainda sem dono) segura só na própria ficha até a conferência.
-  -- O pedido "a_confirmar" é do cadastro pendente e não vale para a ficha certa até alguém confirmar: o telefone e o
-  -- e-mail dele, sim. Na junção o pedido do pendente fica "valendo" e o lead dele pode ser entregue na hora.
+CREATE OR REPLACE FUNCTION public.fn_contato_nao_contatar(p_contact_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
   SELECT EXISTS (
     SELECT 1
       FROM public.contato_nao_contatar n
