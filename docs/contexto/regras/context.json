@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
+  "sha": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-31 16:39 UTC",
+  "generated_at": "2027-01-01 11:10 UTC",
   "files_total": 5334,
   "code_files": 4774,
   "code_lines": 677254
@@ -521483,10 +521483,20 @@
   }
  },
  "git": {
-  "sha": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
+  "sha": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b8fc2c0",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(ci): banco descartavel cria particoes mensais antes da 20261216235000 (#1179)",
+    "files": [
+     "scripts/ci/banco-descartavel.sh",
+     "scripts/migration/dr/replay-from-empty.sh"
+    ]
+   },
    {
     "sha": "6600eb1",
     "date": "2026-12-31",
@@ -522025,21 +522035,6 @@
      "scripts/whaticket/midia_whaticket.py",
      "scripts/whaticket/test_baixar_conversas_whaticket.py"
     ]
-   },
-   {
-    "sha": "84008e5",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(rls): matriz e cobertura de rls saem da producao e rodam so no banco descartavel (#1048)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/agentes/banco-edge-ci.md",
-     "scripts/automation.config.json",
-     "scripts/ci/cobertura-rls-descartavel.sh",
-     "tests/rls/commissions_deal_unico.sql",
-     "tests/rls/frontend_rpcs_authenticated.sql",
-     "tests/rls/nota_fornecedor_dd137.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -522058,6 +522053,14 @@
    [
     "tests/rls/functions_authenticated_allowlist.sql",
     3
+   ],
+   [
+    "scripts/ci/banco-descartavel.sh",
+    2
+   ],
+   [
+    "scripts/migration/dr/replay-from-empty.sh",
+    2
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -522100,10 +522103,6 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "src/hooks/usePlaybooks.ts",
     2
    ],
@@ -522113,10 +522112,6 @@
    ],
    [
     "scripts/whaticket/test_baixar_conversas_whaticket.py",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [

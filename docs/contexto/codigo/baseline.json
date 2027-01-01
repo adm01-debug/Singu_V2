@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6600eb1f0b9bc176db5a484c77999bd4e2331336",
+  "commit": "b8fc2c0a65f77a0901f24ac781db6e1059360756",
   "branch": "main",
-  "data_commit": "2026-12-31T13:24:18-03:00",
+  "data_commit": "2027-01-01T07:45:15-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8fc2c0",
+    "data": "2027-01-01",
+    "assunto": "fix(ci): banco descartavel cria particoes mensais antes da 20261216235000 (#1179)"
+   },
    {
     "sha": "6600eb1",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "4297494",
     "data": "2026-12-26",
     "assunto": "fix(contatos): dono volta a arquivar e restaurar o próprio contato (#1107)"
-   },
-   {
-    "sha": "e3cffe0",
-    "data": "2026-12-26",
-    "assunto": "chore(db): pausa rotinas de expurgo (#1046)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 379,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",

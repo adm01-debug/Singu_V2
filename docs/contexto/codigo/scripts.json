@@ -564,7 +564,7 @@
   {
    "arquivo": "scripts/ci/banco-descartavel.sh",
    "descricao": "Banco descartável para os gates de banco do CI (matriz RLS e cobertura de RLS). Antes estes gates rodavam no banco de PRODUÇÃO: aplicavam as migrations da PR numa transação,",
-   "linhas": 129,
+   "linhas": 140,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1840,7 +1840,7 @@
   {
    "arquivo": "scripts/migration/dr/replay-from-empty.sh",
    "descricao": "BD-1 / H-04 ? replay desde banco vazio. Prova que as migrations em supabase/migrations/ sobem do zero, na ordem, sem",
-   "linhas": 138,
+   "linhas": 152,
    "env": [],
    "npm_scripts": [],
    "workflows": [
