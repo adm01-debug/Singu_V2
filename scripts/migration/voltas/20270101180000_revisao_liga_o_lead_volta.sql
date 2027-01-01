@@ -15,7 +15,6 @@ SET LOCAL client_min_messages TO warning;
 -- ===== 20270101180000_revisao_liga_o_lead =====
 
 DROP TRIGGER IF EXISTS trg_fila_revisao_ligar_lead ON public.fila_revisao;
-DROP FUNCTION IF EXISTS public.revisao_fila_listar(uuid, integer, integer);
 DROP FUNCTION IF EXISTS public.revisao_lead_desfazer(uuid);
 DROP FUNCTION IF EXISTS public.revisao_lead_nenhum(uuid, text);
 DROP FUNCTION IF EXISTS public.revisao_lead_vincular(uuid, uuid, text);
@@ -35,6 +34,22 @@ END;
 $chk$;
 
 DROP TABLE IF EXISTS public.lead_vinculo_revisao;
+
+-- revisao_fila_listar volta ao corpo de producao (sem o EXISTS em lead_vinculo_revisao).
+CREATE OR REPLACE FUNCTION public.revisao_fila_listar(p_tipo text DEFAULT NULL::text, p_status text DEFAULT 'pendente'::text, p_limite integer DEFAULT 100, p_offset integer DEFAULT 0)
+ RETURNS TABLE(id uuid, tipo text, chave_origem text, origem text, payload jsonb, status text, decidido_por uuid, decidido_em timestamp with time zone, motivo text, created_at timestamp with time zone)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  SELECT f.id, f.tipo, f.chave_origem, f.origem, f.payload, f.status, f.decidido_por, f.decidido_em, f.motivo, f.created_at
+  FROM public.fila_revisao f
+  WHERE (p_tipo IS NULL OR f.tipo = p_tipo)
+    AND (p_status IS NULL OR f.status = p_status)
+  ORDER BY (f.status = 'pendente') DESC, f.created_at ASC, f.id
+  LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500)
+  OFFSET GREATEST(COALESCE(p_offset, 0), 0);
+$function$;
 
 -- fila_revisao_guarda volta ao corpo da main (sem a exceção da volta do caso).
 CREATE OR REPLACE FUNCTION public.fila_revisao_guarda()
@@ -95,19 +110,51 @@ DROP FUNCTION IF EXISTS public.contato_pendente_parecidos(uuid);
 DROP TABLE IF EXISTS public.contato_fusoes;
 DROP FUNCTION IF EXISTS public.fn_contato_referencias();
 
--- A 170000 reescreve fn_contato_nao_contatar: volta ao corpo que o banco tinha (conferido no clone antes da ida).
+-- guard_contact_relation_write volta ao corpo de producao (sem a juncao em juntando).
+CREATE OR REPLACE FUNCTION public.guard_contact_relation_write()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  parent_ids uuid[] := ARRAY[]::uuid[];
+  parent_id uuid;
+  owner_id uuid;
+  archived_at timestamptz;
+  actor_id uuid := auth.uid();
+  trusted_service boolean := current_setting('role', true) = 'service_role'
+    OR (current_setting('role', true) = 'none'
+      AND session_user IN ('postgres', 'supabase_admin'));
+  admin_aal2 boolean;
+BEGIN
+  IF TG_OP <> 'INSERT' THEN parent_ids := array_append(parent_ids, OLD.contact_id); END IF;
+  IF TG_OP <> 'DELETE' THEN parent_ids := array_append(parent_ids, NEW.contact_id); END IF;
+  IF NOT trusted_service AND actor_id IS NULL THEN
+    RAISE EXCEPTION 'Contact relation write forbidden' USING ERRCODE = '42501';
+  END IF;
+  admin_aal2 := coalesce(auth.jwt() ->> 'aal' = 'aal2'
+    AND public.has_role(actor_id, 'admin'::public.app_role), false);
+  FOR parent_id IN SELECT DISTINCT id FROM unnest(parent_ids) AS ids(id) ORDER BY id LOOP
+    SELECT c.user_id, c.deleted_at INTO owner_id, archived_at
+      FROM public.contacts c WHERE c.id = parent_id FOR UPDATE;
+    IF NOT FOUND AND TG_OP = 'DELETE' AND pg_trigger_depth() > 1 THEN CONTINUE; END IF;
+    IF NOT trusted_service AND (NOT FOUND OR parent_id IS NULL
+      OR NOT (admin_aal2 OR (owner_id IS NOT DISTINCT FROM actor_id AND archived_at IS NULL))) THEN
+      RAISE EXCEPTION 'Contact relation write forbidden' USING ERRCODE = '42501';
+    END IF;
+  END LOOP;
+  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+  RETURN NEW;
+END;
+$function$;
+
+-- A 170000 reescreve fn_contato_nao_contatar: volta ao corpo que o banco tinha em producao.
 CREATE OR REPLACE FUNCTION public.fn_contato_nao_contatar(p_contact_id uuid)
 RETURNS boolean
 LANGUAGE sql
 STABLE
 SET search_path TO 'public', 'pg_temp'
-AS $fn$
-  SELECT EXISTS (
-    SELECT 1 FROM public.contato_nao_contatar n WHERE n.situacao IN ('valendo', 'a_confirmar') AND n.contact_id IN (
-      SELECT p_contact_id
-      UNION ALL SELECT o.contact_id FROM public.contact_phones m JOIN public.contact_phones o
-        ON public.whatsapp_phone_key(o.numero_normalizado::text) = public.whatsapp_phone_key(m.numero_normalizado::text) WHERE m.contact_id = p_contact_id
-      UNION ALL SELECT o.contact_id FROM public.contact_emails m JOIN public.contact_emails o ON lower(o.email::text) = lower(m.email::text) WHERE m.contact_id = p_contact_id));
-$fn$;
+AS $function$ SELECT EXISTS (SELECT 1 FROM public.contato_nao_contatar n WHERE n.contact_id = p_contact_id AND n.situacao = 'valendo') $function$;
 
 COMMIT;
