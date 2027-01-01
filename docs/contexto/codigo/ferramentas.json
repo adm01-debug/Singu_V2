@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2960)",
+   "TypeScript (2963)",
    "SQL (1625)",
    "Markdown (213)",
    "Shell (157)",
@@ -86,7 +86,7 @@
    "test:unit": "vitest run",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
-  "dependencias": 75,
+  "dependencias": 76,
   "dev_dependencias": 29,
   "principais": {
    "@supabase/supabase-js": "^2.120.1",
@@ -992,6 +992,7 @@
    "DEV",
    "PROD",
    "VITE_APP_VERSION",
+   "VITE_SENTRY_DSN",
    "VITE_SSO_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1083,6 +1084,7 @@
    "DEV",
    "PROD",
    "VITE_APP_VERSION",
+   "VITE_SENTRY_DSN",
    "VITE_SSO_ENABLED",
    "VITE_VAPID_PUBLIC_KEY"
   ],
@@ -1127,6 +1129,11 @@
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
     "versao": "^5.108.8"
+   },
+   {
+    "pacote": "@sentry/react",
+    "servico": "Sentry",
+    "versao": "^9.47.2"
    },
    {
     "pacote": "@supabase/supabase-js",
@@ -1449,6 +1456,10 @@
     "arquivos": 1
    },
    {
+    "host": "local.invalido",
+    "arquivos": 1
+   },
+   {
     "host": "maintenance.invalid",
     "arquivos": 1
    },
@@ -1569,6 +1580,10 @@
     "arquivos": 1
    },
    {
+    "host": "sistema.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "srv.internal",
     "arquivos": 1
    },
@@ -1649,7 +1664,8 @@
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "RESEND_FROM",
-   "TWILIO_API_KEY"
+   "TWILIO_API_KEY",
+   "VITE_SENTRY_DSN"
   ],
   "webhooks_recebidos": [
    "auto-rebatch-behavioral",

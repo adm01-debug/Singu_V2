@@ -12356,6 +12356,7 @@
    "src/lib/errorLogSink.ts",
    "src/lib/logger.ts",
    "src/lib/requestId.ts",
+   "src/lib/sentry.ts",
    "src/lib/urlSegura.ts"
   ],
   "src/lib/externalData.ts": [
@@ -12412,6 +12413,9 @@
   "src/lib/rodizioRpc.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/sentry.ts": [
+   "src/lib/sentryScrub.ts"
+  ],
   "src/lib/storageUrls.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12454,7 +12458,8 @@
    "src/index.css",
    "src/lib/errorReporting.ts",
    "src/lib/externalData.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/sentry.ts"
   ],
   "src/pages/ABM.tsx": [
    "src/components/abm/AccountTierBadge.tsx",

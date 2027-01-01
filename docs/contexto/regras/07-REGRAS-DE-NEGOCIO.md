@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58a431e46` · branch `main` · 2027-01-01 14:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f4f9498e9a` · branch `main` · 2027-01-01 22:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5662,11 +5662,11 @@ _nenhum item encontrado_
 | `DEFAULT_CHURN_WINDOW` | `'24'` | `src/lib/rpcChurn.ts` |
 | `PRESET_KIND` | `'interacoes-search-preset'` | `src/lib/searchPresetTransport.ts` |
 | `PRESET_VERSION` | `1` | `src/lib/searchPresetTransport.ts` |
+| `MARCADOR` | `'[removido]'` | `src/lib/sentryScrub.ts` |
 | `MS_DAY` | `86` | `src/lib/suggestPresetName.ts` |
 | `UX_SIGNAL_LEVEL` | `"ux_signal"` | `src/lib/uxSignals.ts` |
 | `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
-| `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
-| … +165 linhas — lista completa em `context.json` | | |
+| … +166 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6638,7 +6638,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 | `admin` | `supabase/migrations/20270101170000_juntar_cadastro_pendente.sql` |
 
-## K. Testes como especificação (5761 testes em 538 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5774 testes em 539 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6760,6 +6760,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/companyQuickActions.test.ts` | 13 | validarAtividade · exige vendedor · exige resumo mínimo em ligação · aceita ligação válida sem follow-up … |
 | `src/hooks/__tests__/meuDia.test.ts` | 13 | Meu dia — lembretes e reuniões · data local vira ISO e inválida vira null · lembrete: título, data futura e limites · reunião: empresa, duração de 5 a 480 e data futura … |
 | `src/hooks/__tests__/useManagementPanel.test.ts` | 13 | parseExecutiveKpis · normaliza o payload real, mantendo nulos onde o banco devolve null · não quebra com entrada inválida · converte número vindo como texto (numeric do Postgres) … |
+| `src/lib/sentryScrub.test.ts` | 13 | E207 — filtro de dados pessoais para o aviso de erro · Normal: evento com dados pessoais em todos os campos sai mascarado · Formatos: e-mail, telefone com e sem pontuação, +55, CPF e nome variantes · Escondido: remove dados de usuário, corpo de requisição, cookies e headers sensíveis … |
 | `src/lib/__tests__/carnegieMessageReview.test.ts` | 13 | revisarMensagemCarnegie · devolve null para texto vazio ou só com espaços · não inventa nota quando o texto não traz nenhum sinal · aponta ordens diretas e conta como ponto de atenção … |
 | `src/lib/__tests__/helloWeb.test.ts` | 13 | normalizarTelefoneHello · aceita celular com 11 digitos e devolve com o 55 na frente · nao duplica o 55 de quem ja veio em E.164 · aceita fixo com 10 digitos … |
 | `src/lib/__tests__/nlpPerfilContract.test.ts` | 13 | perfil NLP - VAK · detecta sistema visual predominante em texto com predicados visuais · distribui os scores em percentual e calcula confianca limitada a 100 · texto sem predicados nao elege sistema secundario … |
@@ -6941,8 +6942,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRiscoChurn.contract.test.tsx` | 6 | useRiscoChurn · chama get_churn_analysis com o periodo em dias · devolve os KPIs e a lista de clientes em risco · aceita ultima_interacao nula e top_10_risco nulo … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
-| `src/lib/rodizioRpc.test.ts` | 6 | callRodizioRpc valida a assinatura antes de chegar ao banco · aceita os argumentos reais de cada RPC usada pelas telas · recusa argumento em RPC que nao recebe parametro · recusa modo inexistente sem chamar o banco … |
-| … +238 linhas — lista completa em `context.json` | | |
+| … +239 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7491,4 +7491,4 @@ _nenhum item encontrado_
 | * Validação de upload: o tipo MIME precisa estar na allowlist do chamador e o | `src/lib/fileValidation.ts` |
 | FNC-024: a tela de Forecasting nunca recebia negócio nenhum. | `src/lib/forecastPipeline.ts` |
 | * Status que significam negócio encerrado — os únicos que saem do forecast. */ | `src/lib/forecastPipeline.ts` |
-| … +410 linhas — lista completa em `context.json` | |
+| … +411 linhas — lista completa em `context.json` | |

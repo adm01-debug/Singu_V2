@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a58a431e46826cf2569cd99faf2097dbbb7ffab9",
+  "commit": "f4f9498e9a92ee5132d2f992933bad6b789a89eb",
   "branch": "main",
-  "data_commit": "2027-01-01T11:33:01-03:00",
+  "data_commit": "2027-01-01T19:26:01-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f4f9498",
+    "data": "2027-01-01",
+    "assunto": "feat(monitoramento): aviso de erro no Sentry com filtro de dados pessoais (E207) (#1181)"
+   },
    {
     "sha": "a58a431",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "3005b81",
     "data": "2026-12-26",
     "assunto": "fix(seguranca): tira chave privada do google dos arquivos arquivados (#1094)"
-   },
-   {
-    "sha": "9319223",
-    "data": "2026-12-26",
-    "assunto": "fix(validacao): webhook grava so campos permitidos e erros chegam legiveis (#1102)"
    }
   ],
-  "arquivos_mudados_7d": 421,
+  "arquivos_mudados_7d": 418,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -234,6 +234,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
@@ -246,16 +250,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/automation-runner/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 6
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/evolution-webhook/events.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5261,
-  "arquivos_codigo": 3193,
-  "linhas_codigo": 550830,
+  "arquivos_total": 5264,
+  "arquivos_codigo": 3196,
+  "linhas_codigo": 551441,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 607,
   "migrations": 1367,
   "cron_jobs": 69,
-  "testes": 585,
+  "testes": 586,
   "workflows": 14,
   "scripts": 373,
   "docs_md": 213
@@ -727,12 +727,12 @@
    "linhas": 70775
   },
   "src/lib": {
-   "arquivos": 182,
-   "linhas": 14605
+   "arquivos": 185,
+   "linhas": 15214
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 110
+   "linhas": 112
   },
   "src/pages": {
    "arquivos": 222,
@@ -1269,6 +1269,7 @@
    "DEV",
    "PROD",
    "VITE_APP_VERSION",
+   "VITE_SENTRY_DSN",
    "VITE_SSO_ENABLED",
    "VITE_VAPID_PUBLIC_KEY"
   ],

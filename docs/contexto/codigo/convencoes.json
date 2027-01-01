@@ -16,13 +16,13 @@
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (113)",
+   "src/lib (115)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
   "testes": [
    "co-localizado (__tests__) (309)",
-   "co-localizado (*.test) (197)",
+   "co-localizado (*.test) (198)",
    "outro (39)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(monitoramento): aviso de erro no Sentry com filtro de dados pessoais (E207) (#1181)",
    "fix(banco): registra na main versoes ja aplicadas (#1180)",
    "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)",
    "fix(ci): banco descartavel cria particoes mensais antes da 20261216235000 (#1179)",
-   "fix(ofertas): sugestão volta a ler o catálogo real de produtos (#1176)",
-   "chore: corrige o relatório de branches após a reauditoria das exclusões (#1175)"
+   "fix(ofertas): sugestão volta a ler o catálogo real de produtos (#1176)"
   ]
  },
  "pr_template": null,
