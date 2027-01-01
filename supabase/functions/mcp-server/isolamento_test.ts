@@ -154,6 +154,19 @@ async function withMcp(
     if (url.pathname === '/rest/v1/rpc/rate_limit_hit') {
       return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
+    // Auth do index.ts migrou para a RPC verify_mcp_connection: o segredo real
+    // (config.token) nunca é lido pelo cliente. O banco falso faz o mesmo: recebe
+    // o token e devolve a conexão só quando ele confere e o dono existe.
+    if (url.pathname === '/rest/v1/rpc/verify_mcp_connection') {
+      const { p_token: pToken } = await req.json().catch(() => ({} as Row));
+      const conexao = (db.connection_configs ?? []).find((row) => {
+        const cfg = (row.config ?? {}) as Row;
+        return cfg.token === pToken && row.is_active !== false;
+      });
+      if (!conexao) return json([]);
+      const cfg = (conexao.config ?? {}) as Row;
+      return json([{ id: conexao.id, created_by: conexao.created_by, allowed_tools: cfg.allowed_tools ?? null }]);
+    }
     const table = url.pathname.replace('/rest/v1/', '');
     if (req.method === 'GET') return json(selectRows(db, table, url.searchParams));
     const body = req.method === 'POST' || req.method === 'PATCH' ? await req.json() : {};
