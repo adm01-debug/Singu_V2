@@ -4,6 +4,7 @@ import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI, aiModel } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit excedido para conversational-search." });
 
@@ -201,8 +202,11 @@ Deno.serve(async (req) => {
 
     let args: Record<string, unknown> = {};
     try {
-      args = JSON.parse(toolCall.function.arguments || "{}");
-    } catch {
+      args = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
+    } catch (erro) {
+      if (!(erro instanceof AiToolJsonError)) throw erro;
+      // Sem argumento legivel a busca continua com filtros vazios; a falha fica registrada.
+      console.warn("conversational-search: argumentos da IA invalidos:", erro.message);
       args = {};
     }
 
