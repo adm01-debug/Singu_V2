@@ -75,6 +75,7 @@
 |---|---|---|---|---|---|
 | trg_fila_revisao_aplicar_juncao | AFTER | UPDATE | ROW | enabled | public.fn_fila_revisao_aplicar_juncao |
 | trg_fila_revisao_guarda_linha | BEFORE | DELETE OR UPDATE | ROW | enabled | public.fila_revisao_guarda |
+| trg_fila_revisao_ligar_lead | AFTER | UPDATE | ROW | enabled | public.fn_fila_revisao_ligar_lead |
 | trg_fila_revisao_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.fila_revisao_guarda |
 
 

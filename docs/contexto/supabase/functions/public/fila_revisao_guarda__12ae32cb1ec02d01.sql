@@ -8,7 +8,8 @@ BEGIN
     RAISE EXCEPTION 'Casos da fila de revisão não podem ser apagados (dono, 25/12/2026).'
       USING ERRCODE = 'insufficient_privilege';
   END IF;
-  IF OLD.status <> 'pendente' THEN
+  IF OLD.status <> 'pendente' AND NOT (OLD.status = 'aprovada' AND NEW.status = 'pendente' AND OLD.tipo = 'lead_bitrix_vinculo'
+      AND EXISTS (SELECT 1 FROM public.lead_vinculo_revisao v WHERE v.caso_id = OLD.id AND v.acao = 'ligou' AND v.desfeito_em = now())) THEN
     RAISE EXCEPTION 'Caso % já foi decidido (%); a decisão é definitiva.', OLD.id, OLD.status
       USING ERRCODE = 'insufficient_privilege';
   END IF;

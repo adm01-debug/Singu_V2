@@ -826,6 +826,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contact_values | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contacts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contacts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contato_fusoes | authenticated | SELECT |
+| public.contato_fusoes | service_role | SELECT |
 | public.contato_nao_contatar | authenticated | SELECT |
 | public.contato_nao_contatar | service_role | INSERT, SELECT, UPDATE |
 | public.contratos_produzidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1128,6 +1130,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lead_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_sources | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_sources | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lead_vinculo_revisao | authenticated | SELECT |
+| public.lead_vinculo_revisao | service_role | SELECT |
 | public.leads | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.leads | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.life_events | authenticated | DELETE, INSERT, SELECT, UPDATE |

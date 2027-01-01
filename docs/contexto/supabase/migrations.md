@@ -1367,3 +1367,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231146000 | [escrita_so_de_quem_e_dono](migrations/20261231146000_escrita_so_de_quem_e_dono.sql) | 0 |
 | 20261231210500 | [cnpj_unico_e_juncao_de_duplicadas](migrations/20261231210500_cnpj_unico_e_juncao_de_duplicadas.sql) | 0 |
 | 20261231220000 | [entrada_de_leads](migrations/20261231220000_entrada_de_leads.sql) | 0 |
+| 20270101170000 | [juntar_cadastro_pendente](migrations/20270101170000_juntar_cadastro_pendente.sql) | 0 |
+| 20270101171000 | [juncao_guarda_empresa_do_certo](migrations/20270101171000_juncao_guarda_empresa_do_certo.sql) | 0 |
+| 20270101180000 | [revisao_liga_o_lead](migrations/20270101180000_revisao_liga_o_lead.sql) | 0 |
+| 20270101191000 | [cron_rotinas_que_se_recusavam](migrations/20270101191000_cron_rotinas_que_se_recusavam.sql) | 0 |

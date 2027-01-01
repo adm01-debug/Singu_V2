@@ -766,6 +766,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contacts | singu_contacts_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.contacts | singu_contacts_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contacts | singu_contacts_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.contato_fusoes | contato_fusoes_leitura | SELECT | PERMISSIVE | authenticated | `( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)` |  |
 | public.contato_nao_contatar | contato_nao_contatar_decisao | UPDATE | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` |
 | public.contato_nao_contatar | contato_nao_contatar_leitura | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = contato_nao_contatar.contact_id)))` |  |
 | public.contato_nao_contatar | contato_nao_contatar_servico | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -1290,6 +1291,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lead_sources | lead_sources_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.lead_sources | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.lead_sources | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.lead_vinculo_revisao | lead_vinculo_revisao_leitura | SELECT | PERMISSIVE | authenticated | `( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic)` |  |
 | public.leads | leads_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)` |  |
 | public.leads | leads_owner_access | ALL | PERMISSIVE | authenticated | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` |
 | public.leads | service_role_full_leads | ALL | PERMISSIVE | service_role | `true` | `true` |

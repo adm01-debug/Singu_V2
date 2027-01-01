@@ -326,7 +326,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_trigger_preferences](tables/public/contact_trigger_preferences.md) | table | sim | 2 | 16 | não | SINGU: Preferências de gatilhos mentais aprendidas por contato |
 | [public.contact_values](tables/public/contact_values.md) | table | sim | 2 | 11 | não | SINGU: Valores pessoais e profissionais identificados |
 | [public.contacts](tables/public/contacts.md) | table | sim | 15 | 74 | sim | Cadastro de pessoas/contatos comerciais vinculados opcionalmente a uma empresa. Reúne identificação, canais de contato, papéis de compra, atributos comportamentais e dados derivados. PK: id. company_id referencia public.companies.id; duplicate_of referencia public.contacts.id; assigned_by_id referencia public.users.id. Preferir as tabelas contact_emails, contact_phones e contact_social_media para múltiplos canais quando apropriado; não assumir que os campos legados equivalem a essas tabelas. |
-| [public.contato_nao_contatar](tables/public/contato_nao_contatar.md) | table | sim | 3 | 9 | não | Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga. |
+| [public.contato_fusoes](tables/public/contato_fusoes.md) | table | sim | 1 | 19 | não | Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve. |
+| [public.contato_nao_contatar](tables/public/contato_nao_contatar.md) | table | sim | 3 | 9 | não | Pedidos para não receber contato comercial, com data e origem. "valendo" e "a_confirmar" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga. |
 | [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 1 | 5 | não |  |
 | [public.conversation_analyses](tables/public/conversation_analyses.md) | table | sim | 4 | 23 | não |  |
 | [public.conversation_topics_catalog](tables/public/conversation_topics_catalog.md) | table | sim | 4 | 10 | não |  |
@@ -474,6 +475,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lead_score_thresholds](tables/public/lead_score_thresholds.md) | table | sim | 4 | 6 | não |  |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 8 | 23 | não | SINGU: Score atual de lead por contato. 4 dimensões ponderadas (Engagement 30%, Fit 20%, Intent 25%, Relationship 25%). Grade automática. 1 registro por contato. Série temporal em lead_score_history. |
 | [public.lead_sources](tables/public/lead_sources.md) | table | sim | 4 | 7 | não | Catálogo de origens de leads utilizado por entidades comerciais que guardam source_id. Mantém nome, categoria, descrição, custo por lead e estado ativo. PK: id; nome é UNIQUE. |
+| [public.lead_vinculo_revisao](tables/public/lead_vinculo_revisao.md) | table | sim | 1 | 14 | não | O que cada caso de lead da fila de revisão gravou: campo, valor de antes e de depois, quem e quando; ou "nenhum destes", com o motivo. Só o banco escreve. |
 | [public.leads](tables/public/leads.md) | table | sim | 3 | 40 | não |  |
 | [public.life_events](tables/public/life_events.md) | table | sim | 8 | 13 | não | SINGU: Eventos importantes (aniversários, promoções) para oportunidades de rapport. |
 | [public.life_events_history](tables/public/life_events_history.md) | table | sim | 1 | 12 | não |  |

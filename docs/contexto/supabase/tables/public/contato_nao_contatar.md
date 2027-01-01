@@ -1,6 +1,6 @@
 # public.contato_nao_contatar
 
-> Pedidos para não receber contato comercial, com data e origem. Só "valendo" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.
+> Pedidos para não receber contato comercial, com data e origem. "valendo" e "a_confirmar" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga.
 
 | propriedade | valor |
 |---|---|

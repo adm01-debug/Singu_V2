@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.guard_contact_relation_write()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+ SET search_path TO ''
 AS $function$
 DECLARE
   parent_ids uuid[] := ARRAY[]::uuid[];
@@ -10,6 +10,8 @@ DECLARE
   owner_id uuid;
   archived_at timestamptz;
   actor_id uuid := auth.uid();
+  -- Junção pelo gestor: só vale para os dois contatos que a função está juntando, e só dentro dela.
+  juntando uuid[] := string_to_array(nullif(current_setting('singu.juntando_contatos', true), ''), ',')::uuid[];
   trusted_service boolean := current_setting('role', true) = 'service_role'
     OR (current_setting('role', true) = 'none'
       AND session_user IN ('postgres', 'supabase_admin'));
@@ -26,6 +28,7 @@ BEGIN
     SELECT c.user_id, c.deleted_at INTO owner_id, archived_at
       FROM public.contacts c WHERE c.id = parent_id FOR UPDATE;
     IF NOT FOUND AND TG_OP = 'DELETE' AND pg_trigger_depth() > 1 THEN CONTINUE; END IF;
+    CONTINUE WHEN FOUND AND parent_id = ANY (juntando);
     IF NOT trusted_service AND (NOT FOUND OR parent_id IS NULL
       OR NOT (admin_aal2 OR (owner_id IS NOT DISTINCT FROM actor_id AND archived_at IS NULL))) THEN
       RAISE EXCEPTION 'Contact relation write forbidden' USING ERRCODE = '42501';

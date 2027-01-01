@@ -52808,6 +52808,253 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contato_arquivado_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contato_fica_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_arquivado",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_fica",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "feita_por",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "feita_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "movidos",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nao_movidos",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "principais_desmarcados",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefas_fechadas",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "leads_antes",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "saida_vale",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "saida_motivo",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "saida_antes",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "desfeita_em",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "desfeita_por",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": "Empresa do cadastro certo na hora da junção. Preenchida pelo banco.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_do_certo",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "contato_nao_contatar",
         "type": "uuid"
       },
@@ -79850,6 +80097,188 @@
         "schema": "public",
         "table": "lead_sources",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "caso_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "acao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_anterior",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_novo",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contato_criado",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "como_nasceu",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "feito_por",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "feito_em",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "desfeito_em",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "desfeito_por",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -175003,6 +175432,76 @@
       },
       {
         "columns": [
+          "contato_arquivado_id",
+          "contato_fica_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (contato_arquivado_id <> contato_fica_id)",
+        "name": "contato_fusoes_diferentes",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(motivo)) >= 3)",
+        "name": "contato_fusoes_motivo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "contato_fusoes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "saida_vale",
+          "saida_motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (saida_vale IS NOT FALSE OR length(btrim(COALESCE(saida_motivo, ''::text))) >= 3)",
+        "name": "contato_fusoes_saida_negada_com_motivo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contato_fusoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "deferrable": false,
@@ -184121,6 +184620,78 @@
         "ref_table": null,
         "schema": "public",
         "table": "lead_sources",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "acao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (acao = ANY (ARRAY['ligou'::text, 'nenhum'::text]))",
+        "name": "lead_vinculo_revisao_acao",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "campo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (campo = ANY (ARRAY['contact_id'::text, 'company_id'::text]))",
+        "name": "lead_vinculo_revisao_campo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "acao",
+          "lead_id",
+          "campo",
+          "valor_novo",
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (acao = 'ligou'::text AND lead_id IS NOT NULL AND campo IS NOT NULL AND valor_novo IS NOT NULL OR acao = 'nenhum'::text AND valor_novo IS NULL AND length(btrim(COALESCE(motivo, ''::text))) >= 3)",
+        "name": "lead_vinculo_revisao_coerente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "lead_vinculo_revisao_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -197584,15 +198155,6 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/mql-evaluator',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
-          "database": "postgres",
-          "jobid": 2450,
-          "jobname": "singu-edge-mql-evaluator",
-          "schedule": "27 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/revops-snapshot-builder',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 2451,
@@ -197899,24 +198461,6 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/abm-account-scorer',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{\"sweep\": true}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
-          "database": "postgres",
-          "jobid": 4885,
-          "jobname": "singu-edge-abm-account-scorer",
-          "schedule": "42 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/connection-anomaly-detector',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{\"sweep\": true}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
-          "database": "postgres",
-          "jobid": 4886,
-          "jobname": "singu-edge-connection-anomaly-detector",
-          "schedule": "27 */6 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "SELECT public.refresh_daily_kpis(); SELECT public.refresh_daily_stats();",
           "database": "postgres",
           "jobid": 4956,
@@ -197949,6 +198493,33 @@
           "jobid": 5072,
           "jobname": "singu-leads-prazos",
           "schedule": "*/15 11-21 * * 1-5",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/mql-evaluator',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), ''),\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
+          "database": "postgres",
+          "jobid": 5073,
+          "jobname": "singu-edge-mql-evaluator",
+          "schedule": "27 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/connection-anomaly-detector',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), ''),\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{\"sweep\": true}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
+          "database": "postgres",
+          "jobid": 5074,
+          "jobname": "singu-edge-connection-anomaly-detector",
+          "schedule": "27 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://pgxfvjmuubtbowutlide.supabase.co/functions/v1/abm-account-scorer',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), ''),\n      'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')\n    ),\n    body    := '{\"sweep\": true}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
+          "database": "postgres",
+          "jobid": 5075,
+          "jobname": "singu-edge-abm-account-scorer",
+          "schedule": "42 * * * *",
           "username": "postgres"
         }
       ]
@@ -206560,6 +207131,123 @@
         "volatility": "stable"
       },
       {
+        "args": "p_fusao_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useJuntarPendente.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5959fb67183fc595",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contato_fusao_desfazer",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pendente uuid, p_certo uuid, p_motivo text, p_saida_vale boolean, p_saida_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useJuntarPendente.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "cd6d2a10b80abf02",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contato_juntar_pendente",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useJuntarPendente.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ff8eb2aa91c0a801",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contato_pendente_parecidos",
+        "owner": "postgres",
+        "returns": "TABLE(contact_id uuid, nome text, empresa text, vendedor text, por text[])",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_data text",
         "callers": {
           "code": [
@@ -211853,7 +212541,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "398d5ebef6046d84",
+        "definition_sha": "43a7e2c96055bcdf",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -213879,6 +214567,44 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101171000_juncao_guarda_empresa_do_certo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contato_fusoes.trg_contato_fusao_empresa",
+            "public.contato_fusoes.trg_contato_fusao_empresa_volta"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b1fe9047f7c2a23b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_contato_fusao_empresa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid",
         "callers": {
           "code": [
@@ -213898,7 +214624,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a2a492e9d943d685",
+        "definition_sha": "92cc90b37fa84a0a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213949,6 +214675,86 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101170000_juntar_cadastro_pendente.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.contato_juntar_pendente",
+            "public.fn_contato_retrato"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "b981a4c512cd4888",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_contato_referencias",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, coluna text, tipo text, filtro text, chave text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_contact_id uuid, p_lead_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_lead_vinculo_aplicar",
+            "public.revisao_lead_desfazer"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b0a52dc843b2754a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_contato_retrato",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -214847,6 +215653,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.fila_revisao.trg_fila_revisao_ligar_lead"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "55ed42e502e434af",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_fila_revisao_ligar_lead",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "scripts/migration/voltas/20261231146000_escrita_so_de_quem_e_dono_volta.sql",
               "hits": 1
             },
@@ -215124,7 +215967,10 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.fn_evento_inbox_aplicar_lead"
+            "public.contato_pendente_parecidos",
+            "public.fn_evento_inbox_aplicar_lead",
+            "public.fn_lead_vinculo_aplicar",
+            "public.revisao_lead_candidatos"
           ],
           "triggers": [],
           "views": []
@@ -215150,6 +215996,44 @@
         "volatility": "stable"
       },
       {
+        "args": "p_caso_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_lead_vinculo_aplicar",
+            "public.revisao_lead_candidatos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "180799fd460f5b57",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_lead_do_caso",
+        "owner": "postgres",
+        "returns": "TABLE(lead_id uuid, campo text, emails text[], telefones text[], acao text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -215165,6 +216049,9 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.contato_fusao_desfazer",
+            "public.contato_juntar_pendente",
+            "public.contato_pendente_parecidos",
             "public.lead_distribuir",
             "public.lead_triar",
             "public.lead_vendedores"
@@ -215283,6 +216170,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.contato_juntar_pendente",
             "public.fn_evento_inbox_aplicar_lead",
             "public.lead_distribuir"
           ],
@@ -215308,6 +216196,44 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_caso_id uuid, p_escolha uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.fn_fila_revisao_ligar_lead",
+            "public.revisao_lead_vincular"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "43e12937b6f41eda",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_lead_vinculo_aplicar",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_lead_id uuid, p_motivo text",
@@ -215552,6 +216478,7 @@
           "cron": [],
           "db": [
             "public.cnpj_repetido_pares",
+            "public.contato_pendente_parecidos",
             "public.empresas_sem_cnpj_enfileirar",
             "public.fn_evento_inbox_aplicar_lead"
           ],
@@ -215643,8 +216570,10 @@
           "cron": [],
           "db": [
             "public.empresa_contatos_vinculados",
+            "public.fn_revisao_lead_abrir",
             "public.ic_fila_listar",
-            "public.revisao_decidir"
+            "public.revisao_decidir",
+            "public.revisao_lead_candidatos"
           ],
           "triggers": [],
           "views": []
@@ -216113,6 +217042,45 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_caso_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.revisao_lead_desfazer",
+            "public.revisao_lead_nenhum",
+            "public.revisao_lead_vincular"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "53f30c504f95fbc1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_revisao_lead_abrir",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_titulo text, p_codigo text, p_texto text, p_cnpj text, p_fica uuid, p_arquiva uuid, p_detalhe jsonb",
@@ -238087,10 +239055,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=public, pg_temp"
+          "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "87a9598d6c4aa66c",
+        "definition_sha": "6dec2cd89ecacc69",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -238969,6 +239937,7 @@
           "code_total_files": 18,
           "cron": [],
           "db": [
+            "public.revisao_lead_candidatos",
             "public.search_companies_semantic",
             "public.search_companies_unaccent",
             "public.search_contacts_semantic",
@@ -239714,7 +240683,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.contato_juntar_pendente"
+          ],
           "triggers": [],
           "views": []
         },
@@ -239797,6 +240768,7 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.contato_juntar_pendente",
             "public.lead_distribuir"
           ],
           "triggers": [],
@@ -245651,7 +246623,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9c2f0c0d21d16220",
+        "definition_sha": "74a34b2daa236462",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -245665,6 +246637,162 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_caso_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRevisaoLead.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "00125bd365638bf6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revisao_lead_candidatos",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, nome text, detalhe text, vendedor text, por text[], total integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_caso_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRevisaoLead.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "31b5858dcb757060",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revisao_lead_desfazer",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_caso_id uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRevisaoLead.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "6495b675a2399ed8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revisao_lead_nenhum",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_caso_id uuid, p_escolha uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRevisaoLead.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101180000_revisao_liga_o_lead.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ba57eeba57180d79",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revisao_lead_vincular",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_onda integer, p_modo text, p_executado_por_id integer",
@@ -254766,6 +255894,7 @@
           "code_total_files": 10,
           "cron": [],
           "db": [
+            "public.fn_contato_nao_contatar",
             "public.fn_evento_inbox_aplicar_lead",
             "public.fn_evento_inbox_aplicar_ligacao",
             "public.fn_lead_candidatos",
@@ -266005,6 +267134,18 @@
           "grantee": "authenticated",
           "privileges": "SELECT",
           "schema": "public",
+          "table": "contato_fusoes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "contato_fusoes"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
           "table": "contato_nao_contatar"
         },
         {
@@ -267812,6 +268953,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lead_sources"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_vinculo_revisao"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_vinculo_revisao"
         },
         {
           "grantee": "authenticated",
@@ -282043,6 +283196,18 @@
         "table": "contact_emails"
       },
       {
+        "columns": [],
+        "definition": "CREATE INDEX idx_contact_emails_email_minusculo ON public.contact_emails USING btree (lower((email)::text))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_emails_email_minusculo",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_emails"
+      },
+      {
         "columns": [
           "contact_id"
         ],
@@ -283089,6 +284254,48 @@
         "predicate": null,
         "schema": "public",
         "table": "contacts"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX contato_fusoes_pkey ON public.contato_fusoes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contato_fusoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contato_fusoes"
+      },
+      {
+        "columns": [
+          "feita_em"
+        ],
+        "definition": "CREATE INDEX idx_contato_fusoes_recentes ON public.contato_fusoes USING btree (feita_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contato_fusoes_recentes",
+        "predicate": null,
+        "schema": "public",
+        "table": "contato_fusoes"
+      },
+      {
+        "columns": [
+          "contato_arquivado_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_contato_fusoes_ativa ON public.contato_fusoes USING btree (contato_arquivado_id) WHERE (desfeita_em IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_contato_fusoes_ativa",
+        "predicate": "(desfeita_em IS NULL)",
+        "schema": "public",
+        "table": "contato_fusoes"
       },
       {
         "columns": [
@@ -289342,6 +290549,49 @@
         "predicate": null,
         "schema": "public",
         "table": "lead_sources"
+      },
+      {
+        "columns": [
+          "caso_id",
+          "feito_em"
+        ],
+        "definition": "CREATE INDEX idx_lead_vinculo_revisao_caso ON public.lead_vinculo_revisao USING btree (caso_id, feito_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_lead_vinculo_revisao_caso",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_vinculo_revisao_pkey ON public.lead_vinculo_revisao USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_vinculo_revisao_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_vinculo_revisao"
+      },
+      {
+        "columns": [
+          "caso_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_lead_vinculo_revisao_ativo ON public.lead_vinculo_revisao USING btree (caso_id) WHERE ((acao = 'ligou'::text) AND (desfeito_em IS NULL))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_lead_vinculo_revisao_ativo",
+        "predicate": "((acao = 'ligou'::text) AND (desfeito_em IS NULL))",
+        "schema": "public",
+        "table": "lead_vinculo_revisao"
       },
       {
         "columns": [
@@ -310447,6 +311697,26 @@
         "name": "entrada_de_leads",
         "statements": null,
         "version": "20261231220000"
+      },
+      {
+        "name": "juntar_cadastro_pendente",
+        "statements": null,
+        "version": "20270101170000"
+      },
+      {
+        "name": "juncao_guarda_empresa_do_certo",
+        "statements": null,
+        "version": "20270101171000"
+      },
+      {
+        "name": "revisao_liga_o_lead",
+        "statements": null,
+        "version": "20270101180000"
+      },
+      {
+        "name": "cron_rotinas_que_se_recusavam",
+        "statements": null,
+        "version": "20270101191000"
       }
     ],
     "policies": [
@@ -319691,6 +320961,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "contato_fusoes_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contato_fusoes",
+        "using": "( SELECT fn_leads_cuida_da_fila() AS fn_leads_cuida_da_fila)",
+        "with_check": null
+      },
+      {
         "cmd": "UPDATE",
         "name": "contato_nao_contatar_decisao",
         "permissive": "PERMISSIVE",
@@ -325981,6 +327263,18 @@
         "table": "lead_sources",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "lead_vinculo_revisao_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_vinculo_revisao",
+        "using": "( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -340640,7 +341934,22 @@
         "schema": "public"
       },
       {
-        "comment": "Pedidos para não receber contato comercial, com data e origem. Só \"valendo\" bloqueia. Mensagem de pedido em andamento continua. Nada se apaga.",
+        "comment": "Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contato_fusoes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Pedidos para não receber contato comercial, com data e origem. \"valendo\" e \"a_confirmar\" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -342850,6 +344159,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "lead_sources",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "O que cada caso de lead da fila de revisão gravou: campo, valor de antes e de depois, quem e quando; ou \"nenhum destes\", com o motivo. Só o banco escreve.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lead_vinculo_revisao",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -348603,6 +349927,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_contato_fusao_empresa BEFORE INSERT ON contato_fusoes FOR EACH ROW EXECUTE FUNCTION fn_contato_fusao_empresa()",
+        "events": "INSERT",
+        "function": "public.fn_contato_fusao_empresa",
+        "level": "ROW",
+        "name": "trg_contato_fusao_empresa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contato_fusoes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_contato_fusao_empresa_volta BEFORE UPDATE OF desfeita_em ON contato_fusoes FOR EACH ROW WHEN (old.desfeita_em IS NULL AND new.desfeita_em IS NOT NULL) EXECUTE FUNCTION fn_contato_fusao_empresa()",
+        "events": "UPDATE",
+        "function": "public.fn_contato_fusao_empresa",
+        "level": "ROW",
+        "name": "trg_contato_fusao_empresa_volta",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contato_fusoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_contato_nao_contatar_carimbo BEFORE UPDATE OF situacao ON contato_nao_contatar FOR EACH ROW WHEN (new.situacao IS DISTINCT FROM old.situacao) EXECUTE FUNCTION fn_contato_nao_contatar_carimbo()",
         "events": "UPDATE",
         "function": "public.fn_contato_nao_contatar_carimbo",
@@ -349503,6 +350849,17 @@
         "status": "enabled",
         "table": "fila_revisao",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_fila_revisao_ligar_lead AFTER UPDATE OF status ON fila_revisao FOR EACH ROW WHEN (old.status = 'pendente'::text AND new.status = 'aprovada'::text AND new.tipo = 'lead_bitrix_vinculo'::text) EXECUTE FUNCTION fn_fila_revisao_ligar_lead()",
+        "events": "UPDATE",
+        "function": "public.fn_fila_revisao_ligar_lead",
+        "level": "ROW",
+        "name": "trg_fila_revisao_ligar_lead",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fila_revisao",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_fila_revisao_sem_truncate BEFORE TRUNCATE ON fila_revisao FOR EACH STATEMENT EXECUTE FUNCTION fila_revisao_guarda()",

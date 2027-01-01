@@ -652,6 +652,7 @@ Uso e tamanho em `stats.md`.
 | public.contact_emails | contact_emails_contact_id_email_ci_unique | btree | contact_id | sim | sim |  |
 | public.contact_emails | contact_emails_pkey | btree | id | sim | sim |  |
 | public.contact_emails | idx_contact_emails_contact_id | btree | contact_id | não | sim |  |
+| public.contact_emails | idx_contact_emails_email_minusculo | btree |  | não | sim |  |
 | public.contact_emails | idx_contact_emails_primary | btree | contact_id | não | sim | `(is_primary = true)` |
 | public.contact_eq_scores | contact_eq_scores_pkey | btree | id | sim | sim |  |
 | public.contact_family_history | contact_family_history_pkey | btree | id | sim | sim |  |
@@ -726,6 +727,9 @@ Uso e tamanho em `stats.md`.
 | public.contacts | idx_contacts_updated_at | btree | updated_at | não | sim |  |
 | public.contacts | idx_contacts_user_created | btree | user_id, created_at | não | sim |  |
 | public.contacts | idx_contacts_user_id | btree | user_id | não | sim |  |
+| public.contato_fusoes | contato_fusoes_pkey | btree | id | sim | sim |  |
+| public.contato_fusoes | idx_contato_fusoes_recentes | btree | feita_em | não | sim |  |
+| public.contato_fusoes | uq_contato_fusoes_ativa | btree | contato_arquivado_id | sim | sim | `(desfeita_em IS NULL)` |
 | public.contato_nao_contatar | contato_nao_contatar_pedido_unico | btree | origem, referencia | sim | sim |  |
 | public.contato_nao_contatar | contato_nao_contatar_pkey | btree | id | sim | sim |  |
 | public.contato_nao_contatar | idx_contato_nao_contatar_valendo | btree | contact_id | não | sim | `(situacao = 'valendo'::text)` |
@@ -1165,6 +1169,9 @@ Uso e tamanho em `stats.md`.
 | public.lead_scores | unique_lead_score_contact | btree | user_id, contact_id | sim | sim |  |
 | public.lead_sources | lead_sources_nome_key | btree | nome | sim | sim |  |
 | public.lead_sources | lead_sources_pkey | btree | id | sim | sim |  |
+| public.lead_vinculo_revisao | idx_lead_vinculo_revisao_caso | btree | caso_id, feito_em | não | sim |  |
+| public.lead_vinculo_revisao | lead_vinculo_revisao_pkey | btree | id | sim | sim |  |
+| public.lead_vinculo_revisao | uq_lead_vinculo_revisao_ativo | btree | caso_id | sim | sim | `((acao = 'ligou'::text) AND (desfeito_em IS NULL))` |
 | public.leads | idx_leads_company_id | btree | company_id | não | sim | `(company_id IS NOT NULL)` |
 | public.leads | idx_leads_contact | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.leads | idx_leads_criador_criado | btree | created_by_id, created_at | não | sim | `(deleted_at IS NULL)` |
