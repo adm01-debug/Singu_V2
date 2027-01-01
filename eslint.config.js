@@ -169,6 +169,20 @@ export default tseslint.config(
       "sonarjs/cognitive-complexity": "off",
     },
   },
+  // INFR-145: log das edge functions tem de passar pelo logger estruturado
+  // (`_shared/tracing.ts`), que emite JSON com traceId. console.log cru escapava
+  // como texto solto no Logflare. `tracing.ts` e a propria implementacao do logger.
+  {
+    files: ["supabase/functions/**/*.ts"],
+    ignores: [
+      "supabase/functions/_shared/tracing.ts",
+      // console em teste e saida do runner (skip/relatorio), nao log de producao.
+      "supabase/functions/**/*_test.ts",
+      "supabase/functions/**/*.test.ts",
+      "supabase/functions/_shared/edge-test-harness.ts",
+    ],
+    rules: { "no-console": ["error", { allow: ["warn", "error"] }] },
+  },
   // Ratchet do limite de 400 linhas por arquivo (regra do .lovable/memory/index.md,
   // que ate agora nao tinha enforcement). Arquivo NOVO acima de 400 linhas falha o
   // lint; quem ja passava tem em eslint-max-lines-baseline.json o proprio teto (linhas

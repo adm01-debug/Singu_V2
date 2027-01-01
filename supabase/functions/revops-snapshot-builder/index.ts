@@ -5,6 +5,9 @@ import { guardBody, jsonError, scopedCorsHeaders, requireCronSecretOrAuth } from
 import { isAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
 import { fetchAllPages } from "../_shared/pagination.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("revops-snapshot-builder", "revops-snapshot-builder");
 
 const STAGES = ["visitor", "lead", "mql", "sql", "opportunity", "customer"] as const;
 
@@ -68,7 +71,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  console.log(JSON.stringify({ fn: "revops-snapshot-builder", users: userIds.length, period: today }));
+  log.info(JSON.stringify({ fn: "revops-snapshot-builder", users: userIds.length, period: today }));
 
   // --- PRE-BATCH PHASE: all counts and previous-week snapshots in one round-trip ---
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();

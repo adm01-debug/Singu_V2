@@ -2,6 +2,9 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { requireWebhookSecret, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("lux-webhook", "lux-webhook");
 
 const limiter = rateLimit({ windowMs: 60_000, max: 50 });
 
@@ -130,7 +133,7 @@ Deno.serve(async (req) => {
       await bestEffortWrite(supabase.from('contacts').insert(contactRows), 'Error creating stakeholder contacts:');
     }
 
-    console.log(`Lux record ${luxRecordId} updated successfully`);
+    log.info(`Lux record ${luxRecordId} updated successfully`);
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });

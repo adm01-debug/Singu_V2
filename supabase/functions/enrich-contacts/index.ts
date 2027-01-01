@@ -6,6 +6,9 @@ import {
   jsonOk,
 } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { tracedLogger } from "../_shared/tracing.ts";
+
+const log = tracedLogger("enrich-contacts", "enrich-contacts");
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit exceeded for contact enrichment. Please wait." });
 
@@ -64,7 +67,7 @@ Deno.serve(async (req) => {
       return jsonOk({ status: 'success', message: 'No contacts to enrich', enriched: 0 }, req);
     }
 
-    console.log(`Found ${localContacts.length} contacts to enrich`);
+    log.info(`Found ${localContacts.length} contacts to enrich`);
 
     // Build phone-variant → local contact map and collect all variants for one batch query
     type LocalContact = typeof localContacts[number];
@@ -178,7 +181,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    console.log(`Enrichment complete: ${enrichedCount} enriched, ${errorCount} errors, ${localContacts.length} total`);
+    log.info(`Enrichment complete: ${enrichedCount} enriched, ${errorCount} errors, ${localContacts.length} total`);
 
     return jsonOk({
       status: 'success',
