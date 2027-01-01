@@ -238,6 +238,7 @@ CREATE OR REPLACE FUNCTION public.carteira_avisar_receita()
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
 AS $fn$
 DECLARE
   v_desde date;
