@@ -8,6 +8,7 @@ import {
   guardBody,
 } from "../_shared/auth.ts";
 import { validate } from "../_shared/validate.ts";
+import { parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const SYSTEM_PROMPT = `Você é um assistente de voz inteligente para um CRM de relacionamentos (SINGU).
 Sua função é interpretar comandos de voz do usuário e retornar uma ação estruturada.
@@ -165,7 +166,7 @@ Deno.serve(async (req) => {
     let result;
     if (toolCall?.function?.arguments) {
       try {
-        result = JSON.parse(toolCall.function.arguments);
+        result = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
       } catch {
         result = { action: "answer", response: "Desculpe, não entendi. Pode repetir?", data: {} };
       }
