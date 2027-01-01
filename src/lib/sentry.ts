@@ -1,4 +1,5 @@
-import * as Sentry from '@sentry/react';
+﻿import * as Sentry from '@sentry/react';
+import type { Breadcrumb, ErrorEvent } from '@sentry/react';
 import { beforeBreadcrumbSeguro, beforeSendSeguro, nomesParaMascarar, type OpcoesFiltro } from '@/lib/sentryScrub';
 
 type SentryEstatico = typeof Sentry;
@@ -34,8 +35,8 @@ export function iniciarCom(dsn: string, cliente: Pick<SentryEstatico, 'init' | '
     tracesSampleRate: 0,
     replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 0,
-    beforeSend: (evento) => beforeSendSeguro(evento as unknown as Record<string, any>, opcoesAtivas()) as any,
-    beforeBreadcrumb: (pao) => beforeBreadcrumbSeguro(pao as unknown as Record<string, any>, opcoesAtivas()) as any,
+    beforeSend: (evento: ErrorEvent) => beforeSendSeguro(evento, opcoesAtivas()),
+    beforeBreadcrumb: (pao: Breadcrumb) => beforeBreadcrumbSeguro(pao, opcoesAtivas()),
   });
   iniciado = true;
   clienteAtivo = cliente;
