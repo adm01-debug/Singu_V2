@@ -25,7 +25,7 @@ AS $function$
       SELECT 1 FROM public.customers c
       JOIN public.companies co ON co.id = c.company_id
       WHERE c.id = p_customer_id
-        AND upper(btrim(coalesce(co.situacao_rf::text, ''))) IN ('BAIXADA', 'INAPTA', 'SUSPENSA', 'NULA')
+        AND upper(btrim(coalesce(co.situacao_rf::text, ''))) IN ('BAIXADA', 'BAIXADO', 'INAPTA', 'SUSPENSA', 'NULA')
     )
     OR EXISTS (
       SELECT 1 FROM public.customers c
@@ -37,6 +37,7 @@ AS $function$
     );
 $function$;
 
--- Desfazer (manual): recriar fn_rodizio_cliente_retido com o corpo de 20261206210500
--- (sem o trecho "public.fn_receita_com_problema(co.situacao_rf::text)").
+-- Desfazer (manual): recriar public.fn_rodizio_cliente_retido(uuid) com o corpo de
+-- 20261206210500_empresa_nova_vendedor_validacao_ic.sql (linhas 149-172), sem o trecho
+-- da situacao_rf; manter os GRANTs EXECUTE de authenticated e service_role.
 RESET lock_timeout;

@@ -1,7 +1,6 @@
 -- Cliente com problema na Receita (migration 20270101190000):
 --   1. o vendedor vê os seus, o gestor vê todos;  2. filtros da carteira;  3. candidatos ao CNPJ novo;
---   4. manter e CNPJ novo, com motivo;  5. sair e devolver, só gestor, com trilha;  6. aviso desligado até ter data, e uma vez só;
---   7. situação que muda reabre o caso.
+--   7. situa??o que muda reabre o caso;  8. baixada/inapta/suspensa/nula sai do rodizio (20270101192000).
 BEGIN;
 INSERT INTO public.config_regras_negocio (chave, valor)
 VALUES ('DOMINIOS_SIGNUP_PERMITIDOS', 'receita.example.invalid')
