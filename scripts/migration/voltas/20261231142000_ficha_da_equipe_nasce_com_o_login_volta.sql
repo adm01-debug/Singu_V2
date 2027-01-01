@@ -1,0 +1,4 @@
+-- Volta da 20261231142000_ficha_da_equipe_nasce_com_o_login.sql (E180 - registro).
+-- So registro; nao execute. A ida e um bloco idempotente que so chama a funcao da 20261231140000 quando
+-- ela existe (fn_equipe_uma_ficha_por_login). Nao cria objeto proprio: desfazer a 140000 ja a neutraliza.
+-- Nao ha DDL a desfazer alem do que a volta da 20261231140000 faz.
