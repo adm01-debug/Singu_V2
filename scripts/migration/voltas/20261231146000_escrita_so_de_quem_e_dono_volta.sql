@@ -1,0 +1,9 @@
+-- Volta da 20261231146000_escrita_so_de_quem_e_dono.sql (E180 - registro).
+-- So registro; nao execute. A ida criou fn_gestao_com_segundo_fator(), fn_tenho_papel(),
+-- fn_contato_editavel(uuid), fn_sales_tasks_guarda(), o gatilho trg_sales_tasks_guarda, as colunas
+-- created_by em sales_tasks/clients/competitors e trocou as policies de varias tabelas.
+-- O proprio arquivo traz o bloco DOWN MIGRATION completo (linhas 219+) que devolve as regras e permissoes
+-- de 28/12/2026; as colunas created_by ficam (com o dado). Use o bloco DOWN MIGRATION da 146000.
+-- Resumo do que o desfazer faz: DROP TRIGGER trg_sales_tasks_guarda; DROP das policies *_ver/*_criar/*_alterar
+-- criadas; CREATE das policies antigas (*_all, badges_admin_all etc.) e dos GRANT INSERT, UPDATE, DELETE
+-- que a ida revogou; DROP das 4 funcoes novas.
