@@ -2,7 +2,7 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 232 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27)
+## Baseline atual — 242 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +3 juntar cadastro pendente e +7 revisão do lead em 2026-12-27)
 
 Os +5 de 2026-12-27 (`20261231220000`):
 
@@ -370,6 +370,14 @@ Contrato verificado por `tests/rls/frontend_rpcs_authenticated.sql` (dono execut
 1. Todo DEFINER: `proconfig` contém `search_path=...` (pinned).
 2. DEFINER com `EXECUTE` a `anon`: corpo (`prosrc`) **não** pode conter `auth.uid()`.
 3. Novo DEFINER exige revisão manual, atualização deste doc e ajuste do baseline em `tests/rls/security_definer_hardening.sql`.
+
+Os +3 de 2026-12-27 (`20270101170000`): `contato_pendente_parecidos(uuid)`, `contato_juntar_pendente(uuid, uuid, text, boolean, text)`
+e `contato_fusao_desfazer(uuid)` — gestor, ou admin com segundo fator, na primeira linha; `EXECUTE` para
+`authenticated`, sem `anon`; a junção registra o que moveu em `contato_fusoes`.
+
+Os +7 de 2026-12-27 (`20270101171000` e `20270101180000`): as funções da revisão que liga o lead
+(`revisao_lead_candidatos`, `revisao_lead_vincular`, `revisao_lead_nenhum`, `revisao_lead_desfazer` e as
+irmãs `fn_*`), com `EXECUTE` só para quem decide a fila e sem `anon`.
 
 ## Cenários de gap prevenidos
 

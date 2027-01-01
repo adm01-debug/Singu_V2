@@ -215,10 +215,16 @@ BEGIN
   -- 5j. não quer mensagem: cadastro novo vale na hora; contato que já existia espera uma pessoa confirmar
   lb := pg_temp.chega('atq-11', '{"nome":"Nova Recusa","email":"recusa@lead.example.invalid","aceita_contato":false}');
   l9 := pg_temp.chega('atq-12', '{"nome":"Ana Lead","email":"ana@lead.example.invalid","aceita_contato":false}');
-  IF NOT public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = lb)) OR public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'não contatar valeu no contato errado'; END IF;
+  -- atq-12 tem o e-mail de ct_a (cadastro que j? existia): o pedido cai na ficha dele como "a_confirmar" e n?o decide
+  -- pelo telefone/e-mail da ficha certa at? algu?m confirmar. atq-11 ? cadastro novo e vale na hora ("valendo").
+  IF public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = lb)) IS NOT TRUE
+     OR (SELECT situacao FROM public.contato_nao_contatar WHERE referencia = 'atq-11' LIMIT 1) IS DISTINCT FROM 'valendo'
+     OR (SELECT situacao FROM public.contato_nao_contatar WHERE referencia = 'atq-12' LIMIT 1) IS DISTINCT FROM 'a_confirmar'
+     OR (SELECT contact_id FROM public.leads WHERE id = l9) IS DISTINCT FROM ct_a
+     OR public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = l9)) IS NOT TRUE THEN RAISE EXCEPTION 'n?o contatar valeu no contato errado'; END IF;
   -- de fora não decide (nada muda); quem atende o cliente confirma, com autor e data, e só a situação muda
   PERFORM pg_temp.tenta(vb, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
-  IF public.fn_contato_nao_contatar(ct_a) THEN RAISE EXCEPTION 'vendedor de fora confirmou'; END IF;
+  IF public.fn_contato_nao_contatar((SELECT contact_id FROM public.leads WHERE id = l9)) IS NOT TRUE THEN RAISE EXCEPTION 'vendedor de fora confirmou'; END IF;
   erro := pg_temp.tenta(va, 'UPDATE public.contato_nao_contatar SET situacao = ''valendo'' WHERE referencia = ''atq-12''');
   IF erro IS NOT NULL OR NOT public.fn_contato_nao_contatar(ct_a)
      OR NOT EXISTS (SELECT 1 FROM public.contato_nao_contatar WHERE referencia = 'atq-12' AND decidido_por = va AND decidido_em IS NOT NULL)
