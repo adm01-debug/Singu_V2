@@ -38,3 +38,9 @@ DROP TRIGGER IF EXISTS trg_users_uma_ficha_por_login ON public.users;
 CREATE TRIGGER trg_users_uma_ficha_por_login BEFORE INSERT OR UPDATE OF email ON public.users FOR EACH ROW WHEN ((new.email IS NOT NULL)) EXECUTE FUNCTION fn_equipe_uma_ficha_por_login();
 DROP TRIGGER IF EXISTS trg_profiles_uma_ficha_por_login ON public.profiles;
 CREATE TRIGGER trg_profiles_uma_ficha_por_login BEFORE INSERT OR UPDATE OF bitrix_user_id ON public.profiles FOR EACH ROW WHEN ((new.bitrix_user_id IS NOT NULL)) EXECUTE FUNCTION fn_equipe_uma_ficha_por_login();
+
+-- As permissoes que a producao tem nesta funcao (medido no catalogo: proacl = {postgres, service_role}):
+-- ficha de trigger; nenhum papel de login a executa diretamente. Sem este fechamento, num banco novo a
+-- funcao nasce com EXECUTE para anon (quem aplica e supabase_admin) e o gate da allowlist acusa.
+REVOKE ALL ON FUNCTION public.fn_equipe_uma_ficha_por_login() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.fn_equipe_uma_ficha_por_login() TO service_role;
