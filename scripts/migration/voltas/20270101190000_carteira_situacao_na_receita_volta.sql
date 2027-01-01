@@ -44,7 +44,7 @@ CREATE OR REPLACE FUNCTION public.carteira_minha_listar(p_busca text DEFAULT NUL
  RETURNS TABLE(customer_id uuid, company_id uuid, nome text, situacao text, dias_sem_compra integer, dias_na_carteira integer, protegida boolean, protecao_expira_em date, saida_em date, dias_para_sair integer, saida_tipo text, rodizio_trava text, total_count bigint)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
- SET search_path TO 'public', 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
 DECLARE
   v_vendedor integer := public.fn_usuario_app_id();
