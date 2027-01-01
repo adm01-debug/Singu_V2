@@ -173,6 +173,16 @@ export function captureError(
   componentStack?: string,
   metadata?: Record<string, unknown>
 ): void {
+  // Aviso ao Sentry (quando há DSN configurada). A tela não muda: a falha do aviso é ignorada.
+  try {
+    avisarSentry(error, {
+      ...(metadata ?? {}),
+      ...(componentStack ? { componentStack } : {}),
+      url: sanitizarUrl(window.location.href),
+    });
+  } catch {
+    /* aviso de erro nunca pode derrubar a tela */
+  }
   const report = createErrorReport(error, componentStack, metadata);
   
   // Deduplica por fingerprint (não reportar mesmo erro múltiplas vezes)
