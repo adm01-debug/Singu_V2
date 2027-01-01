@@ -2,7 +2,8 @@
 -- Decisao do dono (secao 4 da ordem): a baixada/inapta/suspensa/nula SAI do rodizio, mas CONTINUA
 -- visivel nas listas com o motivo (situacao + data da Receita); nada e escondido e nada e inativado em lote.
 -- Ponto unico: fn_rodizio_cliente_retido (usada por rodizio_closer_executar e rodizio_sdr_executar).
--- Reaproveita fn_receita_com_problema, criada na 20270101190000 (mesma etapa).
+-- Mesma regra de fn_receita_com_problema (20270101190000), escrita aqui dentro porque o EXECUTE
+-- daquela e so service_role e esta funcao e chamada por RPC de authenticated.
 SET lock_timeout = '5s';
 
 CREATE OR REPLACE FUNCTION public.fn_rodizio_cliente_retido(p_customer_id uuid)
@@ -23,7 +24,8 @@ AS $function$
     OR EXISTS (
       SELECT 1 FROM public.customers c
       JOIN public.companies co ON co.id = c.company_id
-      WHERE c.id = p_customer_id AND public.fn_receita_com_problema(co.situacao_rf::text)
+      WHERE c.id = p_customer_id
+        AND upper(btrim(coalesce(co.situacao_rf::text, ''))) IN ('BAIXADA', 'INAPTA', 'SUSPENSA', 'NULA')
     )
     OR EXISTS (
       SELECT 1 FROM public.customers c
