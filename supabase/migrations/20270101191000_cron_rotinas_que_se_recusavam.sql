@@ -29,7 +29,9 @@ BEGIN
 
   FOR r IN
     SELECT j.jobid, j.jobname, j.schedule,
-           (regexp_match(j.command, '/functions/v1/([A-Za-z0-9_-]+)'))[1] AS funcao
+           (regexp_match(j.command, '/functions/v1/([A-Za-z0-9_-]+)'))[1] AS funcao,
+           coalesce((regexp_match(j.command, E'body\\s*:=\\s*([^\n]+)'))[1], '''{}''::jsonb') AS corpo,
+           coalesce((regexp_match(j.command, E'timeout_milliseconds\\s*:=\\s*([0-9]+)'))[1], '60000') AS timeout
       FROM cron.job j
      WHERE j.jobname IN (
              'singu-edge-mql-evaluator',
@@ -53,10 +55,10 @@ BEGIN
       'Authorization', 'Bearer ' || coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), ''),
       'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')
     ),
-    body    := '{}'::jsonb,
-    timeout_milliseconds := 60000
+    body    := %2$s,
+    timeout_milliseconds := %3$s
   );
-$corpo$, r.funcao));
+$corpo$, r.funcao, r.corpo, r.timeout));
     RAISE NOTICE 'E260: % (% ) passou a mandar o segredo em Authorization.', r.jobname, r.schedule;
   END LOOP;
 END

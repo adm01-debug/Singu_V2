@@ -10,7 +10,9 @@ BEGIN
   END IF;
   FOR r IN
     SELECT j.jobid, j.jobname, j.schedule,
-           (regexp_match(j.command, '/functions/v1/([A-Za-z0-9_-]+)'))[1] AS funcao
+           (regexp_match(j.command, '/functions/v1/([A-Za-z0-9_-]+)'))[1] AS funcao,
+           coalesce((regexp_match(j.command, E'body\\s*:=\\s*([^\n,]+)'))[1], '''{}''::jsonb') AS corpo,
+           coalesce((regexp_match(j.command, E'timeout_milliseconds\\s*:=\\s*([0-9]+)'))[1], '60000') AS timeout
       FROM cron.job j
      WHERE j.jobname IN ('singu-edge-mql-evaluator', 'singu-edge-abm-account-scorer',
                          'singu-edge-connection-anomaly-detector')
@@ -30,10 +32,10 @@ BEGIN
       'Content-Type', 'application/json',
       'x-cron-secret', coalesce((SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'singu_cron_secret'), '')
     ),
-    body    := '{"sweep": true}'::jsonb,
-    timeout_milliseconds := 120000
+    body    := %2$s,
+    timeout_milliseconds := %3$s
   );
-$corpo$, r.funcao));
+$corpo$, r.funcao, r.corpo, r.timeout));
     RAISE NOTICE 'E260 volta: % voltou ao comando da main (x-cron-secret).', r.jobname;
   END LOOP;
 END
