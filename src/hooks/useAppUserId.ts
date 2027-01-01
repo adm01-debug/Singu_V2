@@ -10,12 +10,11 @@ import { useAuth } from '@/hooks/useAuth';
  * `users.id` — não o uuid do `auth.users`.
  *
  * A resolução é pelo e-mail do login, que é a fonte da verdade da equipe
- * (`users` é a lista de colaboradores internos). A coluna legada
- * `profiles.bitrix_user_id` só é consultada como fallback, para o caso em que o
+ * (`users` é a lista de colaboradores internos). A ponte própria
+ * `profiles.equipe_user_id` é consultada como fallback, para o caso em que o
  * e-mail do app diverge do e-mail cadastrado em `users` (ex.: `comercial02@`
- * é o Henrique, cadastrado como `henrique.silva@`). Assim o sistema continua
- * funcionando se a coluna legada for removida, e continua acertando o caso
- * divergente enquanto ela existir.
+ * é o Henrique, cadastrado como `henrique.silva@`). `profiles.bitrix_user_id`
+ * fica só como dado histórico, sem ser lida aqui.
  *
  * `users` tem SELECT liberado para `authenticated` (26 linhas de equipe), então
  * a busca por e-mail funciona para qualquer usuário logado; `profiles` tem
@@ -51,15 +50,15 @@ export function useAppUserId() {
         if (inativo && typeof inativo.id === 'number') return inativo.id;
       }
 
-      // Fallback legado: vínculo gravado na migração do Bitrix.
+      // Ponte própria: vínculo login -> ficha da equipe.
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
+        .select('equipe_user_id')
         .eq('id', user.id)
         .maybeSingle();
       if (error) return null;
-      const bitrixUserId = (data as Record<string, unknown> | null)?.bitrix_user_id;
-      return typeof bitrixUserId === 'number' ? bitrixUserId : null;
+      const equipeUserId = (data as Record<string, unknown> | null)?.equipe_user_id;
+      return typeof equipeUserId === 'number' ? equipeUserId : null;
     },
     enabled: !!user?.id,
     staleTime: 10 * 60_000,
