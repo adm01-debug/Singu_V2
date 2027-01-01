@@ -70,7 +70,7 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
 
   it('Escondido: remove dados de usuário, corpo de requisição, cookies e headers sensíveis', () => {
     const saida = filtrarEvento(eventoComPii(), OPCOES);
-    expect(saida.user).toBe(MARCADOR);
+    expect(saida.user).toEqual({ id: MARCADOR, email: MARCADOR, username: MARCADOR, ip_address: MARCADOR });
     expect(saida.request?.data).toBe(MARCADOR);
     expect(saida.request?.cookies).toBe(MARCADOR);
     expect(saida.request?.headers?.authorization).toBe(MARCADOR);
@@ -128,7 +128,7 @@ describe('E207 — filtro de dados pessoais para o aviso de erro', () => {
       user: { id: 'u-1', email: EMAIL, ip_address: IP_DO_USUARIO },
       exception: { values: [{ value: `negado para ${NOME}` }] },
     }, { nomes: [NOME] });
-    expect(saida.user).toBe(MARCADOR);
+    expect(saida.user).toEqual({ id: MARCADOR, email: MARCADOR, username: MARCADOR, ip_address: MARCADOR });
     semPii(saida);
     expect(textoDe(saida)).not.toContain('u-1');
   });

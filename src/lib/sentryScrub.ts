@@ -251,7 +251,7 @@ function filtrarExcecoes(excecoes: ErrorEvent['exception'], opcoes: OpcoesFiltro
 
 function filtrarPedido(pedido: ErrorEvent['request'], opcoes: OpcoesFiltro): ErrorEvent['request'] {
   if (!pedido) return pedido;
-  const copia: Registro = { ...(pedido as unknown as Registro) };
+  const copia: Registro = { ...(pedido as Registro) };
   if (typeof pedido.url === 'string') copia.url = mascararUrl(pedido.url, opcoes);
   const headers = copia.headers;
   if (headers && typeof headers === 'object') {
@@ -264,7 +264,7 @@ function filtrarPedido(pedido: ErrorEvent['request'], opcoes: OpcoesFiltro): Err
       ? mascararTexto(pedido.query_string, opcoes)
       : mascararDesconhecido(pedido.query_string, opcoes, new WeakSet());
   }
-  return copia as unknown as ErrorEvent['request'];
+  return copia as ErrorEvent['request'];
 }
 
 function filtrarTags(tags: ErrorEvent['tags'], opcoes: OpcoesFiltro): ErrorEvent['tags'] {
@@ -273,7 +273,7 @@ function filtrarTags(tags: ErrorEvent['tags'], opcoes: OpcoesFiltro): ErrorEvent
   for (const [k, v] of Object.entries(tags as Registro)) {
     limpas[k] = chaveProibida(k) ? MARCADOR : mascararTexto(String(v), opcoes);
   }
-  return limpas as unknown as ErrorEvent['tags'];
+  return limpas as ErrorEvent['tags'];
 }
 
 /**
@@ -300,7 +300,7 @@ export function filtrarEvento(evento: ErrorEvent, opcoes: OpcoesFiltro = {}): Er
     saida.breadcrumbs = (saida.breadcrumbs as Breadcrumb[]).map((b) => filtrarBreadcrumb(b, opcoes));
   }
   if (saida.request) saida.request = filtrarPedido(saida.request, opcoes);
-  if (saida.user) saida.user = MARCADOR as unknown as ErrorEvent['user'];
+  if (saida.user) saida.user = { id: MARCADOR, email: MARCADOR, username: MARCADOR, ip_address: MARCADOR };
   if (Array.isArray(saida.fingerprint)) {
     saida.fingerprint = saida.fingerprint.map((f) => mascararTexto(String(f), opcoes));
   }
