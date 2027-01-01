@@ -30,6 +30,7 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `rodizio_definir_liberado(boolean)` | Só admin ou gestor (`user_roles`); liga/desliga `RODIZIO_LIBERADO` |
 | `carteira_proteger(uuid)` | Vendedor do `auth.uid()` (ponte `profiles.bitrix_user_id`), só cliente da própria carteira, máx. 20 ativas |
 | `carteira_desproteger(uuid)` | Vendedor dono da proteção, ou admin/gestor |
+| `carteira_sem_dono_resumo()` | Contadores da fila de empresas sem carteira (`20261221140000`, A4-002); exige `has_role(auth.uid(), 'admin')` no corpo, `search_path` travado, `EXECUTE` só para `authenticated`/`service_role`. A irmã de escrita `carteira_materializar_empresas(p_limite)` é `service_role` only (fora desta allowlist) |
 | `ic_aprovar(uuid)` / `ic_reprovar(uuid, text)` | Só Inteligência Comercial ou admin; motivo obrigatório na reprovação |
 | `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
 | `fn_carteira_minhas_empresas()` | Helper de RLS: ids das empresas da carteira do próprio chamador (regra de 06/12/2026) |
