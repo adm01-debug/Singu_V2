@@ -254,9 +254,6 @@ BEGIN
     RETURN jsonb_build_object('status', 'desligado', 'comeca_em', v_desde);
   END IF;
 
-  DROP TABLE IF EXISTS pg_temp._receita_novos;
-  CREATE TEMP TABLE _receita_novos ON COMMIT DROP AS SELECT null::integer AS vendedor_id WHERE false;
-
   WITH novos AS (
     INSERT INTO public.carteira_alertas (customer_id, company_id, vendedor_id, tipo, marco, referencia)
     SELECT c.id, c.company_id, c.vendedor_id, 'RECEITA', 0, coalesce(co.situacao_rf_data::date, DATE '1900-01-01')
@@ -265,26 +262,25 @@ BEGIN
        AND NOT EXISTS (SELECT 1 FROM public.carteira_receita_decisoes d WHERE d.customer_id = c.id AND upper(d.situacao_rf) = upper(co.situacao_rf::text))
     ON CONFLICT ON CONSTRAINT carteira_alertas_unico DO NOTHING
     RETURNING vendedor_id
-  )
-  INSERT INTO _receita_novos SELECT n.vendedor_id FROM novos n;
-  GET DIAGNOSTICS v_novos = ROW_COUNT;
-
-  IF v_novos > 0 THEN
+  ), avisos AS (
     INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
     SELECT p.id, 'Carteira: clientes com problema na Receita',
-           count(*) || ' cliente(s) da sua carteira n?o est?o ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
-      FROM _receita_novos n JOIN public.profiles p ON p.bitrix_user_id = n.vendedor_id AND p.is_active
-     GROUP BY p.id;
-    GET DIAGNOSTICS v_avisos = ROW_COUNT;
-  END IF;
-  -- Um resumo por gestor. Sem ningu?m com o papel de gestor, vai para o administrador.
-  INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
-  SELECT g.user_id, 'Carteiras: clientes com problema na Receita',
-         v_novos || ' cliente(s) das carteiras n?o est?o ativos na Receita. Tirar da carteira ? decis?o sua.', 'action_required', 'carteira', '/minha-carteira#receita'
-    FROM (SELECT DISTINCT r.user_id FROM public.user_roles r WHERE r.role::text = CASE WHEN EXISTS (SELECT 1 FROM public.user_roles m WHERE m.role::text = 'manager') THEN 'manager' ELSE 'admin' END) g
-   WHERE v_novos > 0;
-  GET DIAGNOSTICS v_n = ROW_COUNT;
-  RETURN jsonb_build_object('status', 'success', 'clientes_novos', v_novos, 'avisos', v_avisos + v_n);
+           count(*) || ' cliente(s) da sua carteira não estão ativos na Receita. Veja se a empresa trocou de CNPJ antes de vender.', 'action_required', 'carteira', '/minha-carteira#receita'
+      FROM novos n JOIN public.profiles p ON p.bitrix_user_id = n.vendedor_id AND p.is_active
+     GROUP BY p.id
+    RETURNING 1
+  ), resumo AS (
+    INSERT INTO public.notifications (user_id, title, message, type, entity_type, action_url)
+    SELECT g.user_id, 'Carteiras: clientes com problema na Receita',
+           (SELECT count(*) FROM novos) || ' cliente(s) das carteiras não estão ativos na Receita. Tirar da carteira é decisão sua.', 'action_required', 'carteira', '/minha-carteira#receita'
+      FROM (SELECT DISTINCT r.user_id FROM public.user_roles r WHERE r.role::text = CASE WHEN EXISTS (SELECT 1 FROM public.user_roles m WHERE m.role::text = 'manager') THEN 'manager' ELSE 'admin' END) g
+     WHERE (SELECT count(*) FROM novos) > 0
+    RETURNING 1
+  )
+  SELECT (SELECT count(*) FROM novos), (SELECT count(*) FROM avisos) + (SELECT count(*) FROM resumo)
+    INTO v_novos, v_n;
+  v_avisos := v_n;
+  RETURN jsonb_build_object('status', 'success', 'clientes_novos', v_novos, 'avisos', v_avisos);
 END;
 $fn$;
 

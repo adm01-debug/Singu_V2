@@ -9,12 +9,16 @@ SET lock_timeout TO '5s';
 DO $cron$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron')
-     AND EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'singu-carteira-receita') THEN
-    PERFORM cron.unschedule('singu-carteira-receita');
+     AND to_regclass('cron.job') IS NOT NULL THEN
+    PERFORM cron.unschedule(jobid)
+       FROM cron.job WHERE jobname = 'singu-carteira-receita';
   END IF;
 END $cron$;
 
 DELETE FROM public.config_regras_negocio WHERE chave = 'CARTEIRA_AVISO_RECEITA_DESDE';
+
+-- O aviso de Receita ja gravado sai antes da restricao voltar: sem isso a constraint recusaria a linha existente.
+DELETE FROM public.carteira_alertas WHERE tipo = 'RECEITA';
 
 ALTER TABLE public.carteira_alertas DROP CONSTRAINT IF EXISTS carteira_alertas_tipo_check;
 ALTER TABLE public.carteira_alertas ADD CONSTRAINT carteira_alertas_tipo_check CHECK (tipo IN ('SAIDA', 'PRIMEIRO_CONTATO'));
