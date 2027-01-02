@@ -99,12 +99,15 @@ function runDeploy(t, options = {}) {
   cpSync(process.env.VERIFY_DEPLOY_SCRIPT || join(root, 'scripts/migration/functions/verify-deploy.sh'), script);
   // O script carrega a biblioteca comum da pasta de cima (scripts/migration/_lib.sh), quando ela existe.
   if (existsSync(join(root, 'scripts/migration/_lib.sh'))) cpSync(join(root, 'scripts/migration/_lib.sh'), join(dir, 'scripts/migration/_lib.sh'));
-  writeFileSync(join(bin, 'supabase'), `#!/usr/bin/env node
+  // .cjs: as duas CLI falsas sao CommonJS mesmo dentro da pasta, que herda o "type": "module"
+  // do package.json do repositorio (sem isso o node recusa `require`); o nome sem extensao fica
+  // como atalho, porque o node 20 nao acha `curl.cjs` ao chamar `curl` (o 22+ acha).
+  writeFileSync(join(bin, 'supabase.cjs'), `#!/usr/bin/env node
     if (!process.argv.includes('--output') || !process.argv.includes('json')) process.exit(2);
     process.stdout.write(process.env.REMOTE_INVENTORY);
     process.exit(Number(process.env.CLI_EXIT));
   `, { mode: 0o755 });
-  writeFileSync(join(bin, 'curl'), `#!/usr/bin/env node
+  writeFileSync(join(bin, 'curl.cjs'), `#!/usr/bin/env node
     const { writeFileSync } = require('node:fs');
     if (process.argv.includes('-I')) process.exit(2);
     const timeout = Number(process.argv[process.argv.indexOf('--max-time') + 1]);
@@ -114,6 +117,10 @@ function runDeploy(t, options = {}) {
     process.stdout.write(process.env.HTTP_CODE);
     process.exit(Number(process.env.CURL_EXIT));
   `, { mode: 0o755 });
+  // Atalho sem extensao (o que o script chama): o node 20 nao tenta `.cjs` sozinho.
+  for (const nome of ['supabase', 'curl']) {
+    writeFileSync(join(bin, nome), `#!/usr/bin/env bash\nexec node "$(dirname "$0")/${nome}.cjs" "$@"\n`, { mode: 0o755 });
+  }
   // Ref de mentira no formato de um project-ref real (o script valida o formato antes de qualquer chamada).
   const result = spawnSync('bash', [script, '--project-ref', 'fixtureprojectref000'], {
     encoding: 'utf8', timeout: 10000,
