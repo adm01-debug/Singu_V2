@@ -2,9 +2,11 @@
  * Filtro de dados pessoais para o aviso de erro (Sentry).
  *
  * Tudo que sai para o Sentry passa antes por `filtrarEvento`/`filtrarBreadcrumb`.
+ * Texto livre pode trazer nome de pessoa: só sai o que tem formato técnico (`sentryTextoLivre`).
  * Se o filtro lançar exceção, o evento inteiro é descartado (nunca sai "meio filtrado").
  */
 import type { Breadcrumb, ErrorEvent } from '@sentry/react';
+import { limparCaminho, limparSeletor, mensagemTecnica } from '@/lib/sentryTextoLivre';
 
 export const MARCADOR = '[removido]';
 
@@ -150,14 +152,25 @@ export function mascararTexto(texto: string, opcoes: OpcoesFiltro = {}): string 
   for (const nome of opcoes.nomes ?? []) saida = mascararNome(saida, nome);
   return saida;
 }
-function mascararDesconhecido(valor: unknown, opcoes: OpcoesFiltro, vistos: WeakSet<object>): unknown {
+/** Texto livre só sai quando é mensagem técnica conhecida; o resto vira o marcador. */
+function textoSeguro(texto: string, opcoes: OpcoesFiltro): string {
+  return !texto || mensagemTecnica(texto) ? mascararTexto(texto, opcoes) : MARCADOR;
+}
+
+function mascararDesconhecido(
+  valor: unknown,
+  opcoes: OpcoesFiltro,
+  vistos: WeakSet<object>,
+  texto: (valor: string, opcoes: OpcoesFiltro) => string = mascararTexto,
+): unknown {
   if (valor == null) return valor;
-  if (typeof valor === 'string') return mascararTexto(valor, opcoes);
+  if (typeof valor === 'string') return texto(valor, opcoes);
+  if (typeof valor === 'number' && Math.abs(valor) >= 1e7) return MARCADOR;
   if (typeof valor !== 'object') return valor;
   if (vistos.has(valor)) return '[circular]';
   vistos.add(valor);
   if (Array.isArray(valor)) {
-    return valor.map((item) => mascararDesconhecido(item, opcoes, vistos));
+    return valor.map((item) => mascararDesconhecido(item, opcoes, vistos, texto));
   }
   const saida: Registro = {};
   for (const [chave, conteudo] of Object.entries(valor as Registro)) {
@@ -165,61 +178,32 @@ function mascararDesconhecido(valor: unknown, opcoes: OpcoesFiltro, vistos: Weak
       saida[chave] = MARCADOR;
       continue;
     }
-    saida[chave] = mascararDesconhecido(conteudo, opcoes, vistos);
+    saida[chave] = mascararDesconhecido(conteudo, opcoes, vistos, texto);
   }
   return saida;
 }
 
 function mascararUrl(url: string, opcoes: OpcoesFiltro): string {
-  let base = url;
-  let origem = '';
-  let caminho = url;
-  let busca = '';
-  try {
-    const u = new URL(url, 'https://local.invalido');
-    base = `${u.origin}${u.pathname}`;
-    origem = u.origin;
-    caminho = u.pathname;
-    busca = u.search.replace(/^\?/, '');
-  } catch {
-    const [semFragmento] = url.split('#', 1);
-    const i = semFragmento.indexOf('?');
-    base = i >= 0 ? semFragmento.slice(0, i) : semFragmento;
-    caminho = base;
-    busca = i >= 0 ? semFragmento.slice(i + 1) : '';
-  }
-  const partesCaminho = caminho
-    .split('/')
-    .map((parte) => (/^\d{6,}$/.test(parte) ? MARCADOR : mascararTexto(parte, opcoes)))
-    .join('/');
-  const query = busca
-    .split('&')
-    .filter(Boolean)
-    .map((par) => {
-      const [chave, ...resto] = par.split('=');
-      let nome = chave;
-      let valor = resto.join('=');
-      try {
-        nome = decodeURIComponent(chave);
-        valor = decodeURIComponent(valor);
-      } catch {
-        /* caractere malformado: máscara usa o texto cru */
-      }
-      const valorLimpo = chaveProibida(nome) ? MARCADOR : mascararTexto(valor, opcoes);
-      return `${nome}=${valorLimpo}`;
-    })
-    .join('&');
-  const prefixo = origem || (base.startsWith(partesCaminho) ? '' : base.slice(0, base.length - caminho.length));
-  const sufixo = query ? `?${query}` : '';
-  return `${prefixo}${partesCaminho}${sufixo}`;
+  return limparCaminho(url, MARCADOR, (parte) => mascararTexto(parte, opcoes));
 }
 
 function limparHeaders(headers: Registro, opcoes: OpcoesFiltro): Registro {
   const saida: Registro = {};
   for (const [chave, valor] of Object.entries(headers)) {
-    saida[chave] = CHAVES_HEADER_SENSIVEL.test(chave)
-      ? MARCADOR
-      : mascararDesconhecido(valor, opcoes, new WeakSet());
+    if (CHAVES_HEADER_SENSIVEL.test(chave)) saida[chave] = MARCADOR;
+    else if (chave.toLowerCase() === 'referer') saida[chave] = mascararUrl(String(valor), opcoes);
+    else saida[chave] = mascararDesconhecido(valor, opcoes, new WeakSet());
+  }
+  return saida;
+}
+
+/** Campos da trilha que saem: o resto (argumentos de console, corpo) vira o marcador. */
+function filtrarDadosDaTrilha(dados: Registro, opcoes: OpcoesFiltro): Registro {
+  const saida: Registro = {};
+  for (const [chave, valor] of Object.entries(dados)) {
+    if (['url', 'from', 'to'].includes(chave) && typeof valor === 'string') saida[chave] = mascararUrl(valor, opcoes);
+    else if (chave === 'method' || chave === 'status_code') saida[chave] = valor;
+    else saida[chave] = MARCADOR;
   }
   return saida;
 }
@@ -228,9 +212,43 @@ function limparHeaders(headers: Registro, opcoes: OpcoesFiltro): Registro {
 export function filtrarBreadcrumb(breadcrumb: Breadcrumb, opcoes: OpcoesFiltro = {}): Breadcrumb {
   if (!breadcrumb || typeof breadcrumb !== 'object') return breadcrumb;
   const saida: Breadcrumb = { ...breadcrumb };
-  if (typeof saida.message === 'string') saida.message = mascararTexto(saida.message, opcoes);
-  if (typeof saida.data !== 'undefined') {
-    saida.data = mascararDesconhecido(saida.data, opcoes, new WeakSet()) as Breadcrumb['data'];
+  if (typeof saida.message === 'string') {
+    saida.message = saida.category?.startsWith('ui.')
+      ? mascararTexto(limparSeletor(saida.message, MARCADOR), opcoes)
+      : textoSeguro(saida.message, opcoes);
+  }
+  if (saida.data) saida.data = filtrarDadosDaTrilha(saida.data as Registro, opcoes);
+  return saida;
+}
+
+/** Na pilha, o arquivo pode ser o endereço da página: sai sem a consulta. */
+function filtrarPilha(pilha: unknown, opcoes: OpcoesFiltro): unknown {
+  const limpa = mascararDesconhecido(pilha, opcoes, new WeakSet()) as { frames?: Registro[] };
+  for (const quadro of limpa.frames ?? []) {
+    for (const campo of ['filename', 'abs_path']) {
+      const valor = quadro[campo];
+      if (typeof valor === 'string') quadro[campo] = mascararUrl(valor, opcoes);
+    }
+  }
+  return limpa;
+}
+
+/** Dados extras: os campos que o sistema preenche ficam; texto livre passa por `textoSeguro`. */
+function filtrarExtra(extra: Registro, opcoes: OpcoesFiltro): Registro {
+  const vistos = new WeakSet<object>([extra]);
+  const saida: Registro = {};
+  for (const [chave, valor] of Object.entries(extra)) {
+    if (chaveProibida(chave)) saida[chave] = MARCADOR;
+    else if (typeof valor === 'string' && (chave === 'url' || chave === 'route' || chave === 'filename')) {
+      saida[chave] = mascararUrl(valor, opcoes);
+    } else if (typeof valor === 'string' && ['componentStack', 'source', 'type', 'metric', 'rating'].includes(chave)) {
+      saida[chave] = mascararTexto(valor, opcoes);
+    } else if (Array.isArray(valor) && (chave === 'queryKey' || chave === 'mutationKey')) {
+      // O 1º item da chave é o nome da consulta no código; os demais podem trazer a busca digitada.
+      saida[chave] = valor.map((item, i) => (i === 0 && typeof item === 'string' && /^[a-z][a-z0-9_-]{0,40}$/.test(item)
+        ? item
+        : mascararDesconhecido(item, opcoes, vistos, textoSeguro)));
+    } else saida[chave] = mascararDesconhecido(valor, opcoes, vistos, textoSeguro);
   }
   return saida;
 }
@@ -241,9 +259,9 @@ function filtrarExcecoes(excecoes: ErrorEvent['exception'], opcoes: OpcoesFiltro
     ...excecoes,
     values: excecoes.values.map((v) => ({
       ...v,
-      value: typeof v.value === 'string' ? mascararTexto(v.value, opcoes) : v.value,
+      value: typeof v.value === 'string' ? textoSeguro(v.value, opcoes) : v.value,
       stacktrace: v.stacktrace
-        ? (mascararDesconhecido(v.stacktrace, opcoes, new WeakSet()) as typeof v.stacktrace)
+        ? (filtrarPilha(v.stacktrace, opcoes) as typeof v.stacktrace)
         : v.stacktrace,
     })),
   };
@@ -259,11 +277,7 @@ function filtrarPedido(pedido: ErrorEvent['request'], opcoes: OpcoesFiltro): Err
   }
   if (pedido.cookies) copia.cookies = MARCADOR;
   if (typeof pedido.data !== 'undefined') copia.data = MARCADOR;
-  if (typeof pedido.query_string !== 'undefined') {
-    copia.query_string = typeof pedido.query_string === 'string'
-      ? mascararTexto(pedido.query_string, opcoes)
-      : mascararDesconhecido(pedido.query_string, opcoes, new WeakSet());
-  }
+  if (typeof pedido.query_string !== 'undefined') copia.query_string = MARCADOR;
   return copia as ErrorEvent['request'];
 }
 
@@ -282,17 +296,17 @@ function filtrarTags(tags: ErrorEvent['tags'], opcoes: OpcoesFiltro): ErrorEvent
  */
 export function filtrarEvento(evento: ErrorEvent, opcoes: OpcoesFiltro = {}): ErrorEvent {
   if (!evento || typeof evento !== 'object') return evento;
-  const vistos = new WeakSet<object>();
   const saida: ErrorEvent = { ...evento };
 
-  for (const campo of ['message', 'transaction', 'release', 'environment', 'server_name'] as const) {
+  if (typeof saida.message === 'string') saida.message = textoSeguro(saida.message, opcoes);
+  for (const campo of ['transaction', 'release', 'environment', 'server_name'] as const) {
     const valor = saida[campo];
     if (typeof valor === 'string') saida[campo] = mascararTexto(valor, opcoes);
   }
   if (saida.logentry && typeof saida.logentry === 'object') {
     saida.logentry = {
       ...saida.logentry,
-      message: mascararTexto(String(saida.logentry.message ?? ''), opcoes),
+      message: textoSeguro(String(saida.logentry.message ?? ''), opcoes),
     };
   }
   if (saida.exception) saida.exception = filtrarExcecoes(saida.exception, opcoes);
@@ -306,10 +320,13 @@ export function filtrarEvento(evento: ErrorEvent, opcoes: OpcoesFiltro = {}): Er
   }
   if (saida.tags) saida.tags = filtrarTags(saida.tags, opcoes);
   if (saida.contexts && typeof saida.contexts === 'object') {
-    saida.contexts = mascararDesconhecido(saida.contexts, opcoes, vistos) as ErrorEvent['contexts'];
+    // O contexto `trace` só tem identificadores hexadecimais do SDK; mascarar os quebraria.
+    const { trace, ...demais } = saida.contexts;
+    const limpos = mascararDesconhecido(demais, opcoes, new WeakSet()) as ErrorEvent['contexts'];
+    saida.contexts = trace ? { ...limpos, trace } : limpos;
   }
   if (saida.extra && typeof saida.extra === 'object') {
-    saida.extra = mascararDesconhecido(saida.extra, opcoes, vistos) as ErrorEvent['extra'];
+    saida.extra = filtrarExtra(saida.extra as Registro, opcoes) as ErrorEvent['extra'];
   }
   return saida;
 }
