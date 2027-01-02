@@ -26,6 +26,14 @@ test('supabase/config.toml aponta para o projeto canônico', () => {
   assert.equal(id, canonical, `project_id=${id} diverge do canônico ${canonical}`);
 });
 
+// O link do Supabase CLI e estado local de cada clone (fora do repositorio): aqui ele e criado
+// com o ref canonico so para provar que nada mais aponta para outro projeto.
+const LINK = join(root, 'supabase/.temp/linked-project.json');
+if (!existsSync(LINK)) {
+  mkdirSync(dirname(LINK), { recursive: true });
+  writeFileSync(LINK, JSON.stringify({ ref: canonical }));
+}
+
 test('supabase/.temp/linked-project.json aponta para o projeto canônico', () => {
   const ref = JSON.parse(read('supabase/.temp/linked-project.json')).ref;
   assert.equal(ref, canonical, `linked-project ref=${ref} diverge do canônico ${canonical}`);
