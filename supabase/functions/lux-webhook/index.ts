@@ -2,6 +2,8 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { requireWebhookSecret, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { resolveContractVersion, withVersionHeaders } from "../_shared/contract-version.ts";
+import { POLITICA_CONTRATO, validarPayloadLux } from "./payload.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 50 });
 
@@ -22,8 +24,15 @@ Deno.serve(async (req) => {
   const { body: rawBody, error: bodyError } = await guardBody(req, 2 * 1024 * 1024); // 2 MB — enrichment payloads
   if (bodyError) return bodyError;
 
+  // Contrato versionado: sem x-contract-version o chamador fica no v1 de sempre.
+  const ver = resolveContractVersion(req, POLITICA_CONTRATO);
+  if (ver instanceof Response) return ver;
+
+  const contrato = validarPayloadLux(ver, rawBody, req, cors);
+  if (contrato instanceof Response) return withVersionHeaders(contrato, ver);
+
   try {
-    const payload = rawBody as Record<string, unknown>;
+    const payload = contrato.data;
     const {
       luxRecordId,
       status,
@@ -41,12 +50,6 @@ Deno.serve(async (req) => {
       // Fields to update on the entity itself
       entityUpdates,
     } = payload;
-
-    if (!luxRecordId) {
-      return new Response(JSON.stringify({ error: 'luxRecordId is required' }), {
-        status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -131,9 +134,12 @@ Deno.serve(async (req) => {
     }
 
     console.log(`Lux record ${luxRecordId} updated successfully`);
-    return new Response(JSON.stringify({ success: true }), {
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    });
+    return withVersionHeaders(
+      new Response(JSON.stringify({ success: true }), {
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      }),
+      ver,
+    );
   } catch (error) {
     console.error('Error in lux-webhook:', error);
     return new Response(JSON.stringify({ error: 'Internal server error' }), {
