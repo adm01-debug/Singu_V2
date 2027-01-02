@@ -141,10 +141,13 @@ Deno.serve(async (req) => {
   // Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete.
   // Zapp Web V2 e o canal dos avisos aos colaboradores, para o contato e para o grupo
   // (ver _shared/whatsapp-channel.ts).
+  // Sem canal o aviso nao tem destino: nenhuma linha e reservada e a execucao do
+  // cron termina como prevista (200), sem 502 repetido a cada rodada. O lembrete
+  // continua pendente e sai na primeira rodada depois que o canal for configurado.
   const whatsappProvider = whatsappProviderFromEnv();
   if (!whatsappProvider) {
-    console.error('smart-notify: canal do Zapp ausente ou invalido; nada foi reservado.');
-    return jsonError('Canal de WhatsApp nao configurado', 502, req);
+    console.warn('smart-notify: canal do Zapp ausente ou invalido; nada foi reservado.');
+    return jsonOk({ success: true, skipped: 'whatsapp_channel_not_configured', stats: { usersProcessed: 0, notificationsSent: 0, notificationsFailed: 0, notificationsPending: 0 } }, req);
   }
 
 
