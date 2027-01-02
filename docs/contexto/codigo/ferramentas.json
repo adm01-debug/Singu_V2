@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2963)",
-   "SQL (1625)",
+   "TypeScript (2968)",
+   "SQL (1630)",
    "Markdown (213)",
    "Shell (157)",
    "JavaScript (151)",
@@ -1026,6 +1026,7 @@
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_ENVELOPE",
    "PROMO_EVENTOS_ENVELOPE_SUNSET",
+   "PROMO_EVENTOS_REMETENTE",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "QUERY_TELEMETRY_SAMPLE_RATE",
    "RESEND_API_KEY",
@@ -1325,6 +1326,10 @@
    },
    {
     "host": "www.linkedin.com",
+    "arquivos": 2
+   },
+   {
+    "host": "x.invalid",
     "arquivos": 2
    },
    {
@@ -1633,10 +1638,6 @@
    },
    {
     "host": "www.openstreetmap.org",
-    "arquivos": 1
-   },
-   {
-    "host": "x.invalid",
     "arquivos": 1
    },
    {

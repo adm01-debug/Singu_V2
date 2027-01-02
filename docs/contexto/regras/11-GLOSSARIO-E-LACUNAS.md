@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f4f9498e9a` · branch `main` · 2027-01-01 22:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6785ee0f2f` · branch `main` · 2027-01-02 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -26,8 +26,10 @@
 | `access_security_settings` | SINGU: Config de segurança por usuário (MFA, IP whitelist, device trust, password policy, brute force thresholds). | 19 colunas | migration |
 | `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `acesso_login_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `acesso_login_pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `active_power_ups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -170,7 +172,7 @@
 | `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 41 colunas | migration |
 | `contato_fusoes` | Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve. | 19 colunas | migration |
 | `contato_nao_contatar` | Pedidos para não receber contato comercial, com data e origem. "valendo" e "a_confirmar" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga. | 9 colunas | migration |
-| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `conversation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `conversation_topics_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `conversational_search_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -263,8 +265,8 @@
 | `eq_assessment_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `error_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `estados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evolution_webhook_dlq` | EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente. | 17 colunas | migration |
@@ -305,9 +307,7 @@
 | `intent_signals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `intent_tracking_pixels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `interaction_summaries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `interaction_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `interactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
-| … +742 linhas — lista completa em `context.json` | | | |
+| … +747 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -1020,7 +1020,7 @@
 - `lead_history.stage_novo_id` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 493/618 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 497/622 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 586,
+ "total": 588,
  "por_tipo": {
   "contrato": 64,
   "e2e": 16,
   "pytest": 26,
-  "unit": 477
+  "unit": 479
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 198
+   "arquivos": 200
   },
   {
    "padrao": "outro",
@@ -5034,19 +5034,20 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
    "tipo": "unit",
-   "linhas": 744,
+   "linhas": 775,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/api.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/promo-tarefas/banco.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.ts",
     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    "supabase/functions/_shared/promo-tarefas/dataDaRetirada.ts",
     "supabase/functions/_shared/promo-tarefas/envelope.ts",
     "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "supabase/functions/_shared/promo-tarefas/validacao.ts"
    ],
-   "casos": 28
+   "casos": 30
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
@@ -5062,11 +5063,23 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 1200,
+   "linhas": 1226,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ],
-   "casos": 75
+   "casos": 76
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/dataDaRetirada.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/dataDaRetirada.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
@@ -5130,6 +5143,21 @@
     "supabase/functions/_shared/promo-tarefas/inbox.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/remetente.test.ts",
+   "tipo": "unit",
+   "linhas": 169,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "supabase/functions/_shared/promo-tarefas/remetente.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
@@ -5913,16 +5941,19 @@
   "supabase/functions/_shared/lead-score-contract.ts": 1,
   "supabase/functions/_shared/nlp/perfil-nlp.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
-  "supabase/functions/_shared/promo-tarefas/banco.ts": 3,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 9,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": 1,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 2,
-  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 6,
+  "supabase/functions/_shared/promo-tarefas/dataDaRetirada.ts": 2,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 3,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 8,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 10,
   "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/inbox.ts": 3,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/remetente.ts": 1,
   "supabase/functions/_shared/promo-tarefas/validacao.ts": 2,
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": 1,
   "supabase/functions/_shared/push.ts": 1,

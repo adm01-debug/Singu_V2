@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 373,
+ "total": 375,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -3314,6 +3314,24 @@
    "arquivo": "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
    "descricao": null,
    "linhas": 45,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+   "descricao": null,
+   "linhas": 1126,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/migration/voltas/20270101221000_contratos_que_o_singu_publica_volta.sql",
+   "descricao": null,
+   "linhas": 11,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

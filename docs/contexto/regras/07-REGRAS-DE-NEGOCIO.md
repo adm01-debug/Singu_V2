@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f4f9498e9a` · branch `main` · 2027-01-01 22:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6785ee0f2f` · branch `main` · 2027-01-02 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `disc_conversion_metrics` | Users can insert their own DISC conversion metrics | INSERT | authenticated | permissive |  | `((select auth.uid()) = user_id)` |
 | `disc_conversion_metrics` | Users can update their own DISC conversion metrics | UPDATE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
 | `disc_conversion_metrics` | Users can delete their own DISC conversion metrics | DELETE | authenticated | permissive | `((select auth.uid()) = user_id)` |  |
-| … +1284 linhas — lista completa em `context.json` | | | | | | |
+| … +1283 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5412 linhas — lista completa em `context.json` | | |
+| … +5434 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1388,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `update_campaign_metrics` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `update_import_progress` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `update_product_stock` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +222 linhas — lista completa em `context.json` | | |
+| … +246 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1478,6 +1478,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `whatsapp_messages` | `status` | `delivered`, `failed`, `pending`, `played`, `read`, `sent` | `pending` |
 | `migration_password_reset_log` | `status` | `failed`, `pending`, `sent`, `skipped` |  |
 | `cadastro_triagem` | `status` | `aguardando`, `aplicado`, `confirmado`, `sugerido` | `aguardando` |
+| `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `calendar_events` | `status` | `cancelled`, `completed`, `confirmed`, `scheduled`, `tentative` | `scheduled` |
 | `campaigns` | `status` | `active`, `archived`, `cancelled`, `completed`, `draft`, `paused` | `draft` |
 | `commissions` | `status` | `approved`, `cancelled`, `paid`, `pending` | `pending` |
@@ -1571,7 +1572,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sequence_email_reservations` | `current_step` | **livre (sem enum/CHECK)** |  |
 | `sequence_email_reservations` | `step_order` | **livre (sem enum/CHECK)** |  |
 | `validacoes_ic` | `status` | `APROVADA`, `CANCELADA`, `PENDENTE`, `REPROVADA` | `PENDENTE` |
-| `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `pix_accounts_historico` | `status_anterior` | **livre (sem enum/CHECK)** |  |
 | `pix_accounts_historico` | `status_novo` | **livre (sem enum/CHECK)** |  |
 | `contact_education` | `status` | `concluido`, `cursando`, `outro`, `trancado` | `concluido` |
@@ -1914,7 +1914,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| … +290 linhas — lista completa em `context.json` | | | |
+| … +291 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2220,7 +2220,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SentimentTone | positivo \| neutro \| negativo \| misto | `src/lib/scriptGenerator.ts` |
 | SearchScope | all \| contacts \| companies \| interactions | `src/lib/searchPrefixes.ts` |
 | SecretHealthStatus | healthy \| warning \| critical | `src/lib/secretRotation.ts` |
-| … +124 linhas — lista completa em `context.json` | | |
+| … +125 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2950,7 +2950,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **EnvelopeSchema** (`supabase/functions/_shared/promo-tarefas/eventos.ts`, z.object):
   ```ts
-  { evento_id: z.string().min(1).regex(UUID), tipo: z.string().min(1).regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave, path: [chave] }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s))).nullable()), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }
+  { evento_id: z.string().min(1).regex(UUID), tipo: z.string().min(1).regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave, path: [chave] }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) // "2026-02-30" e a data por extenso passam no Date.parse e caem no Postgres: era 500, e o remetente insistia à toa (0.23.4). .pipe(z.string().refine(dataLegivel).nullable()), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), historico: z.un …
   ```
 - **CampoInvalidoSchema** (`supabase/functions/_shared/promo-tarefas/validacao.ts`, z.object):
   ```ts
@@ -3386,6 +3386,11 @@ _nenhum item encontrado_
 | `v_life_events_audit` | `SELECT h.id, h.life_event_id, h.contact_id, h.user_id, COALESCE(p.first_name \|\| ' ' \|\| p.last_name, 'Sistema') as user_name, h.event_type, h.title, h.event_date, h.recurring, h.reminder_days_before, h.change_type, h.reason, h.changed_at FROM public.life_events_history h LEFT JOIN public.profiles p O …` |
 | `vw_contacts_nlp` | `SELECT c.id as contact_id, c.first_name, c.last_name, c.vak_dominant, c.motivation_direction, c.working_style, c.user_id FROM public.contacts c` |
 | `vw_leads_full` | `SELECT l.id, l.codigo, l.pipeline_id, l.stage_id, l.status, l.company_id, l.contact_id, l.empresa_nome, l.empresa_cnpj, l.contato_nome, l.contato_email, l.contato_telefone, l.contato_cargo, l.source_id, l.campanha, l.utm_source, l.utm_medium, l.utm_campaign, l.temperatura, l.score, l.prioridade, l.v …` |
+| `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
+| `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
+| `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
+| `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
+| `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `vw_lalamove_plus_alerts` | `SELECT 'dead_letter' as alert_type, COUNT(*) as count, MAX(created_at) as latest FROM lalamove_dead_letter WHERE resolved = false AND created_at > now() - interval '24 hours' UNION ALL SELECT 'stall_alerts' as alert_type, COUNT(*) as count, MAX(created_at) as latest FROM lalamove_position_log WHERE …` |
 | `vw_pix_accounts` | `SELECT p.id AS pix_id, p.company_id, c.razao_social, c.nome_fantasia, c.cnpj, p.pix_tipo, p.pix_chave, p.pix_favorecido, p.is_active, p.created_by, p.updated_by, p.created_at, p.updated_at FROM public.pix_accounts p JOIN public.companies c ON c.id = p.company_id` |
 | `vw_suppliers` | `SELECT c.id, c.bitrix_company_id, c.nome_crm AS title, c.cnpj, (SELECT cp.numero FROM company_phones cp WHERE cp.company_id = c.id AND cp.is_primary = true LIMIT 1) AS phone, (SELECT ce.email FROM company_emails ce WHERE ce.company_id = c.id AND ce.is_primary = true LIMIT 1) AS email, addr.cidade, a …` |
@@ -3574,12 +3579,7 @@ _nenhum item encontrado_
 | `vw_carteira_vendedores` | `SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, sum( CASE WHEN (cu.cliente_ativado AND cu.ja_comprou) THEN 1 ELSE 0 END) AS clientes_ativos, sum( CASE WHEN ((NOT cu.cliente_ativado) AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ex_clientes, sum( CASE WHEN (NOT cu.ja_comprou) T …` |
 | `vw_churn_risk_ranking` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, co.ramo …` |
 | `vw_communication_dashboard` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, COALESCE(co.nome_crm, co.razao_social) AS company_name, da.primary_profile AS disc_type, vp.primary_modality AS vak_type, eq.eq_level, ccs.pace, ccs.tone, ccs.decision_style, rsh.rapport_s …` |
-| `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
 | `v_cobertura_vinculo_legado` | `SELECT count(*) AS total, count(*) FILTER (WHERE bitrix_contact_id IS NOT NULL) AS com_vinculo, count(*) FILTER (WHERE bitrix_contact_id IS NULL) AS sem_vinculo FROM public.contacts c WHERE deleted_at IS NULL` |
-| `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
-| `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
-| `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
-| `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `vw_empresas_sem_cnpj` | `WITH base AS MATERIALIZED ( SELECT c.id, c.nome_crm, c.razao_social, c.cnpj, c.tipo_cooperativa, c.singular_id, c.is_supplier, c.is_carrier, lower(btrim(c.nome_crm)) AS nome, length(coalesce(public.fn_cnpj_chave(c.cnpj), '')) AS digitos FROM public.companies c WHERE c.deleted_at IS NULL ), com AS MA …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `tarefa_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem` |
@@ -5341,6 +5341,13 @@ _nenhum item encontrado_
 | `probability: number; // 0-100%` | `src/types/nlp-advanced.ts` |
 | `* 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica` | `supabase/functions/_shared/promo-tarefas/banco.ts` |
 | `/** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */` | `supabase/functions/_shared/promo-tarefas/banco.ts` |
+| `/** 0.23.3: efeitos que falharam sem derrubar os outros; o banco guarda o erro e tenta de novo. */` | `supabase/functions/_shared/promo-tarefas/banco.ts` |
+| `/** 0.23.3: tarefa que não nasceu porque o aviso que a concluiria já tinha chegado, com hora posterior. */` | `supabase/functions/_shared/promo-tarefas/banco.ts` |
+| `/** 0.23.3: chave de cada sistema; a que conferir diz quem mandou (remetente.ts). */` | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| `/** 0.23.4: aviso de antes de o destino ser ligado. Atualiza espelho; não cria tarefa nem avisa ninguém. */` | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| `/** 0.23.4: papel de acesso antigo não pode voltar, e aviso antigo sem a data passaria por atual. */` | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| `/** 0.23.3: chaves por sistema (remetente.ts). A que conferir diz quem mandou. */` | `supabase/functions/_shared/promo-tarefas/http.ts` |
+| `/** 0.23.3: chave de cada sistema; a que conferir diz quem mandou (remetente.ts). */` | `supabase/functions/_shared/promo-tarefas/inbox.ts` |
 | `interactionFrequency * 0.35 + sentimentScore * 0.25 + engagementLevel * 0.25 + recencyScore * 0.15,` | `supabase/functions/check-health-alerts/health.ts` |
 | `// (score 13 → 100% crítico).` | `supabase/functions/check-health-alerts/index.ts` |
 | `const p95 = sorted.length ? sorted[Math.floor(sorted.length * 0.95)] ?? avg : 0;` | `supabase/functions/connection-anomaly-detector/index.ts` |
@@ -5666,7 +5673,7 @@ _nenhum item encontrado_
 | `MS_DAY` | `86` | `src/lib/suggestPresetName.ts` |
 | `UX_SIGNAL_LEVEL` | `"ux_signal"` | `src/lib/uxSignals.ts` |
 | `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
-| … +166 linhas — lista completa em `context.json` | | |
+| … +167 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5972,7 +5979,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScore.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useLeadScore.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
-| … +365 linhas — lista completa em `context.json` | |
+| … +372 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6638,7 +6645,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 | `admin` | `supabase/migrations/20270101170000_juntar_cadastro_pendente.sql` |
 
-## K. Testes como especificação (5774 testes em 539 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5791 testes em 541 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6647,7 +6654,7 @@ _nenhum item encontrado_
 | `src/hooks/voice/__tests__/voice-system-exhaustive.test.ts` | 80 | Voice Auth Module · getAuthToken — Session states · returns access_token from active session · refreshes when session is null … |
 | `src/data/__tests__/carnegieFunctions.test.ts` | 77 | Criticism Detector: detectCriticalLanguage · detects direct criticism · detects passive aggressive language · detects complaints … |
 | `src/test/company-filters-audit.test.ts` | 76 | Company Filters — Boolean Fields · is_customer=true filters only true customers · is_customer=false includes null as false · is_matriz=true filters only explicit true … |
-| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 75 | o registro tem os 97 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
+| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 76 | o registro tem os 117 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/test/telemetry/telemetry-helpers.test.ts` | 74 | formatDuration · should format milliseconds below 1000 · should format seconds for values >= 1000 · should handle large values … |
 | `src/data/__tests__/carnegieVulnerabilityYesLadderInterest.test.ts` | 69 | VULNERABILITY_TEMPLATES — Data Integrity · has 7+ templates · each template has required fields · has unique IDs … |
 | `src/data/__tests__/carnegieCriticismEmpathy.test.ts` | 65 | CRITICAL_PATTERNS — Data Integrity · has 8 critical language types · each type has required fields · patterns are valid RegExp … |
@@ -6682,11 +6689,11 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
 | `src/components/interactions/insights/__tests__/SentimentDistributionChart.a11y.test.tsx` | 29 | SentimentDistributionChart — acessibilidade da legenda · renderiza um botão acessível por bucket clicável com aria-label e aria-pressed · destaca o bucket ativo com aria-pressed=true e sufixo (selecionado) no aria-label · Enter dispara onSelectBucket no item focado … |
 | `src/hooks/__tests__/cadenciasAutomacoes.test.ts` | 29 | montarCadencia · monta o payload com as duas chaves de atraso (day e delay_days) · omite o segmento quando vazio · aceita os limites: nome com 3 e 100 caracteres, 1 e 30 passos, espera 0 e 365 … |
+| `supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts` | 29 | tarefas-api válido: listar e atualizar passam, com resposta de forma fixa · tarefas-api válido: desde_seq ausente, negativo ou texto vira 0 (como sempre foi) · tarefas-api válido: chave fora do contrato é descartada, não recusada · tarefas-api: acao ausente, null, tipo errado, vazia ou desconhecida → 422 acao_desconhecida … |
 | `scripts/lib/supabase-mgmt.test.mjs` | 28 | config: padrões seguros e ref canônico igual ao do AGENTS.md · config: ref, URL e números vêm do ambiente e são validados · config: token com caractere inválido é recusado sem aparecer na mensagem · args: o padrão é simulação; --apply é explícito … |
 | `src/hooks/__tests__/notificacoesEventos.test.ts` | 28 | notificações · conta e filtra não lidas · valida ids ao marcar uma · só marca todas quando há não lidas … |
 | `src/hooks/__tests__/useAuth.test.tsx` | 28 | useAuth · devolve contexto seguro fora do provider em desenvolvimento · informa que o provider não está montado ao tentar entrar · AuthProvider … |
 | `src/lib/__tests__/searchPresetTransport.test.ts` | 28 | buildBundle · carimba versão, tipo e data de exportação · parseBundle · recusa JSON malformado … |
-| `supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts` | 28 | tarefas-api válido: listar e atualizar passam, com resposta de forma fixa · tarefas-api válido: desde_seq ausente, negativo ou texto vira 0 (como sempre foi) · tarefas-api válido: chave fora do contrato é descartada, não recusada · tarefas-api: acao ausente, null, tipo errado, vazia ou desconhecida → 422 acao_desconhecida … |
 | `src/hooks/__tests__/agendaDocumentos.test.ts` | 27 | Agenda — compromissos · aceita compromisso válido, com ou sem término · recusa título curto/longo, tipo inválido e data inválida · término precisa ser depois do início … |
 | `src/lib/vendas/__tests__/xp.test.ts` | 27 | curva de nível · limiar segue 50*L*(L-1) · nível acompanha o XP acumulado · XP negativo ou inválido não derruba o nível abaixo de 1 … |
 | `src/data/__tests__/triggerConflictsSynergiesMatrix.test.ts` | 25 | Trigger Conflicts Matrix: Data · has at least 40 conflicts · all conflicts have valid severity levels · all conflicts have reason and resolution … |
@@ -6816,6 +6823,7 @@ _nenhum item encontrado_
 | `src/lib/reports/reportEngine.test.ts` | 10 | reportEngine: colunas existem em produção · empresas usam nome_crm e não colunas legadas · oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento · os selects de empresa embutida pedem nome_crm, nunca name … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
 | `src/pages/__tests__/TarefasInbox.erro.test.tsx` | 10 | Tarefas · mostra erro, e não  · só avisa  · com a gravação recusada, mostra só o erro … |
+| `supabase/functions/_shared/promo-tarefas/remetente.test.ts` | 10 | só o DP, com a chave dele, provisiona acesso; dizer que é o DP no envelope não adianta · histórico (0.23.4): a marca do envelope chega às duas portas; acesso, falta de data e marca em  · quem se identifica só manda o que publica; teste de rota e aviso do kit todos mandam · chave comum continua valendo na transição, e deixa de valer em exigir … |
 | `scripts/check-jwt-parity.test.mjs` | 9 | listas iguais passam (exit 0) · funcao publica no config sem estar no deploy reprova · funcao publica no deploy sem estar no config reprova · verify_jwt = true no config nao entra na lista de publicas … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
@@ -6941,8 +6949,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx` | 6 | useRecalcularHealthScores · chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados · propaga erro do banco como toast de erro · useRecalcularRfmEmpresas … |
 | `src/hooks/__tests__/useRiscoChurn.contract.test.tsx` | 6 | useRiscoChurn · chama get_churn_analysis com o periodo em dias · devolve os KPIs e a lista de clientes em risco · aceita ultima_interacao nula e top_10_risco nulo … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
-| `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
-| … +239 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7491,4 +7498,4 @@ _nenhum item encontrado_
 | * Validação de upload: o tipo MIME precisa estar na allowlist do chamador e o | `src/lib/fileValidation.ts` |
 | FNC-024: a tela de Forecasting nunca recebia negócio nenhum. | `src/lib/forecastPipeline.ts` |
 | * Status que significam negócio encerrado — os únicos que saem do forecast. */ | `src/lib/forecastPipeline.ts` |
-| … +411 linhas — lista completa em `context.json` | |
+| … +416 linhas — lista completa em `context.json` | |

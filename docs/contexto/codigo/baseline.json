@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f4f9498e9a92ee5132d2f992933bad6b789a89eb",
+  "commit": "6785ee0f2f8f68e36ebfc1c0302f61b7e4f91db7",
   "branch": "main",
-  "data_commit": "2027-01-01T19:26:01-03:00",
+  "data_commit": "2027-01-02T07:21:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6785ee0",
+    "data": "2027-01-02",
+    "assunto": "fix(eventos): kit 0.23.4 no código e no banco, com os contratos do Singu (E673) (#1183)"
+   },
    {
     "sha": "f4f9498",
     "data": "2027-01-01",
@@ -126,21 +131,16 @@
     "sha": "44bc63e",
     "data": "2026-12-26",
     "assunto": "fix(whatsapp): interacao nao se perde nem duplica na reentrega da evolution (#1097)"
-   },
-   {
-    "sha": "3005b81",
-    "data": "2026-12-26",
-    "assunto": "fix(seguranca): tira chave privada do google dos arquivos arquivados (#1094)"
    }
   ],
-  "arquivos_mudados_7d": 418,
+  "arquivos_mudados_7d": 369,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "scripts/migration/verify",
-    "mudancas": 197
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 211
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "scripts/migration/verify",
     "mudancas": 197
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -223,7 +223,11 @@
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "mudancas": 9
+   },
+   {
+    "arquivo": "deno.lock",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
@@ -244,10 +248,6 @@
    {
     "arquivo": "supabase/functions/_shared/fetch-utils_test.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "deno.lock",
-    "mudancas": 7
    },
    {
     "arquivo": "src/pages/AdminAuditTrail.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5264,
-  "arquivos_codigo": 3196,
-  "linhas_codigo": 551441,
+  "arquivos_total": 5274,
+  "arquivos_codigo": 3201,
+  "linhas_codigo": 552344,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 532,
   "edge_functions": 122,
   "tabelas": 607,
-  "migrations": 1367,
+  "migrations": 1369,
   "cron_jobs": 69,
-  "testes": 586,
+  "testes": 588,
   "workflows": 14,
-  "scripts": 373,
+  "scripts": 375,
   "docs_md": 213
  },
  "por_pasta": {
@@ -755,8 +755,8 @@
    "linhas": 7943
   },
   "supabase/functions": {
-   "arquivos": 289,
-   "linhas": 50212
+   "arquivos": 294,
+   "linhas": 51115
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -830,7 +830,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 1309
+   "linhas": 1593
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
@@ -1086,8 +1086,7 @@
   ],
   "rpcs_sem_definicao": [
    "tarefas_api_atualizar",
-   "tarefas_api_listar",
-   "tarefas_processar_evento"
+   "tarefas_api_listar"
   ],
   "componentes_orfaos": [
    "supabase/functions/_shared/email-templates/password-migration-reset.tsx"
@@ -1263,7 +1262,9 @@
    "scripts/migration/voltas/20261231220000_entrada_de_leads_volta.sql",
    "scripts/migration/voltas/20270101170000_juntar_cadastro_pendente_volta.sql",
    "scripts/migration/voltas/20270101171000_juncao_guarda_empresa_do_certo_volta.sql",
-   "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql"
+   "scripts/migration/voltas/20270101191000_cron_rotinas_que_se_recusavam_volta.sql",
+   "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+   "scripts/migration/voltas/20270101221000_contratos_que_o_singu_publica_volta.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

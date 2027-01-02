@@ -14879,6 +14879,11 @@
   "supabase/functions/_shared/automation_test.ts": [
    "supabase/functions/_shared/automation.ts"
   ],
+  "supabase/functions/_shared/barramento-porta_test.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/_shared/behavioral-generation-mock.ts": [
    "supabase/functions/generate-behavioral-profile/index.ts"
   ],
@@ -14974,8 +14979,10 @@
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/contrato.ts",
    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/dataDaRetirada.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/remetente.ts",
    "supabase/functions/_shared/promo-tarefas/validacao.ts",
    "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
@@ -14986,10 +14993,18 @@
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/banco.ts",
    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/dataDaRetirada.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/remetente.ts",
    "supabase/functions/_shared/promo-tarefas/versionamento.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/remetente.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": [
    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
@@ -15336,6 +15351,7 @@
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/remetente.ts",
    "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/evolution-api/index.ts": [
