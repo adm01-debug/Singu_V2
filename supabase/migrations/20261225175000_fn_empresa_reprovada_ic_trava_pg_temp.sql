@@ -1,0 +1,12 @@
+-- fn_empresa_reprovada_ic e SECURITY DEFINER e respondia com search_path=['public','pg_catalog'].
+-- Sem pg_temp na lista, o Postgres procura tabelas temporarias da sessao ANTES das do schema
+-- public: um usuario autenticado pode criar `pg_temp.companies` e fazer a funcao (que roda com
+-- privilegio do dono) ler a tabela dele, respondendo o que quiser sobre a empresa.
+--
+-- A funcao decide visibilidade de contato (policy RESTRICTIVE contacts_reprovada_ic_restrita) e
+-- participa da allowlist tests/rls/functions_authenticated_allowlist.sql, entao o sequestro
+-- derrubava justamente o controle de "empresa reprovada pela IC".
+--
+-- Mesmo padrao usado em 20261225152000_seed_win_loss_defaults_trava_pg_temp.sql (#1051).
+-- NAO recria o corpo: 20261224210000 ja trocou p_company_id IS NOT NULL por IS NULL.
+ALTER FUNCTION public.fn_empresa_reprovada_ic(uuid) SET search_path TO 'public', 'pg_catalog', 'pg_temp';
