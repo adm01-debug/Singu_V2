@@ -53229,6 +53229,45 @@
       },
       {
         "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_mudou_em",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_mudou_por",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -69132,6 +69171,32 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "ligado_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceita_historico",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "motivo",
         "nullable": true,
         "position": 1,
@@ -69385,6 +69450,32 @@
         "schema": "public",
         "table": "evento_inbox",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "remetente",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "historico",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -69681,6 +69772,32 @@
         "name": "republicado_em",
         "nullable": true,
         "position": 11,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "repeticoes",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_em",
+        "nullable": true,
+        "position": 13,
         "schema": "public",
         "table": "evento_publicacao_falha",
         "type": "timestamp with time zone"
@@ -87494,6 +87611,19 @@
         "schema": "public",
         "table": "outbox",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "historico",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "outbox",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -210813,11 +210943,56 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
-              "hits": 2
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
             }
           ],
           "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_destinos.trg_evento_destino_ligou"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "08f25c69ca5986ed",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_destino_ligou",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -210854,20 +211029,29 @@
               "hits": 1
             },
             {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 5
             },
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.evento_inbox_ao_receber",
             "public.eventos_receber",
             "public.eventos_reprocessar_entrada",
+            "public.eventos_reprocessar_erros",
             "public.eventos_reprocessar_sem_tratador",
             "public.fn_evento_inbox_reprocessar"
           ],
@@ -210879,7 +211063,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5d47d7b583369e87",
+        "definition_sha": "5a5e2bf6978f8473",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -210889,6 +211073,36 @@
         "name": "evento_inbox_processar",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_ativo boolean, p_por text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "efdb73e8be645f2f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_contrato_ativar",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -210928,6 +211142,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_nome text, p_aceita boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2f1792703947ec06",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_destino_aceitar_historico",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_nome text, p_ativo boolean",
@@ -210971,9 +211220,13 @@
             {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211084,9 +211337,13 @@
             {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211300,6 +211557,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261207015300_chave_pix_fornecedor.sql",
               "hits": 1
             },
@@ -211318,12 +211579,15 @@
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [
-            "public.eventos_republicar_sem_destino",
             "public.fn_chave_pix_publicar_evento",
             "public.fn_lead_publicar",
             "public.trg_companies_eventos_cadastro",
@@ -211337,14 +211601,52 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6c9d5e1aefc2a993",
+        "definition_sha": "42a2a149c471faa3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "eventos_publicar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer, p_ocorrido_em timestamp with time zone, p_historico boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_publicar",
+            "public.eventos_republicar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2bf04393f73330d5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "eventos_publicar",
+        "name": "eventos_publicar_em",
         "owner": "postgres",
         "returns": "text",
         "schema": "public",
@@ -211357,15 +211659,51 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.eventos_receber_identificado"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c258d813400fbc27",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_receber",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_remetente text, p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211376,14 +211714,51 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b65aea80c20fc0b6",
+        "definition_sha": "4d8baa5d379aa52a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "eventos_receber",
+        "name": "eventos_receber_historico",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_remetente text, p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_receber_historico"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ac82b1473df05fcf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_receber_identificado",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -211491,6 +211866,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "33e517facd828cb7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_erros",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tipo text, p_desde timestamp with time zone, p_limite integer",
         "callers": {
           "code": [
@@ -211526,11 +211936,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_tipo text, p_limite integer, p_historico boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_republicar_como_atual",
+            "public.eventos_republicar_sem_destino"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b93b1fa53bc9f4cb",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_republicar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tipo text, p_limite integer",
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
               "hits": 1
             }
           ],
@@ -211545,12 +211993,55 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b665f3bc0bc4657f",
+        "definition_sha": "c6730e0efadc6310",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "plpgsql",
+        "language": "sql",
+        "leakproof": false,
+        "name": "eventos_republicar_como_atual",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "33b97b4409a69086",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
         "leakproof": false,
         "name": "eventos_republicar_sem_destino",
         "owner": "postgres",
@@ -211580,7 +212071,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "19a685f6f3628d99",
+        "definition_sha": "fe04d44590b04265",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211600,11 +212091,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -211670,15 +212169,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/voltas/20270101220000_barramento_kit_0234_volta.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261226190000_barramento_kit_0230_tratador_do_sistema.sql",
               "hits": 3
             },
             {
               "file": "supabase/migrations/20261231220000_entrada_de_leads.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_barramento_kit_0234.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.evento_inbox_processar"
@@ -311717,6 +312224,16 @@
         "name": "cron_rotinas_que_se_recusavam",
         "statements": null,
         "version": "20270101191000"
+      },
+      {
+        "name": "barramento_kit_0234",
+        "statements": null,
+        "version": "20270101220000"
+      },
+      {
+        "name": "contratos_que_o_singu_publica",
+        "statements": null,
+        "version": "20270101221000"
       }
     ],
     "policies": [
@@ -350782,6 +351299,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "entity_relationships",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_evento_destino_ligou BEFORE INSERT OR UPDATE OF ativo, tipos ON evento_destinos FOR EACH ROW EXECUTE FUNCTION evento_destino_ligou()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.evento_destino_ligou",
+        "level": "ROW",
+        "name": "trg_evento_destino_ligou",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_destinos",
         "timing": "BEFORE"
       },
       {

@@ -1371,3 +1371,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270101171000 | [juncao_guarda_empresa_do_certo](migrations/20270101171000_juncao_guarda_empresa_do_certo.sql) | 0 |
 | 20270101180000 | [revisao_liga_o_lead](migrations/20270101180000_revisao_liga_o_lead.sql) | 0 |
 | 20270101191000 | [cron_rotinas_que_se_recusavam](migrations/20270101191000_cron_rotinas_que_se_recusavam.sql) | 0 |
+| 20270101220000 | [barramento_kit_0234](migrations/20270101220000_barramento_kit_0234.sql) | 0 |
+| 20270101221000 | [contratos_que_o_singu_publica](migrations/20270101221000_contratos_que_o_singu_publica.sql) | 0 |

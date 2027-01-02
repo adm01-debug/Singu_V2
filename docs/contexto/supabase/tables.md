@@ -328,7 +328,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contacts](tables/public/contacts.md) | table | sim | 15 | 74 | sim | Cadastro de pessoas/contatos comerciais vinculados opcionalmente a uma empresa. Reúne identificação, canais de contato, papéis de compra, atributos comportamentais e dados derivados. PK: id. company_id referencia public.companies.id; duplicate_of referencia public.contacts.id; assigned_by_id referencia public.users.id. Preferir as tabelas contact_emails, contact_phones e contact_social_media para múltiplos canais quando apropriado; não assumir que os campos legados equivalem a essas tabelas. |
 | [public.contato_fusoes](tables/public/contato_fusoes.md) | table | sim | 1 | 19 | não | Junção de cadastro pendente: quem ficou, quem foi arquivado, o que mudou de lugar (tabela, coluna, chave, ids), o que não pôde mudar, como estavam os leads e o que se decidiu sobre o pedido de saída. Só o banco escreve. |
 | [public.contato_nao_contatar](tables/public/contato_nao_contatar.md) | table | sim | 3 | 9 | não | Pedidos para não receber contato comercial, com data e origem. "valendo" e "a_confirmar" seguram o envio automático. Mensagem de pedido em andamento continua. Nada se apaga. |
-| [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 1 | 5 | não |  |
+| [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 1 | 8 | não |  |
 | [public.conversation_analyses](tables/public/conversation_analyses.md) | table | sim | 4 | 23 | não |  |
 | [public.conversation_topics_catalog](tables/public/conversation_topics_catalog.md) | table | sim | 4 | 10 | não |  |
 | [public.conversational_search_cache](tables/public/conversational_search_cache.md) | table | sim | 4 | 8 | não |  |
@@ -414,10 +414,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.equipe_trilha](tables/public/equipe_trilha.md) | table | sim | 2 | 7 | não | Campos que uma correção mudou em uma ficha ou perfil da equipe, como estavam antes. Só o banco escreve; nada se apaga. |
 | [public.error_logs](tables/public/error_logs.md) | table | sim | 2 | 9 | não |  |
 | [public.estados](tables/public/estados.md) | table | sim | 2 | 6 | não | Catálogo oficial de estados brasileiros. Fonte: IBGE. |
-| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 1 | 8 | não |  |
-| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 1 | 9 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 1 | 10 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 1 | 11 | não |  |
 | [public.evento_inbox_erros](tables/public/evento_inbox_erros.md) | table | sim | 1 | 7 | não |  |
-| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 1 | 11 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 1 | 13 | não |  |
 | [public.evolution_webhook_dlq](tables/public/evolution_webhook_dlq.md) | table | sim | 1 | 17 | não | EDGE-190: eventos da Evolution que falharam no processamento, para reexecucao idempotente. |
 | [public.external_data_audit_log](tables/public/external_data_audit_log.md) | table | sim | 1 | 7 | não |  |
 | [public.favorite_templates](tables/public/favorite_templates.md) | table | sim | 7 | 4 | não | SINGU: Templates de mensagem favoritos do usuário. Unique(user_id, template_id). |
@@ -510,7 +510,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.objection_example_feedback](tables/public/objection_example_feedback.md) | table | sim | 4 | 8 | não |  |
 | [public.objections](tables/public/objections.md) | table | sim | 2 | 17 | não | SINGU: Registro de objeções levantadas por contatos |
 | [public.offer_suggestions](tables/public/offer_suggestions.md) | table | sim | 8 | 14 | não | SINGU: Ofertas personalizadas sugeridas pela IA com base no perfil comportamental. |
-| [public.outbox](tables/public/outbox.md) | table | sim | 1 | 8 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 1 | 9 | não |  |
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 1 | 8 | não |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 2 | 18 | não | SINGU: Tokens de reset de senha (armazenados como hash). Single-use com expiração. |
 | [public.people_intelligence_events](tables/public/people_intelligence_events.md) | table | sim | 3 | 12 | não |  |
