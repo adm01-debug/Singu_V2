@@ -1,0 +1,68 @@
+# docs:
+#   gatilho: pull_request para main, push na main, agendado (seg 07:00 UTC) e dispatch
+#   prova: nenhum segredo novo (gitleaks) e nenhum achado novo de codigo (semgrep) no intervalo de commits
+#   falha: o job fica vermelho e aponta arquivo e regra
+#   avisa: ninguem — o check da PR e o run agendado vermelho sao o aviso
+# nao-e-bug:
+#   - substitui o code scanning e o secret scanning do GitHub, que exigem licenca paga em repositorio privado
+#   - a PR e o push olham so os commits novos; o historico inteiro e varrido no run agendado
+name: Varredura de seguranca
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varredura-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  segredos:
+    name: Segredos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Instalar gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          echo "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  gitleaks.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz -C "$RUNNER_TEMP" gitleaks
+      - name: Procurar segredos
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          faixa="HEAD"
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then faixa="$BASE..HEAD"; fi
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$faixa" .
+
+  codigo:
+    name: Codigo (semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar semgrep
+        run: pip install semgrep==1.190.0
+      - name: Analisar
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          args=(--config p/javascript --config p/typescript --config p/secrets --error --metrics=off)
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then args+=(--baseline-commit "$BASE"); fi
+          semgrep scan "${args[@]}" src supabase/functions scripts

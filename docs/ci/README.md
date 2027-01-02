@@ -4,7 +4,7 @@
 > este arquivo divergir do bloco `# docs:` de cada workflow. Para mudar o texto daqui, mude o
 > bloco no YAML.
 
-**14 workflows, 12 com bloco `# docs:`.**
+**15 workflows, 13 com bloco `# docs:`.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | Teste de restauração lógica | [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | pull_request que toque o workflow, os scripts de DR ou o teste de integracao; e dispatch | copia logica do banco restaura em PostgreSQL efemero, os bloqueios funcionam e a instancia e removida no fim | o job fica vermelho; a evidencia e preservada inclusive nas falhas de preparacao e a instancia efemera nao removida tambem derruba o run | ninguem — evidencia fica no artifact do run, sem dados do banco | — | — |
 | RLS exposure guard | [`rls-exposure-guard.yml`](../../.github/workflows/rls-exposure-guard.yml) | pull_request e push em main que toquem supabase/migrations/ ou scripts/rls-matrix/; agendado (seg 06:00 UTC); dispatch | a exposicao real de RLS medida com a anon key e com um usuario logado sem role bate com scripts/rls-matrix/rls-baseline.json | o job fica vermelho e aponta a tabela que passou a expor mais do que o baseline | ninguem — o check da PR e o run agendado vermelho sao o aviso | — | — |
 | Smoke das edges pendentes | [`smoke-edges-pendentes.yml`](../../.github/workflows/smoke-edges-pendentes.yml) | so manual (workflow_dispatch) -- Actions, Smoke das edges pendentes, Run workflow | as tres validacoes fim-a-fim antes bloqueadas rodam contra o projeto real e cada uma confirma o EFEITO no banco -- generate-insights (persisted>0 e linha em public.insights), external-data (403 e outcome=denied em external_data_audit_log) e send-push-notification (200 com VAPID configurado, 503 quando ausente) | qualquer uma das tres nao comprova o efeito real no banco; o step fica vermelho com o motivo e o valor observado | quem disparou o workflow, lendo o resumo do run | — | — |
+| Varredura de seguranca | [`varredura-seguranca.yml`](../../.github/workflows/varredura-seguranca.yml) | pull_request para main, push na main, agendado (seg 07:00 UTC) e dispatch | nenhum segredo novo (gitleaks) e nenhum achado novo de codigo (semgrep) no intervalo de commits | o job fica vermelho e aponta arquivo e regra | ninguem — o check da PR e o run agendado vermelho sao o aviso | — | — |
 
 ## Detalhe
 
@@ -106,6 +107,13 @@
 - **O que prova:** as tres validacoes fim-a-fim antes bloqueadas rodam contra o projeto real e cada uma confirma o EFEITO no banco -- generate-insights (persisted>0 e linha em public.insights), external-data (403 e outcome=denied em external_data_audit_log) e send-push-notification (200 com VAPID configurado, 503 quando ausente)
 - **Quando falha:** qualquer uma das tres nao comprova o efeito real no banco; o step fica vermelho com o motivo e o valor observado
 - **Quem é avisado:** quem disparou o workflow, lendo o resumo do run
+
+### Varredura de seguranca (`varredura-seguranca.yml`)
+
+- **Gatilho:** pull_request para main, push na main, agendado (seg 07:00 UTC) e dispatch
+- **O que prova:** nenhum segredo novo (gitleaks) e nenhum achado novo de codigo (semgrep) no intervalo de commits
+- **Quando falha:** o job fica vermelho e aponta arquivo e regra
+- **Quem é avisado:** ninguem — o check da PR e o run agendado vermelho sao o aviso
 
 ## O que NÃO é bug
 
