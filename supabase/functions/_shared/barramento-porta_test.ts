@@ -3,9 +3,9 @@
  * de entrada de mentira (o banco é provado em tests/rls/barramento_kit_0234.sql).
  */
 import { assert, assertEquals } from 'jsr:@std/assert@1';
-import { cabecalhosAssinados } from '../_shared/promo-tarefas/assinatura.ts';
-import { REGISTRO } from '../_shared/promo-tarefas/contratos.gerado.ts';
-import { criarHandlerRecebedor, type CaixaDeEntrada, type ModoContrato } from '../_shared/promo-tarefas/eventos.ts';
+import { cabecalhosAssinados } from './promo-tarefas/assinatura.ts';
+import { REGISTRO } from './promo-tarefas/contratos.gerado.ts';
+import { criarHandlerRecebedor, type CaixaDeEntrada, type ModoContrato } from './promo-tarefas/eventos.ts';
 
 const SEGREDO = 'segredo-de-teste-sem-valor-em-producao';
 const chaveDe = (sistema: string) => `chave-de-teste-de-${sistema}`;
@@ -22,7 +22,7 @@ function porta(modoContrato: ModoContrato) {
   };
   const handler = criarHandlerRecebedor({ segredos: [SEGREDO], remetentes: REMETENTES, caixa, modoContrato, logErro: () => {} });
   const enviar = async (corpo: string, segredo = SEGREDO) => {
-    const res = await handler(new Request('http://local/eventos-inbox', {
+    const res = await handler(new Request('https://local/eventos-inbox', {
       method: 'POST',
       headers: await cabecalhosAssinados(segredo, corpo),
       body: corpo,
@@ -67,7 +67,7 @@ Deno.test('tipo ou versão sem contrato é recusado com 422 em `exigir` e nada �
 
 Deno.test('recusas: sem assinatura, assinatura errada, corpo vazio e envelope incompleto', async () => {
   const { enviar, handler, recebidos } = porta('off');
-  const semAssinatura = await handler(new Request('http://local/eventos-inbox', { method: 'POST', body: '{}' }));
+  const semAssinatura = await handler(new Request('https://local/eventos-inbox', { method: 'POST', body: '{}' }));
   assertEquals([semAssinatura.status, (await semAssinatura.json()).erro], [401, 'sem_assinatura']);
   assertEquals((await enviar(evento('lead.criado', 1), 'outro-segredo')).status, 401);
   assertEquals((await enviar('')).status, 400);
