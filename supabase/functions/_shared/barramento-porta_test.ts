@@ -22,7 +22,7 @@ function porta(modoContrato: ModoContrato) {
   };
   const handler = criarHandlerRecebedor({ segredos: [SEGREDO], remetentes: REMETENTES, caixa, modoContrato, logErro: () => {} });
   const enviar = async (corpo: string, segredo = SEGREDO) => {
-    const res = await handler(new Request('http://local/eventos-inbox', {
+    const res = await handler(new Request('https://local/eventos-inbox', {
       method: 'POST',
       headers: await cabecalhosAssinados(segredo, corpo),
       body: corpo,
@@ -67,7 +67,7 @@ Deno.test('tipo ou versão sem contrato é recusado com 422 em `exigir` e nada �
 
 Deno.test('recusas: sem assinatura, assinatura errada, corpo vazio e envelope incompleto', async () => {
   const { enviar, handler, recebidos } = porta('off');
-  const semAssinatura = await handler(new Request('http://local/eventos-inbox', { method: 'POST', body: '{}' }));
+  const semAssinatura = await handler(new Request('https://local/eventos-inbox', { method: 'POST', body: '{}' }));
   assertEquals([semAssinatura.status, (await semAssinatura.json()).erro], [401, 'sem_assinatura']);
   assertEquals((await enviar(evento('lead.criado', 1), 'outro-segredo')).status, 401);
   assertEquals((await enviar('')).status, 400);
