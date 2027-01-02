@@ -50,8 +50,11 @@ BEGIN
     RETURN;
   END IF;
   -- Só reabre quando a policy é a de dono e enxerga as duas tabelas públicas.
-  IF position('public.contacts' in v_qual) = 0
-     OR position('public.companies' in v_qual) = 0 THEN
+  -- Medido em produção (2027-01-02): o planejador grava o qual com os nomes
+  -- qualificados como `contacts c` e `companies c` (sem `public.`); a 1ª versão
+  -- procurava `public.contacts` e nunca reabria. Aceita as duas formas.
+  IF (position('public.contacts' in v_qual) = 0 AND position('contacts c' in v_qual) = 0)
+     OR (position('public.companies' in v_qual) = 0 AND position('companies c' in v_qual) = 0) THEN
     RETURN;
   END IF;
 
