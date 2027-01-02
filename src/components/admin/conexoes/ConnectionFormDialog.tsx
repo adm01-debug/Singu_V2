@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useConnections, type ConnectionType, type ConnectionConfig } from '@/hooks/useConnections';
 import { Loader2, TestTube2, Save, Info } from 'lucide-react';
+import { buildConnectionConfigPayload, initialConnectionFieldValue } from './connectionFormPayload';
 
 interface Props {
   open: boolean;
@@ -34,7 +35,8 @@ const FIELDS: Record<ConnectionType, Array<{ key: string; label: string; type?: 
     { key: 'api_key', label: 'API Key (opcional)', type: 'password', secret: true },
   ],
   mcp_claude: [
-    { key: 'token', label: 'Token MCP', help: 'Token compartilhado entre Claude e o servidor MCP. Gere algo aleatório com 32+ caracteres.' },
+    { key: 'server_url', label: 'URL do Servidor MCP', placeholder: 'Vazio = servidor MCP deste projeto' },
+    { key: 'token', label: 'Token MCP', type: 'password', secret: true, placeholder: 'Gere algo aleatório com 32+ caracteres', help: 'Token compartilhado entre Claude e o servidor MCP. Gere algo aleatório com 32+ caracteres.' },
     { key: 'allowed_tools', label: 'Tools Permitidas (CSV)', placeholder: 'search_contacts,search_companies,list_deals' },
   ],
   custom: [
@@ -53,11 +55,13 @@ export function ConnectionFormDialog({ open, onOpenChange, connectionType, conne
   const [isActive, setIsActive] = useState(existing?.is_active ?? true);
   const [config, setConfig] = useState<Record<string, string>>(() => {
     const base: Record<string, string> = {};
-    for (const f of FIELDS[connectionType]) base[f.key] = String((existing?.config?.[f.key] as string) ?? '');
+    for (const f of FIELDS[connectionType]) base[f.key] = initialConnectionFieldValue(existing?.config?.[f.key]);
     return base;
   });
 
   const fields = FIELDS[connectionType];
+  const existingConfig = existing?.config as Record<string, unknown> | undefined;
+  const buildPayload = () => buildConnectionConfigPayload(fields.map(f => f.key), config, existingConfig);
 
   const handleSave = async () => {
     if (!name.trim()) return;
@@ -67,7 +71,7 @@ export function ConnectionFormDialog({ open, onOpenChange, connectionType, conne
       connection_type: connectionType,
       description: description.trim() || null,
       is_active: isActive,
-      config: config as Record<string, unknown>,
+      config: buildPayload(),
     } as Partial<ConnectionConfig> & { name: string; connection_type: ConnectionType });
     onOpenChange(false);
   };
@@ -76,7 +80,7 @@ export function ConnectionFormDialog({ open, onOpenChange, connectionType, conne
     await test.mutateAsync({
       connection_id: connectionId ?? undefined,
       connection_type: connectionType,
-      config: config as Record<string, unknown>,
+      config: buildPayload(),
     });
   };
 
@@ -123,7 +127,7 @@ export function ConnectionFormDialog({ open, onOpenChange, connectionType, conne
                   type={f.type ?? 'text'}
                   value={config[f.key] ?? ''}
                   onChange={e => setConfig(c => ({ ...c, [f.key]: e.target.value }))}
-                  placeholder={f.placeholder}
+                  placeholder={existingConfig?.[f.key] === '***' && !f.placeholder ? '•••••••• (salvo — deixe em branco para manter)' : f.placeholder}
                   autoComplete="off"
                 />
                 {f.help && <p className="text-xs text-muted-foreground mt-1">{f.help}</p>}
