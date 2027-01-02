@@ -59,16 +59,23 @@ Deno.test("configuração inválida não reserva o lembrete e permite enviar ap�
     await import("./index.ts");
     if (!handler) throw new Error("Handler não registrado");
     const invoke = () => handler!(new Request("https://function.example.test", { headers: { "x-cron-secret": "cron-test" } }));
+    // Sem canal valido o cron termina como previsto (200 skipped), sem reservar nem enviar.
     for (const invalid of ["endereco-invalido", "file:///arquivo", "https://usuario:senha@provider.example.test", "https://provider.example.test?token=teste"]) {
       environment.ZAPP_MENSAGENS_URL = invalid;
-      assertEquals((await invoke()).status, 502);
+      const ausente = await invoke();
+      assertEquals(ausente.status, 200);
+      assertEquals((await ausente.json()).skipped, "whatsapp_channel_not_configured");
     }
+    // Sem nenhuma variavel definida (producao antes de configurar o canal).
+    delete environment.ZAPP_MENSAGENS_URL;
+    delete environment.ZAPP_MENSAGENS_SECRET;
+    assertEquals((await invoke()).status, 200);
     assertEquals(claims, 0);
     assertEquals(sends, 0);
     // Segredo curto e recusado pela porta do Zapp: falhar aqui evita 401 silencioso.
     environment.ZAPP_MENSAGENS_URL = "https://provider.example.test";
     environment.ZAPP_MENSAGENS_SECRET = "curto";
-    assertEquals((await invoke()).status, 502);
+    assertEquals((await invoke()).status, 200);
     assertEquals(claims, 0);
     environment.ZAPP_MENSAGENS_SECRET = "0123456789abcdef0123456789abcdef";
     assertEquals((await invoke()).status, 200);
