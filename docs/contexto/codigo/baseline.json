@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6785ee0f2f8f68e36ebfc1c0302f61b7e4f91db7",
+  "commit": "2bcc7daed3371d0585640287911b803550231151",
   "branch": "main",
-  "data_commit": "2027-01-02T07:21:30-03:00",
+  "data_commit": "2027-01-02T09:44:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2bcc7da",
+    "data": "2027-01-02",
+    "assunto": "fix(monitoramento): aviso de erro só leva texto de formato conhecido (E207) (#1184)"
+   },
    {
     "sha": "6785ee0",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "ffd08d9",
     "data": "2026-12-26",
     "assunto": "fix(seguranca): tela de seguranca faz o que promete e troca de senha pede a atual (#1100)"
-   },
-   {
-    "sha": "44bc63e",
-    "data": "2026-12-26",
-    "assunto": "fix(whatsapp): interacao nao se perde nem duplica na reentrega da evolution (#1097)"
    }
   ],
-  "arquivos_mudados_7d": 369,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/evolution-webhook/events.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5274,
-  "arquivos_codigo": 3201,
-  "linhas_codigo": 552344,
+  "arquivos_total": 5276,
+  "arquivos_codigo": 3203,
+  "linhas_codigo": 552536,
   "rotas": 162,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 607,
   "migrations": 1369,
   "cron_jobs": 69,
-  "testes": 588,
+  "testes": 589,
   "workflows": 14,
   "scripts": 375,
   "docs_md": 213
@@ -727,8 +727,8 @@
    "linhas": 70775
   },
   "src/lib": {
-   "arquivos": 185,
-   "linhas": 15214
+   "arquivos": 187,
+   "linhas": 15406
   },
   "src/main.tsx": {
    "arquivos": 1,

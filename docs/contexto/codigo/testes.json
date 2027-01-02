@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 588,
+ "total": 589,
  "por_tipo": {
   "contrato": 64,
   "e2e": 16,
   "pytest": 26,
-  "unit": 479
+  "unit": 480
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 200
+   "arquivos": 201
   },
   {
    "padrao": "outro",
@@ -4574,6 +4574,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/sentryEnvio.test.ts",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/lib/sentry.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/sentryScrub.test.ts",
    "tipo": "unit",
    "linhas": 184,
@@ -5879,7 +5888,7 @@
   "src/lib/searchPrefixes.ts": 1,
   "src/lib/searchPresetTransport.ts": 1,
   "src/lib/searchUrlSync.ts": 1,
-  "src/lib/sentry.ts": 1,
+  "src/lib/sentry.ts": 2,
   "src/lib/sentryScrub.ts": 1,
   "src/lib/similarityJoin.ts": 1,
   "src/lib/situacaoReceita.ts": 1,

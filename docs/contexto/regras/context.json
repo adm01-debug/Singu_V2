@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6785ee0f2f8f68e36ebfc1c0302f61b7e4f91db7",
+  "sha": "2bcc7daed3371d0585640287911b803550231151",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2027-01-02 10:22 UTC",
-  "files_total": 5387,
-  "code_files": 4827,
-  "code_lines": 686188
+  "generated_at": "2027-01-02 12:45 UTC",
+  "files_total": 5389,
+  "code_files": 4829,
+  "code_lines": 686380
  },
  "version": "1.3.2",
- "facts_hash": "adcd90f42a4e437d",
+ "facts_hash": "922d6cf912daf77d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1630,
    ".tsx": 1562,
-   ".ts": 1406,
+   ".ts": 1408,
    ".mjs": 131,
    ".py": 83,
    ".js": 18,
@@ -218090,8 +218090,8 @@
   },
   {
    "module": "src/lib",
-   "files": 185,
-   "lines": 15214,
+   "files": 187,
+   "lines": 15406,
    "tables": [
     "activities",
     "audit_log",
@@ -273994,6 +273994,11 @@
     "value": "'[removido]'"
    },
    {
+    "file": "src/lib/sentryTextoLivre.ts",
+    "name": "NOME_JS",
+    "value": "'[A-Za-z_$][\\\\w$]{0,60}'"
+   },
+   {
     "file": "src/lib/suggestPresetName.ts",
     "name": "MS_DAY",
     "value": "86"
@@ -314963,6 +314968,26 @@
    {
     "file": "src/lib/searchUrlSync.test.ts",
     "name": "preserva o hash"
+   },
+   {
+    "file": "src/lib/sentryEnvio.test.ts",
+    "name": "E207 — o que sai para o Sentry com o SDK real"
+   },
+   {
+    "file": "src/lib/sentryEnvio.test.ts",
+    "name": "nome em arquivo do armazenamento e em número solto também não sai"
+   },
+   {
+    "file": "src/lib/sentryEnvio.test.ts",
+    "name": "erro provocado chega com tipo e pilha, sem nenhum dos valores fictícios"
+   },
+   {
+    "file": "src/lib/sentryEnvio.test.ts",
+    "name": "mensagem técnica conhecida continua legível"
+   },
+   {
+    "file": "src/lib/sentryEnvio.test.ts",
+    "name": "rejeição de promessa com objeto não leva o conteúdo"
    },
    {
     "file": "src/lib/sentryScrub.test.ts",
@@ -497122,6 +497147,36 @@
     "* Inicia o aviso de erro no Sentry somente quando a DSN vem de variável de ambiente."
    ]
   },
+  "src/lib/sentryEnvio.test.ts": {
+   "path": "src/lib/sentryEnvio.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "params": [
+    {
+     "name": "NOME",
+     "value": "'Zuleica Quixabeira'"
+    },
+    {
+     "name": "EMAIL",
+     "value": "'zuleica.quixabeira@exemplo.invalido'"
+    },
+    {
+     "name": "CPF",
+     "value": "'529.982.247-25'"
+    },
+    {
+     "name": "TEL",
+     "value": "'(11) 98888-7777'"
+    }
+   ],
+   "tests": [
+    "E207 — o que sai para o Sentry com o SDK real",
+    "nome em arquivo do armazenamento e em número solto também não sai",
+    "erro provocado chega com tipo e pilha, sem nenhum dos valores fictícios",
+    "mensagem técnica conhecida continua legível",
+    "rejeição de promessa com objeto não leva o conteúdo"
+   ]
+  },
   "src/lib/sentryScrub.test.ts": {
    "path": "src/lib/sentryScrub.test.ts",
    "lines": 184,
@@ -497170,7 +497225,7 @@
   },
   "src/lib/sentryScrub.ts": {
    "path": "src/lib/sentryScrub.ts",
-   "lines": 350,
+   "lines": 367,
    "exports": [
     "const MARCADOR",
     "interface OpcoesFiltro",
@@ -497187,7 +497242,23 @@
      "value": "'[removido]'"
     }
    ],
-   "doc": "Filtro de dados pessoais para o aviso de erro (Sentry). Tudo que sai para o Sentry passa antes por `filtrarEvento`/`filtrarBreadcrumb`. Se o filtro lançar exceção, o evento inteiro é descartado (nunca sai \"meio filtrado\")."
+   "doc": "Filtro de dados pessoais para o aviso de erro (Sentry). Tudo que sai para o Sentry passa antes por `filtrarEvento`/`filtrarBreadcrumb`. Texto livre pode trazer nome de pessoa: só sai o que tem formato técnico (`sentryTextoLivre`). Se o filtro lançar exceção, o evento inteiro é descartado (nunca sai …"
+  },
+  "src/lib/sentryTextoLivre.ts": {
+   "path": "src/lib/sentryTextoLivre.ts",
+   "lines": 59,
+   "exports": [
+    "function mensagemTecnica",
+    "function limparCaminho",
+    "function limparSeletor"
+   ],
+   "params": [
+    {
+     "name": "NOME_JS",
+     "value": "'[A-Za-z_$][\\\\w$]{0,60}'"
+    }
+   ],
+   "doc": "Nome de pessoa não se reconhece pelo formato. Por isso o aviso de erro só leva o texto que tem formato técnico conhecido, e os endereços sem consulta."
   },
   "src/lib/similarityJoin.ts": {
    "path": "src/lib/similarityJoin.ts",
@@ -529417,10 +529488,21 @@
   }
  },
  "git": {
-  "sha": "6785ee0f2f8f68e36ebfc1c0302f61b7e4f91db7",
+  "sha": "2bcc7daed3371d0585640287911b803550231151",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2bcc7da",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(monitoramento): aviso de erro só leva texto de formato conhecido (E207) (#1184)",
+    "files": [
+     "src/lib/sentryEnvio.test.ts",
+     "src/lib/sentryScrub.ts",
+     "src/lib/sentryTextoLivre.ts"
+    ]
+   },
    {
     "sha": "6785ee0",
     "date": "2027-01-02",
@@ -530012,15 +530094,6 @@
      "supabase/migrations/20261226183500_contacts_dono_arquiva_e_restaura.sql",
      "tests/rls/contato_dono_arquiva_e_restaura.sql"
     ]
-   },
-   {
-    "sha": "e3cffe0",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(db): pausa rotinas de expurgo (#1046)",
-    "files": [
-     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -530047,6 +530120,10 @@
    [
     "tests/rls/functions_authenticated_allowlist.sql",
     3
+   ],
+   [
+    "src/lib/sentryScrub.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -530098,10 +530175,6 @@
    ],
    [
     "supabase/functions/eventos-inbox/index.ts",
-    2
-   ],
-   [
-    "supabase/promo-tarefas/promo_acessos_modelo.sql",
     2
    ]
   ]

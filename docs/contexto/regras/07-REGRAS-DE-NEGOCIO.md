@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6785ee0f2f` · branch `main` · 2027-01-02 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bcc7daed3` · branch `main` · 2027-01-02 12:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5670,10 +5670,10 @@ _nenhum item encontrado_
 | `PRESET_KIND` | `'interacoes-search-preset'` | `src/lib/searchPresetTransport.ts` |
 | `PRESET_VERSION` | `1` | `src/lib/searchPresetTransport.ts` |
 | `MARCADOR` | `'[removido]'` | `src/lib/sentryScrub.ts` |
+| `NOME_JS` | `'[A-Za-z_$][\\w$]{0,60}'` | `src/lib/sentryTextoLivre.ts` |
 | `MS_DAY` | `86` | `src/lib/suggestPresetName.ts` |
 | `UX_SIGNAL_LEVEL` | `"ux_signal"` | `src/lib/uxSignals.ts` |
-| `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
-| … +167 linhas — lista completa em `context.json` | | |
+| … +168 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6645,7 +6645,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 | `admin` | `supabase/migrations/20270101170000_juntar_cadastro_pendente.sql` |
 
-## K. Testes como especificação (5791 testes em 541 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5796 testes em 542 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6949,7 +6949,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx` | 6 | useRecalcularHealthScores · chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados · propaga erro do banco como toast de erro · useRecalcularRfmEmpresas … |
 | `src/hooks/__tests__/useRiscoChurn.contract.test.tsx` | 6 | useRiscoChurn · chama get_churn_analysis com o periodo em dias · devolve os KPIs e a lista de clientes em risco · aceita ultima_interacao nula e top_10_risco nulo … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
-| … +241 linhas — lista completa em `context.json` | | |
+| … +242 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

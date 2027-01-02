@@ -16,13 +16,13 @@
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (115)",
+   "src/lib (116)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
   "testes": [
    "co-localizado (__tests__) (309)",
-   "co-localizado (*.test) (200)",
+   "co-localizado (*.test) (201)",
    "outro (39)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(monitoramento): aviso de erro só leva texto de formato conhecido (E207) (#1184)",
    "fix(eventos): kit 0.23.4 no código e no banco, com os contratos do Singu (E673) (#1183)",
    "feat(monitoramento): aviso de erro no Sentry com filtro de dados pessoais (E207) (#1181)",
    "fix(banco): registra na main versoes ja aplicadas (#1180)",
-   "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)",
-   "fix(ci): banco descartavel cria particoes mensais antes da 20261216235000 (#1179)"
+   "feat(revisao): escolher o cadastro do lead, desfazer e consertar recusas 401 do cron (E259 + E260) (#1157)"
   ]
  },
  "pr_template": null,

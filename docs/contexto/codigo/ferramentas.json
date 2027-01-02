@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2968)",
+   "TypeScript (2970)",
    "SQL (1630)",
    "Markdown (213)",
    "Shell (157)",
@@ -1345,6 +1345,10 @@
     "arquivos": 1
    },
    {
+    "host": "api.exemplo.invalido",
+    "arquivos": 1
+   },
+   {
     "host": "api.pwnedpasswords.com",
     "arquivos": 1
    },
@@ -1458,10 +1462,6 @@
    },
    {
     "host": "linkedin.com.golpe.io",
-    "arquivos": 1
-   },
-   {
-    "host": "local.invalido",
     "arquivos": 1
    },
    {
@@ -1586,6 +1586,10 @@
    },
    {
     "host": "sistema.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "sistema.exemplo.invalido",
     "arquivos": 1
    },
    {

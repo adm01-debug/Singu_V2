@@ -12416,6 +12416,12 @@
   "src/lib/sentry.ts": [
    "src/lib/sentryScrub.ts"
   ],
+  "src/lib/sentryScrub.ts": [
+   "src/lib/sentryTextoLivre.ts"
+  ],
+  "src/lib/sentryTextoLivre.ts": [
+   "src/lib/urlSegura.ts"
+  ],
   "src/lib/storageUrls.ts": [
    "src/integrations/supabase/client.ts"
   ],
