@@ -1,0 +1,4 @@
+{
+  "_leia": "Isencoes da trava scripts/check-edge-contracts.mjs. Cada item: { nome, motivo }. O motivo precisa de ao menos 20 caracteres e explicar por que aquela edge function pode ler corpo de requisicao sem validar payload. Isencao que deixou de ser necessaria faz a trava falhar, para forcar a limpeza.",
+  "isentos": []
+}
