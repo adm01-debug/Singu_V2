@@ -3,13 +3,24 @@ import { enforceTenantIdentity, getRelationScope, stripTenantIdentity } from "..
 import { assertVersionMatch } from "../_shared/version-guard.ts";
 import { databaseWriteError } from "../_shared/write-error.ts";
 import type { tracedLogger } from "../_shared/tracing.ts";
-import { getExternalClient, getRelationIdForRecord, hasRelationAccess } from "./database.ts";
+import { checkRelationAccess, getExternalClient, getRelationIdForRecord } from "./database.ts";
 import type { AllowedTable } from "./tables.ts";
 import { USER_RLS_READ_ONLY_TABLES } from "./tables.ts";
 import { logAudit } from "./audit.ts";
 
 /** Tabelas com lixeira: exclusao logica em deleted_at em vez de DELETE fisico. */
 const SOFT_DELETE_TABLES = new Set<string>(['contacts']);
+
+/**
+ * A checagem de vínculo não pode ser concluída (timeout, conexão, 5xx).
+ *
+ * Não é falta de permissão: o cliente precisa saber que pode repetir. Antes
+ * uma escrita que estourava o statement_timeout em `contacts` era respondida
+ * como 403 Forbidden e o sintoma "não grava" chegava ao usuário sem motivo.
+ */
+function relationUnavailable(req: Request, table: string, operation: string): Response {
+  return jsonError(`Não foi possível confirmar o vínculo de ${table} agora (${operation}); tente novamente`, 503, req);
+}
 
 type MutationContext = {
   operation: string; body: Record<string, unknown>; table: AllowedTable;
@@ -26,10 +37,9 @@ async function insertRecord(context: MutationContext): Promise<Response> {
   const relationScope = getRelationScope(table);
   if (!isSvc && relationScope) {
     const relationId = (record as Record<string, unknown>)[relationScope.foreignKey];
-    if (
-      typeof relationId !== 'string' ||
-      !await hasRelationAccess(client, relationScope, relationId, userId)
-    ) {
+    const acesso = await checkRelationAccess(client, relationScope, relationId as string | null, userId);
+    if (acesso !== 'granted') {
+      if (acesso === 'unavailable') return relationUnavailable(req, table, 'insert');
       await logAudit(userId, table, 'insert', 'denied', { id: String(relationId) });
       return jsonError('Forbidden', 403, req);
     }
@@ -65,10 +75,9 @@ async function updateRecord(context: MutationContext): Promise<Response> {
   let authorizedRelationId: string | null = null;
   if (!isSvc && relationScope) {
     const relationId = await getRelationIdForRecord(client, table, id, relationScope);
-    if (
-      !relationId ||
-      !await hasRelationAccess(client, relationScope, relationId, userId)
-    ) {
+    const acesso = await checkRelationAccess(client, relationScope, relationId, userId);
+    if (acesso !== 'granted') {
+      if (acesso === 'unavailable') return relationUnavailable(req, table, 'update');
       await logAudit(userId, table, 'update', 'denied', { id, reason: 'no_relation_access' });
       return jsonError('Forbidden', 403, req);
     }
@@ -125,10 +134,9 @@ async function updateRecordWithVersion(context: MutationContext): Promise<Respon
   let authorizedRelationId: string | null = null;
   if (!isSvc && relationScope) {
     const relationId = await getRelationIdForRecord(client, table, id, relationScope);
-    if (
-      !relationId ||
-      !await hasRelationAccess(client, relationScope, relationId, userId)
-    ) {
+    const acesso = await checkRelationAccess(client, relationScope, relationId, userId);
+    if (acesso !== 'granted') {
+      if (acesso === 'unavailable') return relationUnavailable(req, table, 'update');
       await logAudit(userId, table, 'update', 'denied', { id, version, reason: 'no_relation_access' });
       return jsonError('Forbidden', 403, req);
     }
@@ -183,10 +191,9 @@ async function deleteRecord(context: MutationContext): Promise<Response> {
   let authorizedRelationId: string | null = null;
   if (!isSvc && relationScope) {
     const relationId = await getRelationIdForRecord(client, table, id, relationScope);
-    if (
-      !relationId ||
-      !await hasRelationAccess(client, relationScope, relationId, userId)
-    ) {
+    const acesso = await checkRelationAccess(client, relationScope, relationId, userId);
+    if (acesso !== 'granted') {
+      if (acesso === 'unavailable') return relationUnavailable(req, table, 'delete');
       await logAudit(userId, table, 'delete', 'denied', { id, reason: 'no_relation_access' });
       return jsonError('Forbidden', 403, req);
     }

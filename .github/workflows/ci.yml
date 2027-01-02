@@ -110,7 +110,7 @@ jobs:
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/_shared/select-projection_test.ts supabase/functions/_shared/tenant-guard_test.ts supabase/functions/_shared/conversation-analyzer-contract_test.ts supabase/functions/_shared/insert-payload_test.ts supabase/functions/_shared/weekly-digest-delivery-contract_test.ts supabase/functions/ask-crm/sql-guard_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/zapp-messages-sync/mapear_test.ts supabase/functions/sync-social-interests/posse_test.ts supabase/functions/template-success-notifications/posse_test.ts
 
       - name: Validar JWT nas escritas e conflitos de concorrência
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME supabase/functions/external-data/actor-writes_test.ts supabase/functions/_shared/write-error_test.ts supabase/functions/_shared/search-filter-unaccent_test.ts
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME supabase/functions/external-data/actor-writes_test.ts supabase/functions/external-data/relation-unavailable_test.ts supabase/functions/_shared/write-error_test.ts supabase/functions/_shared/search-filter-unaccent_test.ts
 
       - name: Verificar tipos do gateway de dados
         run: deno check --node-modules-dir=none supabase/functions/external-data/index.ts
