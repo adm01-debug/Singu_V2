@@ -21,6 +21,10 @@
 --
 -- Conserto: a função de papel passa a ser executável por quem a policy avalia, e o
 -- _dormant sai do caminho de pesquisa das funções públicas (REVOKE USAGE/SELECT).
+-- O único leitor vivo de _dormant é a policy do dono em _dormant.inactivity_alerts
+-- (20261013033428), que os testes dashboard_scope.sql e views_negocio_tabela_viva.sql
+-- precisam alcançar com o papel authenticated. Sem USAGE não há como conceder tabela
+-- a ninguém: o acesso é reaberto ao schema com a policy acessível e só nessa tabela.
 -- Nenhum dado é alterado.
 
 GRANT EXECUTE ON FUNCTION public.fn_pode_ver_reprovadas_ic() TO authenticated;
@@ -29,3 +33,28 @@ REVOKE USAGE ON SCHEMA _dormant FROM anon, authenticated;
 REVOKE SELECT ON ALL TABLES IN SCHEMA _dormant FROM anon, authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA _dormant REVOKE SELECT ON TABLES FROM anon;
 ALTER DEFAULT PRIVILEGES IN SCHEMA _dormant REVOKE SELECT ON TABLES FROM authenticated;
+
+DO $conserto$
+DECLARE
+  v_qual text;
+BEGIN
+  IF to_regclass('_dormant.inactivity_alerts') IS NULL THEN
+    RETURN;
+  END IF;
+  SELECT p.qual INTO v_qual
+    FROM pg_policies p
+   WHERE p.schemaname = '_dormant'
+     AND p.tablename = 'inactivity_alerts'
+     AND p.policyname = 'dashboard_alert_owner_select';
+  IF v_qual IS NULL THEN
+    RETURN;
+  END IF;
+  -- Só reabre quando a policy é a de dono e enxerga as duas tabelas públicas.
+  IF position('public.contacts' in v_qual) = 0
+     OR position('public.companies' in v_qual) = 0 THEN
+    RETURN;
+  END IF;
+
+  GRANT USAGE ON SCHEMA _dormant TO authenticated;
+  GRANT SELECT ON TABLE _dormant.inactivity_alerts TO authenticated;
+END $conserto$;
