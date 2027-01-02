@@ -2,7 +2,11 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 242 DEFINERs (195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +3 juntar cadastro pendente e +7 revisão do lead em 2026-12-27)
+## Baseline atual — 250 DEFINERs (+8 do kit de eventos 0.23.4 em 2027-01-01; 195 em 2026-12-13, +3 kit de eventos 0.15.5, +4 em 2026-12-17, +1 carteira em 2026-12-16, +1 atribuição de landing page em 2026-12-22, +1 nutrição do formulário em 2026-12-22, +2 A4-002 em 2026-12-21, +1 A4-016 em 2026-12-21, +1 teto de IA por usuário em 2026-12-22, +1 fila de revisão em 2026-12-25: `revisao_decidir(uuid, text, text)`, +1 `verify_mcp_connection` em 2026-12-26, +9 kit de eventos 0.23.0 e painel em 2026-12-26, +8 papéis, vínculos e CNPJ único em 2026-12-26, +5 entrada de leads em 2026-12-27, +3 juntar cadastro pendente e +7 revisão do lead em 2026-12-27)
+
+Os +8 de 2027-01-01 (`20270101220000`, kit de eventos 0.23.4): `eventos_publicar_em`, `eventos_receber_identificado`,
+`eventos_receber_historico`, `eventos_reprocessar_erros`, `eventos_republicar`, `eventos_republicar_como_atual`,
+`eventos_destino_aceitar_historico` e `eventos_contrato_ativar`. `search_path` vazio, sem `EXECUTE` para `anon` nem `authenticated`.
 
 Os +5 de 2026-12-27 (`20261231220000`):
 
