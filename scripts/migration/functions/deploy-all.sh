@@ -67,14 +67,14 @@ TOTAL=${#ALL_FUNCS[@]}
 [[ "$TOTAL" -gt 0 ]] || mig_die 2 "Nenhuma função encontrada em $FUNCTIONS_DIR"
 
 NO_JWT_FUNCTIONS=(
-  auto-rebatch-behavioral auto-regen-behavioral-profiles automation-runner
+  abm-account-scorer auto-rebatch-behavioral auto-regen-behavioral-profiles automation-runner
   check-health-alerts check-notifications client-notifications coop003-executor
   coop004-pacs-report cs-health-recalc dual-write-proxy
   deal-room-buyer-view evolution-webhook forecast-snapshot-cron
   form-submit-handler generate-behavioral-profile
   eventos-inbox eventos-despachante
   get-signature incoming-webhook
-  intent-pixel-snippet intent-tracker lead-score-cron lux-webhook mcp-server
+  intent-aggregator intent-pixel-snippet intent-tracker lead-score-cron lux-webhook mcp-server
   mql-evaluator nurturing-runner
   process-behavioral-regen-queue process-evolution-dlq process-webhook-dlq relatorios-agendados
   retry-behavioral-profile

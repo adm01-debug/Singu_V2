@@ -8,6 +8,12 @@ project_id = "pgxfvjmuubtbowutlide"
 # `apikey` e nenhum `Authorization`, a requisicao alcanca o handler nestas funcoes;
 # nas demais o gateway responde 401 {"code":401,"message":"Missing authorization header"}.
 # A lista coincide com NO_JWT_FUNCTIONS de scripts/migration/functions/deploy-all.sh.
+[functions.abm-account-scorer]
+# E180: cron 'singu-edge-abm-account-scorer' manda Authorization: Bearer <singu_cron_secret>
+# (segredo do Vault, nao e JWT). Publicada com verify_jwt=true o gateway recusa antes do
+# handler (401 UNAUTHORIZED_INVALID_JWT_FORMAT, 2027-01-02 12:42 UTC). A propria funcao
+# confere requireCronCaller (x-cron-secret ou x-internal-key/chave de servico).
+verify_jwt = false
 
 [functions.auto-rebatch-behavioral]
 verify_jwt = false
@@ -71,6 +77,11 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.incoming-webhook]
+verify_jwt = false
+[functions.intent-aggregator]
+# E180: cron 'singu-edge-intent-aggregator' manda so x-cron-secret; publicada com
+# verify_jwt=true o gateway responde 401 UNAUTHORIZED_NO_AUTH_HEADER aos :12 (2027-01-02
+# 12:12 UTC). A funcao ja aceita x-cron-secret em requireCronCaller.
 verify_jwt = false
 
 [functions.intent-pixel-snippet]
