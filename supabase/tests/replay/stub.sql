@@ -3,6 +3,9 @@
 -- reais sao criadas pelos servicos Go/Realtime em runtime. Este stub reproduz o minimo
 -- que os servicos criam, para que as migrations do app sejam exercitadas isoladamente.
 CREATE SCHEMA IF NOT EXISTS auth;
+-- Lida no lote do zapp_history (20260408*), que o repositorio tem mas a producao nunca aplicou. As regras de arquivo
+-- (20261231130000) tocam nela; sem o schema a primeira migration que a cita cai com 3F000 num banco novo.
+CREATE SCHEMA IF NOT EXISTS zapp_history;
 CREATE SCHEMA IF NOT EXISTS storage;
 CREATE SCHEMA IF NOT EXISTS realtime;
 CREATE SCHEMA IF NOT EXISTS extensions;
@@ -80,6 +83,13 @@ CREATE TABLE IF NOT EXISTS storage.objects (
   path_tokens text[], created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now(),
   last_accessed_at timestamptz
 );
+
+-- O storage-api instala a troca crua na tabela: sem regra de fila, o Storage concede os privilegios direto e a
+-- regra de pasta (RLS) e o unico portao. A base de ensaio precisa disto, senao o 42501 vem do GRANT e nao da regra.
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.buckets TO anon, authenticated, service_role;
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY;
 
 -- realtime (created by realtime server)
 CREATE TABLE IF NOT EXISTS realtime.messages (
