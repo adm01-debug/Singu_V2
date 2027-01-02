@@ -22,7 +22,12 @@ CREATE INDEX IF NOT EXISTS idx_ai_gateway_metrics_user_created
   ON public.ai_gateway_metrics (user_id, created_at DESC)
   WHERE user_id IS NOT NULL;
 
+-- A versao anterior da funcao tem assinatura diferente: `text` virou
+-- `text, uuid`. O DROP so da primeira deixa a nova colidindo com a antiga
+-- (`already exists with same argument types`) quando o historico e reaplicado,
+-- por isso as duas assinaturas sao removidas antes do CREATE.
 DROP FUNCTION IF EXISTS public.check_ai_gateway_budget(text);
+DROP FUNCTION IF EXISTS public.check_ai_gateway_budget(text, uuid);
 
 -- OR REPLACE: a 20261205150000 ja cria check_ai_gateway_budget(text) e o banco
 -- que roda todas as migrations do zero (container descartavel da CI) pode ter a
