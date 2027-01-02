@@ -27,7 +27,7 @@ set -uo pipefail
 
 # Mesmo binario de producao: a 17.6.1.100 tem defeito medido, ver
 # docs/lacunas/SEGFAULT_PLPGSQL_17_6_1_100.md
-IMAGEM="${1:-supabase/postgres:17.6.1.159}"
+IMAGEM="${1:-supabase/postgres:17.6.1.171}"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 MIGRATIONS="$RAIZ/supabase/migrations"
 STUB="$RAIZ/supabase/tests/replay/stub.sql"
