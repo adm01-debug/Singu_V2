@@ -83,6 +83,9 @@ jobs:
       - name: Cópia vendor do promo-tarefas intacta
         run: node scripts/check-promo-tarefas.mjs
 
+      - name: Nenhuma edge function lê corpo sem validar payload
+        run: node scripts/check-edge-contracts.mjs && node --test scripts/check-edge-contracts.test.mjs
+
       - name: Validar falhas de coleta nos gates de RLS e publicação
         run: node --test scripts/check-publish-gates.test.mjs scripts/check-rls-profiles.test.mjs scripts/check-deploy-timeout.test.mjs scripts/check-supabase-project-ref.test.mjs
 
@@ -102,6 +105,9 @@ jobs:
 
       - name: Validar contratos de tipos, webhook e SDK
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/edge-types-contract_test.ts supabase/functions/_shared/evolution-dispatch-contract_test.ts supabase/functions/_shared/sdk-runtime-contract_test.ts supabase/functions/_shared/webhook-dlq-contract_test.ts supabase/functions/_shared/evolution-ownership-contract_test.ts supabase/functions/_shared/system-health-contract_test.ts supabase/functions/_shared/abm-scoring_test.ts supabase/functions/abm-account-scorer/desfecho-negocio_test.ts supabase/functions/abm-account-scorer/desfecho-negocio_test.ts supabase/functions/_shared/preferencias-de-entrega_test.ts supabase/functions/_shared/preferencias-de-entrega_test.ts supabase/functions/health/probe_test.ts supabase/functions/incoming-webhook/index_test.ts supabase/functions/mcp-server/index_test.ts supabase/functions/mcp-server/isolamento_test.ts
+
+      - name: Validar contrato de payload das edges (envelope 422 e versoes v1/v2)
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET,ALLOWED_ORIGINS supabase/functions/_shared/contract-envelope_test.ts supabase/functions/_shared/contract-version_test.ts supabase/functions/_shared/webhook-contract_test.ts supabase/functions/_shared/edge-contract_test.ts
 
       - name: Validar contrato da fila de reprocessamento do webhook (EDGE-190)
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/evolution-dlq-contract_test.ts
